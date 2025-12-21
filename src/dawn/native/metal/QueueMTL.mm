@@ -234,14 +234,16 @@ MaybeError Queue::SubmitPendingCommandBuffer() {
 
     // This ObjC block runs on a different thread.
     [*pendingCommands addCompletedHandler:^(id<MTLCommandBuffer>) {
-        TRACE_EVENT_ASYNC_END0(platform, GPUWork, "DeviceMTL::SubmitPendingCommandBuffer",
-                               uint64_t(pendingSerial));
+        DAWN_TRACE_EVENT_NESTABLE_ASYNC_END0(platform, "gpu.dawn.gpu_work",
+                                             "DeviceMTL::SubmitPendingCommandBuffer",
+                                             uint64_t(pendingSerial));
 
         this->UpdateCompletedSerialTo(QueuePriority::Lowest, pendingSerial);
     }];
 
-    TRACE_EVENT_ASYNC_BEGIN0(platform, GPUWork, "DeviceMTL::SubmitPendingCommandBuffer",
-                             uint64_t(pendingSerial));
+    DAWN_TRACE_EVENT_NESTABLE_ASYNC_BEGIN0(platform, "gpu.dawn.gpu_work",
+                                           "DeviceMTL::SubmitPendingCommandBuffer",
+                                           uint64_t(pendingSerial));
 
     DAWN_ASSERT(mSharedFence);
     [*pendingCommands encodeSignalEvent:mSharedFence->GetMTLSharedEvent()
@@ -270,11 +272,13 @@ MaybeError Queue::SubmitImpl(Span<CommandBufferBase* const> commands) {
     @autoreleasepool {
         CommandRecordingContext* commandContext = GetPendingCommandContext();
 
-        TRACE_EVENT_BEGIN0(GetDevice()->GetPlatform(), Recording, "CommandBufferMTL::FillCommands");
-        for (CommandBufferBase* commandBuffer : commands) {
-            DAWN_TRY(ToBackend(commandBuffer)->FillCommands(commandContext));
+        {
+            DAWN_TRACE_EVENT0(GetDevice()->GetPlatform(), "gpu.dawn.recording",
+                              "CommandBufferMTL::FillCommands");
+            for (CommandBufferBase* commandBuffer : commands) {
+                DAWN_TRY(ToBackend(commandBuffer)->FillCommands(commandContext));
+            }
         }
-        TRACE_EVENT_END0(GetDevice()->GetPlatform(), Recording, "CommandBufferMTL::FillCommands");
 
         DAWN_TRY(SubmitPendingCommandBuffer());
 
