@@ -130,12 +130,9 @@ void CreatePipelineAsyncEvent<PipelineType, CreatePipelineAsyncCallbackInfo>::In
     const std::string& label = mPipeline->GetLabel();
     const char* eventLabel = utils::GetLabelForTrace(label);
     if (isAsync) {
-        TRACE_EVENT_FLOW_END1(device->GetPlatform(), General,
-                              "CreatePipelineAsyncEvent::InitializeAsync", this, "label",
-                              eventLabel);
+        TRACE_EVENT_END("gpu.dawn", perfetto::Track::FromPointer(this), "label", eventLabel);
     }
-    TRACE_EVENT1(device->GetPlatform(), General, "CreatePipelineAsyncEvent::InitializeImpl",
-                 "label", eventLabel);
+    TRACE_EVENT("gpu.dawn", "CreatePipelineAsyncEvent::InitializeImpl", "label", eventLabel);
 
     MaybeError maybeError;
     {
@@ -163,8 +160,8 @@ void CreatePipelineAsyncEvent<PipelineType, CreatePipelineAsyncCallbackInfo>::In
     DeviceBase* device = mPipeline->GetDevice();
     const std::string& label = mPipeline->GetLabel();
     const char* eventLabel = utils::GetLabelForTrace(label);
-    TRACE_EVENT_FLOW_BEGIN1(device->GetPlatform(), General,
-                            "CreatePipelineAsyncEvent::InitializeAsync", this, "label", eventLabel);
+    TRACE_EVENT_BEGIN("gpu.dawn", "CreatePipelineAsyncEvent::InitializeAsync",
+                      perfetto::Track::FromPointer(this), "label", eventLabel);
 
     auto asyncTask = [event = Ref<CreatePipelineAsyncEvent>(this)] { event->InitializeImpl(true); };
     device->GetAsyncTaskManager()->PostTask<AsyncTask>(std::move(asyncTask));
