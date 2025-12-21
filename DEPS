@@ -299,6 +299,10 @@ deps = {
     'url': '{chromium_git}/external/github.com/google/googletest@4fe3307fb2d9f86d19777c7eb0e4809e9694dde7',
     'condition': 'dawn_standalone',
   },
+  'third_party/re2/src': {
+    'url': '{chromium_git}/external/github.com/google/re2.git@972a15cedd008d846f1a39b2e88ce48d7f166cbd',
+    'condition': 'dawn_standalone',
+  },
   # This is a dependency of //testing
   'third_party/catapult': {
     'url': '{chromium_git}/catapult.git@015082d0ace5b72a203d85f5907e91df2bd9382f',
@@ -306,6 +310,10 @@ deps = {
   },
   'third_party/google_benchmark/src': {
     'url': '{chromium_git}/external/github.com/google/benchmark.git' + '@' + '8abf1e701fbd88c8170f48fe0558247e2e5f8e7d',
+    'condition': 'dawn_standalone',
+  },
+  'third_party/perfetto': {
+    'url': '{chromium_git}/external/github.com/google/perfetto.git@502412dfb6c6a70d99faddd8783cdc6ae072d4f2',
     'condition': 'dawn_standalone',
   },
 
