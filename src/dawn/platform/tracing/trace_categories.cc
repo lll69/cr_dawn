@@ -1,4 +1,5 @@
-// Copyright 2019 The Dawn & Tint Authors
+
+// Copyright 2026 The Dawn & Tint Authors
 //
 // Redistribution and use in source and binary forms, with or without
 // modification, are permitted provided that the following conditions are met:
@@ -24,39 +25,8 @@
 // CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
 // OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 // OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+#include "src/dawn/platform/tracing/trace_categories.h"
 
-#ifndef SRC_DAWN_PLATFORM_TRACING_EVENTTRACER_H_
-#define SRC_DAWN_PLATFORM_TRACING_EVENTTRACER_H_
-
-#include <cstdint>
-
-#include "dawn/platform/dawn_platform_export.h"
-
-namespace dawn::platform {
-
-class Platform;
-enum class TraceCategory;
-
-namespace tracing {
-
-using TraceEventHandle = uint64_t;
-
-DAWN_PLATFORM_EXPORT const unsigned char* GetTraceCategoryEnabledFlag(Platform* platform,
-                                                                      TraceCategory category);
-
-// TODO(enga): Simplify this API.
-DAWN_PLATFORM_EXPORT TraceEventHandle AddTraceEvent(Platform* platform,
-                                                    char phase,
-                                                    const unsigned char* categoryGroupEnabled,
-                                                    const char* name,
-                                                    uint64_t id,
-                                                    int numArgs,
-                                                    const char** argNames,
-                                                    const unsigned char* argTypes,
-                                                    const uint64_t* argValues,
-                                                    unsigned char flags);
-
-}  // namespace tracing
-}  // namespace dawn::platform
-
-#endif  // SRC_DAWN_PLATFORM_TRACING_EVENTTRACER_H_
+#if defined(DAWN_USE_PERFETTO)
+PERFETTO_TRACK_EVENT_STATIC_STORAGE_IN_NAMESPACE_WITH_ATTRS(dawn, DAWN_PLATFORM_EXPORT);
+#endif
