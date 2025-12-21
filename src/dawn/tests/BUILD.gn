@@ -110,9 +110,6 @@ if (!dawn_use_built_dxc && build_with_chromium && is_win) {
   }
 }
 
-###############################################################################
-# Dawn test template
-###############################################################################
 template("dawn_test") {
   test(target_name) {
     # Copy all variables except "configs", which has a default value
@@ -935,6 +932,12 @@ dawn_test("dawn_perf_tests") {
     "${dawn_root}/src/dawn/utils:wgpu_utils",
     "${dawn_root}/src/utils/chromium_test_compat",
   ]
+
+  defines = []
+  if (dawn_enable_perfetto && build_with_chromium) {
+    defines += [ "DAWN_USE_PERFETTO_TRACE_PROCESSOR" ]
+    deps += [ "//third_party/perfetto:libtrace_processor" ]
+  }
 
   sources = [
     "perf_tests/BufferUploadPerf.cpp",
