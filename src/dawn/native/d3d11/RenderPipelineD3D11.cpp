@@ -490,7 +490,8 @@ MaybeError RenderPipeline::InitializeShaders() {
                           usedInterstageVariables, {}, std::move(snorm10_10_10_2_locations)));
         const Blob& shaderBlob = compiledShader[SingleShaderStage::Vertex].shaderBlob;
         {
-            TRACE_EVENT0(device->GetPlatform(), General, "RenderPipelineD3D11::CreateVertexShader");
+            DAWN_TRACE_EVENT0(device->GetPlatform(), "gpu.dawn",
+                              "RenderPipelineD3D11::CreateVertexShader");
             SCOPED_DAWN_HISTOGRAM_TIMER_MICROS(device->GetPlatform(), "D3D11.CreateVertexShaderUs");
 
             DAWN_TRY_ASSIGN(mVertexShader, device->GetOrCreateVertexShader(
@@ -560,7 +561,8 @@ MaybeError RenderPipeline::InitializeShaders() {
                           compileFlags | additionalCompileFlags, GetImmediateMask(),
                           usedInterstageVariables, pixelLocalOptions));
         {
-            TRACE_EVENT0(device->GetPlatform(), General, "RenderPipelineD3D11::CreatePixelShader");
+            DAWN_TRACE_EVENT0(device->GetPlatform(), "gpu.dawn",
+                              "RenderPipelineD3D11::CreatePixelShader");
             SCOPED_DAWN_HISTOGRAM_TIMER_MICROS(device->GetPlatform(), "D3D11.CreatePixelShaderUs");
             DAWN_TRY_ASSIGN(mPixelShader, device->GetOrCreatePixelShader(
                                               compiledShader[SingleShaderStage::Fragment]));
