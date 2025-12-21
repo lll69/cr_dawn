@@ -137,6 +137,11 @@ declare_args() {
   # Enables error injection for faking failures to native API calls
   dawn_enable_error_injection =
       is_debug || (build_with_chromium && use_fuzzing_engine)
+
+  dawn_enable_perfetto = build_with_chromium
+
+  # Enable tracking of validation and recording metrics in perf tests.
+  dawn_enable_track_metrics = false
 }
 
 # GN does not allow reading a variable defined in the same declare_args().
