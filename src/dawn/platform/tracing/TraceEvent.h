@@ -165,6 +165,105 @@
 #ifndef SRC_DAWN_PLATFORM_TRACING_TRACEEVENT_H_
 #define SRC_DAWN_PLATFORM_TRACING_TRACEEVENT_H_
 
+#if defined(DAWN_USE_PERFETTO)
+
+#include <type_traits>
+
+#include "perfetto/tracing/track_event.h"
+#include "src/dawn/platform/tracing/trace_categories.h"
+
+template <typename T>
+perfetto::Track MakeDawnTrack(T id) {
+    if constexpr (std::is_pointer_v<T>) {
+        return perfetto::Track::FromPointer(id);
+    } else {
+        return perfetto::Track(static_cast<uint64_t>(id));
+    }
+}
+
+template <typename T>
+perfetto::Flow MakeDawnFlow(T id) {
+    if constexpr (std::is_pointer_v<T>) {
+        return perfetto::Flow::FromPointer(id);
+    } else {
+        return perfetto::Flow::ProcessScoped(static_cast<uint64_t>(id));
+    }
+}
+
+template <typename T>
+perfetto::TerminatingFlow MakeDawnTerminatingFlow(T id) {
+    if constexpr (std::is_pointer_v<T>) {
+        return perfetto::TerminatingFlow::FromPointer(id);
+    } else {
+        return perfetto::TerminatingFlow::ProcessScoped(static_cast<uint64_t>(id));
+    }
+}
+
+#define DAWN_TRACE_CATEGORY_General "gpu.dawn"
+#define DAWN_TRACE_CATEGORY_Validation "gpu.dawn.validation"
+#define DAWN_TRACE_CATEGORY_Recording "gpu.dawn.recording"
+#define DAWN_TRACE_CATEGORY_GPUWork "gpu.dawn.gpu_work"
+
+#define DAWN_MAP_CATEGORY(category) DAWN_TRACE_CATEGORY_##category
+
+#define DAWN_UNUSED_PLATFORM(platform) [p = platform](::perfetto::EventContext) { (void)p; }
+
+// For legacy enum-based macros (used in reverted conflicted files)
+#define TRACE_EVENT0(platform, category, name) \
+    TRACE_EVENT(DAWN_MAP_CATEGORY(category), name, DAWN_UNUSED_PLATFORM(platform))
+#define TRACE_EVENT1(platform, category, name, arg1_name, arg1_val)     \
+    TRACE_EVENT(DAWN_MAP_CATEGORY(category), name, arg1_name, arg1_val, \
+                DAWN_UNUSED_PLATFORM(platform))
+#define TRACE_EVENT_BEGIN0(platform, category, name) \
+    TRACE_EVENT_BEGIN(DAWN_MAP_CATEGORY(category), name, DAWN_UNUSED_PLATFORM(platform))
+#define TRACE_EVENT_END0(platform, category, name) \
+    TRACE_EVENT_END(DAWN_MAP_CATEGORY(category), DAWN_UNUSED_PLATFORM(platform))
+#define TRACE_EVENT_BEGIN1(platform, category, name, arg1_name, arg1_val)     \
+    TRACE_EVENT_BEGIN(DAWN_MAP_CATEGORY(category), name, arg1_name, arg1_val, \
+                      DAWN_UNUSED_PLATFORM(platform))
+#define TRACE_EVENT_END1(platform, category, name, arg1_name, arg1_val) \
+    TRACE_EVENT_END(DAWN_MAP_CATEGORY(category), arg1_name, arg1_val,   \
+                    DAWN_UNUSED_PLATFORM(platform))
+#define TRACE_EVENT_NESTABLE_ASYNC_BEGIN0(platform, category, name, id)     \
+    TRACE_EVENT_BEGIN(DAWN_MAP_CATEGORY(category), name, MakeDawnTrack(id), \
+                      DAWN_UNUSED_PLATFORM(platform))
+#define TRACE_EVENT_NESTABLE_ASYNC_END0(platform, category, name, id) \
+    TRACE_EVENT_END(DAWN_MAP_CATEGORY(category), MakeDawnTrack(id), DAWN_UNUSED_PLATFORM(platform))
+#define TRACE_EVENT_ASYNC_BEGIN0(platform, category, name, id)              \
+    TRACE_EVENT_BEGIN(DAWN_MAP_CATEGORY(category), name, MakeDawnTrack(id), \
+                      DAWN_UNUSED_PLATFORM(platform))
+#define TRACE_EVENT_ASYNC_END0(platform, category, name, id) \
+    TRACE_EVENT_END(DAWN_MAP_CATEGORY(category), MakeDawnTrack(id), DAWN_UNUSED_PLATFORM(platform))
+#define TRACE_EVENT_INSTANT1(platform, category, name, arg1_name, arg1_val)     \
+    TRACE_EVENT_INSTANT(DAWN_MAP_CATEGORY(category), name, arg1_name, arg1_val, \
+                        DAWN_UNUSED_PLATFORM(platform))
+#define TRACE_EVENT_FLOW_BEGIN1(platform, category, name, id, arg1_name, arg1_val)        \
+    TRACE_EVENT(DAWN_MAP_CATEGORY(category), name, MakeDawnFlow(id), arg1_name, arg1_val, \
+                DAWN_UNUSED_PLATFORM(platform))
+#define TRACE_EVENT_FLOW_END1(platform, category, name, id, arg1_name, arg1_val)           \
+    TRACE_EVENT(DAWN_MAP_CATEGORY(category), name, MakeDawnTerminatingFlow(id), arg1_name, \
+                arg1_val, DAWN_UNUSED_PLATFORM(platform))
+
+// For new string-based macros (used in cleanly merged files)
+#define DAWN_TRACE_EVENT0(platform, category, name) \
+    TRACE_EVENT(category, name, DAWN_UNUSED_PLATFORM(platform))
+#define DAWN_TRACE_EVENT1(platform, category, name, arg1_name, arg1_val) \
+    TRACE_EVENT(category, name, arg1_name, arg1_val, DAWN_UNUSED_PLATFORM(platform))
+#define DAWN_TRACE_EVENT_BEGIN0(platform, category, name) \
+    TRACE_EVENT_BEGIN(category, name, DAWN_UNUSED_PLATFORM(platform))
+#define DAWN_TRACE_EVENT_END0(platform, category, name) \
+    TRACE_EVENT_END(category, DAWN_UNUSED_PLATFORM(platform))
+#define DAWN_TRACE_EVENT_NESTABLE_ASYNC_BEGIN0(platform, category, name, id) \
+    TRACE_EVENT_BEGIN(category, name, MakeDawnTrack(id), DAWN_UNUSED_PLATFORM(platform))
+#define DAWN_TRACE_EVENT_NESTABLE_ASYNC_END0(platform, category, name, id) \
+    TRACE_EVENT_END(category, MakeDawnTrack(id), DAWN_UNUSED_PLATFORM(platform))
+
+#define DAWN_DYNAMIC_STRING(str) ::perfetto::DynamicString(str)
+
+#else
+
+#define DAWN_DYNAMIC_STRING(str) str
+
 #include <atomic>
 #include <string>
 
@@ -982,5 +1081,7 @@ class TraceEndOnScopeClose {
 };
 
 }  // namespace dawn::platform::TraceEvent
+
+#endif  // !defined(V8_USE_PERFETTO)
 
 #endif  // SRC_DAWN_PLATFORM_TRACING_TRACEEVENT_H_
