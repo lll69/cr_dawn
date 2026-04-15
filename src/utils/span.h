@@ -299,6 +299,11 @@ class SpanBase {
     PtrType mData = {};
 };
 
+// Deduction guide for constructing Span(data, size) without template args.
+template <typename It, typename Index>
+    requires std::contiguous_iterator<It>
+SpanBase(It, Index) -> SpanBase<std::iter_value_t<It>, Index, std::iter_value_t<It>*>;
+
 }  // namespace detail
 
 // Converts a `Span<[const|volatile] T>` to a `Span<[const|volatile] std::byte>`.
