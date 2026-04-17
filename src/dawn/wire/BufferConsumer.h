@@ -74,6 +74,7 @@ class BufferConsumer {
     WireResult Peek(T** data);
 
   private:
+    // TODO(crbug.com/528027992): Spanify this.
     raw_ptr<BufferT, AllowPtrArithmetic> mBuffer;
     size_t mSize;
 };
