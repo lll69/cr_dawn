@@ -825,8 +825,8 @@ BufferBase::Mapping BufferBase::GetMapping() {
         return {};
     }
 
-    auto span = DAWN_UNSAFE_TODO(
-        Span<std::byte>{static_cast<std::byte*>(mMappedPointer.get()) + mMapOffset, mAllocatedMapSize});
+    auto span = DAWN_UNSAFE_TODO(Span<std::byte>{
+        static_cast<std::byte*>(mMappedPointer.get()) + mMapOffset, mAllocatedMapSize});
     return {span, mMapOffset};
 }
 

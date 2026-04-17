@@ -331,7 +331,7 @@ MaybeError Device::CreateZeroBuffer() {
         DAWN_TRY_ASSIGN(zeroBufferBase, CreateBuffer(&zeroBufferDescriptor));
 
         auto mapping = zeroBufferBase->GetMapping();
-        std::ranges::fill(mapping.mappedSpan, 0);
+        std::ranges::fill(mapping.mappedSpan, std::byte{0});
         DAWN_TRY(zeroBufferBase->Unmap());
     } else {
         zeroBufferDescriptor.usage = wgpu::BufferUsage::CopySrc | wgpu::BufferUsage::CopyDst;
