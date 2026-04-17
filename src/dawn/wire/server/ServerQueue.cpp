@@ -31,6 +31,7 @@
 
 #include "src/dawn/wire/server/Server.h"
 #include "src/utils/assert.h"
+#include "src/utils/heap_array.h"
 
 namespace dawn::wire::server {
 
@@ -99,7 +100,6 @@ WireResult Server::DoQueueWriteBufferXl(Known<WGPUQueue> queue,
     }
 
     // Otherwise, fall back to DeserializeDataUpdate.
-    // TODO(https://crbug.com/512465980): Use HeapArray.
     auto backingData = HeapArray<size_t, std::byte>(size, std::nothrow);
     if (!backingData) {
         return WireResult::FatalError;
