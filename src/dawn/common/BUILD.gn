@@ -214,6 +214,7 @@ if (is_win || is_linux || is_chromeos || is_mac || is_fuchsia || is_android ||
       "ThreadLocal.h",
       "Time.h",
       "TypeTraits.h",
+      "UniqueId.h",
       "WGSLFeatureMapping.h",
       "WeakRef.h",
       "WeakRefSupport.cpp",

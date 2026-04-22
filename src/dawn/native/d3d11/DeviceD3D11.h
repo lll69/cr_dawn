@@ -28,6 +28,7 @@
 #ifndef SRC_DAWN_NATIVE_D3D11_DEVICED3D11_H_
 #define SRC_DAWN_NATIVE_D3D11_DEVICED3D11_H_
 
+#include <atomic>
 #include <memory>
 #include <vector>
 
@@ -69,6 +70,9 @@ class Device final : public d3d::Device {
     const DeviceInfo& GetDeviceInfo() const;
 
     void ReferenceUntilUnused(ComPtr<IUnknown> object);
+
+    // Seeder for UniqueComPtr/UniqueId identities.
+    std::atomic<uint64_t>& GetUniqueIdSeeder() { return mUniqueIdSeeder; }
 
     ResultOrError<Ref<CommandBufferBase>> CreateCommandBuffer(
         CommandEncoder* encoder,
@@ -178,6 +182,8 @@ class Device final : public d3d::Device {
     void AppendDeviceLostMessage(ErrorData* error) override;
 
     void UnmapDestroyedBuffers();
+
+    std::atomic<uint64_t> mUniqueIdSeeder{0};
 
     ComPtr<ID3D11Device> mD3d11Device;
     bool mIsDebugLayerEnabled = false;

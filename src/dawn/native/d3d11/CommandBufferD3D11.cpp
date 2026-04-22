@@ -163,8 +163,10 @@ HandlePixelLocalStorageAndGetPixelLocalStorageUAVs(
             ++nextImplicitAttachmentIndex;
 
             // Get and clear the UAV of the implicit pixel local storage attachment
-            DAWN_TRY_ASSIGN(pixelLocalStorageUAV, ToBackend(implicitPixelLocalStorageTextureView)
-                                                      ->GetOrCreateD3D11UnorderedAccessView());
+            DAWN_TRY(ToBackend(implicitPixelLocalStorageTextureView)
+                         ->UseAsUAV([&](const UniqueComPtr<ID3D11UnorderedAccessView>& uav) {
+                             pixelLocalStorageUAV = uav.Get();
+                         }));
 
             // TODO(dawn:1704): investigate if we can only clear it when necessary.
             uint32_t clearValue[4] = {0, 0, 0, 0};
@@ -173,9 +175,10 @@ HandlePixelLocalStorageAndGetPixelLocalStorageUAVs(
         } else {
             // Get the UAV of the explicit pixel local storage attachment
             auto& attachmentInfo = renderPass->storageAttachments[attachment];
-            DAWN_TRY_ASSIGN(
-                pixelLocalStorageUAV,
-                ToBackend(attachmentInfo.storage.Get())->GetOrCreateD3D11UnorderedAccessView());
+            DAWN_TRY(ToBackend(attachmentInfo.storage.Get())
+                         ->UseAsUAV([&](const UniqueComPtr<ID3D11UnorderedAccessView>& uav) {
+                             pixelLocalStorageUAV = uav.Get();
+                         }));
 
             // Execute the load operation of the pixel local storage attachment
             switch (attachmentInfo.loadOp) {
@@ -602,11 +605,11 @@ MaybeError CommandBuffer::ExecuteComputePass(
                                           commandContext->GetInternalUniformBuffer(), 0));
                 }
 
-                ID3D11Buffer* d3dBuffer;
-                DAWN_TRY_ASSIGN(d3dBuffer,
-                                indirectBuffer->GetD3D11NonConstantBuffer(commandContext));
-                commandContext->GetD3D11DeviceContext3()->DispatchIndirect(
-                    d3dBuffer, dispatch->indirectOffset);
+                DAWN_TRY(indirectBuffer->UseAsD3D11NonConstantBuffer(
+                    commandContext, [&](const UniqueComPtr<ID3D11Buffer>& buffer) {
+                        commandContext->GetD3D11DeviceContext3()->DispatchIndirect(
+                            buffer.Get(), dispatch->indirectOffset);
+                    }));
                 break;
             }
 
@@ -824,11 +827,11 @@ MaybeError CommandBuffer::ExecuteRenderPass(
                                           immediates.GetFirstIndexContentStartOffset()));
                 }
 
-                ID3D11Buffer* d3dBuffer;
-                DAWN_TRY_ASSIGN(d3dBuffer,
-                                indirectBuffer->GetD3D11NonConstantBuffer(commandContext));
-                commandContext->GetD3D11DeviceContext3()->DrawInstancedIndirect(
-                    d3dBuffer, validatedDraw.indirectOffset);
+                DAWN_TRY(indirectBuffer->UseAsD3D11NonConstantBuffer(
+                    commandContext, [&](const UniqueComPtr<ID3D11Buffer>& buffer) {
+                        commandContext->GetD3D11DeviceContext3()->DrawInstancedIndirect(
+                            buffer.Get(), validatedDraw.indirectOffset);
+                    }));
 
                 break;
             }
@@ -858,11 +861,11 @@ MaybeError CommandBuffer::ExecuteRenderPass(
                                           immediates.GetFirstIndexContentStartOffset()));
                 }
 
-                ID3D11Buffer* d3dBuffer;
-                DAWN_TRY_ASSIGN(d3dBuffer,
-                                indirectBuffer->GetD3D11NonConstantBuffer(commandContext));
-                commandContext->GetD3D11DeviceContext3()->DrawIndexedInstancedIndirect(
-                    d3dBuffer, validatedDraw.indirectOffset);
+                DAWN_TRY(indirectBuffer->UseAsD3D11NonConstantBuffer(
+                    commandContext, [&](const UniqueComPtr<ID3D11Buffer>& buffer) {
+                        commandContext->GetD3D11DeviceContext3()->DrawIndexedInstancedIndirect(
+                            buffer.Get(), validatedDraw.indirectOffset);
+                    }));
 
                 break;
             }
@@ -896,21 +899,24 @@ MaybeError CommandBuffer::ExecuteRenderPass(
                 UINT indexBufferBaseOffset = cmd->offset;
                 DXGI_FORMAT indexBufferFormat = DXGIIndexFormat(cmd->format);
 
-                ID3D11Buffer* d3dBuffer;
-                DAWN_TRY_ASSIGN(d3dBuffer, ToGPUUsableBuffer(cmd->buffer.Get())
-                                               ->GetD3D11NonConstantBuffer(commandContext));
-                commandContext->GetD3D11DeviceContext3()->IASetIndexBuffer(
-                    d3dBuffer, indexBufferFormat, indexBufferBaseOffset);
+                DAWN_TRY(ToGPUUsableBuffer(cmd->buffer.Get())
+                             ->UseAsD3D11NonConstantBuffer(
+                                 commandContext, [&](const UniqueComPtr<ID3D11Buffer>& buffer) {
+                                     commandContext->GetD3D11DeviceContext3()->IASetIndexBuffer(
+                                         buffer.Get(), indexBufferFormat, indexBufferBaseOffset);
+                                 }));
 
                 break;
             }
 
             case Command::SetVertexBuffer: {
                 SetVertexBufferCmd* cmd = iter->NextCommand<SetVertexBufferCmd>();
-                ID3D11Buffer* d3dBuffer;
-                DAWN_TRY_ASSIGN(d3dBuffer, ToGPUUsableBuffer(cmd->buffer.Get())
-                                               ->GetD3D11NonConstantBuffer(commandContext));
-                vertexBufferTracker.OnSetVertexBuffer(cmd->slot, d3dBuffer, cmd->offset);
+                DAWN_TRY(ToGPUUsableBuffer(cmd->buffer.Get())
+                             ->UseAsD3D11NonConstantBuffer(
+                                 commandContext, [&](const UniqueComPtr<ID3D11Buffer>& buffer) {
+                                     vertexBufferTracker.OnSetVertexBuffer(cmd->slot, buffer.Get(),
+                                                                           cmd->offset);
+                                 }));
                 break;
             }
 

@@ -849,7 +849,8 @@ uint8_t* Buffer::ScopedMap::GetMappedData() const {
 // GPUUsableBuffer::Storage
 class GPUUsableBuffer::Storage : public RefCounted, NonCopyable {
   public:
-    explicit Storage(ComPtr<ID3D11Buffer> d3d11Buffer) : mD3d11Buffer(std::move(d3d11Buffer)) {
+    explicit Storage(Device* device, ComPtr<ID3D11Buffer> d3d11Buffer)
+        : mD3d11Buffer(device->GetUniqueIdSeeder(), std::move(d3d11Buffer)) {
         D3D11_BUFFER_DESC desc;
         mD3d11Buffer->GetDesc(&desc);
         mD3d11Usage = desc.Usage;
@@ -876,6 +877,7 @@ class GPUUsableBuffer::Storage : public RefCounted, NonCopyable {
     }
 
     ID3D11Buffer* GetD3D11Buffer() { return mD3d11Buffer.Get(); }
+    const UniqueComPtr<ID3D11Buffer>& GetD3D11UniquePtr() const { return mD3d11Buffer; }
 
     uint64_t GetRevision() const { return mRevision; }
     void SetRevision(uint64_t revision) { mRevision = revision; }
@@ -890,7 +892,7 @@ class GPUUsableBuffer::Storage : public RefCounted, NonCopyable {
     bool IsGPUWritable() const { return mD3d11Usage == D3D11_USAGE_DEFAULT; }
 
   private:
-    ComPtr<ID3D11Buffer> mD3d11Buffer;
+    UniqueComPtr<ID3D11Buffer> mD3d11Buffer;
     uint64_t mRevision = 0;
     D3D11_USAGE mD3d11Usage;
     bool mIsConstantBuffer = false;
@@ -1127,7 +1129,7 @@ ResultOrError<GPUUsableBuffer::Storage*> GPUUsableBuffer::GetOrCreateStorage(
         ToBackend(GetDevice())->GetD3D11Device()->CreateBuffer(&bufferDescriptor, nullptr, &buffer),
         "ID3D11Device::CreateBuffer"));
 
-    mStorages[storageType] = AcquireRef(new Storage(std::move(buffer)));
+    mStorages[storageType] = AcquireRef(new Storage(device, std::move(buffer)));
 
     SetStorageLabel(storageType);
 
@@ -1290,12 +1292,12 @@ void GPUUsableBuffer::UnmapInternal(const ScopedCommandRecordingContext* command
     }
 }
 
-ResultOrError<ID3D11Buffer*> GPUUsableBuffer::GetD3D11ConstantBuffer(
+ResultOrError<const UniqueComPtr<ID3D11Buffer>*> GPUUsableBuffer::GetD3D11ConstantBuffer(
     const ScopedCommandRecordingContext* commandContext) {
     auto* storage = mStorages[StorageType::CPUWritableConstantBuffer].Get();
     if (storage && storage->GetRevision() == mLastUpdatedStorage->GetRevision()) {
         // The CPUWritableConstantBuffer is up to date, use it directly.
-        return storage->GetD3D11Buffer();
+        return &storage->GetD3D11UniquePtr();
     }
 
     // In all other cases we are going to use the GPUCopyDstConstantBuffer because, either it is up
@@ -1303,15 +1305,15 @@ ResultOrError<ID3D11Buffer*> GPUUsableBuffer::GetD3D11ConstantBuffer(
     // always more efficient than paths involving a memcpy (or potentially a stall).
     DAWN_TRY_ASSIGN(storage, GetOrCreateStorage(StorageType::GPUCopyDstConstantBuffer));
     DAWN_TRY(SyncStorage(commandContext, storage));
-    return storage->GetD3D11Buffer();
+    return &storage->GetD3D11UniquePtr();
 }
 
-ResultOrError<ID3D11Buffer*> GPUUsableBuffer::GetD3D11NonConstantBuffer(
+ResultOrError<const UniqueComPtr<ID3D11Buffer>*> GPUUsableBuffer::GetD3D11NonConstantBuffer(
     const ScopedCommandRecordingContext* commandContext) {
     auto* storage = mStorages[StorageType::CPUWritableNonConstantBuffer].Get();
     if (storage && storage->GetRevision() == mLastUpdatedStorage->GetRevision()) {
         // The CPUWritableNonConstantBuffer is up to date, use it directly.
-        return storage->GetD3D11Buffer();
+        return &storage->GetD3D11UniquePtr();
     }
 
     // In all other cases we are going to use the GPUWritableNonConstantBuffe because, either it is
@@ -1319,7 +1321,7 @@ ResultOrError<ID3D11Buffer*> GPUUsableBuffer::GetD3D11NonConstantBuffer(
     // GPU is always more efficient than paths involving a memcpy (or potentially a stall).
     DAWN_TRY_ASSIGN(storage, GetOrCreateStorage(StorageType::GPUWritableNonConstantBuffer));
     DAWN_TRY(SyncStorage(commandContext, storage));
-    return storage->GetD3D11Buffer();
+    return &storage->GetD3D11UniquePtr();
 }
 
 ID3D11Buffer* GPUUsableBuffer::GetD3D11ConstantBufferForTesting() {
@@ -1329,12 +1331,12 @@ ID3D11Buffer* GPUUsableBuffer::GetD3D11ConstantBufferForTesting() {
     }
     auto tempCommandContext = ToBackend(GetDevice()->GetQueue())
                                   ->GetScopedPendingCommandContext(QueueBase::SubmitMode::Normal);
-    ID3D11Buffer* buffer;
+    const UniqueComPtr<ID3D11Buffer>* buffer;
     if (GetDevice()->ConsumedError(GetD3D11ConstantBuffer(&tempCommandContext), &buffer)) {
         return nullptr;
     }
 
-    return buffer;
+    return buffer->Get();
 }
 
 ID3D11Buffer* GPUUsableBuffer::GetD3D11NonConstantBufferForTesting() {
@@ -1344,12 +1346,12 @@ ID3D11Buffer* GPUUsableBuffer::GetD3D11NonConstantBufferForTesting() {
     }
     auto tempCommandContext = ToBackend(GetDevice()->GetQueue())
                                   ->GetScopedPendingCommandContext(QueueBase::SubmitMode::Normal);
-    ID3D11Buffer* buffer;
+    const UniqueComPtr<ID3D11Buffer>* buffer;
     if (GetDevice()->ConsumedError(GetD3D11NonConstantBuffer(&tempCommandContext), &buffer)) {
         return nullptr;
     }
 
-    return buffer;
+    return buffer->Get();
 }
 
 ResultOrError<ComPtr<ID3D11ShaderResourceView>>
@@ -1377,7 +1379,7 @@ GPUUsableBuffer::CreateD3D11ShaderResourceViewFromD3DBuffer(ID3D11Buffer* d3d11B
     return std::move(srv);
 }
 
-ResultOrError<ComPtr<ID3D11UnorderedAccessView1>>
+ResultOrError<ComPtr<ID3D11UnorderedAccessView>>
 GPUUsableBuffer::CreateD3D11UnorderedAccessViewFromD3DBuffer(ID3D11Buffer* d3d11Buffer,
                                                              uint64_t offset,
                                                              uint64_t originalSize) {
@@ -1388,69 +1390,72 @@ GPUUsableBuffer::CreateD3D11UnorderedAccessViewFromD3DBuffer(ID3D11Buffer* d3d11
     UINT firstElement = static_cast<UINT>(offset / 4);
     UINT numElements = static_cast<UINT>(size / 4);
 
-    D3D11_UNORDERED_ACCESS_VIEW_DESC1 desc;
+    D3D11_UNORDERED_ACCESS_VIEW_DESC desc;
     desc.Format = DXGI_FORMAT_R32_TYPELESS;
     desc.ViewDimension = D3D11_UAV_DIMENSION_BUFFER;
     desc.Buffer.FirstElement = firstElement;
     desc.Buffer.NumElements = numElements;
     desc.Buffer.Flags = D3D11_BUFFER_UAV_FLAG_RAW;
 
-    ComPtr<ID3D11UnorderedAccessView1> uav;
+    ComPtr<ID3D11UnorderedAccessView> uav;
     DAWN_TRY(CheckHRESULT(ToBackend(GetDevice())
-                              ->GetD3D11Device3()
-                              ->CreateUnorderedAccessView1(d3d11Buffer, &desc, &uav),
+                              ->GetD3D11Device()
+                              ->CreateUnorderedAccessView(d3d11Buffer, &desc, &uav),
                           "UnorderedAccessView creation"));
 
     return std::move(uav);
 }
 
-ResultOrError<ComPtr<ID3D11ShaderResourceView>> GPUUsableBuffer::UseAsSRV(
-    const ScopedCommandRecordingContext* commandContext,
-    uint64_t offset,
-    uint64_t size) {
-    ID3D11Buffer* d3dBuffer;
-
+ResultOrError<std::pair<GPUUsableBuffer::BufferViewKey, UniqueComPtr<ID3D11ShaderResourceView>>>
+GPUUsableBuffer::AcquireSRV(const ScopedCommandRecordingContext* commandContext,
+                            uint64_t offset,
+                            uint64_t size) {
+    const UniqueComPtr<ID3D11Buffer>* d3dBuffer;
     DAWN_TRY_ASSIGN(d3dBuffer, GetD3D11NonConstantBuffer(commandContext));
 
-    auto key = std::make_tuple(d3dBuffer, offset, size);
+    auto key = std::make_tuple(d3dBuffer->GetUniqueId(), offset, size);
     auto ite = mSRVCache.find(key);
     if (ite != mSRVCache.end()) {
-        return ite->second;
+        auto entry = std::move(ite->second);
+        mSRVCache.erase(ite);
+        return std::make_pair(key, std::move(entry));
     }
 
     ComPtr<ID3D11ShaderResourceView> srv;
-    DAWN_TRY_ASSIGN(srv, CreateD3D11ShaderResourceViewFromD3DBuffer(d3dBuffer, offset, size));
+    DAWN_TRY_ASSIGN(srv,
+                    CreateD3D11ShaderResourceViewFromD3DBuffer(d3dBuffer->Get(), offset, size));
 
-    mSRVCache[key] = srv;
-
-    return std::move(srv);
+    return std::make_pair(key, UniqueComPtr<ID3D11ShaderResourceView>(
+                                   ToBackend(GetDevice())->GetUniqueIdSeeder(), std::move(srv)));
 }
 
-ResultOrError<ComPtr<ID3D11UnorderedAccessView>> GPUUsableBuffer::UseAsUAV(
-    const ScopedCommandRecordingContext* commandContext,
-    uint64_t offset,
-    uint64_t size) {
+ResultOrError<std::pair<GPUUsableBuffer::BufferViewKey, UniqueComPtr<ID3D11UnorderedAccessView>>>
+GPUUsableBuffer::AcquireUAV(const ScopedCommandRecordingContext* commandContext,
+                            uint64_t offset,
+                            uint64_t size) {
     Storage* storage = nullptr;
     DAWN_TRY_ASSIGN(storage, GetOrCreateStorage(StorageType::GPUWritableNonConstantBuffer));
     DAWN_TRY(SyncStorage(commandContext, storage));
 
-    ComPtr<ID3D11UnorderedAccessView1> uav;
-    {
-        auto key = std::make_tuple(storage->GetD3D11Buffer(), offset, size);
-        auto ite = mUAVCache.find(key);
-        if (ite != mUAVCache.end()) {
-            uav = ite->second;
-        } else {
-            DAWN_TRY_ASSIGN(uav, CreateD3D11UnorderedAccessViewFromD3DBuffer(
-                                     storage->GetD3D11Buffer(), offset, size));
-            mUAVCache[key] = uav;
-        }
+    auto key = std::make_tuple(storage->GetD3D11UniquePtr().GetUniqueId(), offset, size);
+
+    UniqueComPtr<ID3D11UnorderedAccessView> entry;
+    auto ite = mUAVCache.find(key);
+    if (ite != mUAVCache.end()) {
+        entry = std::move(ite->second);
+        mUAVCache.erase(ite);
+    } else {
+        ComPtr<ID3D11UnorderedAccessView> uav;
+        DAWN_TRY_ASSIGN(uav, CreateD3D11UnorderedAccessViewFromD3DBuffer(storage->GetD3D11Buffer(),
+                                                                         offset, size));
+        entry = UniqueComPtr<ID3D11UnorderedAccessView>(ToBackend(GetDevice())->GetUniqueIdSeeder(),
+                                                        std::move(uav));
     }
 
     // Since UAV will modify the storage's content, increment its revision.
     IncrStorageRevAndMakeLatest(commandContext, storage);
 
-    return ComPtr<ID3D11UnorderedAccessView>(std::move(uav));
+    return std::make_pair(key, std::move(entry));
 }
 
 MaybeError GPUUsableBuffer::UpdateD3D11ConstantBuffer(

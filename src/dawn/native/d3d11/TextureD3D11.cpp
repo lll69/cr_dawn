@@ -1158,20 +1158,11 @@ ResultOrError<ComPtr<ID3D11ShaderResourceView>> Texture::GetStencilSRV(
     const TextureView* view) {
     DAWN_TRY(UpdateStencilCopyForView(commandContext, view));
 
-    Ref<TextureViewBase> textureView;
-    TextureViewDescriptor viewDesc = {};
-    viewDesc.label = "InterimStencilTextureView";
-    viewDesc.format = wgpu::TextureFormat::R8Uint;
-    viewDesc.dimension = view->GetDimension();
-    viewDesc.baseArrayLayer = view->GetBaseArrayLayer();
-    viewDesc.arrayLayerCount = view->GetLayerCount();
-    viewDesc.baseMipLevel = view->GetBaseMipLevel();
-    viewDesc.mipLevelCount = view->GetLevelCount();
-    DAWN_TRY_ASSIGN(textureView, mTextureForStencilSampling->CreateView(&viewDesc));
-
     ComPtr<ID3D11ShaderResourceView> srv;
-    DAWN_TRY_ASSIGN(srv,
-                    ToBackend(textureView)->GetOrCreateD3D11ShaderResourceView(commandContext));
+    DAWN_TRY_ASSIGN(srv, mTextureForStencilSampling->CreateD3D11ShaderResourceView(
+                             view->GetDimension(), wgpu::TextureFormat::R8Uint, Aspect::Color,
+                             view->GetBaseMipLevel(), view->GetLevelCount(),
+                             view->GetBaseArrayLayer(), view->GetLayerCount()));
     return srv;
 }
 
@@ -1267,35 +1258,38 @@ TextureView::~TextureView() = default;
 
 void TextureView::DestroyImpl(DestroyReason reason) {
     TextureViewBase::DestroyImpl(reason);
-    mD3d11SharedResourceView = nullptr;
+    mD3d11SharedResourceView = UniqueComPtr<ID3D11ShaderResourceView>();
     mD3d11RenderTargetViews.clear();
     mD3d11DepthStencilView = nullptr;
-    mD3d11UnorderedAccessView = nullptr;
+    mD3d11UnorderedAccessView = UniqueComPtr<ID3D11UnorderedAccessView>();
 }
 
-ResultOrError<ID3D11ShaderResourceView*> TextureView::GetOrCreateD3D11ShaderResourceView(
+ResultOrError<const UniqueComPtr<ID3D11ShaderResourceView>*>
+TextureView::GetOrCreateD3D11ShaderResourceView(
     const ScopedCommandRecordingContext* commandContext) {
     if (mD3d11SharedResourceView) {
         if (GetAspects() == Aspect::Stencil) [[unlikely]] {
             // Refresh the stencil copy to ensure it contains the latest stencil data.
             DAWN_TRY(ToBackend(GetTexture())->UpdateStencilCopyForView(commandContext, this));
         }
-        return mD3d11SharedResourceView.Get();
+        return &mD3d11SharedResourceView;
     }
 
+    ComPtr<ID3D11ShaderResourceView> srv;
     if (GetAspects() == Aspect::Stencil) [[unlikely]] {
         // For sampling from stencil, we have to use an internal mirror 'R8Uint' texture.
-        DAWN_TRY_ASSIGN(mD3d11SharedResourceView,
-                        ToBackend(GetTexture())->GetStencilSRV(commandContext, this));
+        DAWN_TRY_ASSIGN(srv, ToBackend(GetTexture())->GetStencilSRV(commandContext, this));
     } else {
-        DAWN_TRY_ASSIGN(mD3d11SharedResourceView,
+        DAWN_TRY_ASSIGN(srv,
                         ToBackend(GetTexture())
                             ->CreateD3D11ShaderResourceView(
                                 GetDimension(), GetFormat().format, GetAspects(), GetBaseMipLevel(),
                                 GetLevelCount(), GetBaseArrayLayer(), GetLayerCount()));
     }
+    mD3d11SharedResourceView = UniqueComPtr<ID3D11ShaderResourceView>(
+        ToBackend(GetDevice())->GetUniqueIdSeeder(), std::move(srv));
 
-    return mD3d11SharedResourceView.Get();
+    return &mD3d11SharedResourceView;
 }
 
 ResultOrError<ID3D11RenderTargetView*> TextureView::GetOrCreateD3D11RenderTargetView(
@@ -1341,9 +1335,10 @@ ResultOrError<ID3D11DepthStencilView*> TextureView::GetOrCreateD3D11DepthStencil
     return mD3d11DepthStencilView.Get();
 }
 
-ResultOrError<ID3D11UnorderedAccessView*> TextureView::GetOrCreateD3D11UnorderedAccessView() {
+ResultOrError<const UniqueComPtr<ID3D11UnorderedAccessView>*>
+TextureView::GetOrCreateD3D11UnorderedAccessView() {
     if (mD3d11UnorderedAccessView) {
-        return mD3d11UnorderedAccessView.Get();
+        return &mD3d11UnorderedAccessView;
     }
 
     D3D11_UNORDERED_ACCESS_VIEW_DESC uavDesc;
@@ -1380,17 +1375,19 @@ ResultOrError<ID3D11UnorderedAccessView*> TextureView::GetOrCreateD3D11Unordered
             DAWN_UNREACHABLE();
     }
 
-    DAWN_TRY(
-        CheckHRESULT(ToBackend(GetDevice())
-                         ->GetD3D11Device()
-                         ->CreateUnorderedAccessView(ToBackend(GetTexture())->GetD3D11Resource(),
-                                                     &uavDesc, &mD3d11UnorderedAccessView),
-                     "CreateUnorderedAccessView"));
+    ComPtr<ID3D11UnorderedAccessView> uav;
+    DAWN_TRY(CheckHRESULT(ToBackend(GetDevice())
+                              ->GetD3D11Device()
+                              ->CreateUnorderedAccessView(
+                                  ToBackend(GetTexture())->GetD3D11Resource(), &uavDesc, &uav),
+                          "CreateUnorderedAccessView"));
 
-    SetDebugName(ToBackend(GetDevice()), mD3d11UnorderedAccessView.Get(), "Dawn_TextureView",
-                 GetLabel());
+    SetDebugName(ToBackend(GetDevice()), uav.Get(), "Dawn_TextureView", GetLabel());
 
-    return mD3d11UnorderedAccessView.Get();
+    mD3d11UnorderedAccessView = UniqueComPtr<ID3D11UnorderedAccessView>(
+        ToBackend(GetDevice())->GetUniqueIdSeeder(), std::move(uav));
+
+    return &mD3d11UnorderedAccessView;
 }
 
 }  // namespace dawn::native::d3d11
