@@ -283,14 +283,16 @@ MaybeError ScopedSwapStateCommandRecordingContext::SetInternalUniformBuffer(
 
     // Always bind the uniform buffer to the reserved slot for all pipelines.
     // This buffer will be updated with the correct values before each draw or dispatch call.
-    ID3D11Buffer* bufferPtr;
-    DAWN_TRY_ASSIGN(bufferPtr, Get()->mUniformBuffer->GetD3D11ConstantBuffer(nullptr));
-    Get()->mD3D11DeviceContext3->VSSetConstantBuffers(PipelineLayout::kReservedConstantBufferSlot,
-                                                      1, &bufferPtr);
-    Get()->mD3D11DeviceContext3->CSSetConstantBuffers(PipelineLayout::kReservedConstantBufferSlot,
-                                                      1, &bufferPtr);
-    Get()->mD3D11DeviceContext3->PSSetConstantBuffers(PipelineLayout::kReservedConstantBufferSlot,
-                                                      1, &bufferPtr);
+    DAWN_TRY(Get()->mUniformBuffer->UseAsD3D11ConstantBuffer(
+        nullptr, [&](const UniqueComPtr<ID3D11Buffer>& buffer) {
+            ID3D11Buffer* bufferPtr = buffer.Get();
+            Get()->mD3D11DeviceContext3->VSSetConstantBuffers(
+                PipelineLayout::kReservedConstantBufferSlot, 1, &bufferPtr);
+            Get()->mD3D11DeviceContext3->CSSetConstantBuffers(
+                PipelineLayout::kReservedConstantBufferSlot, 1, &bufferPtr);
+            Get()->mD3D11DeviceContext3->PSSetConstantBuffers(
+                PipelineLayout::kReservedConstantBufferSlot, 1, &bufferPtr);
+        }));
 
     return {};
 }

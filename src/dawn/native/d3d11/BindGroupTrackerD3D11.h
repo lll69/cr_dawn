@@ -32,8 +32,10 @@
 
 #include "absl/container/inlined_vector.h"
 #include "partition_alloc/pointers/raw_ptr.h"
+#include "src/dawn/common/UniqueId.h"
 #include "src/dawn/native/BindGroupTracker.h"
 #include "src/dawn/native/d3d/d3d_platform.h"
+#include "src/dawn/native/d3d11/UniqueComPtrD3D11.h"
 
 namespace dawn::native::d3d11 {
 
@@ -45,6 +47,9 @@ class ScopedSwapStateCommandRecordingContext;
 // - RTVs from the first register (r0)
 // - UAVs in bind groups
 // - Pixel Local Storage UAVs
+//
+// Slot caches below store UniqueIdType, not pointers/ComPtrs: IDs are monotonic and never
+// reused, so a stale entry can only cause a redundant rebind, never a dangling access.
 class BindGroupTracker : public BindGroupTrackerBase</*CanInheritBindGroups=*/true> {
   public:
     explicit BindGroupTracker(const ScopedSwapStateCommandRecordingContext* commandContext);
@@ -62,17 +67,17 @@ class BindGroupTracker : public BindGroupTrackerBase</*CanInheritBindGroups=*/tr
 
     template <SingleShaderStage Stage>
     void SetConstantBuffer(uint32_t idx,
-                           ID3D11Buffer* d3d11Buffer,
+                           const UniqueComPtr<ID3D11Buffer>& d3d11Buffer,
                            uint32_t firstConstant,
                            uint32_t numConstants);
 
     template <SingleShaderStage Stage>
-    void SetShaderResource(uint32_t idx, ID3D11ShaderResourceView* srv);
+    void SetShaderResource(uint32_t idx, const UniqueComPtr<ID3D11ShaderResourceView>& srv);
 
     template <SingleShaderStage Stage>
-    void SetSampler(uint32_t idx, ID3D11SamplerState* sampler);
+    void SetSampler(uint32_t idx, const UniqueComPtr<ID3D11SamplerState>& sampler);
 
-    void CSSetUnorderedAccessView(uint32_t idx, ID3D11UnorderedAccessView* uav);
+    void CSSetUnorderedAccessView(uint32_t idx, const UniqueComPtr<ID3D11UnorderedAccessView>& uav);
 
     void OMSetUnorderedAccessViews(uint32_t idx,
                                    uint32_t count,
@@ -87,39 +92,21 @@ class BindGroupTracker : public BindGroupTrackerBase</*CanInheritBindGroups=*/tr
     template <SingleShaderStage Stage>
     void UnbindUnorderedAccessViews();
 
-    template <typename T>
-    ResultOrError<ComPtr<T>> GetBufferD3DView(
-        BindGroupBase* group,
-        BindingIndex bindingIndex,
-        const BufferBindingInfo& layout,
-        const ityp::span<BindingIndex, uint32_t>& dynamicOffsets);
-
-    template <typename T>
-    ResultOrError<ComPtr<T>> GetTextureD3DView(BindGroupBase* group, BindingIndex bindingIndex);
+    const ScopedSwapStateCommandRecordingContext* GetCommandContext() const {
+        return mCommandContext;
+    }
 
   private:
     struct ConstantBufferBinding {
         bool operator==(const ConstantBufferBinding& rhs) const = default;
 
-        ComPtr<ID3D11Buffer> buffer;
+        UniqueIdType bufferId{};
         UINT firstConstant = 0;
         UINT numConstants = 0;
     };
 
-    ResultOrError<ConstantBufferBinding> GetConstantBufferBinding(
-        BindGroupBase* group,
-        BindingIndex bindingIndex,
-        const BufferBindingInfo& layout,
-        const ityp::span<BindingIndex, uint32_t>& dynamicOffsets);
-
-    ResultOrError<ComPtr<ID3D11ShaderResourceView>> GetTextureShaderResourceView(
-        BindGroupBase* group,
-        BindingIndex bindingIndex);
-    ResultOrError<ComPtr<ID3D11UnorderedAccessView>> GetTextureUnorderedAccessView(
-        BindGroupBase* group,
-        BindingIndex bindingIndex);
-
-    ID3D11SamplerState* GetSamplerState(BindGroupBase* group, BindingIndex bindingIndex);
+    const UniqueComPtr<ID3D11SamplerState>& GetSamplerState(BindGroupBase* group,
+                                                            BindingIndex bindingIndex);
 
     raw_ptr<const ScopedSwapStateCommandRecordingContext> mCommandContext;
 
@@ -127,8 +114,10 @@ class BindGroupTracker : public BindGroupTrackerBase</*CanInheritBindGroups=*/tr
     template <typename T, uint32_t InitialCapacity>
     class BindingSlot {
       public:
+        // Calls bindFunc() and records `binding` as the slot's new value, unless `binding` already
+        // matches the slot's current value (in which case bindFunc() is not called).
         template <typename Fn>
-        void Bind(uint32_t idx, T binding, Fn&& bindFunc);
+        void BindIfChanged(uint32_t idx, T binding, Fn&& bindFunc);
 
         uint32_t MaxBoundSlots() const { return static_cast<uint32_t>(mBoundSlots.size()); }
 
@@ -138,12 +127,12 @@ class BindGroupTracker : public BindGroupTrackerBase</*CanInheritBindGroups=*/tr
 
     PerStage<BindingSlot<ConstantBufferBinding, 4>> mConstantBufferSlots;
 
-    PerStage<BindingSlot<ComPtr<ID3D11ShaderResourceView>, 4>> mSRVSlots;
+    PerStage<BindingSlot<UniqueIdType, 4>> mSRVSlots;
 
-    PerStage<BindingSlot<ComPtr<ID3D11SamplerState>, 4>> mSamplerSlots;
+    PerStage<BindingSlot<UniqueIdType, 4>> mSamplerSlots;
 
     // We only track individual UAV slot in CS because UAV slots in PS must be bound all as one.
-    BindingSlot<ComPtr<ID3D11UnorderedAccessView>, 4> mCSUAVSlots;
+    BindingSlot<UniqueIdType, 4> mCSUAVSlots;
 
     PerStage<uint32_t> mMinUAVSlots = PerStage<uint32_t>(D3D11_1_UAV_SLOT_COUNT);
     uint32_t mPSMaxUAVSlot = 0;

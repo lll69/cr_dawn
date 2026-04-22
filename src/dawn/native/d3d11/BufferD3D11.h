@@ -41,6 +41,7 @@
 #include "src/dawn/native/d3d/d3d_platform.h"
 #include "src/dawn/native/d3d11/Forward.h"
 #include "src/dawn/native/d3d11/QueueD3D11.h"
+#include "src/dawn/native/d3d11/UniqueComPtrD3D11.h"
 #include "src/utils/heap_array.h"
 
 namespace dawn::native::d3d11 {
@@ -226,18 +227,51 @@ class GPUUsableBuffer final : public Buffer {
     GPUUsableBuffer(DeviceBase* device, const UnpackedPtr<BufferDescriptor>& descriptor);
     ~GPUUsableBuffer() override;
 
-    ResultOrError<ID3D11Buffer*> GetD3D11ConstantBuffer(
-        const ScopedCommandRecordingContext* commandContext);
-    ResultOrError<ID3D11Buffer*> GetD3D11NonConstantBuffer(
-        const ScopedCommandRecordingContext* commandContext);
+    // The UniqueComPtr passed to `use` is only valid for the duration of the callback.
+    template <typename Fn>
+    MaybeError UseAsD3D11ConstantBuffer(const ScopedCommandRecordingContext* commandContext,
+                                        Fn&& use) {
+        const UniqueComPtr<ID3D11Buffer>* buffer;
+        DAWN_TRY_ASSIGN(buffer, GetD3D11ConstantBuffer(commandContext));
+        use(*buffer);
+        return {};
+    }
+    template <typename Fn>
+    MaybeError UseAsD3D11NonConstantBuffer(const ScopedCommandRecordingContext* commandContext,
+                                           Fn&& use) {
+        const UniqueComPtr<ID3D11Buffer>* buffer;
+        DAWN_TRY_ASSIGN(buffer, GetD3D11NonConstantBuffer(commandContext));
+        use(*buffer);
+        return {};
+    }
 
     ID3D11Buffer* GetD3D11ConstantBufferForTesting();
     ID3D11Buffer* GetD3D11NonConstantBufferForTesting();
 
-    ResultOrError<ComPtr<ID3D11ShaderResourceView>>
-    UseAsSRV(const ScopedCommandRecordingContext* commandContext, uint64_t offset, uint64_t size);
-    ResultOrError<ComPtr<ID3D11UnorderedAccessView>>
-    UseAsUAV(const ScopedCommandRecordingContext* commandContext, uint64_t offset, uint64_t size);
+    // AcquireSRV/AcquireUAV remove the cached entry (moving it out) so that `use` never observes
+    // a reference into mSRVCache/mUAVCache; the entry is inserted back afterwards.
+    template <typename Fn>
+    MaybeError UseAsSRV(const ScopedCommandRecordingContext* commandContext,
+                        uint64_t offset,
+                        uint64_t size,
+                        Fn&& use) {
+        std::pair<BufferViewKey, UniqueComPtr<ID3D11ShaderResourceView>> entry;
+        DAWN_TRY_ASSIGN(entry, AcquireSRV(commandContext, offset, size));
+        use(entry.second);
+        mSRVCache.insert_or_assign(entry.first, std::move(entry.second));
+        return {};
+    }
+    template <typename Fn>
+    MaybeError UseAsUAV(const ScopedCommandRecordingContext* commandContext,
+                        uint64_t offset,
+                        uint64_t size,
+                        Fn&& use) {
+        std::pair<BufferViewKey, UniqueComPtr<ID3D11UnorderedAccessView>> entry;
+        DAWN_TRY_ASSIGN(entry, AcquireUAV(commandContext, offset, size));
+        use(entry.second);
+        mUAVCache.insert_or_assign(entry.first, std::move(entry.second));
+        return {};
+    }
 
     MaybeError PredicatedClear(const ScopedSwapStateCommandRecordingContext* commandContext,
                                ID3D11Predicate* predicate,
@@ -280,11 +314,16 @@ class GPUUsableBuffer final : public Buffer {
 
     ComPtr<ID3D11Buffer> GetD3D11MappedBuffer() override;
 
+    ResultOrError<const UniqueComPtr<ID3D11Buffer>*> GetD3D11ConstantBuffer(
+        const ScopedCommandRecordingContext* commandContext);
+    ResultOrError<const UniqueComPtr<ID3D11Buffer>*> GetD3D11NonConstantBuffer(
+        const ScopedCommandRecordingContext* commandContext);
+
     ResultOrError<ComPtr<ID3D11ShaderResourceView>> CreateD3D11ShaderResourceViewFromD3DBuffer(
         ID3D11Buffer* d3d11Buffer,
         uint64_t offset,
         uint64_t size);
-    ResultOrError<ComPtr<ID3D11UnorderedAccessView1>> CreateD3D11UnorderedAccessViewFromD3DBuffer(
+    ResultOrError<ComPtr<ID3D11UnorderedAccessView>> CreateD3D11UnorderedAccessViewFromD3DBuffer(
         ID3D11Buffer* d3d11Buffer,
         uint64_t offset,
         uint64_t size);
@@ -362,9 +401,14 @@ class GPUUsableBuffer final : public Buffer {
     raw_ptr<Storage> mMappableStorage;
 
     // TODO(dawn:381045722): Use LRU to limit number of cached entries.
-    using BufferViewKey = std::tuple<ID3D11Buffer*, uint64_t, uint64_t>;
-    absl::flat_hash_map<BufferViewKey, ComPtr<ID3D11ShaderResourceView>> mSRVCache;
-    absl::flat_hash_map<BufferViewKey, ComPtr<ID3D11UnorderedAccessView1>> mUAVCache;
+    using BufferViewKey = std::tuple<UniqueIdType, uint64_t, uint64_t>;
+    absl::flat_hash_map<BufferViewKey, UniqueComPtr<ID3D11ShaderResourceView>> mSRVCache;
+    absl::flat_hash_map<BufferViewKey, UniqueComPtr<ID3D11UnorderedAccessView>> mUAVCache;
+
+    ResultOrError<std::pair<BufferViewKey, UniqueComPtr<ID3D11ShaderResourceView>>>
+    AcquireSRV(const ScopedCommandRecordingContext* commandContext, uint64_t offset, uint64_t size);
+    ResultOrError<std::pair<BufferViewKey, UniqueComPtr<ID3D11UnorderedAccessView>>>
+    AcquireUAV(const ScopedCommandRecordingContext* commandContext, uint64_t offset, uint64_t size);
 
     D3D11_MAP mD3DMapTypeUsed = D3D11_MAP_WRITE;
 };

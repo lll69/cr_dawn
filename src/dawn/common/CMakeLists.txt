@@ -86,6 +86,7 @@ set(private_headers
     "ThreadLocal.h"
     "Time.h"
     "TypeTraits.h"
+    "UniqueId.h"
     "vulkan_platform.h"
     "WeakRef.h"
     "WeakRefSupport.h"

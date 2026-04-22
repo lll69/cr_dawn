@@ -30,6 +30,7 @@
 
 #include "src/dawn/native/Sampler.h"
 #include "src/dawn/native/d3d/d3d_platform.h"
+#include "src/dawn/native/d3d11/UniqueComPtrD3D11.h"
 
 namespace dawn::native::d3d11 {
 
@@ -39,7 +40,7 @@ class Sampler final : public SamplerBase {
   public:
     static ResultOrError<Ref<Sampler>> Create(Device* device, const SamplerDescriptor* descriptor);
 
-    ID3D11SamplerState* GetD3D11SamplerState() const;
+    const UniqueComPtr<ID3D11SamplerState>& GetD3D11SamplerState() const;
 
     void SetLabelImpl() override;
 
@@ -49,7 +50,7 @@ class Sampler final : public SamplerBase {
     ~Sampler() override = default;
     MaybeError Initialize(const SamplerDescriptor* descriptor);
 
-    ComPtr<ID3D11SamplerState> mD3d11SamplerState;
+    UniqueComPtr<ID3D11SamplerState> mD3d11SamplerState;
 };
 
 }  // namespace dawn::native::d3d11
