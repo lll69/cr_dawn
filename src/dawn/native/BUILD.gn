@@ -597,6 +597,7 @@ source_set("sources") {
       "d3d11/SwapChainD3D11.h",
       "d3d11/TextureD3D11.cpp",
       "d3d11/TextureD3D11.h",
+      "d3d11/UniqueComPtrD3D11.h",
       "d3d11/UtilsD3D11.cpp",
       "d3d11/UtilsD3D11.h",
     ]

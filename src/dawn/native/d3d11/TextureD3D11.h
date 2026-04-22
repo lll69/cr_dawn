@@ -38,6 +38,7 @@
 #include "src/dawn/native/PassResourceUsage.h"
 #include "src/dawn/native/Texture.h"
 #include "src/dawn/native/d3d/d3d_platform.h"
+#include "src/dawn/native/d3d11/UniqueComPtrD3D11.h"
 
 namespace dawn::native {
 struct CopyTextureToTextureCmd;
@@ -209,13 +210,26 @@ class TextureView final : public TextureViewBase {
     static Ref<TextureView> Create(TextureBase* texture,
                                    const UnpackedPtr<TextureViewDescriptor>& descriptor);
 
-    ResultOrError<ID3D11ShaderResourceView*> GetOrCreateD3D11ShaderResourceView(
-        const ScopedCommandRecordingContext* commandContext);
+    // The UniqueComPtr passed to `use` is only valid for the duration of the callback.
+    template <typename Fn>
+    MaybeError UseAsSRV(const ScopedCommandRecordingContext* commandContext, Fn&& use) {
+        const UniqueComPtr<ID3D11ShaderResourceView>* srv;
+        DAWN_TRY_ASSIGN(srv, GetOrCreateD3D11ShaderResourceView(commandContext));
+        use(*srv);
+        return {};
+    }
+    template <typename Fn>
+    MaybeError UseAsUAV(Fn&& use) {
+        const UniqueComPtr<ID3D11UnorderedAccessView>* uav;
+        DAWN_TRY_ASSIGN(uav, GetOrCreateD3D11UnorderedAccessView());
+        use(*uav);
+        return {};
+    }
+
     ResultOrError<ID3D11RenderTargetView*> GetOrCreateD3D11RenderTargetView(
         uint32_t depthSlice = 0u);
     ResultOrError<ID3D11DepthStencilView*> GetOrCreateD3D11DepthStencilView(bool depthReadOnly,
                                                                             bool stencilReadOnly);
-    ResultOrError<ID3D11UnorderedAccessView*> GetOrCreateD3D11UnorderedAccessView();
 
   private:
     using TextureViewBase::TextureViewBase;
@@ -223,7 +237,12 @@ class TextureView final : public TextureViewBase {
     ~TextureView() override;
     void DestroyImpl(DestroyReason reason) override;
 
-    ComPtr<ID3D11ShaderResourceView> mD3d11SharedResourceView;
+    ResultOrError<const UniqueComPtr<ID3D11ShaderResourceView>*> GetOrCreateD3D11ShaderResourceView(
+        const ScopedCommandRecordingContext* commandContext);
+    ResultOrError<const UniqueComPtr<ID3D11UnorderedAccessView>*>
+    GetOrCreateD3D11UnorderedAccessView();
+
+    UniqueComPtr<ID3D11ShaderResourceView> mD3d11SharedResourceView;
 
     std::vector<ComPtr<ID3D11RenderTargetView>> mD3d11RenderTargetViews;
 
@@ -231,7 +250,7 @@ class TextureView final : public TextureViewBase {
     bool mD3d11DepthStencilViewStencilReadOnly = false;
     ComPtr<ID3D11DepthStencilView> mD3d11DepthStencilView;
 
-    ComPtr<ID3D11UnorderedAccessView> mD3d11UnorderedAccessView;
+    UniqueComPtr<ID3D11UnorderedAccessView> mD3d11UnorderedAccessView;
 };
 
 }  // namespace dawn::native::d3d11
