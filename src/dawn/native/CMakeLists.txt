@@ -394,6 +394,7 @@ if (DAWN_ENABLE_D3D11)
         "d3d11/SharedTextureMemoryD3D11.h"
         "d3d11/SwapChainD3D11.h"
         "d3d11/TextureD3D11.h"
+        "d3d11/UniqueComPtrD3D11.h"
         "d3d11/UtilsD3D11.h"
     )
     list(APPEND sources
