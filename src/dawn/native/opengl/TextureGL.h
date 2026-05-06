@@ -43,6 +43,11 @@ enum class OwnsHandle : uint8_t {
     No,
 };
 
+enum class MSAAResolve : uint8_t {
+    Explicit,
+    Implicit,
+};
+
 class Texture final : public TextureBase {
   public:
     static ResultOrError<Ref<Texture>> Create(Device* device,
@@ -66,6 +71,7 @@ class Texture final : public TextureBase {
 
     MaybeError SynchronizeTextureBeforeUse();
     bool IsRenderbuffer() const;
+    MSAAResolve GetMSAAResolve() const;
 
   private:
     ~Texture() override;
@@ -78,6 +84,7 @@ class Texture final : public TextureBase {
     GLuint mTextureHandle;
     GLuint mRenderbufferHandle;
     OwnsHandle mOwnsHandle = OwnsHandle::No;
+    MSAAResolve mMSAAResolve = MSAAResolve::Explicit;
     GLenum mTarget;
 };
 
@@ -93,7 +100,8 @@ class TextureView final : public TextureViewBase {
     MaybeError BindToFramebuffer(const OpenGLFunctions& gl,
                                  GLenum target,
                                  GLenum attachment,
-                                 GLuint depthLayer = 0);
+                                 GLuint depthLayer = 0,
+                                 std::optional<uint32_t> passSampleCount = std::nullopt);
 
   private:
     TextureView(TextureBase* texture, const UnpackedPtr<TextureViewDescriptor>& descriptor);
