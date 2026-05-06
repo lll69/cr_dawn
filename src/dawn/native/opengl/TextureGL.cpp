@@ -263,6 +263,10 @@ ResultOrError<Ref<Texture>> Texture::Create(Device* device,
     Ref<Texture> texture = AcquireRef(new Texture(device, descriptor, 0, OwnsHandle::Yes));
 
     if (texture->IsRenderbuffer()) {
+        if (texture->GetSampleCount() > 1 &&
+            device->HasFeature(Feature::MSAARenderToSingleSampled)) {
+            texture->mMSAAResolve = MSAAResolve::Implicit;
+        }
         DAWN_TRY(device->EnqueueGL([texture](const OpenGLFunctions& gl) -> MaybeError {
             DAWN_GL_TRY(gl, GenRenderbuffers(1, &texture->mRenderbufferHandle));
 
@@ -272,9 +276,19 @@ ResultOrError<Ref<Texture>> Texture::Create(Device* device,
             auto width = texture->GetBaseSize().width;
             auto height = texture->GetBaseSize().height;
             if (texture->GetSampleCount() > 1) {
-                DAWN_GL_TRY(
-                    gl, RenderbufferStorageMultisample(GL_RENDERBUFFER, texture->GetSampleCount(),
-                                                       glFormat.internalFormat, width, height));
+                // GL_EXT_multisampled_render_to_texture requires that depth/stencil renderbuffers
+                // are allocated with the EXT flavour of this function. The non-EXT version of the
+                // function creates depth/stencil textures that can only be used with regular
+                // (ES 3.0-style) multisampling.
+                if (texture->GetMSAAResolve() == MSAAResolve::Implicit) {
+                    DAWN_GL_TRY(gl, RenderbufferStorageMultisampleEXT(
+                                        GL_RENDERBUFFER, texture->GetSampleCount(),
+                                        glFormat.internalFormat, width, height));
+                } else {
+                    DAWN_GL_TRY(gl, RenderbufferStorageMultisample(
+                                        GL_RENDERBUFFER, texture->GetSampleCount(),
+                                        glFormat.internalFormat, width, height));
+                }
             } else {
                 DAWN_GL_TRY(gl, RenderbufferStorage(GL_RENDERBUFFER, glFormat.internalFormat, width,
                                                     height));
@@ -342,6 +356,10 @@ Texture::~Texture() {}
 bool Texture::IsRenderbuffer() const {
     return ((GetUsage() & wgpu::TextureUsage::TransientAttachment) != 0) &&
            GetFormat().HasDepthOrStencil();
+}
+
+MSAAResolve Texture::GetMSAAResolve() const {
+    return mMSAAResolve;
 }
 
 void Texture::DestroyImpl(DestroyReason reason) {
@@ -755,15 +773,22 @@ GLenum TextureView::GetGLTarget() const {
 MaybeError TextureView::BindToFramebuffer(const OpenGLFunctions& gl,
                                           GLenum target,
                                           GLenum attachment,
-                                          GLuint depthSlice) {
+                                          GLuint depthSlice,
+                                          std::optional<uint32_t> passSampleCount) {
     DAWN_ASSERT(depthSlice <
                 static_cast<GLuint>(GetSingleSubresourceVirtualSize().depthOrArrayLayers));
 
-    if (ToBackend(GetTexture())->IsRenderbuffer()) {
+    auto texture = ToBackend(GetTexture());
+    if (texture->IsRenderbuffer()) {
         DAWN_ASSERT(GetDimension() == wgpu::TextureViewDimension::e2D);
         DAWN_ASSERT(GetBaseMipLevel() == 0 && GetLevelCount() == 1);
         DAWN_ASSERT(GetBaseArrayLayer() == 0 && GetLayerCount() == 1);
 
+        if (passSampleCount.has_value() && passSampleCount.value() > 1) {
+            DAWN_CHECK(texture->GetMSAAResolve() == MSAAResolve::Implicit);
+        } else {
+            DAWN_CHECK(texture->GetMSAAResolve() == MSAAResolve::Explicit);
+        }
         GLuint handle = ToBackend(GetTexture())->GetRenderbufferHandle();
         DAWN_GL_TRY(gl, FramebufferRenderbuffer(target, attachment, GL_RENDERBUFFER, handle));
         return {};
@@ -796,6 +821,13 @@ MaybeError TextureView::BindToFramebuffer(const OpenGLFunctions& gl,
     }
 
     DAWN_ASSERT(textureHandle != 0);
+
+    if (passSampleCount.has_value() && passSampleCount.value() != GetTexture()->GetSampleCount()) {
+        DAWN_GL_TRY(gl,
+                    FramebufferTexture2DMultisampleEXT(target, attachment, textarget, textureHandle,
+                                                       mipLevel, *passSampleCount));
+        return {};
+    }
 
     return FramebufferTextureHelper(gl, textarget, target, attachment, textureHandle, mipLevel,
                                     arrayLayer);
