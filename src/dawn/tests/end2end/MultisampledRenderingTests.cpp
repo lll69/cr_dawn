@@ -68,7 +68,9 @@ class MultisampledRenderingTest : public DawnTest {
         mResolveTexture = CreateTextureForRenderAttachment(kColorFormat, 1);
         mResolveView = mResolveTexture.CreateView();
 
-        mDepthStencilTexture = CreateTextureForRenderAttachment(kDepthStencilFormat, kSampleCount);
+        mDepthStencilTexture = CreateTextureForRenderAttachment(
+            kDepthStencilFormat, kSampleCount, /*mipLevelCount=*/1, /*arrayLayerCount=*/1,
+            mDepthStencilTextureIsTransient);
         mDepthStencilView = mDepthStencilTexture.CreateView();
     }
 
@@ -295,6 +297,7 @@ class MultisampledRenderingTest : public DawnTest {
     constexpr static wgpu::Color kGreen = {0.0f, 0.8f, 0.0f, 0.8f};
     constexpr static wgpu::Color kRed = {0.8f, 0.0f, 0.0f, 0.8f};
 
+    bool mDepthStencilTextureIsTransient = false;
     wgpu::Texture mMultisampledColorTexture;
     wgpu::TextureView mMultisampledColorView;
     wgpu::Texture mResolveTexture;
@@ -1580,6 +1583,7 @@ TEST_P(MultisampledRenderingWithTransientAttachmentTest,
 
 class MultisampledRenderToSingleSampledTest : public MultisampledRenderingTest {
     void SetUp() override {
+        mDepthStencilTextureIsTransient = true;
         MultisampledRenderingTest::SetUp();
 
         // TODO(crbug.com/522872465): Produces incorrect result on Pixel 10.
@@ -1698,7 +1702,7 @@ TEST_P(MultisampledRenderToSingleSampledTest, ClearThenLoadThenDraw) {
                       /* tolerance */ utils::RGBA8(1, 1, 1, 1));
 }
 
-// Test multisampled rendering with depth test works correctly.
+// Test that multisampled rendering with transient depth/stencil texture works correctly.
 TEST_P(MultisampledRenderToSingleSampledTest, DrawWithDepthTest) {
     auto singleSampledTexture =
         CreateTextureForRenderAttachment(kColorFormat, 1, 1, 1, /*transientAttachment=*/false);
@@ -1713,33 +1717,46 @@ TEST_P(MultisampledRenderToSingleSampledTest, DrawWithDepthTest) {
     wgpu::DawnRenderPassSampleCount renderPassSampleCount;
     renderPassSampleCount.sampleCount = kSampleCount;
 
-    // In first render pass we draw a green triangle with depth value == 0.2f.
-    {
-        utils::ComboRenderPassDescriptor renderPass = CreateComboRenderPassDescriptorForTest(
-            {singleSampledTextureView}, {nullptr}, wgpu::LoadOp::Clear, wgpu::LoadOp::Clear,
-            /*testDepth=*/true);
-        renderPass.nextInChain = &renderPassSampleCount;
+    utils::ComboRenderPassDescriptor renderPass = CreateComboRenderPassDescriptorForTest(
+        {singleSampledTextureView}, {nullptr}, wgpu::LoadOp::Clear, wgpu::LoadOp::Clear,
+        /*testDepth=*/true);
 
-        std::array<float, 8> kUniformData = {kGreen.r, kGreen.g, kGreen.b, kGreen.a,  // Color
-                                             0.2f};                                   // depth
-        constexpr uint32_t kSize = sizeof(kUniformData);
-        EncodeRenderPassForTest(commandEncoder, renderPass, pipeline, kUniformData.data(), kSize);
-    }
+    // StoreOp must be discard for transient attachment
+    renderPass.cDepthStencilAttachmentInfo.depthStoreOp = wgpu::StoreOp::Discard;
+    renderPass.cDepthStencilAttachmentInfo.stencilStoreOp = wgpu::StoreOp::Discard;
+    renderPass.nextInChain = &renderPassSampleCount;
 
-    // In second render pass we draw a red triangle with depth value == 0.5f.
-    // This red triangle should not be displayed because it is behind the green one that is drawn in
-    // the last render pass.
-    {
-        utils::ComboRenderPassDescriptor renderPass = CreateComboRenderPassDescriptorForTest(
-            {singleSampledTextureView}, {nullptr}, wgpu::LoadOp::Load, wgpu::LoadOp::Load,
-            /*testDepth=*/true);
-        renderPass.nextInChain = &renderPassSampleCount;
+    std::array<float, 8> kUniformGreenData = {kGreen.r, kGreen.g, kGreen.b, kGreen.a,  // Color
+                                              0.2f};                                   // depth
+    std::array<float, 8> kUniformRedData = {kRed.r, kRed.g, kRed.b, kRed.a,            // color
+                                            0.5f};                                     // depth
 
-        std::array<float, 8> kUniformData = {kRed.r, kRed.g, kRed.b, kRed.a,  // color
-                                             0.5f};                           // depth
-        constexpr uint32_t kSize = sizeof(kUniformData);
-        EncodeRenderPassForTest(commandEncoder, renderPass, pipeline, kUniformData.data(), kSize);
-    }
+    wgpu::Buffer uniformBufferGreen = utils::CreateBufferFromData(
+        device, kUniformGreenData.data(), sizeof(kUniformGreenData), wgpu::BufferUsage::Uniform);
+
+    wgpu::Buffer uniformBufferRed = utils::CreateBufferFromData(
+        device, kUniformRedData.data(), sizeof(kUniformRedData), wgpu::BufferUsage::Uniform);
+
+    wgpu::BindGroup bindGroupGreen =
+        utils::MakeBindGroup(device, pipeline.GetBindGroupLayout(0),
+                             {{0, uniformBufferGreen, 0, sizeof(kUniformGreenData)}});
+
+    wgpu::BindGroup bindGroupRed =
+        utils::MakeBindGroup(device, pipeline.GetBindGroupLayout(0),
+                             {{0, uniformBufferRed, 0, sizeof(kUniformRedData)}});
+
+    wgpu::RenderPassEncoder renderPassEncoder = commandEncoder.BeginRenderPass(&renderPass);
+    renderPassEncoder.SetPipeline(pipeline);
+
+    // Draw a green triangle with depth value == 0.2f.
+    renderPassEncoder.SetBindGroup(0, bindGroupGreen);
+    renderPassEncoder.Draw(3);
+
+    // Draw a red triangle with depth value == 0.5f.
+    renderPassEncoder.SetBindGroup(0, bindGroupRed);
+    renderPassEncoder.Draw(3);
+
+    renderPassEncoder.End();
 
     wgpu::CommandBuffer commandBuffer = commandEncoder.Finish();
     queue.Submit(1, &commandBuffer);
