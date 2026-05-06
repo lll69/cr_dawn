@@ -310,6 +310,10 @@ void PhysicalDevice::InitializeSupportedFeaturesImpl() {
     if (SupportTextureComponentSwizzle()) {
         EnableFeature(Feature::TextureComponentSwizzle);
     }
+
+    if (mFunctions.IsGLExtensionSupported("GL_EXT_multisampled_render_to_texture")) {
+        EnableFeature(Feature::MSAARenderToSingleSampled);
+    }
 }
 
 namespace {
