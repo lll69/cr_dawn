@@ -1902,11 +1902,12 @@ TEST_F(MSAARenderToSingleSampledRenderPassDescriptorValidationTest, ColorAttachm
                                    testing::HasSubstr("Render pass has no attachments"));
     }
 
-    // Success: one of two attachments is nullptr
+    // Error: one of two attachments is nullptr (colorAttachment 1 is non-null)
     {
         auto renderPass = CreateMultisampledRenderToSingleSampledRenderPass(
             {nullptr, CreateCompatibleColorTextureView()});
-        AssertBeginRenderPassSuccess(&renderPass);
+        AssertBeginRenderPassError(&renderPass,
+                                   testing::HasSubstr("Only colorAttachment 0 may be used"));
     }
 
     // Error: two of two attachments are nullptr
@@ -1957,61 +1958,16 @@ TEST_F(MSAARenderToSingleSampledRenderPassDescriptorValidationTest, UnsupportedS
 TEST_F(MSAARenderToSingleSampledRenderPassDescriptorValidationTest, MixedSampleCounts) {
     auto textureView1 = CreateCompatibleColorTextureView(1);
     auto textureView2 = CreateCompatibleColorTextureView(4);
-    auto resolveTextureView = CreateCompatibleColorTextureView(1);
 
-    // Render passes may contain a mix of both attachments matching the pass sample count and 1
+    // Specifying multiple color attachments in an MSRTSS pass is an error.
     {
         wgpu::DawnRenderPassSampleCount renderPassSampleCount;
         renderPassSampleCount.sampleCount = 4;
         utils::ComboRenderPassDescriptor renderPass({textureView1, textureView2});
         renderPass.nextInChain = &renderPassSampleCount;
 
-        AssertBeginRenderPassSuccess(&renderPass);
-    }
-
-    // Order does not matter
-    {
-        wgpu::DawnRenderPassSampleCount renderPassSampleCount;
-        renderPassSampleCount.sampleCount = 4;
-        utils::ComboRenderPassDescriptor renderPass({textureView2, textureView1});
-        renderPass.nextInChain = &renderPassSampleCount;
-
-        AssertBeginRenderPassSuccess(&renderPass);
-    }
-
-    // Single-sample attachments (still) cannot have resolve targets
-    {
-        wgpu::DawnRenderPassSampleCount renderPassSampleCount;
-        renderPassSampleCount.sampleCount = 4;
-        utils::ComboRenderPassDescriptor renderPass({textureView1, textureView2});
-        renderPass.cColorAttachments[0].resolveTarget = resolveTextureView;
-        renderPass.nextInChain = &renderPassSampleCount;
-
-        AssertBeginRenderPassError(&renderPass, testing::HasSubstr("has a sample count of 1"));
-    }
-
-    // Multisample attachments can have resolve targets as usual
-    {
-        wgpu::DawnRenderPassSampleCount renderPassSampleCount;
-        renderPassSampleCount.sampleCount = 4;
-        utils::ComboRenderPassDescriptor renderPass({textureView1, textureView2});
-        renderPass.cColorAttachments[1].resolveTarget = resolveTextureView;
-        renderPass.nextInChain = &renderPassSampleCount;
-
-        AssertBeginRenderPassSuccess(&renderPass);
-    }
-
-    // Render passes may contain only sample counts matching the pass sample count.
-    // (MSRTSS will not be triggered in this case.)
-    {
-        auto textureView3 = CreateCompatibleColorTextureView(4);
-
-        wgpu::DawnRenderPassSampleCount renderPassSampleCount;
-        renderPassSampleCount.sampleCount = 4;
-        utils::ComboRenderPassDescriptor renderPass({textureView2, textureView3});
-        renderPass.nextInChain = &renderPassSampleCount;
-
-        AssertBeginRenderPassSuccess(&renderPass);
+        AssertBeginRenderPassError(&renderPass,
+                                   testing::HasSubstr("Only colorAttachment 0 may be used"));
     }
 }
 
@@ -2033,7 +1989,39 @@ TEST_F(MSAARenderToSingleSampledRenderPassDescriptorValidationTest, DepthStencil
     // Create a color texture with sample count = 1.
     auto colorTextureView = CreateCompatibleColorTextureView();
 
-    // Create depth stencil texture with sample count = 4.
+    // Create depth stencil texture with sample count = 4 and TransientAttachment usage.
+    auto depthStencilTexture = CreateTexture(
+        device, wgpu::TextureDimension::e2D, wgpu::TextureFormat::Depth24PlusStencil8, kSize, kSize,
+        1, 1, /*sampleCount=*/kSampleCount,
+        wgpu::TextureUsage::RenderAttachment | wgpu::TextureUsage::TransientAttachment);
+
+    auto renderPass = CreateMultisampledRenderToSingleSampledRenderPass(
+        colorTextureView, depthStencilTexture.CreateView());
+    renderPass.cDepthStencilAttachmentInfo.depthStoreOp = wgpu::StoreOp::Discard;
+    renderPass.cDepthStencilAttachmentInfo.stencilStoreOp = wgpu::StoreOp::Discard;
+
+    AssertBeginRenderPassSuccess(&renderPass);
+
+    // Create depth stencil texture with sample count = 1.
+    depthStencilTexture = CreateTexture(
+        device, wgpu::TextureDimension::e2D, wgpu::TextureFormat::Depth24PlusStencil8, kSize, kSize,
+        1, 1, /*sampleCount=*/1,
+        wgpu::TextureUsage::RenderAttachment | wgpu::TextureUsage::TransientAttachment);
+
+    renderPass = CreateMultisampledRenderToSingleSampledRenderPass(
+        colorTextureView, depthStencilTexture.CreateView());
+    renderPass.cDepthStencilAttachmentInfo.depthStoreOp = wgpu::StoreOp::Discard;
+    renderPass.cDepthStencilAttachmentInfo.stencilStoreOp = wgpu::StoreOp::Discard;
+
+    AssertBeginRenderPassError(
+        &renderPass, testing::HasSubstr("does not match the render pass explicit sample count"));
+}
+
+// Depth stencil attachment used with MSAARenderToSingleSampled must have TransientAttachment usage.
+TEST_F(MSAARenderToSingleSampledRenderPassDescriptorValidationTest, DepthStencilNotTransientError) {
+    auto colorTextureView = CreateCompatibleColorTextureView();
+
+    // Create depth stencil texture with sample count = 4, but without TransientAttachment usage.
     auto depthStencilTexture = CreateTexture(
         device, wgpu::TextureDimension::e2D, wgpu::TextureFormat::Depth24PlusStencil8, kSize, kSize,
         1, 1, /*sampleCount=*/kSampleCount, wgpu::TextureUsage::RenderAttachment);
@@ -2041,18 +2029,8 @@ TEST_F(MSAARenderToSingleSampledRenderPassDescriptorValidationTest, DepthStencil
     auto renderPass = CreateMultisampledRenderToSingleSampledRenderPass(
         colorTextureView, depthStencilTexture.CreateView());
 
-    AssertBeginRenderPassSuccess(&renderPass);
-
-    // Create depth stencil texture with sample count = 1.
-    depthStencilTexture =
-        CreateTexture(device, wgpu::TextureDimension::e2D, wgpu::TextureFormat::Depth24PlusStencil8,
-                      kSize, kSize, 1, 1, /*sampleCount=*/1, wgpu::TextureUsage::RenderAttachment);
-
-    renderPass = CreateMultisampledRenderToSingleSampledRenderPass(
-        colorTextureView, depthStencilTexture.CreateView());
-
-    AssertBeginRenderPassError(
-        &renderPass, testing::HasSubstr("does not match the render pass explicit sample count"));
+    AssertBeginRenderPassError(&renderPass,
+                               testing::HasSubstr("must have TextureUsage::TransientAttachment"));
 }
 
 // Using depth stencil attachment with sample count not matching the implicit sample count will
