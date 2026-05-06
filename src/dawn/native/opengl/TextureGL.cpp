@@ -263,7 +263,7 @@ ResultOrError<Ref<Texture>> Texture::Create(Device* device,
     Ref<Texture> texture = AcquireRef(new Texture(device, descriptor, 0, OwnsHandle::Yes));
 
     if (texture->IsRenderbuffer()) {
-        DAWN_TRY(device->EnqueueGL([texture](const OpenGLFunctions& gl) -> MaybeError {
+        DAWN_TRY(device->EnqueueGL([texture, device](const OpenGLFunctions& gl) -> MaybeError {
             DAWN_GL_TRY(gl, GenRenderbuffers(1, &texture->mRenderbufferHandle));
 
             const GLFormat& glFormat = texture->GetGLFormat();
@@ -272,9 +272,15 @@ ResultOrError<Ref<Texture>> Texture::Create(Device* device,
             auto width = texture->GetBaseSize().width;
             auto height = texture->GetBaseSize().height;
             if (texture->GetSampleCount() > 1) {
-                DAWN_GL_TRY(
-                    gl, RenderbufferStorageMultisample(GL_RENDERBUFFER, texture->GetSampleCount(),
-                                                       glFormat.internalFormat, width, height));
+                if (device->HasFeature(Feature::MSAARenderToSingleSampled)) {
+                    DAWN_GL_TRY(gl, RenderbufferStorageMultisampleEXT(
+                                        GL_RENDERBUFFER, texture->GetSampleCount(),
+                                        glFormat.internalFormat, width, height));
+                } else {
+                    DAWN_GL_TRY(gl, RenderbufferStorageMultisample(
+                                        GL_RENDERBUFFER, texture->GetSampleCount(),
+                                        glFormat.internalFormat, width, height));
+                }
             } else {
                 DAWN_GL_TRY(gl, RenderbufferStorage(GL_RENDERBUFFER, glFormat.internalFormat, width,
                                                     height));
@@ -755,7 +761,8 @@ GLenum TextureView::GetGLTarget() const {
 MaybeError TextureView::BindToFramebuffer(const OpenGLFunctions& gl,
                                           GLenum target,
                                           GLenum attachment,
-                                          GLuint depthSlice) {
+                                          GLuint depthSlice,
+                                          uint32_t samples) {
     DAWN_ASSERT(depthSlice <
                 static_cast<GLuint>(GetSingleSubresourceVirtualSize().depthOrArrayLayers));
 
@@ -796,6 +803,12 @@ MaybeError TextureView::BindToFramebuffer(const OpenGLFunctions& gl,
     }
 
     DAWN_ASSERT(textureHandle != 0);
+
+    if (samples > 1) {
+        DAWN_GL_TRY(gl, FramebufferTexture2DMultisampleEXT(target, attachment, textarget,
+                                                           textureHandle, mipLevel, samples));
+        return {};
+    }
 
     return FramebufferTextureHelper(gl, textarget, target, attachment, textureHandle, mipLevel,
                                     arrayLayer);
