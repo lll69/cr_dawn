@@ -753,7 +753,8 @@ GLenum TextureView::GetGLTarget() const {
 MaybeError TextureView::BindToFramebuffer(const OpenGLFunctions& gl,
                                           GLenum target,
                                           GLenum attachment,
-                                          GLuint depthSlice) {
+                                          GLuint depthSlice,
+                                          uint32_t samples) {
     DAWN_ASSERT(depthSlice <
                 static_cast<GLuint>(GetSingleSubresourceVirtualSize().depthOrArrayLayers));
 
@@ -794,6 +795,12 @@ MaybeError TextureView::BindToFramebuffer(const OpenGLFunctions& gl,
     }
 
     DAWN_ASSERT(textureHandle != 0);
+
+    if (samples > 1) {
+        DAWN_GL_TRY(gl, FramebufferTexture2DMultisampleEXT(target, attachment, textarget,
+                                                           textureHandle, mipLevel, samples));
+        return {};
+    }
 
     return FramebufferTextureHelper(gl, textarget, target, attachment, textureHandle, mipLevel,
                                     arrayLayer);
