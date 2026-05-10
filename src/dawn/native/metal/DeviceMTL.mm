@@ -41,6 +41,7 @@
 #include "src/dawn/native/metal/BufferMTL.h"
 #include "src/dawn/native/metal/CommandBufferMTL.h"
 #include "src/dawn/native/metal/ComputePipelineMTL.h"
+#include "src/dawn/native/metal/FencedReferencer.h"
 #include "src/dawn/native/metal/PhysicalDeviceMTL.h"
 #include "src/dawn/native/metal/PipelineLayoutMTL.h"
 #include "src/dawn/native/metal/QuerySetMTL.h"
@@ -187,6 +188,8 @@ MaybeError Device::Initialize(const UnpackedPtr<DeviceDescriptor>& descriptor) {
 
     mCounterSampleBufferAllocator = std::make_unique<CounterSampleBufferAllocator>(this);
 
+    mFencedReferencer = AcquireRef(new FencedReferencer(this));
+
     return DeviceBase::Initialize(descriptor, std::move(queue));
 }
 
@@ -322,6 +325,10 @@ MaybeError Device::TickImpl() {
 
 id<MTLDevice> Device::GetMTLDevice() const {
     return mMtlDevice.Get();
+}
+
+FencedReferencer& Device::GetFencedReferencer() {
+    return *mFencedReferencer.Get();
 }
 
 MaybeError Device::CopyFromStagingToBuffer(BufferBase* source,
