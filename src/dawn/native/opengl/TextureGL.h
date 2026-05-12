@@ -56,7 +56,8 @@ class Texture final : public TextureBase {
             GLuint handle,
             OwnsHandle ownsHandle);
 
-    GLuint GetHandle() const;
+    GLuint GetTextureHandle() const;
+    GLuint GetRenderbufferHandle() const;
     GLenum GetGLTarget() const;
     const GLFormat& GetGLFormat() const;
 
@@ -64,6 +65,7 @@ class Texture final : public TextureBase {
                                                    const SubresourceRange& range);
 
     MaybeError SynchronizeTextureBeforeUse();
+    bool IsRenderbuffer() const;
 
   private:
     ~Texture() override;
@@ -73,7 +75,8 @@ class Texture final : public TextureBase {
                             const SubresourceRange& range,
                             TextureBase::ClearValue clearValue);
 
-    GLuint mHandle;
+    GLuint mTextureHandle;
+    GLuint mRenderbufferHandle;
     OwnsHandle mOwnsHandle = OwnsHandle::No;
     GLenum mTarget;
 };
