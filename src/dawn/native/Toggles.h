@@ -191,6 +191,7 @@ enum class Toggle {
     VulkanUseExtendedDynamicState,
     VulkanForceStaticSamplersForExternalTextures,
     D3D12UseHLSL2021,
+    D3D12UseAgilitySDK,
     MetalFixU32DivMod,
     VulkanSleepAfterLostDeviceWait,
     UseSpirvReconvergenceMode,
