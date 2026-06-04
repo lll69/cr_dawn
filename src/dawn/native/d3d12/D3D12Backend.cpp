@@ -28,8 +28,6 @@
 // D3D12Backend.cpp: contains the definition of symbols exported by D3D12Backend.h so that they
 // can be compiled twice: once export (shared library), once not exported (static library)
 
-#include "dawn/native/D3D12Backend.h"
-
 #include <memory>
 #include <utility>
 
@@ -37,6 +35,7 @@
 #include "src/dawn/native/d3d12/DeviceD3D12.h"
 #include "src/dawn/native/d3d12/ResidencyManagerD3D12.h"
 #include "src/dawn/native/d3d12/TextureD3D12.h"
+#include "src/dawn/native/d3d12/d3d12_platform.h"
 #include "src/utils/log.h"
 
 namespace dawn::native::d3d12 {
