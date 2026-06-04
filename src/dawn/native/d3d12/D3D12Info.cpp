@@ -39,11 +39,29 @@
 namespace dawn::native::d3d12 {
 
 namespace {
-#ifdef DAWN_USE_AGILITY_SDK
-std::vector<D3D12DeviceInfo::LinAlgWMMSupport> GatherLinAlgWaveMatrixMultiplySupports(
+wgpu::SubgroupMatrixComponentType ToWgpuType(D3D12_LINEAR_ALGEBRA_DATATYPE dataType) {
+    switch (dataType) {
+        case D3D12_LINEAR_ALGEBRA_DATATYPE_SINT32:
+            return wgpu::SubgroupMatrixComponentType::I32;
+        case D3D12_LINEAR_ALGEBRA_DATATYPE_UINT32:
+            return wgpu::SubgroupMatrixComponentType::U32;
+        case D3D12_LINEAR_ALGEBRA_DATATYPE_FLOAT16:
+            return wgpu::SubgroupMatrixComponentType::F16;
+        case D3D12_LINEAR_ALGEBRA_DATATYPE_FLOAT32:
+            return wgpu::SubgroupMatrixComponentType::F32;
+        case D3D12_LINEAR_ALGEBRA_DATATYPE_SINT8:
+            return wgpu::SubgroupMatrixComponentType::I8;
+        case D3D12_LINEAR_ALGEBRA_DATATYPE_UINT8:
+            return wgpu::SubgroupMatrixComponentType::U8;
+        default:
+            DAWN_UNREACHABLE();
+    }
+}
+
+std::vector<SubgroupMatrixConfig> GatherLinAlgWaveMatrixMultiplyConfigs(
     ComPtr<ID3D12Device> d3d12Device,
     uint32_t waveLaneCountMin) {
-    std::vector<D3D12DeviceInfo::LinAlgWMMSupport> result;
+    std::vector<SubgroupMatrixConfig> result;
 
     auto typesToQuery = std::array{
         D3D12_LINEAR_ALGEBRA_DATATYPE_SINT32,   //
@@ -94,16 +112,22 @@ std::vector<D3D12DeviceInfo::LinAlgWMMSupport> GatherLinAlgWaveMatrixMultiplySup
                 continue;
             }
 
-            // Add support entry
-            auto wmm = opSupport.WaveMatrixMultiply;
-            wmm.Shapes = nullptr;  // Clear so that we don't attempt to use this
-            result.emplace_back(wmm.Inputs, wmm.SupportFlags, std::move(shapes));
+            const auto& inputs = opSupport.WaveMatrixMultiply.Inputs;
+            DAWN_ASSERT(inputs.MatrixAComponentType == inputs.MatrixBComponentType);
+            for (const auto& shape : shapes) {
+                SubgroupMatrixConfig config;
+                config.componentType = ToWgpuType(inputs.MatrixAComponentType);
+                config.resultComponentType = ToWgpuType(inputs.AccumulatorComponentType);
+                config.M = shape.M;
+                config.N = shape.N;
+                config.K = shape.K;
+                result.push_back(config);
+            }
         }
     }
 
     return result;
 }
-#endif  // DAWN_USE_AGILITY_SDK
 }  // namespace
 
 ResultOrError<D3D12DeviceInfo> GatherDeviceInfo(const PhysicalDevice& physicalDevice) {
@@ -211,16 +235,11 @@ ResultOrError<D3D12DeviceInfo> GatherDeviceInfo(const PhysicalDevice& physicalDe
         info.supportsExistingHeap = existingHeapInfo.Supported;
     }
 
-    // D3D_SHADER_MODEL_6_10 is only defined in the Agility SDK headers; guard it
-    // so builds that fall back to the Windows SDK header still compile.
     D3D12_FEATURE_DATA_SHADER_MODEL knownShaderModels[] = {
-#ifdef DAWN_USE_AGILITY_SDK
-        {D3D_SHADER_MODEL_6_10},
-#endif
-        {D3D_SHADER_MODEL_6_9},  {D3D_SHADER_MODEL_6_8}, {D3D_SHADER_MODEL_6_7},
-        {D3D_SHADER_MODEL_6_6},  {D3D_SHADER_MODEL_6_5}, {D3D_SHADER_MODEL_6_4},
-        {D3D_SHADER_MODEL_6_3},  {D3D_SHADER_MODEL_6_2}, {D3D_SHADER_MODEL_6_1},
-        {D3D_SHADER_MODEL_6_0},  {D3D_SHADER_MODEL_5_1}};
+        {D3D_SHADER_MODEL_6_10}, {D3D_SHADER_MODEL_6_9}, {D3D_SHADER_MODEL_6_8},
+        {D3D_SHADER_MODEL_6_7},  {D3D_SHADER_MODEL_6_6}, {D3D_SHADER_MODEL_6_5},
+        {D3D_SHADER_MODEL_6_4},  {D3D_SHADER_MODEL_6_3}, {D3D_SHADER_MODEL_6_2},
+        {D3D_SHADER_MODEL_6_1},  {D3D_SHADER_MODEL_6_0}, {D3D_SHADER_MODEL_5_1}};
 
     uint32_t driverShaderModel = 0;
     for (D3D12_FEATURE_DATA_SHADER_MODEL shaderModel : knownShaderModels) {
@@ -276,10 +295,11 @@ ResultOrError<D3D12DeviceInfo> GatherDeviceInfo(const PhysicalDevice& physicalDe
         info.sharedSystemMemory = adapterDesc.SharedSystemMemory;
     }
 
-#ifdef DAWN_USE_AGILITY_SDK
-    info.linAlgWaveMatrixMultiplySupports =
-        GatherLinAlgWaveMatrixMultiplySupports(d3d12Device, info.waveLaneCountMin);
-#endif
+    if (physicalDevice.GetBackend()->GetFunctions()->IsAgilitySDKActive() &&
+        driverShaderModel >= D3D_SHADER_MODEL_6_10 && info.waveLaneCountMin != 0) {
+        info.linAlgWaveMatrixMultiplyConfigs =
+            GatherLinAlgWaveMatrixMultiplyConfigs(d3d12Device, info.waveLaneCountMin);
+    }
 
     return std::move(info);
 }
