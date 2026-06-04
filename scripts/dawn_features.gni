@@ -84,9 +84,6 @@ declare_args() {
 
   # Whether to build Emdawnwebgpu. Default to the value from .gclient.
   dawn_build_emdawnwebgpu = dawn_standalone && dawn_wasm
-
-  # Whether Dawn uses the Agility SDK.
-  dawn_use_agility_sdk = false
 }
 
 declare_args() {
