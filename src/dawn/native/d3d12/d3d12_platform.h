@@ -28,6 +28,24 @@
 #ifndef SRC_DAWN_NATIVE_D3D12_D3D12_PLATFORM_H_
 #define SRC_DAWN_NATIVE_D3D12_D3D12_PLATFORM_H_
 
+// Dawn's D3D12 implementation must include this header instead of including the public
+// D3D12Backend.h directly. This selects the Agility SDK's d3d12.h before any Windows SDK D3D
+// header can include its version. D3D12Backend.h then reuses the declarations already selected by
+// the d3d12.h include guard. External consumers include D3D12Backend.h directly and use the Windows
+// SDK because the public API exposes only stable D3D12 interfaces. Keeping Agility private avoids
+// imposing Dawn's SDK checkout, version, include path, and warning suppressions on consumers or
+// conflicting with D3D headers they already selected.
+#if defined(__clang__)
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wmicrosoft-enum-value"
+#pragma clang diagnostic ignored "-Wnested-anon-types"
+#pragma clang diagnostic ignored "-Wnon-virtual-dtor"
+#endif
+#include "third_party/agility-sdk/src/build/native/include/d3d12.h"
+#if defined(__clang__)
+#pragma clang diagnostic pop
+#endif
+
 #include "dawn/native/D3D12Backend.h"
 #include "src/dawn/native/d3d/d3d_platform.h"
 

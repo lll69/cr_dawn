@@ -205,10 +205,10 @@ void PhysicalDevice::InitializeSupportedFeaturesImpl() {
         EnableFeature(Feature::AtomicVec2uMinMax);
     }
 
-#ifdef DAWN_USE_AGILITY_SDK
     // Note: '70' means SM 6.10
     // TODO(crbug.com/513251803): Don't use shader model as decimal value
-    if (mDeviceInfo.highestSupportedShaderModel >= 70) {
+    if (GetBackend()->GetFunctions()->IsAgilitySDKActive() &&
+        mDeviceInfo.highestSupportedShaderModel >= 70) {
         D3D12_FEATURE_DATA_LINEAR_ALGEBRA_SUPPORT linearAlgebraSupport = {};
         hr = mD3d12Device->CheckFeatureSupport(D3D12_FEATURE_LINEAR_ALGEBRA_SUPPORT,
                                                &linearAlgebraSupport, sizeof(linearAlgebraSupport));
@@ -217,7 +217,6 @@ void PhysicalDevice::InitializeSupportedFeaturesImpl() {
             EnableFeature(Feature::ChromiumExperimentalSubgroupMatrix);
         }
     }
-#endif  // DAWN_USE_AGILITY_SDK
 #endif  // DAWN_USE_BUILT_DXC
 
     D3D12_FEATURE_DATA_FORMAT_SUPPORT bgra8unormFormatInfo = {};
@@ -1032,59 +1031,31 @@ void PhysicalDevice::PopulateBackendProperties(UnpackedPtr<AdapterInfo>& info,
 
 std::vector<SubgroupMatrixConfig> PhysicalDevice::EnumerateSubgroupMatrixConfigs(
     const TogglesState& toggles) const {
-#ifdef DAWN_USE_AGILITY_SDK
-    auto ToWgpuType =
-        [](D3D12_LINEAR_ALGEBRA_DATATYPE dataType) -> wgpu::SubgroupMatrixComponentType {
-        switch (dataType) {
-            case D3D12_LINEAR_ALGEBRA_DATATYPE_SINT32:
-                return wgpu::SubgroupMatrixComponentType::I32;
-            case D3D12_LINEAR_ALGEBRA_DATATYPE_UINT32:
-                return wgpu::SubgroupMatrixComponentType::U32;
-            case D3D12_LINEAR_ALGEBRA_DATATYPE_FLOAT16:
-                return wgpu::SubgroupMatrixComponentType::F16;
-            case D3D12_LINEAR_ALGEBRA_DATATYPE_FLOAT32:
-                return wgpu::SubgroupMatrixComponentType::F32;
-            case D3D12_LINEAR_ALGEBRA_DATATYPE_SINT8:
-                return wgpu::SubgroupMatrixComponentType::I8;
-            case D3D12_LINEAR_ALGEBRA_DATATYPE_UINT8:
-                return wgpu::SubgroupMatrixComponentType::U8;
-            default:
-                DAWN_UNREACHABLE();
-        }
-        DAWN_UNREACHABLE();
+    auto IsFloat = [](wgpu::SubgroupMatrixComponentType dataType) {
+        return dataType == wgpu::SubgroupMatrixComponentType::F16 ||
+               dataType == wgpu::SubgroupMatrixComponentType::F32;
     };
 
-    auto IsFloat = [](D3D12_LINEAR_ALGEBRA_DATATYPE dataType) {
-        return dataType == D3D12_LINEAR_ALGEBRA_DATATYPE_FLOAT16 ||
-               dataType == D3D12_LINEAR_ALGEBRA_DATATYPE_FLOAT32;
-    };
-
-    auto ByteSize = [](D3D12_LINEAR_ALGEBRA_DATATYPE dataType) {
+    auto ByteSize = [](wgpu::SubgroupMatrixComponentType dataType) {
         switch (dataType) {
-            case D3D12_LINEAR_ALGEBRA_DATATYPE_SINT32:
-                return 4;
-            case D3D12_LINEAR_ALGEBRA_DATATYPE_UINT32:
-                return 4;
-            case D3D12_LINEAR_ALGEBRA_DATATYPE_FLOAT16:
+            case wgpu::SubgroupMatrixComponentType::F16:
                 return 2;
-            case D3D12_LINEAR_ALGEBRA_DATATYPE_FLOAT32:
+            case wgpu::SubgroupMatrixComponentType::I8:
+            case wgpu::SubgroupMatrixComponentType::U8:
+                return 1;
+            case wgpu::SubgroupMatrixComponentType::F32:
+            case wgpu::SubgroupMatrixComponentType::I32:
+            case wgpu::SubgroupMatrixComponentType::U32:
                 return 4;
-            case D3D12_LINEAR_ALGEBRA_DATATYPE_SINT8:
-                return 1;
-            case D3D12_LINEAR_ALGEBRA_DATATYPE_UINT8:
-                return 1;
-            default:
-                DAWN_UNREACHABLE();
         }
         DAWN_UNREACHABLE();
     };
 
     std::vector<SubgroupMatrixConfig> subgroupMatrixConfigs;
 
-    for (auto& wmms : GetDeviceInfo().linAlgWaveMatrixMultiplySupports) {
-        DAWN_ASSERT(wmms.Inputs.MatrixAComponentType == wmms.Inputs.MatrixBComponentType);
-        auto dataTypeAB = wmms.Inputs.MatrixAComponentType;
-        auto dataTypeAcc = wmms.Inputs.AccumulatorComponentType;
+    for (const auto& config : GetDeviceInfo().linAlgWaveMatrixMultiplyConfigs) {
+        auto dataTypeAB = config.componentType;
+        auto dataTypeAcc = config.resultComponentType;
 
         // Don't mix ints and floats as we don't support this (no subgroupMatrixMultiply
         // overloads in Tint).
@@ -1114,21 +1085,10 @@ std::vector<SubgroupMatrixConfig> PhysicalDevice::EnumerateSubgroupMatrixConfigs
             }
         }
 
-        for (auto& shape : wmms.Shapes) {
-            SubgroupMatrixConfig config;
-            config.M = shape.M;
-            config.N = shape.N;
-            config.K = shape.K;
-            config.componentType = ToWgpuType(dataTypeAB);
-            config.resultComponentType = ToWgpuType(dataTypeAcc);
-            subgroupMatrixConfigs.push_back(config);
-        }
+        subgroupMatrixConfigs.push_back(config);
     }
 
     return subgroupMatrixConfigs;
-#else
-    return {};
-#endif  // DAWN_USE_AGILITY_SDK
 }
 
 }  // namespace dawn::native::d3d12

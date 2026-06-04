@@ -629,13 +629,25 @@ void DawnTestEnvironment::ParseArgs(int argc, char** argv) {
 
 std::unique_ptr<native::Instance> DawnTestEnvironment::CreateInstance(
     platform::Platform* platform) {
-    // Create an instance with toggle AllowUnsafeAPIs enabled, which would be inherited to
-    // adapter and device toggles and allow us to test unsafe apis (including experimental
-    // features).
+    // Create an instance with toggle AllowUnsafeAPIs enabled, which will be inherited by adapters
+    // and devices and allow us to test unsafe APIs (including experimental features). Include all
+    // command-line toggles here; instance creation selects the instance-stage toggles, while
+    // ParamTogglesHelper applies the remaining toggles at their appropriate stages.
     const char* allowUnsafeApisToggle = "allow_unsafe_apis";
+    std::vector<const char*> enabledToggles = {allowUnsafeApisToggle};
+    for (const std::string& toggle : GetEnabledToggles()) {
+        enabledToggles.push_back(toggle.c_str());
+    }
+    std::vector<const char*> disabledToggles;
+    for (const std::string& toggle : GetDisabledToggles()) {
+        disabledToggles.push_back(toggle.c_str());
+    }
+
     wgpu::DawnTogglesDescriptor instanceToggles;
-    instanceToggles.enabledToggleCount = 1;
-    instanceToggles.enabledToggles = &allowUnsafeApisToggle;
+    instanceToggles.enabledToggleCount = enabledToggles.size();
+    instanceToggles.enabledToggles = enabledToggles.data();
+    instanceToggles.disabledToggleCount = disabledToggles.size();
+    instanceToggles.disabledToggles = disabledToggles.data();
 
     dawn::native::DawnInstanceDescriptor dawnInstanceDesc;
     dawnInstanceDesc.platform = platform;
