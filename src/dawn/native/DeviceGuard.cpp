@@ -30,18 +30,55 @@
 #include <utility>
 
 #include "src/dawn/native/Device.h"
+#include "src/dawn/platform/metrics/HistogramMacros.h"
 #include "src/utils/assert.h"
 
 namespace dawn::native {
+
+DeviceMutex::DeviceMutex(dawn::platform::Platform* platform) : mPlatform(platform) {}
 
 DeviceMutex::~DeviceMutex() {
     DAWN_ASSERT(mRecursionStackDepth == 0);
 }
 
 void DeviceMutex::Lock() {
+    const std::thread::id currentThread = std::this_thread::get_id();
+    const bool isRecursive = mOwningThread.load(std::memory_order_acquire) == currentThread;
+    const bool recordAcquireTime = !isRecursive && mPlatform != nullptr;
+    double startTime = 0.0;
+    if (recordAcquireTime) {
+        startTime = mPlatform->MonotonicallyIncreasingTime();
+    }
+
     RecursiveMutex::Lock();
+
     if (mRecursionStackDepth == 0) {
         mDefer.emplace();
+        mOwningThread.store(currentThread, std::memory_order_release);
+        if (recordAcquireTime) {
+            double endTime = mPlatform->MonotonicallyIncreasingTime();
+            double acquireTime = endTime - startTime;
+            mAcquireTimeSum += acquireTime;
+            if (acquireTime > mAcquireTimeMax) {
+                mAcquireTimeMax = acquireTime;
+            }
+            mAcquireCount++;
+            if (mAcquireCount >= 100) {
+                double avgTimeUs = (mAcquireTimeSum / mAcquireCount) * 1'000'000.0;
+                double maxTimeUs = mAcquireTimeMax * 1'000'000.0;
+
+                DAWN_HISTOGRAM_CUSTOM_MICROSECOND_TIMES(
+                    mPlatform, "GPU.Dawn.DeviceLockAcquireTimeAvg",
+                    static_cast<int>(avgTimeUs), 1, 1'000'000, 50);
+                DAWN_HISTOGRAM_CUSTOM_MICROSECOND_TIMES(
+                    mPlatform, "GPU.Dawn.DeviceLockAcquireTimeMax",
+                    static_cast<int>(maxTimeUs), 1, 1'000'000, 50);
+
+                mAcquireTimeSum = 0.0;
+                mAcquireTimeMax = 0.0;
+                mAcquireCount = 0;
+            }
+        }
     }
     mRecursionStackDepth++;
 }
@@ -52,6 +89,7 @@ void DeviceMutex::Unlock() {
 
     mRecursionStackDepth--;
     if (mRecursionStackDepth == 0) {
+        mOwningThread.store(std::thread::id(), std::memory_order_release);
         defer.swap(mDefer);
     }
     RecursiveMutex::Unlock();
