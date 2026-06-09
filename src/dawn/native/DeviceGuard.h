@@ -28,13 +28,20 @@
 #ifndef SRC_DAWN_NATIVE_DEVICEGUARD_H_
 #define SRC_DAWN_NATIVE_DEVICEGUARD_H_
 
+#include <atomic>
 #include <mutex>
 #include <optional>
+#include <thread>
 
+#include "partition_alloc/pointers/raw_ptr.h"
 #include "src/dawn/common/Compiler.h"
 #include "src/dawn/common/Defer.h"
 #include "src/dawn/common/MutexProtected.h"
 #include "src/dawn/common/Ref.h"
+
+namespace dawn::platform {
+class Platform;
+}  // namespace dawn::platform
 
 namespace dawn::native {
 
@@ -42,17 +49,25 @@ class DeviceBase;
 
 class DeviceMutex : public RecursiveMutex {
   public:
-    ~DeviceMutex() override;
+   explicit DeviceMutex(dawn::platform::Platform* platform = nullptr);
+   ~DeviceMutex() override;
 
   private:
     friend class DeviceBase;
     friend struct AutoLockBase<DeviceMutex*>;
+    friend class DeviceMutexTest;
 
     void Lock() DAWN_EXCLUSIVE_LOCK_FUNCTION;
     void Unlock() DAWN_UNLOCK_FUNCTION;
 
     uint32_t mRecursionStackDepth = 0;
     std::optional<class Defer> mDefer = std::nullopt;
+    std::atomic<std::thread::id> mOwningThread;
+    const raw_ptr<dawn::platform::Platform> mPlatform = nullptr;
+
+    double mAcquireTimeSum = 0.0;
+    double mAcquireTimeMax = 0.0;
+    uint64_t mAcquireCount = 0;
 };
 
 namespace detail {
