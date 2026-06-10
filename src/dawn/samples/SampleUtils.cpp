@@ -361,13 +361,13 @@ int SampleBase::Run(unsigned int delay) {
             dawn::utils::USleep(delay);
         }
     }
-#elif __EMSCRIPTEN__
+#elif defined(__EMSCRIPTEN__)
     if (sample->Setup()) {
         emscripten_set_main_loop([]() { sample->FrameImpl(); }, 0, false);
     } else {
         dawn::ErrorLog() << "Failed to setup sample";
     }
-#endif  // __EMSCRIPTEN__
+#endif
 
     return 0;
 }
@@ -392,7 +392,7 @@ bool SampleBase::Setup() {
 
     // Create the surface.
     surface = wgpu::glfw::CreateSurfaceForWindow(instance, window);
-#elif __EMSCRIPTEN__
+#elif defined(__EMSCRIPTEN__)
     // Create the surface.
     wgpu::EmscriptenSurfaceSourceCanvasHTMLSelector canvasDesc{};
     canvasDesc.selector = "#canvas";
