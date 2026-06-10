@@ -367,7 +367,7 @@ int SampleBase::Run(unsigned int delay) {
     } else {
         dawn::ErrorLog() << "Failed to setup sample";
     }
-#endif  // !DAWN_PLATFORM_IS(EMSCRIPTEN)
+#endif
 
     return 0;
 }
