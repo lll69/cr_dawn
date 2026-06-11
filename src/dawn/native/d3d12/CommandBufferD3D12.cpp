@@ -316,8 +316,11 @@ MaybeError TransitionAndClearForSyncScope(CommandRecordingContext* commandContex
                                           bool* passHasUAV = nullptr) {
     // Apply pending updates to all resource tables used in usages scope.
     // This has to be done before transitioning resources.
+    // TODO(crbug.com/529883743): Consider folding the logic in GatherWritableTextures into the
+    // scope.textures loop below
+    auto writables = GatherWritableTextures(usages);
     for (auto& resourceTable : usages.usedResourceTables) {
-        DAWN_TRY(ToBackend(resourceTable)->ApplyPendingUpdates(commandContext));
+        DAWN_TRY(ToBackend(resourceTable)->ApplyPendingUpdates(commandContext, writables));
     }
 
     std::vector<D3D12_RESOURCE_BARRIER> barriers;
