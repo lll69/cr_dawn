@@ -56,6 +56,12 @@ class ResourceTable final : public ResourceTableBase {
     static ResultOrError<Ref<ResourceTable>> Create(Device* device,
                                                     const ResourceTableDescriptor* descriptor);
 
+    // Mark all bound textures, except the ones in `writableTextures`, as visible in the metadata
+    // table, and transition their usage.
+    MaybeError MakeResourcesVisibleExcept(
+        CommandRecordingContext* recordingContext,
+        const absl::flat_hash_set<TextureBase*>& writableTextures);
+
     // Apply updates to resources or to the metadata buffers that are pending.
     MaybeError ApplyPendingUpdates(CommandRecordingContext* recordingContext);
 
@@ -102,6 +108,8 @@ class ResourceTable final : public ResourceTableBase {
                                                uint32_t descriptorCount);
     static void FreeCPUHeap(Heap& heap);
 
+    MaybeError TransitionResources(CommandRecordingContext* recordingContext,
+                                   const absl::flat_hash_set<Ref<TextureBase>>& textures);
     MaybeError UpdateMetadataBuffer(CommandRecordingContext* recordingContext,
                                     const std::vector<MetadataUpdate>& updates);
     MaybeError UpdateResourceBindings(const std::vector<ResourceDiff>& diffs);

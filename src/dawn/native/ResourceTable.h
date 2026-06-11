@@ -30,6 +30,7 @@
 
 #include <vector>
 
+#include "absl/container/flat_hash_set.h"
 #include "partition_alloc/pointers/raw_ptr.h"
 #include "src/dawn/common/Ref.h"
 #include "src/dawn/common/WeakRefSupport.h"
@@ -61,9 +62,6 @@ MaybeError ValidateResourceTableDescriptor(const DeviceBase* device,
 //    may be accessed. Tint enum values are used since Tint is the place where shader-side
 //    validation is implemented..
 //  - The updates of resources in slots and of the metadata buffer are batched.
-//  - Textures must be pinned to be accessible via the resource table, which requires
-//    bidirectional communication so that textures know in which slot they are and notify them of
-//    pinning/unpinning. This is why ResourceTable is WeakRefSupport.
 //  - Default resources are inserted at the end of the table, in a way invisible to the
 //    application, which means that there are two different sizes for the table (the API visible
 //    size and the real one).
@@ -84,11 +82,6 @@ class ResourceTableBase : public ApiObjectBase, public WeakRefSupport<ResourceTa
     bool IsDestroyed() const;
     MaybeError ValidateCanUseInSubmitNow() const;
 
-    // Methods used by resources to notify when pinning state changes, which in turns may need to
-    // update the contents of the metadata buffer.
-    void OnPinned(ResourceTableSlot slot, TextureBase* texture);
-    void OnUnpinned(ResourceTableSlot slot, TextureBase* texture);
-
     // Dawn API
     void APIDestroy();
     wgpu::Status APIUpdate(uint32_t slot, const BindingResource* resource);
@@ -99,6 +92,9 @@ class ResourceTableBase : public ApiObjectBase, public WeakRefSupport<ResourceTa
     // Computes the tint::ResourceType that should be in the metadata buffer for the resource.
     static tint::ResourceType ComputeTypeId(
         const std::variant<std::monostate, Ref<TextureViewBase>, Ref<SamplerBase>>& resource);
+
+    void OnTextureMarkedUninitialized(ResourceTableSlot slot);
+    void OnTextureDestroyOrEndAccess(ResourceTableSlot slot);
 
   protected:
     ResourceTableBase(DeviceBase* device, const ResourceTableDescriptor* descriptor);
@@ -120,6 +116,9 @@ class ResourceTableBase : public ApiObjectBase, public WeakRefSupport<ResourceTa
                                     const BindingResource* resource,
                                     std::string_view methodName);
 
+    MaybeError MakeResourcesVisibleExcept(
+        const absl::flat_hash_set<TextureBase*>& writableTextures);
+
     // AcquireDirtySlotUpdates returns all the batched updates that need to be applied before uses
     // of the ResourceTable (since the last call to AcquireDirtySlotUpdates or creation of the
     // ResourceTable).
@@ -137,6 +136,7 @@ class ResourceTableBase : public ApiObjectBase, public WeakRefSupport<ResourceTa
     struct Updates {
         std::vector<MetadataUpdate> metadataUpdates;
         std::vector<ResourceDiff> resourceDiffs;
+        absl::flat_hash_set<Ref<TextureBase>> texturesToTransition;
     };
     Updates AcquireDirtySlotUpdates();
 
@@ -178,12 +178,16 @@ class ResourceTableBase : public ApiObjectBase, public WeakRefSupport<ResourceTa
         ExecutionSerial availableAfter = kBeginningOfGPUTime;
         bool dirty = false;
         bool resourceDirty = false;  // resourceDirty implies dirty.
-        bool pinned = false;         // Applies to textures
+        bool visible = false;        // Applies to textures
     };
     ityp::vector<ResourceTableSlot, SlotState> mSlots;
 
-    // The list of slots that need to be updated before the next use of the dynamic array.
+    // The list of slots that need to be updated before the next use of the resource table.
     std::vector<ResourceTableSlot> mDirtySlots;
+    // The set of textures that were hidden since the last call to MakeResourcesVisibleExcept.
+    absl::flat_hash_set<TextureBase*> mHiddenTextures;
+    // The set of textures that require lazy initialization and layout transitions before next use.
+    absl::flat_hash_set<Ref<TextureBase>> mTexturesToTransition;
 };
 
 }  // namespace dawn::native

@@ -36,6 +36,7 @@
 #include "src/dawn/native/Device.h"
 #include "src/dawn/native/Queue.h"
 #include "src/dawn/native/ResourceTableDefaultResources.h"
+#include "src/dawn/native/Texture.h"
 #include "src/utils/compiler.h"
 #include "tint/tint.h"
 
@@ -76,10 +77,9 @@ MaybeError ValidateBindingResource(const DeviceBase* device, const BindingResour
 
         // TODO(https://issues.chromium.org/473444515): Support storage textures in
         // FullResourceTable
-        DAWN_INVALID_IF(
-            (view->GetUsage() & kTextureViewOnlyUsages) != wgpu::TextureUsage::TextureBinding,
-            "%s's usages (%s) are not exactly %s.", view, view->GetUsage() & kTextureViewOnlyUsages,
-            wgpu::TextureUsage::TextureBinding);
+        DAWN_INVALID_IF(!(view->GetUsage() & wgpu::TextureUsage::TextureBinding),
+                        "%s's usages (%s) do not include %s.", view, view->GetUsage(),
+                        wgpu::TextureUsage::TextureBinding);
 
         DAWN_INVALID_IF(view->IsYCbCr(), "%s is YCbCr.", view);
     } else if (SamplerBase* sampler = resource->sampler) {
@@ -218,6 +218,8 @@ void ResourceTableBase::DestroyImpl(DestroyReason reason) {
 
     mSlots.clear();
     mDirtySlots.clear();
+    mHiddenTextures.clear();
+    mTexturesToTransition.clear();
 
     if (mMetadataBuffer != nullptr) {
         mMetadataBuffer->Destroy();
@@ -442,23 +444,7 @@ bool ResourceTableBase::IsValidSlot(ResourceTableSlot slot) const {
     return !mDestroyed && slot < mAPISize;
 }
 
-void ResourceTableBase::OnPinned(ResourceTableSlot slot, TextureBase* texture) {
-    DAWN_CHECK(!mDestroyed);
-    DAWN_CHECK(std::holds_alternative<Ref<TextureViewBase>>(mSlots[slot].resource));
-    DAWN_CHECK(std::get<Ref<TextureViewBase>>(mSlots[slot].resource)->GetTexture() == texture);
-    DAWN_ASSERT(!mSlots[slot].pinned);
-    mSlots[slot].pinned = true;
-    MarkStateDirty(slot);
-}
 
-void ResourceTableBase::OnUnpinned(ResourceTableSlot slot, TextureBase* texture) {
-    DAWN_CHECK(!mDestroyed);
-    DAWN_CHECK(std::holds_alternative<Ref<TextureViewBase>>(mSlots[slot].resource));
-    DAWN_CHECK(std::get<Ref<TextureViewBase>>(mSlots[slot].resource)->GetTexture() == texture);
-    DAWN_ASSERT(mSlots[slot].pinned);
-    mSlots[slot].pinned = false;
-    MarkStateDirty(slot);
-}
 
 void ResourceTableBase::Update(ResourceTableSlot slot, const BindingResource* contents) {
     DAWN_ASSERT(mSlots[slot].availableAfter <=
@@ -500,40 +486,107 @@ void ResourceTableBase::SetEntry(ResourceTableSlot slot, const BindingResource* 
     DAWN_CHECK(contents->buffer == nullptr);
     SlotState& state = mSlots[slot];
 
+    TextureViewBase* inputView = contents->textureView;
+    if (inputView && inputView->GetTexture()->IsDestroyed()) {
+        // Treat destroyed textures as empty
+        inputView = nullptr;
+    }
+    SamplerBase* inputSampler = inputView ? nullptr : contents->sampler;
+
     // Check the current state. If it's already set to the input value, early out.
     if (auto view = GetRef<TextureViewBase>(state.resource)) {
-        if (view == contents->textureView) {
+        if (view == inputView) {
             return;
-        }
-
-        // Remove the mapping to the slot stored in the textures.
-        if (view != nullptr) {
-            view->GetTexture()->RemoveResourceTableSlotUse(this, slot);
         }
     } else if (auto sampler = GetRef<SamplerBase>(state.resource)) {
-        if (sampler == contents->sampler) {
+        if (sampler == inputSampler) {
             return;
         }
+    } else if (inputView == nullptr && inputSampler == nullptr) {
+        // Both old and new states are empty, early out.
+        // This can happen for e.g. if a texture is destroyed, which clears the slot resource,
+        // followed by another slot clear.
+        return;
+    }
+
+    // Unregister old texture slot use if applicable
+    if (auto view = GetRef<TextureViewBase>(state.resource)) {
+        view->GetTexture()->RemoveResourceTableSlotUse(this, slot);
     }
 
     // Update to new state
     state.resource = {};
-    state.pinned = false;
+    state.visible = false;
     // Note: state.lastResource is only updated by AcquireDirtySlotUpdates
 
-    if (TextureViewBase* view = contents->textureView) {
-        // Add the mapping to the slot stored in the textures.
-        view->GetTexture()->AddResourceTableSlotUse(this, slot);
-        state.resource = view;
-        state.pinned = view->GetTexture()->HasPinnedUsage();
-
-    } else if (SamplerBase* sampler = contents->sampler) {
-        state.resource = sampler;
+    if (inputView != nullptr) {
+        state.resource = inputView;
+        state.visible = true;
+        inputView->GetTexture()->AddResourceTableSlotUse(this, slot);
+    } else if (inputSampler != nullptr) {
+        state.resource = inputSampler;
     }
 
     state.typeId = ComputeTypeId(state.resource);
     state.resourceDirty = true;
     MarkStateDirty(slot);
+}
+
+MaybeError ResourceTableBase::MakeResourcesVisibleExcept(
+    const absl::flat_hash_set<TextureBase*>& writableTextures) {
+    // We iterate over two groups of textures:
+    // - Textures that were previously hidden and are now being unhidden because they're no longer
+    // writable (mHiddenTextures)
+    // - Textures that are newly writable in the current pass and must now be hidden
+    // (writableTextures)
+
+    // Unhide textures that are no longer writable
+    for (auto it = mHiddenTextures.begin(); it != mHiddenTextures.end();) {
+        TextureBase* texture = *it;
+        if (writableTextures.contains(texture)) {
+            it++;
+            continue;
+        }
+
+        // Unhide all slots where this texture is bound in this table
+        for (const auto& use : texture->GetResourceTableSlotUses()) {
+            if (Ref<ResourceTableBase> table = use.table.Promote()) {
+                if (table.Get() == this) {
+                    mSlots[use.slot].visible = true;
+                    MarkStateDirty(use.slot);
+                }
+            }
+        }
+
+        // Queue texture to be unhidden by backends
+        mTexturesToTransition.insert(texture);
+
+        mHiddenTextures.erase(it++);
+    }
+
+    // Hide newly writable textures in all slots it may be bound to
+    for (TextureBase* writableTexture : writableTextures) {
+        bool anyHidden = false;
+        for (const auto& use : writableTexture->GetResourceTableSlotUses()) {
+            if (Ref<ResourceTableBase> table = use.table.Promote(); table.Get() == this) {
+                if (table.Get() != this) {
+                    continue;
+                }
+                SlotState& state = mSlots[use.slot];
+                if (state.visible) {
+                    state.visible = false;
+                    MarkStateDirty(use.slot);
+                    anyHidden = true;
+                }
+            }
+        }
+        // If we hid it in our table, remember it so we can unhide it later
+        if (anyHidden) {
+            mHiddenTextures.insert(writableTexture);
+        }
+    }
+
+    return {};
 }
 
 ResourceTableBase::Updates ResourceTableBase::AcquireDirtySlotUpdates() {
@@ -549,7 +602,7 @@ ResourceTableBase::Updates ResourceTableBase::AcquireDirtySlotUpdates() {
         // the type id if it's pinned, else we clear it.
         tint::ResourceType effectiveType = state.typeId;
         if (std::holds_alternative<Ref<TextureViewBase>>(state.resource)) {
-            effectiveType = state.pinned ? state.typeId : tint::ResourceType::kEmpty;
+            effectiveType = state.visible ? state.typeId : tint::ResourceType::kEmpty;
         }
 
         // Add the update for the metadata buffer.
@@ -566,6 +619,11 @@ ResourceTableBase::Updates ResourceTableBase::AcquireDirtySlotUpdates() {
             continue;
         }
         state.resourceDirty = false;
+
+        // Queue newly bound texture for transition
+        if (auto view = GetRef<TextureViewBase>(state.resource)) {
+            mTexturesToTransition.insert(view->GetTexture());
+        }
 
         ResourceDiff update{
             .slot = dirtySlot,
@@ -585,6 +643,9 @@ ResourceTableBase::Updates ResourceTableBase::AcquireDirtySlotUpdates() {
 
     mDirtySlots.clear();
 
+    updates.texturesToTransition = std::move(mTexturesToTransition);
+    mTexturesToTransition.clear();
+
     return updates;
 }
 
@@ -593,6 +654,33 @@ void ResourceTableBase::MarkStateDirty(ResourceTableSlot slot) {
         mDirtySlots.push_back(slot);
         mSlots[slot].dirty = true;
     }
+}
+
+void ResourceTableBase::OnTextureMarkedUninitialized(ResourceTableSlot slot) {
+    // This call is needed to handle textures that are read-only and visible in a table, then
+    // marked as uninitialized (e.g. from a discard op), and then read again in a subsequent pass.
+    // These textures are not handled by MakeResourcesVisibleExcept because they were not previously
+    // hidden or newly writable. By marking them dirty, they'll be handled as a ResourceDiff and
+    // initialized during ApplyPendingUpdates.
+
+    DAWN_ASSERT(slot < mSlots.size());
+    auto& state = mSlots[slot];
+    if (!state.resourceDirty) {
+        state.resourceDirty = true;
+        MarkStateDirty(slot);
+    }
+}
+
+void ResourceTableBase::OnTextureDestroyOrEndAccess(ResourceTableSlot slot) {
+    SlotState& state = mSlots[slot];
+    if (auto view = GetRef<TextureViewBase>(state.resource)) {
+        mHiddenTextures.erase(view->GetTexture());
+    }
+    state.resource = std::monostate{};
+    state.typeId = tint::ResourceType::kEmpty;
+    state.visible = false;
+    state.resourceDirty = true;
+    MarkStateDirty(slot);
 }
 
 }  // namespace dawn::native
