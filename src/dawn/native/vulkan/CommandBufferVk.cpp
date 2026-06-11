@@ -429,8 +429,11 @@ MaybeError PrepareResourcesForSyncScope(Device* device,
                                         const SyncScopeResourceUsage& scope) {
     // Apply pending updates to all resource tables used in usages scope.
     // This has to be done before transitioning resources.
+    // TODO(crbug.com/529883743): Consider folding the logic in GatherWritableTextures into the
+    // scope.textures loop below
+    auto writables = GatherWritableTextures(scope);
     for (auto& resourceTable : scope.usedResourceTables) {
-        DAWN_TRY(ToBackend(resourceTable)->ApplyPendingUpdates(recordingContext));
+        DAWN_TRY(ToBackend(resourceTable)->ApplyPendingUpdates(recordingContext, writables));
     }
 
     // Separate barriers with vertex stages in destination stages from all other barriers.
