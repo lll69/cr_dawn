@@ -58,6 +58,9 @@ public class {{ kotlin_name(obj) }} private constructor(public val handle: Long)
             //* Requires opt-in if the method, its return type, or any of its arguments require experimental opt-in.
             {{ experimental }}
         {% endif %}
+        {% if not method.is_core %}
+            @ConditionalApi
+        {% endif %}
         @FastNative
         @JvmName("{{ method.name.camelCase() }}")
         {% for arg in kotlin_record_members(method.arguments) %}
