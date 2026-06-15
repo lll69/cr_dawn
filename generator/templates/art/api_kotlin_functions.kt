@@ -45,6 +45,9 @@ public object GPU {
             //* Requires opt-in if the function, its return type, or any argument is experimental.
             {{ experimental }}
         {% endif %}
+        {% if not function.is_core %}
+            @ConditionalApi
+        {% endif %}
         @FastNative
         {% if function.returns and function.returns.type.name.canonical_case() == 'status' %}
             @Throws({{"WebGpuException::class"}})
