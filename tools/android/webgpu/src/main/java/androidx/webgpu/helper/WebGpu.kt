@@ -16,8 +16,8 @@
 @file:JvmName("WebGpuUtils")
 
 package androidx.webgpu.helper
-
 import android.view.Surface
+import androidx.webgpu.WebGpuFeature
 import androidx.webgpu.GPUAdapter
 import androidx.webgpu.BackendType
 import androidx.webgpu.GPUDevice
@@ -34,6 +34,7 @@ import androidx.webgpu.UncapturedErrorCallback
 import androidx.webgpu.GPU.createInstance
 import androidx.webgpu.WebGpuRuntimeException
 import androidx.webgpu.helper.Util.windowFromSurface
+import androidx.webkit.WebViewDawn
 import java.util.concurrent.Executor
 import java.util.concurrent.atomic.AtomicBoolean
 import kotlinx.coroutines.CoroutineDispatcher
@@ -44,6 +45,7 @@ import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.currentCoroutineContext
 import java.util.concurrent.Executors
+import kotlin.time.measureTime
 import kotlinx.coroutines.ExecutorCoroutineDispatcher
 
 /**
@@ -125,14 +127,16 @@ public suspend fun createWebGpu(
     surface: Surface? = null,
     instanceDescriptor: GPUInstanceDescriptor = GPUInstanceDescriptor(),
     requestAdapterOptions: GPURequestAdapterOptions = GPURequestAdapterOptions(),
-    deviceDescriptor: GPUDeviceDescriptor = defaultDeviceDescriptor
+    deviceDescriptor: GPUDeviceDescriptor = defaultDeviceDescriptor,
+    vararg requiredFeatures: WebGpuFeature
 ): WebGpu = createWebGpuInternal(
     dispatcher = createDefaultWebGpuDispatcher(),
     isDispatcherOwned = true,
     surface = surface,
     instanceDescriptor = instanceDescriptor,
     requestAdapterOptions = requestAdapterOptions,
-    deviceDescriptor = deviceDescriptor
+    deviceDescriptor = deviceDescriptor,
+    requiredFeatures = requiredFeatures
 )
 
 /**
@@ -151,14 +155,16 @@ public suspend fun createWebGpu(
     surface: Surface? = null,
     instanceDescriptor: GPUInstanceDescriptor = GPUInstanceDescriptor(),
     requestAdapterOptions: GPURequestAdapterOptions = GPURequestAdapterOptions(),
-    deviceDescriptor: GPUDeviceDescriptor = defaultDeviceDescriptor
+    deviceDescriptor: GPUDeviceDescriptor = defaultDeviceDescriptor,
+    vararg requiredFeatures: WebGpuFeature
 ): WebGpu = createWebGpuInternal(
     dispatcher = dispatcher,
     isDispatcherOwned = false,
     surface = surface,
     instanceDescriptor = instanceDescriptor,
     requestAdapterOptions = requestAdapterOptions,
-    deviceDescriptor = deviceDescriptor
+    deviceDescriptor = deviceDescriptor,
+    requiredFeatures = requiredFeatures
 )
 
 private suspend fun createWebGpuInternal(
@@ -168,9 +174,12 @@ private suspend fun createWebGpuInternal(
     instanceDescriptor: GPUInstanceDescriptor,
     requestAdapterOptions: GPURequestAdapterOptions,
     deviceDescriptor: GPUDeviceDescriptor,
+    requiredFeatures: Array<out WebGpuFeature>
 ): WebGpu = withContext(dispatcher) {
-    initLibrary()
-
+    val dur = measureTime {
+        initLibrary(*requiredFeatures)
+    }
+    android.util.Log.i("GraphicsSurface", "WebGPU Time: ${dur.inWholeNanoseconds}")
     val instance = createInstance(instanceDescriptor)
     val webgpuSurface =
         surface?.let {
@@ -250,7 +259,67 @@ private val defaultDeviceLostCallback get(): DeviceLostCallback {
     }
 }
 
-/** Initializes the native library. This method should be called before making and WebGPU calls. */
-public fun initLibrary() {
-    System.loadLibrary("webgpu_c_bundled")
+/**
+ * Exception thrown when the Android System WebView requires an update to support the required
+ * WebGPU features.
+ */
+public class WebViewUpdateRequiredException(message: String, cause: Throwable? = null) : RuntimeException(message, cause)
+
+/** Initializes the native library. This method should be called before making any WebGPU calls. */
+public fun initLibrary(vararg requiredFeatures: WebGpuFeature) {
+    System.loadLibrary("webgpu_jni")
+    val featureIds = requiredFeatures.map { it.id }.toIntArray()
+    val useBundled = getUseBundledDawn()
+    
+    if (useBundled) {
+        try {
+            System.loadLibrary("webgpu_dawn_shared")
+            if (!nativeInitializeBundledDawn(featureIds)) {
+                throw IllegalStateException("Failed to initialize bundled Dawn native implementation.")
+            }
+        } catch (e: UnsatisfiedLinkError) {
+            // Do NOT fall back to WebView if bundled mode was explicitly requested.
+            // Throw a clear exception so the developer knows their packaging configuration failed.
+            throw IllegalStateException("Bundled Dawn library not found. Did you exclude libwebgpu_dawn_shared.so in packagingOptions?", e)
+        }
+    } else {
+        val getProcAddressPtr = try {
+            androidx.webkit.WebViewDawn.getDawnGetProcAddress()
+        } catch (e: UnsupportedOperationException) {
+            throw WebViewUpdateRequiredException("Android System WebView does not support WebGPU. Please update WebView via the Play Store.", e)
+        } catch (e: NoClassDefFoundError) {
+            throw IllegalStateException("Missing androidx.webkit dependency.", e)
+        }
+        
+        val webGpuVersion = try {
+            androidx.webkit.WebViewDawn.getWebGpuVersion()
+        } catch (e: NoSuchMethodError) {
+            0
+        }
+        
+        val REQUIRED_WEBGPU_VERSION = 1
+        if (webGpuVersion < REQUIRED_WEBGPU_VERSION) {
+            throw WebViewUpdateRequiredException("Android System WebView version ($webGpuVersion) is older than required ($REQUIRED_WEBGPU_VERSION). Please update WebView via the Play Store.")
+        }
+        
+        nativeSetDawnGetProcAddress(getProcAddressPtr, featureIds)
+    }
 }
+
+@JvmName("nativeInitializeBundledDawn")
+private external fun nativeInitializeBundledDawn(requiredFeatures: IntArray): Boolean
+
+@JvmName("nativeSetDawnGetProcAddress")
+public external fun nativeSetDawnGetProcAddress(getProcAddressPtr: Long, requiredFeatures: IntArray)
+
+
+private val cachedUseBundledDawn by lazy {
+    try {
+        val configClass = Class.forName("androidx.webgpu.BundledDawnConfiguration")
+        configClass.getField("USE_BUNDLED_DAWN").getBoolean(null)
+    } catch (e: Exception) {
+        false
+    }
+}
+
+private fun getUseBundledDawn(): Boolean = cachedUseBundledDawn
