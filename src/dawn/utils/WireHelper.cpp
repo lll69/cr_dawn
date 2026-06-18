@@ -89,7 +89,7 @@ class WireServerTraceLayer : public dawn::wire::CommandHandler {
 
     const volatile char* HandleCommands(const volatile char* commands, size_t size) override {
         if (mFile.is_open()) {
-            mFile.write(const_cast<const char*>(commands), size);
+            mFile.write(const_cast<const char*>(commands), static_cast<std::streamsize>(size));
         }
         return mHandler->HandleCommands(commands, size);
     }

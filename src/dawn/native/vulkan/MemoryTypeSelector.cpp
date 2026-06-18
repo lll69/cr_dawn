@@ -90,13 +90,15 @@ int MemoryTypeSelector::FindBestTypeIndex(VkMemoryRequirements requirements, Mem
             continue;
         }
 
+        uint32_t btu = static_cast<uint32_t>(bestType);
+
         // For non-mappable resources that can be lazily allocated, favor lazy
         // allocation (note: this is a more important property than that of
         // device local memory and hence is checked first).
         bool currentLazilyAllocated =
             (mMemoryTypes[i].propertyFlags & VK_MEMORY_PROPERTY_LAZILY_ALLOCATED_BIT) != 0u;
         bool bestLazilyAllocated =
-            (mMemoryTypes[bestType].propertyFlags & VK_MEMORY_PROPERTY_LAZILY_ALLOCATED_BIT) != 0u;
+            (mMemoryTypes[btu].propertyFlags & VK_MEMORY_PROPERTY_LAZILY_ALLOCATED_BIT) != 0u;
         if ((kind == MemoryKind::LazilyAllocated) &&
             (currentLazilyAllocated != bestLazilyAllocated)) {
             if (currentLazilyAllocated) {
@@ -110,7 +112,7 @@ int MemoryTypeSelector::FindBestTypeIndex(VkMemoryRequirements requirements, Mem
         bool currentDeviceLocal =
             (mMemoryTypes[i].propertyFlags & VK_MEMORY_PROPERTY_DEVICE_LOCAL_BIT) != 0u;
         bool bestDeviceLocal =
-            (mMemoryTypes[bestType].propertyFlags & VK_MEMORY_PROPERTY_DEVICE_LOCAL_BIT) != 0u;
+            (mMemoryTypes[btu].propertyFlags & VK_MEMORY_PROPERTY_DEVICE_LOCAL_BIT) != 0u;
         if (!mappable && (currentDeviceLocal != bestDeviceLocal)) {
             if (currentDeviceLocal) {
                 bestType = static_cast<int>(i);
@@ -123,7 +125,7 @@ int MemoryTypeSelector::FindBestTypeIndex(VkMemoryRequirements requirements, Mem
         bool currentHostCached =
             (mMemoryTypes[i].propertyFlags & VK_MEMORY_PROPERTY_HOST_CACHED_BIT) != 0u;
         bool bestHostCached =
-            (mMemoryTypes[bestType].propertyFlags & VK_MEMORY_PROPERTY_HOST_CACHED_BIT) != 0u;
+            (mMemoryTypes[btu].propertyFlags & VK_MEMORY_PROPERTY_HOST_CACHED_BIT) != 0u;
         if ((kind & MemoryKind::ReadMappable) && currentHostCached != bestHostCached) {
             if (currentHostCached) {
                 bestType = static_cast<int>(i);
@@ -136,7 +138,7 @@ int MemoryTypeSelector::FindBestTypeIndex(VkMemoryRequirements requirements, Mem
         bool currentHostCoherent =
             (mMemoryTypes[i].propertyFlags & VK_MEMORY_PROPERTY_HOST_COHERENT_BIT) != 0u;
         bool bestHostCoherent =
-            (mMemoryTypes[bestType].propertyFlags & VK_MEMORY_PROPERTY_HOST_COHERENT_BIT) != 0u;
+            (mMemoryTypes[btu].propertyFlags & VK_MEMORY_PROPERTY_HOST_COHERENT_BIT) != 0u;
         if ((kind & MemoryKind::WriteMappable) && currentHostCoherent != bestHostCoherent) {
             if (currentHostCoherent) {
                 bestType = static_cast<int>(i);
@@ -145,7 +147,7 @@ int MemoryTypeSelector::FindBestTypeIndex(VkMemoryRequirements requirements, Mem
         }
 
         // All things equal favor the memory in the biggest heap
-        VkDeviceSize bestTypeHeapSize = mMemoryHeaps[mMemoryTypes[bestType].heapIndex].size;
+        VkDeviceSize bestTypeHeapSize = mMemoryHeaps[mMemoryTypes[btu].heapIndex].size;
         VkDeviceSize candidateHeapSize = mMemoryHeaps[mMemoryTypes[i].heapIndex].size;
         if (candidateHeapSize > bestTypeHeapSize) {
             bestType = static_cast<int>(i);

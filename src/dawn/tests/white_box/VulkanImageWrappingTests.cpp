@@ -115,7 +115,7 @@ class VulkanImageWrappingTestBase : public DawnTestWithParams<ImageWrappingParam
         defaultDescriptor.usage = wgpu::TextureUsage::RenderAttachment |
                                   wgpu::TextureUsage::CopySrc | wgpu::TextureUsage::CopyDst;
 
-        for (int i = 0; i < kTestTexturesCount; ++i) {
+        for (uint32_t i = 0; i < kTestTexturesCount; ++i) {
             testTextures[i] =
                 mBackend->CreateTexture(1, 1, defaultDescriptor.format, defaultDescriptor.usage);
         }
@@ -428,7 +428,7 @@ TEST_P(VulkanImageWrappingUsageTests, ClearTwoImagesAcrossDevices) {
     static_assert(kTestTexturesCount >= 2);
 
     std::vector<wgpu::Texture> wrappedTextures;
-    for (int i = 0; i < 2; ++i) {
+    for (uint32_t i = 0; i < 2; ++i) {
         // Import the images on |secondDevice|
         wgpu::Texture wrappedTexture =
             WrapVulkanImage(secondDevice, &defaultDescriptor, testTextures[i].get(), {},
@@ -440,7 +440,7 @@ TEST_P(VulkanImageWrappingUsageTests, ClearTwoImagesAcrossDevices) {
     // Clear |wrappedTextures| on |secondDevice|
     ClearImages(secondDevice, wrappedTextures, {1 / 255.0f, 2 / 255.0f, 3 / 255.0f, 4 / 255.0f});
 
-    for (int i = 0; i < 2; ++i) {
+    for (uint32_t i = 0; i < 2; ++i) {
         ExternalImageExportInfoVkForTesting exportInfo = GetExternalImageExportInfo();
         ASSERT_TRUE(mBackend->ExportImage(wrappedTextures[i], &exportInfo));
 

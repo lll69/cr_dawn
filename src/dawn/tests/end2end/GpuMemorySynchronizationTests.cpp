@@ -130,8 +130,8 @@ TEST_P(GpuMemorySyncTests, ComputePass) {
     wgpu::CommandEncoder encoder = device.CreateCommandEncoder();
 
     // Iterate the read-add-write operations in compute pass a few times.
-    int iteration = 3;
-    for (int i = 0; i < iteration; ++i) {
+    uint32_t iteration = 3;
+    for (uint32_t i = 0; i < iteration; ++i) {
         wgpu::ComputePassEncoder pass = encoder.BeginComputePass();
         pass.SetPipeline(compute);
         pass.SetBindGroup(0, bindGroup);

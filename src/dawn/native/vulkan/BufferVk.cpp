@@ -421,7 +421,7 @@ MaybeError Buffer::InitializeHostMapped(const BufferHostMappedPointer* hostMappe
     allocateInfo.sType = VK_STRUCTURE_TYPE_MEMORY_ALLOCATE_INFO;
     allocateInfo.pNext = nullptr;
     allocateInfo.allocationSize = mAllocatedSize.value();
-    allocateInfo.memoryTypeIndex = memoryTypeIndex;
+    allocateInfo.memoryTypeIndex = static_cast<uint32_t>(memoryTypeIndex);
 
     VkImportMemoryHostPointerInfoEXT importMemoryHostPointerInfo;
     importMemoryHostPointerInfo.sType = VK_STRUCTURE_TYPE_IMPORT_MEMORY_HOST_POINTER_INFO_EXT;

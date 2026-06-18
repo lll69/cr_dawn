@@ -342,9 +342,10 @@ class TextureCorruptionTests : public DawnTestWithParams<TextureCorruptionTestsP
             DAWN_ASSERT(sampleCount == 1);
             uint32_t divider = 4;
             for (uint32_t i = 1; i <= divider; ++i) {
-                int32_t testedLayer = depthOrArrayLayerCount * i / divider - 1;
+                int32_t testedLayer =
+                    static_cast<int32_t>(depthOrArrayLayerCount * i / divider) - 1;
                 if (testedLayer > 1) {
-                    testedLayers.push_back(testedLayer);
+                    testedLayers.push_back(static_cast<uint32_t>(testedLayer));
                 }
             }
         }

@@ -2336,7 +2336,8 @@ void DawnTestBase::CheckReplayedReadbackBuffers(std::span<ReadbackSlot> existing
             // Set GLFW_NO_API to avoid GLFW bringing up a GL context that we won't use.
             glfwWindowHint(GLFW_CLIENT_API, GLFW_NO_API);
             auto replayWindow = std::unique_ptr<GLFWwindow, GLFWindowDestroyer>(glfwCreateWindow(
-                info.width, info.height, "DawnTest Replay Window", nullptr, nullptr));
+                static_cast<int32_t>(info.width), static_cast<int32_t>(info.height),
+                "DawnTest Replay Window", nullptr, nullptr));
 
             // Create surfaces and windows for the replay.
             surfaces.push_back(

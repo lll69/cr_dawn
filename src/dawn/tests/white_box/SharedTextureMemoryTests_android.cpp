@@ -111,7 +111,7 @@ class SharedTextureMemoryTestAndroidBackend : public BackendBase {
 
     // Create one basic shared texture memory. It should support most operations.
     wgpu::SharedTextureMemory CreateSharedTextureMemory(const wgpu::Device& device,
-                                                        int layerCount) override {
+                                                        uint32_t layerCount) override {
         wgpu::SharedTextureMemory ret = CreateSharedTextureMemoryHelper(
             16, AHARDWAREBUFFER_FORMAT_R8G8B8A8_UNORM,
             static_cast<AHardwareBuffer_UsageFlags>(
@@ -126,7 +126,7 @@ class SharedTextureMemoryTestAndroidBackend : public BackendBase {
 
     std::vector<std::vector<wgpu::SharedTextureMemory>> CreatePerDeviceSharedTextureMemories(
         const std::vector<wgpu::Device>& devices,
-        int layerCount) override {
+        uint32_t layerCount) override {
         std::vector<std::vector<wgpu::SharedTextureMemory>> memories;
 
         // AHARDWAREBUFFER_FORMAT_R8G8B8X8_UNORM behaves inconsistantly between GLES (alpha is

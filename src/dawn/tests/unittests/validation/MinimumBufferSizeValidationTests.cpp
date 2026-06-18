@@ -57,13 +57,19 @@ template <typename F>
 void WithEachSizeOffsetBy(int64_t offset, const std::vector<uint64_t>& originalSizes, F func) {
     std::vector<uint64_t> modifiedSizes = originalSizes;
     for (size_t i = 0; i < originalSizes.size(); ++i) {
-        if (offset < 0) {
-            DAWN_ASSERT(originalSizes[i] >= static_cast<uint64_t>(-offset));
-        }
         // Run the function with an element offset, and restore element afterwards
-        modifiedSizes[i] += offset;
-        func(modifiedSizes);
-        modifiedSizes[i] -= offset;
+        if (offset < 0) {
+            uint64_t abs_offset = static_cast<uint64_t>(-offset);
+            DAWN_ASSERT(originalSizes[i] >= abs_offset);
+            modifiedSizes[i] -= abs_offset;
+            func(modifiedSizes);
+            modifiedSizes[i] += abs_offset;
+        } else {
+            uint64_t abs_offset = static_cast<uint64_t>(offset);
+            modifiedSizes[i] += abs_offset;
+            func(modifiedSizes);
+            modifiedSizes[i] -= abs_offset;
+        }
     }
 }
 

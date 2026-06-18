@@ -145,7 +145,7 @@ DAWN_INSTANTIATE_TEST_P(
     VulkanZeroInitializeWorkgroupMemoryExtensionTest,
     {VulkanBackend(), VulkanBackend({}, {"use_vulkan_zero_initialize_workgroup_memory_extension"}),
      VulkanBackend({"disable_workgroup_init"}, {})},
-    {64, 256});
+    {64u, 256u});
 
 }  // anonymous namespace
 }  // namespace dawn

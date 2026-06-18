@@ -33,6 +33,8 @@
 #include "src/dawn/native/EnumClassBitmasks.h"
 #include "src/dawn/native/IntegerTypes.h"
 
+#include "src/utils/numeric.h"
+
 namespace dawn::native {
 
 // Define common immediate data layout. Append members to expand layouts.
@@ -89,7 +91,8 @@ bool HasImmediates(Member Object::* ptr, const ImmediateMask& pipelineImmediateM
     ptrdiff_t offset = reinterpret_cast<char*>(&(obj.*ptr)) - reinterpret_cast<char*>(&obj);
     size_t size = sizeof(Member);
 
-    return pipelineImmediateMask.to_ulong() & GetImmediateBlockBits(offset, size).to_ulong();
+    return pipelineImmediateMask.to_ulong() &
+           GetImmediateBlockBits(sign_cast(offset), size).to_ulong();
 }
 
 template <typename Object, typename Member>

@@ -426,9 +426,9 @@ class QueueWriteTextureTests : public DawnTestWithParams<WriteTextureFormatParam
 
 // Test writing the whole texture for varying texture sizes.
 TEST_P(QueueWriteTextureTests, VaryingTextureSize) {
-    for (unsigned int w : {127, 128}) {
-        for (unsigned int h : {63, 64}) {
-            for (unsigned int d : {1, 3, 4}) {
+    for (unsigned int w : {127u, 128u}) {
+        for (unsigned int h : {63u, 64u}) {
+            for (unsigned int d : {1u, 3u, 4u}) {
                 TextureSpec textureSpec;
                 textureSpec.textureSize = {w, h, d};
                 textureSpec.copyOrigin = {0, 0, 0};
@@ -513,8 +513,8 @@ TEST_P(QueueWriteTextureTests, VaryingWriteSize) {
     DAWN_TEST_UNSUPPORTED_IF(utils::IsDepthOrStencilFormat(GetParam().mTextureFormat));
     constexpr uint32_t kWidth = 257;
     constexpr uint32_t kHeight = 127;
-    for (unsigned int w : {13, 63, 128, 256}) {
-        for (unsigned int h : {16, 19, 32, 63}) {
+    for (unsigned int w : {13u, 63u, 128u, 256u}) {
+        for (unsigned int h : {16u, 19u, 32u, 63u}) {
             TextureSpec textureSpec;
             textureSpec.copyOrigin = {0, 0, 0};
             textureSpec.level = 0;
@@ -531,9 +531,9 @@ TEST_P(QueueWriteTextureTests, VaryingArrayWriteSize) {
     constexpr uint32_t kWidth = 257;
     constexpr uint32_t kHeight = 127;
     constexpr uint32_t kDepth = 65;
-    for (unsigned int w : {13, 63, 128, 256}) {
-        for (unsigned int h : {16, 19, 32, 63}) {
-            for (unsigned int d : {3, 6}) {
+    for (unsigned int w : {13u, 63u, 128u, 256u}) {
+        for (unsigned int h : {16u, 19u, 32u, 63u}) {
+            for (unsigned int d : {3u, 6u}) {
                 TextureSpec textureSpec;
                 textureSpec.copyOrigin = {0, 0, 0};
                 textureSpec.level = 0;
@@ -571,7 +571,7 @@ TEST_P(QueueWriteTextureTests, VaryingDataOffset) {
     textureSpec.textureSize = {kWidth, kHeight, 1};
     textureSpec.level = 0;
 
-    for (uint64_t offset : {1, 2, 4, 17, 64, 128, 300}) {
+    for (uint64_t offset : {1u, 2u, 4u, 17u, 64u, 128u, 300u}) {
         DataSpec dataSpec = MinimumDataSpec({kWidth, kHeight, 1});
         dataSpec.size += offset;
         dataSpec.offset += offset;
@@ -591,7 +591,7 @@ TEST_P(QueueWriteTextureTests, VaryingRowsPerImage) {
 
     auto TestBody = [&](wgpu::Origin3D copyOrigin, wgpu::Extent3D copySize) {
         textureSpec.copyOrigin = copyOrigin;
-        for (unsigned int r : {1, 2, 3, 64, 200}) {
+        for (unsigned int r : {1u, 2u, 3u, 64u, 200u}) {
             DataSpec dataSpec =
                 MinimumDataSpec(copySize, kStrideComputeDefault, copySize.height + r);
             DoTest(textureSpec, dataSpec, copySize);
@@ -619,7 +619,7 @@ TEST_P(QueueWriteTextureTests, VaryingBytesPerRow) {
 
     auto TestBody = [&](wgpu::Origin3D copyOrigin, wgpu::Extent3D copyExtent) {
         textureSpec.copyOrigin = copyOrigin;
-        for (unsigned int b : {1, 2, 3, 4}) {
+        for (unsigned int b : {1u, 2u, 3u, 4u}) {
             uint32_t bytesPerRow =
                 copyExtent.width * utils::GetTexelBlockSizeInBytes(GetParam().mTextureFormat) + b;
             DoTest(textureSpec, MinimumDataSpec(copyExtent, bytesPerRow), copyExtent);
@@ -664,7 +664,7 @@ TEST_P(QueueWriteTextureTests, VaryingBytesPerRowCube) {
 
     auto TestBody = [&](wgpu::Origin3D copyOrigin, wgpu::Extent3D copyExtent) {
         textureSpec.copyOrigin = copyOrigin;
-        for (unsigned int b : {1, 2, 3, 4}) {
+        for (unsigned int b : {1u, 2u, 3u, 4u}) {
             uint32_t bytesPerRow = copyExtent.width * utils::GetTexelBlockSizeInBytes(format) + b;
             DoTest(textureSpec, MinimumDataSpec(copyExtent, bytesPerRow), copyExtent,
                    wgpu::TextureViewDimension::Cube);
@@ -724,7 +724,7 @@ TEST_P(QueueWriteTextureTests, VaryingArrayBytesPerRow) {
     auto TestBody = [&](wgpu::Origin3D copyOrigin, wgpu::Extent3D copyExtent) {
         textureSpec.copyOrigin = copyOrigin;
         // Test with bytesPerRow divisible by blockWidth
-        for (unsigned int b : {1, 2, 3, 65, 300}) {
+        for (unsigned int b : {1u, 2u, 3u, 65u, 300u}) {
             uint32_t bytesPerRow =
                 (copyExtent.width + b) * utils::GetTexelBlockSizeInBytes(GetParam().mTextureFormat);
             uint32_t rowsPerImage = copyExtent.height;
@@ -732,7 +732,7 @@ TEST_P(QueueWriteTextureTests, VaryingArrayBytesPerRow) {
         }
 
         // Test with bytesPerRow not divisible by blockWidth
-        for (unsigned int b : {1, 2, 3, 19, 301}) {
+        for (unsigned int b : {1u, 2u, 3u, 19u, 301u}) {
             uint32_t bytesPerRow =
                 copyExtent.width * utils::GetTexelBlockSizeInBytes(GetParam().mTextureFormat) + b;
             uint32_t rowsPerImage = copyExtent.height;

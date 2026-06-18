@@ -299,8 +299,8 @@ TEST_P(RenderPassTest, ClearMultisubresourceAfterWriteDepth16Unorm) {
     DAWN_SUPPRESS_TEST_IF(IsVulkan() && IsWindows() && IsIntelGen12());
 
     // Test all combinatons of multi-mip, multi-layer
-    for (uint32_t mipLevelCount : {1, 5}) {
-        for (uint32_t arrayLayerCount : {1, 7}) {
+    for (uint32_t mipLevelCount : {1u, 5u}) {
+        for (uint32_t arrayLayerCount : {1u, 7u}) {
             // Only clear some of the subresources.
             const auto& clearedMips =
                 mipLevelCount == 1 ? std::vector<std::pair<uint32_t, uint32_t>>{{0, 1}}

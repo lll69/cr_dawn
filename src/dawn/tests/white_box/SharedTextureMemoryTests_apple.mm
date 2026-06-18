@@ -130,13 +130,13 @@ class Backend : public SharedTextureMemoryTestBackend {
 
     // Create one basic shared texture memory. It should support most operations.
     wgpu::SharedTextureMemory CreateSharedTextureMemory(const wgpu::Device& device,
-                                                        int layerCount) override {
+                                                        uint32_t layerCount) override {
         return CreateSharedTextureMemoryHelper(device);
     }
 
     std::vector<std::vector<wgpu::SharedTextureMemory>> CreatePerDeviceSharedTextureMemories(
         const std::vector<wgpu::Device>& devices,
-        int layerCount) override {
+        uint32_t layerCount) override {
         std::vector<std::vector<wgpu::SharedTextureMemory>> memories;
 
         struct IOSurfaceFormat {

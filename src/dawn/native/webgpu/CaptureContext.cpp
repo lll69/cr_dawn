@@ -241,11 +241,11 @@ WGPUBuffer CaptureContext::GetCopyBuffer() {
 }
 
 void CaptureContext::WriteContentBytes(const void* data, size_t size) {
-    mContentStream->write(reinterpret_cast<const char*>(data), size);
+    mContentStream->write(reinterpret_cast<const char*>(data), static_cast<std::streamsize>(size));
 }
 
 void CaptureContext::WriteCommandBytes(const void* data, size_t size) {
-    mCommandStream->write(reinterpret_cast<const char*>(data), size);
+    mCommandStream->write(reinterpret_cast<const char*>(data), static_cast<std::streamsize>(size));
     mCommandBytesWritten += size;
 }
 

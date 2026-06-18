@@ -73,7 +73,7 @@ void InitializeDanglingPointerDetectorForTesting() {
     partition_alloc::SetDanglingRawPtrDetectedFn([](uintptr_t ptr) {
         StackTraceEntry candidate;
         candidate.ptr = ptr;
-        candidate.depth = absl::GetStackTrace(candidate.pcs.data(), candidate.pcs.size(), 1);
+        candidate.depth = static_cast<size_t>(absl::GetStackTrace(candidate.pcs.data(), candidate.pcs.size(), 1));
 
         g_dangling_stack_traces.Use([&](auto stack_traces) {
             for (auto& entry : *stack_traces) {
@@ -127,7 +127,7 @@ void InitializeDanglingPointerDetectorForTesting() {
 
         error << "\n\nDangling raw_ptr was released at:";
         StackTraceStorage release_pcs;
-        size_t depth = absl::GetStackTrace(release_pcs.data(), release_pcs.size(), 1);
+        size_t depth = static_cast<size_t>(absl::GetStackTrace(release_pcs.data(), release_pcs.size(), 1));
         PrintStack(std::span(release_pcs).first(depth));
 
         error << "\n-----------\n";

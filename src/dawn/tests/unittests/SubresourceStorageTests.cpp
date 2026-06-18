@@ -133,8 +133,8 @@ struct RangeTracker {
         });
 
         // Now all subresources should be at 0.
-        for (int counter : mTracked.mData) {
-            ASSERT_EQ(counter, 0);
+        for (uint32_t counter : mTracked.mData) {
+            ASSERT_EQ(counter, 0u);
         }
     }
 

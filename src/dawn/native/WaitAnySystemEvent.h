@@ -75,7 +75,9 @@ template <typename It>
 [[nodiscard]] bool WaitAnySystemEvent(It begin, It end, Nanoseconds timeout) {
     static_assert(std::is_same_v<typename std::iterator_traits<It>::value_type,
                                  std::pair<const SystemEventReceiver&, bool*>>);
-    size_t count = std::distance(begin, end);
+    int32_t dist = std::distance(begin, end);
+    DAWN_ASSERT(dist >= 0);
+    size_t count = static_cast<size_t>(dist);
     if (count == 0) {
         return false;
     }

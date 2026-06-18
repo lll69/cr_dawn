@@ -336,7 +336,7 @@ TEST_P(BindGroupTests, UBOSamplerAndTexture) {
 
     uint32_t width = kRTSize, height = kRTSize;
     uint32_t widthInBytes = width * sizeof(utils::RGBA8);
-    widthInBytes = (widthInBytes + 255) & ~255;
+    widthInBytes = (widthInBytes + 255) & ~255u;
     uint32_t sizeInBytes = widthInBytes * height;
     uint32_t size = sizeInBytes / sizeof(utils::RGBA8);
     std::vector<utils::RGBA8> data = std::vector<utils::RGBA8>(size);
@@ -433,7 +433,7 @@ TEST_P(BindGroupTests, MultipleBindLayouts) {
 
     data.push_back({{0.0f, 0.0f, 0.0f, 1.0f}, {0}, {1.0f, 0.0f, 0.0f, 1.0f}});
 
-    for (int i = 0; i < 2; i++) {
+    for (uint32_t i = 0; i < 2; i++) {
         wgpu::Buffer buffer =
             utils::CreateBufferFromData(device, &data[i], sizeof(Data), wgpu::BufferUsage::Uniform);
         buffer.SetLabel(absl::StrFormat("buffer_%d", i).c_str());

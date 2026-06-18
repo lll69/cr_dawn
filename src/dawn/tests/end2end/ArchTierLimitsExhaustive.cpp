@@ -277,7 +277,7 @@ device_map["OpenGLES_ANGLE__Google__Vulkan_1_3_0__SwiftShader_Device__Subzero___
             }
         }
 
-        int curr_idx = 0;
+        size_t curr_idx = 0;
 #define ENUM_LIMIT_PROPERTY(fieldName)                                                   \
     if (!encountered_error &&                                                            \
         supported_limits.fieldName != static_cast<decltype(supported_limits.fieldName)>( \

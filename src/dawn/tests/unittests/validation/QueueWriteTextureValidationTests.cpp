@@ -383,10 +383,10 @@ TEST_F(QueueWriteTextureValidationTest, RequiredBytesInCopyOverflow) {
                                                 wgpu::TextureUsage::CopyDst);
 
     // success because depth = 1.
-    TestWriteTexture(10000, 0, (1 << 31), (1 << 31), destination, 0, {0, 0, 0}, {1, 1, 1});
+    TestWriteTexture(10000, 0, (1u << 31u), (1u << 31u), destination, 0, {0, 0, 0}, {1, 1, 1});
     // failure because bytesPerImage * (depth - 1) overflows.
-    ASSERT_DEVICE_ERROR(
-        TestWriteTexture(10000, 0, (1 << 31), (1 << 31), destination, 0, {0, 0, 0}, {1, 1, 16}));
+    ASSERT_DEVICE_ERROR(TestWriteTexture(10000, 0, (1u << 31u), (1u << 31u), destination, 0,
+                                         {0, 0, 0}, {1, 1, 16}));
 }
 
 // Regression tests for a bug in the computation of texture data size in Dawn.

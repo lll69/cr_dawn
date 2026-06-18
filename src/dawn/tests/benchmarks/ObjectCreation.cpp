@@ -62,7 +62,7 @@ class ObjectCreation : public NullDeviceBenchmarkFixture {
 
 BENCHMARK_DEFINE_F(ObjectCreation, SameBindGroupLayout)
 (benchmark::State& state) {
-    std::vector<wgpu::BindGroupLayoutEntry> entries(state.range(0));
+    std::vector<wgpu::BindGroupLayoutEntry> entries(static_cast<size_t>(state.range(0)));
     for (uint32_t i = 0; i < entries.size(); ++i) {
         entries[i].binding = i;
         entries[i].visibility = wgpu::ShaderStage::Vertex | wgpu::ShaderStage::Fragment;
@@ -89,7 +89,7 @@ BENCHMARK_REGISTER_F(ObjectCreation, SameBindGroupLayout)
 
 BENCHMARK_DEFINE_F(ObjectCreation, UniqueBindGroupLayout)
 (benchmark::State& state) {
-    std::vector<wgpu::BindGroupLayoutEntry> entries(state.range(0));
+    std::vector<wgpu::BindGroupLayoutEntry> entries(static_cast<size_t>(state.range(0)));
     for (uint32_t i = 0; i < entries.size(); ++i) {
         entries[i].binding = i;
         entries[i].visibility = wgpu::ShaderStage::Vertex | wgpu::ShaderStage::Fragment;
@@ -106,10 +106,10 @@ BENCHMARK_DEFINE_F(ObjectCreation, UniqueBindGroupLayout)
     // than Arg, otherwise its the last index AND the modulo index.
     std::vector<size_t> entryIndices;
     if (state.thread_index() < state.range(0)) {
-        entryIndices.push_back(state.thread_index());
+        entryIndices.push_back(static_cast<size_t>(state.thread_index()));
     } else {
-        entryIndices.push_back(state.thread_index() % state.range(0));
-        entryIndices.push_back(state.range(0) - 1);
+        entryIndices.push_back(static_cast<size_t>(state.thread_index() % state.range(0)));
+        entryIndices.push_back(static_cast<size_t>(state.range(0) - 1));
     }
 
     std::vector<wgpu::BindGroupLayout> bgls;

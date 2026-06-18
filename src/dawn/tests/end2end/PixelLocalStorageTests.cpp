@@ -292,9 +292,9 @@ class PixelLocalStorageTests : public DawnTest {
 
             // Compute the expected value depending on load/store ops by "replaying" the operations
             // that would be done.
-            int32_t expectedValue = 0;
+            uint32_t expectedValue = 0;
             if (!attachment.discardAfterInit) {
-                expectedValue = static_cast<int32_t>(attachment.clearValue.r);
+                expectedValue = static_cast<uint32_t>(attachment.clearValue.r);
             }
             expectedValue += (slot + 1) * kIterations;
 

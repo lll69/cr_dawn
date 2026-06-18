@@ -315,7 +315,7 @@ class TextureViewSamplingTest : public TextureViewTestBase {
         )";
 
         int expected = 0;
-        for (int i = 0; i < static_cast<int>(kTextureViewLayerCount); ++i) {
+        for (uint32_t i = 0; i < static_cast<int>(kTextureViewLayerCount); ++i) {
             expected += GenerateTestPixelValue(textureViewBaseLayer + i, textureViewBaseMipLevel);
         }
         Verify(textureView, fragmentShader, expected);
@@ -336,7 +336,8 @@ class TextureViewSamplingTest : public TextureViewTestBase {
         const std::string textureType = isCubeMapArray ? "texture_cube_array" : "texture_cube";
         const T cubeMapArrayIndex = layer / 6;
         // We clamp here to avoid invalid negative indices for signed type T.
-        const std::string coordToCubeMapFace = kCoordsToCubeMapFace[std::max(T(0), (layer % 6))];
+        const std::string coordToCubeMapFace =
+            kCoordsToCubeMapFace[static_cast<uint32_t>(std::max(T(0), (layer % 6)))];
 
         std::ostringstream stream;
         stream << R"(
@@ -462,8 +463,8 @@ TEST_P(TextureViewSamplingTest, 2DArrayTextureSignedNegativeIndex) {
             }
         )";
 
-        const int expected =
-            GenerateTestPixelValue(std::clamp(array_idx, 0, static_cast<int32_t>(kLayers - 1)), 0);
+        const int expected = GenerateTestPixelValue(
+            static_cast<uint32_t>(std::clamp(array_idx, 0, static_cast<int32_t>(kLayers - 1))), 0);
         Verify(textureView, fragmentShader.str().c_str(), expected);
     }
 }
@@ -489,12 +490,12 @@ TEST_P(TextureViewSamplingTest, CubeArrayTextureSignedNegativeIndex) {
     wgpu::TextureView cubeMapTextureView = mTexture.CreateView(&descriptor);
 
     // Check the data in the every face of the cube map (array) texture view.
-    constexpr int kIntentionalInvalidNegativeIndex = -kTextureViewLayerCount;
+    constexpr int kIntentionalInvalidNegativeIndex = -static_cast<int>(kTextureViewLayerCount);
     for (int layer = kIntentionalInvalidNegativeIndex;
          layer < static_cast<int>(kTextureArrayLayers); ++layer) {
         const std::string& fragmentShader =
             CreateFragmentShaderForCubeMapFace(layer, kIsCubeMapArray);
-        int expected = GenerateTestPixelValue(std::max(0, layer), 0);
+        int expected = GenerateTestPixelValue(static_cast<uint32_t>(std::max(0, layer)), 0);
         Verify(cubeMapTextureView, fragmentShader.c_str(), expected);
     }
 }

@@ -2251,7 +2251,7 @@ TEST_F(ResourceTableValidationTest, InsertBindingSkipsOverUsedSlots) {
         EXPECT_EQ(4u, table.InsertBinding(&resource));
 
         // Remove bindings in inverse order.
-        for (uint32_t i : {4, 3, 2}) {
+        for (uint32_t i : {4u, 3u, 2u}) {
             EXPECT_EQ(wgpu::Status::Success, table.RemoveBinding(i));
         }
         UseResourceTableInSubmit(table);

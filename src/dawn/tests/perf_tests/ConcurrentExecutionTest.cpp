@@ -119,7 +119,7 @@ void ConcurrentExecutionTest::SetUpPerfTest() {
     std::vector<uint32_t> data_rnd(byteDstSize);
     std::random_device rnd_device;
     std::mt19937 twister{rnd_device()};
-    std::uniform_int_distribution<uint32_t> distrb(0, -1);
+    std::uniform_int_distribution<uint32_t> distrb(0);
 
     std::generate(data_rnd.begin(), data_rnd.end(), [&]() { return distrb(twister); });
 

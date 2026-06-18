@@ -34,7 +34,7 @@ namespace dawn::replay {
 ReadHead::ReadHead(std::span<const uint8_t> data) : mData(data), mReadHead(data.begin()) {}
 
 MaybeError ReadHead::ReadBytes(std::span<uint8_t> dest) {
-    auto newHead = mReadHead + dest.size();
+    auto newHead = mReadHead + static_cast<int64_t>(dest.size());
     if (newHead <= mData.end()) {
         std::copy_n(mReadHead, dest.size(), dest.begin());
         mReadHead = newHead;
@@ -49,7 +49,7 @@ ResultOrError<const uint32_t*> ReadHead::GetData(size_t size) {
         mBad = true;
         return DAWN_INTERNAL_ERROR("GetData size not multiple of 4");
     }
-    size_t alignedSize = (size + 3) & ~3;
+    int64_t alignedSize = (static_cast<int64_t>(size) + 3) & ~3;
     auto newHead = mReadHead + alignedSize;
     if (newHead <= mData.end()) {
         const uint32_t* data = reinterpret_cast<const uint32_t*>(&*mReadHead);

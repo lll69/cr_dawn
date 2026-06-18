@@ -239,7 +239,7 @@ wgpu::SharedFence SharedTextureMemoryTestBackend::ImportFenceTo(const wgpu::Devi
 
 std::vector<wgpu::SharedTextureMemory> SharedTextureMemoryTestBackend::CreateSharedTextureMemories(
     wgpu::Device& device,
-    int layerCount) {
+    uint32_t layerCount) {
     std::vector<wgpu::SharedTextureMemory> memories;
     for (auto& memory : CreatePerDeviceSharedTextureMemories({device}, layerCount)) {
         DAWN_ASSERT(memory.size() == 1u);
@@ -278,7 +278,7 @@ wgpu::Texture CreateReadTexture(wgpu::SharedTextureMemory memory) {
 
 std::vector<wgpu::SharedTextureMemory>
 SharedTextureMemoryTestBackend::CreateSinglePlanarSharedTextureMemories(wgpu::Device& device,
-                                                                        int layerCount) {
+                                                                        uint32_t layerCount) {
     std::vector<wgpu::SharedTextureMemory> out;
     for (auto& memory : CreateSharedTextureMemories(device, layerCount)) {
         wgpu::SharedTextureMemoryProperties properties;
@@ -297,7 +297,7 @@ std::vector<std::vector<wgpu::SharedTextureMemory>>
 SharedTextureMemoryTestBackend::CreatePerDeviceSharedTextureMemoriesFilterByUsage(
     const std::vector<wgpu::Device>& devices,
     wgpu::TextureUsage requiredUsage,
-    int layerCount) {
+    uint32_t layerCount) {
     std::vector<std::vector<wgpu::SharedTextureMemory>> out;
     for (auto& memories : CreatePerDeviceSharedTextureMemories(devices, layerCount)) {
         wgpu::SharedTextureMemoryProperties properties;
@@ -332,7 +332,7 @@ wgpu::Device SharedTextureMemoryTests::CreateDevice() {
 void SharedTextureMemoryTests::UseInRenderPass(wgpu::Device& deviceObj, wgpu::Texture& texture) {
     wgpu::CommandEncoder encoder = deviceObj.CreateCommandEncoder();
 
-    for (int layer = 0; layer < GetParam().mLayerCount; ++layer) {
+    for (uint32_t layer = 0; layer < GetParam().mLayerCount; ++layer) {
         wgpu::TextureViewDescriptor desc;
         desc.dimension = wgpu::TextureViewDimension::e2D;
         desc.baseArrayLayer = layer;
@@ -362,7 +362,7 @@ void SharedTextureMemoryTests::UseInCopy(wgpu::Device& deviceObj, wgpu::Texture&
     destination.buffer = deviceObj.CreateBuffer(&bufferDesc);
 
     wgpu::Extent3D size = {1, 1, 1};
-    for (int layer = 0; layer < GetParam().mLayerCount; ++layer) {
+    for (uint32_t layer = 0; layer < GetParam().mLayerCount; ++layer) {
         source.origin.z = layer;
         encoder.CopyTextureToBuffer(&source, &destination, &size);
     }

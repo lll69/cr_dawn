@@ -269,7 +269,7 @@ TEST(MutexCondVarProtectedTest, WaitDeadlock) {
 // between the two (including destruction of the cond var itself).
 TEST(MutexCondVarProtectedTest, NotifyIsInLock) {
     std::vector<std::unique_ptr<MutexCondVarProtected<bool>>> condVars;
-    for (size_t _ : Range(100)) {
+    for (size_t _ : Range(100u)) {
         condVars.push_back(std::make_unique<MutexCondVarProtected<bool>>(false));
     }
 

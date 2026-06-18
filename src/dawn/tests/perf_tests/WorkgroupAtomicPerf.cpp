@@ -147,7 +147,7 @@ void WorkgroupAtomicPerf::SetUpPerfTest() {
     std::vector<uint32_t> dataA(byteDstSize);
     std::random_device rnd_device;
     std::mt19937 twister{rnd_device()};
-    std::uniform_int_distribution<uint32_t> distrb(0, -1);
+    std::uniform_int_distribution<uint32_t> distrb(0);  // Second arg defaults to type max
 
     std::generate(dataA.begin(), dataA.end(), [&]() { return distrb(twister); });
 

@@ -473,7 +473,7 @@ TEST(LinkedList, ConcurrentInsertRemoveAndIsInList) {
 
     dawn::utils::RunInParallel(kNumThreads, [&](uint32_t threadIndex) {
         for (uint32_t i = 0; i < kNodesPerThread; i++) {
-            Node node(threadIndex * kNodesPerThread + i);
+            Node node(static_cast<int>(threadIndex * kNodesPerThread + i));
 
             // Insert and Remove must be protected by mutex
             {

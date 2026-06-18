@@ -225,7 +225,7 @@ TEST(CaptureWalkerTests, SurfaceDiscoverySkipsCommandBuffer) {
     EXPECT_FALSE(result.IsError());
 
     std::vector<schema::ObjectId> surfaceIds = visitor.GetSurfaceIds();
-    EXPECT_THAT(surfaceIds, ElementsAre(20));
+    EXPECT_THAT(surfaceIds, ElementsAre(20u));
 }
 
 }  // anonymous namespace

@@ -102,7 +102,8 @@ class GLTextureTestBase : public DawnTest {
         GLuint tex;
         gl.GenTextures(1, &tex);
         gl.BindTexture(GL_TEXTURE_2D, tex);
-        gl.TexImage2D(GL_TEXTURE_2D, 0, internalFormat, width, height, 0, format, type, data);
+        gl.TexImage2D(GL_TEXTURE_2D, 0, static_cast<GLint>(internalFormat),
+                      static_cast<GLint>(width), static_cast<GLint>(height), 0, format, type, data);
 
         return ScopedGLTexture(gl.DeleteTextures, tex);
     }

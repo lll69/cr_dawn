@@ -87,8 +87,8 @@ class SurfaceConfigurationValidationTests : public DawnTest {
         glfwGetFramebufferSize(window.get(), &width, &height);
 
         baseConfig.device = device;
-        baseConfig.width = width;
-        baseConfig.height = height;
+        baseConfig.width = static_cast<uint32_t>(width);
+        baseConfig.height = static_cast<uint32_t>(height);
         baseConfig.usage = wgpu::TextureUsage::RenderAttachment;
         baseConfig.viewFormatCount = 0;
         baseConfig.viewFormats = nullptr;

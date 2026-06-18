@@ -179,7 +179,7 @@ class MemoryDataBuilder {
         constexpr uint8_t paddingMask = 0x40u;
         // Data mask, masking the second most significant bit to 0, distinguished from padding
         // bytes and avoid NaN or Inf.
-        constexpr uint8_t dataMask = ~paddingMask;
+        constexpr uint8_t dataMask = static_cast<uint8_t>(~paddingMask);
         // Get a data byte
         auto NextDataByte = [&] {
             dataByte += 0x11u;

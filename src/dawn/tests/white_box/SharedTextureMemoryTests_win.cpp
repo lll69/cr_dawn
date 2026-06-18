@@ -175,12 +175,12 @@ class Backend : public SharedTextureMemoryTestBackend {
 
     // Create one basic shared texture memory. It should support most operations.
     wgpu::SharedTextureMemory CreateSharedTextureMemory(const wgpu::Device& device,
-                                                        int layerCount) override {
+                                                        uint32_t layerCount) override {
         return CreateSharedTextureMemory(device, layerCount, mUseKeyedMutex);
     }
 
     wgpu::SharedTextureMemory CreateSharedTextureMemory(const wgpu::Device& device,
-                                                        int layerCount,
+                                                        uint32_t layerCount,
                                                         bool useKeyedMutex) {
         ComPtr<ID3D11Device> d3d11Device = MakeD3D11Device(device);
 

@@ -460,7 +460,7 @@ ResultOrError<Ref<SharedTextureMemory>> SharedTextureMemory::Create(
     VkMemoryAllocateInfo memoryAllocateInfo = {};
     memoryAllocateInfo.sType = VK_STRUCTURE_TYPE_MEMORY_ALLOCATE_INFO;
     memoryAllocateInfo.allocationSize = memoryRequirements.size;
-    memoryAllocateInfo.memoryTypeIndex = memoryTypeIndex;
+    memoryAllocateInfo.memoryTypeIndex = static_cast<uint32_t>(memoryTypeIndex);
 
     VkImportMemoryFdInfoKHR importMemoryFdInfo;
     importMemoryFdInfo.sType = VK_STRUCTURE_TYPE_IMPORT_MEMORY_FD_INFO_KHR;

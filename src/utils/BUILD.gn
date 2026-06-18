@@ -90,6 +90,7 @@ config("dawn_warnings") {
       "-Wno-unused-template",
       "-Wno-covered-switch-default",
       "-Wno-missing-prototypes",
+      "-Wsign-conversion",
 
       # The lifetime-safety-* warnings are part of an experimental analysis.
       # Many individual diagnostics (like
