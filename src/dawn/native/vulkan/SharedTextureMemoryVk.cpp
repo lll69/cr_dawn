@@ -45,6 +45,7 @@
 #include "src/dawn/native/vulkan/VulkanError.h"
 #include "src/dawn/utils/SystemHandle.h"
 #include "src/utils/compiler.h"
+#include "src/utils/numeric.h"
 
 #if DAWN_PLATFORM_IS(ANDROID)
 #include <android/hardware_buffer.h>
@@ -460,7 +461,7 @@ ResultOrError<Ref<SharedTextureMemory>> SharedTextureMemory::Create(
     VkMemoryAllocateInfo memoryAllocateInfo = {};
     memoryAllocateInfo.sType = VK_STRUCTURE_TYPE_MEMORY_ALLOCATE_INFO;
     memoryAllocateInfo.allocationSize = memoryRequirements.size;
-    memoryAllocateInfo.memoryTypeIndex = memoryTypeIndex;
+    memoryAllocateInfo.memoryTypeIndex = sign_dcast(memoryTypeIndex);
 
     VkImportMemoryFdInfoKHR importMemoryFdInfo;
     importMemoryFdInfo.sType = VK_STRUCTURE_TYPE_IMPORT_MEMORY_FD_INFO_KHR;

@@ -39,6 +39,7 @@
 #include "src/dawn/native/vulkan/FencedDeleter.h"
 #include "src/dawn/native/vulkan/ResourceHeapVk.h"
 #include "src/dawn/native/vulkan/VulkanError.h"
+#include "src/utils/numeric.h"
 
 namespace dawn::native::vulkan {
 
@@ -185,7 +186,7 @@ ResultOrError<ResourceMemoryAllocation> ResourceMemoryAllocator::Allocate(
     MemoryKind kind,
     bool forceDisableSubAllocation) {
     // The Vulkan spec guarantees at least one memory type is valid.
-    int memoryType = FindBestTypeIndex(requirements, kind);
+    uint32_t memoryType = sign_cast(FindBestTypeIndex(requirements, kind));
     bool isLazyMemoryType = mAllocatorsPerType[memoryType]->IsLazyMemoryType();
     DAWN_ASSERT(memoryType >= 0);
 
