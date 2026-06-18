@@ -166,8 +166,8 @@ MaybeError EGLFunctions::LoadDisplayProcs(EGLDisplay display) {
         EGLint major, minor;
         DAWN_TRY(CheckEGL(*this, Initialize(display, &major, &minor), "eglInitialize"));
         DAWN_INVALID_IF(major != 1, "EGL version (%u) is not 1.", major);
-        mMajorVersion = major;
-        mMinorVersion = minor;
+        mMajorVersion = static_cast<uint32_t>(major);
+        mMinorVersion = static_cast<uint32_t>(minor);
     }
     {
         const char* rawExtensions = QueryString(display, EGL_EXTENSIONS);

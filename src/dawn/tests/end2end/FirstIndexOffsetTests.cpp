@@ -246,7 +246,7 @@ struct FragInputs {
                 break;
             case DrawMode::Indexed:
                 pass.SetIndexBuffer(indices, wgpu::IndexFormat::Uint32);
-                pass.DrawIndexed(1, 1, 0, firstVertex, firstInstance);
+                pass.DrawIndexed(1, 1, 0, static_cast<int32_t>(firstVertex), firstInstance);
                 break;
             case DrawMode::NonIndexedIndirect:
                 pass.DrawIndirect(indirectBuffer, 0);

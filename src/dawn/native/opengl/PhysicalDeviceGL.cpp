@@ -313,16 +313,16 @@ void PhysicalDevice::InitializeSupportedFeaturesImpl() {
 }
 
 namespace {
-ResultOrError<GLint> Get(const OpenGLFunctions& gl, GLenum pname) {
+ResultOrError<GLuint> Get(const OpenGLFunctions& gl, GLenum pname) {
     GLint value;
     DAWN_GL_TRY(gl, GetIntegerv(pname, &value));
-    return value;
+    return static_cast<GLuint>(value);
 }
 
-ResultOrError<GLint> GetIndexed(const OpenGLFunctions& gl, GLenum pname, GLuint index) {
+ResultOrError<GLuint> GetIndexed(const OpenGLFunctions& gl, GLenum pname, GLuint index) {
     GLint value;
     DAWN_GL_TRY(gl, GetIntegeri_v(pname, index, &value));
-    return value;
+    return static_cast<GLuint>(value);
 }
 }  // namespace
 
@@ -409,7 +409,7 @@ MaybeError PhysicalDevice::InitializeSupportedLimitsImpl(CombinedLimits* limits)
                     GetIndexed(gl, GL_MAX_COMPUTE_WORK_GROUP_SIZE, 1));
     DAWN_TRY_ASSIGN(limits->v1.maxComputeWorkgroupSizeZ,
                     GetIndexed(gl, GL_MAX_COMPUTE_WORK_GROUP_SIZE, 2));
-    GLint v[3];
+    GLuint v[3];
     DAWN_TRY_ASSIGN(v[0], GetIndexed(gl, GL_MAX_COMPUTE_WORK_GROUP_COUNT, 0));
     DAWN_TRY_ASSIGN(v[1], GetIndexed(gl, GL_MAX_COMPUTE_WORK_GROUP_COUNT, 1));
     DAWN_TRY_ASSIGN(v[2], GetIndexed(gl, GL_MAX_COMPUTE_WORK_GROUP_COUNT, 2));

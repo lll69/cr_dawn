@@ -203,10 +203,11 @@ class ParamGenerator {
             // Increment the Index by 1. If the i'th place reaches the maximum,
             // reset it to 0 and continue with the i+1'th place.
             for (int i = mIndex.size() - 1; i >= 0; --i) {
-                if (mIndex[i] >= mLastIndex[i]) {
-                    mIndex[i] = 0;
+                size_t ui = static_cast<size_t>(i);
+                if (mIndex[ui] >= mLastIndex[ui]) {
+                    mIndex[ui] = 0;
                 } else {
-                    mIndex[i]++;
+                    mIndex[ui]++;
                     return *this;
                 }
             }

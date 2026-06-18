@@ -275,7 +275,8 @@ fn main(
 TEST_P(SubgroupsShaderTests, ReadSubgroupSize) {
     DAWN_TEST_UNSUPPORTED_IF(!IsSubgroupsEnabledInWGSL());
 
-    for (uint32_t workgroupSize : {1, 2, 3, 4, 7, 8, 15, 16, 31, 32, 63, 64, 127, 128, 255, 256}) {
+    for (uint32_t workgroupSize :
+         {1u, 2u, 3u, 4u, 7u, 8u, 15u, 16u, 31u, 32u, 63u, 64u, 127u, 128u, 255u, 256u}) {
         TestReadSubgroupSize(workgroupSize);
     }
 }
@@ -720,8 +721,9 @@ fn main(
             }
 
             uint32_t expectedValueFromInvocation0Count =
-                (static_cast<int32_t>(mWorkgroupSize) < outputSubgroupSize) ? mWorkgroupSize
-                                                                            : outputSubgroupSize;
+                (static_cast<int32_t>(mWorkgroupSize) < outputSubgroupSize)
+                    ? mWorkgroupSize
+                    : static_cast<uint32_t>(outputSubgroupSize);
             uint32_t expectedValueFromOtherInvocationCount =
                 mWorkgroupSize - expectedValueFromInvocation0Count;
             if ((valueFromInvocation0Count != expectedValueFromInvocation0Count) ||
@@ -758,7 +760,8 @@ TEST_P(SubgroupsBroadcastTests, SubgroupBroadcast) {
         DAWN_TEST_UNSUPPORTED_IF(!IsShaderF16EnabledInWGSL());
     }
 
-    for (uint32_t workgroupSize : {1, 2, 3, 4, 7, 8, 15, 16, 31, 32, 63, 64, 127, 128, 255, 256}) {
+    for (uint32_t workgroupSize :
+         {1u, 2u, 3u, 4u, 7u, 8u, 15u, 16u, 31u, 32u, 63u, 64u, 127u, 128u, 255u, 256u}) {
         TestBroadcastSubgroupSize(workgroupSize);
     }
 }
@@ -964,7 +967,8 @@ TEST_P(SubgroupsShaderInclusiveTest, InclusiveExecution) {
                                                    GetParam().adapterProperties.deviceID));
     }
 
-    for (uint32_t workgroupSize : {1, 2, 3, 4, 7, 8, 15, 16, 31, 32, 63, 64, 127, 128, 255, 256}) {
+    for (uint32_t workgroupSize :
+         {1u, 2u, 3u, 4u, 7u, 8u, 15u, 16u, 31u, 32u, 63u, 64u, 127u, 128u, 255u, 256u}) {
         TestReadSubgroupSize(workgroupSize);
     }
 }

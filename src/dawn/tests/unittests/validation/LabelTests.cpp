@@ -108,7 +108,7 @@ TEST_F(LabelTest, BindGroupLayout) {
     // Test setting a label on a bad BindGroupLayout
     {
         wgpu::BindGroupLayoutEntry entry;
-        entry.binding = -1;
+        entry.binding = 0xFFFFFFFFu;
         entry.visibility = wgpu::ShaderStage(0xFFFF);
 
         descriptor.entryCount = 1;

@@ -36,7 +36,7 @@ namespace dawn::native::opengl {
 struct OpenGLFunctions;
 
 GLuint ToOpenGLCompareFunction(wgpu::CompareFunction compareFunction);
-GLint GetStencilMaskFromStencilFormat(wgpu::TextureFormat depthStencilFormat);
+GLuint GetStencilMaskFromStencilFormat(wgpu::TextureFormat depthStencilFormat);
 MaybeError CopyImageSubData(const OpenGLFunctions& gl,
                             Aspect srcAspects,
                             GLuint srcHandle,

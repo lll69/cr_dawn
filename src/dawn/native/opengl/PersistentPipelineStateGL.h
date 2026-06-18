@@ -51,7 +51,7 @@ class PersistentPipelineState {
     GLenum mStencilBackCompareFunction = GL_ALWAYS;
     GLenum mStencilFrontCompareFunction = GL_ALWAYS;
     GLuint mStencilReadMask = 0xffffffff;
-    GLuint mStencilReference = 0;
+    GLint mStencilReference = 0;
 };
 
 }  // namespace dawn::native::opengl

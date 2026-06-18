@@ -100,7 +100,7 @@ DAWN_MAKE_CACHE_REQUEST(CacheRequestForTesting, REQUEST_MEMBERS);
 // static_assert the expected types for various return types from the cache hit handler and cache
 // miss handler.
 TEST_P(CacheRequestTests, CacheResultTypes) {
-    EXPECT_CALL(mMockCache, LoadData(_, _, nullptr, 0)).WillRepeatedly(Return(0));
+    EXPECT_CALL(mMockCache, LoadData(_, _, nullptr, 0)).WillRepeatedly(Return(0u));
 
     // (int, ResultOrError<int>), should be ResultOrError<CacheResult<int>>.
     auto v1 = LoadOrRun(
@@ -162,7 +162,7 @@ TEST_P(CacheRequestTests, CacheKeyIgnoresUnsafeIgnoredValue) {
     req2.d = UnsafeUnserializedValue(&v2);
     req2.e = UnsafeUnserializedValue(Foo{24});
 
-    EXPECT_CALL(mMockCache, LoadData(_, _, nullptr, 0)).WillOnce(Return(0)).WillOnce(Return(0));
+    EXPECT_CALL(mMockCache, LoadData(_, _, nullptr, 0)).WillOnce(Return(0u)).WillOnce(Return(0u));
 
     static StrictMock<MockFunction<int(CacheRequestForTesting)>> cacheMissFn;
 
@@ -211,7 +211,7 @@ TEST_P(CacheRequestTests, CacheMiss) {
     static StrictMock<MockFunction<int(CacheRequestForTesting)>> cacheMissFn;
 
     // Mock a cache miss.
-    EXPECT_CALL(mMockCache, LoadData(_, _, nullptr, 0)).WillOnce(Return(0));
+    EXPECT_CALL(mMockCache, LoadData(_, _, nullptr, 0)).WillOnce(Return(0u));
 
     // Expect the cache miss, and return some value.
     int rv = 42;

@@ -160,8 +160,8 @@ TEST_P(SubresourceTrackingPerf, Run) {
 
 DAWN_INSTANTIATE_TEST_P(SubresourceTrackingPerf,
                         {D3D12Backend(), MetalBackend(), OpenGLBackend(), VulkanBackend()},
-                        {1, 4, 16, 256},
-                        {2, 3, 8});
+                        {1u, 4u, 16u, 256u},
+                        {2u, 3u, 8u});
 
 }  // anonymous namespace
 }  // namespace dawn

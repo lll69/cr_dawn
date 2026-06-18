@@ -121,8 +121,9 @@ MaybeError SwapChainEGL::PresentImpl() {
 
         DAWN_GL_TRY(gl, BindFramebuffer(GL_DRAW_FRAMEBUFFER, 0));
         DAWN_GL_TRY(gl, Scissor(0, 0, surfaceWidth, surfaceHeight));
-        DAWN_GL_TRY(gl, BlitFramebuffer(0, 0, mTexture->GetWidth(Aspect::Color),
-                                        mTexture->GetHeight(Aspect::Color), 0, surfaceHeight,
+        GLint textureWidth = static_cast<GLint>(mTexture->GetWidth(Aspect::Color));
+        GLint textureHeight = static_cast<GLint>(mTexture->GetHeight(Aspect::Color));
+        DAWN_GL_TRY(gl, BlitFramebuffer(0, 0, textureWidth, textureHeight, 0, surfaceHeight,
                                         surfaceWidth, 0, GL_COLOR_BUFFER_BIT, GL_LINEAR));
 
         DAWN_GL_TRY(gl, DeleteFramebuffers(1, &readFbo));

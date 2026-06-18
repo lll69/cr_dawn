@@ -107,7 +107,7 @@ MaybeError PipelineGL::InitializeBase(const OpenGLFunctions& gl,
         DAWN_GL_TRY(gl, GetProgramiv(mProgram, GL_INFO_LOG_LENGTH, &infoLogLength));
 
         if (infoLogLength > 1) {
-            std::vector<char> buffer(infoLogLength);
+            std::vector<char> buffer(static_cast<size_t>(infoLogLength));
             DAWN_GL_TRY(gl, GetProgramInfoLog(mProgram, infoLogLength, nullptr, &buffer[0]));
             return DAWN_VALIDATION_ERROR("Program link failed:\n%s", buffer.data());
         }

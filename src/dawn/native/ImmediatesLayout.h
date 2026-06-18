@@ -89,7 +89,8 @@ bool HasImmediates(Member Object::* ptr, const ImmediateMask& pipelineImmediateM
     ptrdiff_t offset = reinterpret_cast<char*>(&(obj.*ptr)) - reinterpret_cast<char*>(&obj);
     size_t size = sizeof(Member);
 
-    return pipelineImmediateMask.to_ulong() & GetImmediateBlockBits(offset, size).to_ulong();
+    return pipelineImmediateMask.to_ulong() &
+           GetImmediateBlockBits(static_cast<size_t>(offset), size).to_ulong();
 }
 
 template <typename Object, typename Member>

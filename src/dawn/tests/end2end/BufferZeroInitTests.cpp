@@ -1278,7 +1278,7 @@ TEST_P(BufferZeroInitTest, PaddingInitialized) {
                                &initTextureDesc.size);
         }
 
-        for (uint32_t extraBytes : {0, 1, 2, 3, 4}) {
+        for (uint32_t extraBytes : {0u, 1u, 2u, 3u, 4u}) {
             // Create a vertex buffer to hold a single vertex attribute.
             // Uniform usage is added to force even more padding on D3D12.
             // The buffer is internally padded and allocated as a larger buffer.

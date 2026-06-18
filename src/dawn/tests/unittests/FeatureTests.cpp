@@ -95,7 +95,7 @@ TEST_F(FeatureTests, AdapterWithRequiredFeatureDisabled) {
         native::Feature notSupportedFeature = static_cast<native::Feature>(i);
 
         std::vector<wgpu::FeatureName> featureNamesWithoutOne = kAllFeatureNames;
-        featureNamesWithoutOne.erase(featureNamesWithoutOne.begin() + i);
+        featureNamesWithoutOne.erase(featureNamesWithoutOne.begin() + static_cast<int64_t>(i));
 
         // Test that the default adapter validates features as expected.
         {

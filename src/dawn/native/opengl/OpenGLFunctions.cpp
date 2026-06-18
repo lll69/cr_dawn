@@ -33,15 +33,17 @@ namespace dawn::native::opengl {
 
 MaybeError OpenGLFunctions::Initialize(GLGetProcProc getProc) {
     DAWN_TRY(mVersion.Initialize(getProc));
+    int32_t major = static_cast<int>(mVersion.GetMajor());
+    int32_t minor = static_cast<int>(mVersion.GetMinor());
     if (mVersion.IsES()) {
 #if defined(DAWN_ENABLE_BACKEND_OPENGLES)
-        DAWN_TRY(LoadOpenGLESProcs(getProc, mVersion.GetMajor(), mVersion.GetMinor()));
+        DAWN_TRY(LoadOpenGLESProcs(getProc, major, minor));
 #else
         return DAWN_INTERNAL_ERROR("The OpenGLES backend is not enabled");
 #endif
     } else {
 #if defined(DAWN_ENABLE_BACKEND_DESKTOP_GL)
-        DAWN_TRY(LoadDesktopGLProcs(getProc, mVersion.GetMajor(), mVersion.GetMinor()));
+        DAWN_TRY(LoadDesktopGLProcs(getProc, major, minor));
 #else
         return DAWN_INTERNAL_ERROR("The OpenGL backend is not enabled");
 #endif

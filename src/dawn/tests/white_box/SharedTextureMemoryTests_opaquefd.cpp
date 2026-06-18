@@ -248,7 +248,7 @@ class Backend : public SharedTextureMemoryTestVulkanBackend {
 
     // Create one basic shared texture memory. It should support most operations.
     wgpu::SharedTextureMemory CreateSharedTextureMemory(const wgpu::Device& device,
-                                                        int layerCount) override {
+                                                        uint32_t layerCount) override {
         return CreateSharedTextureMemoryHelper(
             native::vulkan::ToBackend(native::FromAPI(device.Get())), 16, VK_FORMAT_R8G8B8A8_UNORM,
             VK_IMAGE_USAGE_TRANSFER_SRC_BIT | VK_IMAGE_USAGE_TRANSFER_DST_BIT |
@@ -261,7 +261,7 @@ class Backend : public SharedTextureMemoryTestVulkanBackend {
 
     std::vector<std::vector<wgpu::SharedTextureMemory>> CreatePerDeviceSharedTextureMemories(
         const std::vector<wgpu::Device>& devices,
-        int layerCount) override {
+        uint32_t layerCount) override {
         DAWN_ASSERT(!devices.empty());
 
         std::vector<std::vector<wgpu::SharedTextureMemory>> memories;
@@ -272,29 +272,27 @@ class Backend : public SharedTextureMemoryTestVulkanBackend {
                  VK_FORMAT_B8G8R8A8_UNORM,
                  VK_FORMAT_A2B10G10R10_UNORM_PACK32,
              }) {
-            for (VkImageUsageFlags usage : {
-                     VK_IMAGE_USAGE_TRANSFER_SRC_BIT | VK_IMAGE_USAGE_TRANSFER_DST_BIT |
-                         VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT | VK_IMAGE_USAGE_SAMPLED_BIT |
-                         VK_IMAGE_USAGE_STORAGE_BIT,
-                 }) {
-                auto* deviceVk = native::vulkan::ToBackend(native::FromAPI(devices[0].Get()));
-                if (!CheckFormatSupport(deviceVk, format, usage)) {
-                    // Skip this format if it is not supported.
-                    continue;
-                }
+            VkImageUsageFlags usage = VK_IMAGE_USAGE_TRANSFER_SRC_BIT |
+                                      VK_IMAGE_USAGE_TRANSFER_DST_BIT |
+                                      VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT |
+                                      VK_IMAGE_USAGE_SAMPLED_BIT | VK_IMAGE_USAGE_STORAGE_BIT;
+            auto* deviceVk = native::vulkan::ToBackend(native::FromAPI(devices[0].Get()));
+            if (!CheckFormatSupport(deviceVk, format, usage)) {
+                // Skip this format if it is not supported.
+                continue;
+            }
 
-                for (uint32_t size : {4, 64}) {
-                    CreateSharedTextureMemoryHelper(
-                        deviceVk, size, format, usage,
-                        [&](const wgpu::SharedTextureMemoryDescriptor* desc) {
-                            std::vector<wgpu::SharedTextureMemory> perDeviceMemories;
-                            for (auto& device : devices) {
-                                perDeviceMemories.push_back(device.ImportSharedTextureMemory(desc));
-                            }
-                            memories.push_back(std::move(perDeviceMemories));
-                            return true;
-                        });
-                }
+            for (uint32_t size : {4u, 64u}) {
+                CreateSharedTextureMemoryHelper(
+                    deviceVk, size, format, usage,
+                    [&](const wgpu::SharedTextureMemoryDescriptor* desc) {
+                        std::vector<wgpu::SharedTextureMemory> perDeviceMemories;
+                        for (auto& device : devices) {
+                            perDeviceMemories.push_back(device.ImportSharedTextureMemory(desc));
+                        }
+                        memories.push_back(std::move(perDeviceMemories));
+                        return true;
+                    });
             }
         }
         return memories;
@@ -507,7 +505,7 @@ DAWN_INSTANTIATE_PREFIXED_TEST_P(
     {VulkanBackend()},
     {Backend<wgpu::FeatureName::SharedFenceVkSemaphoreOpaqueFD, false>::GetInstance(),
      Backend<wgpu::FeatureName::SharedFenceSyncFD, false>::GetInstance()},
-    {1});
+    {1u});
 
 // Only test DedicatedAllocation == false because validation never actually creates an allocation.
 // Passing true wouldn't give extra coverage.
@@ -517,7 +515,7 @@ DAWN_INSTANTIATE_PREFIXED_TEST_P(
     {VulkanBackend()},
     {Backend<wgpu::FeatureName::SharedFenceVkSemaphoreOpaqueFD, false>::GetInstance(),
      Backend<wgpu::FeatureName::SharedFenceSyncFD, false>::GetInstance()},
-    {1});
+    {1u});
 
 DAWN_INSTANTIATE_PREFIXED_TEST_P(
     Vulkan,
@@ -527,7 +525,7 @@ DAWN_INSTANTIATE_PREFIXED_TEST_P(
      Backend<wgpu::FeatureName::SharedFenceSyncFD, false>::GetInstance(),
      Backend<wgpu::FeatureName::SharedFenceVkSemaphoreOpaqueFD, true>::GetInstance(),
      Backend<wgpu::FeatureName::SharedFenceSyncFD, true>::GetInstance()},
-    {1});
+    {1u});
 
 }  // anonymous namespace
 }  // namespace dawn::native::vulkan

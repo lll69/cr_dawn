@@ -1897,7 +1897,7 @@ TEST_F(BindGroupLayoutValidationTest, StaticSamplerNotSupportedWithoutFeatureEna
 
 // Control case for a valid use of bindingArraySize
 TEST_F(BindGroupLayoutValidationTest, ArraySizeSuccess) {
-    for (uint32_t bindingArraySize : {0, 1, 2}) {
+    for (uint32_t bindingArraySize : {0u, 1u, 2u}) {
         wgpu::BindGroupLayoutEntry entry;
         entry.binding = 0;
         entry.visibility = wgpu::ShaderStage::Fragment;

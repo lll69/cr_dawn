@@ -576,7 +576,7 @@ ResultOrError<GLuint> ShaderModule::CompileShader(
         DAWN_GL_TRY(gl, GetShaderiv(shader, GL_INFO_LOG_LENGTH, &infoLogLength));
 
         if (infoLogLength > 1) {
-            std::vector<char> buffer(infoLogLength);
+            std::vector<char> buffer(static_cast<size_t>(infoLogLength));
             DAWN_GL_TRY(gl, GetShaderInfoLog(shader, infoLogLength, nullptr, &buffer[0]));
             DAWN_GL_TRY(gl, DeleteShader(shader));
             return DAWN_VALIDATION_ERROR("%s\nProgram compilation failed:\n%s", source,

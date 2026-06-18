@@ -1338,7 +1338,7 @@ MaybeError Texture::ClearTexture(CommandRecordingContext* recordingContext,
 
         DAWN_UNSAFE_TODO(DAWN_TRY(device->GetDynamicUploader()->WithUploadReservation(
             uploadSize, blockInfo.byteSize, [&](UploadReservation reservation) -> MaybeError {
-                memset(reservation.mappedPointer, uClearColor, uploadSize);
+                memset(reservation.mappedPointer, static_cast<int32_t>(uClearColor), uploadSize);
 
                 std::vector<VkBufferImageCopy> regions;
                 for (uint32_t level = range.baseMipLevel;

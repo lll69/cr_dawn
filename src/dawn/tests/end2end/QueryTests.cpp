@@ -851,7 +851,7 @@ class TimestampQueryTests : public TimestampQueryTestsBase {
             EncodeComputeTimestampWrites(encoder, timestampWritesOnAnotherPass, hasPipeline);
         }
 
-        int currentOffset = 0;
+        size_t currentOffset = 0;
         if (timestampWrites.beginningOfPassWriteIndex != wgpu::kQuerySetIndexUndefined) {
             encoder.ResolveQuerySet(timestampWrites.querySet,
                                     timestampWrites.beginningOfPassWriteIndex, 1, destination,
@@ -914,7 +914,7 @@ class TimestampQueryTests : public TimestampQueryTestsBase {
                                         hasFragmentStage);
         }
 
-        int currentOffset = 0;
+        uint64_t currentOffset = 0;
         if (timestampWrites.beginningOfPassWriteIndex != wgpu::kQuerySetIndexUndefined) {
             encoder.ResolveQuerySet(timestampWrites.querySet,
                                     timestampWrites.beginningOfPassWriteIndex, 1, destination,

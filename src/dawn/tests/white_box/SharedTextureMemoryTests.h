@@ -52,7 +52,7 @@ class SharedTextureMemoryTestBackend {
 
     // Create one basic shared texture memory. It should support most operations.
     virtual wgpu::SharedTextureMemory CreateSharedTextureMemory(const wgpu::Device& device,
-                                                                int layerCount) = 0;
+                                                                uint32_t layerCount) = 0;
 
     // Create a variety of valid SharedTextureMemory for testing, one on each device.
     // Backends should return all interesting types of shared texture memory here, including
@@ -60,7 +60,7 @@ class SharedTextureMemoryTestBackend {
     // The inner vector is a vector of the same memory imported to each device.
     virtual std::vector<std::vector<wgpu::SharedTextureMemory>>
     CreatePerDeviceSharedTextureMemories(const std::vector<wgpu::Device>& devices,
-                                         int layerCount) = 0;
+                                         uint32_t layerCount) = 0;
 
     // Import `fence` which may have been created on some other device, onto `importingDevice`.
     wgpu::SharedFence ImportFenceTo(const wgpu::Device& importingDevice,
@@ -69,20 +69,20 @@ class SharedTextureMemoryTestBackend {
     // Shorthand version of `CreatePerDeviceSharedTextureMemories` that creates memories on a single
     // device.
     std::vector<wgpu::SharedTextureMemory> CreateSharedTextureMemories(wgpu::Device& device,
-                                                                       int layerCount);
+                                                                       uint32_t layerCount);
 
     // Wrapper around CreateSharedTextureMemories() that restricts the returned
     // vector to only the single-planar instances.
     std::vector<wgpu::SharedTextureMemory> CreateSinglePlanarSharedTextureMemories(
         wgpu::Device& device,
-        int layerCount);
+        uint32_t layerCount);
 
     // Wrapper around CreatePerDeviceSharedTextureMemories that filters the memories by
     // usage to ensure they have `requiredUsage`.
     std::vector<std::vector<wgpu::SharedTextureMemory>>
     CreatePerDeviceSharedTextureMemoriesFilterByUsage(const std::vector<wgpu::Device>& devices,
                                                       wgpu::TextureUsage requiredUsage,
-                                                      int layerCount);
+                                                      uint32_t layerCount);
 
     // Return true if the test should always use the same device.
     // Some interop paths require the same underyling backend device.
@@ -154,7 +154,7 @@ inline std::ostream& operator<<(std::ostream& o, SharedTextureMemoryTestBackend*
 }
 
 using Backend = SharedTextureMemoryTestBackend*;
-using LayerCount = int;
+using LayerCount = uint32_t;
 DAWN_TEST_PARAM_STRUCT(SharedTextureMemoryTestParams, Backend, LayerCount);
 
 class SharedTextureMemoryNoFeatureTests : public DawnTestWithParams<SharedTextureMemoryTestParams> {

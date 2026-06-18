@@ -85,8 +85,8 @@ class SurfaceTests : public DawnTest {
         glfwGetFramebufferSize(mWindow.get(), &width, &height);
 
         baseConfig.device = device;
-        baseConfig.width = width;
-        baseConfig.height = height;
+        baseConfig.width = static_cast<uint32_t>(width);
+        baseConfig.height = static_cast<uint32_t>(height);
         baseConfig.usage = wgpu::TextureUsage::RenderAttachment;
         baseConfig.viewFormatCount = 0;
         baseConfig.viewFormats = nullptr;
@@ -396,7 +396,7 @@ TEST_P(SurfaceTests, ResizingSurfaceOnly) {
 
     wgpu::Surface surface = CreateTestSurface();
 
-    for (int i = 0; i < 10; i++) {
+    for (uint32_t i = 0; i < 10; i++) {
         wgpu::SurfaceConfiguration config = GetPreferredConfiguration(surface);
         config.width += i * 10;
         config.height -= i * 10;
@@ -460,8 +460,8 @@ TEST_P(SurfaceTests, ResizingWindowAndSurface) {
         glfwGetFramebufferSize(mWindow.get(), &width, &height);
 
         wgpu::SurfaceConfiguration config = GetPreferredConfiguration(surface);
-        config.width = width;
-        config.height = height;
+        config.width = static_cast<uint32_t>(width);
+        config.height = static_cast<uint32_t>(height);
         surface.Configure(&config);
 
         wgpu::SurfaceTexture surfaceTexture;

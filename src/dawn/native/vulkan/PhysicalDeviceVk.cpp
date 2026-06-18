@@ -1680,10 +1680,10 @@ void PhysicalDevice::PopulateBackendProperties(UnpackedPtr<AdapterInfo>& info,
     if (auto* drmProperties = info.Get<AdapterPropertiesDrm>()) {
         drmProperties->hasPrimary = mDeviceInfo.drmProperties.hasPrimary;
         drmProperties->hasRender = mDeviceInfo.drmProperties.hasRender;
-        drmProperties->primaryMajor = mDeviceInfo.drmProperties.primaryMajor;
-        drmProperties->primaryMinor = mDeviceInfo.drmProperties.primaryMinor;
-        drmProperties->renderMajor = mDeviceInfo.drmProperties.renderMajor;
-        drmProperties->renderMinor = mDeviceInfo.drmProperties.renderMinor;
+        drmProperties->primaryMajor = static_cast<uint64_t>(mDeviceInfo.drmProperties.primaryMajor);
+        drmProperties->primaryMinor = static_cast<uint64_t>(mDeviceInfo.drmProperties.primaryMinor);
+        drmProperties->renderMajor = static_cast<uint64_t>(mDeviceInfo.drmProperties.renderMajor);
+        drmProperties->renderMinor = static_cast<uint64_t>(mDeviceInfo.drmProperties.renderMinor);
     }
     if (auto* subgroupMatrixConfigs = info.Get<AdapterPropertiesSubgroupMatrixConfigs>()) {
         std::vector<SubgroupMatrixConfig> supportedConfigs =

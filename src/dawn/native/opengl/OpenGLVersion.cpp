@@ -41,17 +41,17 @@ MaybeError OpenGLVersion::Initialize(GLGetProcProc getProc) {
         return DAWN_INTERNAL_ERROR("Couldn't load glGetString");
     }
 
-    const char* version = reinterpret_cast<const char*>(getString(GL_VERSION));
+    std::string_view version(reinterpret_cast<const char*>(getString(GL_VERSION)));
 
-    if (DAWN_UNSAFE_TODO(strstr(version, "OpenGL ES")) != nullptr) {
+    if (version.find("OpenGL ES") != std::string::npos) {
         // ES spec states that the GL_VERSION string will be in the following format:
         // "OpenGL ES N.M vendor-specific information"
         mStandard = Standard::ES;
-        mMajorVersion = DAWN_UNSAFE_TODO(version[10]) - '0';
-        mMinorVersion = DAWN_UNSAFE_TODO(version[12]) - '0';
+        mMajorVersion = static_cast<uint32_t>(version[10] - '0');
+        mMinorVersion = static_cast<uint32_t>(version[12] - '0');
 
         // The minor version shouldn't get to two digits.
-        DAWN_UNSAFE_TODO(DAWN_ASSERT(strlen(version) <= 13 || !isdigit(version[13])));
+        DAWN_ASSERT(version.size() <= 13 || !isdigit(version[13]));
     } else {
         // OpenGL spec states the GL_VERSION string will be in the following format:
         // <version number><space><vendor-specific information>
@@ -59,11 +59,11 @@ MaybeError OpenGLVersion::Initialize(GLGetProcProc getProc) {
         // number.minor number.release number, where the numbers all have one or more
         // digits
         mStandard = Standard::Desktop;
-        mMajorVersion = version[0] - '0';
-        mMinorVersion = DAWN_UNSAFE_TODO(version[2]) - '0';
+        mMajorVersion = static_cast<uint32_t>(version[0] - '0');
+        mMinorVersion = static_cast<uint32_t>(version[2] - '0');
 
         // The minor version shouldn't get to two digits.
-        DAWN_UNSAFE_TODO(DAWN_ASSERT(strlen(version) <= 3 || !isdigit(version[3])));
+        DAWN_ASSERT(version.size() <= 3 || !isdigit(version[3]));
     }
 
     return {};

@@ -42,7 +42,7 @@ ResultOrError<Ref<QuerySet>> QuerySet::Create(Device* device,
     if (!querySet->mQueries.empty()) {
         DAWN_TRY(device->EnqueueGL(
             [querySet, count = descriptor->count](const OpenGLFunctions& gl) -> MaybeError {
-                DAWN_GL_TRY(gl, GenQueries(count, querySet->mQueries.data()));
+                DAWN_GL_TRY(gl, GenQueries(static_cast<GLsizei>(count), querySet->mQueries.data()));
                 return {};
             }));
     }
@@ -63,8 +63,8 @@ void QuerySet::DestroyImpl(DestroyReason reason) {
             this, &QuerySet::GetQueries, reason,
             [](const OpenGLFunctions& gl,
                const ityp::vector<QueryIndex, GLuint>& queries) -> MaybeError {
-                DAWN_GL_TRY_IGNORE_ERRORS(gl,
-                                          DeleteQueries(uint32_t{queries.size()}, queries.data()));
+                DAWN_GL_TRY_IGNORE_ERRORS(
+                    gl, DeleteQueries(dchecked_cast<GLsizei>(queries.size()), queries.data()));
                 return {};
             }));
     }

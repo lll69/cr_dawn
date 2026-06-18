@@ -163,7 +163,7 @@ void DynamicUploader::Deallocate(ExecutionSerial lastCompletedSerial, bool freeA
 
     // Reclaim memory within the ring buffers by ticking (or removing requests no longer
     // in-flight).
-    size_t i = 0;
+    uint32_t i = 0;
     while (i < mRingBuffers.size()) {
         mRingBuffers[i]->mAllocator.Deallocate(lastCompletedSerial);
 
@@ -171,7 +171,7 @@ void DynamicUploader::Deallocate(ExecutionSerial lastCompletedSerial, bool freeA
         // again unless explicitly asked to do so. The last buffer is the largest.
         const bool shouldFree = (i < mRingBuffers.size() - 1) || freeAll;
         if (mRingBuffers[i]->mAllocator.Empty() && shouldFree) {
-            mRingBuffers.erase(mRingBuffers.begin() + i);
+            mRingBuffers.erase(mRingBuffers.begin() + static_cast<int32_t>(i));
         } else {
             i++;
         }

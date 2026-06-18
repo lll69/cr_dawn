@@ -490,7 +490,7 @@ TEST_P(ExternalTextureTests, TextureDimensionsWithTextureView) {
     descriptor.usage = wgpu::TextureUsage::TextureBinding | wgpu::TextureUsage::RenderAttachment;
     wgpu::Texture texture = device.CreateTexture(&descriptor);
 
-    for (const auto& mipLevel : {0, 1}) {
+    for (const auto& mipLevel : {0u, 1u}) {
         wgpu::TextureViewDescriptor textureViewDesc;
         textureViewDesc.dimension = wgpu::TextureViewDimension::e2D;
         textureViewDesc.mipLevelCount = 1;
@@ -2009,7 +2009,7 @@ TEST_P(ExternalTextureTests, UseExternalTextureWithDynamicOffset) {
     csDesc.layout = pl;
     wgpu::ComputePipeline pipeline = device.CreateComputePipeline(&csDesc);
 
-    for (uint32_t offset : {0, 256}) {
+    for (uint32_t offset : {0u, 256u}) {
         // Run the pipeline and check the results.
         wgpu::BufferDescriptor resultDesc = {
             .usage = wgpu::BufferUsage::Storage | wgpu::BufferUsage::CopySrc,

@@ -651,7 +651,8 @@ MaybeError CommandBufferStateTracker::CheckMissingAspects(ValidationAspects aspe
         ImmediateMask requiredMask = mLastPipeline->GetUserImmediateSlots();
         if (!IsSubset(requiredMask, mImmediateDataMask)) {
             ImmediateMask missing = requiredMask & ~mImmediateDataMask;
-            size_t firstMissing = std::countr_zero(static_cast<uint64_t>(missing.to_ullong()));
+            size_t firstMissing =
+                static_cast<size_t>(std::countr_zero(static_cast<uint64_t>(missing.to_ullong())));
             return DAWN_VALIDATION_ERROR("Required immediate data at offset %u was not set.",
                                          firstMissing * kImmediateElementByteSize);
         }

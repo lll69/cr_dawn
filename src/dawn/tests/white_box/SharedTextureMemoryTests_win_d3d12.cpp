@@ -105,7 +105,7 @@ class BackendD3D12 : public SharedTextureMemoryTestBackend {
     }
 
     wgpu::SharedTextureMemory CreateSharedTextureMemory(const wgpu::Device& device,
-                                                        int layerCount) override {
+                                                        uint32_t layerCount) override {
         ComPtr<ID3D12Device> d3d12Device = MakeD3D12Device(device);
 
         // Create a DX12 resource.
@@ -158,7 +158,7 @@ class BackendD3D12 : public SharedTextureMemoryTestBackend {
 
     std::vector<std::vector<wgpu::SharedTextureMemory>> CreatePerDeviceSharedTextureMemories(
         const std::vector<wgpu::Device>& devices,
-        int layerCount) override {
+        uint32_t layerCount) override {
         std::vector<std::vector<wgpu::SharedTextureMemory>> memories;
         ComPtr<ID3D12Device> d3d12Device = MakeD3D12Device(devices[0]);
 

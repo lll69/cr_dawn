@@ -639,7 +639,7 @@ TEST_P(SharedBufferMemoryTests, ImportExportSharedFences) {
 
     // Each loop checks the value of a storage buffer is correct and increments the value in a
     // compute shader. Every loop exports a shared fence, which will be imported in the next loop.
-    for (int i = 0; i < 5; i++) {
+    for (uint32_t i = 0; i < 5; i++) {
         // Begin access and check the contents within Dawn.
         wgpu::SharedBufferMemoryBeginAccessDescriptor beginAccessDesc;
         beginAccessDesc.initialized = true;

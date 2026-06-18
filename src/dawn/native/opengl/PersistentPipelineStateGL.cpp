@@ -54,11 +54,11 @@ MaybeError PersistentPipelineState::SetStencilFuncsAndMask(const OpenGLFunctions
 
 MaybeError PersistentPipelineState::SetStencilReference(const OpenGLFunctions& gl,
                                                         uint32_t stencilReference) {
-    if (mStencilReference == stencilReference) {
+    if (mStencilReference == static_cast<GLint>(stencilReference)) {
         return {};
     }
 
-    mStencilReference = stencilReference;
+    mStencilReference = static_cast<GLint>(stencilReference);
     return CallGLStencilFunc(gl);
 }
 

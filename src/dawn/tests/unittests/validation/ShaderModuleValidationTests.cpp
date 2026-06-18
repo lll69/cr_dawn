@@ -934,12 +934,14 @@ TEST_F(ShaderModuleMaxInterStageShaderVariablesValidationTest, Test) {
                 }
             }
             if (canTest) {
-                uint32_t variablesCount = kMaxInterStageShaderVariables - std::popcount(mask);
+                uint32_t variablesCount =
+                    kMaxInterStageShaderVariables - static_cast<uint32_t>(std::popcount(mask));
                 CheckTestPipeline(true, variablesCount, wgpu::ShaderStage::Fragment,
                                   builtInDeclarations.c_str());
             }
             if (canTest) {
-                uint32_t variablesCount = kMaxInterStageShaderVariables - std::popcount(mask) + 1;
+                uint32_t variablesCount =
+                    kMaxInterStageShaderVariables - static_cast<uint32_t>(std::popcount(mask)) + 1;
                 CheckTestPipeline(false, variablesCount, wgpu::ShaderStage::Fragment,
                                   builtInDeclarations.c_str());
             }

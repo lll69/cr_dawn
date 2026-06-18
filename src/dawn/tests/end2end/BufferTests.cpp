@@ -491,11 +491,12 @@ TEST_P(BufferMappingTests, MapWrite_ManySimultaneous) {
             wgpu::GetInstanceLimits(&instanceLimits);
             do {
                 size_t waitCount = std::min(count, instanceLimits.timedWaitAnyMaxCount);
-                auto waitInfoStart = waitInfos.begin() + (count - waitCount);
+                auto waitInfoStart = waitInfos.begin() + static_cast<int32_t>(count - waitCount);
                 GetInstance().WaitAny(waitCount, &*waitInfoStart, UINT64_MAX);
-                auto it = std::partition(waitInfoStart, waitInfoStart + waitCount,
-                                         [](const auto& info) { return !info.completed; });
-                count = std::distance(waitInfos.begin(), it);
+                auto it =
+                    std::partition(waitInfoStart, waitInfoStart + static_cast<int32_t>(waitCount),
+                                   [](const auto& info) { return !info.completed; });
+                count = static_cast<size_t>(std::distance(waitInfos.begin(), it));
             } while (count > 0);
             break;
         }
@@ -777,7 +778,7 @@ class BufferMappingCallbackTests : public BufferMappingTests {
                 GetInstance().WaitAny(count, waitInfos.data(), UINT64_MAX);
                 auto it = std::partition(waitInfos.begin(), waitInfos.end(),
                                          [](const auto& info) { return !info.completed; });
-                count = std::distance(waitInfos.begin(), it);
+                count = static_cast<size_t>(std::distance(waitInfos.begin(), it));
             } while (count > 0);
         } else {
             do {

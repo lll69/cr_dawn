@@ -862,7 +862,7 @@ TEST_F(CompressedTextureFormatsValidationTests, TextureUsage) {
 // Test that using various MipLevelCount is allowed for compressed formats.
 TEST_F(CompressedTextureFormatsValidationTests, MipLevelCount) {
     for (wgpu::TextureFormat format : utils::kCompressedFormats) {
-        for (uint32_t mipLevels : {1, 3, 6}) {
+        for (uint32_t mipLevels : {1u, 3u, 6u}) {
             wgpu::TextureDescriptor descriptor = CreateDefaultTextureDescriptor();
             descriptor.format = format;
             descriptor.mipLevelCount = mipLevels;

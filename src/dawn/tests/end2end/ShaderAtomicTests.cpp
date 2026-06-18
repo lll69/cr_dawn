@@ -60,8 +60,8 @@ std::ostream& operator<<(std::ostream& o, ShaderAtomicOp shader_op) {
     return o;
 }
 
-using WorkgroupSizeParameter = int;
-using DispatchSizeParameter = int;
+using WorkgroupSizeParameter = uint32_t;
+using DispatchSizeParameter = uint32_t;
 using ShaderAtomicUseArray = bool;
 DAWN_TEST_PARAM_STRUCT(SubgroupsShaderTestsParams,
                        ShaderAtomicUseArray,
@@ -475,7 +475,7 @@ fn main(@builtin(local_invocation_index) local_invocation_index: u32,
         GetParam().mDispatchSizeParameter,
         static_cast<uint32_t>(GetParam().mWorkgroupSizeParameter + kInitStartValueShader));
 
-    wgpu::Buffer output = CreateBuffer(GetParam().mDispatchSizeParameter, -1);
+    wgpu::Buffer output = CreateBuffer(GetParam().mDispatchSizeParameter, 0xFFFFFFFFu);
     wgpu::BindGroup bindGroup =
         utils::MakeBindGroup(device, pipeline.GetBindGroupLayout(0), {{0, output}});
 
@@ -500,18 +500,18 @@ DAWN_INSTANTIATE_TEST_P(ShaderAtomicTests,
                         /*Supporting only modern graphics backends for now.*/
                         {D3D12Backend(), MetalBackend(), VulkanBackend(), WebGPUBackend()},
                         {true, false}, /*use shader array*/
-                        {1,  2,  3,  4,  5,  6,   7,   8,   9,   13, 15,
-                         16, 31, 32, 53, 64, 111, 128, 137, 173, 256}, /* workgroup size*/
+                        {1u,  2u,  3u,  4u,  5u,  6u,   7u,   8u,   9u,   13u, 15u,
+                         16u, 31u, 32u, 53u, 64u, 111u, 128u, 137u, 173u, 256u}, /* workgroup size*/
                         {
-                            1,
+                            1u,
                         }, /*dispatch size */
                         {ShaderAtomicOp::AtomicAdd, ShaderAtomicOp::AtomicCASFakeAdd});
 
 DAWN_INSTANTIATE_TEST_P(ShaderAtomicVec2Tests,
                         {VulkanBackend(), MetalBackend(), D3D12Backend()},
-                        {1,  2,  3,  4,  5,  6,   7,   8,   9,   13, 15,
-                         16, 31, 32, 53, 64, 111, 128, 137, 173, 256}, /* workgroup size*/
-                        {1, 2, 7, 15}                                  /*dispatch size */
+                        {1u,  2u,  3u,  4u,  5u,  6u,   7u,   8u,   9u,   13u, 15u,
+                         16u, 31u, 32u, 53u, 64u, 111u, 128u, 137u, 173u, 256u}, /* workgroup size*/
+                        {1u, 2u, 7u, 15u}                                        /*dispatch size */
 );
 
 }  // anonymous namespace

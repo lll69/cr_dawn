@@ -504,7 +504,8 @@ class ComputeMultipleDispatchesTests : public DawnTestWithParams<Params> {
                 indirectBufferData[indirectStart] > maxComputeWorkgroupsPerDimension ||
                 indirectBufferData[indirectStart + 1] > maxComputeWorkgroupsPerDimension ||
                 indirectBufferData[indirectStart + 2] > maxComputeWorkgroupsPerDimension) {
-                std::copy(kSentinelData.begin(), kSentinelData.end(), expected.begin() + o);
+                std::copy(kSentinelData.begin(), kSentinelData.end(),
+                          expected.begin() + static_cast<int32_t>(o));
             } else {
                 expected[o] = indirectBufferData[indirectStart];
                 expected[o + 1] = indirectBufferData[indirectStart + 1];

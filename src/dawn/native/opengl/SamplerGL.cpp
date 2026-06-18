@@ -37,7 +37,7 @@
 namespace dawn::native::opengl {
 
 namespace {
-GLenum MagFilterMode(wgpu::FilterMode filter) {
+GLint MagFilterMode(wgpu::FilterMode filter) {
     switch (filter) {
         case wgpu::FilterMode::Nearest:
             return GL_NEAREST;
@@ -49,7 +49,7 @@ GLenum MagFilterMode(wgpu::FilterMode filter) {
     DAWN_UNREACHABLE();
 }
 
-GLenum MinFilterMode(wgpu::FilterMode minFilter, wgpu::MipmapFilterMode mipMapFilter) {
+GLint MinFilterMode(wgpu::FilterMode minFilter, wgpu::MipmapFilterMode mipMapFilter) {
     switch (minFilter) {
         case wgpu::FilterMode::Nearest:
             switch (mipMapFilter) {
@@ -75,7 +75,7 @@ GLenum MinFilterMode(wgpu::FilterMode minFilter, wgpu::MipmapFilterMode mipMapFi
     DAWN_UNREACHABLE();
 }
 
-GLenum WrapMode(wgpu::AddressMode mode) {
+GLint WrapMode(wgpu::AddressMode mode) {
     switch (mode) {
         case wgpu::AddressMode::Repeat:
             return GL_REPEAT;
@@ -142,8 +142,10 @@ MaybeError Sampler::Initialize(const SamplerDescriptor* descriptor) {
         if (self->GetCompareFunction() != wgpu::CompareFunction::Undefined) {
             DAWN_GL_TRY(
                 gl, SamplerParameteri(handle, GL_TEXTURE_COMPARE_MODE, GL_COMPARE_REF_TO_TEXTURE));
-            DAWN_GL_TRY(gl, SamplerParameteri(handle, GL_TEXTURE_COMPARE_FUNC,
-                                              ToOpenGLCompareFunction(self->GetCompareFunction())));
+            DAWN_GL_TRY(
+                gl, SamplerParameteri(
+                        handle, GL_TEXTURE_COMPARE_FUNC,
+                        static_cast<GLint>(ToOpenGLCompareFunction(self->GetCompareFunction()))));
         }
 
         if (HasAnisotropicFiltering(gl)) {

@@ -92,14 +92,16 @@ class Backend : public SharedTextureMemoryTestVulkanBackend {
         dmaBufDesc.drmModifier = gbm_bo_get_modifier(bo);
 
         wgpu::SharedTextureMemoryDmaBufPlane planes[GBM_MAX_PLANES];
-        dmaBufDesc.planeCount = gbm_bo_get_plane_count(bo);
+        dmaBufDesc.planeCount = static_cast<size_t>(gbm_bo_get_plane_count(bo));
         dmaBufDesc.planes = planes;
         DAWN_ASSERT(dmaBufDesc.planeCount <= GBM_MAX_PLANES);
 
         for (uint32_t plane = 0; plane < dmaBufDesc.planeCount; ++plane) {
             DAWN_UNSAFE_TODO(planes[plane]).fd = gbm_bo_get_fd(bo);
-            DAWN_UNSAFE_TODO(planes[plane]).stride = gbm_bo_get_stride_for_plane(bo, plane);
-            DAWN_UNSAFE_TODO(planes[plane]).offset = gbm_bo_get_offset(bo, plane);
+            DAWN_UNSAFE_TODO(planes[plane]).stride =
+                static_cast<uint32_t>(gbm_bo_get_stride_for_plane(bo, static_cast<int32_t>(plane)));
+            DAWN_UNSAFE_TODO(planes[plane]).offset =
+                static_cast<uint32_t>(gbm_bo_get_offset(bo, static_cast<int32_t>(plane)));
         }
 
         std::string label = MakeLabel(dmaBufDesc);
@@ -119,7 +121,7 @@ class Backend : public SharedTextureMemoryTestVulkanBackend {
 
     // Create one basic shared texture memory. It should support most operations.
     wgpu::SharedTextureMemory CreateSharedTextureMemory(const wgpu::Device& device,
-                                                        int layerCount) override {
+                                                        uint32_t layerCount) override {
         auto format = GBM_FORMAT_ABGR8888;
         auto usage = GBM_BO_USE_LINEAR;
 
@@ -133,7 +135,7 @@ class Backend : public SharedTextureMemoryTestVulkanBackend {
 
     std::vector<std::vector<wgpu::SharedTextureMemory>> CreatePerDeviceSharedTextureMemories(
         const std::vector<wgpu::Device>& devices,
-        int layerCount) override {
+        uint32_t layerCount) override {
         std::vector<std::vector<wgpu::SharedTextureMemory>> memories;
         for (uint32_t format : {
                  GBM_FORMAT_R8,
@@ -154,7 +156,7 @@ class Backend : public SharedTextureMemoryTestVulkanBackend {
                 if (!gbm_device_is_format_supported(mGbmDevice, format, usage)) {
                     continue;
                 }
-                for (uint32_t size : {4, 64}) {
+                for (uint32_t size : {4u, 64u}) {
                     CreateSharedTextureMemoryHelper(
                         size, format, usage, [&](const wgpu::SharedTextureMemoryDescriptor& desc) {
                             std::vector<wgpu::SharedTextureMemory> perDeviceMemories;
@@ -228,7 +230,7 @@ DAWN_INSTANTIATE_PREFIXED_TEST_P(
     {VulkanBackend()},
     {Backend<wgpu::FeatureName::SharedFenceVkSemaphoreOpaqueFD>::GetInstance(),
      Backend<wgpu::FeatureName::SharedFenceSyncFD>::GetInstance()},
-    {1});
+    {1u});
 
 DAWN_INSTANTIATE_PREFIXED_TEST_P(
     Vulkan,
@@ -236,7 +238,7 @@ DAWN_INSTANTIATE_PREFIXED_TEST_P(
     {VulkanBackend()},
     {Backend<wgpu::FeatureName::SharedFenceVkSemaphoreOpaqueFD>::GetInstance(),
      Backend<wgpu::FeatureName::SharedFenceSyncFD>::GetInstance()},
-    {1});
+    {1u});
 
 }  // anonymous namespace
 }  // namespace dawn

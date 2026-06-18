@@ -139,7 +139,7 @@ MaybeError ContextEGL::Initialize(wgpu::BackendType backend,
         }
     }
 
-    DAWN_TRY(CheckEGL(egl, egl.BindAPI(mDisplay->GetAPIEnum()), "eglBindAPI"));
+    DAWN_TRY(CheckEGL(egl, egl.BindAPI(static_cast<GLenum>(mDisplay->GetAPIEnum())), "eglBindAPI"));
 
     absl::InlinedVector<EGLint, 10> attribs;
     auto AddAttrib = [&](EGLint attrib, EGLint value) {

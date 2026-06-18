@@ -1256,8 +1256,8 @@ TEST_P(CopyTests_T2B, TextureRegionAligned) {
     DAWN_SUPPRESS_TEST_IF(IsImgTec() && (IsOpenGLES() || IsVulkan()));
     constexpr uint32_t kWidth = 256;
     constexpr uint32_t kHeight = 128;
-    for (unsigned int w : {64, 128, 256}) {
-        for (unsigned int h : {16, 32, 48}) {
+    for (unsigned int w : {64u, 128u, 256u}) {
+        for (unsigned int h : {16u, 32u, 48u}) {
             TextureSpec textureSpec;
             textureSpec.textureSize = {kWidth, kHeight, 1};
             DoTest(textureSpec, MinimumBufferSpec(w, h), {w, h, 1});
@@ -1275,8 +1275,8 @@ TEST_P(CopyTests_T2B, TextureRegionUnaligned) {
     TextureSpec defaultTextureSpec;
     defaultTextureSpec.textureSize = {kWidth, kHeight, 1};
 
-    for (unsigned int w : {13, 63, 65}) {
-        for (unsigned int h : {17, 19, 63}) {
+    for (unsigned int w : {13u, 63u, 65u}) {
+        for (unsigned int h : {17u, 19u, 63u}) {
             TextureSpec textureSpec = defaultTextureSpec;
             DoTest(textureSpec, MinimumBufferSpec(w, h), {w, h, 1});
         }
@@ -2520,8 +2520,8 @@ TEST_P(CopyTests_B2T, TextureRegionAligned) {
 
     constexpr uint32_t kWidth = 256;
     constexpr uint32_t kHeight = 128;
-    for (unsigned int w : {64, 128, 256}) {
-        for (unsigned int h : {16, 32, 48}) {
+    for (unsigned int w : {64u, 128u, 256u}) {
+        for (unsigned int h : {16u, 32u, 48u}) {
             TextureSpec textureSpec;
             textureSpec.textureSize = {kWidth, kHeight, 1};
             DoTest(textureSpec, MinimumBufferSpec(w, h), {w, h, 1});
@@ -2539,8 +2539,8 @@ TEST_P(CopyTests_B2T, TextureRegionUnaligned) {
     TextureSpec defaultTextureSpec;
     defaultTextureSpec.textureSize = {kWidth, kHeight, 1};
 
-    for (unsigned int w : {13, 63, 65}) {
-        for (unsigned int h : {17, 19, 63}) {
+    for (unsigned int w : {13u, 63u, 65u}) {
+        for (unsigned int h : {17u, 19u, 63u}) {
             TextureSpec textureSpec = defaultTextureSpec;
             DoTest(textureSpec, MinimumBufferSpec(w, h), {w, h, 1});
         }
@@ -3109,8 +3109,8 @@ TEST_P(CopyTests_T2T, TextureRegion) {
     TextureSpec defaultTextureSpec;
     defaultTextureSpec.textureSize = {kWidth, kHeight, 1};
 
-    for (unsigned int w : {64, 128, 256}) {
-        for (unsigned int h : {16, 32, 48}) {
+    for (unsigned int w : {64u, 128u, 256u}) {
+        for (unsigned int h : {16u, 32u, 48u}) {
             TextureSpec textureSpec = defaultTextureSpec;
             DoTest(textureSpec, textureSpec, {w, h, 1});
         }
@@ -3211,8 +3211,8 @@ TEST_P(CopyTests_T2T, Texture2DArrayRegion) {
     TextureSpec defaultTextureSpec;
     defaultTextureSpec.textureSize = {kWidth, kHeight, kLayers};
 
-    for (unsigned int w : {64, 128, 256}) {
-        for (unsigned int h : {16, 32, 48}) {
+    for (unsigned int w : {64u, 128u, 256u}) {
+        for (unsigned int h : {16u, 32u, 48u}) {
             TextureSpec textureSpec = defaultTextureSpec;
             DoTest(textureSpec, textureSpec, {w, h, kLayers});
         }

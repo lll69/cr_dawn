@@ -127,7 +127,7 @@ std::optional<std::string> GetExecutablePath() {
         return {};
     }
 
-    path[result] = '\0';
+    path[static_cast<size_t>(result)] = '\0';
     return path.data();
 }
 #elif DAWN_PLATFORM_IS(MACOS) || DAWN_PLATFORM_IS(IOS)

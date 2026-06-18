@@ -122,7 +122,7 @@ class VulkanImageWrappingTestBackendDmaBuf : public VulkanImageWrappingTestBacke
         gbm_bo* bo = CreateGbmBo(width, height, true);
 
         std::array<PlaneLayout, ExternalImageDescriptorDmaBuf::kMaxPlanes> planeLayouts;
-        for (int plane = 0; plane < gbm_bo_get_plane_count(bo); ++plane) {
+        for (size_t plane = 0; plane < static_cast<size_t>(gbm_bo_get_plane_count(bo)); ++plane) {
             planeLayouts[plane].stride = gbm_bo_get_stride_for_plane(bo, plane);
             planeLayouts[plane].offset = gbm_bo_get_offset(bo, plane);
         }

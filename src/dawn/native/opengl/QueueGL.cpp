@@ -101,7 +101,9 @@ MaybeError Queue::WriteBufferImpl(BufferBase* buffer,
                     [buffer = Ref<Buffer>(ToBackend(buffer)), bufferOffset](
                         const OpenGLFunctions& gl, const void* data, size_t size) -> MaybeError {
                         DAWN_GL_TRY(gl, BindBuffer(GL_ARRAY_BUFFER, buffer->GetHandle()));
-                        DAWN_GL_TRY(gl, BufferSubData(GL_ARRAY_BUFFER, bufferOffset, size, data));
+                        DAWN_GL_TRY(
+                            gl, BufferSubData(GL_ARRAY_BUFFER, static_cast<GLintptr>(bufferOffset),
+                                              static_cast<GLsizeiptr>(size), data));
                         return {};
                     });
 }

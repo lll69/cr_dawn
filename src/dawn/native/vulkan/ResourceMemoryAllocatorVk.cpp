@@ -185,7 +185,7 @@ ResultOrError<ResourceMemoryAllocation> ResourceMemoryAllocator::Allocate(
     MemoryKind kind,
     bool forceDisableSubAllocation) {
     // The Vulkan spec guarantees at least one memory type is valid.
-    int memoryType = FindBestTypeIndex(requirements, kind);
+    uint32_t memoryType = static_cast<uint32_t>(FindBestTypeIndex(requirements, kind));
     bool isLazyMemoryType = mAllocatorsPerType[memoryType]->IsLazyMemoryType();
     DAWN_ASSERT(memoryType >= 0);
 

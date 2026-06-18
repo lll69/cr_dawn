@@ -61,7 +61,7 @@ GLuint ToOpenGLCompareFunction(wgpu::CompareFunction compareFunction) {
     DAWN_UNREACHABLE();
 }
 
-GLint GetStencilMaskFromStencilFormat(wgpu::TextureFormat depthStencilFormat) {
+GLuint GetStencilMaskFromStencilFormat(wgpu::TextureFormat depthStencilFormat) {
     switch (depthStencilFormat) {
         case wgpu::TextureFormat::Depth24PlusStencil8:
         case wgpu::TextureFormat::Depth32FloatStencil8:
@@ -85,9 +85,13 @@ MaybeError CopyImageSubData(const OpenGLFunctions& gl,
                             const Origin3D& dst,
                             const Extent3D& size) {
     if (gl.IsAtLeastGL(4, 3) || gl.IsAtLeastGLES(3, 2)) {
-        DAWN_GL_TRY(gl, CopyImageSubData(srcHandle, srcTarget, srcLevel, src.x, src.y, src.z,
-                                         dstHandle, dstTarget, dstLevel, dst.x, dst.y, dst.z,
-                                         size.width, size.height, size.depthOrArrayLayers));
+        DAWN_GL_TRY(
+            gl, CopyImageSubData(srcHandle, srcTarget, srcLevel, static_cast<GLint>(src.x),
+                                 static_cast<GLint>(src.y), static_cast<GLint>(src.z), dstHandle,
+                                 dstTarget, dstLevel, static_cast<GLint>(dst.x),
+                                 static_cast<GLint>(dst.y), static_cast<GLint>(dst.z),
+                                 static_cast<GLint>(size.width), static_cast<GLint>(size.height),
+                                 static_cast<GLint>(size.depthOrArrayLayers)));
         return {};
     }
 
@@ -145,8 +149,9 @@ MaybeError CopyImageSubData(const OpenGLFunctions& gl,
                 DAWN_GL_TRY(gl, FramebufferTexture2D(GL_READ_FRAMEBUFFER, glAttachment, target,
                                                      srcHandle, srcLevel));
             } else {
-                DAWN_GL_TRY(gl, FramebufferTextureLayer(GL_READ_FRAMEBUFFER, glAttachment,
-                                                        srcHandle, srcLevel, src.z + layer));
+                DAWN_GL_TRY(gl,
+                            FramebufferTextureLayer(GL_READ_FRAMEBUFFER, glAttachment, srcHandle,
+                                                    srcLevel, static_cast<GLint>(src.z + layer)));
             }
             if (dstTarget == GL_TEXTURE_2D) {
                 DAWN_GL_TRY(gl, FramebufferTexture2D(GL_DRAW_FRAMEBUFFER, glAttachment, dstTarget,
@@ -156,19 +161,23 @@ MaybeError CopyImageSubData(const OpenGLFunctions& gl,
                 DAWN_GL_TRY(gl, FramebufferTexture2D(GL_DRAW_FRAMEBUFFER, glAttachment, target,
                                                      dstHandle, dstLevel));
             } else {
-                DAWN_GL_TRY(gl, FramebufferTextureLayer(GL_DRAW_FRAMEBUFFER, glAttachment,
-                                                        dstHandle, dstLevel, dst.z + layer));
+                DAWN_GL_TRY(gl,
+                            FramebufferTextureLayer(GL_DRAW_FRAMEBUFFER, glAttachment, dstHandle,
+                                                    dstLevel, static_cast<GLint>(dst.z + layer)));
             }
         }
         DAWN_GL_TRY(
-            gl, BlitFramebuffer(src.x, src.y, src.x + size.width, src.y + size.height, dst.x, dst.y,
-                                dst.x + size.width, dst.y + size.height, blitMask, GL_NEAREST));
+            gl, BlitFramebuffer(static_cast<GLint>(src.x), static_cast<GLint>(src.y),
+                                static_cast<GLint>(src.x + size.width),
+                                static_cast<GLint>(src.y + size.height), static_cast<GLint>(dst.x),
+                                static_cast<GLint>(dst.y), static_cast<GLint>(dst.x + size.width),
+                                static_cast<GLint>(dst.y + size.height), blitMask, GL_NEAREST));
     }
     DAWN_GL_TRY(gl, Enable(GL_SCISSOR_TEST));
     DAWN_GL_TRY(gl, DeleteFramebuffers(1, &readFBO));
     DAWN_GL_TRY(gl, DeleteFramebuffers(1, &drawFBO));
-    DAWN_GL_TRY(gl, BindFramebuffer(GL_READ_FRAMEBUFFER, prevReadFBO));
-    DAWN_GL_TRY(gl, BindFramebuffer(GL_DRAW_FRAMEBUFFER, prevDrawFBO));
+    DAWN_GL_TRY(gl, BindFramebuffer(GL_READ_FRAMEBUFFER, static_cast<GLuint>(prevReadFBO)));
+    DAWN_GL_TRY(gl, BindFramebuffer(GL_DRAW_FRAMEBUFFER, static_cast<GLuint>(prevDrawFBO)));
     return {};
 }
 
@@ -218,7 +227,7 @@ void ClearErrors(const OpenGLFunctions& gl,
         error = gl.GetError();
     }
 
-    DebugLog(file, function, line) << message;
+    DebugLog(file, function, static_cast<int>(line)) << message;
 }
 
 MaybeError CheckError(const OpenGLFunctions& gl,
@@ -246,7 +255,7 @@ MaybeError CheckError(const OpenGLFunctions& gl,
         nextError = gl.GetError();
     }
 
-    DebugLog(file, function, line) << message;
+    DebugLog(file, function, static_cast<int>(line)) << message;
 
     switch (error) {
         case GL_OUT_OF_MEMORY:

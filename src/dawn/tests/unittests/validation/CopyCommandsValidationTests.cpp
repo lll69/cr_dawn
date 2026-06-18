@@ -1080,10 +1080,10 @@ TEST_F(CopyCommandTest_B2T, RequiredBytesInCopyOverflow) {
         Create2DTexture(1, 1, 1, 16, wgpu::TextureFormat::RGBA8Unorm, wgpu::TextureUsage::CopyDst);
 
     // Success
-    TestB2TCopy(utils::Expectation::Success, source, 0, (1 << 31), (1 << 31), destination, 0,
+    TestB2TCopy(utils::Expectation::Success, source, 0, (1u << 31u), (1u << 31u), destination, 0,
                 {0, 0, 0}, {1, 1, 1});
     // Failure because bytesPerImage * (depth - 1) overflows
-    TestB2TCopy(utils::Expectation::Failure, source, 0, (1 << 31), (1 << 31), destination, 0,
+    TestB2TCopy(utils::Expectation::Failure, source, 0, (1u << 31u), (1u << 31u), destination, 0,
                 {0, 0, 0}, {1, 1, 16});
 }
 
@@ -1715,11 +1715,11 @@ TEST_F(CopyCommandTest_T2B, RequiredBytesInCopyOverflow) {
         Create2DTexture(1, 1, 1, 16, wgpu::TextureFormat::RGBA8Unorm, wgpu::TextureUsage::CopySrc);
 
     // Success
-    TestT2BCopy(utils::Expectation::Success, source, 0, {0, 0, 0}, destination, 0, (1 << 31),
-                (1 << 31), {1, 1, 1});
+    TestT2BCopy(utils::Expectation::Success, source, 0, {0, 0, 0}, destination, 0, (1u << 31u),
+                (1u << 31u), {1, 1, 1});
     // Failure because bytesPerImage * (depth - 1) overflows
-    TestT2BCopy(utils::Expectation::Failure, source, 0, {0, 0, 0}, destination, 0, (1 << 31),
-                (1 << 31), {1, 1, 16});
+    TestT2BCopy(utils::Expectation::Failure, source, 0, {0, 0, 0}, destination, 0, (1u << 31u),
+                (1u << 31u), {1, 1, 16});
 }
 
 class CopyCommandTest_T2T : public CopyCommandTest {

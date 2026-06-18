@@ -74,15 +74,17 @@ ResultOrError<Ref<Buffer>> Buffer::Create(Device* device,
         DAWN_GL_TRY(gl, GenBuffers(1, &buffer->mBuffer));
         DAWN_GL_TRY(gl, BindBuffer(GL_ARRAY_BUFFER, buffer->mBuffer));
 
-        auto allocatedSize = buffer->mAllocatedSize.value();
+        size_t allocatedSize = buffer->mAllocatedSize.value();
         if (clear) {
             std::vector<uint8_t> clearValues(allocatedSize, 1u);
             DAWN_GL_TRY_ALWAYS_CHECK(
-                gl, BufferData(GL_ARRAY_BUFFER, allocatedSize, clearValues.data(), GL_STATIC_DRAW));
+                gl, BufferData(GL_ARRAY_BUFFER, static_cast<GLsizeiptr>(allocatedSize),
+                               clearValues.data(), GL_STATIC_DRAW));
         } else {
             // Buffers start uninitialized if you pass nullptr to glBufferData.
             DAWN_GL_TRY_ALWAYS_CHECK(
-                gl, BufferData(GL_ARRAY_BUFFER, allocatedSize, nullptr, GL_STATIC_DRAW));
+                gl, BufferData(GL_ARRAY_BUFFER, static_cast<GLsizeiptr>(allocatedSize), nullptr,
+                               GL_STATIC_DRAW));
         }
         return {};
     }));
@@ -184,13 +186,15 @@ MaybeError Buffer::InitializeToZero() {
 
     Device* device = ToBackend(GetDevice());
 
-    DAWN_TRY(device->EnqueueGL([self = Ref<Buffer>(this), size = GetAllocatedSize()](
-                                   const OpenGLFunctions& gl) -> MaybeError {
-        const std::vector<uint8_t> clearValues(size, 0u);
-        DAWN_GL_TRY(gl, BindBuffer(GL_ARRAY_BUFFER, self->mBuffer));
-        DAWN_GL_TRY(gl, BufferSubData(GL_ARRAY_BUFFER, 0, size, clearValues.data()));
-        return {};
-    }));
+    DAWN_TRY(device->EnqueueGL(
+        [self = Ref<Buffer>(this),
+         size = static_cast<size_t>(GetAllocatedSize())](const OpenGLFunctions& gl) -> MaybeError {
+            const std::vector<uint8_t> clearValues(size, 0u);
+            DAWN_GL_TRY(gl, BindBuffer(GL_ARRAY_BUFFER, self->mBuffer));
+            DAWN_GL_TRY(gl, BufferSubData(GL_ARRAY_BUFFER, 0, static_cast<GLsizeiptr>(size),
+                                          clearValues.data()));
+            return {};
+        }));
     device->IncrementLazyClearCountForTesting();
 
     TrackUsage();
@@ -215,7 +219,8 @@ MaybeError Buffer::MapAtCreationImpl() {
         ExecutionQueueBase::SubmitMode::Normal, [this](const OpenGLFunctions& gl) -> MaybeError {
             DAWN_GL_TRY(gl, BindBuffer(GL_ARRAY_BUFFER, mBuffer));
             mMappedData = DAWN_GL_TRY_ALWAYS_CHECK(
-                gl, MapBufferRange(GL_ARRAY_BUFFER, 0, GetAllocatedSize(), GL_MAP_WRITE_BIT));
+                gl, MapBufferRange(GL_ARRAY_BUFFER, 0, static_cast<GLsizeiptr>(GetAllocatedSize()),
+                                   GL_MAP_WRITE_BIT));
             return {};
         });
 }
@@ -255,11 +260,13 @@ MaybeError Buffer::MapAsyncImpl(wgpu::MapMode mode, size_t offset, size_t size) 
             void* mappedData = nullptr;
             if (mode & wgpu::MapMode::Read) {
                 mappedData = DAWN_GL_TRY_ALWAYS_CHECK(
-                    gl, MapBufferRange(GL_ARRAY_BUFFER, offset, size, GL_MAP_READ_BIT));
+                    gl, MapBufferRange(GL_ARRAY_BUFFER, static_cast<GLintptr>(offset),
+                                       static_cast<GLsizeiptr>(size), GL_MAP_READ_BIT));
             } else {
                 DAWN_ASSERT(mode & wgpu::MapMode::Write);
                 mappedData = DAWN_GL_TRY_ALWAYS_CHECK(
-                    gl, MapBufferRange(GL_ARRAY_BUFFER, offset, size,
+                    gl, MapBufferRange(GL_ARRAY_BUFFER, static_cast<GLintptr>(offset),
+                                       static_cast<GLsizeiptr>(size),
                                        GL_MAP_WRITE_BIT | GL_MAP_UNSYNCHRONIZED_BIT));
             }
 
@@ -292,7 +299,8 @@ void Buffer::UnmapImpl(BufferState oldState, BufferState newState) {
             DAWN_GL_TRY(gl, BindBuffer(GL_ARRAY_BUFFER, self->mBuffer));
             if (self->mCPUStaging.size() > 0) {
                 auto mappedData = DAWN_GL_TRY_ALWAYS_CHECK(
-                    gl, MapBufferRange(GL_ARRAY_BUFFER, 0, self->GetSize(), GL_MAP_WRITE_BIT));
+                    gl, MapBufferRange(GL_ARRAY_BUFFER, 0, static_cast<GLsizeiptr>(self->GetSize()),
+                                       GL_MAP_WRITE_BIT));
                 DAWN_UNSAFE_TODO(memcpy(mappedData, self->mCPUStaging.data(), self->GetSize()));
                 self->mCPUStaging.resize(0);
             }
