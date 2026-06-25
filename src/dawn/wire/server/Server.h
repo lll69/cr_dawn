@@ -185,6 +185,8 @@ class Server : public ServerBase {
 
     // ChunkedCommandHandler implementation
     const volatile char* HandleCommands(const volatile char* commands, size_t size) override;
+    std::span<const volatile std::byte> HandleCommands(
+        std::span<const volatile std::byte> commands) override;
 
     WireResult InjectBuffer(WGPUBuffer buffer, const Handle& handle, const Handle& deviceHandle);
     WireResult InjectTexture(WGPUTexture texture, const Handle& handle, const Handle& deviceHandle);
