@@ -45,6 +45,11 @@ const volatile char* WireServer::HandleCommands(const volatile char* commands, s
     return mImpl->HandleCommands(commands, size);
 }
 
+std::span<const volatile std::byte> WireServer::HandleCommands(
+    std::span<const volatile std::byte> commands) {
+    return mImpl->HandleCommands(commands);
+}
+
 bool WireServer::InjectBuffer(WGPUBuffer buffer, const Handle& handle, const Handle& deviceHandle) {
     return mImpl->InjectBuffer(buffer, handle, deviceHandle) == WireResult::Success;
 }
