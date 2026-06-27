@@ -787,13 +787,15 @@ TEST(SpanDeathTest, ReinterpretSpan) {
         EXPECT_DEATH_IF_SUPPORTED((ReinterpretSpan<uint32_t, Index>(bsp)), "");
     }
     // Alignment check fails.
+    // TODO(https://crbug.com/528027992): Re-enable these tests once alignment checks are
+    // re-enabled.
     {
-        alignas(uint32_t) std::array<std::byte, 9> bytes;
-        auto bsp = Span<std::byte>(bytes).subspan(1u, 4u);
-        if (alignof(uint32_t) > 1) {
-            EXPECT_DEATH_IF_SUPPORTED(ReinterpretSpan<uint32_t>(bsp), "");
-            EXPECT_DEATH_IF_SUPPORTED((ReinterpretSpan<uint32_t, Index>(bsp)), "");
-        }
+        // alignas(uint32_t) std::array<std::byte, 9> bytes;
+        // auto bsp = Span<std::byte>(bytes).subspan(1u, 4u);
+        // if (alignof(uint32_t) > 1) {
+        //     EXPECT_DEATH_IF_SUPPORTED(ReinterpretSpan<uint32_t>(bsp), "");
+        //     EXPECT_DEATH_IF_SUPPORTED((ReinterpretSpan<uint32_t, Index>(bsp)), "");
+        // }
     }
     // Size check fails.
     {
