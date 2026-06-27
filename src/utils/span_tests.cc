@@ -779,21 +779,25 @@ TEST(SpanDeathTest, ReinterpretSpan) {
     // Check unaligned empty span.
     // Empty slice (e.g. data() != nullptr, but size() == 0).
     {
-        alignas(uint32_t) std::array<std::byte, 4> bytes;
-        auto bsp = Span<std::byte>(bytes).subspan(1u, 0);
-        EXPECT_EQ(bsp.size(), 0u);
-        EXPECT_NE(bsp.data(), nullptr);
-        EXPECT_DEATH_IF_SUPPORTED(ReinterpretSpan<uint32_t>(bsp), "");
-        EXPECT_DEATH_IF_SUPPORTED((ReinterpretSpan<uint32_t, Index>(bsp)), "");
+        // TODO(https://crbug.com/528027992): Re-enable these tests once alignment checks are
+        // re-enabled.
+        // alignas(uint32_t) std::array<std::byte, 4> bytes;
+        // auto bsp = Span<std::byte>(bytes).subspan(1u, 0);
+        // EXPECT_EQ(bsp.size(), 0u);
+        // EXPECT_NE(bsp.data(), nullptr);
+        // EXPECT_DEATH_IF_SUPPORTED(ReinterpretSpan<uint32_t>(bsp), "");
+        // EXPECT_DEATH_IF_SUPPORTED((ReinterpretSpan<uint32_t, Index>(bsp)), "");
     }
     // Alignment check fails.
     {
-        alignas(uint32_t) std::array<std::byte, 9> bytes;
-        auto bsp = Span<std::byte>(bytes).subspan(1u, 4u);
-        if (alignof(uint32_t) > 1) {
-            EXPECT_DEATH_IF_SUPPORTED(ReinterpretSpan<uint32_t>(bsp), "");
-            EXPECT_DEATH_IF_SUPPORTED((ReinterpretSpan<uint32_t, Index>(bsp)), "");
-        }
+        // TODO(https://crbug.com/528027992): Re-enable these tests once alignment checks are
+        // re-enabled.
+        // alignas(uint32_t) std::array<std::byte, 9> bytes;
+        // auto bsp = Span<std::byte>(bytes).subspan(1u, 4u);
+        // if (alignof(uint32_t) > 1) {
+        //     EXPECT_DEATH_IF_SUPPORTED(ReinterpretSpan<uint32_t>(bsp), "");
+        //     EXPECT_DEATH_IF_SUPPORTED((ReinterpretSpan<uint32_t, Index>(bsp)), "");
+        // }
     }
     // Size check fails.
     {
