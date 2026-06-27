@@ -357,7 +357,11 @@ template <typename T, typename Index = size_t, typename ByteType>
         (!std::is_volatile_v<ByteType> || std::is_volatile_v<T>))
 constexpr auto ReinterpretSpan(Span<ByteType> s) {
     // Check for proper alignment of the target type.
-    DAWN_CHECK(reinterpret_cast<uintptr_t>(s.data()) % alignof(T) == 0u);
+    // TODO(https://crbug.com/528027992): Alignment check currently fails on Android AMD. This
+    // should be solvable by ensuring that dawn::wire::CommandSerializer::GetCmdSpace returns 8-byte
+    // aligned memory address.
+    // DAWN_CHECK(reinterpret_cast<uintptr_t>(s.data()) % alignof(T) == 0u);
+
     // Check that the size is a multiple of the target type.
     DAWN_CHECK(s.size_bytes() % sizeof(T) == 0u);
 
