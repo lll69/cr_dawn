@@ -75,8 +75,7 @@ class Buffer : public BufferBase {
                      uint64_t size);
     MaybeError Write(const ScopedCommandRecordingContext* commandContext,
                      uint64_t offset,
-                     const void* data,
-                     size_t size);
+                     Span<const std::byte> data);
 
     static MaybeError Copy(const ScopedCommandRecordingContext* commandContext,
                            Buffer* source,
@@ -109,8 +108,7 @@ class Buffer : public BufferBase {
     // Write the buffer without checking if the buffer is initialized.
     virtual MaybeError WriteInternal(const ScopedCommandRecordingContext* commandContext,
                                      uint64_t bufferOffset,
-                                     const void* data,
-                                     size_t size,
+                                     Span<const std::byte> data,
                                      bool isInitialWrite) = 0;
     // Copy this buffer to the destination without checking if the buffer is initialized.
     virtual MaybeError CopyToInternal(const ScopedCommandRecordingContext* commandContext,
@@ -272,8 +270,7 @@ class GPUUsableBuffer final : public Buffer {
 
     MaybeError WriteInternal(const ScopedCommandRecordingContext* commandContext,
                              uint64_t bufferOffset,
-                             const void* data,
-                             size_t size,
+                             Span<const std::byte> data,
                              bool isInitialWrite) override;
 
     ComPtr<ID3D11Buffer> GetD3D11MappedBuffer() override;
@@ -291,8 +288,7 @@ class GPUUsableBuffer final : public Buffer {
                                          ID3D11Buffer* d3d11Buffer,
                                          bool firstTimeUpdate,
                                          uint64_t bufferOffset,
-                                         const void* data,
-                                         size_t size);
+                                         Span<const std::byte> data);
 
     // Storage types for different usages.
     // - Since D3D11 doesn't allow both CPU and GPU to write to a buffer, we need separate storages
