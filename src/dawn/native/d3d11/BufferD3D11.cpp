@@ -269,11 +269,12 @@ class UploadBuffer final : public Buffer {
 
     MaybeError WriteInternal(const ScopedCommandRecordingContext* commandContext,
                              uint64_t offset,
-                             const void* data,
-                             size_t size,
+                             Span<const std::byte> data,
                              bool isInitialWrite) override {
-        const auto* src = static_cast<const uint8_t*>(data);
-        std::copy(src, DAWN_UNSAFE_TODO(src + size), DAWN_UNSAFE_TODO(mUploadData.get() + offset));
+        // TODO(https://crbug.com/524406299): Use Span::CopyFrom.
+        const auto* src = static_cast<const uint8_t*>(data.data());
+        std::copy(src, DAWN_UNSAFE_TODO(src + data.size()),
+                  DAWN_UNSAFE_TODO(mUploadData.get() + offset));
         return {};
     }
 
@@ -751,12 +752,11 @@ ComPtr<ID3D11Buffer> Buffer::GetD3D11MappedBuffer() {
 
 MaybeError Buffer::Write(const ScopedCommandRecordingContext* commandContext,
                          uint64_t offset,
-                         const void* data,
-                         size_t size) {
+                         Span<const std::byte> data) {
     DAWN_ASSERT(size != 0);
 
     // For non-staging buffers, we can use UpdateSubresource to write the data.
-    DAWN_TRY(EnsureDataInitializedAsDestination(commandContext, offset, size));
+    DAWN_TRY(EnsureDataInitializedAsDestination(commandContext, offset, data.size()));
 
     return WriteInternal(commandContext, offset, data, size, /*isInitialWrite=*/false);
 }
@@ -1447,9 +1447,8 @@ MaybeError GPUUsableBuffer::UpdateD3D11ConstantBuffer(
     ID3D11Buffer* d3d11Buffer,
     bool firstTimeUpdate,
     uint64_t offset,
-    const void* data,
-    size_t size) {
-    DAWN_ASSERT(size > 0);
+    Span<const std::byte> data) {
+    DAWN_ASSERT(!data.empty());
 
     // For a full size write, UpdateSubresource1(D3D11_COPY_DISCARD) can be used to update
     // constant buffer.
@@ -1537,8 +1536,7 @@ MaybeError GPUUsableBuffer::UpdateD3D11ConstantBuffer(
 
 MaybeError GPUUsableBuffer::WriteInternal(const ScopedCommandRecordingContext* commandContext,
                                           uint64_t offset,
-                                          const void* data,
-                                          size_t size,
+                                          Span<const std::byte> data,
                                           bool isInitialWrite) {
     if (size == 0) {
         return {};
