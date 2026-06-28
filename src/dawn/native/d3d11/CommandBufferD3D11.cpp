@@ -471,7 +471,7 @@ MaybeError CommandBuffer::Execute(const ScopedSwapStateCommandRecordingContext* 
                 Texture::ReadCallback callback = [&](const uint8_t* data, uint64_t offset,
                                                      uint64_t size) -> MaybeError {
                     DAWN_TRY(ToBackend(dst.buffer)
-                                 ->Write(commandContext, dst.offset + offset, data, size));
+                                 ->Write(commandContext, dst.offset + offset, DAWN_UNSAFE_TODO({reinterpret_cast<const std::byte*>(data), size})));
                     return {};
                 };
 
@@ -539,7 +539,7 @@ MaybeError CommandBuffer::Execute(const ScopedSwapStateCommandRecordingContext* 
 
                 Buffer* dstBuffer = ToBackend(cmd->buffer.Get());
                 DAWN_TRY(dstBuffer->TrackUsage(commandContext, pendingSerial));
-                DAWN_TRY(dstBuffer->Write(commandContext, cmd->offset, data, cmd->size));
+                DAWN_TRY(dstBuffer->Write(commandContext, cmd->offset, DAWN_UNSAFE_TODO({reinterpret_cast<const std::byte*>(data), cmd->size})));
 
                 break;
             }
