@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "584906c7_ab7b11d3",
+        "filename": "src/tint/lang/wgsl/resolver/validator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2318,
+      "author": {
+        "id": 1002266
+      },
+      "writtenOn": "2026-06-30T18:30:37Z",
+      "side": 1,
+      "message": "This is not possible right now, but I plan to add it in a subsequent CL. Same with offset.",
+      "revId": "44760f8748559320f050a484d4e6d5e42d93e630",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
