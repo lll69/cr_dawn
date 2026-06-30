@@ -39,6 +39,30 @@
       },
       "revId": "59e3031838f63ad2b8964dce30408d678972fb97",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "188947ae_2e0f4062",
+        "filename": "src/dawn/native/SharedResourceMemory.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-06-30T09:52:42Z",
+      "side": 1,
+      "message": "The correct fix will be to use `HeapArray` for the allocations, which will make `fences` and `signaledValues` ranges that can be assigned directly to the spans. I kept them as `UNSAFE_TODOs` to remember to do that when we have `HeapArray`.",
+      "parentUuid": "c86ca630_679742cd",
+      "range": {
+        "startLine": 329,
+        "startChar": 8,
+        "endLine": 330,
+        "endChar": 79
+      },
+      "revId": "59e3031838f63ad2b8964dce30408d678972fb97",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
