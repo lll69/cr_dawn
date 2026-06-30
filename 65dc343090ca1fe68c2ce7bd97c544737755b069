@@ -39,6 +39,30 @@
       },
       "revId": "65dc343090ca1fe68c2ce7bd97c544737755b069",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f63cc4af_026255e0",
+        "filename": "src/dawn/native/ProgrammableEncoder.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-06-30T08:21:09Z",
+      "side": 1,
+      "message": "In Chromium `CopyFrom` avoids a few of the pitfalls of `std::ranges::copy` by calling `copy_backwards` automatically if needed, and checking that the sizes of the two ranges match (otherwise `std::ranges::copy` is happy to write past the end of the destination as far as I can tell).\n\nI\u0027ll mark the various comments about this as acknowledged and we\u0027ll discuss more about this on the issue.",
+      "parentUuid": "83b7b0d4_d576951c",
+      "range": {
+        "startLine": 263,
+        "startChar": 4,
+        "endLine": 264,
+        "endChar": 71
+      },
+      "revId": "65dc343090ca1fe68c2ce7bd97c544737755b069",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
