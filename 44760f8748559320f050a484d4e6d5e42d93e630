@@ -1,6 +1,74 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb8d571f_1bf3d1dc",
+        "filename": "src/tint/lang/wgsl/resolver/subgroup_matrix_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1395,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2026-06-30T18:39:39Z",
+      "side": 1,
+      "message": "This error is a bit confusing since the `60` doesn\u0027t appear at the error location which is `15`. Is there a better way we could show this such that the `15` shows in the error message?",
+      "revId": "44760f8748559320f050a484d4e6d5e42d93e630",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "660696d0_947b6cad",
+        "filename": "src/tint/lang/wgsl/resolver/subgroup_matrix_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1409,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2026-06-30T18:39:39Z",
+      "side": 1,
+      "message": "ditto, the `4` is confusing since the error points to a `1`",
+      "revId": "44760f8748559320f050a484d4e6d5e42d93e630",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e5f74e4_1011384c",
+        "filename": "src/tint/lang/wgsl/resolver/validator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2275,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2026-06-30T18:39:39Z",
+      "side": 1,
+      "message": "Do we need to TINT_ASSERT(ptr_arr_ty) or is it already validated to be an array elsewhere?",
+      "revId": "44760f8748559320f050a484d4e6d5e42d93e630",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "405a8979_b2a76b11",
+        "filename": "src/tint/lang/wgsl/resolver/validator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2283,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2026-06-30T18:39:39Z",
+      "side": 1,
+      "message": "Do we have  bug for removing the deprecated variant we could link here so we can remove this in the future?",
+      "revId": "44760f8748559320f050a484d4e6d5e42d93e630",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "584906c7_ab7b11d3",
@@ -14,6 +82,57 @@
       "writtenOn": "2026-06-30T18:30:37Z",
       "side": 1,
       "message": "This is not possible right now, but I plan to add it in a subsequent CL. Same with offset.",
+      "revId": "44760f8748559320f050a484d4e6d5e42d93e630",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0a13cac_f35b4bc2",
+        "filename": "src/tint/lang/wgsl/resolver/validator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2322,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2026-06-30T18:39:39Z",
+      "side": 1,
+      "message": "Tests for the non-negative case here and below?",
+      "revId": "44760f8748559320f050a484d4e6d5e42d93e630",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bec80915_f99322b4",
+        "filename": "src/tint/lang/wgsl/resolver/validator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2335,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2026-06-30T18:39:39Z",
+      "side": 1,
+      "message": "Why is this correct? If I provide the size, but it isn\u0027t a constant, we ignore it and use the min_stride?",
+      "revId": "44760f8748559320f050a484d4e6d5e42d93e630",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65224e2f_d9bf1518",
+        "filename": "src/tint/lang/wgsl/resolver/validator.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 554,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2026-06-30T18:39:39Z",
+      "side": 1,
+      "message": "nit: should probably add a doc comment like the rest to be consistent.",
       "revId": "44760f8748559320f050a484d4e6d5e42d93e630",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
