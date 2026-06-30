@@ -52,6 +52,24 @@
       "parentUuid": "c695315f_edce4588",
       "revId": "51cd6e6d82f85831a70255084e257cb86be2c0f5",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1346ca63_205fbea1",
+        "filename": "src/tint/lang/core/ir/analysis/minimum_binding_size.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2026-06-30T00:51:44Z",
+      "side": 1,
+      "message": "\u003e maybe it\u0027s better to just stick to const-expression consideration\n\nWhat does this mean? Just validate const offset/stride against const array sizes, and then assume offset\u003d\u003d0 and stride\u003d\u003ddefault for the `minBindingSize` calculations?\n\nIf so then yeah, maybe that\u0027s the easiest to understand and most consistent with other rules, and we still avoid predication for subgroup matrix.",
+      "parentUuid": "762a3d6c_b0b58040",
+      "revId": "51cd6e6d82f85831a70255084e257cb86be2c0f5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
