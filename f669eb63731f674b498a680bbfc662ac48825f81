@@ -122,6 +122,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "aac77008_ad071820",
+        "filename": "src/dawn/tests/end2end/ResourceTableTests.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2026-06-30T21:28:44Z",
+      "side": 1,
+      "message": "I\u0027ll rework to use `absl::StrFormat` or streams.",
+      "parentUuid": "120b39df_f9d8d186",
+      "revId": "f669eb63731f674b498a680bbfc662ac48825f81",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "65a4fb56_62df60a9",
         "filename": "src/dawn/tests/end2end/ResourceTableTests.cpp",
         "patchSetId": 3
