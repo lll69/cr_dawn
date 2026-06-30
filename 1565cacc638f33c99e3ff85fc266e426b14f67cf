@@ -56,6 +56,30 @@
       },
       "revId": "1565cacc638f33c99e3ff85fc266e426b14f67cf",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d3afbba_9e02b67d",
+        "filename": "src/dawn/native/vulkan/RenderPipelineVk.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 663,
+      "author": {
+        "id": 1001591
+      },
+      "writtenOn": "2026-06-30T20:00:03Z",
+      "side": 1,
+      "message": "I have the same concern.\n\nThis might be something that could be worked around with a blend mode with a src factor and dest factor of one? (Only if the alpha write mask was already disabled.) But if the pipeline didn\u0027t already use blending then this would end up being pretty expensive. Also, I\u0027m not fully sure if the alpha-to-coverage calculation happens with the alpha emitted by the shader or the final blended alpha. If the latter then my suggestion wouldn\u0027t work.",
+      "parentUuid": "d7bb6bc8_5bfbb975",
+      "range": {
+        "startLine": 663,
+        "startChar": 20,
+        "endLine": 663,
+        "endChar": 44
+      },
+      "revId": "1565cacc638f33c99e3ff85fc266e426b14f67cf",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
