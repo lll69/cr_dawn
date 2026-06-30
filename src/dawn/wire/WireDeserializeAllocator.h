@@ -32,6 +32,7 @@
 
 #include "dawn/wire/WireCmd_autogen.h"
 #include "partition_alloc/pointers/raw_ptr.h"
+#include "src/utils/span.h"
 
 namespace dawn::wire {
 // A really really simple implementation of the DeserializeAllocator. It's main feature
@@ -42,15 +43,20 @@ class WireDeserializeAllocator : public DeserializeAllocator {
     WireDeserializeAllocator();
     virtual ~WireDeserializeAllocator();
 
-    void* GetSpace(size_t size) override;
+    Span<std::byte> GetSpace(size_t size) override;
 
     void Reset();
 
   private:
-    size_t mRemainingSize = 0;
-    raw_ptr<char, AllowPtrArithmetic> mCurrentBuffer = nullptr;
-    char mStaticBuffer[2048];
-    std::vector<raw_ptr<char>> mAllocations;
+    static constexpr size_t kDefaultBufferSize = 2048;
+
+    // TODO(https://crbug.com/526537224): Maybe use RawSpan instead of Span, but we will need to
+    // verify that works with the static buffer also.
+    Span<std::byte> mCurrentBuffer = {};
+    std::byte mStaticBuffer[kDefaultBufferSize];
+    // TODO(https://crbug.com/512465980): Use dawn::HeapArray, and track those instead of the raw
+    // pointers.
+    std::vector<raw_ptr<std::byte>> mAllocations;
 };
 }  // namespace dawn::wire
 
