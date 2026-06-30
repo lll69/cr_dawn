@@ -33,6 +33,24 @@
       "message": "What\u0027s the rational for this CL? AFAIK we don\u0027t have warnings for unused parameters so we\u0027re not gaining much by tagging them.\n\nAlso the standard (?) way to remove such warnings is to remove the parameter name from the parameter definition, so in this case it would be `CreateInstanceThatWarns(const WGPUInstanceDescriptor*)`. There are a few cases (like in codegen below) where it\u0027s not possible but in general it seems like a cleaner solution?",
       "revId": "a9b47e8c2986b24d80d351da1e3262f475019fa6",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80424498_77f37143",
+        "filename": "generator/templates/dawn_proc.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2026-06-30T14:19:36Z",
+      "side": 1,
+      "message": "I want to enable unused parameter as I\u0027ve had a few CLs fail due to it. The Tint cmake configuration checks for it, but the dawn GN config doesn\u0027t. This was a preliminary to getting it running.\n\nI find `[[maybe_unused]]` clearer then dropping the name and follows along with:\n\n\u003e Unused parameters that might not be obvious should comment out the variable name in the function definition:\n\nSome of these could have followed the other half of the rule:\n\n\u003e Unused parameters that are obvious from context may omit the name:\n\nbut it was easier to be consistent.",
+      "parentUuid": "0afe6aef_499c85c2",
+      "revId": "a9b47e8c2986b24d80d351da1e3262f475019fa6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
