@@ -94,7 +94,8 @@ Result<SuccessType> ValidateUsingMetal(const std::string& src_original, MslVersi
                                                     error:&error];
     if (!library) {
         NSString* output = [error localizedDescription];
-        return Failure{[output UTF8String]};
+        const char* utf8 = [output UTF8String];
+        return Failure{utf8 ? utf8 : ""};
     }
 
     return Success;

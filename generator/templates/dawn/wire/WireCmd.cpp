@@ -111,7 +111,7 @@
         {{out}} = nullptr;
     {%- elif type.name.get() == "size_t" -%}
         //* Deserializing into size_t requires check that the uint64_t used on the wire won't narrow.
-        if ({{in}} > std::numeric_limits<size_t>::max()) {
+        if (!std::in_range<size_t>({{in}})) {
             return WireResult::FatalError;
         }
         {{out}} = checked_cast<size_t>({{in}});

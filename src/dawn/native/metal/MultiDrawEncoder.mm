@@ -232,8 +232,9 @@ MaybeError MultiDrawConverterPipeline::Initialize(DeviceBase* device) {
     NSString* source = [NSString stringWithUTF8String:kShaderSource];
     id<MTLLibrary> lib = [mtlDevice newLibraryWithSource:source options:nullptr error:&error];
     if (error != nullptr) {
+        const char* utf8 = [error.localizedDescription UTF8String];
         return DAWN_INTERNAL_ERROR("Error creating multi draw MTLLibrary:" +
-                                   std::string([error.localizedDescription UTF8String]));
+                                   std::string(utf8 ? utf8 : ""));
     }
     DAWN_ASSERT(lib != nil);
 
@@ -246,8 +247,9 @@ MaybeError MultiDrawConverterPipeline::Initialize(DeviceBase* device) {
                                             constantValues:funcConstants
                                                      error:&error];
     if (error != nullptr) {
+        const char* utf8 = [error.localizedDescription UTF8String];
         return DAWN_INTERNAL_ERROR("Error creating multi draw converter compute function:" +
-                                   std::string([error.localizedDescription UTF8String]));
+                                   std::string(utf8 ? utf8 : ""));
     }
     DAWN_ASSERT(convertFunc != nil);
 
@@ -255,8 +257,9 @@ MaybeError MultiDrawConverterPipeline::Initialize(DeviceBase* device) {
     mPipeline = [mtlDevice newComputePipelineStateWithFunction:convertFunc error:&error];
 
     if (error != nullptr) {
-        return DAWN_INTERNAL_ERROR("Error creating multi draw converter compute pipeline:" +
-                                   std::string([error.localizedDescription UTF8String]));
+        const char* utf8 = [error.localizedDescription UTF8String];
+        return DAWN_INTERNAL_ERROR("Error creating multi draw converter compute function:" +
+                                   std::string(utf8 ? utf8 : ""));
     }
     DAWN_ASSERT(mPipeline != nil);
 

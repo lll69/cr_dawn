@@ -95,12 +95,14 @@ MaybeError Queue::Initialize() {
             id<MTLLogState> mtlLogState = [mtlDevice newLogStateWithDescriptor:logStateDesc
                                                                          error:&error];
             if (error != nil) {
+                const char* utf8 = [error.localizedDescription UTF8String];
                 return DAWN_INTERNAL_ERROR("Error creating MTLLogState:" +
-                                           std::string([error.localizedDescription UTF8String]));
+                                           std::string(utf8 ? utf8 : ""));
             }
             [mtlLogState addLogHandler:^(NSString* substring, NSString* category, MTLLogLevel level,
                                          NSString* message) {
-                GetDevice()->EmitLog([message UTF8String]);
+                const char* utf8 = [message UTF8String];
+                GetDevice()->EmitLog(utf8 ? utf8 : "");
             }];
 
             MTLCommandQueueDescriptor* mtlQueueDescriptor = [MTLCommandQueueDescriptor new];

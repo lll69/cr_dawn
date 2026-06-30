@@ -68,6 +68,11 @@ config("dawn_warnings") {
       "-Wno-pre-c++20-compat",
       "-Wno-padded",
       "-Wno-c++20-extensions",
+      "-Wno-covered-switch-default",
+      "-Wno-disabled-macro-expansion",
+      "-Wno-documentation-unknown-command",
+      "-Wno-shadow-header",
+      "-Wno-nonportable-system-include-path",
 
       # This warning complains on normal usages of structs, especially in
       # Vulkan, and pushes developers away from using designated initializers.
@@ -79,16 +84,12 @@ config("dawn_warnings") {
     # enable, or warnings that we can't currently enable for some reason
     cflags += [
       "-Wno-zero-as-null-pointer-constant",
-      "-Wno-old-style-cast",
       "-Wno-sign-conversion",
       "-Wno-implicit-int-conversion",
-      "-Wno-double-promotion",
       "-Wno-global-constructors",
       "-Wno-exit-time-destructors",
-      "-Wno-disabled-macro-expansion",
       "-Wno-switch-enum",
       "-Wno-unused-template",
-      "-Wno-covered-switch-default",
       "-Wno-missing-prototypes",
 
       # The lifetime-safety-* warnings are part of an experimental analysis.
@@ -106,18 +107,12 @@ config("dawn_warnings") {
       "-Wno-undefined-func-template",
       "-Wno-weak-vtables",
       "-Wno-implicit-float-conversion",
-      "-Wno-nullable-to-nonnull-conversion",
       "-Wno-float-equal",
-      "-Wno-shadow-header",
-      "-Wno-documentation-unknown-command",
-      "-Wno-documentation",
       "-Wno-nrvo",
       "-Wno-non-virtual-dtor",
       "-Wno-reserved-identifier",
       "-Wno-unused-member-function",
-      "-Wno-tautological-type-limit-compare",
       "-Wno-unsafe-buffer-usage",
-      "-Wno-nonportable-system-include-path",
     ]
 
     # Per file scope warning suppressions goes into
@@ -202,6 +197,7 @@ config("dawn_warnings") {
       "third_party/",
       "absl/",
       "benchmark/",
+      "GLFW/",
       "glslang/",
       "gmock/",
       "gtest/",
