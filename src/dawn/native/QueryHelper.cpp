@@ -163,11 +163,11 @@ ResultOrError<ComputePipelineBase*> GetOrCreateTimestampComputePipeline(DeviceBa
 
 }  // anonymous namespace
 
-TimestampParams::TimestampParams(uint32_t count,
-                                 uint32_t offset,
-                                 uint32_t quantizationMask,
+TimestampParams::TimestampParams(uint32_t count_,
+                                 uint32_t offset_,
+                                 uint32_t quantizationMask_,
                                  float period)
-    : count(count), offset(offset), quantizationMask(quantizationMask) {
+    : count(count_), offset(offset_), quantizationMask(quantizationMask_) {
     // The overall conversion happening, if p is the period, m the multiplier, s the shift, is::
     //
     //   m = round(p * 2^s)

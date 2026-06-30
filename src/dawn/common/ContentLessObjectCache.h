@@ -53,7 +53,7 @@ namespace detail {
 // dropped already.
 template <typename RefCountedT>
 struct ForErase {
-    explicit ForErase(RefCountedT* value) : value(value) {}
+    explicit ForErase(RefCountedT* value_) : value(value_) {}
     raw_ptr<RefCountedT> value;
 };
 

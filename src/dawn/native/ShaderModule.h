@@ -110,8 +110,8 @@ using EntryPointMetadataTable =
     absl::flat_hash_map<std::string, std::unique_ptr<EntryPointMetadata>>;
 
 struct TintProgram : public RefCounted {
-    TintProgram(tint::Program program, std::unique_ptr<tint::Source::File> file)
-        : program(std::move(program)), file(std::move(file)) {}
+    TintProgram(tint::Program program_, std::unique_ptr<tint::Source::File> file_)
+        : program(std::move(program_)), file(std::move(file_)) {}
     const tint::Program program;
     const std::unique_ptr<tint::Source::File> file;  // Keep the tint::Source::File alive
 };

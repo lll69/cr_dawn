@@ -36,7 +36,7 @@ namespace dawn {
 namespace {
 
 struct Foo : public PlacementAllocated {
-    explicit Foo(int value) : value(value) {}
+    explicit Foo(int value_) : value(value_) {}
 
     int value;
 };

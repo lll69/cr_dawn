@@ -589,14 +589,14 @@ ResultOrError<ExecutionSerial> SystemEventQueue::CheckCompletedSerialsImpl() {
             // events are signalled. So the number of completed events are
             // |mPendingEvents.size() - index|.
             const size_t completedEvents = pendingEvents->size() - completedEventIndex;
-            auto completedSerial = pendingEvents->at(completedEvents - 1).serial;
+            auto retCompletedSerial = pendingEvents->at(completedEvents - 1).serial;
             returnedReceivers.reserve(completedEvents);
             std::for_each_n(pendingEvents->begin(), completedEvents, [&returnedReceivers](auto& e) {
                 returnedReceivers.emplace_back(std::move(e.receiver));
             });
             pendingEvents->erase(pendingEvents->begin(), pendingEvents->begin() + completedEvents);
 
-            return completedSerial;
+            return retCompletedSerial;
         }));
 
     // Also check for completed events processed by WaitForQueueSerialImpl()

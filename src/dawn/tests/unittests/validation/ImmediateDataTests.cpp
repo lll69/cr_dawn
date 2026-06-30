@@ -824,8 +824,8 @@ INSTANTIATE_TEST_SUITE_P(
     ,
     ImmediateDataRequiredTest,
     ::testing::Values(EncoderType::Compute, EncoderType::RenderPass, EncoderType::RenderBundle),
-    [](const testing::TestParamInfo<ImmediateDataRequiredTest::ParamType>& info) {
-        switch (info.param) {
+    [](const testing::TestParamInfo<ImmediateDataRequiredTest::ParamType>& info_) {
+        switch (info_.param) {
             case EncoderType::Compute:
                 return "Compute";
             case EncoderType::RenderPass:
@@ -833,7 +833,7 @@ INSTANTIATE_TEST_SUITE_P(
             case EncoderType::RenderBundle:
                 return "RenderBundle";
         }
-        return "Unknown";
+        DAWN_UNREACHABLE();
     });
 
 }  // anonymous namespace

@@ -70,12 +70,12 @@ interop::Promise<void> GPUBuffer::mapAsync(Napi::Env env,
 
     uint64_t rangeSize = size.has_value() ? size.value().value : (desc_.size - offset);
 
-    auto ctx = std::make_unique<AsyncContext<void>>(env, PROMISE_INFO, async_);
-    pending_map_.emplace(ctx->promise);
+    auto context = std::make_unique<AsyncContext<void>>(env, PROMISE_INFO, async_);
+    pending_map_.emplace(context->promise);
 
     buffer_.MapAsync(
         mode, offset, rangeSize, wgpu::CallbackMode::AllowProcessEvents,
-        [ctx = std::move(ctx), this](wgpu::MapAsyncStatus status, wgpu::StringView) {
+        [ctx = std::move(context), this](wgpu::MapAsyncStatus status, wgpu::StringView) {
             // The promise may already have been resolved with an AbortError if there was an early
             // destroy() or early unmap().
             if (ctx->promise.GetState() != interop::PromiseState::Pending) {

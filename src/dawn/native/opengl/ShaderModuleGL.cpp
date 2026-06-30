@@ -538,13 +538,13 @@ ResultOrError<GLuint> ShaderModule::CompileShader(
             if (r.stage == SingleShaderStage::Compute) {
                 // Validate workgroup size after program runs transforms.
                 // Subgroups are not supported on OpenGL backend.
-                Extent3D workgroupSize;
-                DAWN_TRY_ASSIGN(workgroupSize, ValidateComputeStageWorkgroupSize(
-                                                   result->workgroup_info,
-                                                   /*usesSubgroupMatrix=*/false,
-                                                   /*maxSubgroupSize=*/0, r.limits,
-                                                   r.adapterSupportedLimits.UnsafeGetValue()));
-                compResult.workgroupSize = workgroupSize;
+                Extent3D wgSize;
+                DAWN_TRY_ASSIGN(wgSize, ValidateComputeStageWorkgroupSize(
+                                            result->workgroup_info,
+                                            /*usesSubgroupMatrix=*/false,
+                                            /*maxSubgroupSize=*/0, r.limits,
+                                            r.adapterSupportedLimits.UnsafeGetValue()));
+                compResult.workgroupSize = wgSize;
             }
 
             return compResult;
