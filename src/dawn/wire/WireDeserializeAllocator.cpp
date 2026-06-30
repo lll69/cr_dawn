@@ -40,32 +40,31 @@ WireDeserializeAllocator::~WireDeserializeAllocator() {
     Reset();
 }
 
-void* WireDeserializeAllocator::GetSpace(size_t size) {
+Span<std::byte> WireDeserializeAllocator::GetSpace(size_t size) {
     // Return space in the current buffer if possible first.
-    if (mRemainingSize >= size) {
-        char* buffer = mCurrentBuffer;
-        DAWN_UNSAFE_TODO(mCurrentBuffer += size);
-        mRemainingSize -= size;
+    if (mCurrentBuffer.size() >= size) {
+        auto buffer = mCurrentBuffer.subspan(0, size);
+        mCurrentBuffer = mCurrentBuffer.subspan(size);
         return buffer;
     }
 
     // Otherwise allocate a new buffer and try again.
-    size_t allocationSize = std::max(size, size_t(2048));
-    char* allocation = static_cast<char*>(malloc(allocationSize));
+    size_t allocationSize = std::max(size, kDefaultBufferSize);
+    std::byte* allocation = static_cast<std::byte*>(malloc(allocationSize));
     if (allocation == nullptr) {
-        return nullptr;
+        return {};
     }
 
     mAllocations.push_back(allocation);
-    mCurrentBuffer = allocation;
-    mRemainingSize = allocationSize;
+    // SAFETY: Allocation is owned by us and size is checked above.
+    mCurrentBuffer = DAWN_UNSAFE_BUFFERS(Span<std::byte>(allocation, allocationSize));
     return GetSpace(size);
 }
 
 void WireDeserializeAllocator::Reset() {
     // The initial buffer is the inline buffer so that some allocations can be skipped
-    mCurrentBuffer = mStaticBuffer;
-    mRemainingSize = sizeof(mStaticBuffer);
+    // SAFETY: The static buffer is owned and managed by us with a fixed size.
+    mCurrentBuffer = DAWN_UNSAFE_BUFFERS(Span<std::byte>(mStaticBuffer, kDefaultBufferSize));
 
     for (auto& allocation : mAllocations) {
         free(allocation.ExtractAsDangling());
