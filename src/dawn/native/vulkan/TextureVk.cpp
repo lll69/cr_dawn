@@ -1149,13 +1149,14 @@ void Texture::TransitionUsageAndGetResourceBarrierImpl(
     wgpu::TextureUsage allLastUsages = wgpu::TextureUsage::None;
     wgpu::ShaderStage allLastShaderStages = wgpu::ShaderStage::None;
     mSubresourceLastSyncInfos.Update(
-        range, [&](const SubresourceRange& range, TextureSyncInfo* lastSyncInfo) {
+        range, [&](const SubresourceRange& updateRange, TextureSyncInfo* lastSyncInfo) {
             if (CanReuseWithoutBarrier(lastSyncInfo->usage, usage, lastSyncInfo->shaderStages,
                                        shaderStages)) {
                 return;
             }
 
-            imageBarriers->push_back(BuildMemoryBarrier(this, lastSyncInfo->usage, usage, range));
+            imageBarriers->push_back(
+                BuildMemoryBarrier(this, lastSyncInfo->usage, usage, updateRange));
 
             allLastUsages |= lastSyncInfo->usage;
             allLastShaderStages |= lastSyncInfo->shaderStages;

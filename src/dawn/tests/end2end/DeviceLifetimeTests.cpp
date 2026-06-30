@@ -97,8 +97,8 @@ TEST_P(DeviceLifetimeTests, DroppedWhilePopErrorScope) {
 
     device.PopErrorScope(
         wgpu::CallbackMode::AllowProcessEvents,
-        [](wgpu::PopErrorScopeStatus status, wgpu::ErrorType type, wgpu::StringView, bool* done) {
-            *done = true;
+        [](wgpu::PopErrorScopeStatus status, wgpu::ErrorType type, wgpu::StringView, bool* isDone) {
+            *isDone = true;
             EXPECT_EQ(status, wgpu::PopErrorScopeStatus::Success);
             EXPECT_EQ(type, wgpu::ErrorType::NoError);
         },
@@ -224,9 +224,9 @@ TEST_P(DeviceLifetimeTests, Dropped_ThenMapBuffer_ThenMapBufferInCallback) {
                         // Second mapping
                         buffer.MapAsync(wgpu::MapMode::Read, 0, wgpu::kWholeMapSize,
                                         wgpu::CallbackMode::AllowProcessEvents,
-                                        [](wgpu::MapAsyncStatus status, wgpu::StringView message) {
-                                            EXPECT_EQ(status, wgpu::MapAsyncStatus::Aborted);
-                                            EXPECT_THAT(message, HasSubstr("lost"));
+                                        [](wgpu::MapAsyncStatus s, wgpu::StringView msg) {
+                                            EXPECT_EQ(s, wgpu::MapAsyncStatus::Aborted);
+                                            EXPECT_THAT(msg, HasSubstr("lost"));
                                         });
                     });
 
@@ -456,9 +456,9 @@ TEST_P(DeviceLifetimeTests, DropDevice2InProcessEvents) {
     device.PopErrorScope(
         wgpu::CallbackMode::AllowProcessEvents,
         [](wgpu::PopErrorScopeStatus status, wgpu::ErrorType type, wgpu::StringView,
-           UserData* userdata) {
-            userdata->device2 = nullptr;
-            userdata->done = true;
+           UserData* userdata_) {
+            userdata_->device2 = nullptr;
+            userdata_->done = true;
         },
         &userdata);
 

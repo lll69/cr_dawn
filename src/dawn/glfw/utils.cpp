@@ -80,8 +80,8 @@ SetupWindowAndGetSurfaceDescriptor(GLFWwindow* window) {
     wgpu::SurfaceSourceWindowsHWND* desc = new wgpu::SurfaceSourceWindowsHWND();
     desc->hwnd = glfwGetWin32Window(window);
     desc->hinstance = GetModuleHandle(nullptr);
-    return {desc, [](wgpu::ChainedStruct* desc) {
-                delete reinterpret_cast<wgpu::SurfaceSourceWindowsHWND*>(desc);
+    return {desc, [](wgpu::ChainedStruct* chain) {
+                delete reinterpret_cast<wgpu::SurfaceSourceWindowsHWND*>(chain);
             }};
 #elif defined(DAWN_ENABLE_BACKEND_METAL)
     return SetupWindowAndGetSurfaceDescriptorCocoa(window);
@@ -101,8 +101,8 @@ SetupWindowAndGetSurfaceDescriptor(GLFWwindow* window) {
         wgpu::SurfaceSourceXlibWindow* desc = new wgpu::SurfaceSourceXlibWindow();
         desc->display = glfwGetX11Display();
         desc->window = glfwGetX11Window(window);
-        return {desc, [](wgpu::ChainedStruct* desc) {
-                    delete reinterpret_cast<wgpu::SurfaceSourceXlibWindow*>(desc);
+        return {desc, [](wgpu::ChainedStruct* chain) {
+                    delete reinterpret_cast<wgpu::SurfaceSourceXlibWindow*>(chain);
                 }};
     }
 #else

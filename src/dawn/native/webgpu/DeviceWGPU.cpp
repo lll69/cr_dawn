@@ -168,8 +168,8 @@ Device::Device(AdapterBase* adapter,
     apiDesc.deviceLostCallbackInfo = {
         nullptr, WGPUCallbackMode_AllowProcessEvents,
         [](WGPUDevice const*, WGPUDeviceLostReason reason, WGPUStringView message, void*,
-           void* outerDeviceRef) {
-            Ref<Device>* deviceWGPURef = reinterpret_cast<Ref<Device>*>(outerDeviceRef);
+           void* userdata_) {
+            Ref<Device>* deviceWGPURef = reinterpret_cast<Ref<Device>*>(userdata_);
             Device* deviceWGPU = deviceWGPURef->Get();
             if (reason == WGPUDeviceLostReason_Unknown) {
                 // Internal crash of the implementation device, call device lost callback of the
@@ -185,8 +185,8 @@ Device::Device(AdapterBase* adapter,
     apiDesc.uncapturedErrorCallbackInfo = {
         nullptr,
         [](WGPUDevice const*, WGPUErrorType errorType, WGPUStringView message, void*,
-           void* outerDeviceRef) {
-            Ref<Device>* deviceWGPURef = reinterpret_cast<Ref<Device>*>(outerDeviceRef);
+           void* userdata_) {
+            Ref<Device>* deviceWGPURef = reinterpret_cast<Ref<Device>*>(userdata_);
             Device* deviceWGPU = deviceWGPURef->Get();
             if (!deviceWGPU || deviceWGPU->IsLost()) {
                 return;

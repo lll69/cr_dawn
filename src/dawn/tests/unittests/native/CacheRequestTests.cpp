@@ -200,12 +200,12 @@ TEST_P(CacheRequestTests, CacheKeyIgnoresUnsafeIgnoredValue) {
 // Test the expected code path when there is a cache miss.
 TEST_P(CacheRequestTests, CacheMiss) {
     // Make a request.
-    CacheRequestForTesting req;
-    req.a = 1;
-    req.b = 0.2;
-    req.c = {3, 4, 5};
+    CacheRequestForTesting request;
+    request.a = 1;
+    request.b = 0.2;
+    request.c = {3, 4, 5};
 
-    unsigned int* cPtr = req.c.data();
+    unsigned int* cPtr = request.c.data();
 
     static StrictMock<MockFunction<int(Blob)>> cacheHitFn;
     static StrictMock<MockFunction<int(CacheRequestForTesting)>> cacheMissFn;
@@ -215,18 +215,18 @@ TEST_P(CacheRequestTests, CacheMiss) {
 
     // Expect the cache miss, and return some value.
     int rv = 42;
-    EXPECT_CALL(cacheMissFn, Call(_)).WillOnce(WithArg<0>([=](CacheRequestForTesting req) {
+    EXPECT_CALL(cacheMissFn, Call(_)).WillOnce(WithArg<0>([=](CacheRequestForTesting r) {
         // Expect the request contents to be the same. The data pointer for |c| is also the same
         // since it was moved.
-        EXPECT_EQ(req.a, 1);
-        EXPECT_FLOAT_EQ(req.b, 0.2);
-        EXPECT_EQ(req.c.data(), cPtr);
+        EXPECT_EQ(r.a, 1);
+        EXPECT_FLOAT_EQ(r.b, 0.2);
+        EXPECT_EQ(r.c.data(), cPtr);
         return rv;
     }));
 
     // Load the request.
     auto result = LoadOrRun(
-                      GetDevice(), std::move(req),
+                      GetDevice(), std::move(request),
                       [](Blob blob) -> int { return cacheHitFn.Call(std::move(blob)); },
                       [](CacheRequestForTesting req) -> ResultOrError<int> {
                           return cacheMissFn.Call(std::move(req));
@@ -241,10 +241,10 @@ TEST_P(CacheRequestTests, CacheMiss) {
 // Test the expected code path when there is a cache hit.
 TEST_P(CacheRequestTests, CacheHit) {
     // Make a request.
-    CacheRequestForTesting req;
-    req.a = 1;
-    req.b = 0.2;
-    req.c = {3, 4, 5};
+    CacheRequestForTesting request;
+    request.a = 1;
+    request.b = 0.2;
+    request.c = {3, 4, 5};
 
     static StrictMock<MockFunction<int(Blob)>> cacheHitFn;
     static StrictMock<MockFunction<int(CacheRequestForTesting)>> cacheMissFn;
@@ -274,7 +274,7 @@ TEST_P(CacheRequestTests, CacheHit) {
 
     // Load the request.
     auto result = LoadOrRun(
-                      GetDevice(), std::move(req),
+                      GetDevice(), std::move(request),
                       [](Blob blob) -> int { return cacheHitFn.Call(std::move(blob)); },
                       [](CacheRequestForTesting req) -> ResultOrError<int> {
                           return cacheMissFn.Call(std::move(req));
@@ -289,12 +289,12 @@ TEST_P(CacheRequestTests, CacheHit) {
 // Test the expected code path when there is a cache hit but the handler errors.
 TEST_P(CacheRequestTests, CacheHitError) {
     // Make a request.
-    CacheRequestForTesting req;
-    req.a = 1;
-    req.b = 0.2;
-    req.c = {3, 4, 5};
+    CacheRequestForTesting request;
+    request.a = 1;
+    request.b = 0.2;
+    request.c = {3, 4, 5};
 
-    unsigned int* cPtr = req.c.data();
+    unsigned int* cPtr = request.c.data();
 
     static StrictMock<MockFunction<ResultOrError<int>(Blob)>> cacheHitFn;
     static StrictMock<MockFunction<int(CacheRequestForTesting)>> cacheMissFn;
@@ -324,19 +324,19 @@ TEST_P(CacheRequestTests, CacheHitError) {
 
     // Expect the cache miss handler since the cache hit errored.
     int rv = 79;
-    EXPECT_CALL(cacheMissFn, Call(_)).WillOnce(WithArg<0>([=](CacheRequestForTesting req) {
+    EXPECT_CALL(cacheMissFn, Call(_)).WillOnce(WithArg<0>([=](CacheRequestForTesting r) {
         // Expect the request contents to be the same. The data pointer for |c| is also the same
         // since it was moved.
-        EXPECT_EQ(req.a, 1);
-        EXPECT_FLOAT_EQ(req.b, 0.2);
-        EXPECT_EQ(req.c.data(), cPtr);
+        EXPECT_EQ(r.a, 1);
+        EXPECT_FLOAT_EQ(r.b, 0.2);
+        EXPECT_EQ(r.c.data(), cPtr);
         return rv;
     }));
 
     // Load the request.
     auto result =
         LoadOrRun(
-            GetDevice(), std::move(req),
+            GetDevice(), std::move(request),
             [](Blob blob) -> ResultOrError<int> { return cacheHitFn.Call(std::move(blob)); },
             [](CacheRequestForTesting req) -> ResultOrError<int> {
                 return cacheMissFn.Call(std::move(req));
@@ -351,12 +351,12 @@ TEST_P(CacheRequestTests, CacheHitError) {
 // Test that a cache miss occurs if the two LoadData calls return different sizes.
 TEST_P(CacheRequestTests, CacheHitDifferentLoadSizes) {
     // Make a request.
-    CacheRequestForTesting req;
-    req.a = 1;
-    req.b = 0.2;
-    req.c = {3, 4, 5};
+    CacheRequestForTesting request;
+    request.a = 1;
+    request.b = 0.2;
+    request.c = {3, 4, 5};
 
-    unsigned int* cPtr = req.c.data();
+    unsigned int* cPtr = request.c.data();
 
     static StrictMock<MockFunction<int(Blob)>> cacheHitFn;
     static StrictMock<MockFunction<int(CacheRequestForTesting)>> cacheMissFn;
@@ -369,18 +369,18 @@ TEST_P(CacheRequestTests, CacheHitDifferentLoadSizes) {
 
     // Expect the cache miss handler since the load sizes were different.
     int rv = 79;
-    EXPECT_CALL(cacheMissFn, Call(_)).WillOnce(WithArg<0>([=](CacheRequestForTesting req) {
+    EXPECT_CALL(cacheMissFn, Call(_)).WillOnce(WithArg<0>([=](CacheRequestForTesting r) {
         // Expect the request contents to be the same. The data pointer for |c| is also the same
         // since it was moved.
-        EXPECT_EQ(req.a, 1);
-        EXPECT_FLOAT_EQ(req.b, 0.2);
-        EXPECT_EQ(req.c.data(), cPtr);
+        EXPECT_EQ(r.a, 1);
+        EXPECT_FLOAT_EQ(r.b, 0.2);
+        EXPECT_EQ(r.c.data(), cPtr);
         return rv;
     }));
 
     // Load the request.
     auto result = LoadOrRun(
-                      GetDevice(), std::move(req),
+                      GetDevice(), std::move(request),
                       [](Blob blob) -> int { return cacheHitFn.Call(std::move(blob)); },
                       [](CacheRequestForTesting req) -> ResultOrError<int> {
                           return cacheMissFn.Call(std::move(req));
@@ -417,18 +417,19 @@ TEST_P(CacheRequestTests, CacheHitHashValidationFailed) {
         // same mock function object for different test cases might cause their expectations mixed
         // up, so we use a static unique_ptr to ensure that each test case constructs and destructs
         // its own mock function object.
-        static std::unique_ptr<StrictMock<MockFunction<int(Blob)>>> cacheHitFn;
-        static std::unique_ptr<StrictMock<MockFunction<int(CacheRequestForTesting)>>> cacheMissFn;
+        static std::unique_ptr<StrictMock<MockFunction<int(Blob)>>> mockCacheHitFn;
+        static std::unique_ptr<StrictMock<MockFunction<int(CacheRequestForTesting)>>>
+            mockCacheMissFn;
         constexpr int rvCacheHit = 21;
         constexpr int rvCacheMiss = 42;
 
         // Make a request.
-        CacheRequestForTesting req;
-        req.a = 1;
-        req.b = 0.2;
-        req.c = {3, 4, 5};
+        CacheRequestForTesting request;
+        request.a = 1;
+        request.b = 0.2;
+        request.c = {3, 4, 5};
 
-        unsigned int* cPtr = req.c.data();
+        unsigned int* cPtr = request.c.data();
 
         // Mock a cache hit with given data buffer.
         EXPECT_CALL(mMockCache, LoadData(_, _, nullptr, 0)).WillOnce(Return(loadSize));
@@ -439,14 +440,14 @@ TEST_P(CacheRequestTests, CacheHitHashValidationFailed) {
             }));
 
         // Construct mock functions for current test.
-        ASSERT_FALSE(cacheHitFn);
-        ASSERT_FALSE(cacheMissFn);
-        cacheHitFn = std::make_unique<StrictMock<MockFunction<int(Blob)>>>();
-        cacheMissFn = std::make_unique<StrictMock<MockFunction<int(CacheRequestForTesting)>>>();
+        ASSERT_FALSE(mockCacheHitFn);
+        ASSERT_FALSE(mockCacheMissFn);
+        mockCacheHitFn = std::make_unique<StrictMock<MockFunction<int(Blob)>>>();
+        mockCacheMissFn = std::make_unique<StrictMock<MockFunction<int(CacheRequestForTesting)>>>();
 
         if (expectHashValidationSuccess) {
             // Expect the cache hit handler to be called with the loaded blob.
-            EXPECT_CALL(*cacheHitFn, Call(_)).WillOnce(WithArg<0>([=](Blob blob) {
+            EXPECT_CALL(*mockCacheHitFn, Call(_)).WillOnce(WithArg<0>([=](Blob blob) {
                 // Expect the loaded blob contents to match the cached data.
                 EXPECT_EQ(blob.Size(), sizeof(kCachedData));
                 EXPECT_EQ(memcmp(blob.DataPtr(), kCachedData, sizeof(kCachedData)), 0);
@@ -456,22 +457,23 @@ TEST_P(CacheRequestTests, CacheHitHashValidationFailed) {
         } else {
             // Expect the cacheMissFn called and return some value, since hash validation failure
             // are treated as miss.
-            EXPECT_CALL(*cacheMissFn, Call(_)).WillOnce(WithArg<0>([=](CacheRequestForTesting req) {
-                // Expect the request contents to be the same. The data pointer for |c| is also
-                // the same since it was moved.
-                EXPECT_EQ(req.a, 1);
-                EXPECT_FLOAT_EQ(req.b, 0.2);
-                EXPECT_EQ(req.c.data(), cPtr);
-                return rvCacheMiss;
-            }));
+            EXPECT_CALL(*mockCacheMissFn, Call(_))
+                .WillOnce(WithArg<0>([=](CacheRequestForTesting r) {
+                    // Expect the request contents to be the same. The data pointer for |c| is also
+                    // the same since it was moved.
+                    EXPECT_EQ(r.a, 1);
+                    EXPECT_FLOAT_EQ(r.b, 0.2);
+                    EXPECT_EQ(r.c.data(), cPtr);
+                    return rvCacheMiss;
+                }));
         }
 
         // Load the request.
         auto result = LoadOrRun(
-                          GetDevice(), std::move(req),
-                          [](Blob blob) -> int { return cacheHitFn->Call(std::move(blob)); },
+                          GetDevice(), std::move(request),
+                          [](Blob blob) -> int { return mockCacheHitFn->Call(std::move(blob)); },
                           [](CacheRequestForTesting req) -> ResultOrError<int> {
-                              return cacheMissFn->Call(std::move(req));
+                              return mockCacheMissFn->Call(std::move(req));
                           })
                           .AcquireSuccess();
 
@@ -486,8 +488,8 @@ TEST_P(CacheRequestTests, CacheHitHashValidationFailed) {
         }
 
         // Destruct the mock functions to ensure all expected behavior happened.
-        cacheHitFn.reset();
-        cacheMissFn.reset();
+        mockCacheHitFn.reset();
+        mockCacheMissFn.reset();
     };
 
     // Control case: hash validation success.

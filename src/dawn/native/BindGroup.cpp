@@ -552,12 +552,12 @@ ResultOrError<UnpackedPtr<BindGroupDescriptor>> ValidateBindGroupDescriptor(
         DAWN_TRY_CONTEXT(
             MatchVariant(
                 bindingInfo.bindingLayout,
-                [&](const BufferBindingInfo& layout) -> MaybeError {
+                [&](const BufferBindingInfo& bindingLayout) -> MaybeError {
                     // TODO(dawn:1485): Validate buffer binding with usage validation mode.
-                    return ValidateBufferBinding(device, entry, layout);
+                    return ValidateBufferBinding(device, entry, bindingLayout);
                 },
-                [&](const TextureBindingInfo& layout) -> MaybeError {
-                    DAWN_TRY(ValidateSampledTextureBinding(device, entry, layout, mode));
+                [&](const TextureBindingInfo& bindingLayout) -> MaybeError {
+                    DAWN_TRY(ValidateSampledTextureBinding(device, entry, bindingLayout, mode));
 
                     if (entry.textureView->IsYCbCr()) {
                         // Need to validate that the YCbCr texture is statically sampled.
@@ -565,19 +565,19 @@ ResultOrError<UnpackedPtr<BindGroupDescriptor>> ValidateBindGroupDescriptor(
                     }
                     return {};
                 },
-                [&](const StorageTextureBindingInfo& layout) -> MaybeError {
-                    return ValidateStorageTextureBinding(device, entry, layout, mode);
+                [&](const StorageTextureBindingInfo& bindingLayout) -> MaybeError {
+                    return ValidateStorageTextureBinding(device, entry, bindingLayout, mode);
                 },
-                [&](const TexelBufferBindingInfo& layout) -> MaybeError {
-                    return ValidateTexelBufferBinding(device, unpacked, layout, mode);
+                [&](const TexelBufferBindingInfo& bindingLayout) -> MaybeError {
+                    return ValidateTexelBufferBinding(device, unpacked, bindingLayout, mode);
                 },
-                [&](const SamplerBindingInfo& layout) -> MaybeError {
-                    return ValidateSamplerBinding(device, entry, layout);
+                [&](const SamplerBindingInfo& bindingLayout) -> MaybeError {
+                    return ValidateSamplerBinding(device, entry, bindingLayout);
                 },
-                [&](const StaticSamplerBindingInfo& layout) -> MaybeError {
+                [&](const StaticSamplerBindingInfo& bindingLayout) -> MaybeError {
                     return DAWN_VALIDATION_ERROR("An entry is provided for a static sampler.");
                 },
-                [&](const ExternalTextureBindingInfo& layout) -> MaybeError {
+                [&](const ExternalTextureBindingInfo& bindingLayout) -> MaybeError {
                     return ValidateExternalTextureBinding(device, unpacked);
                 },
 

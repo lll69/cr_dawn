@@ -79,9 +79,9 @@ class Buffer::MapAsyncEvent : public TrackedEvent {
                          WGPUStringView message,
                          size_t readDataUpdateInfoLength = 0,
                          const std::byte* readDataUpdateInfo = nullptr) {
-        auto FailRequest = [this](const char* message) -> WireResult {
+        auto FailRequest = [this](const char* msg) -> WireResult {
             mStatus = static_cast<WGPUMapAsyncStatus>(0);
-            mMessage = message;
+            mMessage = msg;
             return WireResult::FatalError;
         };
 

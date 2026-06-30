@@ -782,7 +782,7 @@ class BufferMappingCallbackTests : public BufferMappingTests {
         } else {
             do {
                 WaitABit();
-            } while (std::any_of(done.begin(), done.end(), [](bool done) { return !done; }));
+            } while (std::any_of(done.begin(), done.end(), [](bool isDone) { return !isDone; }));
         }
     }
 };

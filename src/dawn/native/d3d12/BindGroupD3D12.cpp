@@ -101,16 +101,16 @@ MaybeError BindGroup::InitializeImpl() {
                     return;
                 }
 
-                auto storageBufferNumElements = [](const BufferBinding& binding,
-                                                   bool isDynamic) -> uint64_t {
-                    if (isDynamic) {
+                auto storageBufferNumElements = [](const BufferBinding& binding_,
+                                                   bool isDynamic_) -> uint64_t {
+                    if (isDynamic_) {
                         // For dynamic storage buffers, we bind the buffer from binding.offset to
                         // the end of the buffer. The dynamic offset is stored as a root constant
                         // and applied in the shaders. The binding.size is also stored as a root
                         // constant, and OOB access behaviour is managed via robustness.
-                        return (ToBackend(binding.buffer)->GetSize() - binding.offset) / 4;
+                        return (ToBackend(binding_.buffer)->GetSize() - binding_.offset) / 4;
                     } else {
-                        return binding.size / 4;
+                        return binding_.size / 4;
                     }
                 };
 

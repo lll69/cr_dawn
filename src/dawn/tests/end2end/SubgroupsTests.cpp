@@ -904,8 +904,8 @@ fn main(
             DAWN_ASSERT(size == sizeof(float) * mWorkgroupSize);
             const float* actual = static_cast<const float*>(data);
 
-            auto approximate_f = [](float actual, float expected) {
-                return abs(actual - expected) / abs(expected) < (kValueInShader / 2.0f);
+            auto approximate_f = [](float actualValue, float expected) {
+                return abs(actualValue - expected) / abs(expected) < (kValueInShader / 2.0f);
             };
 
             // Floor initial value in shader to simulate integer casting.

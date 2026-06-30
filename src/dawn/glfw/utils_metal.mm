@@ -57,8 +57,8 @@ SetupWindowAndGetSurfaceDescriptorCocoa(GLFWwindow* window) {
 
         wgpu::SurfaceSourceMetalLayer* desc = new wgpu::SurfaceSourceMetalLayer();
         desc->layer = [view layer];
-        return {desc, [](wgpu::ChainedStruct* desc) {
-                    delete reinterpret_cast<wgpu::SurfaceSourceMetalLayer*>(desc);
+        return {desc, [](wgpu::ChainedStruct* chain) {
+                    delete reinterpret_cast<wgpu::SurfaceSourceMetalLayer*>(chain);
                 }};
     }
 }

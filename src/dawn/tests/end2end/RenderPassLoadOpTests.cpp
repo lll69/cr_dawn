@@ -46,11 +46,11 @@ constexpr static unsigned int kRTSize = 16;
 class DrawQuad {
   public:
     DrawQuad() {}
-    DrawQuad(wgpu::Device device, const char* vsSource, const char* fsSource) : device(device) {
-        vsModule = utils::CreateShaderModule(device, vsSource);
-        fsModule = utils::CreateShaderModule(device, fsSource);
+    DrawQuad(wgpu::Device device_, const char* vsSource, const char* fsSource) : device(device_) {
+        vsModule = utils::CreateShaderModule(device_, vsSource);
+        fsModule = utils::CreateShaderModule(device_, fsSource);
 
-        pipelineLayout = utils::MakeBasicPipelineLayout(device, nullptr);
+        pipelineLayout = utils::MakeBasicPipelineLayout(device_, nullptr);
     }
 
     void Draw(wgpu::RenderPassEncoder* pass) {

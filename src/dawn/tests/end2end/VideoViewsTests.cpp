@@ -1672,7 +1672,7 @@ class VideoViewsRenderTargetTests : public VideoViewsValidationTests {
         // Perform plane operations for testing by creating render passes and comparing textures.
         auto PerformPlaneOperations = [this, destVideoWGPUTextures, hasDepth, depthTextureView](
                                           wgpu::TextureFormat format, int planeIndex,
-                                          wgpu::Texture planeTextureWithData, bool hasAlpha) {
+                                          wgpu::Texture planeTextureWithData, bool alpha) {
             auto subsampleFactor = utils::GetMultiPlaneTextureSubsamplingFactor(format, planeIndex);
             auto vsModule = GetTestVertexShaderModule();
 
@@ -1794,7 +1794,7 @@ class VideoViewsRenderTargetTests : public VideoViewsValidationTests {
                 format, planeIndex,
                 kYUVAImageDataWidthInTexels / subsampleFactor.horizontalFactor *
                     utils::GetMultiPlaneTextureBytesPerElement(format, planeIndex),
-                kYUVAImageDataHeightInTexels / subsampleFactor.verticalFactor, false, hasAlpha);
+                kYUVAImageDataHeightInTexels / subsampleFactor.verticalFactor, false, alpha);
 
             for (auto& resultTexture : resultTextures) {
                 EXPECT_TEXTURE_EQ(expectedData.data(), resultTexture, {0, 0},
@@ -1892,8 +1892,8 @@ class VideoViewsRenderTargetTests : public VideoViewsValidationTests {
 
         auto CreateRenderPipeline = [this](int planeIndex, wgpu::TextureView srcTextureView,
                                            wgpu::TextureView destTextureView,
-                                           wgpu::CommandEncoder encoder,
-                                           wgpu::Sampler sampler) -> wgpu::RenderPipeline {
+                                           wgpu::CommandEncoder enc,
+                                           wgpu::Sampler samp) -> wgpu::RenderPipeline {
             wgpu::BindGroupLayout bgl = utils::MakeBindGroupLayout(
                 device,
                 {{0, wgpu::ShaderStage::Fragment, wgpu::SamplerBindingType::NonFiltering},
@@ -1916,10 +1916,10 @@ class VideoViewsRenderTargetTests : public VideoViewsValidationTests {
                 device.CreateRenderPipeline(&renderPipelineDescriptor);
 
             utils::ComboRenderPassDescriptor renderPass({destTextureView});
-            wgpu::RenderPassEncoder pass = encoder.BeginRenderPass(&renderPass);
+            wgpu::RenderPassEncoder pass = enc.BeginRenderPass(&renderPass);
             pass.SetPipeline(renderPipeline);
             pass.SetBindGroup(0, utils::MakeBindGroup(device, renderPipeline.GetBindGroupLayout(0),
-                                                      {{0, sampler}, {1, srcTextureView}}));
+                                                      {{0, samp}, {1, srcTextureView}}));
             pass.Draw(6);
             pass.End();
 
