@@ -33,6 +33,24 @@
       "message": "Hmm... for this one, I know it would probably be a lot more work, but also I am hopeful that there shouldn\u0027t be TOO many places we would need to change, but WDYT about trying to modernize the `ShaderSourceSPIRV` struct to use a `codeSize` thats a `size_t` instead? It might require updating it upstream in the header also, but IMO that\u0027s probably the right thing to do instead of skipping it forever in our code :/",
       "revId": "9a107e0f0ee02e3c9bc51aae18cc21372a008381",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da7883d0_0f86aa1c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-06-30T08:25:01Z",
+      "side": 1,
+      "message": "Filed https://github.com/webgpu-native/webgpu-headers/issues/592 for this. I\u0027m not very hopeful that we can change it but let\u0027s give it a discussion at least.",
+      "parentUuid": "667ef1cf_e0860e71",
+      "revId": "9a107e0f0ee02e3c9bc51aae18cc21372a008381",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
