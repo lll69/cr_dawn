@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2ae26da_2d50b5ff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2026-06-30T22:26:09Z",
+      "side": 1,
+      "message": "I saw the comment on the other CL: https://dawn-review.git.corp.google.com/c/dawn/+/320715/comments/34a6041f_b9e1ece0\n\nDouble checking: So for mass changes like this (`-Wshadow`), do we prefer to update `.clang-tidy` to get it fixed?\n\n(There are likely other simliar flags like `-Wswitch-default`)",
+      "revId": "8bb4434136cb2fd667f4fc0c0bf8340a93dfb460",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
