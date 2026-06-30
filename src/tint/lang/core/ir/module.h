@@ -108,8 +108,8 @@ enum class Property : uint8_t {
 /// Properties is a set of Property values.
 using Properties = EnumSet<Property>;
 
-/// Prints the Property @p p to @p o
-/// @param o the stream to write to
+/// Prints the Property @p p to @p out
+/// @param out the stream to write to
 /// @param p the Property
 /// @return the stream so calls can be chained
 template <typename STREAM>

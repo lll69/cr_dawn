@@ -32,10 +32,16 @@ namespace dawn {
 // This test verifies that warnings that are part of -Weverything but not
 // -Wall -Wextra are enabled when This test runs only when `dawn_weverything = true`.
 
-// -Wcast-align is one such warning.
-void TestCastAlign() {
-    char* p = nullptr;
-    [[maybe_unused]] int* q = (int*)p; // expected-error {{increases required alignment}}
+// -Wold-style-cast is one such warning. (limited to specific file with --warning-suppression-mappings)
+void TestOldStyleCast() {
+    int x = 0;
+    [[maybe_unused]] float y = (float)x; // expected-error {{use of old-style cast}}
+}
+
+// -Wfloat-conversion is one such warning.
+void TestFloatConversion() {
+    double d = 0.0;
+    [[maybe_unused]] int x = d; // expected-error {{implicit conversion turns floating-point number into integer}}
 }
 
 }

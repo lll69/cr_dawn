@@ -564,7 +564,7 @@ MaybeError ShaderModule::CreateFunction(SingleShaderStage stage,
             std::string availableFunctions;
             for (NSString* fn : [*library functionNames]) {
                 availableFunctions += "\n - \"";
-                availableFunctions += [fn UTF8String];
+                availableFunctions += [fn UTF8String] ?: "";
             }
             return DAWN_FORMAT_INTERNAL_ERROR(
                 "ShaderModuleMTL: failed to get the MTLFunction \'%s\' from produced MSL "

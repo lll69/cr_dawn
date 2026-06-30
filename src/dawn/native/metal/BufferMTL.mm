@@ -156,7 +156,7 @@ MaybeError Buffer::Initialize(bool mappedAtCreation) {
 
 // static
 MaybeError Buffer::InitializeHostMapped(const BufferHostMappedPointer* hostMappedDesc) {
-    if (GetSize() > std::numeric_limits<NSUInteger>::max()) {
+    if (!std::in_range<NSUInteger>(GetSize())) {
         return DAWN_OUT_OF_MEMORY_ERROR("Buffer allocation is too large");
     }
 

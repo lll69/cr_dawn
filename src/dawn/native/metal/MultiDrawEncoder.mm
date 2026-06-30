@@ -233,7 +233,7 @@ MaybeError MultiDrawConverterPipeline::Initialize(DeviceBase* device) {
     id<MTLLibrary> lib = [mtlDevice newLibraryWithSource:source options:nullptr error:&error];
     if (error != nullptr) {
         return DAWN_INTERNAL_ERROR("Error creating multi draw MTLLibrary:" +
-                                   std::string([error.localizedDescription UTF8String]));
+                                   std::string([error.localizedDescription UTF8String] ?: ""));
     }
     DAWN_ASSERT(lib != nil);
 
@@ -247,7 +247,7 @@ MaybeError MultiDrawConverterPipeline::Initialize(DeviceBase* device) {
                                                      error:&error];
     if (error != nullptr) {
         return DAWN_INTERNAL_ERROR("Error creating multi draw converter compute function:" +
-                                   std::string([error.localizedDescription UTF8String]));
+                                   std::string([error.localizedDescription UTF8String] ?: ""));
     }
     DAWN_ASSERT(convertFunc != nil);
 
@@ -256,7 +256,7 @@ MaybeError MultiDrawConverterPipeline::Initialize(DeviceBase* device) {
 
     if (error != nullptr) {
         return DAWN_INTERNAL_ERROR("Error creating multi draw converter compute pipeline:" +
-                                   std::string([error.localizedDescription UTF8String]));
+                                   std::string([error.localizedDescription UTF8String] ?: ""));
     }
     DAWN_ASSERT(mPipeline != nil);
 
