@@ -16,6 +16,24 @@
       "message": "I\u0027m not sure that the WGSL spec captures this merge, since it only talks about joining assignments after certain statements?",
       "revId": "1a803e01aa8159a47e2772048a3bd33c9d9ca7c8",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fd9b6cf_3b16652f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002266
+      },
+      "writtenOn": "2026-06-30T21:15:47Z",
+      "side": 1,
+      "message": "I think value analysis only occurs at a statement level right now.",
+      "parentUuid": "c8d83a20_57120b41",
+      "revId": "1a803e01aa8159a47e2772048a3bd33c9d9ca7c8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
