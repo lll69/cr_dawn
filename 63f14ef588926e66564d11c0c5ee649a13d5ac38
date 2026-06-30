@@ -33,6 +33,42 @@
       "message": "What about if `tex_res` is constant false? Looks like `sam_res \u003d !tex_res` in that case?",
       "revId": "63f14ef588926e66564d11c0c5ee649a13d5ac38",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2171783_eb493675",
+        "filename": "src/tint/lang/core/ir/transform/resource_table.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 553,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2026-06-30T20:35:39Z",
+      "side": 1,
+      "message": "If it\u0027s constant false then it depends on type of the sampler. If the sampler_compare is true, then it will be false, but if sampler_compare is false the result is true. So, I don\u0027t think we can make this assumption.",
+      "parentUuid": "f07ca6ca_99f1d61e",
+      "revId": "63f14ef588926e66564d11c0c5ee649a13d5ac38",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e2c072a_31470b50",
+        "filename": "src/tint/lang/core/ir/transform/resource_table.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 553,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2026-06-30T20:35:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f07ca6ca_99f1d61e",
+      "revId": "63f14ef588926e66564d11c0c5ee649a13d5ac38",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
