@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b876ed45_7546db3b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-06-30T21:57:23Z",
+      "side": 1,
+      "message": "Looking through this CL it seems fine. I think we can go ahead and land with a plan to enable the warning afterward.\n\nLooking at the code I actually kind of _would_ prefer `int /*my_param*/`, however while `misc-unused-parameters` will recommend that as an autofix, it breaks `readability-inconsistent-declaration-parameter-name` which can no longer check it. (Compare with `bugprone-argument-comment` which works on comments but doesn\u0027t trigger in this scenario.) So I guess `[[maybe_unused]]` is still better.",
+      "parentUuid": "90f384dd_7259a5de",
+      "revId": "a9b47e8c2986b24d80d351da1e3262f475019fa6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0afe6aef_499c85c2",
         "filename": "generator/templates/dawn_proc.cpp",
         "patchSetId": 1
