@@ -1,3 +1,4 @@
+# For MSVC-specific extensions: __FUNCSIG__, __uuidof, IID_PPV_ARGS.
 [language-extension-token]
 src:*src/dawn/native/Surface.cpp
 src:*src/dawn/native/d3d/*
@@ -10,3 +11,7 @@ src:*src/dawn/tests/white_box/SharedTextureMemoryTests_win.cpp
 src:*src/dawn/tests/white_box/SharedTextureMemoryTests_win_d3d12.cpp
 src:*src/tint/lang/hlsl/validate/validate.cc
 src:*src/tint/utils/rtti/castable.h
+
+# For C-Style casts used by RenderDoc macros
+[old-style-cast]
+src:*src/dawn/native/vulkan/TextureVk.cpp

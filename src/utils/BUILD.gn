@@ -79,7 +79,6 @@ config("dawn_warnings") {
     # enable, or warnings that we can't currently enable for some reason
     cflags += [
       "-Wno-zero-as-null-pointer-constant",
-      "-Wno-old-style-cast",
       "-Wno-sign-conversion",
       "-Wno-implicit-int-conversion",
       "-Wno-double-promotion",
