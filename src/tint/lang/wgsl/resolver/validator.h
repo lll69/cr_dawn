@@ -551,6 +551,8 @@ class Validator {
     /// @returns true on success, false otherwise
     bool BufferView(const sem::Call* call) const;
 
+    bool SubgroupMatrixLoadStore(const sem::Call* call) const;
+
     /// Validates an optional builtin function and its required extensions and language features.
     /// @param call the builtin call to validate
     /// @returns true on success, false otherwise
