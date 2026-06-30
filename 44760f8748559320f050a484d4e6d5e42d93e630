@@ -54,6 +54,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf88bb8b_7a83803d",
+        "filename": "src/tint/lang/wgsl/resolver/subgroup_matrix_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1395,
+      "author": {
+        "id": 1002266
+      },
+      "writtenOn": "2026-06-30T18:56:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee8ab73e_103bed3b",
+      "revId": "44760f8748559320f050a484d4e6d5e42d93e630",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "660696d0_947b6cad",
@@ -85,6 +103,24 @@
       "side": 1,
       "message": "Yeah I also wondered about whether using bytes in error messages for these particular stride errors is confusing. Maybe framing them in terms of the array element count is better.",
       "parentUuid": "660696d0_947b6cad",
+      "revId": "44760f8748559320f050a484d4e6d5e42d93e630",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e38e9890_7510a2a6",
+        "filename": "src/tint/lang/wgsl/resolver/subgroup_matrix_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1409,
+      "author": {
+        "id": 1002266
+      },
+      "writtenOn": "2026-06-30T18:56:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ce1611a_7ffc444a",
       "revId": "44760f8748559320f050a484d4e6d5e42d93e630",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -197,6 +233,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "3a03d788_95840212",
+        "filename": "src/tint/lang/wgsl/resolver/validator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2283,
+      "author": {
+        "id": 1002266
+      },
+      "writtenOn": "2026-06-30T18:56:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7fb47ed6_9749e76a",
+      "revId": "44760f8748559320f050a484d4e6d5e42d93e630",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "584906c7_ab7b11d3",
         "filename": "src/tint/lang/wgsl/resolver/validator.cc",
         "patchSetId": 1
@@ -300,6 +354,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "41eb96b8_3936963d",
+        "filename": "src/tint/lang/wgsl/resolver/validator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2335,
+      "author": {
+        "id": 1002266
+      },
+      "writtenOn": "2026-06-30T18:56:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dea6991c_448d282d",
+      "revId": "44760f8748559320f050a484d4e6d5e42d93e630",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b67a27e6_89ff4339",
@@ -313,6 +385,24 @@
       "writtenOn": "2026-06-30T18:47:15Z",
       "side": 1,
       "message": "This stuff overlaps with `CheckSubgroupMatrixOpOffset()` that Ryan added recently. We should merge these two functions to keep everything in one place.\n\nAlthough that function also applies to the deprecated builtins, so maybe just mark the other one as pending removal via bug 529415904 ?",
+      "revId": "44760f8748559320f050a484d4e6d5e42d93e630",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d77d2e7_e94e009c",
+        "filename": "src/tint/lang/wgsl/resolver/validator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2342,
+      "author": {
+        "id": 1002266
+      },
+      "writtenOn": "2026-06-30T18:56:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b67a27e6_89ff4339",
       "revId": "44760f8748559320f050a484d4e6d5e42d93e630",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
