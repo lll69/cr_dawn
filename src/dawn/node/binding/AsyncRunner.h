@@ -84,11 +84,11 @@ class AsyncContext {
   public:
     // Constructor.
     // Calls AsyncRunner::Begin()
-    inline AsyncContext(Napi::Env env,
+    inline AsyncContext(Napi::Env envIn,
                         const interop::PromiseInfo& info,
                         std::shared_ptr<AsyncRunner> runner)
-        : env(env), promise(env, info), runner_(runner) {
-        runner_->Begin(env);
+        : env(envIn), promise(envIn, info), runner_(runner) {
+        runner_->Begin(envIn);
     }
 
     // Destructor.

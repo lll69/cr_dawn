@@ -201,10 +201,9 @@ std::unordered_map<uint32_t, tint::msl::writer::ArgumentBufferInfo> GenerateArgu
                             {uint32_t(bindingIndex), curDynamicOffset++});
                     }
                 },
-                [&](const SamplerBindingInfo& bindingInfo) {},
-                [&](const StaticSamplerBindingInfo& bindingInfo) {},
-                [&](const TextureBindingInfo& bindingInfo) {}, [](const TexelBufferBindingInfo&) {},
-                [&](const StorageTextureBindingInfo& bindingInfo) {},
+                [&](const SamplerBindingInfo&) {}, [&](const StaticSamplerBindingInfo&) {},
+                [&](const TextureBindingInfo&) {}, [](const TexelBufferBindingInfo&) {},
+                [&](const StorageTextureBindingInfo&) {},
                 [](const InputAttachmentBindingInfo&) { DAWN_UNREACHABLE(); },
                 [](const ExternalTextureBindingInfo&) { DAWN_UNREACHABLE(); });
         }
@@ -379,7 +378,7 @@ ResultOrError<CacheResult<MslCompilation>> TranslateToMSL(
             // Requires Tint Program here right before actual using.
             auto shaderModule = r.inputProgram.UnsafeGetValue();
             auto inputProgram = shaderModule->GetTintProgram();
-            auto device = shaderModule->GetDevice();
+            auto d = shaderModule->GetDevice();
             const tint::Program* tintInputProgram = &(inputProgram->program);
             // Convert the AST program to an IR module.
             tint::Result<tint::core::ir::Module> ir;
@@ -387,10 +386,10 @@ ResultOrError<CacheResult<MslCompilation>> TranslateToMSL(
                 SCOPED_DAWN_HISTOGRAM_TIMER_MICROS(r.platform.UnsafeGetValue(),
                                                    "ShaderModuleProgramToIR");
                 tint::wgsl::reader::IROptions irOptions{
-                    .ice_callback = device->GetTintInternalCompilerErrorCallback(),
-                    .dump_ir_when_validating = device->IsToggleEnabled(Toggle::DumpTintIR),
+                    .ice_callback = d->GetTintInternalCompilerErrorCallback(),
+                    .dump_ir_when_validating = d->IsToggleEnabled(Toggle::DumpTintIR),
                     .enable_validation_asserts =
-                        device->IsToggleEnabled(Toggle::EnableTintIRValidationAsserts),
+                        d->IsToggleEnabled(Toggle::EnableTintIRValidationAsserts),
                 };
                 ir = tint::wgsl::reader::ProgramToLoweredIR(*tintInputProgram, irOptions);
                 DAWN_INVALID_IF(ir != tint::Success,

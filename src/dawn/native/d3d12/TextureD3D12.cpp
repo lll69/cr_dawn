@@ -928,7 +928,6 @@ MaybeError Texture::ClearTexture(CommandRecordingContext* commandContext,
                                 continue;
                             }
 
-                            BlockCount blocksPerRow = blockInfo.BytesToBlocks(bytesPerRow);
                             BlockCount rowsPerImage = largestMipSize.height;
 
                             TextureCopy textureCopy;

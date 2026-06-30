@@ -460,7 +460,7 @@ bool ValidationTest::UseCompatibilityMode() const {
     return false;
 }
 
-ValidationTest::PlaceholderRenderPass::PlaceholderRenderPass(const wgpu::Device& device)
+ValidationTest::PlaceholderRenderPass::PlaceholderRenderPass(const wgpu::Device& d)
     : attachmentFormat(wgpu::TextureFormat::RGBA8Unorm), width(400), height(400) {
     wgpu::TextureDescriptor descriptor;
     descriptor.dimension = wgpu::TextureDimension::e2D;
@@ -471,7 +471,7 @@ ValidationTest::PlaceholderRenderPass::PlaceholderRenderPass(const wgpu::Device&
     descriptor.format = attachmentFormat;
     descriptor.mipLevelCount = 1;
     descriptor.usage = wgpu::TextureUsage::RenderAttachment;
-    attachment = device.CreateTexture(&descriptor);
+    attachment = d.CreateTexture(&descriptor);
 
     wgpu::TextureView view = attachment.CreateView();
     mColorAttachment.view = view;

@@ -33,12 +33,12 @@
 
 namespace dawn::native {
 
-AsyncTask::State::State(AsyncTaskFunction task) : task(task) {
+AsyncTask::State::State(AsyncTaskFunction taskIn) : task(taskIn) {
     DAWN_ASSERT(task);
 }
 
-AsyncTask::AsyncTask(AsyncTaskManager* taskManager, AsyncTaskFunction task)
-    : mTaskManager(taskManager), mState(task) {
+AsyncTask::AsyncTask(AsyncTaskManager* taskManager, AsyncTaskFunction taskIn)
+    : mTaskManager(taskManager), mState(taskIn) {
     DAWN_ASSERT(mTaskManager);
 }
 

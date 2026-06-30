@@ -144,8 +144,9 @@ class EventManager final : NonMovable {
                 return WireResult::FatalError;
             }
 
-            WireResult result = static_cast<Event*>(trackedEvent.Get())
-                                    ->ReadyHook(futureID, std::forward<ReadyArgs>(readyArgs)...);
+            WireResult readyResult =
+                static_cast<Event*>(trackedEvent.Get())
+                    ->ReadyHook(futureID, std::forward<ReadyArgs>(readyArgs)...);
             trackedEvent->SetReady();
 
             // If the event can be spontaneously completed, prepare to do so now.
@@ -153,7 +154,7 @@ class EventManager final : NonMovable {
                 spontaneousEvent = trackedEvent;
             }
 
-            return result;
+            return readyResult;
         });
 
         // Handle spontaneous completions.

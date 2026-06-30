@@ -212,8 +212,8 @@ class BufferMappingValidationTest : public BufferValidationTest,
 INSTANTIATE_TEST_SUITE_P(,
                          BufferMappingValidationTest,
                          testing::Values(wgpu::MapMode::Read, wgpu::MapMode::Write),
-                         [](const TestParamInfo<BufferMappingValidationTest::ParamType>& info) {
-                             switch (info.param) {
+                         [](const TestParamInfo<BufferMappingValidationTest::ParamType>& infoIn) {
+                             switch (infoIn.param) {
                                  case wgpu::MapMode::Read:
                                      return "Read";
                                  case wgpu::MapMode::Write:

@@ -36,12 +36,12 @@
 
 #include "src/utils/assert.h"
 
-BackendTestConfig::BackendTestConfig(wgpu::BackendType backendType,
-                                     std::initializer_list<const char*> forceEnabledWorkarounds,
-                                     std::initializer_list<const char*> forceDisabledWorkarounds)
-    : backendType(backendType),
-      forceEnabledWorkarounds(forceEnabledWorkarounds),
-      forceDisabledWorkarounds(forceDisabledWorkarounds) {}
+BackendTestConfig::BackendTestConfig(wgpu::BackendType backendTypeIn,
+                                     std::initializer_list<const char*> forceEnabledWorkaroundsIn,
+                                     std::initializer_list<const char*> forceDisabledWorkaroundsIn)
+    : backendType(backendTypeIn),
+      forceEnabledWorkarounds(forceEnabledWorkaroundsIn),
+      forceDisabledWorkarounds(forceDisabledWorkaroundsIn) {}
 
 BackendTestConfig D3D11Backend(std::initializer_list<const char*> forceEnabledWorkarounds,
                                std::initializer_list<const char*> forceDisabledWorkarounds) {
@@ -92,9 +92,9 @@ BackendTestConfig VulkanBackend(std::initializer_list<const char*> forceEnabledW
 }
 
 TestAdapterProperties::TestAdapterProperties(const wgpu::AdapterInfo& info,
-                                             bool selected,
-                                             bool compatibilityMode,
-                                             wgpu::BackendType innerBackendType)
+                                             bool selectedIn,
+                                             bool compatibilityModeIn,
+                                             wgpu::BackendType innerBackendTypeIn)
     : vendorID(info.vendorID),
       vendorName(info.vendor),
       architecture(info.architecture),
@@ -103,9 +103,9 @@ TestAdapterProperties::TestAdapterProperties(const wgpu::AdapterInfo& info,
       driverDescription(info.description),
       adapterType(info.adapterType),
       backendType(info.backendType),
-      innerBackendType(innerBackendType),
-      compatibilityMode(compatibilityMode),
-      selected(selected) {
+      innerBackendType(innerBackendTypeIn),
+      compatibilityMode(compatibilityModeIn),
+      selected(selectedIn) {
     DAWN_ASSERT((backendType == wgpu::BackendType::WebGPU) !=
                 (innerBackendType == wgpu::BackendType::Undefined));
 }
@@ -150,8 +150,8 @@ std::string TestAdapterProperties::AdapterTypeName() const {
 }
 
 AdapterTestParam::AdapterTestParam(const BackendTestConfig& config,
-                                   const TestAdapterProperties& adapterProperties)
-    : adapterProperties(adapterProperties),
+                                   const TestAdapterProperties& adapterPropertiesIn)
+    : adapterProperties(adapterPropertiesIn),
       forceEnabledWorkarounds(config.forceEnabledWorkarounds),
       forceDisabledWorkarounds(config.forceDisabledWorkarounds) {}
 

@@ -893,9 +893,9 @@ GPUUsableBuffer::GPUUsableBuffer(DeviceBase* device,
           device,
           descriptor,
           /*internalMappableFlags=*/
-          [](const UnpackedPtr<BufferDescriptor>& descriptor) {
-              wgpu::BufferUsage mappableFlags = descriptor->usage & kMappableBufferUsages;
-              if (descriptor->usage & wgpu::BufferUsage::MapRead) {
+          [](const UnpackedPtr<BufferDescriptor>& desc) {
+              wgpu::BufferUsage mappableFlags = desc->usage & kMappableBufferUsages;
+              if (desc->usage & wgpu::BufferUsage::MapRead) {
                   // Staging buffer can be both mapped read & write.
                   mappableFlags |= wgpu::BufferUsage::MapWrite;
               }
@@ -1170,16 +1170,16 @@ MaybeError GPUUsableBuffer::SyncStorage(const ScopedCommandRecordingContext* com
                                               /*MapFlags=*/0, &mappedSrcResource),
                           "ID3D11DeviceContext::Map src"));
 
-    auto MapAndCopy = [](const ScopedCommandRecordingContext* commandContext, ID3D11Buffer* dst,
+    auto MapAndCopy = [](const ScopedCommandRecordingContext* ctx, ID3D11Buffer* dst,
                          const void* srcData, size_t size) -> MaybeError {
         D3D11_MAPPED_SUBRESOURCE mappedDstResource;
-        DAWN_TRY(CheckHRESULT(commandContext->Map(dst,
-                                                  /*Subresource=*/0, D3D11_MAP_WRITE_DISCARD,
-                                                  /*MapFlags=*/0, &mappedDstResource),
+        DAWN_TRY(CheckHRESULT(ctx->Map(dst,
+                                       /*Subresource=*/0, D3D11_MAP_WRITE_DISCARD,
+                                       /*MapFlags=*/0, &mappedDstResource),
                               "ID3D11DeviceContext::Map dst"));
         DAWN_UNSAFE_TODO(memcpy(mappedDstResource.pData, srcData, size));
-        commandContext->Unmap(dst,
-                              /*Subresource=*/0);
+        ctx->Unmap(dst,
+                   /*Subresource=*/0);
         return {};
     };
 

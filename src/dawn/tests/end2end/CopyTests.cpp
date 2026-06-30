@@ -3907,15 +3907,15 @@ TEST_P(CopyToDepthStencilTextureAfterDestroyingBigBufferTests, DoTest) {
     wgpu::CommandEncoder encoder = device.CreateCommandEncoder();
     wgpu::Extent3D copySize = {1, 1, 1};
 
-    auto EncodeUploadDataToTexture = [this, copySize](wgpu::CommandEncoder encoder,
+    auto EncodeUploadDataToTexture = [this, copySize](wgpu::CommandEncoder enc,
                                                       wgpu::Texture destinationTexture,
-                                                      const std::vector<uint8_t>& expectedData) {
+                                                      const std::vector<uint8_t>& data) {
         wgpu::BufferDescriptor bufferDescriptor = {};
-        bufferDescriptor.size = expectedData.size();
+        bufferDescriptor.size = data.size();
         bufferDescriptor.usage = wgpu::BufferUsage::CopySrc | wgpu::BufferUsage::MapWrite;
         wgpu::Buffer uploadBuffer = device.CreateBuffer(&bufferDescriptor);
         bool done = false;
-        uploadBuffer.MapAsync(wgpu::MapMode::Write, 0, static_cast<uint32_t>(expectedData.size()),
+        uploadBuffer.MapAsync(wgpu::MapMode::Write, 0, static_cast<uint32_t>(data.size()),
                               wgpu::CallbackMode::AllowProcessEvents,
                               [&done](wgpu::MapAsyncStatus status, wgpu::StringView) {
                                   ASSERT_EQ(wgpu::MapAsyncStatus::Success, status);
@@ -3926,7 +3926,7 @@ TEST_P(CopyToDepthStencilTextureAfterDestroyingBigBufferTests, DoTest) {
         }
 
         uint8_t* uploadData = static_cast<uint8_t*>(uploadBuffer.GetMappedRange());
-        memcpy(uploadData, expectedData.data(), expectedData.size());
+        memcpy(uploadData, data.data(), data.size());
         uploadBuffer.Unmap();
 
         wgpu::TexelCopyBufferInfo texelCopyBufferInfo =
@@ -3935,7 +3935,7 @@ TEST_P(CopyToDepthStencilTextureAfterDestroyingBigBufferTests, DoTest) {
             utils::CreateTexelCopyTextureInfo(destinationTexture);
         // (Off-topic) spot-test for defaulting of .aspect.
         texelCopyTextureInfo.aspect = wgpu::TextureAspect::Undefined;
-        encoder.CopyBufferToTexture(&texelCopyBufferInfo, &texelCopyTextureInfo, &copySize);
+        enc.CopyBufferToTexture(&texelCopyBufferInfo, &texelCopyTextureInfo, &copySize);
     };
 
     switch (GetParam().mInitializationMethod) {

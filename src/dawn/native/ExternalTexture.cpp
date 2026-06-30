@@ -81,7 +81,7 @@ MaybeError ValidateExternalTextureDescriptor(const DeviceBase* device,
 
     DAWN_TRY(ValidateExternalTexturePlane(descriptor->plane0));
 
-    auto CheckPlaneFormat = [](const DeviceBase* device, const Format& format,
+    auto CheckPlaneFormat = [](const DeviceBase* deviceIn, const Format& format,
                                uint32_t requiredComponentCount) -> MaybeError {
         DAWN_INVALID_IF(format.aspects != Aspect::Color, "The format (%s) is not a color format.",
                         format.format);
@@ -89,7 +89,7 @@ MaybeError ValidateExternalTextureDescriptor(const DeviceBase* device,
         // The Unorm16FormatsForExternalTexture feature allows using R/RG16Unorm to create
         // ExternalTextures even if they are not filterable float. This is a hack to allow YUV HDR
         // SharedTextureMemory to be used without enabling R/RG16Unorm for anything else.
-        bool skipUnorm16 = device->HasFeature(Feature::Unorm16FormatsForExternalTexture) &&
+        bool skipUnorm16 = deviceIn->HasFeature(Feature::Unorm16FormatsForExternalTexture) &&
                            (format.format == wgpu::TextureFormat::R16Unorm ||
                             format.format == wgpu::TextureFormat::RG16Unorm);
 
@@ -227,27 +227,27 @@ ExternalTextureParams ComputeExternalTextureParams(const ExternalTextureDescript
     //    return pow(A * x + B, G) + E
     //
     // Constants are passed from Chromium and originally sourced from ui/gfx/color_space.cc
-    auto ToTransferFunctionParams = [](const float* params) -> TransferFunctionParams {
+    auto ToTransferFunctionParams = [](const float* p) -> TransferFunctionParams {
         TransferFunctionMode mode = TransferFunctionMode::Gamma;
 
         // TODO(https://crbug.com/496604550): Passing the mode as a negative value for G is a hack.
         // Have a dedicated mode enum at the Dawn API level instead.
-        if (params[0] < 0) {
-            mode = static_cast<TransferFunctionMode>(static_cast<uint32_t>(-params[0]));
+        if (p[0] < 0) {
+            mode = static_cast<TransferFunctionMode>(static_cast<uint32_t>(-p[0]));
         }
 
         return {
             .mode = mode,
-            .a = DAWN_UNSAFE_TODO(params[1]),
-            .b = DAWN_UNSAFE_TODO(params[2]),
-            .c = DAWN_UNSAFE_TODO(params[3]),
-            .d = DAWN_UNSAFE_TODO(params[4]),
-            .e = DAWN_UNSAFE_TODO(params[5]),
-            .f = DAWN_UNSAFE_TODO(params[6]),
+            .a = DAWN_UNSAFE_TODO(p[1]),
+            .b = DAWN_UNSAFE_TODO(p[2]),
+            .c = DAWN_UNSAFE_TODO(p[3]),
+            .d = DAWN_UNSAFE_TODO(p[4]),
+            .e = DAWN_UNSAFE_TODO(p[5]),
+            .f = DAWN_UNSAFE_TODO(p[6]),
             // This is the first param for historical reasons.
             // TODO(https://crbug.com/496604550): Make the parameters to Dawn a struct with members
             // in alphabetical order.
-            .g = params[0],
+            .g = p[0],
         };
     };
     params.srcTransferFunction =

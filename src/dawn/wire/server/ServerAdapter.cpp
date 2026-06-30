@@ -62,8 +62,8 @@ WireResult Server::DoAdapterRequestDevice(Known<WGPUAdapter> adapter,
             deviceLostUserdata.release());
     desc.uncapturedErrorCallbackInfo = {
         nullptr,
-        [](WGPUDevice const*, WGPUErrorType type, WGPUStringView message, void*, void* userdata) {
-            DeviceInfo* info = static_cast<DeviceInfo*>(userdata);
+        [](WGPUDevice const*, WGPUErrorType type, WGPUStringView message, void*, void* ud) {
+            DeviceInfo* info = static_cast<DeviceInfo*>(ud);
             {
                 auto serverGuard = info->server->GetGuard();
                 info->server->OnUncapturedError(info->self, type, message);

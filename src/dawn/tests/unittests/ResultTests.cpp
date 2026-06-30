@@ -400,7 +400,7 @@ TEST(ResultGeneric, ReturningSuccess) {
 
 class NonDefaultConstructible {
   public:
-    explicit NonDefaultConstructible(float v) : v(v) {}
+    explicit NonDefaultConstructible(float vIn) : v(vIn) {}
     bool operator==(const NonDefaultConstructible& other) const = default;
     float v;
 };
