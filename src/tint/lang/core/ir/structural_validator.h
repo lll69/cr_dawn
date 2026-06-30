@@ -496,7 +496,7 @@ class Structural {
 
     /// Validates the attributes of a struct member.
     /// @param member the struct member
-    /// @param diag a function that creates an error diagnostic
+    /// @param make_diag a function that creates an error diagnostic
     /// @returns true if the attributes are valid
     bool CheckStructMemberAttributes(const core::type::StructMember* member,
                                      std::function<diag::Diagnostic&()> make_diag);
@@ -572,7 +572,6 @@ class Structural {
 
     /// Validates a core builtin call
     /// @param call the call to validate
-    /// @param overload the call intrinsic overload
     void CheckCoreBuiltinCall(const CoreBuiltinCall* call);
 
     /// Validates the given member builtin call

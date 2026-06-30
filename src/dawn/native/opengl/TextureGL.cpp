@@ -546,7 +546,7 @@ MaybeError Texture::ClearTexture(const OpenGLFunctions& gl,
         uint64_t bufferSize64 = static_cast<uint64_t>(bytesPerRow) *
                                 (largestMipSize.height / blockInfo.height) *
                                 largestMipSize.depthOrArrayLayers;
-        if (bufferSize64 > std::numeric_limits<size_t>::max()) {
+        if (!std::in_range<size_t>(bufferSize64)) {
             return DAWN_OUT_OF_MEMORY_ERROR("Unable to allocate buffer.");
         }
         size_t bufferSize = static_cast<size_t>(bufferSize64);
