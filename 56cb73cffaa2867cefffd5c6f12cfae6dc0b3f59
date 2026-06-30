@@ -43,6 +43,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "028e56d3_434938db",
+        "filename": "src/dawn/native/CopyTextureForBrowserHelper.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-06-30T09:58:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5213e915_3ada8ebf",
+      "range": {
+        "startLine": 298,
+        "startChar": 15,
+        "endLine": 298,
+        "endChar": 23
+      },
+      "revId": "56cb73cffaa2867cefffd5c6f12cfae6dc0b3f59",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "1ee82484_8cd3832d",
         "filename": "src/dawn/native/RenderPipeline.cpp",
         "patchSetId": 3
@@ -54,6 +78,30 @@
       "writtenOn": "2026-06-29T20:39:20Z",
       "side": 1,
       "message": "I wonder if it would be feasible to make `CombinedLimits` strongly typed for some of the limits.",
+      "range": {
+        "startLine": 201,
+        "startChar": 66,
+        "endLine": 201,
+        "endChar": 92
+      },
+      "revId": "56cb73cffaa2867cefffd5c6f12cfae6dc0b3f59",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0cbb2a1_fcdc01c3",
+        "filename": "src/dawn/native/RenderPipeline.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-06-30T09:58:16Z",
+      "side": 1,
+      "message": "One day I\u0027d like to be able to use TypedIntegers for members of API structures when using them in `dawn::native`. At that point we could strongly type them but it\u0027s not possible for now (`v1` is an API structure and making it not be one would require copying members one by one).",
+      "parentUuid": "1ee82484_8cd3832d",
       "range": {
         "startLine": 201,
         "startChar": 66,
@@ -87,6 +135,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9ce8805_19984c83",
+        "filename": "src/dawn/native/RenderPipeline.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-06-30T09:58:16Z",
+      "side": 1,
+      "message": "Filed https://crbug.com/529660342 to look at this as a follow-up.",
+      "parentUuid": "f3d02589_8547a980",
+      "range": {
+        "startLine": 207,
+        "startChar": 64,
+        "endLine": 207,
+        "endChar": 68
+      },
+      "revId": "56cb73cffaa2867cefffd5c6f12cfae6dc0b3f59",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "80024952_d19fd884",
@@ -100,6 +172,30 @@
       "writtenOn": "2026-06-29T20:39:20Z",
       "side": 1,
       "message": "Would this make more sense in `common/Constants.h` or here? (I\u0027m not actually sure). Or is there reason to believe it might be needed externally as well?",
+      "range": {
+        "startLine": 149,
+        "startChar": 0,
+        "endLine": 149,
+        "endChar": 94
+      },
+      "revId": "56cb73cffaa2867cefffd5c6f12cfae6dc0b3f59",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "429cf163_af480eea",
+        "filename": "src/dawn/native/dawn_platform.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-06-30T09:58:16Z",
+      "side": 1,
+      "message": "There is a define for this in `webgpu.h` but here we want a typed-integer version of it so it needs to be in `dawn::native`. `common/Constants.h` wouldn\u0027t work because it\u0027s not in `dawn::native` so I didn\u0027t find a better place than here.",
+      "parentUuid": "80024952_d19fd884",
       "range": {
         "startLine": 149,
         "startChar": 0,
