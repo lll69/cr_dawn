@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "22af984d_4d545781",
+        "filename": "src/tint/lang/wgsl/resolver/subgroup_matrix_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1395,
+      "author": {
+        "id": 1002266
+      },
+      "writtenOn": "2026-06-30T18:44:52Z",
+      "side": 1,
+      "message": "offset and stride are in pointer array elements. I\u0027m open to suggestions. I could print both if that\u0027s preferable (e.g. `(15, 60 bytes)`.",
+      "parentUuid": "cb8d571f_1bf3d1dc",
+      "revId": "44760f8748559320f050a484d4e6d5e42d93e630",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "660696d0_947b6cad",
         "filename": "src/tint/lang/wgsl/resolver/subgroup_matrix_test.cc",
         "patchSetId": 1
@@ -54,6 +72,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e5177eda_a5b14adb",
+        "filename": "src/tint/lang/wgsl/resolver/validator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2275,
+      "author": {
+        "id": 1002266
+      },
+      "writtenOn": "2026-06-30T18:44:52Z",
+      "side": 1,
+      "message": "The .def files require an array.",
+      "parentUuid": "6e5f74e4_1011384c",
+      "revId": "44760f8748559320f050a484d4e6d5e42d93e630",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "405a8979_b2a76b11",
         "filename": "src/tint/lang/wgsl/resolver/validator.cc",
         "patchSetId": 1
@@ -65,6 +101,24 @@
       "writtenOn": "2026-06-30T18:39:39Z",
       "side": 1,
       "message": "Do we have  bug for removing the deprecated variant we could link here so we can remove this in the future?",
+      "revId": "44760f8748559320f050a484d4e6d5e42d93e630",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83b1783b_7e4ce309",
+        "filename": "src/tint/lang/wgsl/resolver/validator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2283,
+      "author": {
+        "id": 1002266
+      },
+      "writtenOn": "2026-06-30T18:44:52Z",
+      "side": 1,
+      "message": "Yes, crbug.com/tint/529415904.",
+      "parentUuid": "405a8979_b2a76b11",
       "revId": "44760f8748559320f050a484d4e6d5e42d93e630",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -140,6 +194,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8d816da3_68f49fd5",
+        "filename": "src/tint/lang/wgsl/resolver/validator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2335,
+      "author": {
+        "id": 1002266
+      },
+      "writtenOn": "2026-06-30T18:44:52Z",
+      "side": 1,
+      "message": "We can\u0027t evaluate a non-constant here, but we need the minimal value to check against the required matrix size below. Using min stride guarantees we can clamp offset and stride instead of predicating.",
+      "parentUuid": "bec80915_f99322b4",
+      "revId": "44760f8748559320f050a484d4e6d5e42d93e630",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "65224e2f_d9bf1518",
         "filename": "src/tint/lang/wgsl/resolver/validator.h",
         "patchSetId": 1
@@ -151,6 +223,24 @@
       "writtenOn": "2026-06-30T18:39:39Z",
       "side": 1,
       "message": "nit: should probably add a doc comment like the rest to be consistent.",
+      "revId": "44760f8748559320f050a484d4e6d5e42d93e630",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ab6db1f_3d2c3ada",
+        "filename": "src/tint/lang/wgsl/resolver/validator.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 554,
+      "author": {
+        "id": 1002266
+      },
+      "writtenOn": "2026-06-30T18:44:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "65224e2f_d9bf1518",
       "revId": "44760f8748559320f050a484d4e6d5e42d93e630",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
