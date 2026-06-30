@@ -18,6 +18,23 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7f4aa52_b8794062",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-06-30T18:18:47Z",
+      "side": 1,
+      "message": "LGTM. The hardware support isn\u0027t as good as I expected, I expected either no support on d3d12 (because no agility SDK) or wide support (based on https://github.com/gpuweb/gpuweb/issues/2006#issuecomment-891112010).",
+      "revId": "ea3b38e7c619a03670d90a3dbb2ba54789e339a6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "155fdbec_4326505e",
