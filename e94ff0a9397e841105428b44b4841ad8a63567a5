@@ -16,6 +16,24 @@
       "message": "Just so I understand, does this mean that WebGPU is disabled in M151? Or does it just relate to how bots work? Does this effect how we\u0027d merge fixes back to 151?\n\nWhat\u0027s the consequence on WebGPU and the Dawn team from this revert?",
       "revId": "e94ff0a9397e841105428b44b4841ad8a63567a5",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6ab8355_42520925",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003736
+      },
+      "writtenOn": "2026-06-30T15:10:11Z",
+      "side": 1,
+      "message": "We ran into a newly introduced policy issue which is preventing us from executing M151 branching tasks. This CL was created as part of the branch day builder but because we are unable to land the blocking CL it broke the main CQ as well. We are reverting everything first, waiting for policy team to address the issue then we will rerun the branching tasks (relanding this CL).",
+      "parentUuid": "3b841f4d_38014485",
+      "revId": "e94ff0a9397e841105428b44b4841ad8a63567a5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
