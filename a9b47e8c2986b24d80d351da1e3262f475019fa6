@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "90f384dd_7259a5de",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-06-30T21:17:44Z",
+      "side": 1,
+      "message": "We hadn\u0027t decided one way or the other.\n\nIIUC, it\u0027s disabled currently (even in -Weverything) because we inherit `-Wno-unused-parameter` from a global config in `//build/config/compiler/BUILD.gn`. And `-Weverything` isn\u0027t like other flags where it overrides the ones before it. (It seems to set a mode, rather than being an alias for a list of warning flags like `-Wall` is.)\n\nAnyway, my evaluation is there\u0027s a small chance of catching logic bugs where we forget to use a parameter. I\u0027m not totally sure the tradeoff is good for how annoying it will be, but I think it\u0027s fine.\n\nI definitely prefer `[[maybe_unused]]` over unnamed parameters, that\u0027s nice.\n\nBTW, as I\u0027ve been learning how clang-tidy works I\u0027m wondering if we could enable some non-error warnings and surface them through clang-tidy (which shows up on CLs). This would be really nice for things like unused parameters and variables, which are super annoying during local development but are generally nice to catch.",
+      "parentUuid": "34a6041f_b9e1ece0",
+      "revId": "a9b47e8c2986b24d80d351da1e3262f475019fa6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0afe6aef_499c85c2",
         "filename": "generator/templates/dawn_proc.cpp",
         "patchSetId": 1
