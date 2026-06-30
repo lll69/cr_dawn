@@ -306,6 +306,10 @@ class BufferBase : public SharedResource, public WeakRefSupport<BufferBase> {
     // staging buffer recursively.
     Ref<BufferBase> mStagingBuffer = nullptr;
 
+    // Tracks whether the buffer was mapped at creation and hasn't been unmapped yet.
+    // Used by OnBeginAccess() to restore the correct state for SharedBufferMemory buffers.
+    bool mIsMappedAtCreation = false;
+
     // Mapping specific states.
     wgpu::MapMode mMapMode = wgpu::MapMode::None;
     size_t mMapOffset = 0;
