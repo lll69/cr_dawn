@@ -279,7 +279,8 @@ NSRef<MTLRenderPassDescriptor> CreateMTLRenderPassDescriptor(
             switch (attachmentInfo.depthLoadOp) {
                 case wgpu::LoadOp::Clear:
                     descriptor.depthAttachment.loadAction = MTLLoadActionClear;
-                    descriptor.depthAttachment.clearDepth = attachmentInfo.clearDepth;
+                    descriptor.depthAttachment.clearDepth =
+                        static_cast<double>(attachmentInfo.clearDepth);
                     break;
 
                 case wgpu::LoadOp::Load:
@@ -2081,12 +2082,12 @@ MaybeError CommandBuffer::EncodeRenderPass(
             case Command::SetViewport: {
                 SetViewportCmd* cmd = mCommands.NextCommand<SetViewportCmd>();
                 MTLViewport viewport;
-                viewport.originX = cmd->x;
-                viewport.originY = cmd->y;
-                viewport.width = cmd->width;
-                viewport.height = cmd->height;
-                viewport.znear = cmd->minDepth;
-                viewport.zfar = cmd->maxDepth;
+                viewport.originX = static_cast<double>(cmd->x);
+                viewport.originY = static_cast<double>(cmd->y);
+                viewport.width = static_cast<double>(cmd->width);
+                viewport.height = static_cast<double>(cmd->height);
+                viewport.znear = static_cast<double>(cmd->minDepth);
+                viewport.zfar = static_cast<double>(cmd->maxDepth);
 
                 // Try applying the immediate data that contain min/maxDepth immediately. This can
                 // be deferred if no pipeline is currently bound.

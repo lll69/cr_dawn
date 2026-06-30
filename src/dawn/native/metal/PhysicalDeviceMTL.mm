@@ -294,7 +294,8 @@ PhysicalDevice::PhysicalDevice(InstanceBase* instance,
     : PhysicalDeviceBase(wgpu::BackendType::Metal),
       mDevice(std::move(device)),
       mMetalValidationEnabled(metalValidationEnabled) {
-    mName = std::string([[*mDevice name] UTF8String]);
+    const char* utf8 = [[*mDevice name] UTF8String];
+    mName = std::string(utf8 ? utf8 : "");
 
     PCIIDs ids;
     if (!instance->ConsumedError(GetDevicePCIInfo(*mDevice, &ids))) {

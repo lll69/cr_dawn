@@ -80,8 +80,9 @@ ResultOrError<Extent3D> ComputePipeline::InitializeImpl() {
                                    reflection:nil
                                         error:&error]);
     if (error != nullptr) {
+        const char* utf8 = [error.localizedDescription UTF8String];
         return DAWN_INTERNAL_ERROR("Error creating pipeline state " +
-                                   std::string([error.localizedDescription UTF8String]));
+                                   std::string(utf8 ? utf8 : ""));
     }
     DAWN_ASSERT(mMtlComputePipelineState != nil);
     timer.RecordMicroseconds("Metal.newComputePipelineStateWithDescriptor.CacheMiss");
