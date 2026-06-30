@@ -101,9 +101,11 @@ class ErrorBuffer final : public BufferBase {
         return {};
     }
 
-    MaybeError FinalizeMapImpl(BufferState newState) override { return {}; }
+    MaybeError FinalizeMapImpl([[maybe_unused]] BufferState newState) override { return {}; }
 
-    MaybeError MapAsyncImpl(wgpu::MapMode mode, size_t offset, size_t size) override {
+    MaybeError MapAsyncImpl([[maybe_unused]] wgpu::MapMode mode,
+                            [[maybe_unused]] size_t offset,
+                            [[maybe_unused]] size_t size) override {
         DAWN_UNREACHABLE();
     }
 

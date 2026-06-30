@@ -271,7 +271,7 @@ void GenerateTextureBuiltinFromUniformData(
 }
 
 bool GenerateArrayLengthFromuniformData(
-    const BindingInfoArray& moduleBindingInfo,
+    [[maybe_unused]] const BindingInfoArray& moduleBindingInfo,
     const PipelineLayout* layout,
     SingleShaderStage stage,
     tint::glsl::writer::ArrayLengthFromUniformOptions& options) {

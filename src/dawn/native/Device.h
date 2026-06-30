@@ -445,8 +445,8 @@ class DeviceBase : public ErrorSink,
     void APISetLabel(StringView label);
     void APIDestroy();
 
-    virtual void AppendDebugLayerMessages(ErrorData* error) {}
-    virtual void AppendDeviceLostMessage(ErrorData* error) {}
+    virtual void AppendDebugLayerMessages([[maybe_unused]] ErrorData* error) {}
+    virtual void AppendDeviceLostMessage([[maybe_unused]] ErrorData* error) {}
 
     // It is guaranteed that the wrapped mutex will outlive the Device (if the Device is deleted
     // before ~DeviceGuard).
@@ -500,8 +500,8 @@ class DeviceBase : public ErrorSink,
     void Destroy(DestroyReason reason);
 
     virtual MaybeError GetAHardwareBufferPropertiesImpl(
-        void* handle,
-        AHardwareBufferProperties* properties) const {
+        [[maybe_unused]] void* handle,
+        [[maybe_unused]] AHardwareBufferProperties* properties) const {
         DAWN_UNREACHABLE();
     }
 

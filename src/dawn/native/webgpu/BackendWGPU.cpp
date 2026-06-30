@@ -98,7 +98,8 @@ std::vector<Ref<PhysicalDeviceBase>> Backend::DiscoverPhysicalDevices(
     WGPURequestAdapterCallbackInfo callbackInfo = {};
     callbackInfo.mode = WGPUCallbackMode_WaitAnyOnly;
     callbackInfo.callback = [](WGPURequestAdapterStatus status, WGPUAdapter adapter,
-                               WGPUStringView message, void* userdata1, void* userdata2) {
+                               [[maybe_unused]] WGPUStringView message,
+                               [[maybe_unused]] void* userdata1, void* userdata2) {
         if (status == WGPURequestAdapterStatus_Success) {
             *static_cast<WGPUAdapter*>(userdata2) = adapter;
         }

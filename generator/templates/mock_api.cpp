@@ -90,9 +90,9 @@ void ProcTableAsClass::GetProcTable({{Prefix}}ProcTable* table) {
         {% set Suffix = as_CppMethodSuffix(type.name, method.name) %}
         {% if has_callbackInfoStruct(method.arguments) %}
             {{as_annotated_cType(method.returns)}} ProcTableAsClass::{{Suffix}}(
-                {{-as_cType(type.name)}} {{as_varName(type.name)}}
+                [[maybe_unused]] {{-as_cType(type.name)}} {{as_varName(type.name)}}
                 {%- for arg in method.arguments -%}
-                    , {{as_annotated_cType(arg)}}
+                    , [[maybe_unused]] {{as_annotated_cType(arg)}}
                 {%- endfor -%}
             ) {
                 ProcTableAsClass::Object* object = reinterpret_cast<ProcTableAsClass::Object*>({{as_varName(type.name)}});

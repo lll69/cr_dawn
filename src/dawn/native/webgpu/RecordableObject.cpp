@@ -35,9 +35,9 @@ schema::ObjectType RecordableObject::GetObjectType() const {
     return mObjectType;
 }
 
-MaybeError RecordableObject::CaptureContentIfNeeded(CaptureContext& context,
-                                                    schema::ObjectId id,
-                                                    bool newResource) {
+MaybeError RecordableObject::CaptureContentIfNeeded([[maybe_unused]] CaptureContext& context,
+                                                    [[maybe_unused]] schema::ObjectId id,
+                                                    [[maybe_unused]] bool newResource) {
     return {};
 }
 

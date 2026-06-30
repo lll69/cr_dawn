@@ -195,7 +195,8 @@ const std::vector<TextureUnit>& PipelineGL::GetTextureUnitsForTextureView(
     return mUnitsForTextures[index];
 }
 
-MaybeError PipelineGL::ApplyNow(const OpenGLFunctions& gl, const PipelineLayout* layout) {
+MaybeError PipelineGL::ApplyNow(const OpenGLFunctions& gl,
+                                [[maybe_unused]] const PipelineLayout* layout) {
     DAWN_GL_TRY(gl, UseProgram(mProgram));
     for (TextureUnit unit : mPlaceholderSamplerUnits) {
         DAWN_ASSERT(mPlaceholderSampler.Get() != nullptr);

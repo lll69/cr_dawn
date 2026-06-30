@@ -179,7 +179,7 @@ class DawnRootCommandVisitor : public RootCommandVisitor {
     VisitResult operator()(const schema::RootCommandSurfaceUnconfigureCmdData& data) override;
     VisitResult operator()(const schema::RootCommandSurfacePresentCmdData& data) override;
     VisitResult operator()(const schema::RootCommandSurfaceGetCurrentTextureCmdData& data) override;
-    VisitResult operator()(const schema::RootCommandEndCmdData& data) override {
+    VisitResult operator()([[maybe_unused]] const schema::RootCommandEndCmdData& data) override {
         return VisitStatus::Continue;
     }
 
@@ -551,8 +551,9 @@ struct BindGroupEntryVisitor {
         return {};
     }
 
-    MaybeError FillEntry(wgpu::BindGroupEntry& entry,
-                         const schema::BindGroupEntryTypeTexelBufferBindingData& data) {
+    MaybeError FillEntry(
+        [[maybe_unused]] wgpu::BindGroupEntry& entry,
+        [[maybe_unused]] const schema::BindGroupEntryTypeTexelBufferBindingData& data) {
         return DAWN_INTERNAL_ERROR("texel buffer binding not supported");
     }
 
@@ -579,7 +580,7 @@ struct BindGroupEntryVisitor {
     }
 
     template <typename T>
-    MaybeError FillEntry(wgpu::BindGroupEntry& entry, const T&) {
+    MaybeError FillEntry([[maybe_unused]] wgpu::BindGroupEntry& entry, const T&) {
         return {};
     }
 };
@@ -634,7 +635,8 @@ struct BindGroupLayoutEntryVisitor {
         return {};
     }
 
-    MaybeError FillEntry(const schema::BindGroupLayoutEntryTypeExternalTextureBindingData& data) {
+    MaybeError FillEntry(
+        [[maybe_unused]] const schema::BindGroupLayoutEntryTypeExternalTextureBindingData& data) {
         entry.nextInChain = &externalTextureBindingLayout;
         return {};
     }
@@ -671,10 +673,11 @@ ResultOrError<wgpu::BindGroup> CreateResource(const DawnRootCommandVisitor& repl
     return {bindGroup};
 }
 
-ResultOrError<wgpu::BindGroupLayout> CreateResource(const DawnRootCommandVisitor& replay,
-                                                    wgpu::Device device,
-                                                    const BindGroupLayoutData& data,
-                                                    const std::string& label) {
+ResultOrError<wgpu::BindGroupLayout> CreateResource(
+    [[maybe_unused]] const DawnRootCommandVisitor& replay,
+    wgpu::Device device,
+    const BindGroupLayoutData& data,
+    const std::string& label) {
     std::vector<wgpu::BindGroupLayoutEntry> entries;
     entries.reserve(data.entries.size());
 
@@ -790,7 +793,7 @@ ResultOrError<wgpu::PipelineLayout> CreateResource(const DawnRootCommandVisitor&
     return {pipelineLayout};
 }
 
-ResultOrError<wgpu::QuerySet> CreateResource(const DawnRootCommandVisitor& replay,
+ResultOrError<wgpu::QuerySet> CreateResource([[maybe_unused]] const DawnRootCommandVisitor& replay,
                                              wgpu::Device device,
                                              const schema::QuerySet& querySetData,
                                              const std::string& label) {
@@ -832,7 +835,8 @@ struct DawnCommandVisitor : Base {
         return VisitStatus::Continue;
     }
 
-    VisitResult operator()(const schema::CommandBufferCommandPopDebugGroupCmdData& data) override {
+    VisitResult operator()(
+        [[maybe_unused]] const schema::CommandBufferCommandPopDebugGroupCmdData& data) override {
         pass.PopDebugGroup();
         return VisitStatus::Continue;
     }
@@ -891,7 +895,8 @@ struct DawnRenderVisitor : DawnCommandVisitor<Base, Pass> {
 struct DawnRenderBundleVisitor : DawnRenderVisitor<RenderBundleVisitor, wgpu::RenderBundleEncoder> {
     using DawnRenderVisitor::DawnRenderVisitor;
 
-    VisitResult operator()(const schema::CommandBufferCommandEndCmdData& data) override {
+    VisitResult operator()(
+        [[maybe_unused]] const schema::CommandBufferCommandEndCmdData& data) override {
         return VisitStatus::Continue;
     }
 };
@@ -1072,10 +1077,11 @@ ResultOrError<wgpu::ShaderModule> CreateResource(const DawnRootCommandVisitor&,
     return {shaderModule};
 }
 
-ResultOrError<wgpu::TexelBufferView> CreateResource(const DawnRootCommandVisitor&,
-                                                    wgpu::Device device,
-                                                    const schema::TexelBufferView& view,
-                                                    const std::string& label) {
+ResultOrError<wgpu::TexelBufferView> CreateResource(
+    const DawnRootCommandVisitor&,
+    [[maybe_unused]] wgpu::Device device,
+    [[maybe_unused]] const schema::TexelBufferView& view,
+    [[maybe_unused]] const std::string& label) {
     return DAWN_UNIMPLEMENTED_ERROR("TexelBufferView not supported");
 }
 
@@ -1104,7 +1110,7 @@ ResultOrError<wgpu::Texture> CreateResource(const DawnRootCommandVisitor&,
 }
 
 ResultOrError<wgpu::TextureView> CreateResource(const DawnRootCommandVisitor& replay,
-                                                wgpu::Device device,
+                                                [[maybe_unused]] wgpu::Device device,
                                                 const schema::TextureView& view,
                                                 const std::string& label) {
     wgpu::TextureViewDescriptor desc{
@@ -1159,7 +1165,8 @@ struct DawnComputePassVisitor : DawnCommandVisitor<ComputePassVisitor, wgpu::Com
         return VisitStatus::Continue;
     }
 
-    VisitResult operator()(const schema::CommandBufferCommandEndCmdData& data) override {
+    VisitResult operator()(
+        [[maybe_unused]] const schema::CommandBufferCommandEndCmdData& data) override {
         pass.End();
         return VisitStatus::Continue;
     }
@@ -1184,7 +1191,8 @@ struct DawnRenderPassVisitor : DawnRenderVisitor<RenderPassVisitor, wgpu::Render
     }
 
     VisitResult operator()(
-        const schema::CommandBufferCommandEndOcclusionQueryCmdData& data) override {
+        [[maybe_unused]] const schema::CommandBufferCommandEndOcclusionQueryCmdData& data)
+        override {
         pass.EndOcclusionQuery();
         return VisitStatus::Continue;
     }
@@ -1217,7 +1225,8 @@ struct DawnRenderPassVisitor : DawnRenderVisitor<RenderPassVisitor, wgpu::Render
         return VisitStatus::Continue;
     }
 
-    VisitResult operator()(const schema::CommandBufferCommandEndCmdData& data) override {
+    VisitResult operator()(
+        [[maybe_unused]] const schema::CommandBufferCommandEndCmdData& data) override {
         pass.End();
         return VisitStatus::Continue;
     }
@@ -1369,12 +1378,14 @@ struct DawnEncoderVisitor : EncoderVisitor {
         return VisitStatus::Continue;
     }
 
-    VisitResult operator()(const schema::CommandBufferCommandPopDebugGroupCmdData& data) override {
+    VisitResult operator()(
+        [[maybe_unused]] const schema::CommandBufferCommandPopDebugGroupCmdData& data) override {
         pass.PopDebugGroup();
         return VisitStatus::Continue;
     }
 
-    VisitResult operator()(const schema::CommandBufferCommandEndCmdData& data) override {
+    VisitResult operator()(
+        [[maybe_unused]] const schema::CommandBufferCommandEndCmdData& data) override {
         return VisitStatus::Continue;
     }
 
@@ -1400,19 +1411,20 @@ ResultOrError<wgpu::CommandBuffer> CreateResource(const DawnRootCommandVisitor& 
     return {encoder.Finish()};
 }
 
-ResultOrError<wgpu::CommandBuffer> CreateResource(const DawnRootCommandVisitor& replay,
-                                                  wgpu::Device device,
-                                                  const DeviceData& data,
-                                                  const std::string& label) {
+ResultOrError<wgpu::CommandBuffer> CreateResource(
+    [[maybe_unused]] const DawnRootCommandVisitor& replay,
+    [[maybe_unused]] wgpu::Device device,
+    [[maybe_unused]] const DeviceData& data,
+    [[maybe_unused]] const std::string& label) {
     // This is here to make resource handling generic. We don't create
     // devices from commands but we reference devices as another resource.
     return DAWN_INTERNAL_ERROR("Device creation not supported");
 }
 
-ResultOrError<wgpu::Surface> CreateResource(const DawnRootCommandVisitor& replay,
-                                            wgpu::Device device,
-                                            const InvalidData& data,
-                                            const std::string& label) {
+ResultOrError<wgpu::Surface> CreateResource([[maybe_unused]] const DawnRootCommandVisitor& replay,
+                                            [[maybe_unused]] wgpu::Device device,
+                                            [[maybe_unused]] const InvalidData& data,
+                                            [[maybe_unused]] const std::string& label) {
     // This is here to make resource handling generic. We don't create
     // surfaces from this CreateResource but from SurfaceCreate root command.
     return DAWN_INTERNAL_ERROR("Surface creation not supported through CreateResource");

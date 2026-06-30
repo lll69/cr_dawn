@@ -153,7 +153,7 @@ class QueryInternalShaderTests : public DawnTest {
 
     const std::vector<uint64_t> GetExpectedResults(const std::vector<uint64_t>& origin,
                                                    uint32_t start,
-                                                   uint32_t firstQuery,
+                                                   [[maybe_unused]] uint32_t firstQuery,
                                                    uint32_t queryCount,
                                                    float period) {
         std::vector<uint64_t> expected(origin.begin(), origin.end());

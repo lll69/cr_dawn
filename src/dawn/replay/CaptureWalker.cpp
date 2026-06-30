@@ -238,27 +238,30 @@ PROCESS_COMMANDS_FUNC(RenderBundle, DAWN_REPLAY_RENDER_BUNDLE_COMMANDS)
 namespace {
 
 struct NoopComputePassVisitor : ComputePassVisitor {
-#define VISITOR_METHOD(NAME)                                                                   \
-    VisitResult operator()(const schema::CommandBufferCommand##NAME##CmdData& data) override { \
-        return VisitStatus::Continue;                                                          \
+#define VISITOR_METHOD(NAME)                                                                 \
+    VisitResult operator()(                                                                  \
+        [[maybe_unused]] const schema::CommandBufferCommand##NAME##CmdData& data) override { \
+        return VisitStatus::Continue;                                                        \
     }
     DAWN_REPLAY_COMPUTE_PASS_COMMANDS(VISITOR_METHOD)
 #undef VISITOR_METHOD
 };
 
 struct NoopRenderPassVisitor : RenderPassVisitor {
-#define VISITOR_METHOD(NAME)                                                                   \
-    VisitResult operator()(const schema::CommandBufferCommand##NAME##CmdData& data) override { \
-        return VisitStatus::Continue;                                                          \
+#define VISITOR_METHOD(NAME)                                                                 \
+    VisitResult operator()(                                                                  \
+        [[maybe_unused]] const schema::CommandBufferCommand##NAME##CmdData& data) override { \
+        return VisitStatus::Continue;                                                        \
     }
     DAWN_REPLAY_RENDER_PASS_COMMANDS(VISITOR_METHOD)
 #undef VISITOR_METHOD
 };
 
 struct NoopRenderBundleVisitor : RenderBundleVisitor {
-#define VISITOR_METHOD(NAME)                                                                   \
-    VisitResult operator()(const schema::CommandBufferCommand##NAME##CmdData& data) override { \
-        return VisitStatus::Continue;                                                          \
+#define VISITOR_METHOD(NAME)                                                                 \
+    VisitResult operator()(                                                                  \
+        [[maybe_unused]] const schema::CommandBufferCommand##NAME##CmdData& data) override { \
+        return VisitStatus::Continue;                                                        \
     }
     DAWN_REPLAY_RENDER_BUNDLE_COMMANDS(VISITOR_METHOD)
 #undef VISITOR_METHOD
@@ -266,17 +269,18 @@ struct NoopRenderBundleVisitor : RenderBundleVisitor {
 
 struct NoopEncoderVisitor : EncoderVisitor {
     ResultOrError<ComputePassVisitor*> BeginComputePass(
-        const schema::CommandBufferCommandBeginComputePassCmdData& data) override {
+        [[maybe_unused]] const schema::CommandBufferCommandBeginComputePassCmdData& data) override {
         return &mComputePassVisitor;
     }
     ResultOrError<RenderPassVisitor*> BeginRenderPass(
-        const schema::CommandBufferCommandBeginRenderPassCmdData& data) override {
+        [[maybe_unused]] const schema::CommandBufferCommandBeginRenderPassCmdData& data) override {
         return &mRenderPassVisitor;
     }
 
-#define VISITOR_METHOD(NAME)                                                                   \
-    VisitResult operator()(const schema::CommandBufferCommand##NAME##CmdData& data) override { \
-        return VisitStatus::Continue;                                                          \
+#define VISITOR_METHOD(NAME)                                                                 \
+    VisitResult operator()(                                                                  \
+        [[maybe_unused]] const schema::CommandBufferCommand##NAME##CmdData& data) override { \
+        return VisitStatus::Continue;                                                        \
     }
     DAWN_REPLAY_ENCODER_NON_CREATION_COMMANDS(VISITOR_METHOD)
 #undef VISITOR_METHOD
@@ -343,15 +347,15 @@ VisitResult ProcessEncoderCommands(ReadHead* readHead, EncoderVisitor* visitor) 
     return DAWN_INTERNAL_ERROR("Missing encoder End command");
 }
 
-#define DAWN_REPLAY_RESOURCE_VISITOR_DEF(ENUM, TYPE)                     \
-    VisitResult ResourceVisitor::operator()(const TYPE& data) {          \
-        if constexpr (std::is_same_v<TYPE, InvalidData>) {               \
-            return DAWN_INTERNAL_ERROR("Invalid resource data");         \
-        } else if constexpr (std::is_same_v<TYPE, DeviceData>) {         \
-            return DAWN_INTERNAL_ERROR("Device data not expected here"); \
-        } else {                                                         \
-            return VisitStatus::Continue;                                \
-        }                                                                \
+#define DAWN_REPLAY_RESOURCE_VISITOR_DEF(ENUM, TYPE)                             \
+    VisitResult ResourceVisitor::operator()([[maybe_unused]] const TYPE& data) { \
+        if constexpr (std::is_same_v<TYPE, InvalidData>) {                       \
+            return DAWN_INTERNAL_ERROR("Invalid resource data");                 \
+        } else if constexpr (std::is_same_v<TYPE, DeviceData>) {                 \
+            return DAWN_INTERNAL_ERROR("Device data not expected here");         \
+        } else {                                                                 \
+            return VisitStatus::Continue;                                        \
+        }                                                                        \
     }
 DAWN_REPLAY_RESOURCE_DATA_MAP(DAWN_REPLAY_RESOURCE_VISITOR_DEF)
 #undef DAWN_REPLAY_RESOURCE_VISITOR_DEF

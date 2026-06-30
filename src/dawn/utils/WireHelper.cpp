@@ -104,15 +104,16 @@ class WireHelperDirect : public WireHelper {
   public:
     explicit WireHelperDirect(const DawnProcTable& procs) { dawnProcSetProcs(&procs); }
 
-    wgpu::Instance RegisterInstance(WGPUInstance backendInstance,
-                                    const WGPUInstanceDescriptor* wireDesc) override {
+    wgpu::Instance RegisterInstance(
+        WGPUInstance backendInstance,
+        [[maybe_unused]] const WGPUInstanceDescriptor* wireDesc) override {
         DAWN_ASSERT(backendInstance != nullptr);
         return wgpu::Instance(backendInstance);
     }
 
     WGPUDevice GetBackendDevice(const wgpu::Device& device) override { return device.Get(); }
 
-    void BeginWireTrace(const char* name) override {}
+    void BeginWireTrace([[maybe_unused]] const char* name) override {}
 
     bool FlushClient() override { return true; }
 

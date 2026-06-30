@@ -151,7 +151,7 @@ class LRUCache {
 
     // Override if values need to be deleted or otherwise handled as they are evicted from the
     // cache. Useful for values that are not Ref<> values.
-    virtual void EvictedFromCache(const Value& value) {}
+    virtual void EvictedFromCache([[maybe_unused]] const Value& value) {}
 
   protected:
     const size_t mCapacity;

@@ -52,8 +52,10 @@ namespace dawn::native {
 // Structs
 //
 
-absl::FormatConvertResult<absl::FormatConversionCharSet::kString>
-AbslFormatConvert(const Color& value, const absl::FormatConversionSpec& spec, absl::FormatSink* s) {
+absl::FormatConvertResult<absl::FormatConversionCharSet::kString> AbslFormatConvert(
+    const Color& value,
+    [[maybe_unused]] const absl::FormatConversionSpec& spec,
+    absl::FormatSink* s) {
     s->Append(
         absl::StrFormat("[Color r:%f, g:%f, b:%f, a:%f]", value.r, value.g, value.b, value.a));
     return {true};
@@ -61,7 +63,7 @@ AbslFormatConvert(const Color& value, const absl::FormatConversionSpec& spec, ab
 
 absl::FormatConvertResult<absl::FormatConversionCharSet::kString> AbslFormatConvert(
     const Extent2D& value,
-    const absl::FormatConversionSpec& spec,
+    [[maybe_unused]] const absl::FormatConversionSpec& spec,
     absl::FormatSink* s) {
     s->Append(absl::StrFormat("[Extent2D width:%u, height:%u]", value.width, value.height));
     return {true};
@@ -69,7 +71,7 @@ absl::FormatConvertResult<absl::FormatConversionCharSet::kString> AbslFormatConv
 
 absl::FormatConvertResult<absl::FormatConversionCharSet::kString> AbslFormatConvert(
     const Extent3D& value,
-    const absl::FormatConversionSpec& spec,
+    [[maybe_unused]] const absl::FormatConversionSpec& spec,
     absl::FormatSink* s) {
     s->Append(absl::StrFormat("[Extent3D width:%u, height:%u, depthOrArrayLayers:%u]", value.width,
                               value.height, value.depthOrArrayLayers));
@@ -78,7 +80,7 @@ absl::FormatConvertResult<absl::FormatConversionCharSet::kString> AbslFormatConv
 
 absl::FormatConvertResult<absl::FormatConversionCharSet::kString> AbslFormatConvert(
     const Origin2D& value,
-    const absl::FormatConversionSpec& spec,
+    [[maybe_unused]] const absl::FormatConversionSpec& spec,
     absl::FormatSink* s) {
     s->Append(absl::StrFormat("[Origin2D x:%u, y:%u]", value.x, value.y));
     return {true};
@@ -86,7 +88,7 @@ absl::FormatConvertResult<absl::FormatConversionCharSet::kString> AbslFormatConv
 
 absl::FormatConvertResult<absl::FormatConversionCharSet::kString> AbslFormatConvert(
     const Origin3D& value,
-    const absl::FormatConversionSpec& spec,
+    [[maybe_unused]] const absl::FormatConversionSpec& spec,
     absl::FormatSink* s) {
     s->Append(absl::StrFormat("[Origin3D x:%u, y:%u, z:%u]", value.x, value.y, value.z));
     return {true};
@@ -94,7 +96,7 @@ absl::FormatConvertResult<absl::FormatConversionCharSet::kString> AbslFormatConv
 
 absl::FormatConvertResult<absl::FormatConversionCharSet::kString> AbslFormatConvert(
     const BindingInfo& value,
-    const absl::FormatConversionSpec& spec,
+    [[maybe_unused]] const absl::FormatConversionSpec& spec,
     absl::FormatSink* s) {
     s->Append(absl::StrFormat("{ binding: %u, visibility: %s, ", value.binding, value.visibility));
     if (value.arraySize != BindingIndex(1u)) {
@@ -135,7 +137,7 @@ absl::FormatConvertResult<absl::FormatConversionCharSet::kString> AbslFormatConv
 
 absl::FormatConvertResult<absl::FormatConversionCharSet::kString> AbslFormatConvert(
     const BufferBindingInfo& value,
-    const absl::FormatConversionSpec& spec,
+    [[maybe_unused]] const absl::FormatConversionSpec& spec,
     absl::FormatSink* s) {
     s->Append(absl::StrFormat("{type: %s, minBindingSize: %u, hasDynamicOffset: %u}", value.type,
                               value.minBindingSize, value.hasDynamicOffset));
@@ -152,7 +154,7 @@ absl::FormatConvertResult<absl::FormatConversionCharSet::kString> AbslFormatConv
 
 absl::FormatConvertResult<absl::FormatConversionCharSet::kString> AbslFormatConvert(
     const TextureBindingInfo& value,
-    const absl::FormatConversionSpec& spec,
+    [[maybe_unused]] const absl::FormatConversionSpec& spec,
     absl::FormatSink* s) {
     s->Append(absl::StrFormat("{sampleType: %s, viewDimension: %s, multisampled: %u}",
                               value.sampleType, value.viewDimension, value.multisampled));
@@ -169,7 +171,7 @@ absl::FormatConvertResult<absl::FormatConversionCharSet::kString> AbslFormatConv
 
 absl::FormatConvertResult<absl::FormatConversionCharSet::kString> AbslFormatConvert(
     const StorageTextureBindingInfo& value,
-    const absl::FormatConversionSpec& spec,
+    [[maybe_unused]] const absl::FormatConversionSpec& spec,
     absl::FormatSink* s) {
     s->Append(absl::StrFormat("{format: %s, viewDimension: %s, access: %s}", value.format,
                               value.viewDimension, value.access));
@@ -186,7 +188,7 @@ absl::FormatConvertResult<absl::FormatConversionCharSet::kString> AbslFormatConv
 
 absl::FormatConvertResult<absl::FormatConversionCharSet::kString> AbslFormatConvert(
     const TexelBufferBindingInfo& value,
-    const absl::FormatConversionSpec& spec,
+    [[maybe_unused]] const absl::FormatConversionSpec& spec,
     absl::FormatSink* s) {
     s->Append(absl::StrFormat("{format: %s, access: %s}", value.format, value.access));
     return {true};
@@ -202,7 +204,7 @@ absl::FormatConvertResult<absl::FormatConversionCharSet::kString> AbslFormatConv
 
 absl::FormatConvertResult<absl::FormatConversionCharSet::kString> AbslFormatConvert(
     const SamplerBindingInfo& value,
-    const absl::FormatConversionSpec& spec,
+    [[maybe_unused]] const absl::FormatConversionSpec& spec,
     absl::FormatSink* s) {
     s->Append(absl::StrFormat("{type: %s}", value.type));
     return {true};
@@ -218,7 +220,7 @@ absl::FormatConvertResult<absl::FormatConversionCharSet::kString> AbslFormatConv
 
 absl::FormatConvertResult<absl::FormatConversionCharSet::kString> AbslFormatConvert(
     const StaticSamplerBindingInfo& value,
-    const absl::FormatConversionSpec& spec,
+    [[maybe_unused]] const absl::FormatConversionSpec& spec,
     absl::FormatSink* s) {
     s->Append(absl::StrFormat("{sampler: %s}", value.sampler.Get()));
     return {true};
@@ -226,7 +228,7 @@ absl::FormatConvertResult<absl::FormatConversionCharSet::kString> AbslFormatConv
 
 absl::FormatConvertResult<absl::FormatConversionCharSet::kString> AbslFormatConvert(
     const InputAttachmentBindingInfo& value,
-    const absl::FormatConversionSpec& spec,
+    [[maybe_unused]] const absl::FormatConversionSpec& spec,
     absl::FormatSink* s) {
     s->Append(absl::StrFormat("{sampleType: %s}", value.sampleType));
     return {true};
@@ -234,7 +236,7 @@ absl::FormatConvertResult<absl::FormatConversionCharSet::kString> AbslFormatConv
 
 absl::FormatConvertResult<absl::FormatConversionCharSet::kString> AbslFormatConvert(
     const TexelCopyTextureInfo& value,
-    const absl::FormatConversionSpec& spec,
+    [[maybe_unused]] const absl::FormatConversionSpec& spec,
     absl::FormatSink* s) {
     s->Append(
         absl::StrFormat("[TexelCopyTextureInfo texture: %s, mipLevel: %u, origin: %s, aspect: %s]",
@@ -244,7 +246,7 @@ absl::FormatConvertResult<absl::FormatConversionCharSet::kString> AbslFormatConv
 
 absl::FormatConvertResult<absl::FormatConversionCharSet::kString> AbslFormatConvert(
     const TexelCopyBufferLayout& value,
-    const absl::FormatConversionSpec& spec,
+    [[maybe_unused]] const absl::FormatConversionSpec& spec,
     absl::FormatSink* s) {
     s->Append(absl::StrFormat("[TexelCopyBufferLayout offset:%u, bytesPerRow:%u, rowsPerImage:%u]",
                               value.offset, value.bytesPerRow, value.rowsPerImage));
@@ -253,7 +255,7 @@ absl::FormatConvertResult<absl::FormatConversionCharSet::kString> AbslFormatConv
 
 absl::FormatConvertResult<absl::FormatConversionCharSet::kString> AbslFormatConvert(
     const ShaderModuleEntryPoint& value,
-    const absl::FormatConversionSpec& spec,
+    [[maybe_unused]] const absl::FormatConversionSpec& spec,
     absl::FormatSink* s) {
     s->Append(absl::StrFormat("[EntryPoint \"%s\"", value.name));
     if (value.defaulted) {
@@ -265,7 +267,7 @@ absl::FormatConvertResult<absl::FormatConversionCharSet::kString> AbslFormatConv
 
 absl::FormatConvertResult<absl::FormatConversionCharSet::kString> AbslFormatConvert(
     const RenderAreaRect& value,
-    const absl::FormatConversionSpec& spec,
+    [[maybe_unused]] const absl::FormatConversionSpec& spec,
     absl::FormatSink* s) {
     s->Append(absl::StrFormat("{x: %u, y: %u, width: %u, height: %u}", value.x, value.y,
                               value.width, value.height));
@@ -278,7 +280,7 @@ absl::FormatConvertResult<absl::FormatConversionCharSet::kString> AbslFormatConv
 
 absl::FormatConvertResult<absl::FormatConversionCharSet::kString> AbslFormatConvert(
     const AdapterBase* value,
-    const absl::FormatConversionSpec& spec,
+    [[maybe_unused]] const absl::FormatConversionSpec& spec,
     absl::FormatSink* s) {
     if (value == nullptr) {
         s->Append("[null]");
@@ -295,7 +297,7 @@ absl::FormatConvertResult<absl::FormatConversionCharSet::kString> AbslFormatConv
 
 absl::FormatConvertResult<absl::FormatConversionCharSet::kString> AbslFormatConvert(
     const DeviceBase* value,
-    const absl::FormatConversionSpec& spec,
+    [[maybe_unused]] const absl::FormatConversionSpec& spec,
     absl::FormatSink* s) {
     if (value == nullptr) {
         s->Append("[null]");
@@ -312,7 +314,7 @@ absl::FormatConvertResult<absl::FormatConversionCharSet::kString> AbslFormatConv
 
 absl::FormatConvertResult<absl::FormatConversionCharSet::kString> AbslFormatConvert(
     const ApiObjectBase* value,
-    const absl::FormatConversionSpec& spec,
+    [[maybe_unused]] const absl::FormatConversionSpec& spec,
     absl::FormatSink* s) {
     if (value == nullptr) {
         s->Append("[null]");
@@ -329,7 +331,7 @@ absl::FormatConvertResult<absl::FormatConversionCharSet::kString> AbslFormatConv
 
 absl::FormatConvertResult<absl::FormatConversionCharSet::kString> AbslFormatConvert(
     const AttachmentState* value,
-    const absl::FormatConversionSpec& spec,
+    [[maybe_unused]] const absl::FormatConversionSpec& spec,
     absl::FormatSink* s) {
     if (value == nullptr) {
         s->Append("[null]");
@@ -396,7 +398,7 @@ absl::FormatConvertResult<absl::FormatConversionCharSet::kString> AbslFormatConv
 
 absl::FormatConvertResult<absl::FormatConversionCharSet::kString> AbslFormatConvert(
     const Surface* value,
-    const absl::FormatConversionSpec& spec,
+    [[maybe_unused]] const absl::FormatConversionSpec& spec,
     absl::FormatSink* s) {
     if (value == nullptr) {
         s->Append("[null]");
@@ -415,8 +417,10 @@ absl::FormatConvertResult<absl::FormatConversionCharSet::kString> AbslFormatConv
 // Enums
 //
 
-absl::FormatConvertResult<absl::FormatConversionCharSet::kString>
-AbslFormatConvert(Aspect value, const absl::FormatConversionSpec& spec, absl::FormatSink* s) {
+absl::FormatConvertResult<absl::FormatConversionCharSet::kString> AbslFormatConvert(
+    Aspect value,
+    [[maybe_unused]] const absl::FormatConversionSpec& spec,
+    absl::FormatSink* s) {
     if (value == Aspect::None) {
         s->Append("None");
         return {true};
@@ -461,7 +465,7 @@ AbslFormatConvert(Aspect value, const absl::FormatConversionSpec& spec, absl::Fo
 
 absl::FormatConvertResult<absl::FormatConversionCharSet::kString> AbslFormatConvert(
     SampleTypeBit value,
-    const absl::FormatConversionSpec& spec,
+    [[maybe_unused]] const absl::FormatConversionSpec& spec,
     absl::FormatSink* s) {
     if (value == SampleTypeBit::None) {
         s->Append("None");
@@ -525,7 +529,7 @@ absl::FormatConvertResult<absl::FormatConversionCharSet::kString> AbslFormatConv
 
 absl::FormatConvertResult<absl::FormatConversionCharSet::kString> AbslFormatConvert(
     BindingInfoType value,
-    const absl::FormatConversionSpec& spec,
+    [[maybe_unused]] const absl::FormatConversionSpec& spec,
     absl::FormatSink* s) {
     switch (value) {
         case BindingInfoType::Buffer:
@@ -558,7 +562,7 @@ absl::FormatConvertResult<absl::FormatConversionCharSet::kString> AbslFormatConv
 
 absl::FormatConvertResult<absl::FormatConversionCharSet::kString> AbslFormatConvert(
     SingleShaderStage value,
-    const absl::FormatConversionSpec& spec,
+    [[maybe_unused]] const absl::FormatConversionSpec& spec,
     absl::FormatSink* s) {
     switch (value) {
         case SingleShaderStage::Compute:
@@ -576,7 +580,7 @@ absl::FormatConvertResult<absl::FormatConversionCharSet::kString> AbslFormatConv
 
 absl::FormatConvertResult<absl::FormatConversionCharSet::kString> AbslFormatConvert(
     VertexFormatBaseType value,
-    const absl::FormatConversionSpec& spec,
+    [[maybe_unused]] const absl::FormatConversionSpec& spec,
     absl::FormatSink* s) {
     switch (value) {
         case VertexFormatBaseType::Float:
@@ -594,7 +598,7 @@ absl::FormatConvertResult<absl::FormatConversionCharSet::kString> AbslFormatConv
 
 absl::FormatConvertResult<absl::FormatConversionCharSet::kString> AbslFormatConvert(
     InterStageComponentType value,
-    const absl::FormatConversionSpec& spec,
+    [[maybe_unused]] const absl::FormatConversionSpec& spec,
     absl::FormatSink* s) {
     switch (value) {
         case InterStageComponentType::F32:
@@ -615,7 +619,7 @@ absl::FormatConvertResult<absl::FormatConversionCharSet::kString> AbslFormatConv
 
 absl::FormatConvertResult<absl::FormatConversionCharSet::kString> AbslFormatConvert(
     InterpolationType value,
-    const absl::FormatConversionSpec& spec,
+    [[maybe_unused]] const absl::FormatConversionSpec& spec,
     absl::FormatSink* s) {
     switch (value) {
         case InterpolationType::Perspective:
@@ -633,7 +637,7 @@ absl::FormatConvertResult<absl::FormatConversionCharSet::kString> AbslFormatConv
 
 absl::FormatConvertResult<absl::FormatConversionCharSet::kString> AbslFormatConvert(
     InterpolationSampling value,
-    const absl::FormatConversionSpec& spec,
+    [[maybe_unused]] const absl::FormatConversionSpec& spec,
     absl::FormatSink* s) {
     switch (value) {
         case InterpolationSampling::None:
@@ -660,7 +664,7 @@ absl::FormatConvertResult<absl::FormatConversionCharSet::kString> AbslFormatConv
 
 absl::FormatConvertResult<absl::FormatConversionCharSet::kString> AbslFormatConvert(
     TextureComponentType value,
-    const absl::FormatConversionSpec& spec,
+    [[maybe_unused]] const absl::FormatConversionSpec& spec,
     absl::FormatSink* s) {
     switch (value) {
         case TextureComponentType::Float:
@@ -678,7 +682,7 @@ absl::FormatConvertResult<absl::FormatConversionCharSet::kString> AbslFormatConv
 
 absl::FormatConvertResult<absl::FormatConversionCharSet::kString> AbslFormatConvert(
     PixelLocalMemberType value,
-    const absl::FormatConversionSpec& spec,
+    [[maybe_unused]] const absl::FormatConversionSpec& spec,
     absl::FormatSink* s) {
     switch (value) {
         case PixelLocalMemberType::I32:
@@ -694,8 +698,10 @@ absl::FormatConvertResult<absl::FormatConversionCharSet::kString> AbslFormatConv
     return {true};
 }
 
-absl::FormatConvertResult<absl::FormatConversionCharSet::kString>
-AbslFormatConvert(StringView value, const absl::FormatConversionSpec& spec, absl::FormatSink* s) {
+absl::FormatConvertResult<absl::FormatConversionCharSet::kString> AbslFormatConvert(
+    StringView value,
+    [[maybe_unused]] const absl::FormatConversionSpec& spec,
+    absl::FormatSink* s) {
     if (value.IsUndefined()) {
         s->Append("[undefined]");
         return {true};

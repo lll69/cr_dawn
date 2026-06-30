@@ -37,14 +37,14 @@ class PlacementAllocated {
     // Delete the default new operator so this can only be created with placement new.
     void* operator new(size_t) = delete;
 
-    void* operator new(size_t size, void* ptr) {
+    void* operator new([[maybe_unused]] size_t size, void* ptr) {
         // Pass through the pointer of the allocation. This is essentially the default
         // placement-new implementation, but we must define it if we delete the default
         // new operator.
         return ptr;
     }
 
-    void operator delete(void* ptr) {
+    void operator delete([[maybe_unused]] void* ptr) {
         // Object is placement-allocated. Don't free the memory.
     }
 

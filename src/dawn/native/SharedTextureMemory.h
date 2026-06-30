@@ -86,7 +86,7 @@ class SharedTextureMemoryBase : public SharedResourceMemory {
         const UnpackedPtr<TextureDescriptor>& descriptor) = 0;
 
     virtual MaybeError GetChainedProperties(
-        UnpackedPtr<SharedTextureMemoryProperties>& properties) const {
+        [[maybe_unused]] UnpackedPtr<SharedTextureMemoryProperties>& properties) const {
         return {};
     }
 

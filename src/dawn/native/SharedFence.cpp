@@ -40,7 +40,8 @@ class ErrorSharedFence : public SharedFenceBase {
     ErrorSharedFence(DeviceBase* device, const SharedFenceDescriptor* descriptor)
         : SharedFenceBase(device, descriptor, ObjectBase::kError) {}
 
-    MaybeError ExportInfoImpl(UnpackedPtr<SharedFenceExportInfo>& info) const override {
+    MaybeError ExportInfoImpl(
+        [[maybe_unused]] UnpackedPtr<SharedFenceExportInfo>& info) const override {
         DAWN_UNREACHABLE();
     }
 };
@@ -69,7 +70,7 @@ void SharedFenceBase::APIExportInfo(SharedFenceExportInfo* info) const {
     [[maybe_unused]] bool hadError = GetDevice()->ConsumedError(ExportInfo(info));
 }
 
-void SharedFenceBase::DestroyImpl(DestroyReason reason) {}
+void SharedFenceBase::DestroyImpl([[maybe_unused]] DestroyReason reason) {}
 
 MaybeError SharedFenceBase::ExportInfo(SharedFenceExportInfo* info) const {
     // Set the type to 0. It will be overwritten to the actual type

@@ -87,9 +87,10 @@ class ReadHead;
 class ComputePassVisitor {
   public:
     virtual ~ComputePassVisitor() = default;
-#define VISITOR_METHOD(NAME)                                                                  \
-    virtual VisitResult operator()(const schema::CommandBufferCommand##NAME##CmdData& data) { \
-        return VisitStatus::Continue;                                                         \
+#define VISITOR_METHOD(NAME)                                                        \
+    virtual VisitResult operator()(                                                 \
+        [[maybe_unused]] const schema::CommandBufferCommand##NAME##CmdData& data) { \
+        return VisitStatus::Continue;                                               \
     }
     DAWN_REPLAY_COMPUTE_PASS_COMMANDS(VISITOR_METHOD)
 #undef VISITOR_METHOD
@@ -98,9 +99,10 @@ class ComputePassVisitor {
 class RenderPassVisitor {
   public:
     virtual ~RenderPassVisitor() = default;
-#define VISITOR_METHOD(NAME)                                                                  \
-    virtual VisitResult operator()(const schema::CommandBufferCommand##NAME##CmdData& data) { \
-        return VisitStatus::Continue;                                                         \
+#define VISITOR_METHOD(NAME)                                                        \
+    virtual VisitResult operator()(                                                 \
+        [[maybe_unused]] const schema::CommandBufferCommand##NAME##CmdData& data) { \
+        return VisitStatus::Continue;                                               \
     }
     DAWN_REPLAY_RENDER_PASS_COMMANDS(VISITOR_METHOD)
 #undef VISITOR_METHOD
@@ -109,9 +111,10 @@ class RenderPassVisitor {
 class RenderBundleVisitor {
   public:
     virtual ~RenderBundleVisitor() = default;
-#define VISITOR_METHOD(NAME)                                                                  \
-    virtual VisitResult operator()(const schema::CommandBufferCommand##NAME##CmdData& data) { \
-        return VisitStatus::Continue;                                                         \
+#define VISITOR_METHOD(NAME)                                                        \
+    virtual VisitResult operator()(                                                 \
+        [[maybe_unused]] const schema::CommandBufferCommand##NAME##CmdData& data) { \
+        return VisitStatus::Continue;                                               \
     }
     DAWN_REPLAY_RENDER_BUNDLE_COMMANDS(VISITOR_METHOD)
 #undef VISITOR_METHOD
@@ -126,9 +129,10 @@ class EncoderVisitor {
     virtual ResultOrError<RenderPassVisitor*> BeginRenderPass(
         const schema::CommandBufferCommandBeginRenderPassCmdData& data) = 0;
 
-#define VISITOR_METHOD(NAME)                                                                  \
-    virtual VisitResult operator()(const schema::CommandBufferCommand##NAME##CmdData& data) { \
-        return VisitStatus::Continue;                                                         \
+#define VISITOR_METHOD(NAME)                                                        \
+    virtual VisitResult operator()(                                                 \
+        [[maybe_unused]] const schema::CommandBufferCommand##NAME##CmdData& data) { \
+        return VisitStatus::Continue;                                               \
     }
     DAWN_REPLAY_ENCODER_NON_CREATION_COMMANDS(VISITOR_METHOD)
 #undef VISITOR_METHOD
@@ -195,34 +199,43 @@ class RootCommandVisitor {
     virtual void SetContentReadHead(ReadHead* readHead) = 0;
     virtual ResourceVisitor& GetResourceVisitor() = 0;
     virtual VisitResult operator()(const CreateResourceData& data);
-    virtual VisitResult operator()(const schema::RootCommandWriteBufferCmdData& data) {
+    virtual VisitResult operator()(
+        [[maybe_unused]] const schema::RootCommandWriteBufferCmdData& data) {
         return VisitStatus::Continue;
     }
-    virtual VisitResult operator()(const schema::RootCommandWriteTextureCmdData& data) {
+    virtual VisitResult operator()(
+        [[maybe_unused]] const schema::RootCommandWriteTextureCmdData& data) {
         return VisitStatus::Continue;
     }
-    virtual VisitResult operator()(const schema::RootCommandQueueSubmitCmdData& data) {
+    virtual VisitResult operator()(
+        [[maybe_unused]] const schema::RootCommandQueueSubmitCmdData& data) {
         return VisitStatus::Continue;
     }
-    virtual VisitResult operator()(const schema::RootCommandSetLabelCmdData& data) {
+    virtual VisitResult operator()(
+        [[maybe_unused]] const schema::RootCommandSetLabelCmdData& data) {
         return VisitStatus::Continue;
     }
-    virtual VisitResult operator()(const schema::RootCommandInitTextureCmdData& data) {
+    virtual VisitResult operator()(
+        [[maybe_unused]] const schema::RootCommandInitTextureCmdData& data) {
         return VisitStatus::Continue;
     }
-    virtual VisitResult operator()(const schema::RootCommandSurfaceConfigureCmdData& data) {
+    virtual VisitResult operator()(
+        [[maybe_unused]] const schema::RootCommandSurfaceConfigureCmdData& data) {
         return VisitStatus::Continue;
     }
-    virtual VisitResult operator()(const schema::RootCommandSurfaceUnconfigureCmdData& data) {
+    virtual VisitResult operator()(
+        [[maybe_unused]] const schema::RootCommandSurfaceUnconfigureCmdData& data) {
         return VisitStatus::Continue;
     }
-    virtual VisitResult operator()(const schema::RootCommandSurfacePresentCmdData& data) {
+    virtual VisitResult operator()(
+        [[maybe_unused]] const schema::RootCommandSurfacePresentCmdData& data) {
         return VisitStatus::Continue;
     }
-    virtual VisitResult operator()(const schema::RootCommandSurfaceGetCurrentTextureCmdData& data) {
+    virtual VisitResult operator()(
+        [[maybe_unused]] const schema::RootCommandSurfaceGetCurrentTextureCmdData& data) {
         return VisitStatus::Continue;
     }
-    virtual VisitResult operator()(const schema::RootCommandEndCmdData& data) {
+    virtual VisitResult operator()([[maybe_unused]] const schema::RootCommandEndCmdData& data) {
         return VisitStatus::Continue;
     }
     virtual VisitResult operator()(const std::monostate&);

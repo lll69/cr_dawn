@@ -100,7 +100,7 @@ MaybeError Deserialize(ReadHead& s, T* v, Ts*... vs) {
 
 // Helper to call Deserialize on an empty parameter pack.
 // Do nothing and return success.
-inline MaybeError Deserialize(ReadHead& s) {
+inline MaybeError Deserialize([[maybe_unused]] ReadHead& s) {
     return {};
 }
 

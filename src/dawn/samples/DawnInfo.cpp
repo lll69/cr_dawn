@@ -269,7 +269,7 @@ void DumpAdapter(const wgpu::Adapter& adapter) {
 
 }  // namespace
 
-int main(int argc, const char* argv[]) {
+int main([[maybe_unused]] int argc, [[maybe_unused]] const char* argv[]) {
     auto toggles = dawn::native::AllToggleInfos();
     std::sort(toggles.begin(), toggles.end(), [](const auto* a, const auto* b) {
         return std::string(a->name) < std::string(b->name);

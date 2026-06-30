@@ -270,7 +270,7 @@ MaybeError Buffer::MapAsyncImpl(wgpu::MapMode mode, size_t offset, size_t size) 
         });
 }
 
-MaybeError Buffer::FinalizeMapImpl(BufferState newState) {
+MaybeError Buffer::FinalizeMapImpl([[maybe_unused]] BufferState newState) {
     return {};
 }
 
@@ -279,7 +279,7 @@ void* Buffer::GetMappedPointerImpl() {
     return mMappedData;
 }
 
-void Buffer::UnmapImpl(BufferState oldState, BufferState newState) {
+void Buffer::UnmapImpl([[maybe_unused]] BufferState oldState, BufferState newState) {
     auto deviceGuard = GetDevice()->GetGuard();
 
     auto device = ToBackend(GetDevice());

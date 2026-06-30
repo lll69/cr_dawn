@@ -285,7 +285,7 @@ absl::FormatConvertResult<absl::FormatConversionCharSet::kString> AbslFormatConv
 template <typename I, typename T>
 absl::FormatConvertResult<absl::FormatConversionCharSet::kString> AbslFormatConvert(
     const ityp::span<I, T>& values,
-    const absl::FormatConversionSpec& spec,
+    [[maybe_unused]] const absl::FormatConversionSpec& spec,
     absl::FormatSink* s) {
     s->Append("[");
     bool first = true;
@@ -304,7 +304,7 @@ absl::FormatConvertResult<absl::FormatConversionCharSet::kString> AbslFormatConv
 template <typename Tag, typename T>
 absl::FormatConvertResult<absl::FormatConversionCharSet::kNumeric> AbslFormatConvert(
     const dawn::detail::TypedIntegerImpl<Tag, T>& value,
-    const absl::FormatConversionSpec& spec,
+    [[maybe_unused]] const absl::FormatConversionSpec& spec,
     absl::FormatSink* s) {
     s->Append(absl::StrFormat("%u", static_cast<T>(value)));
     return {true};
@@ -323,7 +323,7 @@ UndefinedWrapper<T> WrapUndefined(T value, T undefinedValue) {
 template <typename T>
 absl::FormatConvertResult<absl::FormatConversionCharSet::kNumeric> AbslFormatConvert(
     const UndefinedWrapper<T>& value,
-    const absl::FormatConversionSpec& spec,
+    [[maybe_unused]] const absl::FormatConversionSpec& spec,
     absl::FormatSink* s) {
     if (!value.value) {
         s->Append("undefined");

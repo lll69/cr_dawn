@@ -240,7 +240,7 @@
         {{Return}}{{name}}Transfer* transfer,
         [[maybe_unused]] SerializeBuffer* buffer
         {%- if record.may_have_dawn_object -%}
-            , const ObjectIdProvider& provider
+            , [[maybe_unused]] const ObjectIdProvider& provider
         {%- endif -%}
     ) {
         //* Handle special transfer members of methods.
@@ -346,10 +346,10 @@
     [[maybe_unused]] WireResult {{Return}}{{name}}Deserialize(
         {{Return}}{{name}}{{Cmd}}* record,
         const volatile {{Return}}{{name}}Transfer* transfer,
-        DeserializeBuffer* deserializeBuffer,
+        [[maybe_unused]] DeserializeBuffer* deserializeBuffer,
         [[maybe_unused]] DeserializeAllocator* allocator
         {%- if record.may_have_dawn_object -%}
-            , const ObjectIdResolver& resolver
+            , [[maybe_unused]] const ObjectIdResolver& resolver
         {%- endif -%}) {
         {% if is_cmd %}
             DAWN_ASSERT(transfer->commandId == WireCmd::{{Return}}{{name}});

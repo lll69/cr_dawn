@@ -1033,7 +1033,7 @@ void Device::CheckDebugMessagesAfterDestruction() {
     DAWN_ASSERT(false);
 }
 
-void Device::DestroyImpl(DestroyReason reason) {
+void Device::DestroyImpl([[maybe_unused]] DestroyReason reason) {
     DAWN_ASSERT(GetState() == State::Disconnected);
 
     // We failed during initialization so early that we don't even have a VkDevice. There is
@@ -1256,9 +1256,10 @@ std::optional<DeviceGuard> Device::UseGuardForCreateBindGroupLayout() {
     return std::nullopt;
 }
 
-bool Device::CanAddStorageUsageToBufferWithoutSideEffects(wgpu::BufferUsage storageUsage,
-                                                          wgpu::BufferUsage originalUsage,
-                                                          size_t bufferSize) const {
+bool Device::CanAddStorageUsageToBufferWithoutSideEffects(
+    wgpu::BufferUsage storageUsage,
+    wgpu::BufferUsage originalUsage,
+    [[maybe_unused]] size_t bufferSize) const {
     DAWN_ASSERT(IsSubset(storageUsage, wgpu::BufferUsage::Storage | kInternalStorageBuffer |
                                            kReadOnlyStorageBuffer));
     if (originalUsage & kMappableBufferUsages) {

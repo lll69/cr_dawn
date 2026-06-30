@@ -94,7 +94,7 @@ void Sampler::SetLabelImpl() {
     ToBackend(GetDevice())->CaptureSetLabel(this, GetLabel());
 }
 
-MaybeError Sampler::AddReferenced(CaptureContext& captureContext) {
+MaybeError Sampler::AddReferenced([[maybe_unused]] CaptureContext& captureContext) {
     // Samplers don't reference anything
     return {};
 }

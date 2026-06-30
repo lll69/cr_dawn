@@ -112,7 +112,7 @@ inline void CloseHandle(int handle) {
 SystemHandle::SystemHandle() : mHandle(kInvalidHandle) {}
 SystemHandle::SystemHandle(Handle handle) : mHandle(handle) {}
 
-SystemHandle::SystemHandle(ErrorTag tag) : SystemHandle() {
+SystemHandle::SystemHandle([[maybe_unused]] ErrorTag tag) : SystemHandle() {
     dawn::ErrorLog() << "SystemHandle constructed from incorrect handle type.";
     DAWN_UNREACHABLE();
 }

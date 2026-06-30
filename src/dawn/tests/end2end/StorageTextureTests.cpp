@@ -872,7 +872,7 @@ fn IsEqualTo(pixel : vec4f, expected : vec4f) -> bool {
                                    uint32_t mipLevel,
                                    const wgpu::Extent3D& size,
                                    const uint8_t* expectedData,
-                                   size_t expectedDataSize) {
+                                   [[maybe_unused]] size_t expectedDataSize) {
         // Copy the content from the write-only storage texture to the result buffer.
         wgpu::BufferDescriptor descriptor;
         descriptor.size =

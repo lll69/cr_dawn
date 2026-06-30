@@ -447,10 +447,12 @@ EventManager::TrackedEvent::TrackedEvent(wgpu::CallbackMode callbackMode,
                                          ExecutionSerial completionSerial)
     : mCallbackMode(callbackMode), mQueueAndSerial(std::in_place, queue, completionSerial) {}
 
-EventManager::TrackedEvent::TrackedEvent(wgpu::CallbackMode callbackMode, Completed tag)
+EventManager::TrackedEvent::TrackedEvent(wgpu::CallbackMode callbackMode,
+                                         [[maybe_unused]] Completed tag)
     : mCallbackMode(callbackMode), mIsReadyToComplete(true) {}
 
-EventManager::TrackedEvent::TrackedEvent(wgpu::CallbackMode callbackMode, NonProgressing tag)
+EventManager::TrackedEvent::TrackedEvent(wgpu::CallbackMode callbackMode,
+                                         [[maybe_unused]] NonProgressing tag)
     : mCallbackMode(callbackMode), mIsProgressing(false) {}
 
 EventManager::TrackedEvent::~TrackedEvent() {

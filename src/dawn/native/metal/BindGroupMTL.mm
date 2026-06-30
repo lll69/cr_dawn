@@ -90,7 +90,7 @@ MaybeError BindGroup::InitializeImpl() {
         // Validation should ensure we never actually try to use it.
         MatchVariant(
             bindingInfo.bindingLayout,
-            [&](const BufferBindingInfo& layout) {
+            [&]([[maybe_unused]] const BufferBindingInfo& layout) {
                 const BufferBinding& binding = GetBindingAsBufferBinding(bindingIndex);
                 const id<MTLBuffer> buffer =
                     binding.buffer->IsDestroyed() ? nil : ToBackend(binding.buffer)->GetMTLBuffer();

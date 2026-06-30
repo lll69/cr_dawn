@@ -221,7 +221,7 @@ Ref<RenderPipelineBase> Device::CreateUninitializedRenderPipelineImpl(
     return RenderPipeline::CreateUninitialized(this, descriptor);
 }
 ResultOrError<Ref<ResourceTableBase>> Device::CreateResourceTableImpl(
-    const ResourceTableDescriptor* descriptor) {
+    [[maybe_unused]] const ResourceTableDescriptor* descriptor) {
     // TODO(https://issues.chromium.org/473444514): Implement resource tables in Metal.
     return DAWN_UNIMPLEMENTED_ERROR("ResourceTable is not implemented on Metal");
 }
@@ -371,7 +371,7 @@ MaybeError Device::CopyFromStagingToTextureImpl(BufferBase* source,
     return {};
 }
 
-void Device::DestroyImpl(DestroyReason reason) {
+void Device::DestroyImpl([[maybe_unused]] DestroyReason reason) {
     DAWN_ASSERT(GetState() == State::Disconnected);
     // TODO(crbug.com/dawn/831): DestroyImpl is called from two places.
     // - It may be called if the device is explicitly destroyed with APIDestroy.

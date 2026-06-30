@@ -48,19 +48,21 @@ class ErrorSharedTextureMemory : public SharedTextureMemoryBase {
 
     Ref<SharedResourceMemoryContents> CreateContents() override { DAWN_UNREACHABLE(); }
     ResultOrError<Ref<TextureBase>> CreateTextureImpl(
-        const UnpackedPtr<TextureDescriptor>& descriptor) override {
+        [[maybe_unused]] const UnpackedPtr<TextureDescriptor>& descriptor) override {
         DAWN_UNREACHABLE();
     }
-    MaybeError BeginAccessImpl(TextureBase* texture,
-                               const UnpackedPtr<BeginAccessDescriptor>& descriptor) override {
+    MaybeError BeginAccessImpl(
+        [[maybe_unused]] TextureBase* texture,
+        [[maybe_unused]] const UnpackedPtr<BeginAccessDescriptor>& descriptor) override {
         DAWN_UNREACHABLE();
     }
-    ResultOrError<FenceAndSignalValue> EndAccessImpl(TextureBase* texture,
-                                                     ExecutionSerial lastUsageSerial,
-                                                     UnpackedPtr<EndAccessState>& state) override {
+    ResultOrError<FenceAndSignalValue> EndAccessImpl(
+        [[maybe_unused]] TextureBase* texture,
+        [[maybe_unused]] ExecutionSerial lastUsageSerial,
+        [[maybe_unused]] UnpackedPtr<EndAccessState>& state) override {
         DAWN_UNREACHABLE();
     }
-    void DestroyImpl(DestroyReason reason) override {}
+    void DestroyImpl([[maybe_unused]] DestroyReason reason) override {}
 };
 
 }  // namespace

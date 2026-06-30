@@ -371,8 +371,9 @@ MaybeError Texture::InitializeAsInternalTexture(const UnpackedPtr<TextureDescrip
     return {};
 }
 
-void Texture::InitializeAsWrapping(const UnpackedPtr<TextureDescriptor>& descriptor,
-                                   NSPRef<id<MTLTexture>> wrapped) {
+void Texture::InitializeAsWrapping(
+    [[maybe_unused]] const UnpackedPtr<TextureDescriptor>& descriptor,
+    NSPRef<id<MTLTexture>> wrapped) {
     NSRef<MTLTextureDescriptor> mtlDesc = CreateMetalTextureDescriptor();
     mMtlTextureType = [*mtlDesc textureType];
     mMtlUsage = [*mtlDesc usage];
@@ -384,7 +385,7 @@ void Texture::InitializeAsWrapping(const UnpackedPtr<TextureDescriptor>& descrip
 
 MaybeError Texture::InitializeFromSharedTextureMemory(
     SharedTextureMemory* memory,
-    const UnpackedPtr<TextureDescriptor>& textureDescriptor) {
+    [[maybe_unused]] const UnpackedPtr<TextureDescriptor>& textureDescriptor) {
     DAWN_INVALID_IF(
         GetInternalUsage() & wgpu::TextureUsage::TransientAttachment,
         "Usage flags (%s) include %s, which is not compatible with creation from IOSurface.",
@@ -840,7 +841,7 @@ MaybeError TextureView::Initialize(const UnpackedPtr<TextureViewDescriptor>& des
     return {};
 }
 
-void TextureView::DestroyImpl(DestroyReason reason) {
+void TextureView::DestroyImpl([[maybe_unused]] DestroyReason reason) {
     mMtlTextureView = nil;
 }
 

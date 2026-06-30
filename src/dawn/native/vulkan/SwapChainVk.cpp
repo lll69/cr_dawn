@@ -594,7 +594,7 @@ void SwapChain::DetachFromSurfaceImpl() {
     }
 }
 
-ResultOrError<VkSurfaceKHR> CreateVulkanSurface(InstanceBase* instance,
+ResultOrError<VkSurfaceKHR> CreateVulkanSurface([[maybe_unused]] InstanceBase* instance,
                                                 const PhysicalDevice* physicalDevice,
                                                 const Surface* surface) {
     // May not be used in the platform-specific switches below.

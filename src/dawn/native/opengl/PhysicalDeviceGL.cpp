@@ -552,7 +552,7 @@ ResultOrError<Ref<DeviceBase>> PhysicalDevice::CreateDeviceImpl(
 }
 
 bool PhysicalDevice::SupportsFeatureLevel(wgpu::FeatureLevel featureLevel,
-                                          InstanceBase* instance) const {
+                                          [[maybe_unused]] InstanceBase* instance) const {
     return featureLevel == wgpu::FeatureLevel::Compatibility;
 }
 
@@ -585,12 +585,12 @@ ResultOrError<PhysicalDeviceSurfaceCapabilities> PhysicalDevice::GetSurfaceCapab
 }
 
 FeatureValidationResult PhysicalDevice::ValidateFeatureSupportedWithTogglesImpl(
-    wgpu::FeatureName feature,
-    const TogglesState& toggles) const {
+    [[maybe_unused]] wgpu::FeatureName feature,
+    [[maybe_unused]] const TogglesState& toggles) const {
     return {};
 }
 
-void PhysicalDevice::PopulateBackendProperties(UnpackedPtr<AdapterInfo>& info,
+void PhysicalDevice::PopulateBackendProperties([[maybe_unused]] UnpackedPtr<AdapterInfo>& info,
                                                const TogglesState&) const {}
 
 bool PhysicalDevice::SupportTextureComponentSwizzle() const {

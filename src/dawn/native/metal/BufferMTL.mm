@@ -202,7 +202,9 @@ MaybeError Buffer::MapAtCreationImpl() {
     return {};
 }
 
-MaybeError Buffer::MapAsyncImpl(wgpu::MapMode mode, size_t offset, size_t size) {
+MaybeError Buffer::MapAsyncImpl([[maybe_unused]] wgpu::MapMode mode,
+                                [[maybe_unused]] size_t offset,
+                                [[maybe_unused]] size_t size) {
     return {};
 }
 
@@ -221,7 +223,8 @@ void* Buffer::GetMappedPointerImpl() {
     return [*mMtlBuffer contents];
 }
 
-void Buffer::UnmapImpl(BufferState oldState, BufferState newState) {
+void Buffer::UnmapImpl([[maybe_unused]] BufferState oldState,
+                       [[maybe_unused]] BufferState newState) {
     // Nothing to do, Metal StorageModeShared buffers are always mapped.
 }
 

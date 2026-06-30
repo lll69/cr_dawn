@@ -55,7 +55,7 @@ struct CommandExtension {
 
 namespace detail {
 
-inline WireResult SerializeCommandExtension(SerializeBuffer* serializeBuffer) {
+inline WireResult SerializeCommandExtension([[maybe_unused]] SerializeBuffer* serializeBuffer) {
     return WireResult::Success;
 }
 

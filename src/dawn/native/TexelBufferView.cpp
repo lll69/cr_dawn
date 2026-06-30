@@ -113,7 +113,7 @@ uint64_t TexelBufferViewBase::GetSize() const {
     return mSize;
 }
 
-void TexelBufferViewBase::DestroyImpl(DestroyReason reason) {}
+void TexelBufferViewBase::DestroyImpl([[maybe_unused]] DestroyReason reason) {}
 
 ApiObjectList* TexelBufferViewBase::GetObjectTrackingList() {
     if (mBuffer != nullptr) {

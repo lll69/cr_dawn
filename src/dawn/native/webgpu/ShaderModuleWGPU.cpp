@@ -70,7 +70,7 @@ void ShaderModule::SetLabelImpl() {
     ToBackend(GetDevice())->CaptureSetLabel(this, GetLabel());
 }
 
-MaybeError ShaderModule::AddReferenced(CaptureContext& captureContext) {
+MaybeError ShaderModule::AddReferenced([[maybe_unused]] CaptureContext& captureContext) {
     return {};
 }
 

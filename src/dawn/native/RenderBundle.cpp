@@ -38,7 +38,7 @@
 namespace dawn::native {
 
 RenderBundleBase::RenderBundleBase(RenderBundleEncoder* encoder,
-                                   const RenderBundleDescriptor* descriptor,
+                                   [[maybe_unused]] const RenderBundleDescriptor* descriptor,
                                    Ref<AttachmentState> attachmentState,
                                    bool depthReadOnly,
                                    bool stencilReadOnly,
@@ -56,7 +56,7 @@ RenderBundleBase::RenderBundleBase(RenderBundleEncoder* encoder,
     GetObjectTrackingList()->Track(this);
 }
 
-void RenderBundleBase::DestroyImpl(DestroyReason reason) {
+void RenderBundleBase::DestroyImpl([[maybe_unused]] DestroyReason reason) {
     mIndirectDrawMetadata.ClearIndexedIndirectBufferValidationInfo();
     FreeCommands(&mCommands);
 

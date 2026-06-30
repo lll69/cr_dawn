@@ -90,7 +90,7 @@ MaybeError CommandBufferBase::ValidateCanUseInSubmitNow() const {
     return {};
 }
 
-void CommandBufferBase::DestroyImpl(DestroyReason reason) {
+void CommandBufferBase::DestroyImpl([[maybe_unused]] DestroyReason reason) {
     // These metadatas hold raw_ptr to the commands, so they need to be cleared first.
     mIndirectDrawMetadata.clear();
     FreeCommands(&mCommands);

@@ -41,7 +41,7 @@
 
 // A fake wgpuCreateInstance that prints a warning so folks know that they are using dawn_procs and
 // should either use a different target to link against, or call dawnProcSetProcs.
-WGPUInstance CreateInstanceThatWarns(const WGPUInstanceDescriptor* desc) {
+WGPUInstance CreateInstanceThatWarns([[maybe_unused]] const WGPUInstanceDescriptor* desc) {
     dawn::ErrorLog() <<
         R"(The \"null\" {{metadata.namespace}}CreateInstance from {{prefix}}_proc was called which always returns nullptr. You either need to:
   - call {{prefix}}ProcSetProcs with a {{Prefix}}ProcTable object retrieved somewhere else, or

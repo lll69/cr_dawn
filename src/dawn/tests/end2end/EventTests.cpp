@@ -44,7 +44,6 @@
 namespace dawn {
 namespace {
 
-
 wgpu::Device CreateExtraDevice(utils::WireHelper* wireHelper, wgpu::Instance instance) {
     // IMPORTANT: DawnTest overrides RequestAdapter and RequestDevice and mixes
     // up the two instances. We use these to bypass the override.
@@ -58,8 +57,8 @@ wgpu::Device CreateExtraDevice(utils::WireHelper* wireHelper, wgpu::Instance ins
     wgpu::Adapter adapter2;
     requestAdapter(instance.Get(), nullptr,
                    {nullptr, WGPUCallbackMode_AllowSpontaneous,
-                    [](WGPURequestAdapterStatus status, WGPUAdapter adapter, WGPUStringView, void*,
-                       void* result) {
+                    []([[maybe_unused]] WGPURequestAdapterStatus status, WGPUAdapter adapter,
+                       WGPUStringView, void*, void* result) {
                         *reinterpret_cast<wgpu::Adapter*>(result) = wgpu::Adapter::Acquire(adapter);
                     },
                     nullptr, &adapter2});

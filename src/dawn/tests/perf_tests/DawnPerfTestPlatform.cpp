@@ -107,11 +107,11 @@ uint64_t DawnPerfTestPlatform::AddTraceEvent(char phase,
                                              const char* name,
                                              uint64_t id,
                                              double timestamp,
-                                             int numArgs,
-                                             const char** argNames,
-                                             const unsigned char* argTypes,
-                                             const uint64_t* argValues,
-                                             unsigned char flags) {
+                                             [[maybe_unused]] int numArgs,
+                                             [[maybe_unused]] const char** argNames,
+                                             [[maybe_unused]] const unsigned char* argTypes,
+                                             [[maybe_unused]] const uint64_t* argValues,
+                                             [[maybe_unused]] unsigned char flags) {
     if (!mRecordTraceEvents) {
         return 0;
     }

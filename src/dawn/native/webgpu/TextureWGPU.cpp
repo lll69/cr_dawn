@@ -241,7 +241,7 @@ TextureView::TextureView(TextureBase* texture,
     mInnerHandle = innerView;
 }
 
-MaybeError Texture::AddReferenced(CaptureContext& captureContext) {
+MaybeError Texture::AddReferenced([[maybe_unused]] CaptureContext& captureContext) {
     // Textures do not reference other objects.
     return {};
 }
@@ -292,7 +292,7 @@ MaybeError MapBufferAndWriteTextureData(CaptureContext::ScopedContentWriter& wri
     WGPUBufferMapCallbackInfo innerCallbackInfo = {};
     innerCallbackInfo.mode = WGPUCallbackMode_WaitAnyOnly;
     innerCallbackInfo.callback = [](WGPUMapAsyncStatus status, WGPUStringView message,
-                                    void* result_param, void* userdata_param) {
+                                    void* result_param, [[maybe_unused]] void* userdata_param) {
         MapAsyncResult* result = reinterpret_cast<MapAsyncResult*>(result_param);
         result->status = status;
         result->message = ToString(message);

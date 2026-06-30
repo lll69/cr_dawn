@@ -994,14 +994,14 @@ TEST_P(DepthCopyFromBufferTests, BufferToRenderableDepthAspectAtNonZeroOffset) {
 
 class StencilCopyTests : public DepthStencilCopyTests {
   public:
-    void DoCopyFromStencilTest(
-        uint32_t bufferCopyOffset,
-        uint32_t textureWidth,
-        uint32_t textureHeight,
-        uint32_t textureArrayLayerCount,
-        uint32_t testLevel,
-        // Test cube binding view dimension for compatibility mode
-        wgpu::TextureViewDimension bindingViewDimension = wgpu::TextureViewDimension::Undefined) {
+    void DoCopyFromStencilTest(uint32_t bufferCopyOffset,
+                               uint32_t textureWidth,
+                               uint32_t textureHeight,
+                               uint32_t textureArrayLayerCount,
+                               uint32_t testLevel,
+                               // Test cube binding view dimension for compatibility mode
+                               [[maybe_unused]] wgpu::TextureViewDimension bindingViewDimension =
+                                   wgpu::TextureViewDimension::Undefined) {
         uint32_t copyWidth = textureWidth >> testLevel;
         uint32_t copyHeight = textureHeight >> testLevel;
         wgpu::BufferDescriptor bufferDescriptor = {};

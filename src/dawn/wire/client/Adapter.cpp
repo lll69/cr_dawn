@@ -55,7 +55,7 @@ class RequestDeviceEvent : public TrackedEvent {
 
     EventType GetType() override { return kType; }
 
-    WireResult ReadyHook(FutureID futureID,
+    WireResult ReadyHook([[maybe_unused]] FutureID futureID,
                          WGPURequestDeviceStatus status,
                          WGPUStringView message,
                          const WGPULimits* limits,
@@ -72,7 +72,8 @@ class RequestDeviceEvent : public TrackedEvent {
     }
 
   private:
-    void CompleteImpl(FutureID futureID, EventCompletionType completionType) override {
+    void CompleteImpl([[maybe_unused]] FutureID futureID,
+                      EventCompletionType completionType) override {
         if (completionType == EventCompletionType::Shutdown) {
             mStatus = WGPURequestDeviceStatus_CallbackCancelled;
             mMessage = "A valid external Instance reference no longer exists.";
@@ -338,8 +339,9 @@ WGPUDevice Adapter::APICreateDevice(const WGPUDeviceDescriptor*) {
     return nullptr;
 }
 
-WGPUStatus Adapter::APIGetFormatCapabilities(WGPUTextureFormat format,
-                                             WGPUDawnFormatCapabilities* capabilities) {
+WGPUStatus Adapter::APIGetFormatCapabilities(
+    [[maybe_unused]] WGPUTextureFormat format,
+    [[maybe_unused]] WGPUDawnFormatCapabilities* capabilities) {
     dawn::ErrorLog() << "adapter.GetFormatCapabilities not supported with dawn_wire.";
     return WGPUStatus_Error;
 }

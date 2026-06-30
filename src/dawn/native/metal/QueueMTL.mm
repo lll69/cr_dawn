@@ -52,7 +52,7 @@ class CommandsScheduledEvent : public EventManager::TrackedEvent {
     CommandsScheduledEvent() : TrackedEvent(wgpu::CallbackMode::AllowSpontaneous, false) {}
 
   private:
-    void Complete(EventCompletionType completionType) override {
+    void Complete([[maybe_unused]] EventCompletionType completionType) override {
         // There's nothing to do here since there are no callbacks associated with this event.
     }
 };
@@ -68,7 +68,7 @@ Queue::Queue(Device* device, const QueueDescriptor* descriptor) : QueueBase(devi
 
 Queue::~Queue() = default;
 
-void Queue::DestroyImpl(DestroyReason reason) {
+void Queue::DestroyImpl([[maybe_unused]] DestroyReason reason) {
     // Forget all pending commands.
     mCommandContext.AcquireCommands();
     UpdateCommandsScheduledEvents(kMaxExecutionSerial);
@@ -98,8 +98,9 @@ MaybeError Queue::Initialize() {
                 return DAWN_INTERNAL_ERROR("Error creating MTLLogState:" +
                                            std::string([error.localizedDescription UTF8String]));
             }
-            [mtlLogState addLogHandler:^(NSString* substring, NSString* category, MTLLogLevel level,
-                                         NSString* message) {
+            [mtlLogState addLogHandler:^([[maybe_unused]] NSString* substring,
+                                         [[maybe_unused]] NSString* category,
+                                         [[maybe_unused]] MTLLogLevel level, NSString* message) {
                 GetDevice()->EmitLog([message UTF8String]);
             }];
 

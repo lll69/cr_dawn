@@ -105,8 +105,8 @@ TEST_F(WireDeviceLifetimeTests, DeviceDroppedFromWireThenUncapturedErrorCallback
     wgpu::DeviceDescriptor deviceDesc = {};
 
     adapter.RequestDevice(&deviceDesc, wgpu::CallbackMode::AllowSpontaneous,
-                          [&device](wgpu::RequestDeviceStatus status, wgpu::Device d,
-                                    wgpu::StringView) { device = std::move(d); });
+                          [&device]([[maybe_unused]] wgpu::RequestDeviceStatus status,
+                                    wgpu::Device d, wgpu::StringView) { device = std::move(d); });
     ASSERT_TRUE(wireHelper->FlushClient());
     ASSERT_TRUE(wireHelper->FlushServer());
     ASSERT_NE(device, nullptr);
@@ -125,8 +125,8 @@ TEST_F(WireDeviceLifetimeTests, DeviceDroppedFromWireThenUncapturedErrorCallback
 
     // Request a new device. This overrides the wire's device-related data.
     adapter.RequestDevice(&deviceDesc, wgpu::CallbackMode::AllowSpontaneous,
-                          [&device](wgpu::RequestDeviceStatus status, wgpu::Device d,
-                                    wgpu::StringView) { device = std::move(d); });
+                          [&device]([[maybe_unused]] wgpu::RequestDeviceStatus status,
+                                    wgpu::Device d, wgpu::StringView) { device = std::move(d); });
     ASSERT_TRUE(wireHelper->FlushClient());
     ASSERT_TRUE(wireHelper->FlushServer());
     ASSERT_NE(device, nullptr);
@@ -142,8 +142,8 @@ TEST_F(WireDeviceLifetimeTests, DeviceDroppedFromWireThenLoggingCallback) {
     wgpu::Device device;
     wgpu::DeviceDescriptor deviceDesc = {};
     adapter.RequestDevice(&deviceDesc, wgpu::CallbackMode::AllowSpontaneous,
-                          [&device](wgpu::RequestDeviceStatus status, wgpu::Device d,
-                                    wgpu::StringView) { device = std::move(d); });
+                          [&device]([[maybe_unused]] wgpu::RequestDeviceStatus status,
+                                    wgpu::Device d, wgpu::StringView) { device = std::move(d); });
     ASSERT_TRUE(wireHelper->FlushClient());
     ASSERT_TRUE(wireHelper->FlushServer());
     ASSERT_NE(device, nullptr);
@@ -167,8 +167,8 @@ TEST_F(WireDeviceLifetimeTests, DeviceDroppedFromWireThenLoggingCallback) {
 
     // Request a new device. This overrides the wire's device-related data.
     adapter.RequestDevice(&deviceDesc, wgpu::CallbackMode::AllowSpontaneous,
-                          [&device](wgpu::RequestDeviceStatus status, wgpu::Device d,
-                                    wgpu::StringView) { device = std::move(d); });
+                          [&device]([[maybe_unused]] wgpu::RequestDeviceStatus status,
+                                    wgpu::Device d, wgpu::StringView) { device = std::move(d); });
     ASSERT_TRUE(wireHelper->FlushClient());
     ASSERT_TRUE(wireHelper->FlushServer());
     ASSERT_NE(device, nullptr);
@@ -184,8 +184,8 @@ TEST_F(WireDeviceLifetimeTests, DeviceDroppedFromWireThenLostCallback) {
     wgpu::Device device;
     wgpu::DeviceDescriptor deviceDesc = {};
     adapter.RequestDevice(&deviceDesc, wgpu::CallbackMode::AllowSpontaneous,
-                          [&device](wgpu::RequestDeviceStatus status, wgpu::Device d,
-                                    wgpu::StringView) { device = std::move(d); });
+                          [&device]([[maybe_unused]] wgpu::RequestDeviceStatus status,
+                                    wgpu::Device d, wgpu::StringView) { device = std::move(d); });
     ASSERT_TRUE(wireHelper->FlushClient());
     ASSERT_TRUE(wireHelper->FlushServer());
     ASSERT_NE(device, nullptr);
@@ -201,8 +201,8 @@ TEST_F(WireDeviceLifetimeTests, DeviceDroppedFromWireThenLostCallback) {
 
     // Request a new device. This overrides the wire's device-related data.
     adapter.RequestDevice(&deviceDesc, wgpu::CallbackMode::AllowSpontaneous,
-                          [&device](wgpu::RequestDeviceStatus status, wgpu::Device d,
-                                    wgpu::StringView) { device = std::move(d); });
+                          [&device]([[maybe_unused]] wgpu::RequestDeviceStatus status,
+                                    wgpu::Device d, wgpu::StringView) { device = std::move(d); });
     ASSERT_TRUE(wireHelper->FlushClient());
     ASSERT_TRUE(wireHelper->FlushServer());
     ASSERT_NE(device, nullptr);

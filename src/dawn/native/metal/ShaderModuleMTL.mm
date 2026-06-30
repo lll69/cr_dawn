@@ -159,9 +159,9 @@ tint::msl::writer::ArrayLengthOptions GenerateArrayLengthOptions(const PipelineL
 }
 
 std::unordered_map<uint32_t, tint::msl::writer::ArgumentBufferInfo> GenerateArgumentBufferInfo(
-    SingleShaderStage stage,
+    [[maybe_unused]] SingleShaderStage stage,
     const PipelineLayout* layout,
-    const BindingInfoArray& moduleBindingInfo,
+    [[maybe_unused]] const BindingInfoArray& moduleBindingInfo,
     bool useArgumentBuffers) {
     if (!useArgumentBuffers) {
         return {};
@@ -201,10 +201,11 @@ std::unordered_map<uint32_t, tint::msl::writer::ArgumentBufferInfo> GenerateArgu
                             {uint32_t(bindingIndex), curDynamicOffset++});
                     }
                 },
-                [&](const SamplerBindingInfo& bindingInfo) {},
-                [&](const StaticSamplerBindingInfo& bindingInfo) {},
-                [&](const TextureBindingInfo& bindingInfo) {}, [](const TexelBufferBindingInfo&) {},
-                [&](const StorageTextureBindingInfo& bindingInfo) {},
+                [&]([[maybe_unused]] const SamplerBindingInfo& bindingInfo) {},
+                [&]([[maybe_unused]] const StaticSamplerBindingInfo& bindingInfo) {},
+                [&]([[maybe_unused]] const TextureBindingInfo& bindingInfo) {},
+                [](const TexelBufferBindingInfo&) {},
+                [&]([[maybe_unused]] const StorageTextureBindingInfo& bindingInfo) {},
                 [](const InputAttachmentBindingInfo&) { DAWN_UNREACHABLE(); },
                 [](const ExternalTextureBindingInfo&) { DAWN_UNREACHABLE(); });
         }

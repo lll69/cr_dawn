@@ -42,7 +42,8 @@ class InlineMemoryTransferService : public MemoryTransferService {
         MemoryHandleImpl() {}
         ~MemoryHandleImpl() override = default;
 
-        size_t GetSerializeDataUpdateSize(size_t offset, size_t size) const override {
+        size_t GetSerializeDataUpdateSize([[maybe_unused]] size_t offset,
+                                          size_t size) const override {
             return size;
         }
 
@@ -58,7 +59,7 @@ class InlineMemoryTransferService : public MemoryTransferService {
         }
 
         bool DeserializeDataUpdate(std::span<const std::byte> deserializeData,
-                                   size_t offset,
+                                   [[maybe_unused]] size_t offset,
                                    size_t size,
                                    std::span<std::byte> target) override {
             DAWN_ASSERT(target.size() == size);

@@ -238,7 +238,7 @@ MaybeError VulkanFunctions::LoadInstanceProcs(VkInstance instance,
         }                                                                            \
     } while (0)
 
-MaybeError VulkanFunctions::LoadDeviceProcs(VkInstance instance,
+MaybeError VulkanFunctions::LoadDeviceProcs([[maybe_unused]] VkInstance instance,
                                             VkDevice device,
                                             const VulkanDeviceInfo& deviceInfo) {
     // Vulkan 1.0

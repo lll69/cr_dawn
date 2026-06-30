@@ -47,7 +47,8 @@ ResultOrError<Ref<TexelBufferView>> TexelBufferView::Create(
 
 TexelBufferView::~TexelBufferView() = default;
 
-MaybeError TexelBufferView::Initialize(const UnpackedPtr<TexelBufferViewDescriptor>& descriptor) {
+MaybeError TexelBufferView::Initialize(
+    [[maybe_unused]] const UnpackedPtr<TexelBufferViewDescriptor>& descriptor) {
     Buffer* buffer = ToBackend(GetBuffer());
     VkBuffer handle = buffer->GetHandle();
     if (buffer->IsDestroyed() || handle == VK_NULL_HANDLE) {

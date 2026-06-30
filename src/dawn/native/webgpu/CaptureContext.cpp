@@ -81,7 +81,7 @@ MaybeError CaptureContext::CaptureCreation(schema::ObjectId id,
 }
 
 template <>
-void CaptureContext::CaptureSetLabel(Device* object, const std::string& label) {
+void CaptureContext::CaptureSetLabel([[maybe_unused]] Device* object, const std::string& label) {
     schema::RootCommandSetLabelCmd data{{
         .data{{
             .id = schema::kDeviceId,

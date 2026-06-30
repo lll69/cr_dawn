@@ -166,7 +166,7 @@ StageAndDescriptor::StageAndDescriptor(SingleShaderStage shaderStage,
 
 PipelineLayoutBase::PipelineLayoutBase(DeviceBase* device,
                                        const UnpackedPtr<PipelineLayoutDescriptor>& descriptor,
-                                       ApiObjectBase::UntrackedByDeviceTag tag)
+                                       [[maybe_unused]] ApiObjectBase::UntrackedByDeviceTag tag)
     : ApiObjectBase(device, descriptor->label),
       mImmediateDataRangeByteSize(descriptor->immediateSize) {
     DAWN_CHECK(descriptor->bindGroupLayoutCount <= kMaxBindGroups);
@@ -219,7 +219,7 @@ PipelineLayoutBase::PipelineLayoutBase(DeviceBase* device,
 
 PipelineLayoutBase::~PipelineLayoutBase() = default;
 
-void PipelineLayoutBase::DestroyImpl(DestroyReason reason) {
+void PipelineLayoutBase::DestroyImpl([[maybe_unused]] DestroyReason reason) {
     Uncache();
 }
 

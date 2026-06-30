@@ -61,7 +61,7 @@ class ObjectContentHasher {
 
     template <typename T>
     struct RecordImpl<T*> {
-        static constexpr void Call(ObjectContentHasher* recorder, T* obj) {
+        static constexpr void Call([[maybe_unused]] ObjectContentHasher* recorder, T* obj) {
             // Calling Record(objPtr) is not allowed. This check exists to only prevent such
             // mistakes.
             static_assert(obj == nullptr);

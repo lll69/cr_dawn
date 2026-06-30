@@ -73,7 +73,7 @@ static dawn::DynamicLib sVulkanLoader;
 
 }  // namespace
 
-int DawnWireServerFuzzer::Initialize(int* argc, char*** argv) {
+int DawnWireServerFuzzer::Initialize([[maybe_unused]] int* argc, [[maybe_unused]] char*** argv) {
     // TODO(crbug.com/1038952): Although we keep a static instance, when discovering Vulkan
     // adapters, if no adapter is found, the vulkan loader DLL will be loaded and then unloaded,
     // resulting in ASAN false positives. We work around this by explicitly loading the loader

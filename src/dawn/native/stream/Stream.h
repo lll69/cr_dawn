@@ -107,11 +107,11 @@ MaybeError StreamOut(Source* s, T* v, Ts*... vs) {
 
 // Helper to call StreamIn on an empty parameter pack, e.g. for a DAWN_SERIALIZABLE struct with no
 // member. Do nothing.
-inline constexpr void StreamIn(Sink* s) {}
+inline constexpr void StreamIn([[maybe_unused]] Sink* s) {}
 
 // Helper to call StreamOut on an empty parameter pack, e.g. for a DAWN_SERIALIZABLE struct with no
 // member. Do nothing and return success.
-inline MaybeError StreamOut(Source* s) {
+inline MaybeError StreamOut([[maybe_unused]] Source* s) {
     return {};
 }
 

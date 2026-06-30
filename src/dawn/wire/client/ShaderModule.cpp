@@ -111,7 +111,7 @@ class ShaderModule::CompilationInfoEvent final : public TrackedEvent {
         return WireResult::Success;
     }
 
-    WireResult ReadyHook(FutureID futureId) {
+    WireResult ReadyHook([[maybe_unused]] FutureID futureId) {
         // We call this ReadyHook when we already have a cached compilation on the shader (usually
         // from a previous GetCompilationInfo call).
         DAWN_ASSERT(mShader->mCompilationInfo);
@@ -120,7 +120,8 @@ class ShaderModule::CompilationInfoEvent final : public TrackedEvent {
     }
 
   private:
-    void CompleteImpl(FutureID futureID, EventCompletionType completionType) override {
+    void CompleteImpl([[maybe_unused]] FutureID futureID,
+                      EventCompletionType completionType) override {
         WGPUCompilationInfo* compilationInfo = nullptr;
         if (completionType == EventCompletionType::Shutdown) {
             mStatus = WGPUCompilationInfoRequestStatus_CallbackCancelled;

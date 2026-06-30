@@ -97,7 +97,7 @@ MaybeError ValidateSamplerDescriptor(DeviceBase* device, const SamplerDescriptor
 
 SamplerBase::SamplerBase(DeviceBase* device,
                          const SamplerDescriptor* descriptor,
-                         ApiObjectBase::UntrackedByDeviceTag tag)
+                         [[maybe_unused]] ApiObjectBase::UntrackedByDeviceTag tag)
     : ApiObjectBase(device, descriptor->label),
       mAddressModeU(descriptor->addressModeU),
       mAddressModeV(descriptor->addressModeV),
@@ -126,7 +126,7 @@ SamplerBase::SamplerBase(DeviceBase* device, ObjectBase::ErrorTag tag, StringVie
 
 SamplerBase::~SamplerBase() = default;
 
-void SamplerBase::DestroyImpl(DestroyReason reason) {
+void SamplerBase::DestroyImpl([[maybe_unused]] DestroyReason reason) {
     Uncache();
 }
 

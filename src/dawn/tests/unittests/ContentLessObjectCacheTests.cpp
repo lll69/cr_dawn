@@ -237,7 +237,7 @@ TEST(ContentLessObjectCacheTest, FindDeletingLastRef) {
     CacheableT* objectPtr = object.Get();
 
     std::atomic_flag eqOnceFlag;
-    object->SetEqualFn([&](const CacheableT* x) {
+    object->SetEqualFn([&]([[maybe_unused]] const CacheableT* x) {
         if (!eqOnceFlag.test_and_set()) {
             semA.Release();
             semB.Acquire();
@@ -275,7 +275,7 @@ TEST(ContentLessObjectCacheTest, FindDeletingLastRefHashEquivalent) {
     EXPECT_TRUE(cache.Insert(object.Get()).second);
 
     std::atomic_flag eqOnceFlag;
-    object->SetEqualFn([&](const CacheableT* x) {
+    object->SetEqualFn([&]([[maybe_unused]] const CacheableT* x) {
         if (!eqOnceFlag.test_and_set()) {
             semA.Release();
             semB.Acquire();
@@ -351,7 +351,7 @@ TEST(ContentLessObjectCacheTest, InsertDeletingLastRef) {
     CacheableT* object1Ptr = object1.Get();
 
     std::atomic_flag eqOnceFlag;
-    object1->SetEqualFn([&](const CacheableT* x) {
+    object1->SetEqualFn([&]([[maybe_unused]] const CacheableT* x) {
         if (!eqOnceFlag.test_and_set()) {
             semA.Release();
             semB.Acquire();
@@ -391,7 +391,7 @@ TEST(ContentLessObjectCacheTest, InsertDeletingLastRefHashEquivalent) {
     EXPECT_TRUE(cache.Insert(object1.Get()).second);
 
     std::atomic_flag eqOnceFlag;
-    object1->SetEqualFn([&](const CacheableT* x) {
+    object1->SetEqualFn([&]([[maybe_unused]] const CacheableT* x) {
         if (!eqOnceFlag.test_and_set()) {
             semA.Release();
             semB.Acquire();

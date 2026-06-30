@@ -136,22 +136,22 @@ tint::Bindings GenerateBindingRemapping(const PipelineLayoutBase* layout,
                             break;
                     }
                 },
-                [&](const SamplerBindingInfo& bindingInfo) {
+                [&]([[maybe_unused]] const SamplerBindingInfo& bindingInfo) {
                     bindings.sampler.emplace(
                         srcBindingPoint,
                         BindingPointFor(group, bgl->AsBindingIndex(apiBindingIndex)));
                 },
-                [&](const StaticSamplerBindingInfo& bindingInfo) {
+                [&]([[maybe_unused]] const StaticSamplerBindingInfo& bindingInfo) {
                     bindings.sampler.emplace(
                         srcBindingPoint,
                         BindingPointFor(group, bgl->AsBindingIndex(apiBindingIndex)));
                 },
-                [&](const TextureBindingInfo& bindingInfo) {
+                [&]([[maybe_unused]] const TextureBindingInfo& bindingInfo) {
                     bindings.texture.emplace(
                         srcBindingPoint,
                         BindingPointFor(group, bgl->AsBindingIndex(apiBindingIndex)));
                 },
-                [&](const StorageTextureBindingInfo& bindingInfo) {
+                [&]([[maybe_unused]] const StorageTextureBindingInfo& bindingInfo) {
                     bindings.storage_texture.emplace(
                         srcBindingPoint,
                         BindingPointFor(group, bgl->AsBindingIndex(apiBindingIndex)));

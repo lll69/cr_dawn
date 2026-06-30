@@ -218,7 +218,7 @@ MaybeError PhysicalDeviceBase::ResetInternalDeviceForTestingImpl() {
 }
 
 void PhysicalDeviceBase::PopulateBackendFormatCapabilities(
-    wgpu::TextureFormat format,
-    UnpackedPtr<DawnFormatCapabilities>& capabilities) const {}
+    [[maybe_unused]] wgpu::TextureFormat format,
+    [[maybe_unused]] UnpackedPtr<DawnFormatCapabilities>& capabilities) const {}
 
 }  // namespace dawn::native

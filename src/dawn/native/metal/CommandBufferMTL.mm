@@ -865,7 +865,9 @@ class BindGroupTracker : public BindGroupTrackerBase<true> {
                     DAWN_UNREACHABLE();
                 },
                 [&](const TextureBindingInfo&) { HandleTextureBinding(); },
-                [&](const StorageTextureBindingInfo& info) { HandleTextureBinding(); },
+                [&]([[maybe_unused]] const StorageTextureBindingInfo& info) {
+                    HandleTextureBinding();
+                },
                 [&](const TexelBufferBindingInfo&) {
                     // Metal does not support texel buffers.
                     // TODO(crbug/382544164): Prototype texel buffer feature
@@ -964,7 +966,7 @@ class VertexBufferTracker {
         mDirtyVertexBuffers.set(slot);
     }
 
-    void OnSetPipeline(RenderPipeline* lastPipeline, RenderPipeline* pipeline) {
+    void OnSetPipeline([[maybe_unused]] RenderPipeline* lastPipeline, RenderPipeline* pipeline) {
         // When a new pipeline is bound we must set all the vertex buffers again because
         // they might have been offset by the pipeline layout, and they might be packed
         // differently from the previous pipeline.

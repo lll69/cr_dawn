@@ -82,7 +82,7 @@ struct CheckLimit<LimitClass::Maximum> {
 };
 
 template <typename T>
-bool IsLimitUndefined(T value) {
+bool IsLimitUndefined([[maybe_unused]] T value) {
     static_assert(sizeof(T) != sizeof(T), "IsLimitUndefined not implemented for this type");
     return false;
 }

@@ -148,7 +148,7 @@ TEST_F(WireSpecificCommandTests, UpdateMappedDataAfterDeviceDestroy_MapWriteOffs
 
     // Map the buffer
     buffer.MapAsync(wgpu::MapMode::Write, 4, 4, wgpu::CallbackMode::AllowProcessEvents,
-                    [](wgpu::MapAsyncStatus status, wgpu::StringView) {});
+                    []([[maybe_unused]] wgpu::MapAsyncStatus status, wgpu::StringView) {});
     EXPECT_CALL(api, OnBufferMapAsync(apiBuffer, WGPUMapMode_Write, 4, 4, _))
         .WillOnce(InvokeWithoutArgs([&] {
             api.CallBufferMapAsyncCallback(apiBuffer, WGPUMapAsyncStatus_Success,

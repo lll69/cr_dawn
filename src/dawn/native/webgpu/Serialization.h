@@ -95,7 +95,7 @@ void Serialize(CaptureContext& s, const T& v, const Ts&... vs) {
 
 // Helper to call Serialize on an empty parameter pack.
 // Do nothing.
-inline void Serialize(CaptureContext& context) {}
+inline void Serialize([[maybe_unused]] CaptureContext& context) {}
 
 template <typename Derived>
 class Serializable {

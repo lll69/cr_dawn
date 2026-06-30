@@ -49,7 +49,7 @@ namespace dawn::native::vulkan {
 
 // static
 ResultOrError<Ref<BindGroup>> BindGroup::Create(
-    Device* device,
+    [[maybe_unused]] Device* device,
     const UnpackedPtr<BindGroupDescriptor>& descriptor) {
     Ref<BindGroup> bindGroup;
     DAWN_TRY_ASSIGN(

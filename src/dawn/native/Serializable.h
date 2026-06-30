@@ -94,7 +94,7 @@ class UnsafeUnserializedValue {
     }
     // Enabling DAWN_SERIALIZABLE classes with UnsafeUnserializedOptional member to use default
     // equality operator. Equality comparison always returns true for the same type.
-    bool operator==(const UnsafeUnserializedValue<T>& other) const { return true; }
+    bool operator==([[maybe_unused]] const UnsafeUnserializedValue<T>& other) const { return true; }
 
   protected:
     T mValue;

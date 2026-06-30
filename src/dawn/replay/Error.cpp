@@ -35,9 +35,9 @@ namespace dawn::replay {
 
 std::unique_ptr<ErrorData> ErrorData::Create(InternalErrorType type,
                                              std::string message,
-                                             const char* file,
-                                             const char* function,
-                                             int line) {
+                                             [[maybe_unused]] const char* file,
+                                             [[maybe_unused]] const char* function,
+                                             [[maybe_unused]] int line) {
     std::unique_ptr<ErrorData> error = std::make_unique<ErrorData>(type, std::move(message));
 
     auto [var, present] = GetEnvironmentVar("DAWN_DEBUG_BREAK_ON_ERROR");
