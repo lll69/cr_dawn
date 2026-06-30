@@ -108,6 +108,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ef2b458d_6f802c3e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-06-30T21:59:21Z",
+      "side": 1,
+      "message": "Ah I see your other comment. Since there are a lot more of them, should we use `misc-unused-parameters` instead so we can take advantage of the autofix? Even though it does the other autofix style.",
+      "parentUuid": "b876ed45_7546db3b",
+      "revId": "a9b47e8c2986b24d80d351da1e3262f475019fa6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0afe6aef_499c85c2",
         "filename": "generator/templates/dawn_proc.cpp",
         "patchSetId": 1
