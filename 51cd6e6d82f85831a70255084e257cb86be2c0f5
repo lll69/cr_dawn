@@ -88,6 +88,24 @@
       "parentUuid": "1346ca63_205fbea1",
       "revId": "51cd6e6d82f85831a70255084e257cb86be2c0f5",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6bc4dd80_53915bd7",
+        "filename": "src/tint/lang/core/ir/analysis/minimum_binding_size.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1002266
+      },
+      "writtenOn": "2026-06-30T17:39:26Z",
+      "side": 1,
+      "message": "After internal discussions we decided to simplify the minimum binding size requirements. This analysis will no longer be necessary.",
+      "parentUuid": "d68f06ce_ee59498c",
+      "revId": "51cd6e6d82f85831a70255084e257cb86be2c0f5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
