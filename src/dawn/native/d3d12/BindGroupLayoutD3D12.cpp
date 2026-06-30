@@ -252,8 +252,8 @@ ResultOrError<Ref<BindGroup>> BindGroupLayout::AllocateBindGroup(
         auto* viewAllocator =
             device->GetViewStagingDescriptorAllocator(GetCbvUavSrvDescriptorCount());
         DAWN_ASSERT(viewAllocator != nullptr);
-        DAWN_TRY((*viewAllocator).Use([&](auto viewAllocator) -> MaybeError {
-            DAWN_TRY_ASSIGN(viewAllocation, viewAllocator->AllocateCPUDescriptors());
+        DAWN_TRY((*viewAllocator).Use([&](auto allocator) -> MaybeError {
+            DAWN_TRY_ASSIGN(viewAllocation, allocator->AllocateCPUDescriptors());
             return {};
         }));
     }

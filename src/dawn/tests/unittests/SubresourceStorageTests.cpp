@@ -309,9 +309,9 @@ void CallUpdateOnBoth(SubresourceStorage<T>* s,
                       F&& updateFunc) {
     RangeTracker tracker(*s);
 
-    s->Update(range, [&](const SubresourceRange& range, T* data) {
-        tracker.Track(range);
-        updateFunc(range, data);
+    s->Update(range, [&](const SubresourceRange& updateRange, T* data) {
+        tracker.Track(updateRange);
+        updateFunc(updateRange, data);
     });
     f->Update(range, updateFunc);
 
@@ -530,8 +530,8 @@ TEST(SubresourceStorageTest, MergeFullWithFullSingleAspect) {
 
     // Merge the whole resource in a single call.
     SubresourceStorage<bool> other(Aspect::Color, 4, 6, true);
-    CallMergeOnBoth(&s, &f, other, [](const SubresourceRange&, int* data, bool other) {
-        if (other) {
+    CallMergeOnBoth(&s, &f, other, [](const SubresourceRange&, int* data, bool otherData) {
+        if (otherData) {
             *data = 13;
         }
     });
@@ -546,8 +546,8 @@ TEST(SubresourceStorageTest, MergeFullWithFullMultiAspect) {
 
     // Merge the whole resource in a single call.
     SubresourceStorage<bool> other(Aspect::Depth | Aspect::Stencil, 6, 7, true);
-    CallMergeOnBoth(&s, &f, other, [](const SubresourceRange&, int* data, bool other) {
-        if (other) {
+    CallMergeOnBoth(&s, &f, other, [](const SubresourceRange&, int* data, bool otherData) {
+        if (otherData) {
             *data = 13;
         }
     });
@@ -579,7 +579,7 @@ TEST(SubresourceStorageTest, MergeFullInTwoBand) {
     // Merge the fully compressed resource.
     SubresourceStorage<int> other(Aspect::Depth | Aspect::Stencil, kLayers, kLevels, 17);
     CallMergeOnBoth(&s, &f, other,
-                    [](const SubresourceRange&, int* data, int other) { *data += other; });
+                    [](const SubresourceRange&, int* data, int otherData) { *data += otherData; });
 
     // The layers traversed by the mip band are still uncompressed.
     CheckLayerCompressed(s, Aspect::Depth, 1, false);
@@ -616,7 +616,7 @@ TEST(SubresourceStorageTest, MergeTwoBandInFull) {
 
     // Merge the fully compressed resource.
     CallMergeOnBoth(&s, &f, other,
-                    [](const SubresourceRange&, int* data, int other) { *data += other; });
+                    [](const SubresourceRange&, int* data, int otherData) { *data += otherData; });
 
     // The layers traversed by the mip band are still uncompressed.
     CheckLayerCompressed(s, Aspect::Depth, 1, false);
@@ -659,7 +659,7 @@ TEST(SubresourceStorageTest, MergeLayerBandInStipple) {
 
     // Merge the band in the stipple.
     CallMergeOnBoth(&s, &f, other,
-                    [](const SubresourceRange&, int* data, int other) { *data += other; });
+                    [](const SubresourceRange&, int* data, int otherData) { *data += otherData; });
 
     // None of the resulting layers are compressed.
     CheckLayerCompressed(s, Aspect::Color, 0, false);

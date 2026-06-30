@@ -66,14 +66,14 @@ class ExternalTextureOpaqueFD : public VulkanImageWrappingTestBackend::ExternalT
                             int fd,
                             VkDeviceMemory allocation,
                             VkImage handle,
-                            VkDeviceSize allocationSize,
-                            uint32_t memoryTypeIndex)
+                            VkDeviceSize allocSize,
+                            uint32_t memTypeIndex)
         : mDevice(device),
           mFd(fd),
           mAllocation(allocation),
           mHandle(handle),
-          allocationSize(allocationSize),
-          memoryTypeIndex(memoryTypeIndex) {}
+          allocationSize(allocSize),
+          memoryTypeIndex(memTypeIndex) {}
 
     ~ExternalTextureOpaqueFD() override {
         if (mFd != -1) {

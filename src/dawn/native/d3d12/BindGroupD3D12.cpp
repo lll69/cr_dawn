@@ -101,16 +101,15 @@ MaybeError BindGroup::InitializeImpl() {
                     return;
                 }
 
-                auto storageBufferNumElements = [](const BufferBinding& binding,
-                                                   bool isDynamic) -> uint64_t {
+                auto storageBufferNumElements = [isDynamic](const BufferBinding& b) -> uint64_t {
                     if (isDynamic) {
-                        // For dynamic storage buffers, we bind the buffer from binding.offset to
+                        // For dynamic storage buffers, we bind the buffer from b.offset to
                         // the end of the buffer. The dynamic offset is stored as a root constant
-                        // and applied in the shaders. The binding.size is also stored as a root
+                        // and applied in the shaders. The b.size is also stored as a root
                         // constant, and OOB access behaviour is managed via robustness.
-                        return (ToBackend(binding.buffer)->GetSize() - binding.offset) / 4;
+                        return (ToBackend(b.buffer)->GetSize() - b.offset) / 4;
                     } else {
-                        return binding.size / 4;
+                        return b.size / 4;
                     }
                 };
 
@@ -137,7 +136,7 @@ MaybeError BindGroup::InitializeImpl() {
                         // we need to divide by 4 to obtain the element size.
                         D3D12_UNORDERED_ACCESS_VIEW_DESC desc;
                         desc.Buffer.NumElements =
-                            static_cast<UINT>(storageBufferNumElements(binding, isDynamic));
+                            static_cast<UINT>(storageBufferNumElements(binding));
                         desc.Format = DXGI_FORMAT_R32_TYPELESS;
                         desc.ViewDimension = D3D12_UAV_DIMENSION_BUFFER;
                         desc.Buffer.FirstElement = binding.offset / 4;
@@ -163,7 +162,7 @@ MaybeError BindGroup::InitializeImpl() {
                         desc.Shader4ComponentMapping = D3D12_DEFAULT_SHADER_4_COMPONENT_MAPPING;
                         desc.Buffer.FirstElement = binding.offset / 4;
                         desc.Buffer.NumElements =
-                            static_cast<UINT>(storageBufferNumElements(binding, isDynamic));
+                            static_cast<UINT>(storageBufferNumElements(binding));
                         desc.Buffer.StructureByteStride = 0;
                         desc.Buffer.Flags = D3D12_BUFFER_SRV_FLAG_RAW;
                         d3d12Device->CreateShaderResourceView(

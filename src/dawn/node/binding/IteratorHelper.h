@@ -54,24 +54,23 @@ class IteratorHelper {
 };
 
 template <typename T>
-Napi::Object CreateIterator(const Napi::CallbackInfo& info, const T& collection) {
-    Napi::Env env = info.Env();
+Napi::Object CreateIterator(const Napi::CallbackInfo& cbInfo, const T& collection) {
+    Napi::Env env = cbInfo.Env();
     Napi::Object iterObj = Napi::Object::New(env);
 
-    auto* helper = new IteratorHelper<T>{collection, info.This().As<Napi::Object>()};
+    auto* helper = new IteratorHelper<T>{collection, cbInfo.This().As<Napi::Object>()};
     iterObj.AddFinalizer(std::remove_reference_t<decltype(*helper)>::Cleanup, helper);
 
     iterObj.Set("next", Napi::Function::New(
                             env,
                             [helper](const Napi::CallbackInfo& info) {
-                                Napi::Env env = info.Env();
-                                Napi::Object result = Napi::Object::New(env);
+                                Napi::Object result = Napi::Object::New(info.Env());
 
                                 if (helper->HaveMoreValues()) {
-                                    result.Set("value", helper->GetNextValue(env));
-                                    result.Set("done", Napi::Boolean::New(env, false));
+                                    result.Set("value", helper->GetNextValue(info.Env()));
+                                    result.Set("done", Napi::Boolean::New(info.Env(), false));
                                 } else {
-                                    result.Set("done", Napi::Boolean::New(env, true));
+                                    result.Set("done", Napi::Boolean::New(info.Env(), true));
                                 }
 
                                 return result;

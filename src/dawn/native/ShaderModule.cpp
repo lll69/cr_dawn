@@ -2159,8 +2159,7 @@ ShaderModuleBase::CompiledState& ShaderModuleBase::CompiledState::operator=(
     entryPointCounts = std::move(source.entryPointCounts);
 
     TintData sourceTintData;
-    source.tintData.Use(
-        [&sourceTintData](auto tintData) { sourceTintData = std::move(*tintData); });
+    source.tintData.Use([&sourceTintData](auto data) { sourceTintData = std::move(*data); });
     tintData.Use(
         [&sourceTintData](auto destTintData) { *destTintData = std::move(sourceTintData); });
 

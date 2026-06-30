@@ -204,17 +204,17 @@ MaybeError RenderPassWorkaroundsHelper::ApplyOnPostEncoding(
             cmd->colorAttachments[index].resolveTarget = temporaryResolveView;
         }
 
-        passEndOperations.emplace_back([encoder, temporaryResolveAttachments = std::move(
-                                                     temporaryResolveAttachments)]() -> MaybeError {
-            // Called once the render pass has been ended.
-            // Handle any copies needed for the AlwaysResolveIntoZeroLevelAndLayer
-            // workaround immediately after the render pass ends and before any additional
-            // commands are recorded.
-            for (auto& copyTarget : temporaryResolveAttachments) {
-                CopyTextureView(encoder, copyTarget.copySrc.Get(), copyTarget.copyDst.Get());
-            }
-            return {};
-        });
+        passEndOperations.emplace_back(
+            [encoder, resolveAttachments = std::move(temporaryResolveAttachments)]() -> MaybeError {
+                // Called once the render pass has been ended.
+                // Handle any copies needed for the AlwaysResolveIntoZeroLevelAndLayer
+                // workaround immediately after the render pass ends and before any additional
+                // commands are recorded.
+                for (auto& copyTarget : resolveAttachments) {
+                    CopyTextureView(encoder, copyTarget.copySrc.Get(), copyTarget.copyDst.Get());
+                }
+                return {};
+            });
     }
 
     mShouldApplyExpandResolveEmulation =
@@ -324,13 +324,13 @@ MaybeError RenderPassWorkaroundsHelper::ApplyOnPostEncoding(
             }
 
             passEndOperations.emplace_back([encoder,
-                                            temporaryResolveAttachments = std::move(
+                                            resolveAttachments = std::move(
                                                 temporaryResolveAttachments)]() -> MaybeError {
                 // Called once the render pass has been ended.
                 // Handles any separate resolve passes needed for the
                 // ResolveMultipleAttachmentInSeparatePasses workaround immediately after the
                 // render pass ends and before any additional commands are recorded.
-                for (auto& deferredResolve : temporaryResolveAttachments) {
+                for (auto& deferredResolve : resolveAttachments) {
                     ResolveWithRenderPass(encoder, deferredResolve.copySrc.Get(),
                                           deferredResolve.copyDst.Get(), deferredResolve.storeOp);
                 }
@@ -339,12 +339,12 @@ MaybeError RenderPassWorkaroundsHelper::ApplyOnPostEncoding(
         }
     }
 
-    *passEndCallbackOut = [passEndOperations = std::move(passEndOperations)]() -> MaybeError {
+    *passEndCallbackOut = [ops = std::move(passEndOperations)]() -> MaybeError {
         // Apply the operations in reverse order. Typically they can be:
         //   1.a) Full resolve pass.
         //   1.b) Partial resolve pass, and conditionally followed with a MSAA texture Discard pass.
         //   2) Copy from temp resolve to the actual resolve target.
-        for (auto opIte = passEndOperations.rbegin(); opIte != passEndOperations.rend(); ++opIte) {
+        for (auto opIte = ops.rbegin(); opIte != ops.rend(); ++opIte) {
             DAWN_TRY((*opIte)());
         }
         return {};

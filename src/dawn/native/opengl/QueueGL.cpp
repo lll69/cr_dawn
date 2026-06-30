@@ -98,10 +98,10 @@ MaybeError Queue::WriteBufferImpl(BufferBase* buffer,
     buffer->MarkUsedInPendingCommands();
     return ToBackend(GetDevice())
         ->EnqueueGL(data, size,
-                    [buffer = Ref<Buffer>(ToBackend(buffer)), bufferOffset](
-                        const OpenGLFunctions& gl, const void* data, size_t size) -> MaybeError {
-                        DAWN_GL_TRY(gl, BindBuffer(GL_ARRAY_BUFFER, buffer->GetHandle()));
-                        DAWN_GL_TRY(gl, BufferSubData(GL_ARRAY_BUFFER, bufferOffset, size, data));
+                    [b = Ref<Buffer>(ToBackend(buffer)), bufferOffset](
+                        const OpenGLFunctions& gl, const void* src, size_t srcSize) -> MaybeError {
+                        DAWN_GL_TRY(gl, BindBuffer(GL_ARRAY_BUFFER, b->GetHandle()));
+                        DAWN_GL_TRY(gl, BufferSubData(GL_ARRAY_BUFFER, bufferOffset, srcSize, src));
                         return {};
                     });
 }
@@ -175,12 +175,12 @@ MaybeError Queue::WriteTextureImpl(const TexelCopyTextureInfo& destination,
     return device->EnqueueGL(
         data, dataSize,
         [ensureInitialized, dest = Ref<Texture>(ToBackend(destination.texture)), range, textureCopy,
-         dataLayout = TexelCopyBufferLayout(dataLayout), writeSizePixel = Extent3D(writeSizePixel)](
-            const OpenGLFunctions& gl, const void* data, size_t dataSize) -> MaybeError {
+         layout = TexelCopyBufferLayout(dataLayout), writeSize = Extent3D(writeSizePixel)](
+            const OpenGLFunctions& gl, const void* src, size_t srcSize) -> MaybeError {
             if (ensureInitialized) {
                 DAWN_TRY(dest->EnsureSubresourceContentInitialized(gl, range));
             }
-            return DoTexSubImage(gl, textureCopy, data, dataLayout, writeSizePixel);
+            return DoTexSubImage(gl, textureCopy, src, layout, writeSize);
         });
 }
 

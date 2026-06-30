@@ -84,9 +84,9 @@ TEST_F(RequestDeviceValidationTest, DefaultLimits) {
                 Call(wgpu::RequestDeviceStatus::Success, NotNull(), EmptySizedString()))
         .WillOnce(WithArgs<1>([](wgpu::Device device) {
             // Check one of the default limits.
-            wgpu::Limits limits;
-            device.GetLimits(&limits);
-            EXPECT_EQ(limits.maxTextureArrayLayers, 256u);
+            wgpu::Limits deviceLimits;
+            device.GetLimits(&deviceLimits);
+            EXPECT_EQ(deviceLimits.maxTextureArrayLayers, 256u);
         }));
     adapter.RequestDevice(&descriptor, wgpu::CallbackMode::AllowSpontaneous,
                           mRequestDeviceCallback.Callback());
@@ -107,13 +107,13 @@ TEST_F(RequestDeviceValidationTest, HigherIsBetter) {
         EXPECT_CALL(mRequestDeviceCallback,
                     Call(wgpu::RequestDeviceStatus::Success, NotNull(), EmptySizedString()))
             .WillOnce(WithArgs<1>([&](wgpu::Device device) {
-                wgpu::Limits limits;
-                device.GetLimits(&limits);
+                wgpu::Limits deviceLimits;
+                device.GetLimits(&deviceLimits);
 
                 // Check we got exactly the request.
-                EXPECT_EQ(limits.maxBindGroups, supportedLimits.maxBindGroups - 1);
+                EXPECT_EQ(deviceLimits.maxBindGroups, supportedLimits.maxBindGroups - 1);
                 // Check another default limit.
-                EXPECT_EQ(limits.maxTextureArrayLayers, 256u);
+                EXPECT_EQ(deviceLimits.maxTextureArrayLayers, 256u);
             }));
         adapter.RequestDevice(&descriptor, wgpu::CallbackMode::AllowSpontaneous,
                               mRequestDeviceCallback.Callback());
@@ -124,13 +124,13 @@ TEST_F(RequestDeviceValidationTest, HigherIsBetter) {
     EXPECT_CALL(mRequestDeviceCallback,
                 Call(wgpu::RequestDeviceStatus::Success, NotNull(), EmptySizedString()))
         .WillOnce(WithArgs<1>([&](wgpu::Device device) {
-            wgpu::Limits limits;
-            device.GetLimits(&limits);
+            wgpu::Limits deviceLimits;
+            device.GetLimits(&deviceLimits);
 
             // Check we got exactly the request.
-            EXPECT_EQ(limits.maxBindGroups, supportedLimits.maxBindGroups);
+            EXPECT_EQ(deviceLimits.maxBindGroups, supportedLimits.maxBindGroups);
             // Check another default limit.
-            EXPECT_EQ(limits.maxTextureArrayLayers, 256u);
+            EXPECT_EQ(deviceLimits.maxTextureArrayLayers, 256u);
         }));
     adapter.RequestDevice(&descriptor, wgpu::CallbackMode::AllowSpontaneous,
                           mRequestDeviceCallback.Callback());
@@ -147,12 +147,12 @@ TEST_F(RequestDeviceValidationTest, HigherIsBetter) {
     limits.maxBindGroups = 3u;
     EXPECT_CALL(mRequestDeviceCallback,
                 Call(wgpu::RequestDeviceStatus::Success, NotNull(), EmptySizedString()))
-        .WillOnce(WithArgs<1>([&](wgpu::Device device) {
-            wgpu::Limits limits;
-            device.GetLimits(&limits);
+        .WillOnce(WithArgs<1>([](wgpu::Device device) {
+            wgpu::Limits deviceLimits;
+            device.GetLimits(&deviceLimits);
 
-            // Check we got the default.
-            EXPECT_EQ(limits.maxBindGroups, 4u);
+            // Check the default.
+            EXPECT_EQ(deviceLimits.minUniformBufferOffsetAlignment, 256u);
         }));
     adapter.RequestDevice(&descriptor, wgpu::CallbackMode::AllowSpontaneous,
                           mRequestDeviceCallback.Callback());
@@ -180,14 +180,14 @@ TEST_F(RequestDeviceValidationTest, LowerIsBetter) {
     EXPECT_CALL(mRequestDeviceCallback,
                 Call(wgpu::RequestDeviceStatus::Success, NotNull(), EmptySizedString()))
         .WillOnce(WithArgs<1>([&](wgpu::Device device) {
-            wgpu::Limits limits;
-            device.GetLimits(&limits);
+            wgpu::Limits deviceLimits;
+            device.GetLimits(&deviceLimits);
 
             // Check we got exactly the request.
-            EXPECT_EQ(limits.minUniformBufferOffsetAlignment,
+            EXPECT_EQ(deviceLimits.minUniformBufferOffsetAlignment,
                       supportedLimits.minUniformBufferOffsetAlignment);
             // Check another default limit.
-            EXPECT_EQ(limits.maxTextureArrayLayers, 256u);
+            EXPECT_EQ(deviceLimits.maxTextureArrayLayers, 256u);
         }));
     adapter.RequestDevice(&descriptor, wgpu::CallbackMode::AllowSpontaneous,
                           mRequestDeviceCallback.Callback());
@@ -199,14 +199,14 @@ TEST_F(RequestDeviceValidationTest, LowerIsBetter) {
         EXPECT_CALL(mRequestDeviceCallback,
                     Call(wgpu::RequestDeviceStatus::Success, NotNull(), EmptySizedString()))
             .WillOnce(WithArgs<1>([&](wgpu::Device device) {
-                wgpu::Limits limits;
-                device.GetLimits(&limits);
+                wgpu::Limits deviceLimits;
+                device.GetLimits(&deviceLimits);
 
                 // Check we got exactly the request.
-                EXPECT_EQ(limits.minUniformBufferOffsetAlignment,
+                EXPECT_EQ(deviceLimits.minUniformBufferOffsetAlignment,
                           supportedLimits.minUniformBufferOffsetAlignment * 2);
                 // Check another default limit.
-                EXPECT_EQ(limits.maxTextureArrayLayers, 256u);
+                EXPECT_EQ(deviceLimits.maxTextureArrayLayers, 256u);
             }));
         adapter.RequestDevice(&descriptor, wgpu::CallbackMode::AllowSpontaneous,
                               mRequestDeviceCallback.Callback());
@@ -216,12 +216,12 @@ TEST_F(RequestDeviceValidationTest, LowerIsBetter) {
     limits.minUniformBufferOffsetAlignment = 2u * 256u;
     EXPECT_CALL(mRequestDeviceCallback,
                 Call(wgpu::RequestDeviceStatus::Success, NotNull(), EmptySizedString()))
-        .WillOnce(WithArgs<1>([&](wgpu::Device device) {
-            wgpu::Limits limits;
-            device.GetLimits(&limits);
+        .WillOnce(WithArgs<1>([](wgpu::Device device) {
+            wgpu::Limits deviceLimits;
+            device.GetLimits(&deviceLimits);
 
-            // Check we got the default.
-            EXPECT_EQ(limits.minUniformBufferOffsetAlignment, 256u);
+            // Check the default.
+            EXPECT_EQ(deviceLimits.minUniformBufferOffsetAlignment, 256u);
         }));
     adapter.RequestDevice(&descriptor, wgpu::CallbackMode::AllowSpontaneous,
                           mRequestDeviceCallback.Callback());

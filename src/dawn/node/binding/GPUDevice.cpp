@@ -513,13 +513,13 @@ GPUDevice::createComputePipelineAsync(Napi::Env env,
         return {env, interop::kUnusedPromise};
     }
 
-    auto ctx = std::make_unique<AsyncContext<interop::Interface<interop::GPUComputePipeline>>>(
+    auto context = std::make_unique<AsyncContext<interop::Interface<interop::GPUComputePipeline>>>(
         env, PROMISE_INFO, async_);
-    auto promise = ctx->promise;
+    auto promise = context->promise;
 
     device_.CreateComputePipelineAsync(
         &desc, wgpu::CallbackMode::AllowProcessEvents,
-        [ctx = std::move(ctx), label = CopyLabel(desc.label)](
+        [ctx = std::move(context), label = CopyLabel(desc.label)](
             wgpu::CreatePipelineAsyncStatus status, wgpu::ComputePipeline pipeline,
             wgpu::StringView message) {
             switch (status) {
@@ -546,13 +546,13 @@ GPUDevice::createRenderPipelineAsync(Napi::Env env,
         return {env, interop::kUnusedPromise};
     }
 
-    auto ctx = std::make_unique<AsyncContext<interop::Interface<interop::GPURenderPipeline>>>(
+    auto context = std::make_unique<AsyncContext<interop::Interface<interop::GPURenderPipeline>>>(
         env, PROMISE_INFO, async_);
-    auto promise = ctx->promise;
+    auto promise = context->promise;
 
     device_.CreateRenderPipelineAsync(
         &desc, wgpu::CallbackMode::AllowProcessEvents,
-        [ctx = std::move(ctx), label = CopyLabel(desc.label)](
+        [ctx = std::move(context), label = CopyLabel(desc.label)](
             wgpu::CreatePipelineAsyncStatus status, wgpu::RenderPipeline pipeline,
             wgpu::StringView message) {
             switch (status) {
@@ -653,19 +653,20 @@ void GPUDevice::pushErrorScope(Napi::Env env, interop::GPUErrorFilter filter) {
 
 interop::Promise<std::optional<interop::Interface<interop::GPUError>>> GPUDevice::popErrorScope(
     Napi::Env env) {
-    auto ctx = std::make_unique<AsyncContext<std::optional<interop::Interface<interop::GPUError>>>>(
-        env, PROMISE_INFO, async_);
-    auto promise = ctx->promise;
+    auto context =
+        std::make_unique<AsyncContext<std::optional<interop::Interface<interop::GPUError>>>>(
+            env, PROMISE_INFO, async_);
+    auto promise = context->promise;
 
     device_.PopErrorScope(
         wgpu::CallbackMode::AllowProcessEvents,
-        [ctx = std::move(ctx)](wgpu::PopErrorScopeStatus status, wgpu::ErrorType type,
-                               wgpu::StringView message) {
-            auto env = ctx->env;
+        [ctx = std::move(context)](wgpu::PopErrorScopeStatus status, wgpu::ErrorType type,
+                                   wgpu::StringView message) {
+            auto callbackEnv = ctx->env;
             switch (status) {
                 case wgpu::PopErrorScopeStatus::Error:
                     // PopErrorScope itself failed, e.g. the error scope stack was empty.
-                    ctx->promise.Reject(Errors::OperationError(env, std::string(message)));
+                    ctx->promise.Reject(Errors::OperationError(callbackEnv, std::string(message)));
                     return;
                 case wgpu::PopErrorScopeStatus::CallbackCancelled:
                     // The instance has been dropped. Shouldn't happen except maybe during shutdown.
@@ -675,7 +676,7 @@ interop::Promise<std::optional<interop::Interface<interop::GPUError>>> GPUDevice
                     break;
             }
 
-            ctx->promise.Resolve(createErrorFromWGPUError(env, type, message));
+            ctx->promise.Resolve(createErrorFromWGPUError(callbackEnv, type, message));
         });
 
     return promise;
