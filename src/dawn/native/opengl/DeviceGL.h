@@ -116,23 +116,23 @@ class Device final : public DeviceBase {
     // we capture a ref to the "self" object and the GetData() function, call self->GetData() from
     // the outer lambda, and pass the data values to the work function.
     template <typename T, typename Fn, typename Data>
-    MaybeError EnqueueDestroyGL(T* self,
+    MaybeError EnqueueDestroyGL(T* target,
                                 Data (T::*GetData)() const,
                                 DestroyReason reason,
                                 Fn work) {
         if (reason == DestroyReason::CppDestructor) {
-            // “self” is being destroyed; capture data since we cannot access "self" after this
+            // “target” is being destroyed; capture data since we cannot access "target" after this
             // call.
             return EnqueueGL(
-                [data = (self->*GetData)(), work](const OpenGLFunctions& gl) -> MaybeError {
+                [data = (target->*GetData)(), work](const OpenGLFunctions& gl) -> MaybeError {
                     return work(gl, data);
                 });
         } else {
-            // “self” is not being destroyed; capture a reference to “self” to ensure that the data
-            // passed to "work" contains all the modifications that may be done by other work
+            // “target” is not being destroyed; capture a reference to “target” to ensure that the
+            // data passed to "work" contains all the modifications that may be done by other work
             // enqueued prior.
             return EnqueueGL(
-                [self = Ref<T>(self), work, GetData](const OpenGLFunctions& gl) -> MaybeError {
+                [self = Ref<T>(target), work, GetData](const OpenGLFunctions& gl) -> MaybeError {
                     return work(gl, (self.Get()->*GetData)());
                 });
         }
@@ -147,16 +147,16 @@ class Device final : public DeviceBase {
     // the array is made and captured with the lambda. Otherwise, the call is executed immediately
     // without copying the array.
     template <typename Fn>
-    MaybeError EnqueueGL(const void* data, size_t size, Fn work) {
+    MaybeError EnqueueGL(const void* dataPtr, size_t size, Fn work) {
         if (!IsToggleEnabled(Toggle::GLDefer)) {
             return ExecuteGL(ExecutionQueueBase::SubmitMode::Normal,
-                             [data, size, work](const OpenGLFunctions& gl) -> MaybeError {
-                                 return work(gl, data, size);
+                             [dataPtr, size, work](const OpenGLFunctions& gl) -> MaybeError {
+                                 return work(gl, dataPtr, size);
                              });
         }
 
         // Call is deferred; must copy data.
-        auto* d = static_cast<const char*>(data);
+        auto* d = static_cast<const char*>(dataPtr);
         return EnqueueGL([data = std::vector<char>(d, DAWN_UNSAFE_TODO(d + size)),
                           work](const OpenGLFunctions& gl) -> MaybeError {
             return work(gl, data.data(), data.size());

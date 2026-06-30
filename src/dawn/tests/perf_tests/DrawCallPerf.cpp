@@ -146,8 +146,8 @@ DrawCallParam MakeParam(Ts... args) {
 }
 
 struct DrawCallParamForTest : AdapterTestParam {
-    DrawCallParamForTest(const AdapterTestParam& backendParam, DrawCallParam param)
-        : AdapterTestParam(backendParam), param(param) {}
+    DrawCallParamForTest(const AdapterTestParam& backendParam, DrawCallParam paramIn)
+        : AdapterTestParam(backendParam), param(paramIn) {}
     DrawCallParam param;
 };
 

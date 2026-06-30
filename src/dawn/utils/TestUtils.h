@@ -39,7 +39,7 @@ namespace dawn::utils {
 
 struct RGBA8 {
     constexpr RGBA8() : RGBA8(0, 0, 0, 0) {}
-    constexpr RGBA8(uint8_t r, uint8_t g, uint8_t b, uint8_t a) : r(r), g(g), b(b), a(a) {}
+    constexpr RGBA8(uint8_t r_, uint8_t g_, uint8_t b_, uint8_t a_) : r(r_), g(g_), b(b_), a(a_) {}
     bool operator==(const RGBA8& other) const = default;
     bool operator<=(const RGBA8& other) const;
     bool operator>=(const RGBA8& other) const;

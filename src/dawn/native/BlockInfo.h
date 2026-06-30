@@ -54,10 +54,10 @@ struct TexelOrigin3D {
 
     // Construct from input values
     // NOLINTNEXTLINE: allow implicit constructor
-    constexpr TexelOrigin3D(TexelCount x = TexelCount{0u},
-                            TexelCount y = TexelCount{0u},
-                            TexelCount z = TexelCount{0u})
-        : x(x), y(y), z(z) {}
+    constexpr TexelOrigin3D(TexelCount x_ = TexelCount{0u},
+                            TexelCount y_ = TexelCount{0u},
+                            TexelCount z_ = TexelCount{0u})
+        : x(x_), y(y_), z(z_) {}
 
     // Implicitly convert from Origin3D as Origin3D is always in texel space
     // NOLINTNEXTLINE: allow implicit constructor
@@ -81,10 +81,10 @@ struct BlockOrigin3D {
 
     // Construct from input values
     // NOLINTNEXTLINE: allow implicit constructor
-    constexpr BlockOrigin3D(BlockCount x = BlockCount{0u},
-                            BlockCount y = BlockCount{0u},
-                            BlockCount z = BlockCount{0u})
-        : x(x), y(y), z(z) {}
+    constexpr BlockOrigin3D(BlockCount x_ = BlockCount{0u},
+                            BlockCount y_ = BlockCount{0u},
+                            BlockCount z_ = BlockCount{0u})
+        : x(x_), y(y_), z(z_) {}
 
     // Comparison operator
     constexpr bool operator==(const BlockOrigin3D&) const = default;
@@ -101,10 +101,10 @@ struct TexelExtent3D {
 
     // Construct from input values
     // NOLINTNEXTLINE: allow implicit constructor
-    constexpr TexelExtent3D(TexelCount width,
-                            TexelCount height = TexelCount{1u},
-                            TexelCount depthOrArrayLayers = TexelCount{1u})
-        : width(width), height(height), depthOrArrayLayers(depthOrArrayLayers) {}
+    constexpr TexelExtent3D(TexelCount width_,
+                            TexelCount height_ = TexelCount{1u},
+                            TexelCount depthOrArrayLayers_ = TexelCount{1u})
+        : width(width_), height(height_), depthOrArrayLayers(depthOrArrayLayers_) {}
 
     // Implicitly convert from Extent3D as Extent3D is always in texel space
     // NOLINTNEXTLINE: allow implicit constructor
@@ -139,10 +139,10 @@ struct BlockExtent3D {
 
     // Construct from input values
     // NOLINTNEXTLINE: allow implicit constructor
-    constexpr BlockExtent3D(BlockCount width,
-                            BlockCount height = BlockCount{1u},
-                            BlockCount depthOrArrayLayers = BlockCount{1u})
-        : width(width), height(height), depthOrArrayLayers(depthOrArrayLayers) {}
+    constexpr BlockExtent3D(BlockCount width_,
+                            BlockCount height_ = BlockCount{1u},
+                            BlockCount depthOrArrayLayers_ = BlockCount{1u})
+        : width(width_), height(height_), depthOrArrayLayers(depthOrArrayLayers_) {}
 
     // Comparison operator
     constexpr bool operator==(const BlockExtent3D&) const = default;
@@ -166,8 +166,8 @@ struct TypedTexelBlockInfo {
 
     // Construct from input values
     // NOLINTNEXTLINE: allow implicit constructor
-    constexpr TypedTexelBlockInfo(uint32_t byteSize, TexelCount width, TexelCount height)
-        : byteSize(byteSize), width(width), height(height) {}
+    constexpr TypedTexelBlockInfo(uint32_t byteSize_, TexelCount width_, TexelCount height_)
+        : byteSize(byteSize_), width(width_), height(height_) {}
 
     // Convert from TexelBlockInfo
     // NOLINTNEXTLINE: allow implicit constructor

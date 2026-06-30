@@ -189,6 +189,9 @@ config("dawn_warnings") {
       # but currently, suppressing just for specific targets is not working,
       # probably due to some flag ordering issue.
       "-Wno-c2y-extensions",
+
+      # TODO(crbug.com/529895490): We might want to enable this.
+      "-Wno-thread-safety",
     ]
 
     # Treat third_party and gen headers as system headers to suppress warnings.

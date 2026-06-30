@@ -71,7 +71,7 @@ class alignas(WGSLVectorAlignment<Scalar>(Size)) Vector {
 
     // Constructors to initialize from Scalars, either together as an array or as separate arguments
     // depending on the vector size.
-    constexpr explicit Vector(const std::array<Scalar, Size>& data) : data(data) {}
+    constexpr explicit Vector(const std::array<Scalar, Size>& data_) : data(data_) {}
     constexpr Vector(const Scalar& s1, const Scalar& s2)
         requires(Size == 2)
         : data{s1, s2} {}
@@ -197,7 +197,7 @@ class Matrix {
 
     // Constructors to initialize from Columns, either together as an array or as separate arguments
     // depending on the matrix size.
-    constexpr explicit Matrix(const std::array<Column, Cols>& data) : data(data) {}
+    constexpr explicit Matrix(const std::array<Column, Cols>& data_) : data(data_) {}
     constexpr Matrix(const Column& c1, const Column& c2)
         requires(Cols == 2)
         : data{c1, c2} {}
@@ -267,12 +267,12 @@ class Matrix {
     }
 
     // Returns a translation matrix when working in a homogeneous space.
-    constexpr static Self ScaleHomogeneous(Vector<Rows - 1, Scalar> factorsIn)
+    constexpr static Self ScaleHomogeneous(Vector<Rows - 1, Scalar> factors_)
         requires(Cols == Rows)
     {
         Column factors;
         for (size_t row = 0; row < Rows - 1; row++) {
-            factors[row] = factorsIn[row];
+            factors[row] = factors_[row];
         }
         factors[Rows - 1] = Scalar(1);
         return Scale(factors);

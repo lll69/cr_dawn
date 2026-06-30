@@ -31,9 +31,9 @@
 
 namespace dawn::wire::server {
 
-CallbackUserdata::CallbackUserdata(const std::weak_ptr<Server>& server,
-                                   std::shared_ptr<const DawnProcTable>& procs)
-    : server(server), procs(procs) {}
+CallbackUserdata::CallbackUserdata(const std::weak_ptr<Server>& server_,
+                                   std::shared_ptr<const DawnProcTable>& procs_)
+    : server(server_), procs(procs_) {}
 
 // static
 std::shared_ptr<Server> Server::Create(const DawnProcTable& procs,

@@ -240,7 +240,7 @@ TEST_P(MultithreadTests, Buffers_MapInParallel) {
 
     constexpr uint32_t kSize = static_cast<uint32_t>(kDataSize * sizeof(uint32_t));
 
-    utils::RunInParallel(10, [this, &myData = std::as_const(myData)](uint32_t) {
+    utils::RunInParallel(10, [this, &myDataRef = std::as_const(myData)](uint32_t) {
         // Create buffer and request mapping.
         wgpu::Buffer buffer =
             CreateBuffer(kSize, wgpu::BufferUsage::MapWrite | wgpu::BufferUsage::CopySrc);
@@ -256,11 +256,11 @@ TEST_P(MultithreadTests, Buffers_MapInParallel) {
             wgpu::WaitStatus::Success);
 
         // Buffer is mapped, write into it and unmap .
-        memcpy(buffer.GetMappedRange(0, kSize), myData.data(), kSize);
+        memcpy(buffer.GetMappedRange(0, kSize), myDataRef.data(), kSize);
         buffer.Unmap();
 
         // Check the content of the buffer.
-        EXPECT_BUFFER_U32_RANGE_EQ(myData.data(), buffer, 0, kDataSize);
+        EXPECT_BUFFER_U32_RANGE_EQ(myDataRef.data(), buffer, 0, kDataSize);
     });
 }
 
@@ -274,7 +274,7 @@ TEST_P(MultithreadTests, MapUnmapDestroyInParallel) {
 
     constexpr uint32_t kSize = static_cast<uint32_t>(kDataSize * sizeof(uint32_t));
 
-    utils::RunInParallel(10, [this, &myData = std::as_const(myData)](uint32_t) {
+    utils::RunInParallel(10, [this, &myDataRef = std::as_const(myData)](uint32_t) {
         // Create buffer and request mapping
         wgpu::Buffer buffer =
             CreateBuffer(kSize, wgpu::BufferUsage::MapWrite | wgpu::BufferUsage::CopySrc);
@@ -290,7 +290,7 @@ TEST_P(MultithreadTests, MapUnmapDestroyInParallel) {
             wgpu::WaitStatus::Success);
 
         // Buffer is mapped, write into it
-        memcpy(buffer.GetMappedRange(0, kSize), myData.data(), kSize);
+        memcpy(buffer.GetMappedRange(0, kSize), myDataRef.data(), kSize);
 
         // Unmap the buffer
         buffer.Unmap();
@@ -311,7 +311,7 @@ TEST_P(MultithreadTests, MapUnmapMultipleCyclesInParallel) {
     constexpr uint32_t kSize = static_cast<uint32_t>(kDataSize * sizeof(uint32_t));
     constexpr uint32_t kHalfSize = kSize / 2;
 
-    utils::RunInParallel(10, [this, &myData = std::as_const(myData)](uint32_t) {
+    utils::RunInParallel(10, [this, &myDataRef = std::as_const(myData)](uint32_t) {
         // Create buffer
         wgpu::Buffer buffer =
             CreateBuffer(kSize, wgpu::BufferUsage::MapWrite | wgpu::BufferUsage::CopySrc);
@@ -326,7 +326,7 @@ TEST_P(MultithreadTests, MapUnmapMultipleCyclesInParallel) {
                              UINT64_MAX),
             wgpu::WaitStatus::Success);
 
-        memcpy(buffer.GetMappedRange(0, kHalfSize), myData.data(), kHalfSize);
+        memcpy(buffer.GetMappedRange(0, kHalfSize), myDataRef.data(), kHalfSize);
         buffer.Unmap();
 
         // Second map: write second half
@@ -340,11 +340,11 @@ TEST_P(MultithreadTests, MapUnmapMultipleCyclesInParallel) {
             wgpu::WaitStatus::Success);
 
         memcpy(static_cast<uint8_t*>(buffer.GetMappedRange(0, kSize)) + kHalfSize,
-               reinterpret_cast<const uint8_t*>(myData.data()) + kHalfSize, kHalfSize);
+               reinterpret_cast<const uint8_t*>(myDataRef.data()) + kHalfSize, kHalfSize);
         buffer.Unmap();
 
         // Check the content of the buffer
-        EXPECT_BUFFER_U32_RANGE_EQ(myData.data(), buffer, 0, kDataSize);
+        EXPECT_BUFFER_U32_RANGE_EQ(myDataRef.data(), buffer, 0, kDataSize);
     });
 }
 
@@ -360,7 +360,7 @@ TEST_P(MultithreadTests, MapAtCreationInParallel) {
 
     constexpr uint32_t kSize = static_cast<uint32_t>(kDataSize * sizeof(uint32_t));
 
-    utils::RunInParallel(10, [this, &myData = std::as_const(myData)](uint32_t index) {
+    utils::RunInParallel(10, [this, &myDataRef = std::as_const(myData)](uint32_t index) {
         wgpu::BufferDescriptor descriptor;
         descriptor.size = kSize;
         descriptor.mappedAtCreation = true;
@@ -377,11 +377,11 @@ TEST_P(MultithreadTests, MapAtCreationInParallel) {
         wgpu::Buffer buffer = device.CreateBuffer(&descriptor);
 
         // Buffer is mapped at creation, write into it and unmap
-        memcpy(buffer.GetMappedRange(0, kSize), myData.data(), kSize);
+        memcpy(buffer.GetMappedRange(0, kSize), myDataRef.data(), kSize);
         buffer.Unmap();
 
         // Check the content of the buffer
-        EXPECT_BUFFER_U32_RANGE_EQ(myData.data(), buffer, 0, kDataSize);
+        EXPECT_BUFFER_U32_RANGE_EQ(myDataRef.data(), buffer, 0, kDataSize);
     });
 }
 
@@ -651,9 +651,9 @@ TEST_P(MultithreadTests, T2BThenMapInParallel) {
                        textureData.size() * sizeof(utils::RGBA8), &dataLayout, &writeSize);
 
     for (int i = 0; i < 50; ++i) {
-        utils::RunInParallel(20, [this, texture, &textureData = std::as_const(textureData),
-                                  &textureCopyView = std::as_const(textureCopyView),
-                                  &writeSize = std::as_const(writeSize)](uint32_t) {
+        utils::RunInParallel(20, [this, texture, &textureDataRef = std::as_const(textureData),
+                                  &textureCopyViewRef = std::as_const(textureCopyView),
+                                  &writeSizeRef = std::as_const(writeSize)](uint32_t) {
             // Create a buffer for copying texture data to
             wgpu::Buffer buffer =
                 CreateBuffer(kBufferSize, wgpu::BufferUsage::MapRead | wgpu::BufferUsage::CopyDst);
@@ -662,7 +662,7 @@ TEST_P(MultithreadTests, T2BThenMapInParallel) {
             wgpu::CommandEncoder encoder = device.CreateCommandEncoder();
             wgpu::TexelCopyBufferInfo bufferCopyView =
                 utils::CreateTexelCopyBufferInfo(buffer, 0, kTextureSize * kBytesPerPixel);
-            encoder.CopyTextureToBuffer(&textureCopyView, &bufferCopyView, &writeSize);
+            encoder.CopyTextureToBuffer(&textureCopyViewRef, &bufferCopyView, &writeSizeRef);
             wgpu::CommandBuffer commands = encoder.Finish();
             queue.Submit(1, &commands);
 
@@ -680,7 +680,7 @@ TEST_P(MultithreadTests, T2BThenMapInParallel) {
             const uint32_t* mappedData =
                 static_cast<const uint32_t*>(buffer.GetConstMappedRange(0, kBufferSize));
             ASSERT_NE(mappedData, nullptr);
-            EXPECT_EQ(0, memcmp(mappedData, textureData.data(), kBufferSize));
+            ASSERT_EQ(0, memcmp(mappedData, textureDataRef.data(), kBufferSize));
             buffer.Unmap();
         });
     }

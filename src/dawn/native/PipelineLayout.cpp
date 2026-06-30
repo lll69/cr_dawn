@@ -148,14 +148,14 @@ ResultOrError<UnpackedPtr<PipelineLayoutDescriptor>> ValidatePipelineLayoutDescr
     return unpacked;
 }
 
-StageAndDescriptor::StageAndDescriptor(SingleShaderStage shaderStage,
-                                       ShaderModuleBase* module,
-                                       StringView entryPoint,
-                                       Span<const ConstantEntry> constants)
-    : shaderStage(shaderStage),
-      module(module),
-      entryPoint(module->ReifyEntryPointName(entryPoint, shaderStage).name),
-      constants(constants) {}
+StageAndDescriptor::StageAndDescriptor(SingleShaderStage shaderStage_,
+                                       ShaderModuleBase* module_,
+                                       StringView entryPoint_,
+                                       Span<const ConstantEntry> constants_)
+    : shaderStage(shaderStage_),
+      module(module_),
+      entryPoint(module_->ReifyEntryPointName(entryPoint_, shaderStage_).name),
+      constants(constants_) {}
 
 // PipelineLayoutBase
 

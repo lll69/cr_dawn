@@ -155,12 +155,12 @@ class IndirectDrawMetadata : public NonCopyable {
         const bool duplicateBaseVertexInstance;
         const DrawType drawType;
 
-        IndexedIndirectConfig(uintptr_t inputIndirectBufferPtr,
-                              bool duplicateBaseVertexInstance,
-                              DrawType drawType)
-            : inputIndirectBufferPtr(inputIndirectBufferPtr),
-              duplicateBaseVertexInstance(duplicateBaseVertexInstance),
-              drawType(drawType) {}
+        IndexedIndirectConfig(uintptr_t inputIndirectBufferPtr_,
+                              bool duplicateBaseVertexInstance_,
+                              DrawType drawType_)
+            : inputIndirectBufferPtr(inputIndirectBufferPtr_),
+              duplicateBaseVertexInstance(duplicateBaseVertexInstance_),
+              drawType(drawType_) {}
 
         bool operator<(const IndexedIndirectConfig& other) const;
         bool operator==(const IndexedIndirectConfig& other) const = default;

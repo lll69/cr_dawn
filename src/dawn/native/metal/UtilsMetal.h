@@ -95,16 +95,16 @@ struct TextureBufferCopySplit {
     static constexpr uint32_t kNumCommonTextureBufferCopyRegions = 3;
 
     struct CopyInfo {
-        CopyInfo(NSUInteger bufferOffset,
-                 NSUInteger bytesPerRow,
-                 NSUInteger bytesPerImage,
-                 TexelOrigin3D textureOrigin,
-                 TexelExtent3D copyExtent)
-            : bufferOffset(bufferOffset),
-              bytesPerRow(bytesPerRow),
-              bytesPerImage(bytesPerImage),
-              textureOrigin(textureOrigin),
-              copyExtent(copyExtent) {}
+        CopyInfo(NSUInteger bufferOffset_,
+                 NSUInteger bytesPerRow_,
+                 NSUInteger bytesPerImage_,
+                 TexelOrigin3D textureOrigin_,
+                 TexelExtent3D copyExtent_)
+            : bufferOffset(bufferOffset_),
+              bytesPerRow(bytesPerRow_),
+              bytesPerImage(bytesPerImage_),
+              textureOrigin(textureOrigin_),
+              copyExtent(copyExtent_) {}
 
         NSUInteger bufferOffset;
         NSUInteger bytesPerRow;

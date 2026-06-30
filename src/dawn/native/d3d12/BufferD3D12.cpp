@@ -558,11 +558,8 @@ void Buffer::DestroyImpl(DestroyReason reason) {
 
     if (mHostMappedDisposeCallback) {
         struct DisposeTask : TrackTaskCallback {
-            DisposeTask(std::unique_ptr<Heap> heap, wgpu::Callback callback, void* userdata)
-                : TrackTaskCallback(nullptr),
-                  heap(std::move(heap)),
-                  callback(callback),
-                  userdata(userdata) {}
+            DisposeTask(std::unique_ptr<Heap> h, wgpu::Callback cb, void* ud)
+                : TrackTaskCallback(nullptr), heap(std::move(h)), callback(cb), userdata(ud) {}
             ~DisposeTask() override = default;
 
             void FinishImpl() override {

@@ -277,8 +277,8 @@ TEST_F(WireArgumentTests, ObjectsAsPointerArgument) {
     queue.Submit(2, cmdBufs);
 
     DAWN_UNSAFE_TODO(EXPECT_CALL(
-        api, QueueSubmit(apiQueue, 2, MatchesLambda([=](const WGPUCommandBuffer* cmdBufs) -> bool {
-                             return cmdBufs[0] == apiCmdBufs[0] && cmdBufs[1] == apiCmdBufs[1];
+        api, QueueSubmit(apiQueue, 2, MatchesLambda([=](const WGPUCommandBuffer* bufs) -> bool {
+                             return bufs[0] == apiCmdBufs[0] && bufs[1] == apiCmdBufs[1];
                          }))));
     EXPECT_CALL(api, OnQueueOnSubmittedWorkDone(apiQueue, _));
 

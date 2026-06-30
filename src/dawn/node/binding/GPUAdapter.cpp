@@ -144,9 +144,9 @@ interop::Promise<interop::Interface<interop::GPUDevice>> GPUAdapter::requestDevi
         return {env, interop::kUnusedPromise};
     }
 
-    auto ctx = std::make_unique<AsyncContext<interop::Interface<interop::GPUDevice>>>(
+    auto context = std::make_unique<AsyncContext<interop::Interface<interop::GPUDevice>>>(
         env, PROMISE_INFO, async_);
-    auto promise = ctx->promise;
+    auto promise = context->promise;
 
     dawn::utils::ComboLimits limits;
 #define COPY_LIMIT(LIMIT)                                                                        \
@@ -180,7 +180,7 @@ interop::Promise<interop::Interface<interop::GPUDevice>> GPUAdapter::requestDevi
     for (auto& f : requiredFeatures) {
         if (!adapter_.HasFeature(f)) {
             promise.Reject(Napi::TypeError::New(
-                ctx->env, "Unsupported feature: " + std::to_string(static_cast<uint32_t>(f))));
+                context->env, "Unsupported feature: " + std::to_string(static_cast<uint32_t>(f))));
             return promise;
         }
     }
@@ -191,13 +191,13 @@ interop::Promise<interop::Interface<interop::GPUDevice>> GPUAdapter::requestDevi
 
     // Set the device callbacks.
     using DeviceLostContext = AsyncContext<interop::Interface<interop::GPUDeviceLostInfo>>;
-    auto device_lost_ctx = new DeviceLostContext(env, PROMISE_INFO, async_);
-    auto device_lost_promise = device_lost_ctx->promise;
+    auto deviceLostContext = new DeviceLostContext(env, PROMISE_INFO, async_);
+    auto device_lost_promise = deviceLostContext->promise;
     desc.SetDeviceLostCallback(
         wgpu::CallbackMode::AllowSpontaneous,
         [](const wgpu::Device&, wgpu::DeviceLostReason reason, wgpu::StringView message,
-           DeviceLostContext* device_lost_ctx) {
-            std::unique_ptr<DeviceLostContext> ctx(device_lost_ctx);
+           DeviceLostContext* dlContext) {
+            std::unique_ptr<DeviceLostContext> dlCtx(dlContext);
             auto r = interop::GPUDeviceLostReason::kDestroyed;
             switch (reason) {
                 case wgpu::DeviceLostReason::Destroyed:
@@ -209,12 +209,12 @@ interop::Promise<interop::Interface<interop::GPUDevice>> GPUAdapter::requestDevi
                     r = interop::GPUDeviceLostReason::kUnknown;
                     break;
             }
-            if (ctx->promise.GetState() == interop::PromiseState::Pending) {
-                ctx->promise.Resolve(interop::GPUDeviceLostInfo::Create<GPUDeviceLostInfo>(
-                    ctx->env, r, std::string(message)));
+            if (dlCtx->promise.GetState() == interop::PromiseState::Pending) {
+                dlCtx->promise.Resolve(interop::GPUDeviceLostInfo::Create<GPUDeviceLostInfo>(
+                    dlCtx->env, r, std::string(message)));
             }
         },
-        device_lost_ctx);
+        deviceLostContext);
     desc.SetUncapturedErrorCallback(GPUDevice::handleUncapturedErrorCallback);
 
     // Propagate enabled/disabled dawn features
@@ -225,7 +225,7 @@ interop::Promise<interop::Interface<interop::GPUDevice>> GPUAdapter::requestDevi
     std::unique_ptr<GPUDevice> gpu_device;
     adapter_.RequestDevice(
         &desc, wgpu::CallbackMode::AllowSpontaneous,
-        [ctx = std::move(ctx), desc, device_lost_promise, this, &gpu_device](
+        [ctx = std::move(context), desc, device_lost_promise, this, &gpu_device](
             wgpu::RequestDeviceStatus status, wgpu::Device wgpu_device, wgpu::StringView message) {
             switch (status) {
                 case wgpu::RequestDeviceStatus::Success:

@@ -46,9 +46,9 @@
         this->length = s.length;
     }
 
-    inline constexpr {{CppType}}(const char* data, size_t length) {
-        this->data = data;
-        this->length = length;
+    inline constexpr {{CppType}}(const char* data_, size_t length_) {
+        this->data = data_;
+        this->length = length_;
     }
 
     // NOLINTNEXTLINE(runtime/explicit) allow implicit construction

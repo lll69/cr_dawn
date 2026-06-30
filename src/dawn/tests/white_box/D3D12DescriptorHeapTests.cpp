@@ -596,13 +596,14 @@ TEST_P(D3D12DescriptorHeapTests, SwitchOverSamplerHeap) {
                                                   }));
         pass.Draw(3);
 
-        wgpu::RenderPipeline pipeline1Sampler =
+        wgpu::RenderPipeline pipeline1SamplerInner =
             device.CreateRenderPipeline(&renderPipelineDescriptor);
-        pass.SetPipeline(pipeline1Sampler);
-        pass.SetBindGroup(0, utils::MakeBindGroup(device, pipeline1Sampler.GetBindGroupLayout(0),
-                                                  {
-                                                      {0, sampler},
-                                                  }));
+        pass.SetPipeline(pipeline1SamplerInner);
+        pass.SetBindGroup(0,
+                          utils::MakeBindGroup(device, pipeline1SamplerInner.GetBindGroupLayout(0),
+                                               {
+                                                   {0, sampler},
+                                               }));
         pass.Draw(3);
 
         pass.End();

@@ -114,14 +114,14 @@ GPUShaderModule::getCompilationInfo(Napi::Env env) {
         }
     };
 
-    auto ctx = std::make_unique<AsyncContext<interop::Interface<interop::GPUCompilationInfo>>>(
+    auto context = std::make_unique<AsyncContext<interop::Interface<interop::GPUCompilationInfo>>>(
         env, PROMISE_INFO, async_);
-    auto promise = ctx->promise;
+    auto promise = context->promise;
 
     shader_.GetCompilationInfo(
         wgpu::CallbackMode::AllowProcessEvents,
-        [ctx = std::move(ctx)](wgpu::CompilationInfoRequestStatus status,
-                               wgpu::CompilationInfo const* compilationInfo) {
+        [ctx = std::move(context)](wgpu::CompilationInfoRequestStatus status,
+                                   wgpu::CompilationInfo const* compilationInfo) {
             Messages messages(compilationInfo->messageCount);
             for (uint32_t i = 0; i < compilationInfo->messageCount; i++) {
                 auto& msg = DAWN_UNSAFE_TODO(compilationInfo->messages[i]);

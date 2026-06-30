@@ -154,25 +154,25 @@ BindingLayoutEntryInitializationHelper::BindingLayoutEntryInitializationHelper(
     const BindGroupLayoutEntry& entry)
     : BindGroupLayoutEntry(entry) {}
 
-BindingInitializationHelper::BindingInitializationHelper(uint32_t binding,
-                                                         const Ref<SamplerBase>& sampler)
-    : binding(binding), sampler(sampler) {}
+BindingInitializationHelper::BindingInitializationHelper(uint32_t binding_,
+                                                         const Ref<SamplerBase>& sampler_)
+    : binding(binding_), sampler(sampler_) {}
 
-BindingInitializationHelper::BindingInitializationHelper(uint32_t binding,
-                                                         const Ref<TextureViewBase>& textureView)
-    : binding(binding), textureView(textureView) {}
+BindingInitializationHelper::BindingInitializationHelper(uint32_t binding_,
+                                                         const Ref<TextureViewBase>& textureView_)
+    : binding(binding_), textureView(textureView_) {}
 BindingInitializationHelper::BindingInitializationHelper(
-    uint32_t binding,
-    const Ref<ExternalTextureBase>& externalTexture)
-    : binding(binding), externalTexture(externalTexture) {
-    externalBindingEntry.externalTexture = externalTexture.Get();
+    uint32_t binding_,
+    const Ref<ExternalTextureBase>& externalTexture_)
+    : binding(binding_), externalTexture(externalTexture_) {
+    externalBindingEntry.externalTexture = externalTexture_.Get();
 }
 
-BindingInitializationHelper::BindingInitializationHelper(uint32_t binding,
-                                                         const Ref<BufferBase>& buffer,
-                                                         uint64_t offset,
-                                                         uint64_t size)
-    : binding(binding), buffer(buffer), offset(offset), size(size) {}
+BindingInitializationHelper::BindingInitializationHelper(uint32_t binding_,
+                                                         const Ref<BufferBase>& buffer_,
+                                                         uint64_t offset_,
+                                                         uint64_t size_)
+    : binding(binding_), buffer(buffer_), offset(offset_), size(size_) {}
 
 BindingInitializationHelper::~BindingInitializationHelper() = default;
 
