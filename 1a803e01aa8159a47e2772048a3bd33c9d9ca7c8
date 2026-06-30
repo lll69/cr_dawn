@@ -34,6 +34,23 @@
       "parentUuid": "c8d83a20_57120b41",
       "revId": "1a803e01aa8159a47e2772048a3bd33c9d9ca7c8",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f510fa52_2a2d05fa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002266
+      },
+      "writtenOn": "2026-06-30T23:40:20Z",
+      "side": 1,
+      "message": "We can patch the spec later.",
+      "revId": "1a803e01aa8159a47e2772048a3bd33c9d9ca7c8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
