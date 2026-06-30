@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b841f4d_38014485",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2026-06-30T15:02:13Z",
+      "side": 1,
+      "message": "Just so I understand, does this mean that WebGPU is disabled in M151? Or does it just relate to how bots work? Does this effect how we\u0027d merge fixes back to 151?\n\nWhat\u0027s the consequence on WebGPU and the Dawn team from this revert?",
+      "revId": "e94ff0a9397e841105428b44b4841ad8a63567a5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
