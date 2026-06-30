@@ -140,12 +140,12 @@ inline constexpr math::Mat4x3f kYCbCrRange_Full = {
 };
 
 // https://registry.khronos.org/DataFormat/specs/1.4/dataformat.1.4.html#QUANTIZATION_NARROW
-constexpr float kYCbCrRange_NarrowYFactor = 255.0 / 219.0;
-constexpr float kYCbCrRange_NarrowChromaFactor = 255.0 / 224.0;
+constexpr float kYCbCrRange_NarrowYFactor = 255.0f / 219.0f;
+constexpr float kYCbCrRange_NarrowChromaFactor = 255.0f / 224.0f;
 constexpr auto kYCbCrRange_Narrow = math::Mat4x3f::FromRows({
-    {kYCbCrRange_NarrowYFactor, 0.0, 0.0, -16.0 / 255.0 * kYCbCrRange_NarrowYFactor},
-    {0.0, kYCbCrRange_NarrowChromaFactor, 0.0, -128.0 / 255.0 * kYCbCrRange_NarrowChromaFactor},
-    {0.0, 0.0, kYCbCrRange_NarrowChromaFactor, -128.0 / 255.0 * kYCbCrRange_NarrowChromaFactor},
+    {kYCbCrRange_NarrowYFactor, 0.0f, 0.0f, -16.0f / 255.0f * kYCbCrRange_NarrowYFactor},
+    {0.0f, kYCbCrRange_NarrowChromaFactor, 0.0f, -128.0f / 255.0f * kYCbCrRange_NarrowChromaFactor},
+    {0.0f, 0.0f, kYCbCrRange_NarrowChromaFactor, -128.0f / 255.0f * kYCbCrRange_NarrowChromaFactor},
 });
 
 // YCbCr to RGB matrices for various standards

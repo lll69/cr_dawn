@@ -46,6 +46,12 @@ void TestWeverything() {
     [[maybe_unused]] int* q = (int*)p; // expected-error {{increases required alignment}}
 }
 
+// -Wold-style-cast: limited to specific file with --warning-suppression-mappings
+void TestOldStyleCast() {
+    int x = 0;
+    [[maybe_unused]] float y = (float)x; // expected-error {{use of old-style cast}}
+}
+
 // -Wunsafe-buffer-usage: operator[] on T*
 void TestUnsafeBuffersRawPointer() {
     constexpr std::array<int, 4> arr{};
