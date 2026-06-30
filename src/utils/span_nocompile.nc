@@ -223,4 +223,34 @@ void TestItypSpanFromInitializerList() {
 }
 
 
+void TestDeductionGuides() {
+    {
+        FakeRange data;
+        FakeTypedRange typedData;
+
+        // Control cases.
+        auto sp1 = Span(data);
+        auto sp2 = ityp::span(data);
+        auto sp3 = ityp::span(typedData);
+
+        // Typed data to untyped span.
+        auto sp4 = Span(typedData);  // expected-error {{no viable constructor or deduction guide for deduction}}
+    }
+
+    {
+        FakeRange data;
+
+        // Control cases.
+        auto sp1 = DAWN_UNSAFE_BUFFERS(Span(data.data(), 3u));
+        auto sp2 = DAWN_UNSAFE_BUFFERS(ityp::span(data.data(), Index{3u}));
+
+        // Typed index to untyped span.
+        auto sp3 = DAWN_UNSAFE_BUFFERS(Span(data.data(), Index{3u}));  // expected-error {{no viable constructor or deduction guide for deduction}}
+
+        // Missing unsafe buffer, this should be an error but isn't.
+        // TODO(https://crbug.com/530079041): Make it error with deduction guides as well.
+        auto sp4 = Span(data.data(), 3u);
+    }
+}
+
 }  // namespace dawn

@@ -1065,5 +1065,40 @@ TEST(SpanTest, Constructor_InitializeList) {
         EXPECT_EQ(sp.data(), constList.begin());
     }
 }
+
+TEST(SpanTest, DeductionGuide) {
+    // Range
+    {
+        std::array<int, 3> data = {1, 2, 3};
+        auto sp = Span(data);
+        static_assert(std::is_same_v<decltype(sp), Span<int>>);
+    }
+    // Typed range
+    {
+        FakeTypedRange data;
+        auto sp = ityp::span(data);
+        static_assert(std::is_same_v<decltype(sp), ityp::span<Index, const int>>);
+    }
+
+    // Iterator and size
+    {
+        std::array<int, 3> data = {1, 2, 3};
+        auto sp = DAWN_UNSAFE_BUFFERS(Span(data.data(), 3u));
+        static_assert(std::is_same_v<decltype(sp), Span<int>>);
+    }
+    // Iterator and size that's not a size_t
+    {
+        std::array<int, 3> data = {1, 2, 3};
+        auto sp = DAWN_UNSAFE_BUFFERS(Span(data.data(), uint8_t(3u)));
+        static_assert(std::is_same_v<decltype(sp), Span<int>>);
+    }
+    // Iterator and size that's a typed index
+    {
+        std::array<int, 3> data = {1, 2, 3};
+        auto sp = DAWN_UNSAFE_BUFFERS(ityp::span(data.data(), Index{3u}));
+        static_assert(std::is_same_v<decltype(sp), ityp::span<Index, int>>);
+    }
+}
+
 }  // anonymous namespace
 }  // namespace dawn

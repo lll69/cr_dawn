@@ -372,6 +372,21 @@ class SpanBase {
     PtrType mData = {};
 };
 
+// Deduction guide that allows using Span(some range) or ityp::span(some typed range) to create
+// the corresponding span without specifying the types.
+template <typename R>
+    requires(std::ranges::contiguous_range<R>)
+SpanBase(R&&) -> SpanBase<std::remove_reference_t<std::ranges::range_reference_t<R>>,
+                          decltype(std::declval<R>().size()),
+                          std::remove_reference_t<std::ranges::range_reference_t<R>>*>;
+
+template <typename It, typename Size>
+    requires(std::contiguous_iterator<It> && HasUnsignedUnderlyingType<Size>)
+SpanBase(It, Size)
+    -> SpanBase<std::remove_reference_t<std::iter_reference_t<It>>,
+                typename std::conditional<std::is_integral_v<Size>, size_t, Size>::type,
+                std::remove_reference_t<std::iter_reference_t<It>>*>;
+
 }  // namespace detail
 
 // Converts a `Span<[const|volatile] T>` to a `Span<[const|volatile] std::byte>`.
