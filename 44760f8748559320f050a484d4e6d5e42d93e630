@@ -103,6 +103,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ab00e00_8bcd34b5",
+        "filename": "src/tint/lang/wgsl/resolver/validator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2322,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2026-06-30T18:40:17Z",
+      "side": 1,
+      "message": "Ah, see you comment about it not being possible now, ack.",
+      "parentUuid": "a0a13cac_f35b4bc2",
+      "revId": "44760f8748559320f050a484d4e6d5e42d93e630",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bec80915_f99322b4",
