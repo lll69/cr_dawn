@@ -16,6 +16,24 @@
       "message": "nit, file is sorted alphbetical",
       "revId": "0fb4582915cd21434299145ec8627797c9468edb",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9af28376_11504823",
+        "filename": "src/tint/OWNERS",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1002266
+      },
+      "writtenOn": "2026-06-30T19:09:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "68be7362_1bd6491a",
+      "revId": "0fb4582915cd21434299145ec8627797c9468edb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
