@@ -50,7 +50,7 @@ void* TerribleCommandBuffer::GetCmdSpace(size_t size) {
     if (size > sizeof(mBuffer)) {
         return nullptr;
     }
-    char* result = &DAWN_UNSAFE_TODO(mBuffer[mOffset]);
+    std::byte* result = &DAWN_UNSAFE_TODO(mBuffer[mOffset]);
     if (sizeof(mBuffer) - size < mOffset) {
         if (!Flush()) {
             return nullptr;
@@ -63,11 +63,13 @@ void* TerribleCommandBuffer::GetCmdSpace(size_t size) {
 }
 
 bool TerribleCommandBuffer::Flush() {
-    char* start = &DAWN_UNSAFE_TODO(mBuffer[mLastFlushedOffset]);
+    std::byte* start = &DAWN_UNSAFE_TODO(mBuffer[mLastFlushedOffset]);
     size_t size = mOffset - mLastFlushedOffset;
     mLastFlushedOffset = mOffset;
 
-    bool success = mHandler->HandleCommands(start, size) != nullptr;
+    // TODO(crbug.com/528027992): Remove the cast and use Span once we update the interface.
+    bool success =
+        mHandler->HandleCommands(reinterpret_cast<const volatile char*>(start), size) != nullptr;
 
     // After a flush, we can only reset |mOffset| to 0 if both offsets are equal. Otherwise, there
     // are unflushed commands, likely queued as a part of the last flush, so defer resetting
@@ -91,10 +93,10 @@ void TerribleCommandBuffer::SetOffsetForTesting(size_t offset) {
     mOffset = offset;
 }
 
-std::span<const char> TerribleCommandBuffer::GetContentSubrange(size_t startOffset,
+Span<const std::byte> TerribleCommandBuffer::GetContentSubrange(size_t startOffset,
                                                                 size_t endOffset) {
     DAWN_ASSERT(endOffset >= startOffset);
-    return DAWN_UNSAFE_TODO(std::span<const char>(&mBuffer[startOffset], endOffset - startOffset));
+    return DAWN_UNSAFE_TODO(Span<const std::byte>(&mBuffer[startOffset], endOffset - startOffset));
 }
 
 }  // namespace dawn::utils
