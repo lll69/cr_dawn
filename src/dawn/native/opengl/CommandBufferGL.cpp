@@ -1348,10 +1348,6 @@ MaybeError CommandBuffer::ExecuteRenderPass(BeginRenderPassCmd* renderPass,
             }
 
             uint32_t samples = 1;
-            if (renderPass->msaaRenderToSingleSampled &&
-                textureView->GetTexture()->GetSampleCount() == 1) {
-                samples = renderPass->attachmentState->GetSampleCount();
-            }
 
             DAWN_TRY(
                 textureView->BindToFramebuffer(gl, GL_DRAW_FRAMEBUFFER, glAttachment, 0, samples));
