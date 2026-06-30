@@ -38,8 +38,8 @@ constexpr unsigned int kNumIterations = 50;
 constexpr uint32_t kWorkgroupArraySize = 2048u;
 
 struct ZeroInitializeWorkgroupMemoryParams : AdapterTestParam {
-    ZeroInitializeWorkgroupMemoryParams(const AdapterTestParam& param, uint32_t workgroupSize)
-        : AdapterTestParam(param), workgroupSize(workgroupSize) {}
+    ZeroInitializeWorkgroupMemoryParams(const AdapterTestParam& param, uint32_t workgroupSizeIn)
+        : AdapterTestParam(param), workgroupSize(workgroupSizeIn) {}
     uint32_t workgroupSize;
 };
 

@@ -66,7 +66,7 @@ struct BoolConvertible {
     using Integral = typename std::underlying_type<T>::type;
 
     // NOLINTNEXTLINE(runtime/explicit)
-    explicit constexpr BoolConvertible(Integral value) : value(value) {}
+    explicit constexpr BoolConvertible(Integral valueIn) : value(valueIn) {}
     constexpr operator bool() const { return value != 0; }
     constexpr operator T() const { return static_cast<T>(value); }
 

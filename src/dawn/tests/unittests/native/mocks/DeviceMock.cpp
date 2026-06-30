@@ -55,72 +55,72 @@ DeviceMock::DeviceMock(AdapterBase* adapter,
     : DeviceBase(adapter, descriptor, deviceToggles, std::move(lostEvent)) {
     // Set all default creation functions to return nice mock objects.
     ON_CALL(*this, CreateBindGroupImpl)
-        .WillByDefault(WithArgs<0>([this](const UnpackedPtr<BindGroupDescriptor>& descriptor)
+        .WillByDefault(WithArgs<0>([this](const UnpackedPtr<BindGroupDescriptor>& desc)
                                        -> ResultOrError<Ref<BindGroupBase>> {
-            return AcquireRef(new NiceMock<BindGroupMock>(this, descriptor));
+            return AcquireRef(new NiceMock<BindGroupMock>(this, desc));
         }));
     ON_CALL(*this, CreateBindGroupLayoutImpl)
-        .WillByDefault(WithArgs<0>([this](const UnpackedPtr<BindGroupLayoutDescriptor>& descriptor)
+        .WillByDefault(WithArgs<0>([this](const UnpackedPtr<BindGroupLayoutDescriptor>& desc)
                                        -> ResultOrError<Ref<BindGroupLayoutInternalBase>> {
-            return AcquireRef(new NiceMock<BindGroupLayoutMock>(this, descriptor));
+            return AcquireRef(new NiceMock<BindGroupLayoutMock>(this, desc));
         }));
     ON_CALL(*this, CreateBufferImpl)
-        .WillByDefault(WithArgs<0>([this](const UnpackedPtr<BufferDescriptor>& descriptor)
-                                       -> ResultOrError<Ref<BufferBase>> {
-            return AcquireRef(new NiceMock<BufferMock>(this, descriptor));
-        }));
+        .WillByDefault(WithArgs<0>(
+            [this](const UnpackedPtr<BufferDescriptor>& desc) -> ResultOrError<Ref<BufferBase>> {
+                return AcquireRef(new NiceMock<BufferMock>(this, desc));
+            }));
     ON_CALL(*this, CreateCommandBuffer)
         .WillByDefault(WithArgs<0, 1>(
-            [this](CommandEncoder* encoder, const CommandBufferDescriptor* descriptor)
-                -> ResultOrError<Ref<CommandBufferBase>> {
-                return AcquireRef(new NiceMock<CommandBufferMock>(this, encoder, descriptor));
+            [this](CommandEncoder* encoder,
+                   const CommandBufferDescriptor* desc) -> ResultOrError<Ref<CommandBufferBase>> {
+                return AcquireRef(new NiceMock<CommandBufferMock>(this, encoder, desc));
             }));
     ON_CALL(*this, CreateExternalTextureImpl)
-        .WillByDefault(WithArgs<0>([this](const ExternalTextureDescriptor* descriptor)
+        .WillByDefault(WithArgs<0>([this](const ExternalTextureDescriptor* desc)
                                        -> ResultOrError<Ref<ExternalTextureBase>> {
-            return ExternalTextureMock::Create(this, descriptor);
+            return ExternalTextureMock::Create(this, desc);
         }));
     ON_CALL(*this, CreatePipelineLayoutImpl)
-        .WillByDefault(WithArgs<0>([this](const UnpackedPtr<PipelineLayoutDescriptor>& descriptor)
+        .WillByDefault(WithArgs<0>([this](const UnpackedPtr<PipelineLayoutDescriptor>& desc)
                                        -> ResultOrError<Ref<PipelineLayoutBase>> {
-            return AcquireRef(new NiceMock<PipelineLayoutMock>(this, descriptor));
+            return AcquireRef(new NiceMock<PipelineLayoutMock>(this, desc));
         }));
     ON_CALL(*this, CreateQuerySetImpl)
-        .WillByDefault(WithArgs<0>(
-            [this](const QuerySetDescriptor* descriptor) -> ResultOrError<Ref<QuerySetBase>> {
-                return AcquireRef(new NiceMock<QuerySetMock>(this, descriptor));
+        .WillByDefault(
+            WithArgs<0>([this](const QuerySetDescriptor* desc) -> ResultOrError<Ref<QuerySetBase>> {
+                return AcquireRef(new NiceMock<QuerySetMock>(this, desc));
             }));
     ON_CALL(*this, CreateSamplerImpl)
-        .WillByDefault(WithArgs<0>(
-            [this](const SamplerDescriptor* descriptor) -> ResultOrError<Ref<SamplerBase>> {
-                return AcquireRef(new NiceMock<SamplerMock>(this, descriptor));
+        .WillByDefault(
+            WithArgs<0>([this](const SamplerDescriptor* desc) -> ResultOrError<Ref<SamplerBase>> {
+                return AcquireRef(new NiceMock<SamplerMock>(this, desc));
             }));
     ON_CALL(*this, CreateShaderModuleImpl)
-        .WillByDefault(WithArgs<0>([this](const UnpackedPtr<ShaderModuleDescriptor>& descriptor)
+        .WillByDefault(WithArgs<0>([this](const UnpackedPtr<ShaderModuleDescriptor>& desc)
                                        -> ResultOrError<Ref<ShaderModuleBase>> {
-            return ShaderModuleMock::Create(this, descriptor);
+            return ShaderModuleMock::Create(this, desc);
         }));
     ON_CALL(*this, CreateTextureImpl)
-        .WillByDefault(WithArgs<0>([this](const UnpackedPtr<TextureDescriptor>& descriptor)
-                                       -> ResultOrError<Ref<TextureBase>> {
-            return AcquireRef(new NiceMock<TextureMock>(this, descriptor));
-        }));
+        .WillByDefault(WithArgs<0>(
+            [this](const UnpackedPtr<TextureDescriptor>& desc) -> ResultOrError<Ref<TextureBase>> {
+                return AcquireRef(new NiceMock<TextureMock>(this, desc));
+            }));
     ON_CALL(*this, CreateTextureViewImpl)
-        .WillByDefault(WithArgs<0, 1>(
-            [](TextureBase* texture, const UnpackedPtr<TextureViewDescriptor>& descriptor)
-                -> ResultOrError<Ref<TextureViewBase>> {
-                return AcquireRef(new NiceMock<TextureViewMock>(texture, descriptor));
+        .WillByDefault(
+            WithArgs<0, 1>([](TextureBase* texture, const UnpackedPtr<TextureViewDescriptor>& desc)
+                               -> ResultOrError<Ref<TextureViewBase>> {
+                return AcquireRef(new NiceMock<TextureViewMock>(texture, desc));
             }));
     ON_CALL(*this, CreateUninitializedComputePipelineImpl)
-        .WillByDefault(WithArgs<0>([this](const UnpackedPtr<ComputePipelineDescriptor>& descriptor)
-                                       -> Ref<ComputePipelineBase> {
-            return ComputePipelineMock::Create(this, descriptor);
-        }));
+        .WillByDefault(WithArgs<0>(
+            [this](const UnpackedPtr<ComputePipelineDescriptor>& desc) -> Ref<ComputePipelineBase> {
+                return ComputePipelineMock::Create(this, desc);
+            }));
     ON_CALL(*this, CreateUninitializedRenderPipelineImpl)
-        .WillByDefault(WithArgs<0>([this](const UnpackedPtr<RenderPipelineDescriptor>& descriptor)
-                                       -> Ref<RenderPipelineBase> {
-            return RenderPipelineMock::Create(this, descriptor);
-        }));
+        .WillByDefault(WithArgs<0>(
+            [this](const UnpackedPtr<RenderPipelineDescriptor>& desc) -> Ref<RenderPipelineBase> {
+                return RenderPipelineMock::Create(this, desc);
+            }));
 
     // By default, the mock's TickImpl will succeed.
     ON_CALL(*this, TickImpl).WillByDefault([]() -> MaybeError { return {}; });

@@ -183,16 +183,16 @@ wgpu::BindGroupLayout MakeBindGroupLayout(
 // Structure with one constructor per-type of bindings, so that the initializer_list accepts
 // bindings with the right type and no extra information.
 struct BindingInitializationHelper {
-    BindingInitializationHelper(uint32_t binding, const wgpu::Sampler& sampler);
-    BindingInitializationHelper(uint32_t binding, const wgpu::TextureView& textureView);
-    BindingInitializationHelper(uint32_t binding, const wgpu::ExternalTexture& externalTexture);
+    BindingInitializationHelper(uint32_t bindingIn, const wgpu::Sampler& samplerIn);
+    BindingInitializationHelper(uint32_t bindingIn, const wgpu::TextureView& textureViewIn);
+    BindingInitializationHelper(uint32_t bindingIn, const wgpu::ExternalTexture& externalTexture);
 #ifndef __EMSCRIPTEN__
-    BindingInitializationHelper(uint32_t binding, const wgpu::TexelBufferView& texelBufferView);
+    BindingInitializationHelper(uint32_t bindingIn, const wgpu::TexelBufferView& texelBufferViewIn);
 #endif  // __EMSCRIPTEN__
-    BindingInitializationHelper(uint32_t binding,
-                                const wgpu::Buffer& buffer,
-                                uint64_t offset = 0,
-                                uint64_t size = wgpu::kWholeSize);
+    BindingInitializationHelper(uint32_t bindingIn,
+                                const wgpu::Buffer& bufferIn,
+                                uint64_t offsetIn = 0,
+                                uint64_t sizeIn = wgpu::kWholeSize);
     BindingInitializationHelper(const BindingInitializationHelper&);
     ~BindingInitializationHelper();
 

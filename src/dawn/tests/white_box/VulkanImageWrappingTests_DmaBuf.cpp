@@ -76,9 +76,9 @@ class ExternalTextureDmaBuf : public VulkanImageWrappingTestBackend::ExternalTex
     ExternalTextureDmaBuf(
         gbm_bo* bo,
         int fd,
-        std::array<PlaneLayout, ExternalImageDescriptorDmaBuf::kMaxPlanes> planeLayouts,
-        uint64_t drmModifier)
-        : mGbmBo(bo), mFd(fd), planeLayouts(planeLayouts), drmModifier(drmModifier) {}
+        std::array<PlaneLayout, ExternalImageDescriptorDmaBuf::kMaxPlanes> layouts,
+        uint64_t modifier)
+        : mGbmBo(bo), mFd(fd), planeLayouts(layouts), drmModifier(modifier) {}
 
     ~ExternalTextureDmaBuf() override {
         if (mFd != -1) {

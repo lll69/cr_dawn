@@ -86,8 +86,8 @@ class ChunkedCommandSerializer {
     template <typename Cmd>
     void SerializeCommand(const Cmd& cmd) {
         SerializeCommandImpl(
-            cmd, [](const Cmd& cmd, size_t requiredSize, SerializeBuffer* serializeBuffer) {
-                return cmd.Serialize(requiredSize, serializeBuffer);
+            cmd, [](const Cmd& c, size_t requiredSize, SerializeBuffer* serializeBuffer) {
+                return c.Serialize(requiredSize, serializeBuffer);
             });
     }
 
@@ -95,8 +95,8 @@ class ChunkedCommandSerializer {
     void SerializeCommand(const Cmd& cmd, CommandExtension&& e, Extensions&&... es) {
         SerializeCommandImpl(
             cmd,
-            [](const Cmd& cmd, size_t requiredSize, SerializeBuffer* serializeBuffer) {
-                return cmd.Serialize(requiredSize, serializeBuffer);
+            [](const Cmd& c, size_t requiredSize, SerializeBuffer* serializeBuffer) {
+                return c.Serialize(requiredSize, serializeBuffer);
             },
             std::forward<CommandExtension>(e), std::forward<Extensions>(es)...);
     }
@@ -107,9 +107,9 @@ class ChunkedCommandSerializer {
                           Extensions&&... extensions) {
         SerializeCommandImpl(
             cmd,
-            [&objectIdProvider](const Cmd& cmd, size_t requiredSize,
+            [&objectIdProvider](const Cmd& c, size_t requiredSize,
                                 SerializeBuffer* serializeBuffer) {
-                return cmd.Serialize(requiredSize, serializeBuffer, objectIdProvider);
+                return c.Serialize(requiredSize, serializeBuffer, objectIdProvider);
             },
             std::forward<Extensions>(extensions)...);
     }

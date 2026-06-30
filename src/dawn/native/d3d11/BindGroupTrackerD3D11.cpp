@@ -221,9 +221,9 @@ void BindGroupTracker::SetConstantBuffer(uint32_t idx,
                                          uint32_t firstConstant,
                                          uint32_t numConstants) {
     mConstantBufferSlots[Stage].Bind(idx, {d3d11Buffer, firstConstant, numConstants},
-                                     [this](size_t idx, const ConstantBufferBinding& binding) {
+                                     [this](size_t index, const ConstantBufferBinding& binding) {
                                          SetConstantBuffersImpl<Stage>(
-                                             mCommandContext->GetD3D11DeviceContext3(), idx, 1,
+                                             mCommandContext->GetD3D11DeviceContext3(), index, 1,
                                              binding.buffer.GetAddressOf(), &binding.firstConstant,
                                              &binding.numConstants);
                                      });
@@ -246,8 +246,8 @@ void BindGroupTracker::UnbindConstantBuffers() {
 template <SingleShaderStage Stage>
 void BindGroupTracker::SetShaderResource(uint32_t idx, ID3D11ShaderResourceView* srv) {
     mSRVSlots[Stage].Bind(
-        idx, std::move(srv), [this](size_t idx, const ComPtr<ID3D11ShaderResourceView>& binding) {
-            SetShaderResourcesImpl<Stage>(mCommandContext->GetD3D11DeviceContext3(), idx, 1,
+        idx, std::move(srv), [this](size_t index, const ComPtr<ID3D11ShaderResourceView>& binding) {
+            SetShaderResourcesImpl<Stage>(mCommandContext->GetD3D11DeviceContext3(), index, 1,
                                           binding.GetAddressOf());
         });
 }
@@ -268,9 +268,9 @@ void BindGroupTracker::UnbindShaderResources() {
 template <SingleShaderStage Stage>
 void BindGroupTracker::SetSampler(uint32_t idx, ID3D11SamplerState* sampler) {
     mSamplerSlots[Stage].Bind(idx, sampler,
-                              [this](size_t idx, const ComPtr<ID3D11SamplerState>& binding) {
+                              [this](size_t index, const ComPtr<ID3D11SamplerState>& binding) {
                                   SetSamplersImpl<Stage>(mCommandContext->GetD3D11DeviceContext3(),
-                                                         idx, 1, binding.GetAddressOf());
+                                                         index, 1, binding.GetAddressOf());
                               });
 }
 
@@ -289,11 +289,12 @@ void BindGroupTracker::UnbindSamplers() {
 void BindGroupTracker::CSSetUnorderedAccessView(uint32_t idx, ID3D11UnorderedAccessView* uav) {
     mMinUAVSlots[kCompute] = std::min(mMinUAVSlots[kCompute], idx);
 
-    mCSUAVSlots.Bind(
-        idx, std::move(uav), [this](size_t idx, const ComPtr<ID3D11UnorderedAccessView>& binding) {
-            SetUnorderedAccessViewsImpl<kCompute>(mCommandContext->GetD3D11DeviceContext3(), idx, 1,
-                                                  binding.GetAddressOf());
-        });
+    mCSUAVSlots.Bind(idx, std::move(uav),
+                     [this](size_t index, const ComPtr<ID3D11UnorderedAccessView>& binding) {
+                         SetUnorderedAccessViewsImpl<kCompute>(
+                             mCommandContext->GetD3D11DeviceContext3(), index, 1,
+                             binding.GetAddressOf());
+                     });
 }
 
 void BindGroupTracker::OMSetUnorderedAccessViews(uint32_t idx,

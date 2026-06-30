@@ -1096,7 +1096,7 @@ MaybeError CommandBuffer::FillCommands(CommandRecordingContext* commandContext) 
     PassIndex nextRenderPassNumber{0u};
 
     auto LazyClearSyncScope = [](const SyncScopeResourceUsage& scope,
-                                 CommandRecordingContext* commandContext) -> MaybeError {
+                                 CommandRecordingContext* ctx) -> MaybeError {
         for (size_t i = 0; i < scope.textures.size(); ++i) {
             Texture* texture = ToBackend(scope.textures[i]);
 
@@ -1107,14 +1107,13 @@ MaybeError CommandBuffer::FillCommands(CommandRecordingContext* commandContext) 
                 [&](const SubresourceRange& range, const TextureSyncInfo& syncInfo) -> MaybeError {
                     if (syncInfo.usage & ~(wgpu::TextureUsage::RenderAttachment |
                                            wgpu::TextureUsage::StorageAttachment)) {
-                        DAWN_TRY(
-                            texture->EnsureSubresourceContentInitialized(commandContext, range));
+                        DAWN_TRY(texture->EnsureSubresourceContentInitialized(ctx, range));
                     }
                     return {};
                 }));
         }
         for (BufferBase* bufferBase : scope.buffers) {
-            ToBackend(bufferBase)->EnsureDataInitialized(commandContext);
+            ToBackend(bufferBase)->EnsureDataInitialized(ctx);
         }
         return {};
     };
@@ -1200,10 +1199,9 @@ MaybeError CommandBuffer::FillCommands(CommandRecordingContext* commandContext) 
                 DAWN_TRY(EncodeMetalRenderPass(
                     device, commandContext, &resourceUsage, descriptor.Get(), cmd->width,
                     cmd->height,
-                    [&](id<MTLRenderCommandEncoder> encoder,
-                        BeginRenderPassCmd* cmd) -> MaybeError {
+                    [&](id<MTLRenderCommandEncoder> encoder, BeginRenderPassCmd* c) -> MaybeError {
                         return this->EncodeRenderPass(
-                            encoder, cmd,
+                            encoder, c,
                             device->IsToggleEnabled(Toggle::MetalFillEmptyOcclusionQueriesWithZero)
                                 ? &emptyOcclusionQueries
                                 : nullptr,

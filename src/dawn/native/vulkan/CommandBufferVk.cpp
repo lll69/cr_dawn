@@ -622,8 +622,8 @@ VkClearValue ToVkClearValue(dawn::native::Color clearColor, TextureComponentType
 // tracking logic of both Compute and Render passes.
 template <typename BaseImmediateTracker, typename Pipeline, VkPipelineBindPoint PipelineBindPoint>
 struct ProgrammablePassState : public StackAllocated {
-    ProgrammablePassState(const VulkanFunctions& vk, CommandRecordingContext* recordingContext)
-        : vk(vk), recordingContext(recordingContext) {}
+    ProgrammablePassState(const VulkanFunctions& vkIn, CommandRecordingContext* recordingContextIn)
+        : vk(vkIn), recordingContext(recordingContextIn) {}
 
     void OnSetPipeline(Pipeline* pipeline) {
         lastPipeline = pipeline;
@@ -1018,12 +1018,11 @@ MaybeError RecordBeginRenderPass(CommandRecordingContext* recordingContext,
                     createInfo.height = query.height;
                     createInfo.layers = 1;
 
-                    VkFramebuffer framebuffer;
-                    DAWN_TRY(CheckVkSuccess(
-                        device->fn.CreateFramebuffer(device->GetVkDevice(), &createInfo, nullptr,
-                                                     &*framebuffer),
-                        "CreateFramebuffer"));
-                    return framebuffer;
+                    VkFramebuffer fb;
+                    DAWN_TRY(CheckVkSuccess(device->fn.CreateFramebuffer(
+                                                device->GetVkDevice(), &createInfo, nullptr, &*fb),
+                                            "CreateFramebuffer"));
+                    return fb;
                 }));
     }
 
@@ -1130,20 +1129,19 @@ MaybeError CommandBuffer::RecordCommands(CommandRecordingContext* recordingConte
 
     // Records the necessary barriers for the resource usage pre-computed by the frontend.
     // And resets the used query sets which are rewritten on the render pass.
-    auto PrepareResourcesForRenderPass = [](Device* device,
-                                            CommandRecordingContext* recordingContext,
+    auto PrepareResourcesForRenderPass = [](Device* d, CommandRecordingContext* rc,
                                             const RenderPassResourceUsage& usages) -> MaybeError {
-        DAWN_TRY(PrepareResourcesForSyncScope(device, recordingContext, usages));
+        DAWN_TRY(PrepareResourcesForSyncScope(d, rc, usages));
 
         // Reset all query set used on current render pass together before beginning render pass
         // because the reset command must be called outside render pass
         for (size_t i = 0; i < usages.querySets.size(); ++i) {
-            ResetUsedQuerySetsOnRenderPass(device, recordingContext->commandBuffer,
-                                           usages.querySets[i], usages.queryAvailabilities[i]);
+            ResetUsedQuerySetsOnRenderPass(d, rc->commandBuffer, usages.querySets[i],
+                                           usages.queryAvailabilities[i]);
         }
 
-        if (device->IsToggleEnabled(Toggle::VulkanAddWorkToEmptyResolvePass)) {
-            DAWN_TRY(device->PrepareEmptyPassQuerySet(recordingContext));
+        if (d->IsToggleEnabled(Toggle::VulkanAddWorkToEmptyResolvePass)) {
+            DAWN_TRY(d->PrepareEmptyPassQuerySet(rc));
         }
         return {};
     };
@@ -1594,8 +1592,8 @@ MaybeError CommandBuffer::RecordComputePass(CommandRecordingContext* recordingCo
                     device, recordingContext, resourceUsages.dispatchUsages[currentDispatch]));
                 currentDispatch++;
 
-                DAWN_TRY(state.SyncAndRun([&](const VulkanFunctions& vk, VkCommandBuffer commands) {
-                    vk.CmdDispatch(commands, dispatch->x, dispatch->y, dispatch->z);
+                DAWN_TRY(state.SyncAndRun([&](const VulkanFunctions& vk, VkCommandBuffer cmds) {
+                    vk.CmdDispatch(cmds, dispatch->x, dispatch->y, dispatch->z);
                 }));
                 break;
             }
@@ -1608,8 +1606,8 @@ MaybeError CommandBuffer::RecordComputePass(CommandRecordingContext* recordingCo
                     device, recordingContext, resourceUsages.dispatchUsages[currentDispatch]));
                 currentDispatch++;
 
-                DAWN_TRY(state.SyncAndRun([&](const VulkanFunctions& vk, VkCommandBuffer commands) {
-                    vk.CmdDispatchIndirect(commands, indirectBuffer,
+                DAWN_TRY(state.SyncAndRun([&](const VulkanFunctions& vk, VkCommandBuffer cmds) {
+                    vk.CmdDispatchIndirect(cmds, indirectBuffer,
                                            static_cast<VkDeviceSize>(dispatch->indirectOffset));
                 }));
                 break;
@@ -1795,8 +1793,8 @@ MaybeError CommandBuffer::RecordRenderPass(CommandRecordingContext* recordingCon
                 workCommandCount++;
                 DrawCmd* draw = iter->NextCommand<DrawCmd>();
 
-                DAWN_TRY(state.SyncAndRun([&](const VulkanFunctions& vk, VkCommandBuffer commands) {
-                    vk.CmdDraw(commands, draw->vertexCount, draw->instanceCount, draw->firstVertex,
+                DAWN_TRY(state.SyncAndRun([&](const VulkanFunctions& vk, VkCommandBuffer cmds) {
+                    vk.CmdDraw(cmds, draw->vertexCount, draw->instanceCount, draw->firstVertex,
                                draw->firstInstance);
                 }));
                 break;
@@ -1806,9 +1804,9 @@ MaybeError CommandBuffer::RecordRenderPass(CommandRecordingContext* recordingCon
                 workCommandCount++;
                 DrawIndexedCmd* draw = iter->NextCommand<DrawIndexedCmd>();
 
-                DAWN_TRY(state.SyncAndRun([&](const VulkanFunctions& vk, VkCommandBuffer commands) {
-                    vk.CmdDrawIndexed(commands, draw->indexCount, draw->instanceCount,
-                                      draw->firstIndex, draw->baseVertex, draw->firstInstance);
+                DAWN_TRY(state.SyncAndRun([&](const VulkanFunctions& vk, VkCommandBuffer cmds) {
+                    vk.CmdDrawIndexed(cmds, draw->indexCount, draw->instanceCount, draw->firstIndex,
+                                      draw->baseVertex, draw->firstInstance);
                 }));
                 break;
             }
@@ -1823,8 +1821,8 @@ MaybeError CommandBuffer::RecordRenderPass(CommandRecordingContext* recordingCon
                 Buffer* indirectBuffer = ToBackend(validatedDraw.indirectBuffer.Get());
                 DAWN_ASSERT(indirectBuffer != nullptr);
 
-                DAWN_TRY(state.SyncAndRun([&](const VulkanFunctions& vk, VkCommandBuffer commands) {
-                    vk.CmdDrawIndirect(commands, indirectBuffer->GetHandle(),
+                DAWN_TRY(state.SyncAndRun([&](const VulkanFunctions& vk, VkCommandBuffer cmds) {
+                    vk.CmdDrawIndirect(cmds, indirectBuffer->GetHandle(),
                                        validatedDraw.indirectOffset, 1, 0);
                 }));
                 break;
@@ -1840,8 +1838,8 @@ MaybeError CommandBuffer::RecordRenderPass(CommandRecordingContext* recordingCon
                 Buffer* indirectBuffer = ToBackend(validatedDraw.indirectBuffer.Get());
                 DAWN_ASSERT(indirectBuffer != nullptr);
 
-                DAWN_TRY(state.SyncAndRun([&](const VulkanFunctions& vk, VkCommandBuffer commands) {
-                    vk.CmdDrawIndexedIndirect(commands, indirectBuffer->GetHandle(),
+                DAWN_TRY(state.SyncAndRun([&](const VulkanFunctions& vk, VkCommandBuffer cmds) {
+                    vk.CmdDrawIndexedIndirect(cmds, indirectBuffer->GetHandle(),
                                               validatedDraw.indirectOffset, 1, 0);
                 }));
                 break;
@@ -1857,13 +1855,13 @@ MaybeError CommandBuffer::RecordRenderPass(CommandRecordingContext* recordingCon
                 // Count buffer is optional
                 Buffer* countBuffer = ToBackend(cmd->drawCountBuffer.Get());
 
-                DAWN_TRY(state.SyncAndRun([&](const VulkanFunctions& vk, VkCommandBuffer commands) {
+                DAWN_TRY(state.SyncAndRun([&](const VulkanFunctions& vk, VkCommandBuffer cmds) {
                     if (countBuffer == nullptr) {
-                        vk.CmdDrawIndirect(commands, indirectBuffer->GetHandle(),
+                        vk.CmdDrawIndirect(cmds, indirectBuffer->GetHandle(),
                                            static_cast<VkDeviceSize>(cmd->indirectOffset),
                                            cmd->maxDrawCount, kDrawIndirectSize);
                     } else {
-                        vk.CmdDrawIndirectCountKHR(commands, indirectBuffer->GetHandle(),
+                        vk.CmdDrawIndirectCountKHR(cmds, indirectBuffer->GetHandle(),
                                                    static_cast<VkDeviceSize>(cmd->indirectOffset),
                                                    countBuffer->GetHandle(),
                                                    static_cast<VkDeviceSize>(cmd->drawCountOffset),
@@ -1882,14 +1880,14 @@ MaybeError CommandBuffer::RecordRenderPass(CommandRecordingContext* recordingCon
                 // Count buffer is optional
                 Buffer* countBuffer = ToBackend(cmd->drawCountBuffer.Get());
 
-                DAWN_TRY(state.SyncAndRun([&](const VulkanFunctions& vk, VkCommandBuffer commands) {
+                DAWN_TRY(state.SyncAndRun([&](const VulkanFunctions& vk, VkCommandBuffer cmds) {
                     if (countBuffer == nullptr) {
-                        vk.CmdDrawIndexedIndirect(commands, indirectBuffer->GetHandle(),
+                        vk.CmdDrawIndexedIndirect(cmds, indirectBuffer->GetHandle(),
                                                   static_cast<VkDeviceSize>(cmd->indirectOffset),
                                                   cmd->maxDrawCount, kDrawIndexedIndirectSize);
                     } else {
                         vk.CmdDrawIndexedIndirectCountKHR(
-                            commands, indirectBuffer->GetHandle(),
+                            cmds, indirectBuffer->GetHandle(),
                             static_cast<VkDeviceSize>(cmd->indirectOffset),
                             countBuffer->GetHandle(),
                             static_cast<VkDeviceSize>(cmd->drawCountOffset), cmd->maxDrawCount,

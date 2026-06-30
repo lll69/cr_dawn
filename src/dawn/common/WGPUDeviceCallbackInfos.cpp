@@ -94,13 +94,14 @@ const WGPUDeviceLostCallbackInfo& GetDeviceLostCallbackInfoOrDefault(
 
 WGPUDeviceCallbackInfos::CallbackInfos::CallbackInfos() = default;
 
-WGPUDeviceCallbackInfos::CallbackInfos::CallbackInfos(const WGPUUncapturedErrorCallbackInfo& error,
-                                                      const WGPULoggingCallbackInfo& logging) {
-    if (error.callback != nullptr) {
-        this->error = error;
+WGPUDeviceCallbackInfos::CallbackInfos::CallbackInfos(
+    const WGPUUncapturedErrorCallbackInfo& errorIn,
+    const WGPULoggingCallbackInfo& loggingIn) {
+    if (errorIn.callback != nullptr) {
+        this->error = errorIn;
     }
-    if (logging.callback != nullptr) {
-        this->logging = logging;
+    if (loggingIn.callback != nullptr) {
+        this->logging = loggingIn;
     }
 }
 

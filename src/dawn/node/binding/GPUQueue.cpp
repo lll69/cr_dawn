@@ -60,12 +60,12 @@ void GPUQueue::submit(Napi::Env env,
 }
 
 interop::Promise<void> GPUQueue::onSubmittedWorkDone(Napi::Env env) {
-    auto ctx = std::make_unique<AsyncContext<void>>(env, PROMISE_INFO, async_);
-    auto promise = ctx->promise;
+    auto context = std::make_unique<AsyncContext<void>>(env, PROMISE_INFO, async_);
+    auto promise = context->promise;
 
     queue_.OnSubmittedWorkDone(
         wgpu::CallbackMode::AllowProcessEvents,
-        [ctx = std::move(ctx)](wgpu::QueueWorkDoneStatus status, wgpu::StringView message) {
+        [ctx = std::move(context)](wgpu::QueueWorkDoneStatus status, wgpu::StringView message) {
             if (status != wgpu::QueueWorkDoneStatus::Success) {
                 Napi::Error::New(ctx->env, std::string(message)).ThrowAsJavaScriptException();
             }

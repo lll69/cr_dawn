@@ -171,9 +171,9 @@ TEST_F(FeatureTests, RequireAndGetEnabledFeatures) {
                 // wgpu::FeatureName::CoreFeaturesAndLimits is required implicitly in core mode
                 ASSERT_EQ(requiredFeaturesSet.size() + (explicitlyRequireCore ? 0 : 1),
                           enabledFeatures.featureCount);
-                for (uint32_t i = 0; i < enabledFeatures.featureCount; ++i) {
+                for (uint32_t j = 0; j < enabledFeatures.featureCount; ++j) {
                     wgpu::FeatureName enabledFeature =
-                        DAWN_UNSAFE_TODO(enabledFeatures.features[i]);
+                        DAWN_UNSAFE_TODO(enabledFeatures.features[j]);
                     if (!explicitlyRequireCore &&
                         enabledFeature == wgpu::FeatureName::CoreFeaturesAndLimits) {
                         continue;

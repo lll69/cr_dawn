@@ -62,26 +62,26 @@ class SubresourceRenderAttachmentTest : public DawnTest {
         utils::ComboRenderPassDescriptor renderPass = [&] {
             switch (type) {
                 case Type::Color: {
-                    utils::ComboRenderPassDescriptor renderPass({renderTargetView});
-                    renderPass.cColorAttachments[0].clearValue = {
+                    utils::ComboRenderPassDescriptor rp({renderTargetView});
+                    rp.cColorAttachments[0].clearValue = {
                         static_cast<float>(expectedColor.r) / 255.f,
                         static_cast<float>(expectedColor.g) / 255.f,
                         static_cast<float>(expectedColor.b) / 255.f,
                         static_cast<float>(expectedColor.a) / 255.f,
                     };
-                    return renderPass;
+                    return rp;
                 }
                 case Type::Depth: {
-                    utils::ComboRenderPassDescriptor renderPass({}, renderTargetView);
-                    renderPass.UnsetDepthStencilLoadStoreOpsForFormat(format);
-                    renderPass.cDepthStencilAttachmentInfo.depthClearValue = expectedDepth;
-                    return renderPass;
+                    utils::ComboRenderPassDescriptor rp({}, renderTargetView);
+                    rp.UnsetDepthStencilLoadStoreOpsForFormat(format);
+                    rp.cDepthStencilAttachmentInfo.depthClearValue = expectedDepth;
+                    return rp;
                 }
                 case Type::Stencil: {
-                    utils::ComboRenderPassDescriptor renderPass({}, renderTargetView);
-                    renderPass.UnsetDepthStencilLoadStoreOpsForFormat(format);
-                    renderPass.cDepthStencilAttachmentInfo.stencilClearValue = expectedStencil;
-                    return renderPass;
+                    utils::ComboRenderPassDescriptor rp({}, renderTargetView);
+                    rp.UnsetDepthStencilLoadStoreOpsForFormat(format);
+                    rp.cDepthStencilAttachmentInfo.stencilClearValue = expectedStencil;
+                    return rp;
                 }
                 default:
                     DAWN_UNREACHABLE();

@@ -60,9 +60,9 @@ enum class UploadSize {
 
 struct BufferUploadParams : AdapterTestParam {
     BufferUploadParams(const AdapterTestParam& param,
-                       UploadMethod uploadMethod,
-                       UploadSize uploadSize)
-        : AdapterTestParam(param), uploadMethod(uploadMethod), uploadSize(uploadSize) {}
+                       UploadMethod uploadMethodIn,
+                       UploadSize uploadSizeIn)
+        : AdapterTestParam(param), uploadMethod(uploadMethodIn), uploadSize(uploadSizeIn) {}
 
     UploadMethod uploadMethod;
     UploadSize uploadSize;

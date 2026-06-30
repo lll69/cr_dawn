@@ -31,7 +31,7 @@
 
 namespace dawn::utils {
 
-ScopedCALayer::ScopedCALayer(void* layer) : layer(layer) {
+ScopedCALayer::ScopedCALayer(void* l) : layer(l) {
     if (layer) {
         [static_cast<CALayer*>(layer) retain];
     }
