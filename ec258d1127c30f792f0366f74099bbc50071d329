@@ -39,6 +39,30 @@
       },
       "revId": "ec258d1127c30f792f0366f74099bbc50071d329",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8280406_3a7b8333",
+        "filename": "src/dawn/native/utils/WGPUHelpers.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-06-30T08:22:03Z",
+      "side": 1,
+      "message": "This one cannot use `std::vector::assign` as that assigns contents to the vector and not to an outside range. What we need to assign to here is the `T[]` that was just created.",
+      "parentUuid": "1e246da3_cf4319d7",
+      "range": {
+        "startLine": 175,
+        "startChar": 4,
+        "endLine": 175,
+        "endChar": 77
+      },
+      "revId": "ec258d1127c30f792f0366f74099bbc50071d329",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
