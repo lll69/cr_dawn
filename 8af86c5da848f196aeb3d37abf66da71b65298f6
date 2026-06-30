@@ -52,6 +52,23 @@
       "parentUuid": "63e6d3fe_418582b7",
       "revId": "8af86c5da848f196aeb3d37abf66da71b65298f6",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d3a3f12_9bb9dd3f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-06-30T07:31:41Z",
+      "side": 1,
+      "message": "Need another committer review, Arthur PTAL",
+      "revId": "8af86c5da848f196aeb3d37abf66da71b65298f6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
