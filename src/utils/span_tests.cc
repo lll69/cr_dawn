@@ -698,5 +698,20 @@ TEST(SpanTest, SpanFromRefTyped) {
     }
 }
 
+TEST(SpanTest, DeductionGuide) {
+    {
+        std::array<int, 3> data = {1, 2, 3};
+        auto sp = Span(data);
+        static_assert(std::is_same_v<decltype(sp), Span<int>>);
+    }
+
+    {
+        FakeTypedRange data;
+        auto sp = ityp::span(data);
+        static_assert(std::is_same_v<decltype(sp), ityp::span<Index, const int>>);
+    }
+
+}
+
 }  // anonymous namespace
 }  // namespace dawn
