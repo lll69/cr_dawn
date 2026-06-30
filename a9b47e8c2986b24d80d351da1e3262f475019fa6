@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83b9be22_3a346234",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2026-06-30T03:28:17Z",
+      "side": 1,
+      "message": "PTAL. This doesn\u0027t do all of them, there are still \u003e100 files that I haven\u0027t fixed yet. But, this is a step in the right direction. In order to use `Wunused-parameter` you need  patch like:\n\n```\ndiff --git a/src/utils/BUILD.gn b/src/utils/BUILD.gn\nindex 76127e80a9..71ce0133fe 100644\n--- a/src/utils/BUILD.gn\n+++ b/src/utils/BUILD.gn\n@@ -56,7 +56,12 @@ config(\"dawn_warnings\") {\n   if (dawn_weverything) {\n     assert(is_clang)\n\n-    cflags \u003d [ \"-Weverything\" ]\n+    cflags \u003d [\n+      \"-Weverything\",\n+\n+      # Re-enable after the chromium forced suppression\n+      \"-Wunused-parameter\",\n+    ]\n\n     # Suppressions\n     # Warnings we\u0027ll never enable.\n@@ -133,8 +138,7 @@ config(\"dawn_warnings\") {\n       cflags +\u003d [\n         # TODO(crbug.com/523358231): -Wall -Wextra may not be needed because we\n         # get some default warnings via //build/config/compiler/BUILD.gn, like\n-        # -Wall -Wextra -Wno-unused-parameter. (Note we would also be able to\n-        # remove -Wno-unused-parameter below.)\n+        # -Wall -Wextra -Wno-unused-parameter.\n         \"-Wall\",\n         \"-Wextra\",\n\n@@ -164,11 +168,11 @@ config(\"dawn_warnings\") {\n         \"-Wunreachable-code-aggressive\",\n         \"-Wunused-but-set-variable\",\n         \"-Wunused-macros\",\n+        \"-Wunused-parameter\",\n\n         # TODO(crbug.com/523358231): We probably want to enable these globally,\n         # but currently, suppressing just for specific targets is not working,\n         # probably due to some flag ordering issue.\n-        \"-Wno-unused-parameter\",\n         \"-Wno-dollar-in-identifier-extension\",\n       ]\n     }\n```\n\nsince it\u0027s force disabled by the compiler configuration.",
+      "revId": "a9b47e8c2986b24d80d351da1e3262f475019fa6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
