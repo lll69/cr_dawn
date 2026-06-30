@@ -51,6 +51,24 @@
       "message": "We can patch the spec later.",
       "revId": "1a803e01aa8159a47e2772048a3bd33c9d9ca7c8",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c82c3281_e1c15f48",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002266
+      },
+      "writtenOn": "2026-06-30T23:54:33Z",
+      "side": 1,
+      "message": "This is correct, we can fix the spec up afterwards.",
+      "parentUuid": "0fd9b6cf_3b16652f",
+      "revId": "1a803e01aa8159a47e2772048a3bd33c9d9ca7c8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
