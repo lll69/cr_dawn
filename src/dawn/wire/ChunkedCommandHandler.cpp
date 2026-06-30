@@ -36,8 +36,6 @@
 
 namespace dawn::wire {
 
-ChunkedCommandHandler::ChunkedCommandHandler() = default;
-
 ChunkedCommandHandler::~ChunkedCommandHandler() = default;
 
 WireResult ChunkedCommandHandler::HandleChunkedCommand(DeserializeBuffer* deserializeBuffer) {
@@ -49,11 +47,14 @@ WireResult ChunkedCommandHandler::HandleChunkedCommand(DeserializeBuffer* deseri
         chunkedCommand = &(it->second);
     } else {
         ChunkedCommand newChunkedCommand = {};
-        newChunkedCommand.remainingSize = cmd.size;
-        newChunkedCommand.data.reset(AllocNoThrow<char>(cmd.size));
+        newChunkedCommand.size = cmd.size;
+        newChunkedCommand.data.reset(AllocNoThrow<std::byte>(cmd.size));
         if (newChunkedCommand.data.get() == nullptr) {
             return WireResult::FatalError;
         }
+        newChunkedCommand.current =
+            // TODO(https://crbug.com/512465980): Use dawn::HeapArray, so we can just assign.
+            DAWN_UNSAFE_TODO(Span<std::byte>(newChunkedCommand.data.get(), cmd.size));
 
         const auto& [newIt, inserted] =
             mChunkedCommands.insert({cmd.id, std::move(newChunkedCommand)});
@@ -62,20 +63,24 @@ WireResult ChunkedCommandHandler::HandleChunkedCommand(DeserializeBuffer* deseri
     }
     DAWN_ASSERT(chunkedCommand);
 
-    if (cmd.chunkSize > chunkedCommand->remainingSize) {
+    if (cmd.chunkSize > chunkedCommand->current.size()) {
         // If the chunk size is greater than the remaining size, something is wrong and we can no
         // longer handle it, so just return a FatalError.
         return WireResult::FatalError;
     }
-    DAWN_UNSAFE_TODO(memcpy(chunkedCommand->data.get() + chunkedCommand->putOffset,
-                            const_cast<const char*>(cmd.chunkData), cmd.chunkSize));
-    chunkedCommand->putOffset += cmd.chunkSize;
-    chunkedCommand->remainingSize -= cmd.chunkSize;
+    // TODO(https://crbug.com/528027992): Spanify the chunked command members.
+    // TODO(https://crbug.com/524406299): Use Span::CopyFrom.
+    std::ranges::copy(cmd.chunkData, cmd.chunkData + cmd.chunkSize,
+                      chunkedCommand->current.begin());
+    chunkedCommand->current = chunkedCommand->current.subspan(cmd.chunkSize);
 
-    if (chunkedCommand->remainingSize == 0) {
+    if (chunkedCommand->current.empty()) {
         ChunkedCommand fullCommand = std::move(*chunkedCommand);
         mChunkedCommands.erase(cmd.id);
-        if (HandleCommands(fullCommand.data.get(), fullCommand.putOffset) == nullptr) {
+
+        // TODO(https://crbug.com/512465980): Use dawn::HeapArray, so we can just pass it directly.
+        Span<std::byte> DAWN_UNSAFE_TODO(command{fullCommand.data.get(), fullCommand.size});
+        if (!HandleCommands(command)) {
             return WireResult::FatalError;
         }
     }
