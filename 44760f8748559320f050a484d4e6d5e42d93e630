@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1ce1611a_7ffc444a",
+        "filename": "src/tint/lang/wgsl/resolver/subgroup_matrix_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1409,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2026-06-30T18:47:15Z",
+      "side": 1,
+      "message": "Yeah I also wondered about whether using bytes in error messages for these particular stride errors is confusing. Maybe framing them in terms of the array element count is better.",
+      "parentUuid": "660696d0_947b6cad",
+      "revId": "44760f8748559320f050a484d4e6d5e42d93e630",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6e5f74e4_1011384c",
         "filename": "src/tint/lang/wgsl/resolver/validator.cc",
         "patchSetId": 1
@@ -206,6 +224,23 @@
       "side": 1,
       "message": "We can\u0027t evaluate a non-constant here, but we need the minimal value to check against the required matrix size below. Using min stride guarantees we can clamp offset and stride instead of predicating.",
       "parentUuid": "bec80915_f99322b4",
+      "revId": "44760f8748559320f050a484d4e6d5e42d93e630",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b67a27e6_89ff4339",
+        "filename": "src/tint/lang/wgsl/resolver/validator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2342,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2026-06-30T18:47:15Z",
+      "side": 1,
+      "message": "This stuff overlaps with `CheckSubgroupMatrixOpOffset()` that Ryan added recently. We should merge these two functions to keep everything in one place.\n\nAlthough that function also applies to the deprecated builtins, so maybe just mark the other one as pending removal via bug 529415904 ?",
       "revId": "44760f8748559320f050a484d4e6d5e42d93e630",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
