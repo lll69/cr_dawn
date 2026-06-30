@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ee8ab73e_103bed3b",
+        "filename": "src/tint/lang/wgsl/resolver/subgroup_matrix_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1395,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2026-06-30T18:48:36Z",
+      "side": 1,
+      "message": "Could we say something like `the stride argument (15 bytes) * the element type size (4 bytes) is 60 bytes which must be greater then the minimum stride of 64 bytes`?\n\nOr something similar, basically show the math then the arrows on the `15` make sense?",
+      "parentUuid": "22af984d_4d545781",
+      "revId": "44760f8748559320f050a484d4e6d5e42d93e630",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "660696d0_947b6cad",
         "filename": "src/tint/lang/wgsl/resolver/subgroup_matrix_test.cc",
         "patchSetId": 1
@@ -106,6 +124,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "00964aa9_9daf8a61",
+        "filename": "src/tint/lang/wgsl/resolver/validator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2275,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2026-06-30T18:48:36Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "e5177eda_a5b14adb",
+      "revId": "44760f8748559320f050a484d4e6d5e42d93e630",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "405a8979_b2a76b11",
@@ -137,6 +173,24 @@
       "side": 1,
       "message": "Yes, crbug.com/tint/529415904.",
       "parentUuid": "405a8979_b2a76b11",
+      "revId": "44760f8748559320f050a484d4e6d5e42d93e630",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7fb47ed6_9749e76a",
+        "filename": "src/tint/lang/wgsl/resolver/validator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2283,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2026-06-30T18:48:36Z",
+      "side": 1,
+      "message": "Can we add it into the comment as  `// TODO(crbug.com/tint/529415904)",
+      "parentUuid": "83b1783b_7e4ce309",
       "revId": "44760f8748559320f050a484d4e6d5e42d93e630",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -224,6 +278,24 @@
       "side": 1,
       "message": "We can\u0027t evaluate a non-constant here, but we need the minimal value to check against the required matrix size below. Using min stride guarantees we can clamp offset and stride instead of predicating.",
       "parentUuid": "bec80915_f99322b4",
+      "revId": "44760f8748559320f050a484d4e6d5e42d93e630",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dea6991c_448d282d",
+        "filename": "src/tint/lang/wgsl/resolver/validator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2335,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2026-06-30T18:48:36Z",
+      "side": 1,
+      "message": "Maybe add that as a comment (as I\u0027ll forget in 10 minutes)",
+      "parentUuid": "8d816da3_68f49fd5",
       "revId": "44760f8748559320f050a484d4e6d5e42d93e630",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
