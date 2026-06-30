@@ -71,7 +71,7 @@ class alignas(WGSLVectorAlignment<Scalar>(Size)) Vector {
 
     // Constructors to initialize from Scalars, either together as an array or as separate arguments
     // depending on the vector size.
-    constexpr explicit Vector(const std::array<Scalar, Size>& data) : data(data) {}
+    constexpr explicit Vector(const std::array<Scalar, Size>& dataIn) : data(dataIn) {}
     constexpr Vector(const Scalar& s1, const Scalar& s2)
         requires(Size == 2)
         : data{s1, s2} {}
@@ -197,7 +197,7 @@ class Matrix {
 
     // Constructors to initialize from Columns, either together as an array or as separate arguments
     // depending on the matrix size.
-    constexpr explicit Matrix(const std::array<Column, Cols>& data) : data(data) {}
+    constexpr explicit Matrix(const std::array<Column, Cols>& dataIn) : data(dataIn) {}
     constexpr Matrix(const Column& c1, const Column& c2)
         requires(Cols == 2)
         : data{c1, c2} {}

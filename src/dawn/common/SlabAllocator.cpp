@@ -40,14 +40,14 @@ namespace dawn {
 
 // IndexLinkNode
 
-SlabAllocatorImpl::IndexLinkNode::IndexLinkNode(Index index, Index nextIndex)
-    : index(index), nextIndex(nextIndex) {}
+SlabAllocatorImpl::IndexLinkNode::IndexLinkNode(Index indexIn, Index nextIndexIn)
+    : index(indexIn), nextIndex(nextIndexIn) {}
 
 // Slab
 
 SlabAllocatorImpl::Slab::Slab() = default;
-SlabAllocatorImpl::Slab::Slab(char allocation[], IndexLinkNode* head)
-    : allocation(allocation), freeList(head) {}
+SlabAllocatorImpl::Slab::Slab(char allocationIn[], IndexLinkNode* head)
+    : allocation(allocationIn), freeList(head) {}
 
 SlabAllocatorImpl::Slab::Slab(Slab&& rhs) = default;
 

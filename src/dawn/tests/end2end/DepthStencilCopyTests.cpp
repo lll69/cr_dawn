@@ -1587,8 +1587,8 @@ TEST_P(DepthStencilCopyTests_RegressionDawn1083, Run) {
                     }
 
                     // Helper to compute expected depth data.
-                    auto GetExpectedDepthData = [&](uint32_t mipLevel) -> std::vector<float> {
-                        if (mipLevel == 0) {
+                    auto GetExpectedDepthData = [&](uint32_t mip) -> std::vector<float> {
+                        if (mip == 0) {
                             return {
                                 d1, d1, d1, d1, d1, d1, d1, d1,  //
                                 d1, d1, d1, d1, d1, d1, d1, d1,  //
@@ -1599,7 +1599,7 @@ TEST_P(DepthStencilCopyTests_RegressionDawn1083, Run) {
                                 d2, d2, d2, d2, d1, d1, d1, d1,  //
                                 d2, d2, d2, d2, d1, d1, d1, d1,  //
                             };
-                        } else if (mipLevel == 1) {
+                        } else if (mip == 1) {
                             return {
                                 d1, d1, d1, d1,  //
                                 d1, d1, d1, d1,  //

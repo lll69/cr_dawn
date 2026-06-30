@@ -248,7 +248,7 @@ class CondVarGuard : public NonMovable, StackAllocated {
     friend class MutexCondVarProtected<NonConstT, CondVarGuard, Traits>;
 
     struct NotifyScopeBase : public StackAllocated {
-        explicit NotifyScopeBase(std::condition_variable* cv) : cv(cv) { DAWN_ASSERT(cv); }
+        explicit NotifyScopeBase(std::condition_variable* cvIn) : cv(cvIn) { DAWN_ASSERT(cv); }
         std::condition_variable* cv = nullptr;
     };
 

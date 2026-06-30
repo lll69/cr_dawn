@@ -312,9 +312,9 @@ BindingLayoutEntryInitializationHelper::BindingLayoutEntryInitializationHelper(
 }
 
 BindingInitializationHelper::BindingInitializationHelper(
-    uint32_t binding,
+    uint32_t bindingIn,
     const wgpu::ExternalTexture& externalTexture)
-    : binding(binding) {
+    : binding(bindingIn) {
     externalTextureBindingEntry.externalTexture = externalTexture;
 }
 
@@ -333,9 +333,9 @@ BindingLayoutEntryInitializationHelper::BindingLayoutEntryInitializationHelper(
 
 #ifndef __EMSCRIPTEN__
 BindingInitializationHelper::BindingInitializationHelper(
-    uint32_t binding,
+    uint32_t bindingIn,
     const wgpu::TexelBufferView& texelBufferView)
-    : binding(binding) {
+    : binding(bindingIn) {
     texelBufferBindingEntry.texelBufferView = texelBufferView;
 }
 #endif  // __EMSCRIPTEN__
@@ -344,19 +344,19 @@ BindingLayoutEntryInitializationHelper::BindingLayoutEntryInitializationHelper(
     const wgpu::BindGroupLayoutEntry& entry)
     : wgpu::BindGroupLayoutEntry(entry) {}
 
-BindingInitializationHelper::BindingInitializationHelper(uint32_t binding,
-                                                         const wgpu::Sampler& sampler)
-    : binding(binding), sampler(sampler) {}
+BindingInitializationHelper::BindingInitializationHelper(uint32_t bindingIn,
+                                                         const wgpu::Sampler& samplerIn)
+    : binding(bindingIn), sampler(samplerIn) {}
 
-BindingInitializationHelper::BindingInitializationHelper(uint32_t binding,
-                                                         const wgpu::TextureView& textureView)
-    : binding(binding), textureView(textureView) {}
+BindingInitializationHelper::BindingInitializationHelper(uint32_t bindingIn,
+                                                         const wgpu::TextureView& textureViewIn)
+    : binding(bindingIn), textureView(textureViewIn) {}
 
-BindingInitializationHelper::BindingInitializationHelper(uint32_t binding,
-                                                         const wgpu::Buffer& buffer,
-                                                         uint64_t offset,
-                                                         uint64_t size)
-    : binding(binding), buffer(buffer), offset(offset), size(size) {}
+BindingInitializationHelper::BindingInitializationHelper(uint32_t bindingIn,
+                                                         const wgpu::Buffer& bufferIn,
+                                                         uint64_t offsetIn,
+                                                         uint64_t sizeIn)
+    : binding(bindingIn), buffer(bufferIn), offset(offsetIn), size(sizeIn) {}
 
 BindingInitializationHelper::BindingInitializationHelper(const BindingInitializationHelper&) =
     default;

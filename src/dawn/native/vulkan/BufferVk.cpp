@@ -769,8 +769,8 @@ void Buffer::DestroyImpl(DestroyReason reason) {
 
     if (mHostMappedDisposeCallback) {
         struct DisposeTask : TrackTaskCallback {
-            explicit DisposeTask(wgpu::Callback callback, void* userdata)
-                : TrackTaskCallback(nullptr), callback(callback), userdata(userdata) {}
+            explicit DisposeTask(wgpu::Callback callbackIn, void* userdataIn)
+                : TrackTaskCallback(nullptr), callback(callbackIn), userdata(userdataIn) {}
             ~DisposeTask() override = default;
 
             void FinishImpl() override { callback(userdata); }

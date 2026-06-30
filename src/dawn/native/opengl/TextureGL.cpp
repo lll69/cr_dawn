@@ -294,11 +294,11 @@ ResultOrError<Ref<Texture>> Texture::CreateFromSharedTextureMemory(
     Device* device = ToBackend(memory->GetDevice());
 
     Ref<Texture> texture = AcquireRef(new Texture(device, descriptor, 0, OwnsHandle::Yes));
-    DAWN_TRY(device->EnqueueGL([texture, memory = Ref<SharedTextureMemory>(memory)](
-                                   const OpenGLFunctions& gl) -> MaybeError {
-        DAWN_TRY_ASSIGN(texture->mHandle, memory->GenerateGLTexture(gl));
-        return {};
-    }));
+    DAWN_TRY(device->EnqueueGL(
+        [texture, m = Ref<SharedTextureMemory>(memory)](const OpenGLFunctions& gl) -> MaybeError {
+            DAWN_TRY_ASSIGN(texture->mHandle, m->GenerateGLTexture(gl));
+            return {};
+        }));
 
     texture->mSharedResourceMemoryContents = memory->GetContents();
     return texture;
@@ -643,22 +643,22 @@ ResultOrError<Ref<TextureView>> TextureView::Create(
         view->mOwnsHandle = OwnsHandle::No;
     }
     DAWN_TRY(ToBackend(texture->GetDevice())
-                 ->EnqueueGL([view, texture = Ref<Texture>(ToBackend(texture))](
+                 ->EnqueueGL([view, t = Ref<Texture>(ToBackend(texture))](
                                  const OpenGLFunctions& gl) -> MaybeError {
-                     if (texture->IsDestroyed()) {
+                     if (t->IsDestroyed()) {
                          view->mHandle = 0;
                      } else if (view->mOwnsHandle == OwnsHandle::Yes) {
                          GLuint handle = 0;
                          DAWN_ASSERT(gl.IsAtLeastGL(4, 3));
                          DAWN_GL_TRY(gl, GenTextures(1, &handle));
                          DAWN_GL_TRY(gl,
-                                     TextureView(handle, view->GetGLTarget(), texture->GetHandle(),
+                                     TextureView(handle, view->GetGLTarget(), t->GetHandle(),
                                                  view->GetInternalFormat(), view->GetBaseMipLevel(),
                                                  view->GetLevelCount(), view->GetBaseArrayLayer(),
                                                  view->GetLayerCount()));
                          view->mHandle = handle;
                      } else {
-                         view->mHandle = texture->GetHandle();
+                         view->mHandle = t->GetHandle();
                      }
                      return {};
                  }));

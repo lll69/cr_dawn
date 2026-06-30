@@ -130,10 +130,10 @@ uint8_t GetAspectCount(Aspect aspects) {
     return static_cast<uint8_t>(std::popcount(static_cast<uint8_t>(aspects)));
 }
 
-SubresourceRange::SubresourceRange(Aspect aspects,
+SubresourceRange::SubresourceRange(Aspect aspectsIn,
                                    FirstAndCountRange<uint32_t> arrayLayerParam,
                                    FirstAndCountRange<uint32_t> mipLevelParams)
-    : aspects(aspects),
+    : aspects(aspectsIn),
       baseArrayLayer(arrayLayerParam.first),
       layerCount(arrayLayerParam.count),
       baseMipLevel(mipLevelParams.first),

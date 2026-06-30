@@ -86,13 +86,13 @@ enum class UniformBuffer {
 
 struct UniformBufferUpdateParams : AdapterTestParam {
     UniformBufferUpdateParams(const AdapterTestParam& param,
-                              UploadMethod uploadMethod,
-                              UploadSize uploadSize,
-                              UniformBuffer uniformBuffer)
+                              UploadMethod uploadMethodIn,
+                              UploadSize uploadSizeIn,
+                              UniformBuffer uniformBufferIn)
         : AdapterTestParam(param),
-          uploadMethod(uploadMethod),
-          uploadSize(uploadSize),
-          uniformBuffer(uniformBuffer) {}
+          uploadMethod(uploadMethodIn),
+          uploadSize(uploadSizeIn),
+          uniformBuffer(uniformBufferIn) {}
 
     UploadMethod uploadMethod;
     UploadSize uploadSize;

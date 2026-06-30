@@ -328,8 +328,8 @@ int SampleBase::Run(unsigned int delay) {
                     }
 
 #ifndef __EMSCRIPTEN__
-                    device.SetLoggingCallback([](wgpu::LoggingType type, wgpu::StringView message) {
-                        std::cerr << "Device log (" << type << "): " << message << std::endl;
+                    device.SetLoggingCallback([](wgpu::LoggingType type, wgpu::StringView msg) {
+                        std::cerr << "Device log (" << type << "): " << msg << std::endl;
                     });
 #endif  // __EMSCRIPTEN__
 
