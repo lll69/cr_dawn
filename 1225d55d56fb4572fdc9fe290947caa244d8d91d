@@ -16,6 +16,23 @@
       "message": "As per our discussion, Kai.",
       "revId": "1225d55d56fb4572fdc9fe290947caa244d8d91d",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f86d70a1_0dd8990a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-06-30T17:08:00Z",
+      "side": 1,
+      "message": "thanks!",
+      "revId": "1225d55d56fb4572fdc9fe290947caa244d8d91d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
