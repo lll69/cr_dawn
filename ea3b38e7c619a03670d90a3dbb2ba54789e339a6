@@ -35,6 +35,41 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "118f560b_c68f05eb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-01T08:45:32Z",
+      "side": 1,
+      "message": "Yeah it\u0027s a bit surprising, maybe our drivers are very outdated?",
+      "parentUuid": "c7f4aa52_b8794062",
+      "revId": "ea3b38e7c619a03670d90a3dbb2ba54789e339a6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9fe6e7fc_3472c671",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-01T08:45:32Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "ea3b38e7c619a03670d90a3dbb2ba54789e339a6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "155fdbec_4326505e",
@@ -72,6 +107,30 @@
       "side": 1,
       "message": "I don\u0027t think it\u0027s necessary, exhaustive coverage needs to be in CTS anyway. (https://github.com/gpuweb/cts/pull/4676)",
       "parentUuid": "155fdbec_4326505e",
+      "range": {
+        "startLine": 1004,
+        "startChar": 8,
+        "endLine": 1017,
+        "endChar": 9
+      },
+      "revId": "ea3b38e7c619a03670d90a3dbb2ba54789e339a6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0071cdd_6f6bcfe8",
+        "filename": "src/dawn/tests/unittests/validation/TextureValidationTests.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 1017,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-01T08:45:32Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "be3f75fd_730fb165",
       "range": {
         "startLine": 1004,
         "startChar": 8,
