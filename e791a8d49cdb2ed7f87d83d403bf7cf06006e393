@@ -35,6 +35,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfd1873e_c83be2cb",
+        "filename": "generator/templates/dawn/wire/WireCmd.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1002831
+      },
+      "writtenOn": "2026-07-01T23:41:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "263354d8_b4e782ca",
+      "revId": "e791a8d49cdb2ed7f87d83d403bf7cf06006e393",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7f0f5784_d8184976",
@@ -48,6 +66,24 @@
       "writtenOn": "2026-07-01T07:38:32Z",
       "side": 1,
       "message": "I wonder if we could remove `memberLength` and inline the value in the `ReadN` call and later rely on `memberBuffer.size()`",
+      "revId": "e791a8d49cdb2ed7f87d83d403bf7cf06006e393",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3e76690_629dc5f7",
+        "filename": "generator/templates/dawn/wire/WireCmd.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 455,
+      "author": {
+        "id": 1002831
+      },
+      "writtenOn": "2026-07-01T23:41:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7f0f5784_d8184976",
       "revId": "e791a8d49cdb2ed7f87d83d403bf7cf06006e393",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -69,6 +105,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9f6d864_a892ab51",
+        "filename": "src/dawn/wire/BufferConsumer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1002831
+      },
+      "writtenOn": "2026-07-01T23:41:09Z",
+      "side": 1,
+      "message": "Done, pulled into a parent change.",
+      "parentUuid": "e05140df_9f638dc6",
+      "revId": "e791a8d49cdb2ed7f87d83d403bf7cf06006e393",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "750fd2fc_bb991a30",
@@ -86,6 +140,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b35d854_3c2aae23",
+        "filename": "src/dawn/wire/BufferConsumer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1002831
+      },
+      "writtenOn": "2026-07-01T23:41:09Z",
+      "side": 1,
+      "message": "I pulled `ReinterpretSpan` into a helper in a parent change and I\u0027m checking it there now.",
+      "parentUuid": "750fd2fc_bb991a30",
+      "revId": "e791a8d49cdb2ed7f87d83d403bf7cf06006e393",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "60b546d6_54ce096a",
@@ -99,6 +171,24 @@
       "writtenOn": "2026-07-01T07:38:32Z",
       "side": 1,
       "message": "```suggestion\n        // If size is nullopt then it indicates an overflow.\n```",
+      "revId": "e791a8d49cdb2ed7f87d83d403bf7cf06006e393",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24e279d7_123ee63e",
+        "filename": "src/dawn/wire/BufferConsumer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1002831
+      },
+      "writtenOn": "2026-07-01T23:41:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "60b546d6_54ce096a",
       "revId": "e791a8d49cdb2ed7f87d83d403bf7cf06006e393",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -137,6 +227,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e260b43d_7839ed99",
+        "filename": "src/dawn/wire/ChunkedCommandSerializer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1002831
+      },
+      "writtenOn": "2026-07-01T23:41:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bddb773d_901b29cb",
+      "revId": "e791a8d49cdb2ed7f87d83d403bf7cf06006e393",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b7923ffd_c40d91a9",
@@ -150,6 +258,24 @@
       "writtenOn": "2026-07-01T07:38:32Z",
       "side": 1,
       "message": "In a follow-up, can we add volatile support to that one as well? And tests for both that the returned type indeed contains volatile?",
+      "revId": "e791a8d49cdb2ed7f87d83d403bf7cf06006e393",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "348c34be_e58d858b",
+        "filename": "src/utils/span.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1002831
+      },
+      "writtenOn": "2026-07-01T23:41:09Z",
+      "side": 1,
+      "message": "Did it in a parent change.",
+      "parentUuid": "b7923ffd_c40d91a9",
       "revId": "e791a8d49cdb2ed7f87d83d403bf7cf06006e393",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
