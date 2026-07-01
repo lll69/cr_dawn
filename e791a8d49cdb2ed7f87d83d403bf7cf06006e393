@@ -1,0 +1,157 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2925731d_d4b2431e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-01T07:38:32Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "e791a8d49cdb2ed7f87d83d403bf7cf06006e393",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "263354d8_b4e782ca",
+        "filename": "generator/templates/dawn/wire/WireCmd.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-01T07:38:32Z",
+      "side": 1,
+      "message": "Note: I\u0027m adding deduction guides for Span that will remove the need to spell out template argument. Can you add a TODO on 530019520 ?",
+      "revId": "e791a8d49cdb2ed7f87d83d403bf7cf06006e393",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f0f5784_d8184976",
+        "filename": "generator/templates/dawn/wire/WireCmd.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 455,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-01T07:38:32Z",
+      "side": 1,
+      "message": "I wonder if we could remove `memberLength` and inline the value in the `ReadN` call and later rely on `memberBuffer.size()`",
+      "revId": "e791a8d49cdb2ed7f87d83d403bf7cf06006e393",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e05140df_9f638dc6",
+        "filename": "src/dawn/wire/BufferConsumer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-01T07:38:32Z",
+      "side": 1,
+      "message": "Maybe we should add reinterpret_span to span.h?",
+      "revId": "e791a8d49cdb2ed7f87d83d403bf7cf06006e393",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "750fd2fc_bb991a30",
+        "filename": "src/dawn/wire/BufferConsumer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-01T07:38:32Z",
+      "side": 1,
+      "message": "How do we ensure that the returned Span\u003cT\u003e has proper alignement for T?",
+      "revId": "e791a8d49cdb2ed7f87d83d403bf7cf06006e393",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60b546d6_54ce096a",
+        "filename": "src/dawn/wire/BufferConsumer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-01T07:38:32Z",
+      "side": 1,
+      "message": "```suggestion\n        // If size is nullopt then it indicates an overflow.\n```",
+      "revId": "e791a8d49cdb2ed7f87d83d403bf7cf06006e393",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40a774ef_f7adcf31",
+        "filename": "src/dawn/wire/ChunkedCommandSerializer.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-01T07:38:32Z",
+      "side": 1,
+      "message": "Note: a `Span::TakeFirst` would potentially help make patterns like this nicer: https://source.chromium.org/chromium/chromium/src/+/main:base/containers/span.h;drc\u003d2a0da15c159d116a9f46162da59d6df6d23dd4bf;l\u003d1415",
+      "revId": "e791a8d49cdb2ed7f87d83d403bf7cf06006e393",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bddb773d_901b29cb",
+        "filename": "src/dawn/wire/ChunkedCommandSerializer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-01T07:38:32Z",
+      "side": 1,
+      "message": "nit: can we keep this DAWN_UNSAFE_TODO to remember to clean it up when HeapArray is available?",
+      "revId": "e791a8d49cdb2ed7f87d83d403bf7cf06006e393",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7923ffd_c40d91a9",
+        "filename": "src/utils/span.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-01T07:38:32Z",
+      "side": 1,
+      "message": "In a follow-up, can we add volatile support to that one as well? And tests for both that the returned type indeed contains volatile?",
+      "revId": "e791a8d49cdb2ed7f87d83d403bf7cf06006e393",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
