@@ -50,6 +50,24 @@
       "message": "Can we have a TODO or a comment why we can\u0027t discard only one of the aspects?",
       "revId": "c43e29d41c84469bac2aa7cde577deac2d09a961",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84ede9c1_ad76f1ac",
+        "filename": "src/dawn/native/opengl/CommandBufferGL.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1618,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2026-07-01T16:51:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f8e9ac3c_a9b8d1c6",
+      "revId": "c43e29d41c84469bac2aa7cde577deac2d09a961",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
