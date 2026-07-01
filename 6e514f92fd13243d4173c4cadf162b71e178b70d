@@ -16,6 +16,23 @@
       "message": "PTAL!",
       "revId": "6e514f92fd13243d4173c4cadf162b71e178b70d",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29043e4d_e6913c17",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002831
+      },
+      "writtenOn": "2026-07-01T17:32:47Z",
+      "side": 1,
+      "message": "LGTM modulo the MSVC failures and maybe we should add the `// SAFETY` comments for the tests to suppress the clang messages?",
+      "revId": "6e514f92fd13243d4173c4cadf162b71e178b70d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
