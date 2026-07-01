@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dadfaad8_bc835dd2",
+        "filename": "src/tint/lang/spirv/writer/raise/fork_explicit_layout_types.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1004156
+      },
+      "writtenOn": "2026-07-01T16:00:44Z",
+      "side": 0,
+      "message": "Removing this header is causing issues rolling Dawn -\u003e Skia because some of our compilers are complaining about `uint32_t` in the `SpvVersion` forward declaration:\n\nhttps://logs.chromium.org/logs/skia/7935760a6b30cb11/+/steps/ninja/0/stdout",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 44
+      },
+      "revId": "94484b2ce4a6932d18d7a6f95373b436afb20c55",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
