@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a08afd9_6ccf07d1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001591
+      },
+      "writtenOn": "2026-07-01T19:12:05Z",
+      "side": 1,
+      "message": "As discussed offline added a suppression to the OpenGL folder, which immediately makes this patch significantly smaller. Might want to consider doing the same for tests?\n\nAlso implemented the suggested `sign_cast` methods and started using them in a few places. Need to spread to more of the changes, but so far it seems like a promising way to reduce code clutter.",
+      "revId": "0f0ecc938c8141fb5c51ad19198275c0ac0b81b8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
