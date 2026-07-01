@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65c0631f_2c2fd284",
+        "filename": "docs/dawn/style_guide.md",
+        "patchSetId": 8
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-01T19:57:59Z",
+      "side": 1,
+      "message": "Note to self to revisit this after revision for two reasons:\n- There should be way fewer places where we need this yet\n- This conflicts with the google style guide for how to name members (which are named `*_`)",
+      "revId": "a4c8333f2f4f4a5df2309f3c851fcfba5fdb1120",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
