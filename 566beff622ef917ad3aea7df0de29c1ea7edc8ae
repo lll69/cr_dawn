@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c95ddccd_278f17af",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001591
+      },
+      "writtenOn": "2026-07-01T20:34:31Z",
+      "side": 1,
+      "message": "Okay, this is a more scaled back portion of https://dawn-review.googlesource.com/c/dawn/+/321195 that should be more practical to review and work out some conventions with, at which point I can apply the same patterns to each backend. PTAL!",
+      "revId": "566beff622ef917ad3aea7df0de29c1ea7edc8ae",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
