@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6b6d0fb_2e46a0a3",
+        "filename": "src/utils/span.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1002831
+      },
+      "writtenOn": "2026-07-01T23:37:49Z",
+      "side": 1,
+      "message": "[1]",
+      "revId": "0bf9dafecba1d2bec48aa3ccdb46c1aa62e4d3c4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
