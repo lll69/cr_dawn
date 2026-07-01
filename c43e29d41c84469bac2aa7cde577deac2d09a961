@@ -16,6 +16,40 @@
       "message": "Corentin: PTAL. Thanks!",
       "revId": "c43e29d41c84469bac2aa7cde577deac2d09a961",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb928323_6097e4cb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-01T07:57:17Z",
+      "side": 1,
+      "message": "LGTM!",
+      "revId": "c43e29d41c84469bac2aa7cde577deac2d09a961",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8e9ac3c_a9b8d1c6",
+        "filename": "src/dawn/native/opengl/CommandBufferGL.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1618,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-01T07:57:17Z",
+      "side": 1,
+      "message": "Can we have a TODO or a comment why we can\u0027t discard only one of the aspects?",
+      "revId": "c43e29d41c84469bac2aa7cde577deac2d09a961",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
