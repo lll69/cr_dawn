@@ -60,6 +60,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2a359420_b77de742",
+        "filename": "src/dawn/native/metal/CommandBufferMTL.mm",
+        "patchSetId": 5
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-01T02:27:25Z",
+      "side": 1,
+      "message": "Actually from that experiment it seems like `double{}` is safe enough and we won\u0027t need a float-to-double helper.",
+      "parentUuid": "8725cf57_28f6925b",
+      "range": {
+        "startLine": 283,
+        "startChar": 24,
+        "endLine": 283,
+        "endChar": 43
+      },
+      "revId": "84f9a82d839a915bf2635e89b7f7abf6a5c41329",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8fe71450_6c8c7073",
         "filename": "src/dawn/native/metal/MultiDrawEncoder.mm",
         "patchSetId": 5
