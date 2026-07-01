@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b7ecec1_4a8673b2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2026-07-01T22:27:48Z",
+      "side": 1,
+      "message": "Add `-Wno-shadow-field-in-constructor` and `-Wno-shadow-uncaptured-local` to never enabled list. Most renamings are gone and we don\u0027t have the potentially conflicting style guide to prevent shadowing.\n\n(Most renaming reply are from an earlier pass with only `-Wno-shadow-field-in-constructor` and don\u0027t apply any more)",
+      "revId": "77b279c090b8a215fbb69c1c5fea3c81df5d8e6a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
