@@ -162,6 +162,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7e21fb73_57968805",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-01T08:33:56Z",
+      "side": 1,
+      "message": "`-Wno-shadow-field-in-constructor` +1. This is an easy convention that doesn\u0027t cause problems.\n\nThe `mMember` convention is useful in classes because it clearly marks that it\u0027s a member and state when writing methods. Structs are supposed to have less methods so less risk of confusion there, and it\u0027s really annoying if users of structs have to write the `mMember` convention for seemingly no reason. (structs are more like bags of data used by outside code).\n\nThe lambda capture warning is really annoying. It force gratuitous need to find another way to spell the same name and it seems that we ran out of options in a few places in this CL.\n\nIt would be good to enable little by little to see what shadowing warnings bring the most value as in this CL a lot of stuff seems to just make the code more difficult to read (which shadowing warnings are supposed to improve instead).",
+      "parentUuid": "1d7c6709_c60d2616",
+      "revId": "8bb4434136cb2fd667f4fc0c0bf8340a93dfb460",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9303a541_cb96f77c",
         "filename": "src/dawn/native/BindGroup.cpp",
         "patchSetId": 4
