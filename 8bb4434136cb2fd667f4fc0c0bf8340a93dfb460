@@ -108,6 +108,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "94185025_141a0f9a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-01T02:41:20Z",
+      "side": 1,
+      "message": "Oops, missed replying to this comment.\n\nThere is some overlap between clang warnings and clang-tidy checks. I don\u0027t know where the overlaps are. I don\u0027t think we need to prefer one over the other, probably we\u0027ll just enable both in most cases so we get the strongest checks.\n\nI believe both clang and clang-tidy can automate many fixes. I\u0027ve tried automating clang-tidy fixes from the command line - see [here](https://dawn-review.git.corp.google.com/c/dawn/+/314375/11/docs/clang-tidy.md#26).\n\nI haven\u0027t tried automating clang fixes.\n\nI usually just apply fixes using VSCode\u0027s clangd integration because I want to look at most of the changes anyway for auditing. But I haven\u0027t been doing any big fixes like you\u0027ve been working on.",
+      "parentUuid": "a2ae26da_2d50b5ff",
+      "revId": "8bb4434136cb2fd667f4fc0c0bf8340a93dfb460",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9303a541_cb96f77c",
         "filename": "src/dawn/native/BindGroup.cpp",
         "patchSetId": 4
