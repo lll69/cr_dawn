@@ -33,6 +33,24 @@
       "message": "Why is this needed? I would have imagined that we already have that logic.",
       "revId": "ab91f04e3494971a834b10ae25454a232d2cc42f",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a145c808_5a6ad0e0",
+        "filename": "src/dawn/native/Buffer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 882,
+      "author": {
+        "id": 1002831
+      },
+      "writtenOn": "2026-07-01T17:53:37Z",
+      "side": 1,
+      "message": "I think we already call it in `MapAtCreation`?",
+      "parentUuid": "639a08b0_3a4df998",
+      "revId": "ab91f04e3494971a834b10ae25454a232d2cc42f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }

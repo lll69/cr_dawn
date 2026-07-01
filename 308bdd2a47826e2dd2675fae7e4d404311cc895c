@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e239b12_23d7a03c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002831
+      },
+      "writtenOn": "2026-07-01T17:53:37Z",
+      "side": 1,
+      "message": "LGTM for the fix, but separately, I am wondering if `mappedAtCreation` should imply that the shared memory buffer should be created with access. The semantics for `mappedAtCreation` right now is that if set, as soon as you get a valid buffer you should be able to call `GetMappedRange`, so I\u0027m wondering if it would make sense to make that invariant hold for the shared version as well.",
+      "revId": "308bdd2a47826e2dd2675fae7e4d404311cc895c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef7c2456_d30b1e07",
+        "filename": "src/dawn/tests/white_box/SharedBufferMemoryTests.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 874,
+      "author": {
+        "id": 1002831
+      },
+      "writtenOn": "2026-07-01T17:53:37Z",
+      "side": 1,
+      "message": "nit. Can we add a `SCOPED_TRACE` that prints out the usage for easier debugging if the tests fail?",
+      "range": {
+        "startLine": 874,
+        "startChar": 4,
+        "endLine": 874,
+        "endChar": 71
+      },
+      "revId": "308bdd2a47826e2dd2675fae7e4d404311cc895c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
