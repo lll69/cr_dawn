@@ -16,6 +16,24 @@
       "message": "I\u0027m wondering if we should mark this as volatile as well because in the WireServer we could be putting data in the command structs, and then read it back for additional logic, which could cause issues if an attacker overwrites the data in the meantime.",
       "revId": "69ff3bc2e240a6e6e0024887d72ba63f088f2ba7",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf2e5fa1_593aa4cd",
+        "filename": "include/dawn/wire/Wire.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1002831
+      },
+      "writtenOn": "2026-07-01T23:39:20Z",
+      "side": 1,
+      "message": "Yea, I think that might be a good idea. I think I also need it to handle the TODO I added in this change: https://dawn-review.git.corp.google.com/c/dawn/+/321316/comment/d6b6d0fb_2e46a0a3/\n\nThat change is a bit involved though and actually needs me to update the `MemoryHandle` a bit again to ingest `Span\u003cvolatile std::byte\u003e` in some helpers so I left that TODO for now and will make those changes in follow ups.",
+      "parentUuid": "424f2bf9_6216d8eb",
+      "revId": "69ff3bc2e240a6e6e0024887d72ba63f088f2ba7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
