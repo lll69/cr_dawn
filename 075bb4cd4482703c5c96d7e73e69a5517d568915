@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dcd63892_80850ac6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000277
+      },
+      "writtenOn": "2026-07-01T18:33:12Z",
+      "side": 1,
+      "message": "Ken, PTAL.\nAdding a bot first, will add tests after I confirm they pass, but I need a trybot to exist for that first.",
+      "revId": "075bb4cd4482703c5c96d7e73e69a5517d568915",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
