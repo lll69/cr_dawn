@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0bd073a4_a330a9a3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2026-07-01T16:53:23Z",
+      "side": 1,
+      "message": "I realized it was only the GL_STENCIL_ATTACHMENT cases that we\u0027re failing, so I\u0027ve enabled GL_DEPTH_ATTACHMENT case.",
+      "revId": "17f089982b5bcfa172d4c7e33ed4fe1037af2699",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
