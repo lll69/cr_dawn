@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8989e2b_610b1c52",
+        "filename": ".github/workflows/package-emdawnwebgpu.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-01T03:30:19Z",
+      "side": 1,
+      "message": "If switching to ninja `-j` shouldn\u0027t be needed.\n```suggestion\ncmake --build out/wasm --target emdawnwebgpu_link_test\n```",
+      "revId": "be733a1142c4f06b9be74162b7442b6c275bc505",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d03d843d_d7475736",
+        "filename": ".github/workflows/package-emdawnwebgpu.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-01T03:30:19Z",
+      "side": 1,
+      "message": "```suggestion\n# TODO: Since we have Ninja, we could use -G\u0027Ninja Multi-Config\u0027\n```",
+      "revId": "be733a1142c4f06b9be74162b7442b6c275bc505",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3635a987_fe9fe6f5",
+        "filename": ".github/workflows/package-emdawnwebgpu.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-01T03:30:19Z",
+      "side": 1,
+      "message": "```suggestion\ncmake --build out/wasm --target emdawnwebgpu_pkg emdawnwebgpu_link_test HelloTriangle\n```",
+      "revId": "be733a1142c4f06b9be74162b7442b6c275bc505",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc72b2ca_522278ac",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-01T03:30:19Z",
+      "side": 1,
+      "message": "Nice, thank you for checking that. We use it in the other builds too so it must work.",
+      "revId": "be733a1142c4f06b9be74162b7442b6c275bc505",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04e2c4f4_6babcb38",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-01T03:30:19Z",
+      "side": 1,
+      "message": "lgtm!",
+      "revId": "be733a1142c4f06b9be74162b7442b6c275bc505",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
