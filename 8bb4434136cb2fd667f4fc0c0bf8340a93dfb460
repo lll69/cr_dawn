@@ -55,6 +55,47 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2456969e_8a1efe5e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-01T01:13:01Z",
+      "side": 1,
+      "message": "... or `name1` or something.\n\n- If we don\u0027t do `-Wno-shadow-uncaptured-local` we\u0027ll need some convention for where the variable inside and outside the lambda are the same - for captures like `[x \u003d std::move(x)]` and return variables like `int x \u003d mThing.Use([]() { int x \u003d 2; return x; });`\n- And we should write these down in `docs/` somewhere.\n\n@cwallez@chromium.org do you have opinions about naming conventions? in particular the first two bullets. (Don\u0027t need to read the CL except if you want to look at examples where my comments are.)\n\nAnyway for shadowing warnings we should definitely do this in smaller chunks. The purpose of enabling the warnings is not just to catch warnings in future code, but also to \"audit\" all the code that currently triggers the warnings for both existing bugs and difficult-to-read code. So every warning should be fixed in a way that makes the code clearer than it was before (and if there\u0027s a bug we\u0027ll probably spot it when we do that).\n\nUsing clangd to do variable renames, this shouldn\u0027t be too onerous. It should be able to do renames across files even.\n\nI do think it\u0027s worthwhile to clean up shadowing warnings but we can work up to actually enabling the warning.",
+      "parentUuid": "d66d9431_1310525f",
+      "revId": "8bb4434136cb2fd667f4fc0c0bf8340a93dfb460",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9303a541_cb96f77c",
+        "filename": "src/dawn/native/BindGroup.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 555,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-01T01:13:01Z",
+      "side": 1,
+      "message": "call these `bindingLayout` to match `bindingInfo.bindingLayout` which is what it is",
+      "range": {
+        "startLine": 555,
+        "startChar": 45,
+        "endLine": 555,
+        "endChar": 49
+      },
+      "revId": "8bb4434136cb2fd667f4fc0c0bf8340a93dfb460",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a1013f05_fe74e8ba",
         "filename": "src/dawn/native/ExternalTexture.cpp",
         "patchSetId": 4
@@ -101,6 +142,53 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4df23c14_43249088",
+        "filename": "src/dawn/native/RenderPassWorkaroundsHelper.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-01T01:13:01Z",
+      "side": 1,
+      "message": "On second thought a meaningful second name would be better, like `ownedTemporaryResolveAttachments`\n\nActually, in a way this _is_ a false positive - it\u0027s another instance of `-Wshadow-uncaptured-local`. Since there\u0027s no default capture, this only captures `encoder` and `attachments`. `temporaryResolveAttachments` is not in scope.\n\nSo if we do that I think this will go away too.",
+      "parentUuid": "073ee623_a711f2bc",
+      "range": {
+        "startLine": 208,
+        "startChar": 22,
+        "endLine": 208,
+        "endChar": 33
+      },
+      "revId": "8bb4434136cb2fd667f4fc0c0bf8340a93dfb460",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "806d9072_8a62c814",
+        "filename": "src/dawn/native/d3d11/BindGroupTrackerD3D11.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-01T01:13:01Z",
+      "side": 1,
+      "message": "If this is the same as `idx` it should use a standard second name. If not it should have a more specific name.",
+      "range": {
+        "startLine": 227,
+        "startChar": 51,
+        "endLine": 227,
+        "endChar": 56
+      },
+      "revId": "8bb4434136cb2fd667f4fc0c0bf8340a93dfb460",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f5d92bcd_91e729d3",
         "filename": "src/dawn/native/d3d11/QueueD3D11.cpp",
         "patchSetId": 4
@@ -112,6 +200,30 @@
       "writtenOn": "2026-07-01T00:00:57Z",
       "side": 1,
       "message": "It\u0027s unfortunate to need to come up with a different name, when really it\u0027s the same thing in a different scope.\n\nHere, I think we could just get rid of the local `completedSerial` and use the one outside by reference. That looks like it would work for a lot of other shadowings too. But I don\u0027t know how many, and I\u0027m on the fence about whether it\u0027s worthwhile to fix them now or not. If we don\u0027t fix them now, they\u0027ll be silenced by the renames. But it\u0027s also a bunch of work to do now.",
+      "range": {
+        "startLine": 592,
+        "startChar": 17,
+        "endLine": 592,
+        "endChar": 23
+      },
+      "revId": "8bb4434136cb2fd667f4fc0c0bf8340a93dfb460",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5775146_946b9f1d",
+        "filename": "src/dawn/native/d3d11/QueueD3D11.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 592,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-01T01:13:01Z",
+      "side": 1,
+      "message": "Never mind, we can\u0027t use `completedSerial` by reference here because there are early returns.\n\nSo on second thought I don\u0027t think that would be a good pattern: returning from lambdas is nice, and we should keep it. Two possible options here:\n- We can use a standard name for cases like this - not `completedSerial_` but maybe `retCompletedSerial` or something.\n- Set `-Wno-shadow-uncaptured-local` to silence this. Unfortunately this also silences cases where it shadows a variable that _could_ be captured implicitly if used (but isn\u0027t used). However I think it\u0027s a good tradeoff.",
+      "parentUuid": "f5d92bcd_91e729d3",
       "range": {
         "startLine": 592,
         "startChar": 17,
@@ -158,6 +270,30 @@
       "writtenOn": "2026-07-01T00:00:57Z",
       "side": 1,
       "message": "I think `bufferOffsetIn` would be more readable here.\n\nIt\u0027s kind of unfortunate that we have this issue for so many structs. Classes we use the `mMember` style but structs we don\u0027t.",
+      "range": {
+        "startLine": 98,
+        "startChar": 28,
+        "endLine": 98,
+        "endChar": 31
+      },
+      "revId": "8bb4434136cb2fd667f4fc0c0bf8340a93dfb460",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a95acfd3_8143e381",
+        "filename": "src/dawn/native/metal/UtilsMetal.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-01T01:13:01Z",
+      "side": 1,
+      "message": "Comment would be obsoleted by a change to the struct member names (which I think we should do).",
+      "parentUuid": "a06a7836_8cdf77f0",
       "range": {
         "startLine": 98,
         "startChar": 28,
@@ -216,6 +352,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9dde7cf7_f07aa3b9",
+        "filename": "src/dawn/native/opengl/TextureGL.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-01T01:13:01Z",
+      "side": 1,
+      "message": "Actually maybe something like `memory_` or `ownedSharedTextureMemory`",
+      "parentUuid": "537f0e0a_2ac8dffc",
+      "range": {
+        "startLine": 298,
+        "startChar": 18,
+        "endLine": 298,
+        "endChar": 19
+      },
+      "revId": "8bb4434136cb2fd667f4fc0c0bf8340a93dfb460",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a67f2d04_d71f23e7",
         "filename": "src/dawn/native/opengl/TextureGL.cpp",
         "patchSetId": 4
@@ -232,6 +392,53 @@
         "startChar": 36,
         "endLine": 646,
         "endChar": 37
+      },
+      "revId": "8bb4434136cb2fd667f4fc0c0bf8340a93dfb460",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f053282_9e98615a",
+        "filename": "src/dawn/native/opengl/TextureGL.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 646,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-01T01:13:01Z",
+      "side": 1,
+      "message": "same as above",
+      "parentUuid": "a67f2d04_d71f23e7",
+      "range": {
+        "startLine": 646,
+        "startChar": 36,
+        "endLine": 646,
+        "endChar": 37
+      },
+      "revId": "8bb4434136cb2fd667f4fc0c0bf8340a93dfb460",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84d9bf96_0224b64c",
+        "filename": "src/dawn/native/vulkan/TextureVk.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1152,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-01T01:13:01Z",
+      "side": 1,
+      "message": "call this `updateRange` to match the variable name inside `Update()`.\n\nUnfortunately this one is a useful instance of `-Wshadow-uncaptured-local` - `range` and `range` were not the same thing. But we can always revisit `-Wshadow-uncaptured-local` later.",
+      "range": {
+        "startLine": 1152,
+        "startChar": 43,
+        "endLine": 1152,
+        "endChar": 45
       },
       "revId": "8bb4434136cb2fd667f4fc0c0bf8340a93dfb460",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
