@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f57cf8cf_d6b27f43",
+        "filename": "src/dawn/utils/TerribleCommandBuffer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-01T07:40:43Z",
+      "side": 1,
+      "message": "I would have assumed we\u0027d keep a Span\u003c\u003e for the valid recording space, this way we don\u0027t need to unsafely index in the array. (it does store an unnecessary pointer to mBuffer but w/e?)",
+      "revId": "ab8b1adcf88682bbe558d96663bc6684fa2e0135",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd5c872c_a9c3aa5d",
+        "filename": "src/dawn/utils/TerribleCommandBuffer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-01T07:40:43Z",
+      "side": 1,
+      "message": "nit: can this be an std::array? We\u0027re going to move away from C-style arrays with spanification.",
+      "revId": "ab8b1adcf88682bbe558d96663bc6684fa2e0135",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
