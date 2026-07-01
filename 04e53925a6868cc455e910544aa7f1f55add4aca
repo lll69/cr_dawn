@@ -16,6 +16,24 @@
       "message": "Did the `-*` get lost?",
       "revId": "04e53925a6868cc455e910544aa7f1f55add4aca",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0214375c_16ac3cef",
+        "filename": ".clang-tidy",
+        "patchSetId": 11
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-01T06:58:24Z",
+      "side": 0,
+      "message": "Good eye. I don\u0027t remember if I did that intentionally. Maybe I did because the default state is no checks enabled. Except...\n\nI ran the script with the old and new `.clang-tidy` and got the same results except for `readability-use-concise-preprocessor-directives` on one side and `clang-diagnostic-*` on the other side. So the default state is all checks disabled, *except* that results from the compiler get exposed as `clang-diagnostic-*` if that\u0027s not suppressed.\n\nI think I\u0027ll keep it like this, the `clang-diagnostic-*` results are easy to filter out and potentially useful - currently it\u0027s highlighting that `clang-diagnostic-unsafe-buffer-usage*` are actually triggering on some generated files. I guess the build doesn\u0027t enforce it for generated files (maybe because we disable warnings for them), but I don\u0027t know why clang-tidy _does_ run it. So that can be a reminder to figure that out someday.\n\nHere\u0027s the full output from the latest patchset:\nhttps://gist.github.com/kainino0x/499f69cbc479953e2c3dcc7cdd1fb490",
+      "parentUuid": "78a59fd0_eb38a35f",
+      "revId": "04e53925a6868cc455e910544aa7f1f55add4aca",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
