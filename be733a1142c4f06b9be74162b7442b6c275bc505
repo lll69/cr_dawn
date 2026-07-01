@@ -18,6 +18,42 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5815bbf1_b6305a78",
+        "filename": ".github/workflows/package-emdawnwebgpu.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 4847044
+      },
+      "writtenOn": "2026-07-01T06:40:23Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "e8989e2b_610b1c52",
+      "revId": "be733a1142c4f06b9be74162b7442b6c275bc505",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "593d0437_0018382b",
+        "filename": ".github/workflows/package-emdawnwebgpu.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 4847044
+      },
+      "writtenOn": "2026-07-01T06:40:23Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "e8989e2b_610b1c52",
+      "revId": "be733a1142c4f06b9be74162b7442b6c275bc505",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d03d843d_d7475736",
@@ -35,6 +71,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca369da8_feeb2b4c",
+        "filename": ".github/workflows/package-emdawnwebgpu.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 4847044
+      },
+      "writtenOn": "2026-07-01T06:40:23Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "d03d843d_d7475736",
+      "revId": "be733a1142c4f06b9be74162b7442b6c275bc505",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3635a987_fe9fe6f5",
@@ -48,6 +102,24 @@
       "writtenOn": "2026-07-01T03:30:19Z",
       "side": 1,
       "message": "```suggestion\ncmake --build out/wasm --target emdawnwebgpu_pkg emdawnwebgpu_link_test HelloTriangle\n```",
+      "revId": "be733a1142c4f06b9be74162b7442b6c275bc505",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3618cda8_231e95cb",
+        "filename": ".github/workflows/package-emdawnwebgpu.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 4847044
+      },
+      "writtenOn": "2026-07-01T06:40:23Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "3635a987_fe9fe6f5",
       "revId": "be733a1142c4f06b9be74162b7442b6c275bc505",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
