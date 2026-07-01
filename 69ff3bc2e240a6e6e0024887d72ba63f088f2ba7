@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "424f2bf9_6216d8eb",
+        "filename": "include/dawn/wire/Wire.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-01T07:46:59Z",
+      "side": 1,
+      "message": "I\u0027m wondering if we should mark this as volatile as well because in the WireServer we could be putting data in the command structs, and then read it back for additional logic, which could cause issues if an attacker overwrites the data in the meantime.",
+      "revId": "69ff3bc2e240a6e6e0024887d72ba63f088f2ba7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
