@@ -16,6 +16,224 @@
       "message": "I saw the comment on the other CL: https://dawn-review.git.corp.google.com/c/dawn/+/320715/comments/34a6041f_b9e1ece0\n\nDouble checking: So for mass changes like this (`-Wshadow`), do we prefer to update `.clang-tidy` to get it fixed?\n\n(There are likely other simliar flags like `-Wswitch-default`)",
       "revId": "8bb4434136cb2fd667f4fc0c0bf8340a93dfb460",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ef8a590_0acbcd0e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-01T00:00:57Z",
+      "side": 1,
+      "message": "I think we need to be a bit more intentional about our styles for this warning. IMO lot of Gemini\u0027s changes are a bit worse.\n\n- `nameIn` makes sense but wouldn\u0027t be necessary if we switched to using `mName` naming (or something like that) for public struct members.\n- For cases where the two variables are the same thing (like when they get passed into a lambda in some way) we could have a standard second name like `name` -\u003e `name_`",
+      "revId": "8bb4434136cb2fd667f4fc0c0bf8340a93dfb460",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1013f05_fe74e8ba",
+        "filename": "src/dawn/native/ExternalTexture.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-01T00:00:57Z",
+      "side": 1,
+      "message": "nit: rawParams",
+      "range": {
+        "startLine": 230,
+        "startChar": 52,
+        "endLine": 230,
+        "endChar": 53
+      },
+      "revId": "8bb4434136cb2fd667f4fc0c0bf8340a93dfb460",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "073ee623_a711f2bc",
+        "filename": "src/dawn/native/RenderPassWorkaroundsHelper.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-01T00:00:57Z",
+      "side": 1,
+      "message": "😕 I would argue this is a false positive even though it _technically_ isn\u0027t. By the same argument any other captured-by-copy variable is _technically_ a shadow. But that wouldn\u0027t make sense.\n\nAnyway this is clearer being named `temporaryResolveAttachments`, maybe we should adopt a style of `temporaryResolveAttachments_` where we need to silence a warning? It\u0027s kind of like an `x` vs `x\u0027` naming.",
+      "range": {
+        "startLine": 208,
+        "startChar": 22,
+        "endLine": 208,
+        "endChar": 33
+      },
+      "revId": "8bb4434136cb2fd667f4fc0c0bf8340a93dfb460",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5d92bcd_91e729d3",
+        "filename": "src/dawn/native/d3d11/QueueD3D11.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 592,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-01T00:00:57Z",
+      "side": 1,
+      "message": "It\u0027s unfortunate to need to come up with a different name, when really it\u0027s the same thing in a different scope.\n\nHere, I think we could just get rid of the local `completedSerial` and use the one outside by reference. That looks like it would work for a lot of other shadowings too. But I don\u0027t know how many, and I\u0027m on the fence about whether it\u0027s worthwhile to fix them now or not. If we don\u0027t fix them now, they\u0027ll be silenced by the renames. But it\u0027s also a bunch of work to do now.",
+      "range": {
+        "startLine": 592,
+        "startChar": 17,
+        "endLine": 592,
+        "endChar": 23
+      },
+      "revId": "8bb4434136cb2fd667f4fc0c0bf8340a93dfb460",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4b4a7b7_372c8574",
+        "filename": "src/dawn/native/d3d12/BindGroupD3D12.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-01T00:00:57Z",
+      "side": 1,
+      "message": "I don\u0027t know why this is a lambda at all, it seems to always be passed the same values. Maybe used to not be the case.",
+      "range": {
+        "startLine": 104,
+        "startChar": 21,
+        "endLine": 104,
+        "endChar": 45
+      },
+      "revId": "8bb4434136cb2fd667f4fc0c0bf8340a93dfb460",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a06a7836_8cdf77f0",
+        "filename": "src/dawn/native/metal/UtilsMetal.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-01T00:00:57Z",
+      "side": 1,
+      "message": "I think `bufferOffsetIn` would be more readable here.\n\nIt\u0027s kind of unfortunate that we have this issue for so many structs. Classes we use the `mMember` style but structs we don\u0027t.",
+      "range": {
+        "startLine": 98,
+        "startChar": 28,
+        "endLine": 98,
+        "endChar": 31
+      },
+      "revId": "8bb4434136cb2fd667f4fc0c0bf8340a93dfb460",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "adcb7a9f_e68b2c7e",
+        "filename": "src/dawn/native/opengl/QueueGL.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-01T00:00:57Z",
+      "side": 1,
+      "message": "srcSize",
+      "range": {
+        "startLine": 179,
+        "startChar": 63,
+        "endLine": 179,
+        "endChar": 65
+      },
+      "revId": "8bb4434136cb2fd667f4fc0c0bf8340a93dfb460",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "537f0e0a_2ac8dffc",
+        "filename": "src/dawn/native/opengl/TextureGL.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-01T00:00:57Z",
+      "side": 1,
+      "message": "mem",
+      "range": {
+        "startLine": 298,
+        "startChar": 18,
+        "endLine": 298,
+        "endChar": 19
+      },
+      "revId": "8bb4434136cb2fd667f4fc0c0bf8340a93dfb460",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a67f2d04_d71f23e7",
+        "filename": "src/dawn/native/opengl/TextureGL.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 646,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-01T00:00:57Z",
+      "side": 1,
+      "message": "tex",
+      "range": {
+        "startLine": 646,
+        "startChar": 36,
+        "endLine": 646,
+        "endChar": 37
+      },
+      "revId": "8bb4434136cb2fd667f4fc0c0bf8340a93dfb460",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e228b1de_383d919f",
+        "filename": "src/utils/BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-01T00:00:57Z",
+      "side": 1,
+      "message": "Maybe we should enable this. Add `TODO(crbug.com/529895490)`",
+      "revId": "8bb4434136cb2fd667f4fc0c0bf8340a93dfb460",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
