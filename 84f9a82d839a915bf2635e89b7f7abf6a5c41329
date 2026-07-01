@@ -1,0 +1,124 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54a640c1_5cf323bd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-01T02:22:40Z",
+      "side": 1,
+      "message": "I know this was WIP but it was a good chance for me to see what some of these warnings do.",
+      "revId": "84f9a82d839a915bf2635e89b7f7abf6a5c41329",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ddb2939a_5928965d",
+        "filename": "generator/templates/dawn/wire/WireCmd.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-01T02:22:40Z",
+      "side": 1,
+      "message": "This change is fine, but what warning did it come from? I\u0027m guessing `-Wtautological-type-limit-compare`. If so, this seems like it\u0027s kind of just sidestepping the warning - and if the warning improved, it would come back. That might be a warning we should just keep disabled (and we don\u0027t need to change the code).",
+      "revId": "84f9a82d839a915bf2635e89b7f7abf6a5c41329",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8725cf57_28f6925b",
+        "filename": "src/dawn/native/metal/CommandBufferMTL.mm",
+        "patchSetId": 5
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-01T02:22:40Z",
+      "side": 1,
+      "message": "I talked to @bajones@chromium.org a bit about this before, but there is an issue with warnings that make us add `static_cast`s: they take what used to be a safe implicit warning (here float-\u003edouble) and turn it into what could be an unsafe cast depending on the type being cast from. Of course it\u0027s actually fine (it\u0027s still float-\u003edouble), but you can\u0027t tell if it\u0027s uint64_t-\u003edouble or anything else.\n\nAs we look at this code I\u0027m starting to consider whether we should try to mostly avoid static_cast and constructor-style casts, and instead add some strictly typed specific helpers like:\n- float-to-double\n- signed-to-unsigned (same size)\n- unsigned-to-signed (same size)\n\nAnyway, for now, do this, it appears to be safest (it allows fewer conversions, under `-Weverything` - see https://godbolt.org/z/5Mxojdn4c):\n\n\n```suggestion\n                        double{attachmentInfo.clearDepth};\n```\n\n---\n\nSame for other `static_cast\u003cdouble\u003e` in this CL.",
+      "range": {
+        "startLine": 283,
+        "startChar": 24,
+        "endLine": 283,
+        "endChar": 43
+      },
+      "revId": "84f9a82d839a915bf2635e89b7f7abf6a5c41329",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fe71450_6c8c7073",
+        "filename": "src/dawn/native/metal/MultiDrawEncoder.mm",
+        "patchSetId": 5
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-01T02:22:40Z",
+      "side": 1,
+      "message": "While this fix does make sense for silencing `-Wnullable-to-nonnull-conversion`, I think it\u0027s also the case that just storing the thing in `const char*` (which is neither `_Nullable` nor `_Nonnull`) would also silence the warning: https://godbolt.org/z/M537fcPdT\n\nIn general, our entire codebase lives without any nullability checks except in very obscure cases like `std::string{[NSString UTF8String])`. And since they\u0027re not a security issue I don\u0027t think we\u0027re really interested in enabling them ever, so I\u0027d suggest just disabling this one too. It makes this code unnecessarily more complicated.\n\nFWIW, I\u0027m pretty sure `localizedDescription` should never return `nil` so this would never happen anyway.",
+      "range": {
+        "startLine": 237,
+        "startChar": 47,
+        "endLine": 237,
+        "endChar": 63
+      },
+      "revId": "84f9a82d839a915bf2635e89b7f7abf6a5c41329",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9999f1b3_30e66a67",
+        "filename": "src/utils/BUILD.gn",
+        "patchSetId": 5
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-01T02:22:40Z",
+      "side": 1,
+      "message": "```suggestion\n      # Disallows `default:` in switches that appear to be covered. Our switches\n      # are rarely actually covered. Note, crbug.com/515562283 may change this.\n      \"-Wno-covered-switch-default\",\n```",
+      "revId": "84f9a82d839a915bf2635e89b7f7abf6a5c41329",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13724611_354485c2",
+        "filename": "src/utils/BUILD.gn",
+        "patchSetId": 5
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-01T02:22:40Z",
+      "side": 1,
+      "message": "I think all of these could use a brief explanation of either what they do or why we don\u0027t want them. They\u0027re not really obvious what they do.",
+      "range": {
+        "startLine": 72,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 45
+      },
+      "revId": "84f9a82d839a915bf2635e89b7f7abf6a5c41329",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
