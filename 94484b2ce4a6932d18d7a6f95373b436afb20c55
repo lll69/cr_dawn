@@ -22,6 +22,30 @@
       },
       "revId": "94484b2ce4a6932d18d7a6f95373b436afb20c55",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d245176a_a37274cd",
+        "filename": "src/tint/lang/spirv/writer/raise/fork_explicit_layout_types.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2026-07-01T16:18:38Z",
+      "side": 0,
+      "message": "Oops sorry, fix here:\nhttps://dawn-review.git.corp.google.com/c/dawn/+/321175",
+      "parentUuid": "dadfaad8_bc835dd2",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 44
+      },
+      "revId": "94484b2ce4a6932d18d7a6f95373b436afb20c55",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
