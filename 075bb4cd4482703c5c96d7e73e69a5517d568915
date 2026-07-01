@@ -33,6 +33,23 @@
       "message": "lgtm",
       "revId": "075bb4cd4482703c5c96d7e73e69a5517d568915",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4ef9825_6b807da5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000277
+      },
+      "writtenOn": "2026-07-01T18:47:54Z",
+      "side": 1,
+      "message": "Oh, I wasn\u0027t aware Ken doesn\u0027t have +2 vote.\nKai, could you PTAL?",
+      "revId": "075bb4cd4482703c5c96d7e73e69a5517d568915",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
