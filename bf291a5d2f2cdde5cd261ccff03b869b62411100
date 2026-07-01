@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "963fa19f_3db1be48",
+        "filename": "generator/templates/dawn/wire/WireCmd.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 568,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-01T07:45:33Z",
+      "side": 1,
+      "message": "Can we check in `WireAlignSizeof` that `alignof(T) \u003c kWireAlignment`? I don\u0027t think it is checked anywhere at the moment.",
+      "revId": "bf291a5d2f2cdde5cd261ccff03b869b62411100",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7b636fb_93a47e72",
+        "filename": "generator/templates/dawn/wire/WireCmd.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 582,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-01T07:45:33Z",
+      "side": 1,
+      "message": "u-u-unit: it\u0027s the same but I would have checked for empty()",
+      "revId": "bf291a5d2f2cdde5cd261ccff03b869b62411100",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70641057_10728f3d",
+        "filename": "src/dawn/wire/WireDeserializeAllocator.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-01T07:45:33Z",
+      "side": 1,
+      "message": "`TakeFirst` would help here!",
+      "revId": "bf291a5d2f2cdde5cd261ccff03b869b62411100",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e50e692_09eb4854",
+        "filename": "src/dawn/wire/WireDeserializeAllocator.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-01T07:45:33Z",
+      "side": 1,
+      "message": "Can we have a TODO to use HeapArray?",
+      "revId": "bf291a5d2f2cdde5cd261ccff03b869b62411100",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ff36022_39318216",
+        "filename": "src/dawn/wire/WireDeserializeAllocator.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-01T07:45:33Z",
+      "side": 1,
+      "message": "And keep this one as UNSAFE_TODO since we\u0027ll fix it with the `HeapArray`?",
+      "revId": "bf291a5d2f2cdde5cd261ccff03b869b62411100",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f49e3d9_754e7dfa",
+        "filename": "src/dawn/wire/WireDeserializeAllocator.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-01T07:45:33Z",
+      "side": 1,
+      "message": "With an std::array, this could be a direct assignment into the span, without `DAWN_UNSAFE_BUFFERS`",
+      "revId": "bf291a5d2f2cdde5cd261ccff03b869b62411100",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "297fb284_4fd7841f",
+        "filename": "src/dawn/wire/WireDeserializeAllocator.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-01T07:45:33Z",
+      "side": 1,
+      "message": "nit: std::array",
+      "revId": "bf291a5d2f2cdde5cd261ccff03b869b62411100",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
