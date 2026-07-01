@@ -180,6 +180,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3c7f7a46_315b0d90",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-01T19:56:00Z",
+      "side": 1,
+      "message": "https://google.github.io/styleguide/cppguide.html#Variable_Names agrees, public struct members shouldn\u0027t have a special naming convention.\n\nLet\u0027s definitely start with at least `-Wno-shadow-field-in-constructor` `-Wno-shadow-uncaptured-local` and not do any of those renames yet.",
+      "parentUuid": "7e21fb73_57968805",
+      "revId": "8bb4434136cb2fd667f4fc0c0bf8340a93dfb460",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9303a541_cb96f77c",
         "filename": "src/dawn/native/BindGroup.cpp",
         "patchSetId": 4
