@@ -126,6 +126,42 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1d7c6709_c60d2616",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2026-07-01T04:01:07Z",
+      "side": 1,
+      "message": "Thanks for taking the time to look at the gemini renamings and provide this input.",
+      "parentUuid": "d66d9431_1310525f",
+      "revId": "8bb4434136cb2fd667f4fc0c0bf8340a93dfb460",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06f078f4_e30a0b6e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2026-07-01T04:01:07Z",
+      "side": 1,
+      "message": "Mark as resolve (Good for this CL)",
+      "parentUuid": "a2ae26da_2d50b5ff",
+      "revId": "8bb4434136cb2fd667f4fc0c0bf8340a93dfb460",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9303a541_cb96f77c",
         "filename": "src/dawn/native/BindGroup.cpp",
         "patchSetId": 4
@@ -137,6 +173,30 @@
       "writtenOn": "2026-07-01T01:13:01Z",
       "side": 1,
       "message": "call these `bindingLayout` to match `bindingInfo.bindingLayout` which is what it is",
+      "range": {
+        "startLine": 555,
+        "startChar": 45,
+        "endLine": 555,
+        "endChar": 49
+      },
+      "revId": "8bb4434136cb2fd667f4fc0c0bf8340a93dfb460",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed62f5fd_c44fc113",
+        "filename": "src/dawn/native/BindGroup.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 555,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2026-07-01T04:01:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9303a541_cb96f77c",
       "range": {
         "startLine": 555,
         "startChar": 45,
@@ -160,6 +220,30 @@
       "writtenOn": "2026-07-01T00:00:57Z",
       "side": 1,
       "message": "nit: rawParams",
+      "range": {
+        "startLine": 230,
+        "startChar": 52,
+        "endLine": 230,
+        "endChar": 53
+      },
+      "revId": "8bb4434136cb2fd667f4fc0c0bf8340a93dfb460",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cf732ec_1d6a4848",
+        "filename": "src/dawn/native/ExternalTexture.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2026-07-01T04:01:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a1013f05_fe74e8ba",
       "range": {
         "startLine": 230,
         "startChar": 52,
@@ -217,6 +301,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "61fea453_93c5d0de",
+        "filename": "src/dawn/native/RenderPassWorkaroundsHelper.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2026-07-01T04:01:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "073ee623_a711f2bc",
+      "range": {
+        "startLine": 208,
+        "startChar": 22,
+        "endLine": 208,
+        "endChar": 33
+      },
+      "revId": "8bb4434136cb2fd667f4fc0c0bf8340a93dfb460",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "806d9072_8a62c814",
@@ -230,6 +338,30 @@
       "writtenOn": "2026-07-01T01:13:01Z",
       "side": 1,
       "message": "If this is the same as `idx` it should use a standard second name. If not it should have a more specific name.",
+      "range": {
+        "startLine": 227,
+        "startChar": 51,
+        "endLine": 227,
+        "endChar": 56
+      },
+      "revId": "8bb4434136cb2fd667f4fc0c0bf8340a93dfb460",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b925f3cd_bd6ec9af",
+        "filename": "src/dawn/native/d3d11/BindGroupTrackerD3D11.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2026-07-01T04:01:07Z",
+      "side": 1,
+      "message": "Done (`idx_`)",
+      "parentUuid": "806d9072_8a62c814",
       "range": {
         "startLine": 227,
         "startChar": 51,
@@ -287,6 +419,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "974e4187_aa12a17f",
+        "filename": "src/dawn/native/d3d11/QueueD3D11.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 592,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2026-07-01T04:01:07Z",
+      "side": 1,
+      "message": "Done (Using retCompletedSerial)",
+      "parentUuid": "b5775146_946b9f1d",
+      "range": {
+        "startLine": 592,
+        "startChar": 17,
+        "endLine": 592,
+        "endChar": 23
+      },
+      "revId": "8bb4434136cb2fd667f4fc0c0bf8340a93dfb460",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e4b4a7b7_372c8574",
@@ -300,6 +456,30 @@
       "writtenOn": "2026-07-01T00:00:57Z",
       "side": 1,
       "message": "I don\u0027t know why this is a lambda at all, it seems to always be passed the same values. Maybe used to not be the case.",
+      "range": {
+        "startLine": 104,
+        "startChar": 21,
+        "endLine": 104,
+        "endChar": 45
+      },
+      "revId": "8bb4434136cb2fd667f4fc0c0bf8340a93dfb460",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "478fa153_6e731175",
+        "filename": "src/dawn/native/d3d12/BindGroupD3D12.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2026-07-01T04:01:07Z",
+      "side": 1,
+      "message": "I think it\u0027s because there\u0027s 2 occurances below and want to avoid duplicated logic?\nBut given that isDynamic is fixed throughout the process, just changed to capture isDynamic by value and removed the function arg passed in",
+      "parentUuid": "e4b4a7b7_372c8574",
       "range": {
         "startLine": 104,
         "startChar": 21,
@@ -357,6 +537,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3c828c2_ee8b9d59",
+        "filename": "src/dawn/native/metal/UtilsMetal.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2026-07-01T04:01:07Z",
+      "side": 1,
+      "message": "tint has a `docs/tint/style_guide.md` (But This style_guide itself is using a different style (using _) compared to other md in the same folder (using -)...). I add a `docs/dawn/style_guide.md` with class member m prefix and struct constructor in _ to start with.\n\nFor this I just change to use underscore suffix for function input arg.",
+      "parentUuid": "a06a7836_8cdf77f0",
+      "range": {
+        "startLine": 98,
+        "startChar": 28,
+        "endLine": 98,
+        "endChar": 31
+      },
+      "revId": "8bb4434136cb2fd667f4fc0c0bf8340a93dfb460",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "adcb7a9f_e68b2c7e",
@@ -370,6 +574,30 @@
       "writtenOn": "2026-07-01T00:00:57Z",
       "side": 1,
       "message": "srcSize",
+      "range": {
+        "startLine": 179,
+        "startChar": 63,
+        "endLine": 179,
+        "endChar": 65
+      },
+      "revId": "8bb4434136cb2fd667f4fc0c0bf8340a93dfb460",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29aabfd0_2ed1ddf8",
+        "filename": "src/dawn/native/opengl/QueueGL.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2026-07-01T04:01:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "adcb7a9f_e68b2c7e",
       "range": {
         "startLine": 179,
         "startChar": 63,
@@ -416,6 +644,30 @@
       "writtenOn": "2026-07-01T01:13:01Z",
       "side": 1,
       "message": "Actually maybe something like `memory_` or `ownedSharedTextureMemory`",
+      "parentUuid": "537f0e0a_2ac8dffc",
+      "range": {
+        "startLine": 298,
+        "startChar": 18,
+        "endLine": 298,
+        "endChar": 19
+      },
+      "revId": "8bb4434136cb2fd667f4fc0c0bf8340a93dfb460",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af29670b_c6af3b96",
+        "filename": "src/dawn/native/opengl/TextureGL.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2026-07-01T04:01:07Z",
+      "side": 1,
+      "message": "Done",
       "parentUuid": "537f0e0a_2ac8dffc",
       "range": {
         "startLine": 298,
@@ -474,6 +726,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "34c5309d_27aacbb9",
+        "filename": "src/dawn/native/opengl/TextureGL.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 646,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2026-07-01T04:01:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a67f2d04_d71f23e7",
+      "range": {
+        "startLine": 646,
+        "startChar": 36,
+        "endLine": 646,
+        "endChar": 37
+      },
+      "revId": "8bb4434136cb2fd667f4fc0c0bf8340a93dfb460",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "84d9bf96_0224b64c",
@@ -497,6 +773,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d1339f5_97a76588",
+        "filename": "src/dawn/native/vulkan/TextureVk.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1152,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2026-07-01T04:01:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "84d9bf96_0224b64c",
+      "range": {
+        "startLine": 1152,
+        "startChar": 43,
+        "endLine": 1152,
+        "endChar": 45
+      },
+      "revId": "8bb4434136cb2fd667f4fc0c0bf8340a93dfb460",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e228b1de_383d919f",
@@ -510,6 +810,24 @@
       "writtenOn": "2026-07-01T00:00:57Z",
       "side": 1,
       "message": "Maybe we should enable this. Add `TODO(crbug.com/529895490)`",
+      "revId": "8bb4434136cb2fd667f4fc0c0bf8340a93dfb460",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16f7472a_449eddb4",
+        "filename": "src/utils/BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2026-07-01T04:01:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e228b1de_383d919f",
       "revId": "8bb4434136cb2fd667f4fc0c0bf8340a93dfb460",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
