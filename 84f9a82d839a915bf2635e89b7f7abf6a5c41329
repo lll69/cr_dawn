@@ -84,6 +84,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9d5ef3df_97ac4f03",
+        "filename": "src/dawn/native/metal/CommandBufferMTL.mm",
+        "patchSetId": 5
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-01T02:36:20Z",
+      "side": 1,
+      "message": "I realized that info should all go on a bug, so posted it here https://crbug.com/42240462#comment6",
+      "parentUuid": "2a359420_b77de742",
+      "range": {
+        "startLine": 283,
+        "startChar": 24,
+        "endLine": 283,
+        "endChar": 43
+      },
+      "revId": "84f9a82d839a915bf2635e89b7f7abf6a5c41329",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8fe71450_6c8c7073",
         "filename": "src/dawn/native/metal/MultiDrawEncoder.mm",
         "patchSetId": 5
