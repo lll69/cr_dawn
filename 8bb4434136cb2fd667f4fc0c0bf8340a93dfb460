@@ -73,6 +73,41 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "884fa93c_a68f60c9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-01T01:18:12Z",
+      "side": 1,
+      "message": "Oh I was going to also mention that there are several other warnings in the `-Wshadow`/`-Wshadow-all` group, and one good way to split up the CLs would be one per individual warning. https://clang.llvm.org/docs/DiagnosticsReference.html\n\nAnother option for the `*In` renames is to use `-Wno-shadow-field-in-constructor`, which would be pretty reasonable (though I am still in favor of switching to `m*` for those).",
+      "parentUuid": "2456969e_8a1efe5e",
+      "revId": "8bb4434136cb2fd667f4fc0c0bf8340a93dfb460",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a6b5f7a_ea4a18cd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-01T01:18:12Z",
+      "side": 1,
+      "message": "\u0027",
+      "revId": "8bb4434136cb2fd667f4fc0c0bf8340a93dfb460",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9303a541_cb96f77c",
         "filename": "src/dawn/native/BindGroup.cpp",
         "patchSetId": 4
