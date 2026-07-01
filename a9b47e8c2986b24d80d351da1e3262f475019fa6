@@ -126,6 +126,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0d622d23_3f2f1676",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-01T08:44:20Z",
+      "side": 1,
+      "message": "IDK, `[[maybe_unused]]` adds a lot of visual noise, especially for virtual function implementation that don\u0027t need some arguments etc. Cases seem like they would be:\n\n - Such virtual functions (the majority of cases), so we don\u0027t gain much from keeping the param name around since it is defined in the virtual function declaration.\n - Code with ifdefs, here `[[maybe_unused]]` makes sense as we still need to name the parameter, sometimes.\n - Arguments that are just not used, and the function prototype should remove them.",
+      "parentUuid": "ef2b458d_6f802c3e",
+      "revId": "a9b47e8c2986b24d80d351da1e3262f475019fa6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0afe6aef_499c85c2",
         "filename": "generator/templates/dawn_proc.cpp",
         "patchSetId": 1
