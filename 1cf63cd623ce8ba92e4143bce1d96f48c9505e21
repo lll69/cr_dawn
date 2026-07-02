@@ -16,6 +16,41 @@
       "message": "It looks like if I add `litert_lm_benchmark` to any existing target bundles, that\u0027s going to cause it to be run on CQ, is that right? Should I create new builders that are not mirrored to trybots if I want to run this on CI-only or is there a simpler way to filter/exclude some tests from the CQ mirrored bots?",
       "revId": "1cf63cd623ce8ba92e4143bce1d96f48c9505e21",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98da265a_2ec8f0b0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000277
+      },
+      "writtenOn": "2026-07-02T20:43:06Z",
+      "side": 1,
+      "message": "Yes, that\u0027s right.\nTo exclude tests from CQ you can use `ci_only`.\nThere are several places where it can be set, e.g. here https://source.chromium.org/chromium/chromium/src/+/main:infra/config/targets/bundles.star;l\u003d192;drc\u003da0ac3d3fb3d597247fa9a7855f6fdda349ad0afe\n\nBut I wonder, if this is a benchmark, you\u0027d probably want to track performance results over time?\nThe approach that we took in ANGLE is to run a smoke test, one frame, version of the benchmark on the CQ, to ensure that CLs don\u0027t break Perf bots.\nhttps://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/infra/config/tests.star;l\u003d946;drc\u003d5df1db7ad5443ac65320967af7f5693aeb87b820\n\nThen, Perf bots are separate from other bots and only run the perf tests, e.g. https://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/infra/config/angle_ci.star;l\u003d176;drc\u003d8912cf8fe56df74a8c280a6a8e5419f22c248ebc\n\nThey upload the results to Skia Perf, where one can set up alerts for perf regressions. https://angle-perf.luci.app/\n\nOne thing we are missing in ANGLE is Pinpoint which allows to bisect regressions and test regression fix CLs. No idea how hard is to set these up.\n\nOne note, though - because we don\u0027t use dedicated HW for Perf testing, there is a lot of variance in Perf results, which ANGLE team had to find ways to deal with in https://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/src/tests/run_perf_tests.py.\nE.g. running the same test in parallel on several machines and taking the mean as the result.",
+      "parentUuid": "a22e192b_9a24b154",
+      "revId": "1cf63cd623ce8ba92e4143bce1d96f48c9505e21",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eab5d51b_297123bd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000277
+      },
+      "writtenOn": "2026-07-02T20:43:06Z",
+      "side": 1,
+      "message": "We\u0027ll need to discuss how long these tests take and which HW do you want to use.\nSome of our pools can\u0027t handle any additional usage.",
+      "revId": "1cf63cd623ce8ba92e4143bce1d96f48c9505e21",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
