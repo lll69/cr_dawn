@@ -349,6 +349,24 @@
       "parentUuid": "ac3047be_06f4447d",
       "revId": "f669eb63731f674b498a680bbfc662ac48825f81",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f7f9101_3bb64a54",
+        "filename": "src/dawn/tests/unittests/validation/ResourceTableValidationTests.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1604,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2026-07-02T17:53:32Z",
+      "side": 1,
+      "message": "Nevermind, I made the changes and it\u0027s fine.",
+      "parentUuid": "e90787f4_92222219",
+      "revId": "f669eb63731f674b498a680bbfc662ac48825f81",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
