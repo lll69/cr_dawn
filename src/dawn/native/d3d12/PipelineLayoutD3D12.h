@@ -103,6 +103,7 @@ class PipelineLayout final : public PipelineLayoutBase {
     using DynamicStorageBufferInfo = PerBindGroup<BindGroupDynamicStorageBufferInfo>;
 
     const DynamicStorageBufferInfo& GetDynamicStorageBufferInfo() const;
+    uint32_t GetDynamicStorageBufferCount() const;
 
   private:
     ~PipelineLayout() override = default;
@@ -118,6 +119,7 @@ class PipelineLayout final : public PipelineLayoutBase {
     PerBindGroup<uint32_t> mSamplerRootParameterIndices;
     PerBindGroup<ityp::vector<BindingIndex, uint32_t>> mDynamicUniformRootParameterIndices;
     DynamicStorageBufferInfo mDynamicStorageBufferInfo;
+    uint32_t mDynamicStorageBufferCount = 0;
     uint32_t mResourceTableCbvUavSrvRootParameterIndex;
     uint32_t mResourceTableSamplerRootParameterIndex;
     uint32_t mDynamicStorageBufferLengthsParameterIndex;
