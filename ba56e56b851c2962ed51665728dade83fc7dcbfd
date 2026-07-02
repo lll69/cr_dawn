@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4205d6c8_b49d064a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2026-07-02T13:54:19Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by Spellchecker: \"benchamrk\" is a possible misspelling of \"benchmark\".\n\nTo bypass Spellchecker, a...\n\n\"benchamrk\" is a possible misspelling of \"benchmark\".\n\nTo bypass Spellchecker, add a footer with DISABLE_SPELLCHECKER",
+      "range": {
+        "startLine": 12,
+        "startChar": 10,
+        "endLine": 12,
+        "endChar": 19
+      },
+      "revId": "ba56e56b851c2962ed51665728dade83fc7dcbfd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
