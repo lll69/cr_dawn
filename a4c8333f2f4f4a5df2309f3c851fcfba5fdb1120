@@ -34,6 +34,24 @@
       "parentUuid": "65c0631f_2c2fd284",
       "revId": "a4c8333f2f4f4a5df2309f3c851fcfba5fdb1120",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76d2766a_e4a6d5b3",
+        "filename": "docs/dawn/style_guide.md",
+        "patchSetId": 8
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-02T04:19:03Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "351a388a_33f9d210",
+      "revId": "a4c8333f2f4f4a5df2309f3c851fcfba5fdb1120",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }

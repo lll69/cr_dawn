@@ -3,6 +3,29 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "d54f6aad_a49ff790",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-02T04:19:03Z",
+      "side": 1,
+      "message": "nice, this is very good to clean up so we can understand our config better.",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 60
+      },
+      "revId": "77b279c090b8a215fbb69c1c5fea3c81df5d8e6a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "8b7ecec1_4a8673b2",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 9
