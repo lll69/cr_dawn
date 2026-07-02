@@ -144,6 +144,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "807892f7_2c3fed3a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2026-07-02T13:04:01Z",
+      "side": 1,
+      "message": "In tint we just used `[[maybe_unused]]` and it\u0027s been fine. We don\u0027t have as many callback as Dawn though.\n\nArguments that aren\u0027t used I think should be marked, same with ifdef code. The callbacks I could go either way on.",
+      "parentUuid": "0d622d23_3f2f1676",
+      "revId": "a9b47e8c2986b24d80d351da1e3262f475019fa6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0afe6aef_499c85c2",
         "filename": "generator/templates/dawn_proc.cpp",
         "patchSetId": 1
