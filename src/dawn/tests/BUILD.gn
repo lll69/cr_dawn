@@ -422,7 +422,10 @@ dawn_test("dawn_unittests") {
   }
 
   if (dawn_enable_d3d12) {
-    sources += [ "unittests/d3d12/CopySplitTests.cpp" ]
+    sources += [
+      "unittests/d3d12/CopySplitTests.cpp",
+      "unittests/d3d12/ImmediatesLayoutD3D12Tests.cpp",
+    ]
   }
 
   if (dawn_enable_webgpu_on_webgpu) {

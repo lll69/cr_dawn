@@ -30,6 +30,7 @@
 namespace dawn::native {
 uint32_t GetImmediateIndexInPipeline(const uint32_t layoutOffset,
                                      const ImmediateMask& pipelineImmediateMask) {
-    return uint32_t((((1u << layoutOffset) - 1u) & pipelineImmediateMask).count());
+    return static_cast<uint32_t>(
+        (((static_cast<uint64_t>(1) << layoutOffset) - 1u) & pipelineImmediateMask).count());
 }
 }  // namespace dawn::native
