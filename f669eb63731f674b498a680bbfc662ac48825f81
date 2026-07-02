@@ -35,6 +35,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "19c09070_024a27d8",
+        "filename": "src/dawn/native/ResourceTable.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 514,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2026-07-02T17:25:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2e9fe7f1_cf12a442",
+      "revId": "f669eb63731f674b498a680bbfc662ac48825f81",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "766862c3_f6dcadac",
@@ -48,6 +66,24 @@
       "writtenOn": "2026-06-15T14:00:17Z",
       "side": 1,
       "message": "Instead of having a callback from the backends, how about bundling the need to handle the visibility change (from invisible to visible) in the transactions, either as part of the current transaction structure per slot, or a separate list that\u0027s per-resource and not per-slot?",
+      "revId": "f669eb63731f674b498a680bbfc662ac48825f81",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "414d88c7_bb1d6a06",
+        "filename": "src/dawn/native/ResourceTable.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 546,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2026-07-02T17:25:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "766862c3_f6dcadac",
       "revId": "f669eb63731f674b498a680bbfc662ac48825f81",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -69,6 +105,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "79b6a7f7_951a0cd4",
+        "filename": "src/dawn/native/ResourceTable.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2026-07-02T17:25:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "80e3d5cc_7d7d51da",
+      "revId": "f669eb63731f674b498a680bbfc662ac48825f81",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8b8b93c3_03275514",
@@ -86,6 +140,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "790793f2_c8568a1b",
+        "filename": "src/dawn/native/vulkan/CommandBufferVk.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2026-07-02T17:25:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8b8b93c3_03275514",
+      "revId": "f669eb63731f674b498a680bbfc662ac48825f81",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "864ddce8_6f9501bd",
@@ -99,6 +171,24 @@
       "writtenOn": "2026-06-15T14:00:17Z",
       "side": 1,
       "message": "Is there value in having two different calls? AFAIU they\u0027ll always be together.",
+      "revId": "f669eb63731f674b498a680bbfc662ac48825f81",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11f95cee_acb39f6e",
+        "filename": "src/dawn/native/vulkan/CommandBufferVk.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2026-07-02T17:25:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "864ddce8_6f9501bd",
       "revId": "f669eb63731f674b498a680bbfc662ac48825f81",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -138,6 +228,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b32e53b_e0791ede",
+        "filename": "src/dawn/tests/end2end/ResourceTableTests.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2026-07-02T17:25:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aac77008_ad071820",
+      "revId": "f669eb63731f674b498a680bbfc662ac48825f81",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "65a4fb56_62df60a9",
@@ -151,6 +259,24 @@
       "writtenOn": "2026-06-15T14:00:17Z",
       "side": 1,
       "message": "Can we have TODOs for depth attachment, including depthReadOnly being visible in the resource table?",
+      "revId": "f669eb63731f674b498a680bbfc662ac48825f81",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ff1f055_02e52e8f",
+        "filename": "src/dawn/tests/end2end/ResourceTableTests.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 939,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2026-07-02T17:25:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "65a4fb56_62df60a9",
       "revId": "f669eb63731f674b498a680bbfc662ac48825f81",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -174,6 +300,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5075710c_064d08a3",
+        "filename": "src/dawn/tests/end2end/ResourceTableTests.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1043,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2026-07-02T17:25:19Z",
+      "side": 1,
+      "message": "We already have two tests that I\u0027ve updated in this CL with destroying textures, like:\n```\nTEST_P(ResourceTableTests, HasResourceOneTextureDestroy)\nTEST_P(ResourceTableTests, HasResourceUpdateWithTextureAlreadyDestroyed)\n```\nIs there something more you\u0027d like to see?\nI\u0027ve added the TODO for STM access to these tests.",
+      "parentUuid": "8c829315_b3c3ad4f",
+      "revId": "f669eb63731f674b498a680bbfc662ac48825f81",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ac3047be_06f4447d",
         "filename": "src/dawn/tests/unittests/validation/ResourceTableValidationTests.cpp",
         "patchSetId": 3
@@ -185,6 +329,24 @@
       "writtenOn": "2026-06-15T14:00:17Z",
       "side": 1,
       "message": "Unless it causes other problems, I\u0027d rather disallow this for now just in case the heterogeneous bindless story requires it in the future.",
+      "revId": "f669eb63731f674b498a680bbfc662ac48825f81",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e90787f4_92222219",
+        "filename": "src/dawn/tests/unittests/validation/ResourceTableValidationTests.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1604,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2026-07-02T17:25:19Z",
+      "side": 1,
+      "message": "If we do this, then we\u0027d be forced to create a separate texture view for the resource table vs the texture view we\u0027d create for a bind group. For example, we\u0027d create a view that\u0027s \"TextureBinding|StorageBinding\" for the BindGroup, and a separate view that\u0027s only \"TextureBinding\" for the ResourceTable. Is this what we want for now?",
+      "parentUuid": "ac3047be_06f4447d",
       "revId": "f669eb63731f674b498a680bbfc662ac48825f81",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }

@@ -86,6 +86,24 @@
       "message": "We still need these TODOs about imported textures somewhere. It\u0027s something that we need to solve before OT as the canvas texture for example is an imported texture.",
       "revId": "d129410fa66282ec07b836b639fba6060d3e9769",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "596b13da_f10a66df",
+        "filename": "src/dawn/native/vulkan/TextureVk.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1411,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2026-07-02T17:25:19Z",
+      "side": 0,
+      "message": "I\u0027m not sure I understand the full context of this bug. It says:\n\n\"There are non-trivial implications of using texture pinning with textures imported from SharedTextureMemory as they need to be implicitly unpinned when EndAccess is called. ...\"\n\nWith this change, it would be implicitly \"unpinned\" when EndAccess is called, right?",
+      "parentUuid": "8972cb8b_cf0f820d",
+      "revId": "d129410fa66282ec07b836b639fba6060d3e9769",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
