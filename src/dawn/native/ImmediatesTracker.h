@@ -32,6 +32,7 @@
 #include <array>
 #include <bitset>
 #include <cstddef>
+#include <ranges>
 
 #include "ImmediatesLayout.h"
 #include "partition_alloc/pointers/raw_ptr_exclusion.h"
@@ -52,7 +53,9 @@ struct ImmediateDataContent {
     const T* operator->() const { return reinterpret_cast<const T*>(&mData); }
     T* operator->() { return reinterpret_cast<T*>(&mData); }
 
-    const unsigned char* data() const { return mData; }
+    const unsigned char* data() const {
+        return reinterpret_cast<const unsigned char*>(mData.data());
+    }
 
     template <typename Out>
     const Out* Get(uint32_t offset) const {
@@ -66,8 +69,13 @@ struct ImmediateDataContent {
         return reinterpret_cast<Out*>(&DAWN_UNSAFE_TODO(mData[offset]));
     }
 
+    // Returns a bounds-checked writable view of `count` bytes starting at `offset`.
+    Span<std::byte> GetSpan(uint32_t offset, uint32_t count) {
+        return Span<std::byte>(mData).subspan(offset, count);
+    }
+
   private:
-    alignas(T) unsigned char mData[sizeof(T)] = {0};
+    alignas(T) std::array<std::byte, sizeof(T)> mData = {};
 };
 
 // TODO(crbug.com/366291600): Add inheritance ability(like BindGroupTracker) so that it can inherit
@@ -78,10 +86,11 @@ class UserImmediatesTrackerBase {
     UserImmediatesTrackerBase() {}
 
     // Setters
-    void SetImmediates(uint32_t offset, uint8_t* values, uint32_t size) {
-        uint8_t* destData = mContent.template Get<uint8_t>(offsetof(T, userImmediates) + offset);
-        if (DAWN_UNSAFE_TODO(memcmp(destData, values, size)) != 0) {
-            DAWN_UNSAFE_TODO(memcpy(destData, values, size));
+    void SetImmediates(uint32_t offset, const uint8_t* values, uint32_t size) {
+        // SAFETY: the caller guarantees values points to at least size valid bytes.
+        Span<const std::byte> data = DAWN_UNSAFE_BUFFERS(
+            Span<const std::byte>(reinterpret_cast<const std::byte*>(values), size));
+        if (WriteImmediates(offsetof(T, userImmediates) + offset, data)) {
             mDirty |= GetImmediateBlockBits(offsetof(T, userImmediates), sizeof(UserImmediates));
         }
     }
@@ -106,12 +115,29 @@ class UserImmediatesTrackerBase {
   protected:
     template <typename U>
     void UpdateImmediates(size_t dataOffset, const U& data) {
-        constexpr size_t dataSize = sizeof(U);
-        U* destData = mContent.template Get<U>(uint32_t(dataOffset));
-        if (DAWN_UNSAFE_TODO(memcmp(destData, &data, dataSize)) != 0) {
-            DAWN_UNSAFE_TODO(memcpy(destData, &data, dataSize));
-            mDirty |= GetImmediateBlockBits(dataOffset, dataSize);
+        if (WriteImmediates(dataOffset, ByteSpanFromRef(data))) {
+            mDirty |= GetImmediateBlockBits(dataOffset, sizeof(U));
         }
+    }
+
+    void UpdateImmediates(size_t dataOffset, Span<const std::byte> data) {
+        if (WriteImmediates(dataOffset, data)) {
+            mDirty |= GetImmediateBlockBits(dataOffset, data.size());
+        }
+    }
+
+    // Writes data into the immediate content at dataOffset if it differs from what is already
+    // there. Returns true if the content changed.
+    bool WriteImmediates(size_t dataOffset, Span<const std::byte> data) {
+        Span<std::byte> dest =
+            mContent.GetSpan(static_cast<uint32_t>(dataOffset), static_cast<uint32_t>(data.size()));
+        // TODO(crbug.com/532229506): Use Span::operator== once it exists.
+        if (std::ranges::equal(dest, data)) {
+            return false;
+        }
+        // TODO(crbug.com/524406299): Use Span::CopyFrom once it exists.
+        std::ranges::copy(data, dest.begin());
+        return true;
     }
 
     ImmediateDataContent<T> mContent;
