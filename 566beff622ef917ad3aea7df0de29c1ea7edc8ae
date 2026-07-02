@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4c9c282_79fe0dfa",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-02T12:24:34Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by Spellchecker: \"supresses\" is a possible misspelling of \"suppresses\".\n\nTo bypass Spellchecker, ...\n\n\"supresses\" is a possible misspelling of \"suppresses\".\n\nTo bypass Spellchecker, add a footer with DISABLE_SPELLCHECKER",
+      "range": {
+        "startLine": 12,
+        "startChar": 5,
+        "endLine": 12,
+        "endChar": 14
+      },
+      "revId": "566beff622ef917ad3aea7df0de29c1ea7edc8ae",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "c95ddccd_278f17af",
@@ -31,6 +54,23 @@
       "writtenOn": "2026-07-02T04:08:05Z",
       "side": 1,
       "message": "`sign_cast` definitely makes this more readable than the old version in the other CL, especially for `size_t` \u003c-\u003e `ptrdiff_t`. Glad that works.",
+      "revId": "566beff622ef917ad3aea7df0de29c1ea7edc8ae",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "442f0ecf_3cb3e0dc",
+        "filename": "generator/templates/opengl/OpenGLFunctionsBase.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-02T12:24:34Z",
+      "side": 1,
+      "message": "`GetStringi` takes an integer and  `GetIntegerv` returns one, which is why everything is integer is, when is the sign-conversion happening?",
       "revId": "566beff622ef917ad3aea7df0de29c1ea7edc8ae",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
