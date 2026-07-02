@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "af81256b_31636888",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-02T12:13:23Z",
+      "side": 1,
+      "message": "I think it\u0027s ok if a buffer is created `mappedAtCreation` with `SharedBufferMemory` but you can\u0027t call `GetMappedRange` until `BeginAccess`. In the case of UMA, the creation of the buffer and `BeginAccess` will be done before the buffer is used for anything else.",
+      "parentUuid": "c9570d7c_8dd8c079",
+      "revId": "308bdd2a47826e2dd2675fae7e4d404311cc895c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ef7c2456_d30b1e07",
         "filename": "src/dawn/tests/white_box/SharedBufferMemoryTests.cpp",
         "patchSetId": 3
