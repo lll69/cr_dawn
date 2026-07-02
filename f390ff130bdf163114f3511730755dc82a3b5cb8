@@ -36,6 +36,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6202f28_402b6f40",
+        "filename": "tools/run-tricium-clang-tidy.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2026-07-02T19:51:31Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "7cba8b84_cd32587d",
+      "revId": "f390ff130bdf163114f3511730755dc82a3b5cb8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "826d7187_b1a5ba32",
