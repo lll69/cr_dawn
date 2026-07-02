@@ -323,6 +323,24 @@ MaybeError RenderPipeline::InitializeImpl() {
                                                 sizeof(FirstIndexOffset));
     }
 
+    uint32_t dynamicStorageBufferCount = ToBackend(GetLayout())->GetDynamicStorageBufferCount();
+    if (dynamicStorageBufferCount > 0) {
+        // StorageBuffer related transforms uses array<vec4<u32>> to store value. This fits hlsl
+        // cbuffer alignment requirement and opitmize the byte size.
+        constexpr uint32_t kAlignmentBytes = 16u;
+        uint32_t memberByteSize = dynamicStorageBufferCount * kImmediateElementByteSize;
+
+        mImmediateMask |= GetImmediateBlockBitsWithPadding(
+            mImmediateMask, offsetof(RenderImmediates, lengthsAlignmentPadding),
+            offsetof(RenderImmediates, storageBufferDynamicLengths), memberByteSize,
+            kAlignmentBytes);
+
+        mImmediateMask |= GetImmediateBlockBitsWithPadding(
+            mImmediateMask, offsetof(RenderImmediates, offsetsAlignmentPadding),
+            offsetof(RenderImmediates, storageBufferDynamicOffsets), memberByteSize,
+            kAlignmentBytes);
+    }
+
     // Create PipelineLayoutHandle after setup internal immediates.
     DAWN_TRY_ASSIGN(mPipelineLayoutHandle,
                     ToBackend(GetLayout())->GetOrCreatePipelineLayoutHandle(GetImmediateMask()));
