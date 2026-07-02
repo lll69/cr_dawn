@@ -28,6 +28,7 @@
 #ifndef SRC_DAWN_NATIVE_D3D12_IMMEDIATESLAYOUTD3D12_H_
 #define SRC_DAWN_NATIVE_D3D12_IMMEDIATESLAYOUTD3D12_H_
 
+#include "src/dawn/common/Constants.h"
 #include "src/dawn/native/ImmediatesLayout.h"
 
 namespace dawn::native::d3d12 {
@@ -44,11 +45,31 @@ struct FirstIndexOffset {
     uint32_t firstInstance;
 };
 
+struct DynamicStorageBufferLengths {
+    uint32_t storageBufferDynamicLengths[kMaxDynamicStorageBuffersPerPipelineLayout];
+};
+
+struct DynamicStorageBufferOffsets {
+    uint32_t storageBufferDynamicOffsets[kMaxDynamicStorageBuffersPerPipelineLayout];
+};
+
 // Define render pipeline immediates layout. Append members to expand the layout.
 struct RenderImmediates {
     UserImmediates userImmediates;
 
     FirstIndexOffset firstIndexOffset;
+
+    // The dynamic storage buffer arrays are emitted by Tint as array<vec4<u32>>, whose HLSL
+    // constant-buffer elements require 16-byte alignment. These padding members reserve the slots
+    // whose mask bits are set at pipeline creation to push the following member onto a 16-byte
+    // (4-slot) boundary in the compacted immediate layout.
+    uint32_t lengthsAlignmentPadding[4];
+
+    DynamicStorageBufferLengths storageBufferDynamicLengths;
+
+    uint32_t offsetsAlignmentPadding[4];
+
+    DynamicStorageBufferOffsets storageBufferDynamicOffsets;
 };
 
 // Define compute pipeline immediates layout. Append members to expand the layout.
@@ -56,8 +77,45 @@ struct ComputeImmediates {
     UserImmediates userImmediates;
 
     NumWorkgroupsDimensions numWorkgroups;
+
+    // See RenderImmediates: reserve slots to 16-byte-align the following array in the compacted
+    // immediate layout. uint32_t[4] to keep offsetof consistent with the immediate mask bits.
+    uint32_t lengthsAlignmentPadding[4];
+
+    DynamicStorageBufferLengths storageBufferDynamicLengths;
+
+    uint32_t offsetsAlignmentPadding[4];
+
+    DynamicStorageBufferOffsets storageBufferDynamicOffsets;
 };
 DAWN_DISABLE_STRUCT_PADDING_WARNINGS
+
+static_assert(sizeof(ComputeImmediates) <= kMaxImmediateMaskBits * kImmediateElementByteSize,
+              "ComputeImmediates must fit within the immediate mask budget.");
+static_assert(sizeof(RenderImmediates) <= kMaxImmediateMaskBits * kImmediateElementByteSize,
+              "RenderImmediates must fit within the immediate mask budget.");
+
+// Returns the immediate mask bits for a member that must be aligned in the compacted layout,
+// together with the padding bits that precede it. The member's compacted position is determined by
+// the set bits below it, so this reserves just enough leading padding (in the paddingByteOffset
+// member) to advance the member onto an alignmentBytes boundary, then adds the member's own bits.
+//
+// `currentMask` must be the mask with all lower-offset members already set, since the padding
+// amount depends on how many bits precede the member.
+inline ImmediateMask GetImmediateBlockBitsWithPadding(const ImmediateMask& currentMask,
+                                                      uint32_t paddingByteOffset,
+                                                      uint32_t memberByteOffset,
+                                                      uint32_t memberByteSize,
+                                                      uint32_t alignmentBytes) {
+    const uint32_t memberBit = memberByteOffset / kImmediateElementByteSize;
+    const ImmediateMask precedingMask =
+        currentMask & ImmediateMask((static_cast<uint64_t>(1) << memberBit) - 1u);
+    const uint32_t precedingBytes = precedingMask.count() * kImmediateElementByteSize;
+    const uint32_t paddingBytes =
+        (alignmentBytes - (precedingBytes % alignmentBytes)) % alignmentBytes;
+    return GetImmediateBlockBits(paddingByteOffset, paddingBytes) |
+           GetImmediateBlockBits(memberByteOffset, memberByteSize);
+}
 
 }  // namespace dawn::native::d3d12
 

@@ -69,14 +69,6 @@ class PipelineLayout final : public PipelineLayoutBase {
     uint32_t GetNumWorkgroupsRegisterSpace() const;
     uint32_t GetNumWorkgroupsShaderRegister() const;
 
-    uint32_t GetDynamicStorageBufferLengthsRegisterSpace() const;
-    uint32_t GetDynamicStorageBufferLengthsShaderRegister() const;
-    uint32_t GetDynamicStorageBufferLengthsParameterIndex() const;
-
-    uint32_t GetDynamicStorageBufferOffsetsRegisterSpace() const;
-    uint32_t GetDynamicStorageBufferOffsetsShaderRegister() const;
-    uint32_t GetDynamicStorageBufferOffsetsParameterIndex() const;
-
     uint32_t GetImmediatesRegisterSpace() const;
     uint32_t GetImmediatesShaderRegister() const;
 
@@ -103,6 +95,7 @@ class PipelineLayout final : public PipelineLayoutBase {
     using DynamicStorageBufferInfo = PerBindGroup<BindGroupDynamicStorageBufferInfo>;
 
     const DynamicStorageBufferInfo& GetDynamicStorageBufferInfo() const;
+    uint32_t GetDynamicStorageBufferCount() const;
 
   private:
     ~PipelineLayout() override = default;
@@ -118,10 +111,9 @@ class PipelineLayout final : public PipelineLayoutBase {
     PerBindGroup<uint32_t> mSamplerRootParameterIndices;
     PerBindGroup<ityp::vector<BindingIndex, uint32_t>> mDynamicUniformRootParameterIndices;
     DynamicStorageBufferInfo mDynamicStorageBufferInfo;
+    uint32_t mDynamicStorageBufferCount = 0;
     uint32_t mResourceTableCbvUavSrvRootParameterIndex;
     uint32_t mResourceTableSamplerRootParameterIndex;
-    uint32_t mDynamicStorageBufferLengthsParameterIndex;
-    uint32_t mDynamicStorageBufferOffsetsParameterIndex;
 
     // Base root parameters shared by every PipelineLayoutHandle, built once in
     // BuildBaseRootParameters(). rootParameters points into ranges, so both are kept const and
