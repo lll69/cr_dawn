@@ -51,6 +51,24 @@
       "parentUuid": "639a08b0_3a4df998",
       "revId": "ab91f04e3494971a834b10ae25454a232d2cc42f",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e3444ae_5b06b845",
+        "filename": "src/dawn/native/Buffer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 882,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2026-07-02T06:32:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a145c808_5a6ad0e0",
+      "revId": "ab91f04e3494971a834b10ae25454a232d2cc42f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
