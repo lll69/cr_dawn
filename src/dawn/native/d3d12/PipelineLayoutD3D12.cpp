@@ -387,33 +387,9 @@ MaybeError PipelineLayout::BuildBaseRootParameters() {
         mDynamicStorageBufferInfo[group] = std::move(info);
     }
 
-    if (dynamicStorageBufferInfoShaderRegisterOffset > 0) {
-        auto createRootConstants = [&](uint32_t num32BitValues, uint32_t registerSpace,
-                                       uint32_t shaderRegister) -> uint32_t {
-            D3D12_ROOT_PARAMETER1 rootParam{};
-            rootParam.ShaderVisibility = D3D12_SHADER_VISIBILITY_ALL;
-            rootParam.ParameterType = D3D12_ROOT_PARAMETER_TYPE_32BIT_CONSTANTS;
-            rootParam.Constants.Num32BitValues = num32BitValues;
-            rootParam.Constants.RegisterSpace = registerSpace;
-            rootParam.Constants.ShaderRegister = shaderRegister;
-            rootParameters.emplace_back(rootParam);
-            return static_cast<uint32_t>(rootParameters.size() - 1);
-        };
-
-        // Create the same number of root constants for both the lengths and the offsets of each
-        // dynamic storage buffer
-        mDynamicStorageBufferLengthsParameterIndex = createRootConstants(
-            dynamicStorageBufferInfoShaderRegisterOffset, kDynamicStorageBufferLengthsRegisterSpace,
-            kDynamicStorageBufferLengthsBaseRegister);
-        mDynamicStorageBufferOffsetsParameterIndex = createRootConstants(
-            dynamicStorageBufferInfoShaderRegisterOffset, kDynamicStorageBufferOffsetsRegisterSpace,
-            kDynamicStorageBufferOffsetsBaseRegister);
-    } else {
-        mDynamicStorageBufferLengthsParameterIndex =
-            kInvalidDynamicStorageBufferLengthsParameterIndex;
-        mDynamicStorageBufferOffsetsParameterIndex =
-            kInvalidDynamicStorageBufferOffsetsParameterIndex;
-    }
+    // Tint transformers require buffer sizes/ offsets be packed into vec4s to satisfy the
+    // 16-byte alignment requirement for array elements in constant buffers.
+    mDynamicStorageBufferCount = RoundUp(dynamicStorageBufferInfoShaderRegisterOffset, 4);
 
     // Stash the layout-invariant parameters so each PipelineLayoutHandle can be built from them
     // without recomputing or mutating shared state. The descriptor table entries in rootParameters
@@ -536,6 +512,10 @@ uint32_t PipelineLayout::GetSamplerRootParameterIndex(BindGroupIndex group) cons
 const PipelineLayout::DynamicStorageBufferInfo& PipelineLayout::GetDynamicStorageBufferInfo()
     const {
     return mDynamicStorageBufferInfo;
+}
+
+uint32_t PipelineLayout::GetDynamicStorageBufferCount() const {
+    return mDynamicStorageBufferCount;
 }
 
 uint32_t PipelineLayout::GetDynamicUniformRootParameterIndex(BindGroupIndex group,

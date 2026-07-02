@@ -56,6 +56,34 @@ ResultOrError<Extent3D> ComputePipeline::InitializeImpl() {
                                                 sizeof(NumWorkgroupsDimensions));
     }
 
+    uint32_t dynamicStorageBufferCount = ToBackend(GetLayout())->GetDynamicStorageBufferCount();
+    if (dynamicStorageBufferCount > 0) {
+        // array<vec4<u32>> immediate arrays require 16-byte alignment in the compacted layout.
+        constexpr uint32_t kAlignSlots = 16u / kImmediateElementByteSize;
+
+        uint32_t lengthsPaddingSlots = AlignmentPaddingSlots(
+            mImmediateMask,
+            offsetof(ComputeImmediates, storageBufferDynamicLengths) / kImmediateElementByteSize,
+            kAlignSlots);
+        mImmediateMask |=
+            GetImmediateBlockBits(offsetof(ComputeImmediates, lengthsAlignmentPadding),
+                                  lengthsPaddingSlots * kImmediateElementByteSize);
+        mImmediateMask |=
+            GetImmediateBlockBits(offsetof(ComputeImmediates, storageBufferDynamicLengths),
+                                  dynamicStorageBufferCount * kImmediateElementByteSize);
+
+        uint32_t offsetsPaddingSlots = AlignmentPaddingSlots(
+            mImmediateMask,
+            offsetof(ComputeImmediates, storageBufferDynamicOffsets) / kImmediateElementByteSize,
+            kAlignSlots);
+        mImmediateMask |=
+            GetImmediateBlockBits(offsetof(ComputeImmediates, offsetsAlignmentPadding),
+                                  offsetsPaddingSlots * kImmediateElementByteSize);
+        mImmediateMask |=
+            GetImmediateBlockBits(offsetof(ComputeImmediates, storageBufferDynamicOffsets),
+                                  dynamicStorageBufferCount * kImmediateElementByteSize);
+    }
+
     // Create PipelineLayoutHandle after setup internal immediates.
     DAWN_TRY_ASSIGN(mPipelineLayoutHandle,
                     ToBackend(GetLayout())->GetOrCreatePipelineLayoutHandle(GetImmediateMask()));
