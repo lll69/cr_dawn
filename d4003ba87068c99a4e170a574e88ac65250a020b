@@ -16,6 +16,23 @@
       "message": "Dan, could you PTAL?\nTests passed in https://ci.chromium.org/ui/p/dawn/builders/try/dawn-try-mac-arm64-apple-m2-exp-rel/3/overview.",
       "revId": "d4003ba87068c99a4e170a574e88ac65250a020b",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bddef8ac_4db830cd",
+        "filename": "src/dawn/tests/end2end/MultithreadTests.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 2189,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2026-07-02T19:19:06Z",
+      "side": 1,
+      "message": "These seem redundant, could just do `IsMetal` no? (Same for the others)",
+      "revId": "d4003ba87068c99a4e170a574e88ac65250a020b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
