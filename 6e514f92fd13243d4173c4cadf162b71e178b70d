@@ -33,6 +33,29 @@
       "message": "LGTM modulo the MSVC failures and maybe we should add the `// SAFETY` comments for the tests to suppress the clang messages?",
       "revId": "6e514f92fd13243d4173c4cadf162b71e178b70d",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80dc54a7_014864a6",
+        "filename": "src/utils/span_tests.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 705,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2026-07-02T17:26:02Z",
+      "side": 1,
+      "message": "Deduction guide should also allow: `Span sp \u003d data;`. Is that interesting to add as a test case?",
+      "range": {
+        "startLine": 705,
+        "startChar": 8,
+        "endLine": 705,
+        "endChar": 29
+      },
+      "revId": "6e514f92fd13243d4173c4cadf162b71e178b70d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
