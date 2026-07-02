@@ -45,20 +45,6 @@ using Microsoft::WRL::ComPtr;
 namespace dawn::native::d3d12 {
 namespace {
 
-// Reserve register names for internal use. This registers map to bindings in the shader,
-// but are not directly related to allocation of the root signature.
-// In the root signature, it the index of the root parameter where these registers are
-// used that determines the layout of the root signature.
-// TODO(crbug.com/366291600): Use Immediates to support internal constants.
-static constexpr uint32_t kRenderOrComputeInternalRegisterSpace = kMaxBindGroups + 1;
-static constexpr uint32_t kRenderOrComputeInternalBaseRegister = 0;
-
-static constexpr uint32_t kDynamicStorageBufferLengthsRegisterSpace = kMaxBindGroups + 2;
-static constexpr uint32_t kDynamicStorageBufferLengthsBaseRegister = 0;
-
-static constexpr uint32_t kDynamicStorageBufferOffsetsRegisterSpace = kMaxBindGroups + 3;
-static constexpr uint32_t kDynamicStorageBufferOffsetsBaseRegister = 0;
-
 static constexpr uint32_t kImmediatesRegisterSpace = kMaxBindGroups + 4;
 static constexpr uint32_t kImmediatesBaseRegister = 0;
 
@@ -67,10 +53,6 @@ static constexpr uint32_t kImmediatesBaseRegister = 0;
 static constexpr uint32_t kBaseResourceTableRegisterSpace = kMaxBindGroups + 5;
 
 static constexpr uint32_t kInvalidResourceTableRootParameterIndex =
-    std::numeric_limits<uint32_t>::max();
-static constexpr uint32_t kInvalidDynamicStorageBufferLengthsParameterIndex =
-    std::numeric_limits<uint32_t>::max();
-static constexpr uint32_t kInvalidDynamicStorageBufferOffsetsParameterIndex =
     std::numeric_limits<uint32_t>::max();
 static constexpr uint32_t kInvalidDynamicUniformBufferParameterIndex =
     std::numeric_limits<uint32_t>::max();
@@ -387,33 +369,9 @@ MaybeError PipelineLayout::BuildBaseRootParameters() {
         mDynamicStorageBufferInfo[group] = std::move(info);
     }
 
-    if (dynamicStorageBufferInfoShaderRegisterOffset > 0) {
-        auto createRootConstants = [&](uint32_t num32BitValues, uint32_t registerSpace,
-                                       uint32_t shaderRegister) -> uint32_t {
-            D3D12_ROOT_PARAMETER1 rootParam{};
-            rootParam.ShaderVisibility = D3D12_SHADER_VISIBILITY_ALL;
-            rootParam.ParameterType = D3D12_ROOT_PARAMETER_TYPE_32BIT_CONSTANTS;
-            rootParam.Constants.Num32BitValues = num32BitValues;
-            rootParam.Constants.RegisterSpace = registerSpace;
-            rootParam.Constants.ShaderRegister = shaderRegister;
-            rootParameters.emplace_back(rootParam);
-            return static_cast<uint32_t>(rootParameters.size() - 1);
-        };
-
-        // Create the same number of root constants for both the lengths and the offsets of each
-        // dynamic storage buffer
-        mDynamicStorageBufferLengthsParameterIndex = createRootConstants(
-            dynamicStorageBufferInfoShaderRegisterOffset, kDynamicStorageBufferLengthsRegisterSpace,
-            kDynamicStorageBufferLengthsBaseRegister);
-        mDynamicStorageBufferOffsetsParameterIndex = createRootConstants(
-            dynamicStorageBufferInfoShaderRegisterOffset, kDynamicStorageBufferOffsetsRegisterSpace,
-            kDynamicStorageBufferOffsetsBaseRegister);
-    } else {
-        mDynamicStorageBufferLengthsParameterIndex =
-            kInvalidDynamicStorageBufferLengthsParameterIndex;
-        mDynamicStorageBufferOffsetsParameterIndex =
-            kInvalidDynamicStorageBufferOffsetsParameterIndex;
-    }
+    // Tint transformers require buffer sizes/ offsets be packed into vec4s to satisfy the
+    // 16-byte alignment requirement for array elements in constant buffers.
+    mDynamicStorageBufferCount = RoundUp(dynamicStorageBufferInfoShaderRegisterOffset, 4);
 
     // Stash the layout-invariant parameters so each PipelineLayoutHandle can be built from them
     // without recomputing or mutating shared state. The descriptor table entries in rootParameters
@@ -538,6 +496,10 @@ const PipelineLayout::DynamicStorageBufferInfo& PipelineLayout::GetDynamicStorag
     return mDynamicStorageBufferInfo;
 }
 
+uint32_t PipelineLayout::GetDynamicStorageBufferCount() const {
+    return mDynamicStorageBufferCount;
+}
+
 uint32_t PipelineLayout::GetDynamicUniformRootParameterIndex(BindGroupIndex group,
                                                              BindingIndex bindingIndex) const {
     DAWN_ASSERT(group < kMaxBindGroupsTyped);
@@ -551,50 +513,6 @@ uint32_t PipelineLayout::GetDynamicUniformRootParameterIndex(BindGroupIndex grou
                     .type == wgpu::BufferBindingType::Uniform);
 
     return mDynamicUniformRootParameterIndices[group][bindingIndex];
-}
-
-uint32_t PipelineLayout::GetFirstIndexOffsetRegisterSpace() const {
-    return kRenderOrComputeInternalRegisterSpace;
-}
-
-uint32_t PipelineLayout::GetFirstIndexOffsetShaderRegister() const {
-    return kRenderOrComputeInternalBaseRegister;
-}
-
-uint32_t PipelineLayout::GetNumWorkgroupsRegisterSpace() const {
-    return kRenderOrComputeInternalRegisterSpace;
-}
-
-uint32_t PipelineLayout::GetNumWorkgroupsShaderRegister() const {
-    return kRenderOrComputeInternalBaseRegister;
-}
-
-uint32_t PipelineLayout::GetDynamicStorageBufferLengthsRegisterSpace() const {
-    return kDynamicStorageBufferLengthsRegisterSpace;
-}
-
-uint32_t PipelineLayout::GetDynamicStorageBufferLengthsShaderRegister() const {
-    return kDynamicStorageBufferLengthsBaseRegister;
-}
-
-uint32_t PipelineLayout::GetDynamicStorageBufferLengthsParameterIndex() const {
-    DAWN_ASSERT(mDynamicStorageBufferLengthsParameterIndex !=
-                kInvalidDynamicStorageBufferLengthsParameterIndex);
-    return mDynamicStorageBufferLengthsParameterIndex;
-}
-
-uint32_t PipelineLayout::GetDynamicStorageBufferOffsetsRegisterSpace() const {
-    return kDynamicStorageBufferOffsetsRegisterSpace;
-}
-
-uint32_t PipelineLayout::GetDynamicStorageBufferOffsetsShaderRegister() const {
-    return kDynamicStorageBufferOffsetsBaseRegister;
-}
-
-uint32_t PipelineLayout::GetDynamicStorageBufferOffsetsParameterIndex() const {
-    DAWN_ASSERT(mDynamicStorageBufferOffsetsParameterIndex !=
-                kInvalidDynamicStorageBufferOffsetsParameterIndex);
-    return mDynamicStorageBufferOffsetsParameterIndex;
 }
 
 uint32_t PipelineLayout::GetImmediatesRegisterSpace() const {

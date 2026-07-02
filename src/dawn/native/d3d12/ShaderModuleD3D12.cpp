@@ -161,12 +161,19 @@ ResultOrError<d3d::CompiledShader> ShaderModule::Compile(
     }
 
     tint::hlsl::writer::ArrayLengthFromUniformOptions arrayLengthFromUniform;
-    arrayLengthFromUniform.ubo_binding = {layout->GetDynamicStorageBufferLengthsRegisterSpace(),
-                                          layout->GetDynamicStorageBufferLengthsShaderRegister()};
-
     tint::hlsl::writer::ArrayOffsetFromUniformOptions arrayOffsetFromUniform;
-    arrayOffsetFromUniform.ubo_binding = {layout->GetDynamicStorageBufferOffsetsRegisterSpace(),
-                                          layout->GetDynamicStorageBufferOffsetsShaderRegister()};
+
+    if (stage == SingleShaderStage::Compute) {
+        arrayLengthFromUniform.buffer_sizes_offset = GetImmediateByteOffsetInPipelineIfAny(
+            &ComputeImmediates::storageBufferDynamicLengths, pipelineImmediateMask);
+        arrayOffsetFromUniform.buffer_offsets_offset = GetImmediateByteOffsetInPipelineIfAny(
+            &ComputeImmediates::storageBufferDynamicOffsets, pipelineImmediateMask);
+    } else {
+        arrayLengthFromUniform.buffer_sizes_offset = GetImmediateByteOffsetInPipelineIfAny(
+            &RenderImmediates::storageBufferDynamicLengths, pipelineImmediateMask);
+        arrayOffsetFromUniform.buffer_offsets_offset = GetImmediateByteOffsetInPipelineIfAny(
+            &RenderImmediates::storageBufferDynamicOffsets, pipelineImmediateMask);
+    }
 
     auto ToHLSLBindPoint = [&](BindGroupIndex group, BindingIndex index) -> tint::BindingPoint {
         const BindGroupLayout* bgl = ToBackend(layout->GetBindGroupLayout(group));
