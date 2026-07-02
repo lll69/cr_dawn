@@ -34,6 +34,24 @@
       "parentUuid": "6e9824b3_a8bc5416",
       "revId": "a76486f33aaa278793ddfd3cf2046ca3c91c6eaf",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5233af57_616ab1d0",
+        "filename": "src/tint/lang/msl/writer/raise/builtin_polyfill.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1109,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2026-07-02T14:46:54Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "9f224320_58315b4d",
+      "revId": "a76486f33aaa278793ddfd3cf2046ca3c91c6eaf",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
