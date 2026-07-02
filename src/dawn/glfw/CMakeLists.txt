@@ -63,3 +63,7 @@ if(BUILD_SHARED_LIBS)
 endif()
 
 add_library(webgpu_glfw ALIAS dawn_glfw)
+
+if (DAWN_ENABLE_INSTALL)
+    dawn_install_target(dawn_glfw HEADERS ${headers})
+endif ()
