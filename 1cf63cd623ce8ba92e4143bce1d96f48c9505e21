@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a22e192b_9a24b154",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3460112
+      },
+      "writtenOn": "2026-07-02T20:06:13Z",
+      "side": 1,
+      "message": "It looks like if I add `litert_lm_benchmark` to any existing target bundles, that\u0027s going to cause it to be run on CQ, is that right? Should I create new builders that are not mirrored to trybots if I want to run this on CI-only or is there a simpler way to filter/exclude some tests from the CQ mirrored bots?",
+      "revId": "1cf63cd623ce8ba92e4143bce1d96f48c9505e21",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
