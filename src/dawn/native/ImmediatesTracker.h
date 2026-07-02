@@ -114,6 +114,18 @@ class UserImmediatesTrackerBase {
         }
     }
 
+    void UpdateImmediates(size_t dataOffset, const uint8_t* values, uint32_t dataSize) {
+        uint8_t* destData = mContent.template Get<uint8_t>(uint32_t(dataOffset));
+        // SAFETY: Get<uint8_t>() asserts that dataOffset is within mContent, and the caller passes
+        // dataSize bytes of source starting at values, so both ranges hold dataSize valid bytes.
+        if (DAWN_UNSAFE_BUFFERS(memcmp(destData, values, dataSize)) != 0) {
+            // SAFETY: destData and values both point to at least dataSize valid bytes, as asserted
+            // by Get<uint8_t>() and guaranteed by the caller's contract.
+            DAWN_UNSAFE_BUFFERS(memcpy(destData, values, dataSize));
+            mDirty |= GetImmediateBlockBits(dataOffset, dataSize);
+        }
+    }
+
     ImmediateDataContent<T> mContent;
     ImmediateMask mDirty = ImmediateMask(0);
     RAW_PTR_EXCLUSION PipelineType* mLastPipeline = nullptr;
