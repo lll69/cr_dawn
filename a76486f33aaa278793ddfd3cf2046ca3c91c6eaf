@@ -16,6 +16,24 @@
       "message": "Do these offsets not need to be cast?",
       "revId": "a76486f33aaa278793ddfd3cf2046ca3c91c6eaf",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f224320_58315b4d",
+        "filename": "src/tint/lang/msl/writer/raise/builtin_polyfill.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1109,
+      "author": {
+        "id": 1002266
+      },
+      "writtenOn": "2026-07-02T14:22:36Z",
+      "side": 1,
+      "message": "The offset get passed to an Access instruction and not passed directly to the intrinsic so it wasn\u0027t necessary.",
+      "parentUuid": "6e9824b3_a8bc5416",
+      "revId": "a76486f33aaa278793ddfd3cf2046ca3c91c6eaf",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
