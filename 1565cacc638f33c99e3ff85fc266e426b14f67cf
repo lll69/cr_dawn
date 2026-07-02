@@ -37,6 +37,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "692d3fe4_1c5e0846",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4821744
+      },
+      "writtenOn": "2026-07-02T12:29:40Z",
+      "side": 1,
+      "message": "Thank you very much for the comments. I am studying this in more detail.",
+      "revId": "1565cacc638f33c99e3ff85fc266e426b14f67cf",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d7bb6bc8_5bfbb975",
         "filename": "src/dawn/native/vulkan/RenderPipelineVk.cpp",
         "patchSetId": 2
