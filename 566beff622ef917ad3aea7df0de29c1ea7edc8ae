@@ -16,6 +16,207 @@
       "message": "Okay, this is a more scaled back portion of https://dawn-review.googlesource.com/c/dawn/+/321195 that should be more practical to review and work out some conventions with, at which point I can apply the same patterns to each backend. PTAL!",
       "revId": "566beff622ef917ad3aea7df0de29c1ea7edc8ae",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab43a637_cd5c077c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-02T04:08:05Z",
+      "side": 1,
+      "message": "`sign_cast` definitely makes this more readable than the old version in the other CL, especially for `size_t` \u003c-\u003e `ptrdiff_t`. Glad that works.",
+      "revId": "566beff622ef917ad3aea7df0de29c1ea7edc8ae",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a82021e2_005735c6",
+        "filename": "src/dawn/common/Math.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-02T04:08:05Z",
+      "side": 1,
+      "message": "would this cast be avoided like this?\n```suggestion\n    uint32_t tmp \u003d (fp16 \u0026 0x7fffu) \u003c\u003c 13u | (fp16 \u0026 0x8000u) \u003c\u003c 16u;\n```",
+      "range": {
+        "startLine": 106,
+        "startChar": 19,
+        "endLine": 106,
+        "endChar": 30
+      },
+      "revId": "566beff622ef917ad3aea7df0de29c1ea7edc8ae",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6029de6_a12451c8",
+        "filename": "src/dawn/native/DynamicUploader.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-02T04:08:05Z",
+      "side": 1,
+      "message": "size_t seemed more correct here, what required it to change?",
+      "range": {
+        "startLine": 167,
+        "startChar": 4,
+        "endLine": 167,
+        "endChar": 12
+      },
+      "revId": "566beff622ef917ad3aea7df0de29c1ea7edc8ae",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9df21616_d2887d3d",
+        "filename": "src/dawn/native/DynamicUploader.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-02T04:08:05Z",
+      "side": 1,
+      "message": "weird that when using checked iterators, [`vector::iterator::operator+()`](https://source.chromium.org/chromium/chromium/src/+/main:third_party/libc++/src/include/__iterator/bounded_iter.h;l\u003d173;drc\u003d3830177034e355de55b400d34af6ffe51c750681) only allows a signed integer, that\u0027s interesting to know. I understand why it would need a signed integer (it can go backward), but the fact that it _doesn\u0027t_ accept an unsigned integer seems like a problem. Basically it limits vectors to 2G elements on 32-bit. Which like, sure, really rare case, but not impossible.\n\nwhatever.",
+      "range": {
+        "startLine": 175,
+        "startChar": 52,
+        "endLine": 175,
+        "endChar": 53
+      },
+      "revId": "566beff622ef917ad3aea7df0de29c1ea7edc8ae",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebe6a885_3a8a1c5f",
+        "filename": "src/dawn/native/WaitAnySystemEvent.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-02T04:08:05Z",
+      "side": 1,
+      "message": "this is basically the same as dchecked_cast, or better I think a (dchecked) sign_cast:\n\n```suggestion\n    size_t count \u003d sign_cast(std::distance(begin, end));\n```\n\nand this also avoids assuming that the distance_type will fit in int32_t (that seems wrong actually, shouldn\u0027t it be ptrdiff_t?)",
+      "range": {
+        "startLine": 78,
+        "startChar": 0,
+        "endLine": 80,
+        "endChar": 45
+      },
+      "revId": "566beff622ef917ad3aea7df0de29c1ea7edc8ae",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "743405ed_4dd63683",
+        "filename": "src/dawn/native/WaitListEvent.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-02T04:08:05Z",
+      "side": 1,
+      "message": "I think:\n```suggestion\n    const size_t count \u003d sign_cast(std::distance(eventAndReadyStateBegin, eventAndReadyStateEnd));\n```",
+      "range": {
+        "startLine": 87,
+        "startChar": 0,
+        "endLine": 89,
+        "endChar": 51
+      },
+      "revId": "566beff622ef917ad3aea7df0de29c1ea7edc8ae",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbe21c5c_7e2568c7",
+        "filename": "src/dawn/native/WaitListEvent.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-02T04:08:05Z",
+      "side": 1,
+      "message": "`ptrdiff_t` seems to be correct anywhere we\u0027re adding to an iterator. In almost all cases fortunately this seems to have been achieved with a `sign_cast`. Does it work here too?\n```suggestion\n        const auto\u0026 event \u003d (*(eventAndReadyStateBegin + sign_cast(i))).first;\n```",
+      "range": {
+        "startLine": 102,
+        "startChar": 69,
+        "endLine": 102,
+        "endChar": 72
+      },
+      "revId": "566beff622ef917ad3aea7df0de29c1ea7edc8ae",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95657acd_0e623c54",
+        "filename": "src/dawn/replay/ReadHead.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-02T04:08:05Z",
+      "side": 1,
+      "message": "```suggestion\n    size_t alignedSize \u003d (size + 3) \u0026 ~3u;\n    auto newHead \u003d mReadHead + sign_cast(alignedSize);\n```",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 43
+      },
+      "revId": "566beff622ef917ad3aea7df0de29c1ea7edc8ae",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "661ceb73_582784a7",
+        "filename": "src/utils/numeric.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-02T04:08:05Z",
+      "side": 1,
+      "message": "Realizing looking at actual code that these really should be `dchecked_cast` or `checked_cast` rather than `static_cast`. I guess we should just have both variants and choose at each call site. I can\u0027t think of a good short naming convention, so maybe `checked_sign_cast` and `dchecked_sign_cast`?",
+      "range": {
+        "startLine": 72,
+        "startChar": 11,
+        "endLine": 72,
+        "endChar": 22
+      },
+      "revId": "566beff622ef917ad3aea7df0de29c1ea7edc8ae",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
