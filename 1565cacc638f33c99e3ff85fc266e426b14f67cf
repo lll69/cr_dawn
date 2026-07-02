@@ -54,6 +54,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5fd7134c_6be1094f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4821744
+      },
+      "writtenOn": "2026-07-02T13:56:27Z",
+      "side": 1,
+      "message": "Tried with replacing \ncolorBlendAttachments[kAlphaToCoverageAttachment].colorWriteMask |\u003d\n                    VK_COLOR_COMPONENT_A_BIT;\n\nTO\n\n            if (GetColorAttachmentsMask()[kAlphaToCoverageAttachment]) {\n                auto\u0026 attachment \u003d colorBlendAttachments[kAlphaToCoverageAttachment];\n                const Format\u0026 format \u003d device-\u003eGetValidInternalFormat(\n                    GetColorAttachmentFormat(kAlphaToCoverageAttachment));\n                if ((attachment.colorWriteMask \u0026 VK_COLOR_COMPONENT_A_BIT) \u003d\u003d 0 \u0026\u0026\n                    format.IsBlendable()) {\n                    attachment.blendEnable \u003d VK_TRUE;\n                    attachment.srcAlphaBlendFactor \u003d VK_BLEND_FACTOR_ONE;\n                    attachment.dstAlphaBlendFactor \u003d VK_BLEND_FACTOR_ZERO;\n                    attachment.alphaBlendOp \u003d VK_BLEND_OP_ADD;\n                }\n            }\n\nI see the code flow enters the format.IsBlendable() {} block, but same 32 cases are still failing. Maleoon must be skipping the masked alpha entirely.",
+      "revId": "1565cacc638f33c99e3ff85fc266e426b14f67cf",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d7bb6bc8_5bfbb975",
         "filename": "src/dawn/native/vulkan/RenderPipelineVk.cpp",
         "patchSetId": 2
