@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3cbaf6f6_a2a93faf",
+        "filename": "src/dawn/native/RenderPipeline.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 731,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2026-07-02T17:39:44Z",
+      "side": 1,
+      "message": "I\u0027m relying on the compiler to dedup this constant string.\nI think they\u0027ve been doing that since the 90s.\n\nIndeed Gemini says  \"GCC has been deduplicating strings since the early 1990s (GCC 2.x era).\"",
+      "range": {
+        "startLine": 731,
+        "startChar": 24,
+        "endLine": 731,
+        "endChar": 93
+      },
+      "revId": "ad9873afdf0cc4fe3da3d6b09089d848a66d102e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
