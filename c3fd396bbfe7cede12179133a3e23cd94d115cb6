@@ -16,6 +16,24 @@
       "message": "You should tell me I need to implement it on Metal before enabling it by default.",
       "revId": "c3fd396bbfe7cede12179133a3e23cd94d115cb6",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c4b4b92_d7b87760",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-03T08:09:23Z",
+      "side": 1,
+      "message": "We can take care of implementing on macOS but we needed to be aware that it wasn\u0027t done yet. We need to revert because the branch point passed, but we\u0027ll reenable for M152.",
+      "parentUuid": "a34f2ed9_17c9947e",
+      "revId": "c3fd396bbfe7cede12179133a3e23cd94d115cb6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
