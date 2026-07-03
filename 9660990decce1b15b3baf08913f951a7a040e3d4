@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b650068a_2b4b8ca0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-03T10:54:51Z",
+      "side": 1,
+      "message": "```suggestion\n[M151] Revert \"Enable `subgroup-size-control` as a stable feature\"\n```",
+      "revId": "9660990decce1b15b3baf08913f951a7a040e3d4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "65b663bb_160cd547",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
