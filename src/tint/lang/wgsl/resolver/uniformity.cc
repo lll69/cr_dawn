@@ -1460,7 +1460,15 @@ class UniformityGraph {
     /// @param load_rule true if the load rule is being invoked on this expression
     /// @returns the resulting value node
     Node* ProcessExpression(Node* cf, const ast::Expression* expr, bool load_rule = false) {
-        if (sem_.Get<sem::Load>(expr)) {
+        bool is_load = sem_.Get<sem::Load>(expr) != nullptr;
+        if (!is_load) {
+            if (auto* swizzle = sem_.Get<sem::Swizzle>(expr)) {
+                if (sem::CollapseLhsSwizzle(swizzle).vector->Type()->Is<core::type::MemoryView>()) {
+                    is_load = true;
+                }
+            }
+        }
+        if (is_load) {
             // Set the load-rule flag to indicate that identifier expressions in this sub-tree
             // should add edges to the contents of the variables that they refer to.
             load_rule = true;

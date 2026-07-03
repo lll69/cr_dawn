@@ -48,7 +48,6 @@
 #include "src/tint/lang/core/type/pointer.h"
 #include "src/tint/lang/core/type/reference.h"
 #include "src/tint/lang/core/type/struct.h"
-#include "src/tint/lang/core/type/swizzle_view.h"
 #include "src/tint/lang/core/type/vector.h"
 #include "src/tint/lang/wgsl/ast/accessor_expression.h"
 #include "src/tint/lang/wgsl/ast/alias.h"
@@ -502,12 +501,13 @@ class Impl {
 
     void EmitCompoundAssignment(const ast::CompoundAssignmentStatement* stmt) {
         const auto* sem_swizzle = program_.Sem().Get<sem::Swizzle>(stmt->lhs);
-        if (sem_swizzle && sem_swizzle->Type()->Is<core::type::SwizzleView>()) {
+        if (sem_swizzle && !sem_swizzle->Type()->Is<core::type::Reference>() &&
+            sem::CollapseLhsSwizzle(sem_swizzle).vector->Type()->Is<core::type::MemoryView>()) {
             auto b = builder_.Append(current_block_);
 
             sem::CollapsedSwizzle swizzle = sem::CollapseLhsSwizzle(sem_swizzle);
             auto* lhs_vec_ptr = EmitValueExpression(swizzle.vector->Declaration());
-            auto* lhs_ty = sem_swizzle->Type()->As<core::type::SwizzleView>()->StoreType();
+            auto* lhs_ty = sem_swizzle->Type();
 
             // Single element swizzles with a swizzle view type only result from chained swizzles,
             // otherwise they're simply handled as vector element references below.
@@ -903,9 +903,8 @@ class Impl {
             void Bind(const ast::Expression* expr, core::ir::Value* value) {
                 auto* sem = impl.program_.Sem().Get<sem::Load>(expr);
                 // If this expression maps to sem::Load, insert a load instruction to get the
-                // result, unless the source is a swizzle view. The swizzle view's Load sem node is
-                // just a temporary wrapper to satisfy early type checking and can now be ignored.
-                if (sem && !sem->Source()->Type()->Is<core::type::SwizzleView>()) {
+                // result.
+                if (sem) {
                     auto* load = impl.builder_.Load(value);
                     impl.current_block_->Append(load);
                     value = load->Result();
@@ -976,13 +975,20 @@ class Impl {
                 // The access result type should match the source result type.
                 const core::type::Type* ty =
                     sem->Type()->UnwrapRef()->Clone(impl.clone_ctx_.type_ctx);
-                // If the source is a swizzle view, generate the appropriate vector result type. If
-                // the source is a pointer, generate a pointer.
-                if (auto* swizzle_view = sem->Type()->As<core::type::SwizzleView>()) {
-                    ty = swizzle_view->StoreType()->Clone(impl.clone_ctx_.type_ctx);
-                } else if (auto* ptr = obj->Type()->As<core::type::Pointer>();
-                           ptr && !ty->Is<core::type::Pointer>()) {
-                    ty = impl.builder_.ir.Types().ptr(ptr->AddressSpace(), ty, ptr->Access());
+                // If the source is a pointer, generate a pointer, unless it is a multi-component
+                // swizzle.
+                bool is_multi_component_swizzle = false;
+                if (auto* swizzle = sem->As<sem::Swizzle>()) {
+                    if (swizzle->Indices().Length() > 1) {
+                        is_multi_component_swizzle = true;
+                    }
+                }
+
+                if (!is_multi_component_swizzle) {
+                    if (auto* ptr = obj->Type()->As<core::type::Pointer>();
+                        ptr && !ty->Is<core::type::Pointer>()) {
+                        ty = impl.builder_.ir.Types().ptr(ptr->AddressSpace(), ty, ptr->Access());
+                    }
                 }
 
                 auto index = tint::Switch(
@@ -1225,10 +1231,6 @@ class Impl {
 
                 auto* memory_view = access->Object()->Type()->As<core::type::MemoryView>();
                 if (!memory_view) {
-                    return std::nullopt;
-                }
-
-                if (memory_view->Is<core::type::SwizzleView>()) {
                     return std::nullopt;
                 }
 

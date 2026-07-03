@@ -159,10 +159,7 @@ TEST_F(ResolverLoadTest, BinaryOp_Swizzle) {
 
     ASSERT_TRUE(r()->Resolve()) << r()->error();
     auto* load = Sem().Get<sem::Load>(swizzle);
-    ASSERT_NE(load, nullptr);
-    EXPECT_TRUE(load->Type()->Is<core::type::Vector>());
-    EXPECT_TRUE(load->Type()->DeepestElement()->Is<core::type::I32>());
-    EXPECT_EQ(load->Type()->As<core::type::Vector>()->Width(), 2u);
+    ASSERT_EQ(load, nullptr);
 }
 
 TEST_F(ResolverLoadTest, Index) {

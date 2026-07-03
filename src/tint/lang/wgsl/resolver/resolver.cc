@@ -52,7 +52,6 @@
 #include "src/tint/lang/core/type/sampled_texture.h"
 #include "src/tint/lang/core/type/sampler.h"
 #include "src/tint/lang/core/type/storage_texture.h"
-#include "src/tint/lang/core/type/swizzle_view.h"
 #include "src/tint/lang/core/type/u16.h"
 #include "src/tint/lang/core/type/u8.h"
 #include "src/tint/lang/core/type/vector.h"
@@ -1715,17 +1714,6 @@ const sem::ValueExpression* Resolver::Load(const sem::ValueExpression* expr) {
     // Allow for Load(ValueExpression(blah)), where failures pass through Load()
     TINT_RET_IF(DAWN_UNLIKELY(!expr));
 
-    // When requested, wrap a swizzle view in an ephemeral Load in order to correctly resolve types
-    // for validation. Because this sem::Load will not become a true load during lowering to IR,
-    // they are not registered.
-    if (auto* swizzle_view = expr->Type()->As<core::type::SwizzleView>()) {
-        auto* load =
-            b.create<sem::Load>(expr, swizzle_view->StoreType(), current_statement_, expr->Stage());
-        b.Sem().Replace(expr->Declaration(), load);
-
-        return load;
-    }
-
     if (!expr->Type()->Is<core::type::Reference>()) {
         // Expression is not a reference type, so cannot be loaded. Just return expr.
         return expr;
@@ -1876,7 +1864,7 @@ sem::ValueExpression* Resolver::IndexAccessor(const ast::IndexAccessorExpression
     }
 
     // If we're extracting from a memory view that will need to be loaded, we return a reference.
-    if (memory_view && !memory_view->Is<core::type::SwizzleView>()) {
+    if (memory_view) {
         ty =
             b.create<core::type::Reference>(memory_view->AddressSpace(), ty, memory_view->Access());
     }
@@ -3406,32 +3394,18 @@ sem::ValueExpression* Resolver::MemberAccessor(const ast::MemberAccessorExpressi
 
                 // If we're extracting from a memory view that will need to be loaded, we return a
                 // reference.
-                if (memory_view && !memory_view->Is<core::type::SwizzleView>()) {
+                if (memory_view) {
                     ty = b.create<core::type::Reference>(memory_view->AddressSpace(), ty,
                                                          memory_view->Access());
-                } else if (memory_view && memory_view->Is<core::type::SwizzleView>() &&
-                           allowed_features_.features.contains(
-                               wgsl::LanguageFeature::kSwizzleAssignment)) {
-                    // If the swizzle assignment language feature is enabled, a single element
-                    // swizzle into a swizzle view must also be a swizzle view.
-                    ty = b.create<core::type::SwizzleView>(memory_view->AddressSpace(), ty,
-                                                           memory_view->Access(), vec->Width(),
-                                                           static_cast<uint32_t>(size));
                 }
             } else {
+                // The vector will have a number of components equal to the length of
+                // the swizzle.
+                ty = b.create<core::type::Vector>(vec->Type(), static_cast<uint32_t>(size));
                 if (memory_view) {
-                    auto* vec_ty =
-                        b.create<core::type::Vector>(vec->Type(), static_cast<uint32_t>(size));
-                    ty = b.create<core::type::SwizzleView>(memory_view->AddressSpace(), vec_ty,
-                                                           memory_view->Access(), vec->Width(),
-                                                           static_cast<uint32_t>(size));
                     // The object being swizzled will be loaded during IR generation, so we register
                     // the load ahead of time here for the purpose of alias analysis.
                     RegisterLoad(object);
-                } else {
-                    // The vector will have a number of components equal to the length of
-                    // the swizzle.
-                    ty = b.create<core::type::Vector>(vec->Type(), static_cast<uint32_t>(size));
                 }
             }
             const core::constant::Value* val = nullptr;
@@ -4452,13 +4426,7 @@ sem::Statement* Resolver::AssignmentStatement(const ast::AssignmentStatement* st
         const auto* rhs = ValueExpression(stmt->rhs);
 
         if (!is_phony_assignment) {
-            const core::type::Type* lhs_type = nullptr;
-            if (lhs->Type()->Is<core::type::SwizzleView>() &&
-                allowed_features_.features.contains(wgsl::LanguageFeature::kSwizzleAssignment)) {
-                lhs_type = lhs->Type()->As<core::type::SwizzleView>()->StoreType();
-            } else {
-                lhs_type = lhs->Type()->UnwrapRef();
-            }
+            const core::type::Type* lhs_type = lhs->Type()->UnwrapRef();
 
             rhs = Load(Materialize(rhs, lhs_type));
         } else {
@@ -4522,14 +4490,7 @@ sem::Statement* Resolver::CompoundAssignmentStatement(
 
         auto stage = core::EarliestStage(lhs->Stage(), rhs->Stage());
 
-        auto* lhs_type = lhs->Type();
-        if (auto* lhs_swizzle_view = lhs_type->As<core::type::SwizzleView>();
-            lhs_swizzle_view &&
-            allowed_features_.features.contains(wgsl::LanguageFeature::kSwizzleAssignment)) {
-            lhs_type = lhs_swizzle_view->StoreType();
-        } else {
-            lhs_type = lhs_type->UnwrapRef();
-        }
+        auto* lhs_type = lhs->Type()->UnwrapRef();
 
         auto overload = intrinsic_table_.Lookup(stmt->op, lhs_type, rhs->Type(), stage, true);
         if (overload != Success) {

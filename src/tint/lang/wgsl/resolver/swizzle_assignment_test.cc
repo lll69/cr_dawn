@@ -48,9 +48,7 @@ TEST_F(ResolverSwizzleAssignmentTest, LanguageFeatureDisabled) {
 
     Resolver resolver{this, allowed_features};
     EXPECT_FALSE(resolver.Resolve());
-    EXPECT_EQ(
-        resolver.error(),
-        R"(1:2 error: cannot assign to value of type 'swizzle<private, vec2<f32>, read_write, 4, 2>')");
+    EXPECT_EQ(resolver.error(), R"(1:2 error: cannot assign to value of type 'vec2<f32>')");
 }
 
 TEST_F(ResolverSwizzleAssignmentTest, SimpleSwizzleAssignment) {

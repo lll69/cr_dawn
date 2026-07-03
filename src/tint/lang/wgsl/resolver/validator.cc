@@ -48,7 +48,6 @@
 #include "src/tint/lang/core/type/sampler.h"
 #include "src/tint/lang/core/type/storage_texture.h"
 #include "src/tint/lang/core/type/subgroup_matrix.h"
-#include "src/tint/lang/core/type/swizzle_view.h"
 #include "src/tint/lang/core/type/texture_dimension.h"
 #include "src/tint/lang/core/type/u16.h"
 #include "src/tint/lang/core/type/u8.h"
@@ -3352,20 +3351,27 @@ bool Validator::Assignment(const ast::Statement* a, const core::type::Type* rhs_
     auto const* lhs_sem = sem_.GetVal(lhs);
     auto const* lhs_ty = lhs_sem->Type();
 
-    const core::type::MemoryView* lhs_ref = lhs_ty->As<core::type::Reference>();
+    const core::type::Type* storage_ty = nullptr;
+    core::Access access = core::Access::kUndefined;
 
-    // Allow lhs_ref to be a swizzle view if the swizzle assignment language feature is enabled.
-    if (!lhs_ref &&
-        allowed_features_.features.contains(wgsl::LanguageFeature::kSwizzleAssignment)) {
-        lhs_ref = lhs_ty->As<core::type::SwizzleView>();
-
-        if (!SwizzleAssignment(lhs_sem->As<sem::Swizzle>(), lhs->source)) {
-            return false;
+    if (auto const* lhs_ref = lhs_ty->As<core::type::Reference>()) {
+        storage_ty = lhs_ref->StoreType();
+        access = lhs_ref->Access();
+    } else if (allowed_features_.features.contains(wgsl::LanguageFeature::kSwizzleAssignment)) {
+        if (auto* swizzle = lhs_sem->As<sem::Swizzle>()) {
+            auto collapsed = sem::CollapseLhsSwizzle(swizzle);
+            if (auto* base_ref = collapsed.vector->Type()->As<core::type::MemoryView>()) {
+                if (!SwizzleAssignment(swizzle, lhs->source)) {
+                    return false;
+                }
+                storage_ty = lhs_ty;
+                access = base_ref->Access();
+            }
         }
     }
 
-    if (!lhs_ref) {
-        // LHS is not a reference or swizzle view, so it has no storage.
+    if (!storage_ty) {
+        // LHS has no storage.
         AddError(lhs->source) << "cannot assign to " << sem_.Describe(lhs_sem);
 
         auto* expr = lhs;
@@ -3404,7 +3410,6 @@ bool Validator::Assignment(const ast::Statement* a, const core::type::Type* rhs_
         return false;
     }
 
-    auto* storage_ty = lhs_ref->StoreType();
     auto* value_type = rhs_ty->UnwrapRef();  // Implicit load of RHS
 
     // Value type has to match storage type
@@ -3417,7 +3422,7 @@ bool Validator::Assignment(const ast::Statement* a, const core::type::Type* rhs_
         AddError(a->source) << "storage type of assignment must be constructible";
         return false;
     }
-    if (lhs_ref->Access() == core::Access::kRead) {
+    if (access == core::Access::kRead) {
         AddError(a->source) << "cannot store into a read-only type "
                             << style::Type(sem_.RawTypeNameOf(lhs_ty));
         return false;
