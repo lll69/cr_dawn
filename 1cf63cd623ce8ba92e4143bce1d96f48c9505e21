@@ -51,6 +51,24 @@
       "message": "We\u0027ll need to discuss how long these tests take and which HW do you want to use.\nSome of our pools can\u0027t handle any additional usage.",
       "revId": "1cf63cd623ce8ba92e4143bce1d96f48c9505e21",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e0e8751_a933dadf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3460112
+      },
+      "writtenOn": "2026-07-03T16:55:18Z",
+      "side": 1,
+      "message": "Ah, thanks! I\u0027ll add them to a builder in a follow up with ci_only then.\n\nWe\u0027ll definitely add smoke tests in future and are interested in a mirror that can run on CQ on demand, but for now just I\u0027m just getting a baseline set up to see some initial results and verify them manually on the bots. For monitoring regressions etc, we\u0027ll push the results to a GCS bucket for use with Perfgate (go/webgpu-ai-benchmark-architecture).",
+      "parentUuid": "98da265a_2ec8f0b0",
+      "revId": "1cf63cd623ce8ba92e4143bce1d96f48c9505e21",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
