@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5db69fb6_34365924",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2026-07-03T16:49:40Z",
+      "side": 1,
+      "message": "Corentin and/or Geoff: PTAL. Thanks!",
+      "revId": "a3b48ac9d51092c75168fdc3630ca6219d4e0714",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
