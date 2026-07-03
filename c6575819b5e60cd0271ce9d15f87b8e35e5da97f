@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1d110d4_c90f7810",
+        "filename": "src/tint/lang/wgsl/resolver/resolver.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1500,
+      "author": {
+        "id": 1002266
+      },
+      "writtenOn": "2026-07-03T19:23:25Z",
+      "side": 1,
+      "message": "This looks really awkward (and it is), but problem is `RootIdentifier()` will skip over a buffer_view call so we\u0027ll miss the struct offset if we don\u0027t traverse.",
+      "revId": "c6575819b5e60cd0271ce9d15f87b8e35e5da97f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
