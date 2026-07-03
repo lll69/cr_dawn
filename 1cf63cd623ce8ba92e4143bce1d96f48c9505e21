@@ -86,6 +86,24 @@
       "message": "+David for OWNERS",
       "revId": "1cf63cd623ce8ba92e4143bce1d96f48c9505e21",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73bef998_50e0f4b2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3460112
+      },
+      "writtenOn": "2026-07-03T16:58:22Z",
+      "side": 1,
+      "message": "Ack, we also started discussing this here: https://docs.google.com/document/d/1CaPvyOdGiTrZFC8vsRA2K-embkTo7okVdZjikt0kIdE/edit?disco\u003dAAAB9C2V-UA",
+      "parentUuid": "eab5d51b_297123bd",
+      "revId": "1cf63cd623ce8ba92e4143bce1d96f48c9505e21",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
