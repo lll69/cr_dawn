@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a34f2ed9_17c9947e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2026-07-03T02:19:13Z",
+      "side": 1,
+      "message": "You should tell me I need to implement it on Metal before enabling it by default.",
+      "revId": "c3fd396bbfe7cede12179133a3e23cd94d115cb6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
