@@ -316,6 +316,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d02ba80_629c05eb",
+        "filename": "src/dawn/tests/end2end/ResourceTableTests.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1043,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-03T14:36:07Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "5075710c_064d08a3",
+      "revId": "f669eb63731f674b498a680bbfc662ac48825f81",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ac3047be_06f4447d",
