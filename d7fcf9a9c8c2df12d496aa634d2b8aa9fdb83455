@@ -1,0 +1,248 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b7e5678_3e2ded92",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-03T14:32:00Z",
+      "side": 1,
+      "message": "This is a great step towards simpler state management. I think there\u0027s even more simplification that can be done. Sending this now and I\u0027ll start looking at tests.",
+      "revId": "d7fcf9a9c8c2df12d496aa634d2b8aa9fdb83455",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63eb0e9a_31f3f77b",
+        "filename": "src/dawn/native/ResourceTable.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-03T14:32:00Z",
+      "side": 1,
+      "message": "Adding more logic about what should be made visible or not in SetEntry is making things more complex than they need to be: we can put all the logic in the computation in `MakeResourcesVisibleExcept` and `SetEntry` just needs to track the bidirectional linking of resources and resource tables, as well as setting some bits that things changed. This is already complex enough ^^\n\nSaid differently, there are two things per slot: the resource + resource type in it, and if it should be visible. `SetEntry` shouldn\u0027t really care about a slot needing to be visible, just get that information from some place somehow (like `mPerTextureState`).",
+      "revId": "d7fcf9a9c8c2df12d496aa634d2b8aa9fdb83455",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86614276_3c9d8019",
+        "filename": "src/dawn/native/ResourceTable.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 514,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-03T14:32:00Z",
+      "side": 1,
+      "message": "Maybe as a follow-up (or a TODO or a child issue): Textures tracking the exact slots that they are bound to seems like concept that\u0027s leaking where it shouldn\u0027t. As far as they are concerned, textures only need to know which resource tables they are bound to, not the specific slots. Handling of slots etc is a concern of the resource table. It would be better to have the map of resource to slot live in the resource table.\n\n(That said in the future we might need to start using intrusive data structures for efficiency, but we can figure out how to do that cleanly when the need arises).",
+      "revId": "d7fcf9a9c8c2df12d496aa634d2b8aa9fdb83455",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4fead8c2_c31d9d7f",
+        "filename": "src/dawn/native/ResourceTable.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 536,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-03T14:32:00Z",
+      "side": 1,
+      "message": "We seem to never return an error here.",
+      "range": {
+        "startLine": 536,
+        "startChar": 0,
+        "endLine": 536,
+        "endChar": 10
+      },
+      "revId": "d7fcf9a9c8c2df12d496aa634d2b8aa9fdb83455",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16270556_5b80d19a",
+        "filename": "src/dawn/native/ResourceTable.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 545,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-03T14:32:00Z",
+      "side": 1,
+      "message": "WDYT of having the following? (I\u0027m happy to give it a try as a follow-up as well). The goal is to remove the state for `mTexturesToTransition`, to change the semantic of having state for hidden textures to instead be textures with dirty something, and to prepare for having `GPUResourceTableState` in the future.\n\n```\nabsl::flat_hash_set\u003cTextureBase*\u003e mDirtyStateTextures;\nabsl::flat_hash_map\u003cTextureBase*, {current visibility, list of slots}\u003e mPerTextureState\n```\n\nAnd in this function have something like:\n\n```\nSet\u003cTexture\u003e writableTextures; // Parameter.\n\nSet\u003cTexture\u003e texturesToTransition;\n\nHandleTexture \u003d [](TextureBase* texture) {\n    bool visible \u003d texture-\u003eHasAccess() \u0026\u0026 !writableTextures.contain(texture);\n\n    if (visible) {\n        textureToTransition.insert(texture);\n    }\n\n    if (mPerTextureState[texture].currentlyVisible !\u003d visible)\n        mPerTextureState[texture].currentlyVisible \u003d visible // (Used in SetEntry to know what visibility state to put)\n       // Update all slots with visible.\n    }\n}\n\nfor (TextureBase* texture : mDirtyStateTextures) {\n    HandleDirtyTexture(texture);\n}\nmDirtyStateTexture.clear();\n\nfor (TextureBase* texture : writableTextures) {\n    if (mPerTextureState.contains(texture)) {\n        // We are recomputing visible unnecessarily a bit, but it will be possible\n        // to optimize, and it will get more complex once we support resource state etc.\n        HandleDirtyTexture(texture);\n        mDirtyStateTextures.insert(texture); \n    }\n}\n\nreturn texturesToTransition\n```\n\nTextures get added in `mDirtyStateTextures` when:\n\n  - Destroy / BeginAccess / EndAccess is called on them.\n  - They are first added in the resource table.\n  - They were previously temporarily hidden.\n  - Their resource table state was modified (when we add that in the future).",
+      "revId": "d7fcf9a9c8c2df12d496aa634d2b8aa9fdb83455",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a4fdcf6_08a1440b",
+        "filename": "src/dawn/native/ResourceTable.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 593,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-03T14:32:00Z",
+      "side": 1,
+      "message": "We should probably merge `AcquireDirtySlotUpdates` and `MakeResourcesVisibleExcept` in the interface (and keep the latter name in the interface?) because the two must always come together.\n\nThe splitting of the logic between computing resource updates and slot updates can be done internally.",
+      "revId": "d7fcf9a9c8c2df12d496aa634d2b8aa9fdb83455",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49aab432_dbaeced3",
+        "filename": "src/dawn/native/ResourceTable.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 624,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-03T14:32:00Z",
+      "side": 1,
+      "message": "This could be handled by instead knowing when a texture is first added to the resource table in SetEntry, which would but it in `mDirtyStateTextures`. This helps avoid doing an extra transition when new subresources of a texture already in the resource table are added.",
+      "revId": "d7fcf9a9c8c2df12d496aa634d2b8aa9fdb83455",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd4ab471_487570d7",
+        "filename": "src/dawn/native/ResourceTable.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-03T14:32:00Z",
+      "side": 1,
+      "message": "Maybe all of the methods that say that something happened on the texture could be the same, and the logic of what to do done altogether for each texture. This would also be called on BeginAccess to handle remaking textures visible.",
+      "revId": "d7fcf9a9c8c2df12d496aa634d2b8aa9fdb83455",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9cef0c53_c47ea2e5",
+        "filename": "src/dawn/native/Texture.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 1403,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-03T14:32:00Z",
+      "side": 1,
+      "message": "This also needs to be notified when any subresource performs a memory barrier. We can add a TODO or a child issue for that but right now IIUC a texture but in the resource table and with a subresource used for rendering (in a bindful scope) will not be transitioned back to TextureBinding in `ApplyPendingUpdates`.\n\nWhen implementing that, we\u0027ll need to be careful that the transition done for `ApplyPendingUpdates` must not mark the resource as dirty again causing each resource to be handled on each `ApplyPendingUpdates`. It might be worth making `ApplyPendingUpdatesWith` take a functor so that it can automatically clear the dirty resources after that Transition calls.",
+      "revId": "d7fcf9a9c8c2df12d496aa634d2b8aa9fdb83455",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "235fffc4_5d6e3c48",
+        "filename": "src/dawn/native/Texture.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 1685,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-03T14:32:00Z",
+      "side": 1,
+      "message": "Why do we need a getter in addition to the modifiers above?",
+      "revId": "d7fcf9a9c8c2df12d496aa634d2b8aa9fdb83455",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37dd2deb_3b0692f3",
+        "filename": "src/dawn/native/Texture.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 1689,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-03T14:32:00Z",
+      "side": 1,
+      "message": "Should a new `BeginAccess` somehow automatically make the slots visible again? That\u0027s not the case right now. Let\u0027s have a child issue to figure that out.",
+      "revId": "d7fcf9a9c8c2df12d496aa634d2b8aa9fdb83455",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cba6d4d5_0fee7868",
+        "filename": "src/dawn/native/vulkan/CommandBufferVk.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-03T14:32:00Z",
+      "side": 1,
+      "message": "Could we do this only if there is at least one resource table? It would avoid regressing performance of current WebGPU applications that don\u0027t use bindless. Same comment in D3D12.",
+      "revId": "d7fcf9a9c8c2df12d496aa634d2b8aa9fdb83455",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5559e647_ad0c0e1a",
+        "filename": "src/dawn/native/vulkan/CommandBufferVk.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-03T14:32:00Z",
+      "side": 1,
+      "message": "nit: can we have a TODO to change to have a single resource table per sync scope in the future?",
+      "revId": "d7fcf9a9c8c2df12d496aa634d2b8aa9fdb83455",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a5ec271_9f259293",
+        "filename": "src/dawn/native/vulkan/ResourceTableVk.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-03T14:32:00Z",
+      "side": 1,
+      "message": "Mmmh it would be nice to merge in initialization state with usage transitions. It\u0027s something we have a TODO for but never did. I think it will require CommandRecordingContextBase though so we cannot do it anytime soon.",
+      "revId": "d7fcf9a9c8c2df12d496aa634d2b8aa9fdb83455",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}

@@ -104,6 +104,24 @@
       "parentUuid": "8972cb8b_cf0f820d",
       "revId": "d129410fa66282ec07b836b639fba6060d3e9769",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0da1cb75_9c66bf2a",
+        "filename": "src/dawn/native/vulkan/TextureVk.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1411,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-03T14:32:00Z",
+      "side": 0,
+      "message": "I think that\u0027s correct, but we still need to make sure that barriers and synchronization is correct when STM EndAccess is called for resources used in bindless. Can we have a TODO somewhere or better, a chiled issue of bindless?",
+      "parentUuid": "596b13da_f10a66df",
+      "revId": "d129410fa66282ec07b836b639fba6060d3e9769",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
