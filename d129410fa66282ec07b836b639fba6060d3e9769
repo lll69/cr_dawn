@@ -122,6 +122,24 @@
       "parentUuid": "596b13da_f10a66df",
       "revId": "d129410fa66282ec07b836b639fba6060d3e9769",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95a91830_99c175db",
+        "filename": "src/dawn/native/vulkan/TextureVk.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1411,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2026-07-04T00:02:36Z",
+      "side": 0,
+      "message": "Created b/530981418 and updated the comments I had added before in `ResourceTableTests.cpp` to use this bug number:\n\n```\n// TODO(crbug.com/530981418): Add similar test for EndAccess\n```",
+      "parentUuid": "0da1cb75_9c66bf2a",
+      "revId": "d129410fa66282ec07b836b639fba6060d3e9769",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
