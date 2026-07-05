@@ -38,6 +38,9 @@ using namespace tint::core::fluent_types;     // NOLINT
 using namespace tint::core::number_suffixes;  // NOLINT
 
 class IR_ConversionPolyfillTest : public TransformTest {
+  public:
+    void SetUp() override { mod.properties.Add(Property::kAllow16BitFloats); }
+
   protected:
     /// Helper to build a function that executes a convert instruction.
     /// @param src_ty the type of the source

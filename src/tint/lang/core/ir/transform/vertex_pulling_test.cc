@@ -39,6 +39,9 @@ namespace tint::core::ir::transform {
 namespace {
 
 class MslWriter_VertexPullingTest : public core::ir::transform::TransformTest {
+  public:
+    void SetUp() override { mod.properties.Add(Property::kAllow16BitFloats); }
+
   protected:
     core::IOAttributes Location(uint32_t loc) {
         core::IOAttributes attrs;

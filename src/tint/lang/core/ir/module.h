@@ -100,6 +100,8 @@ enum class Property : uint8_t {
     kAllowVectorElementPointer,
     /// Allows use of buffer types.
     kAllowBufferTypes,
+    /// Allows use of 16-bit floats.
+    kAllow16BitFloats,
 
     /// Disallow use of the min/max/clamp builtins with vector types.
     kDisallowVectorMinMaxClamp,
@@ -141,6 +143,7 @@ auto& operator<<(STREAM& out, Property p) {
         CASE(AllowUnannotatedModuleIOVariables);
         CASE(AllowVectorElementPointer);
         CASE(AllowBufferTypes);
+        CASE(Allow16BitFloats);
         CASE(DisallowVectorMinMaxClamp);
     }
 #undef CASE

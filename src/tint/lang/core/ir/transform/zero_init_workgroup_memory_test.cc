@@ -39,7 +39,9 @@ using namespace tint::core::number_suffixes;  // NOLINT
 
 class IR_ZeroInitWorkgroupMemoryTest : public TransformTest {
   public:
-    void SetUp() override { mod.properties.Add(Property::kAllowBufferTypes); }
+    void SetUp() override {
+        mod.properties.Add(Property::kAllow16BitFloats, Property::kAllowBufferTypes);
+    }
 
   protected:
     Function* MakeEntryPoint(const char* name,

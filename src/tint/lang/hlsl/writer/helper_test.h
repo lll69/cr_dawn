@@ -51,6 +51,8 @@ class HlslWriterTestHelperBase : public BASE {
     /// The type manager.
     core::type::Manager& ty{mod.Types()};
 
+    void SetUp() override { mod.properties.Add(core::ir::Property::kAllow16BitFloats); }
+
   protected:
     /// Generated HLSL
     Output output_;
