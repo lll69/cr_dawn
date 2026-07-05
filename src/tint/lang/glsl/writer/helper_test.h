@@ -53,6 +53,8 @@ class GlslWriterTestHelperBase : public BASE {
     /// The GLSL version
     Version version{};
 
+    void SetUp() override { mod.properties.Add(core::ir::Property::kAllow16BitFloats); }
+
   protected:
     /// Generated GLSL
     Output output_;

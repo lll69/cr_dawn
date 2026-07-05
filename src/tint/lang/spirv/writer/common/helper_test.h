@@ -92,6 +92,8 @@ class SpirvWriterTestHelperBase : public BASE {
     /// The type manager.
     core::type::Manager& ty{mod.Types()};
 
+    void SetUp() override { mod.properties.Add(core::ir::Property::kAllow16BitFloats); }
+
   protected:
     /// SPIR-V output.
     std::string output_;
