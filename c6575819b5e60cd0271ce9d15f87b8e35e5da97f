@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d9af357_c6e98730",
+        "filename": "src/tint/lang/wgsl/inspector/inspector.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2026-07-06T14:14:48Z",
+      "side": 1,
+      "message": "unused?",
+      "revId": "c6575819b5e60cd0271ce9d15f87b8e35e5da97f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "e1d110d4_c90f7810",
@@ -14,6 +31,81 @@
       "writtenOn": "2026-07-03T19:23:25Z",
       "side": 1,
       "message": "This looks really awkward (and it is), but problem is `RootIdentifier()` will skip over a buffer_view call so we\u0027ll miss the struct offset if we don\u0027t traverse.",
+      "revId": "c6575819b5e60cd0271ce9d15f87b8e35e5da97f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef7e94af_d1df46bb",
+        "filename": "src/tint/lang/wgsl/resolver/resolver.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1500,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2026-07-06T14:14:48Z",
+      "side": 1,
+      "message": "Could we extend `RootIdentifier` to pass in a flag to not skip over the buffer_view?",
+      "parentUuid": "e1d110d4_c90f7810",
+      "revId": "c6575819b5e60cd0271ce9d15f87b8e35e5da97f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf02419e_1498a55b",
+        "filename": "src/tint/lang/wgsl/resolver/resolver.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1624,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2026-07-06T14:14:48Z",
+      "side": 1,
+      "message": "This addition is done here and in Register, is there any chance we\u0027ll accidentally add it multiple times?",
+      "revId": "c6575819b5e60cd0271ce9d15f87b8e35e5da97f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04fe97ad_61ec7275",
+        "filename": "src/tint/lang/wgsl/resolver/resolver.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1630,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2026-07-06T14:14:48Z",
+      "side": 1,
+      "message": "Why is the `HasFixedFootprint` call needed? If it\u0027s a subgroup matrix don\u0027t we already know if this is true or false?",
+      "revId": "c6575819b5e60cd0271ce9d15f87b8e35e5da97f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6fa92cc2_0b984f93",
+        "filename": "src/tint/lang/wgsl/resolver/resolver.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1640,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2026-07-06T14:14:48Z",
+      "side": 1,
+      "message": "```suggestion\n        if (!where) {\n            continue;\n        }\n        \n        uint64_t mat_required_size \u003d *where;\n        mat_required_size +\u003d FindSubgroupMatrixStructOffset(arg);\n\n        Switch(\n            root,\n            [\u0026](const sem::GlobalVariable* global) {\n                const auto* ty \u003d global-\u003eType()-\u003eUnwrapPtrOrRef();\n                if (!ty-\u003eHasFixedFootprint()) {\n                    current_function_-\u003eAddTransitivelyReferencedSubgroupMatrixSize(\n                        global, mat_required_size);\n                }\n            },\n            [\u0026](const sem::Parameter* param) {\n                auto param_where \u003d subgroup_matrix_sizes_.GetOrAddEntry(\n                    param, [mat_required_size]() { return mat_required_size; });\n                param_where.value \u003d std::max(param_where.value, mat_required_size);\n            });\n        ```",
+      "range": {
+        "startLine": 1622,
+        "startChar": 0,
+        "endLine": 1640,
+        "endChar": 9
+      },
       "revId": "c6575819b5e60cd0271ce9d15f87b8e35e5da97f",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
