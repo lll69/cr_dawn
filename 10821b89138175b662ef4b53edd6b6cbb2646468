@@ -57,6 +57,30 @@
       ],
       "revId": "10821b89138175b662ef4b53edd6b6cbb2646468",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8bb870a_01456df3",
+        "filename": "src/utils/gtest.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2026-07-06T22:01:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a44a8e2e_ab5d3afb",
+      "range": {
+        "startLine": 80,
+        "startChar": 53,
+        "endLine": 80,
+        "endChar": 58
+      },
+      "revId": "10821b89138175b662ef4b53edd6b6cbb2646468",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
