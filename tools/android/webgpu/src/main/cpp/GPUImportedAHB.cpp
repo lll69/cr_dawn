@@ -362,27 +362,42 @@ Java_androidx_webgpu_GPUHardwareBufferWrapper_nativeBeginAccess(JNIEnv* env,
     if (fences != nullptr) {
         jsize len = env->GetArrayLength(fences);
         if (len > 0) {
-            jint* fds = env->GetIntArrayElements(fences, nullptr);
+            jclass pfdClass = classes->parcelFileDescriptor;
+            jmethodID getFdMethod = classes->pfdGetFd;
             for (int i = 0; i < len; ++i) {
-                int fd = fds[i];
-                if (fd >= 0) {
-                    // We only borrow the integer from Java's ParcelFileDescriptor.getFd().
-                    // Dawn's ImportSharedFence internally duplicates (dup) the file descriptor.
-                    // This allows Java's ParcelFileDescriptor to retain ownership of the original
-                    // FD and close it safely when it gets garbage collected, preventing leaks.
-                    wgpu::SharedFenceSyncFDDescriptor syncFdDesc = {};
-                    syncFdDesc.handle = fd;
+                jobject fenceObj = env->GetObjectArrayElement(fences, i);
+                if (fenceObj) {
+                    jclass fenceClz = env->GetObjectClass(fenceObj);
+                    jmethodID getPfdMethod = env->GetMethodID(fenceClz, "getParcelFileDescriptor",
+                                                              "()Landroid/os/ParcelFileDescriptor;");
+                    jobject pfdObj = env->CallObjectMethod(fenceObj, getPfdMethod);
+                    if (pfdObj) {
+                        int fd = env->CallIntMethod(pfdObj, getFdMethod);
+                        if (fd >= 0) {
+                            WGPUSharedFenceSyncFDDescriptor syncFdDesc = {};
+                            syncFdDesc.chain.sType = WGPUSType_SharedFenceSyncFDDescriptor;
+                            syncFdDesc.handle = fd;
 
-                    wgpu::SharedFenceDescriptor fenceDesc = {};
-                    fenceDesc.nextInChain = &syncFdDesc;
+                            WGPUSharedFenceDescriptor fenceDesc = {};
+                            fenceDesc.nextInChain = &syncFdDesc.chain;
 
-                    wgpu::SharedFence fence = wrapper->device.ImportSharedFence(&fenceDesc);
-                    if (fence) {
-                        importedFences.push_back(fence);
+                            // Steps to convert:
+                            // 1. Wrap the borrowed file descriptor in a Dawn shared fence descriptor.
+                            // 2. Import it to create a WGPUSharedFence.
+                            // 3. Dawn's implementation duplicates the FD internally. Since we are
+                            //    borrowing the FD from the caller's ParcelFileDescriptor, we do NOT
+                            //    close it here.
+                            WGPUSharedFence fence = wgpuDeviceImportSharedFence(wrapper->device,
+                                                                                &fenceDesc);
+                            if (fence) {
+                                importedFences.push_back(fence);
+                            }
+                        }
+                        env->DeleteLocalRef(pfdObj);
                     }
+                    env->DeleteLocalRef(fenceObj);
                 }
             }
-            env->ReleaseIntArrayElements(fences, fds, JNI_ABORT);
         }
     }
 
