@@ -16,6 +16,24 @@
       "message": "Ah, I guess this is because the dawn_build_litert_lm gn arg is not set. Though I\u0027m not sure if that\u0027s necessary to keep as long as the deps are already gated by default on a gclient flag. Unless we have some build config that builds all targets by default? I\u0027ll try removing it in another CL and see if that passes before trying to set it to true in this one.",
       "revId": "e4ddc908eedf075a6f1e996e0bfc7b40e7eb0577",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29b5c7d6_9bd9c950",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000277
+      },
+      "writtenOn": "2026-07-06T20:30:13Z",
+      "side": 1,
+      "message": "I think because you added the target, it forces the bots to compile it, even though it\u0027s `ci_only`.\nIt\u0027s mentioned explicitly in `compile` command here https://logs.chromium.org/logs/dawn/buildbucket/cr-buildbucket/8676998145913448657/+/u/compile__with_patch_/l_execution_details\n\nSo, if it\u0027s behind gn arg, you\u0027ll need to set it.",
+      "parentUuid": "4e6be6ea_0a01a6d0",
+      "revId": "e4ddc908eedf075a6f1e996e0bfc7b40e7eb0577",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
