@@ -16,6 +16,97 @@
       "message": "Corentin and/or Geoff: PTAL. Thanks!",
       "revId": "a3b48ac9d51092c75168fdc3630ca6219d4e0714",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "077354e6_1d7b046b",
+        "filename": "src/dawn/native/opengl/PhysicalDeviceGL.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-06T10:07:40Z",
+      "side": 1,
+      "message": "note: this is effectively just a signal for Graphite that transient attachments are implemented in the backend, but transient attachments are otherwise a base feature of WebGPU available everywhere. We should remove that feature enum that\u0027s doing nothing, once we find another way to signal to Graphite that the GPU is a tiler.",
+      "revId": "a3b48ac9d51092c75168fdc3630ca6219d4e0714",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d487ec69_6c8b2e1c",
+        "filename": "src/dawn/native/opengl/TextureGL.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-06T10:07:40Z",
+      "side": 1,
+      "message": "nit: While it\u0027s technically allowed with both handle types being GLuint in GL, it\u0027s weird to have it be used with one type or another. Can we have separate handle members?",
+      "revId": "a3b48ac9d51092c75168fdc3630ca6219d4e0714",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70aaff47_b99cb863",
+        "filename": "src/dawn/native/opengl/TextureGL.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-06T10:07:40Z",
+      "side": 1,
+      "message": "This is only used in the texture part.\n\nBut also given the low amount of reused code between renderbuffer and textures, we could have two distinct calls to `EnqueueGL` depending on the type.",
+      "range": {
+        "startLine": 273,
+        "startChar": 0,
+        "endLine": 274,
+        "endChar": 53
+      },
+      "revId": "a3b48ac9d51092c75168fdc3630ca6219d4e0714",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1b9dfaf_21816b08",
+        "filename": "src/dawn/native/opengl/TextureGL.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 755,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-06T10:07:40Z",
+      "side": 1,
+      "message": "nit: this can be moved at the top as none of the prior computations are used for the framebuffer case. Can we also assert that the attachment point / depthSlice / target are compatible with render buffers?",
+      "revId": "a3b48ac9d51092c75168fdc3630ca6219d4e0714",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd4201f1_77331daa",
+        "filename": "webgpu-cts/compat-expectations.txt",
+        "patchSetId": 13
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-06T10:07:40Z",
+      "side": 1,
+      "message": "Isn\u0027t this going to regress existing shipping compat configurations?",
+      "revId": "a3b48ac9d51092c75168fdc3630ca6219d4e0714",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
