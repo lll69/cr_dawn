@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "20c308b9_5642a829",
+        "filename": "src/tint/lang/wgsl/resolver/resolver.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1500,
+      "author": {
+        "id": 1002266
+      },
+      "writtenOn": "2026-07-06T14:25:19Z",
+      "side": 1,
+      "message": "It\u0027s not really the root identifier then. Right now that is a stored field in ValueExpression `const Variable* root_identifier_`. So we\u0027d have to change the definition. That didn\u0027t feel quite right.",
+      "parentUuid": "ef7e94af_d1df46bb",
+      "revId": "c6575819b5e60cd0271ce9d15f87b8e35e5da97f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cf02419e_1498a55b",
         "filename": "src/tint/lang/wgsl/resolver/resolver.cc",
         "patchSetId": 1
@@ -72,6 +90,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "29a8600c_ac15c960",
+        "filename": "src/tint/lang/wgsl/resolver/resolver.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1624,
+      "author": {
+        "id": 1002266
+      },
+      "writtenOn": "2026-07-06T14:25:19Z",
+      "side": 1,
+      "message": "We only add once we encounter the variable or a buffer_view call. That can\u0027t happen multiple times.",
+      "parentUuid": "cf02419e_1498a55b",
+      "revId": "c6575819b5e60cd0271ce9d15f87b8e35e5da97f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "04fe97ad_61ec7275",
         "filename": "src/tint/lang/wgsl/resolver/resolver.cc",
         "patchSetId": 1
@@ -83,6 +119,24 @@
       "writtenOn": "2026-07-06T14:14:48Z",
       "side": 1,
       "message": "Why is the `HasFixedFootprint` call needed? If it\u0027s a subgroup matrix don\u0027t we already know if this is true or false?",
+      "revId": "c6575819b5e60cd0271ce9d15f87b8e35e5da97f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3358acb_db9b0004",
+        "filename": "src/tint/lang/wgsl/resolver/resolver.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1630,
+      "author": {
+        "id": 1002266
+      },
+      "writtenOn": "2026-07-06T14:25:19Z",
+      "side": 1,
+      "message": "If the global has a fixed footprint we\u0027ll just use that for the buffer binding size reflected. No point caching this. Validation will ensure the subgroup matrix can fit.",
+      "parentUuid": "04fe97ad_61ec7275",
       "revId": "c6575819b5e60cd0271ce9d15f87b8e35e5da97f",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
