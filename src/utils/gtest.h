@@ -30,6 +30,8 @@
 
 #include <gtest/gtest.h>  // IWYU pragma: export
 
+#include "src/utils/log.h"
+
 #ifdef GTEST_HAS_DEATH_TEST
 // If death tests are supported, defer to *_DEBUG_DEATH.
 #define DAWN_EXPECT_DEBUG_DEATH_IF_SUPPORTED(statement, matcher) \
@@ -43,5 +45,41 @@
 #define DAWN_ASSERT_DEBUG_DEATH_IF_SUPPORTED(statement, matcher) \
     ASSERT_DEATH_IF_SUPPORTED(statement, matcher)
 #endif
+
+// Detect whether the undefined behaviour sanitizer is enabled.
+// This should only be used to skip tests that exercise undefined
+// behaviour.
+#if defined(__has_feature)
+#if __has_feature(undefined_behavior_sanitizer)
+#define DAWN_UBSAN_IS_ACTIVE 1
+#else
+#define DAWN_UBSAN_IS_ACTIVE 0
+#endif
+#elifdef __SANITIZE_UNDEFINED__
+#define DAWN_UBSAN_IS_ACTIVE 1
+#else
+#define DAWN_UBSAN_IS_ACTIVE 0
+#endif
+
+#ifdef NDEBUG
+#define DAWN_NDEBUG 1
+#else
+#define DAWN_NDEBUG 0
+#endif
+
+// Skips the test if the current build:
+// - is not a debug build, and
+// - has an undefined behavior sanitizer.
+//
+// Only use this when this same test later has a
+// DAWN_EXPECT_DEBUG_DEATH_IF_SUPPORTED, so that in a debug build,
+// the death check is triggered.
+#define DAWN_SKIP_TEST_ON_NDEBUG_BECAUSE_IT_EXERCISES_UB(reason)                 \
+    do {                                                                         \
+        if (DAWN_UBSAN_IS_ACTIVE && DAWN_NDEBUG) {                               \
+            InfoLog() << "Test: non-debug build with ubsan tests UB: " << reason; \
+            GTEST_SKIP();                                                        \
+        }                                                                        \
+    } while (0)
 
 #endif  // SRC_UTILS_TEST_H_
