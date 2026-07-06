@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61f22a57_6fc77e4d",
+        "filename": "src/dawn/native/ResourceTable.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 530,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2026-07-06T14:47:05Z",
+      "side": 1,
+      "message": "I don\u0027t love this, here\u0027s why:\n\nIn `SetEntry`, if I add a destroyed texture to `mDirtyStateTextures`, later in `AcquireDirtySlotUpdates`, it calls `MakeResourcesVisibleExcept`, which clears the slot and makes it dirty, then in `AcquireDirtySlotUpdates` I trip this assertion:\n```\n        // At least one of removed and added must be set\n        DAWN_ASSERT(!(std::holds_alternative\u003cstd::monostate\u003e(update.removed) \u0026\u0026\n                      std::holds_alternative\u003cstd::monostate\u003e(update.added)));\n```\nBecause the slot went from \"clear\" to \"clear\" in one \"frame\".\n\nThe idea is that we only add visible textures to `mDirtyStateTextures` because non-visible ones don\u0027t need to be transitioned.",
+      "range": {
+        "startLine": 530,
+        "startChar": 12,
+        "endLine": 530,
+        "endChar": 39
+      },
+      "revId": "6d8102bbd8315a0478b765fbcbae7b509e2f5cbf",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
