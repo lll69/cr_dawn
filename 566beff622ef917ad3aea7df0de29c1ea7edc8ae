@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "ec6cbe0b_c6a5db1d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1001671
+      },
+      "writtenOn": "2026-07-06T23:35:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f4c9c282_79fe0dfa",
+      "range": {
+        "startLine": 12,
+        "startChar": 5,
+        "endLine": 12,
+        "endChar": 14
+      },
+      "revId": "566beff622ef917ad3aea7df0de29c1ea7edc8ae",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "c95ddccd_278f17af",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -75,6 +99,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3dccfa58_974d76e7",
+        "filename": "generator/templates/opengl/OpenGLFunctionsBase.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1001671
+      },
+      "writtenOn": "2026-07-06T23:35:53Z",
+      "side": 1,
+      "message": "`glGetStringi` takes a `GLuint`. Why? Because OpenGL hates me, that\u0027s why. 😄\nhttps://registry.khronos.org/OpenGL-Refpages/gl4/html/glGetString.xhtml\n\nIt\u0027s this kind of consistent mismatches in the API surface that made me blocklist the native/opengl/ dir for this warning. Simply too much noise generated from using the API as designed.",
+      "parentUuid": "442f0ecf_3cb3e0dc",
+      "revId": "566beff622ef917ad3aea7df0de29c1ea7edc8ae",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a82021e2_005735c6",
@@ -98,6 +140,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4def87cf_7f93ee8a",
+        "filename": "src/dawn/common/Math.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1001671
+      },
+      "writtenOn": "2026-07-06T23:35:53Z",
+      "side": 1,
+      "message": "I tried that initially, but it was failing for some reason. Taking another stab at it now it works, of course. 😅 No idea what I did differently the first time, but thanks for prompting me to look again.",
+      "parentUuid": "a82021e2_005735c6",
+      "range": {
+        "startLine": 106,
+        "startChar": 19,
+        "endLine": 106,
+        "endChar": 30
+      },
+      "revId": "566beff622ef917ad3aea7df0de29c1ea7edc8ae",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d6029de6_a12451c8",
@@ -111,6 +177,30 @@
       "writtenOn": "2026-07-02T04:08:05Z",
       "side": 1,
       "message": "size_t seemed more correct here, what required it to change?",
+      "range": {
+        "startLine": 167,
+        "startChar": 4,
+        "endLine": 167,
+        "endChar": 12
+      },
+      "revId": "566beff622ef917ad3aea7df0de29c1ea7edc8ae",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9f224d0_e72d6ebd",
+        "filename": "src/dawn/native/DynamicUploader.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1001671
+      },
+      "writtenOn": "2026-07-06T23:35:53Z",
+      "side": 1,
+      "message": "Huh. Not sure about that. Might be a leftover from a change I started making and then backed off of. Anyway, reverted.",
+      "parentUuid": "d6029de6_a12451c8",
       "range": {
         "startLine": 167,
         "startChar": 4,
@@ -167,6 +257,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f26d9b5_8d88a5d1",
+        "filename": "src/dawn/native/WaitAnySystemEvent.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1001671
+      },
+      "writtenOn": "2026-07-06T23:35:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ebe6a885_3a8a1c5f",
+      "range": {
+        "startLine": 78,
+        "startChar": 0,
+        "endLine": 80,
+        "endChar": 45
+      },
+      "revId": "566beff622ef917ad3aea7df0de29c1ea7edc8ae",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "743405ed_4dd63683",
@@ -180,6 +294,30 @@
       "writtenOn": "2026-07-02T04:08:05Z",
       "side": 1,
       "message": "I think:\n```suggestion\n    const size_t count \u003d sign_cast(std::distance(eventAndReadyStateBegin, eventAndReadyStateEnd));\n```",
+      "range": {
+        "startLine": 87,
+        "startChar": 0,
+        "endLine": 89,
+        "endChar": 51
+      },
+      "revId": "566beff622ef917ad3aea7df0de29c1ea7edc8ae",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f139a192_899d33ec",
+        "filename": "src/dawn/native/WaitListEvent.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1001671
+      },
+      "writtenOn": "2026-07-06T23:35:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "743405ed_4dd63683",
       "range": {
         "startLine": 87,
         "startChar": 0,
@@ -213,6 +351,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "de863591_eb9514f2",
+        "filename": "src/dawn/native/WaitListEvent.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1001671
+      },
+      "writtenOn": "2026-07-06T23:35:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cbe21c5c_7e2568c7",
+      "range": {
+        "startLine": 102,
+        "startChar": 69,
+        "endLine": 102,
+        "endChar": 72
+      },
+      "revId": "566beff622ef917ad3aea7df0de29c1ea7edc8ae",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "95657acd_0e623c54",
@@ -236,6 +398,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "42a10209_72ec4905",
+        "filename": "src/dawn/replay/ReadHead.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1001671
+      },
+      "writtenOn": "2026-07-06T23:35:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "95657acd_0e623c54",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 43
+      },
+      "revId": "566beff622ef917ad3aea7df0de29c1ea7edc8ae",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "661ceb73_582784a7",
@@ -249,6 +435,30 @@
       "writtenOn": "2026-07-02T04:08:05Z",
       "side": 1,
       "message": "Realizing looking at actual code that these really should be `dchecked_cast` or `checked_cast` rather than `static_cast`. I guess we should just have both variants and choose at each call site. I can\u0027t think of a good short naming convention, so maybe `checked_sign_cast` and `dchecked_sign_cast`?",
+      "range": {
+        "startLine": 72,
+        "startChar": 11,
+        "endLine": 72,
+        "endChar": 22
+      },
+      "revId": "566beff622ef917ad3aea7df0de29c1ea7edc8ae",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59118cfd_7c1e2274",
+        "filename": "src/utils/numeric.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1001671
+      },
+      "writtenOn": "2026-07-06T23:35:53Z",
+      "side": 1,
+      "message": "made them a `dchecked_cast` internally for the moment, because that doesn\u0027t carry additional performance implications for release. I want to give some more thought to the naming, though, because `checked_sign_cast` is nearly as bad as `static_cast\u003csize_t\u003e` in terms of verbosity.",
+      "parentUuid": "661ceb73_582784a7",
       "range": {
         "startLine": 72,
         "startChar": 11,
