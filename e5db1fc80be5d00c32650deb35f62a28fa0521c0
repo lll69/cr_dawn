@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "377878f0_f0a937aa",
+        "filename": "src/tint/lang/core/ir/transform/robustness.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 660,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2026-07-06T13:52:32Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by Spellchecker: \"accomodate\" is a possible misspelling of \"accommodate\".\n\nTo bypass Spellchecker...\n\n\"accomodate\" is a possible misspelling of \"accommodate\".\n\nTo bypass Spellchecker, add a footer with DISABLE_SPELLCHECKER",
+      "range": {
+        "startLine": 660,
+        "startChar": 88,
+        "endLine": 660,
+        "endChar": 98
+      },
+      "revId": "e5db1fc80be5d00c32650deb35f62a28fa0521c0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
