@@ -34,6 +34,24 @@
       "parentUuid": "0debd6a2_c5e984b0",
       "revId": "b5d2fe7b88331abf47af42ed9f35f199d62ba613",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32470fb3_0d66356a",
+        "filename": "tools/android/webgpu/src/main/java/androidx/webgpu/GPUSyncFence.kt",
+        "patchSetId": 25
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4269882
+      },
+      "writtenOn": "2026-07-06T05:38:38Z",
+      "side": 1,
+      "message": "Marking as resolved.",
+      "parentUuid": "3131c071_9ddd69e1",
+      "revId": "b5d2fe7b88331abf47af42ed9f35f199d62ba613",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }

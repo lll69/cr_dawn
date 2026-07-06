@@ -797,6 +797,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe753342_667528be",
+        "filename": "tools/android/webgpu/src/main/cpp/GPUImportedAHB.cpp",
+        "patchSetId": 26
+      },
+      "lineNbr": 557,
+      "author": {
+        "id": 4269882
+      },
+      "writtenOn": "2026-07-06T05:38:38Z",
+      "side": 1,
+      "message": "Marking as resolved.",
+      "parentUuid": "b53c387a_669b6ded",
+      "range": {
+        "startLine": 557,
+        "startChar": 0,
+        "endLine": 557,
+        "endChar": 65
+      },
+      "revId": "c8bc1a98b496324706471371af8b3b4ff8c7e4af",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "831b6f8f_01698498",
@@ -1119,6 +1143,30 @@
       "side": 1,
       "message": "It is an optional extension. Since this code only runs on Android 13+, almost every device should have it. But as discussed we have added fallback for cases where the device is missing this extension.",
       "parentUuid": "6d4c8d42_dea94c5d",
+      "range": {
+        "startLine": 122,
+        "startChar": 73,
+        "endLine": 122,
+        "endChar": 88
+      },
+      "revId": "c8bc1a98b496324706471371af8b3b4ff8c7e4af",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ba679a7_e6918658",
+        "filename": "tools/android/webgpu/src/main/java/androidx/webgpu/helper/GPUSyncFenceHelper.kt",
+        "patchSetId": 26
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 4269882
+      },
+      "writtenOn": "2026-07-06T05:38:38Z",
+      "side": 1,
+      "message": "Marking as resolved.",
+      "parentUuid": "ca244a43_422cdb82",
       "range": {
         "startLine": 122,
         "startChar": 73,

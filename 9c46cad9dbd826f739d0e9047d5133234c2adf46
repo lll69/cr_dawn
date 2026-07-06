@@ -83,6 +83,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "acde8f00_fcd55573",
+        "filename": "tools/android/webgpu/src/main/cpp/GPUImportedAHB.cpp",
+        "patchSetId": 24
+      },
+      "lineNbr": 438,
+      "author": {
+        "id": 4269882
+      },
+      "writtenOn": "2026-07-06T05:38:38Z",
+      "side": 1,
+      "message": "Marking as resolved.",
+      "parentUuid": "14f01c66_a2f3fa86",
+      "range": {
+        "startLine": 435,
+        "startChar": 1,
+        "endLine": 438,
+        "endChar": 69
+      },
+      "revId": "9c46cad9dbd826f739d0e9047d5133234c2adf46",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d62a1f27_269737ec",
@@ -114,6 +138,24 @@
       "side": 1,
       "message": "Done added to - https://dawn-review.git.corp.google.com/c/dawn/+/315235/11/tools/android/webgpu/src/main/cpp/GPUImportedAHB.cpp#430",
       "parentUuid": "d62a1f27_269737ec",
+      "revId": "9c46cad9dbd826f739d0e9047d5133234c2adf46",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "efbb118a_17e3b852",
+        "filename": "tools/android/webgpu/src/main/cpp/GPUImportedAHB.cpp",
+        "patchSetId": 24
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 4269882
+      },
+      "writtenOn": "2026-07-06T05:38:38Z",
+      "side": 1,
+      "message": "Marking as resolved.",
+      "parentUuid": "a1559f19_bc5cd680",
       "revId": "9c46cad9dbd826f739d0e9047d5133234c2adf46",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
