@@ -28,8 +28,11 @@
 #include "src/dawn/native/d3d11/PhysicalDeviceD3D11.h"
 
 #include <algorithm>
+#include <cstdio>
 #include <string>
 #include <utility>
+
+#include <psapi.h>
 
 #include "dawn/platform/DawnPlatform.h"
 #include "src/dawn/common/Constants.h"
@@ -96,15 +99,33 @@ ResultOrError<ComPtr<ID3D11Device>> PhysicalDevice::CreateD3D11Device(bool enabl
     const PlatformFunctions* functions = static_cast<Backend*>(GetBackend())->GetFunctions();
     const D3D_FEATURE_LEVEL featureLevels[] = {D3D_FEATURE_LEVEL_11_1, D3D_FEATURE_LEVEL_11_0};
 
+    auto GetPrivateBytes = []() -> SIZE_T {
+        PROCESS_MEMORY_COUNTERS_EX pmc = {};
+        pmc.cb = sizeof(pmc);
+        if (GetProcessMemoryInfo(GetCurrentProcess(),
+                                 reinterpret_cast<PROCESS_MEMORY_COUNTERS*>(&pmc), sizeof(pmc))) {
+            return pmc.PrivateUsage;
+        }
+        return 0;
+    };
+
     ComPtr<ID3D11Device> d3d11Device;
 
     if (enableDebugLayer) {
         // Try create d3d11 device with debug layer.
+        SIZE_T memBefore = GetPrivateBytes();
         HRESULT hr = functions->d3d11CreateDevice(
             GetHardwareAdapter(), D3D_DRIVER_TYPE_UNKNOWN,
             /*Software=*/nullptr, D3D11_CREATE_DEVICE_DEBUG, featureLevels,
             std::size(featureLevels), D3D11_SDK_VERSION, &d3d11Device,
             /*pFeatureLevel=*/nullptr, /*[out] ppImmediateContext=*/nullptr);
+        SIZE_T memAfter = GetPrivateBytes();
+        fprintf(stderr,
+                "[D3D11] CPU private bytes before d3d11CreateDevice (debug layer): %llu, "
+                "after: %llu, diff: %lld\n",
+                static_cast<unsigned long long>(memBefore),
+                static_cast<unsigned long long>(memAfter),
+                static_cast<long long>(memAfter) - static_cast<long long>(memBefore));
 
         if (SUCCEEDED(hr)) {
             DAWN_ASSERT(IsDebugLayerEnabled(d3d11Device));
@@ -112,12 +133,22 @@ ResultOrError<ComPtr<ID3D11Device>> PhysicalDevice::CreateD3D11Device(bool enabl
         }
     }
 
-    DAWN_TRY(CheckHRESULT(functions->d3d11CreateDevice(
-                              GetHardwareAdapter(), D3D_DRIVER_TYPE_UNKNOWN,
-                              /*Software=*/nullptr, /*Flags=*/0, featureLevels,
-                              std::size(featureLevels), D3D11_SDK_VERSION, &d3d11Device,
-                              /*pFeatureLevel=*/nullptr, /*[out] ppImmediateContext=*/nullptr),
-                          "D3D11CreateDevice failed"));
+    {
+        SIZE_T memBefore = GetPrivateBytes();
+        HRESULT hr = functions->d3d11CreateDevice(
+            GetHardwareAdapter(), D3D_DRIVER_TYPE_UNKNOWN,
+            /*Software=*/nullptr, /*Flags=*/0, featureLevels,
+            std::size(featureLevels), D3D11_SDK_VERSION, &d3d11Device,
+            /*pFeatureLevel=*/nullptr, /*[out] ppImmediateContext=*/nullptr);
+        SIZE_T memAfter = GetPrivateBytes();
+        fprintf(stderr,
+                "[D3D11] CPU private bytes before d3d11CreateDevice: %llu, "
+                "after: %llu, diff: %lld\n",
+                static_cast<unsigned long long>(memBefore),
+                static_cast<unsigned long long>(memAfter),
+                static_cast<long long>(memAfter) - static_cast<long long>(memBefore));
+        DAWN_TRY(CheckHRESULT(hr, "D3D11CreateDevice failed"));
+    }
 
     return d3d11Device;
 }

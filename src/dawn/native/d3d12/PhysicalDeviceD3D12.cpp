@@ -28,9 +28,12 @@
 #include "src/dawn/native/d3d12/PhysicalDeviceD3D12.h"
 
 #include <algorithm>
+#include <cstdio>
 #include <string>
 #include <utility>
 #include <vector>
+
+#include <psapi.h>
 
 #include "dawn/platform/DawnPlatform.h"
 #include "src/dawn/common/Constants.h"
@@ -101,7 +104,28 @@ MaybeError PhysicalDevice::InitializeImpl() {
     // D3D12 cannot check for feature support without a device.
     // Create the device to populate the adapter properties then reuse it when needed for actual
     // rendering.
-    DAWN_TRY_ASSIGN(mD3d12Device, GetBackend()->CreateD3DDevice(GetHardwareAdapter()));
+    {
+        auto GetPrivateBytes = []() -> SIZE_T {
+            PROCESS_MEMORY_COUNTERS_EX pmc = {};
+            pmc.cb = sizeof(pmc);
+            if (GetProcessMemoryInfo(GetCurrentProcess(),
+                                     reinterpret_cast<PROCESS_MEMORY_COUNTERS*>(&pmc),
+                                     sizeof(pmc))) {
+                return pmc.PrivateUsage;
+            }
+            return 0;
+        };
+        SIZE_T memBefore = GetPrivateBytes();
+        auto deviceResult = GetBackend()->CreateD3DDevice(GetHardwareAdapter());
+        SIZE_T memAfter = GetPrivateBytes();
+        fprintf(stderr,
+                "[D3D12] CPU private bytes before CreateD3DDevice: %llu, "
+                "after: %llu, diff: %lld\n",
+                static_cast<unsigned long long>(memBefore),
+                static_cast<unsigned long long>(memAfter),
+                static_cast<long long>(memAfter) - static_cast<long long>(memBefore));
+        DAWN_TRY_ASSIGN(mD3d12Device, std::move(deviceResult));
+    }
 
     // Check if we should block the use of D3D12 on the current device.
     DAWN_TRY(ValidateUseOfD3D12());

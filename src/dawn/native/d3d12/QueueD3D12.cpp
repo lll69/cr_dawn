@@ -28,7 +28,10 @@
 #include "src/dawn/native/d3d12/QueueD3D12.h"
 
 #include <limits>
+#include <cstdio>
 #include <utility>
+
+#include <psapi.h>
 
 #include "dawn/platform/DawnPlatform.h"
 #include "src/dawn/common/Math.h"
@@ -64,8 +67,28 @@ MaybeError Queue::Initialize() {
     D3D12_COMMAND_QUEUE_DESC queueDesc = {};
     queueDesc.Flags = D3D12_COMMAND_QUEUE_FLAG_NONE;
     queueDesc.Type = D3D12_COMMAND_LIST_TYPE_DIRECT;
-    DAWN_TRY(CheckHRESULT(d3d12Device->CreateCommandQueue(&queueDesc, IID_PPV_ARGS(&mCommandQueue)),
-                          "D3D12 create command queue"));
+    {
+        auto GetPrivateBytes = []() -> SIZE_T {
+            PROCESS_MEMORY_COUNTERS_EX pmc = {};
+            pmc.cb = sizeof(pmc);
+            if (GetProcessMemoryInfo(GetCurrentProcess(),
+                                     reinterpret_cast<PROCESS_MEMORY_COUNTERS*>(&pmc),
+                                     sizeof(pmc))) {
+                return pmc.PrivateUsage;
+            }
+            return 0;
+        };
+        SIZE_T memBefore = GetPrivateBytes();
+        HRESULT hr = d3d12Device->CreateCommandQueue(&queueDesc, IID_PPV_ARGS(&mCommandQueue));
+        SIZE_T memAfter = GetPrivateBytes();
+        fprintf(stderr,
+                "[D3D12] CPU private bytes before CreateCommandQueue: %llu, "
+                "after: %llu, diff: %lld\n",
+                static_cast<unsigned long long>(memBefore),
+                static_cast<unsigned long long>(memAfter),
+                static_cast<long long>(memAfter) - static_cast<long long>(memBefore));
+        DAWN_TRY(CheckHRESULT(hr, "D3D12 create command queue"));
+    }
 
     // If PIX is not attached, the QueryInterface fails. Hence, no need to check the return
     // value.
