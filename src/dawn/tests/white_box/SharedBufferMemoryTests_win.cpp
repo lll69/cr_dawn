@@ -459,6 +459,50 @@ TEST_P(SharedBufferMemoryD3D12SharedFileHandleTests, UniformUsageValidation) {
     memory.CreateBuffer(&bufferDesc);
 }
 
+// Test that creating a buffer from shared file handle memory with mappedAtCreation=true and no
+// MapWrite usage correctly handles the initialized flag in BeginAccess:
+// - initialized=true preserves pre-existing data in the shared memory at untouched offsets.
+// - initialized=false zeroes the entire buffer regardless of pre-existing data.
+TEST_P(SharedBufferMemoryD3D12SharedFileHandleTests,
+       MappedAtCreationWithInitialDataNoMapWriteUsage) {
+    constexpr uint32_t kInitialData = 0x12345678;
+    constexpr uint32_t kWrittenData = 0x9ABCDEF0;
+    constexpr uint32_t kTwoUint32Size = kBufferSize * 2;
+    constexpr wgpu::BufferUsage kStorageUsages =
+        wgpu::BufferUsage::CopySrc | wgpu::BufferUsage::CopyDst | wgpu::BufferUsage::Storage;
+
+    auto runScenario = [&](bool initialized, uint32_t expectedAtOffset0) {
+        SCOPED_TRACE(testing::Message() << "initialized=" << initialized);
+
+        wgpu::SharedBufferMemory memory = GetParam().mBackend->CreateSharedBufferMemory(
+            device, kStorageUsages, kTwoUint32Size, kInitialData);
+
+        wgpu::BufferDescriptor bufferDesc = {};
+        bufferDesc.size = kTwoUint32Size;
+        bufferDesc.usage = kStorageUsages;
+        bufferDesc.mappedAtCreation = true;
+        wgpu::Buffer buffer = memory.CreateBuffer(&bufferDesc);
+
+        wgpu::SharedBufferMemoryBeginAccessDescriptor beginAccessDesc = {};
+        beginAccessDesc.initialized = initialized;
+        memory.BeginAccess(buffer, &beginAccessDesc);
+
+        // Write kWrittenData at offset kBufferSize; leave offset 0 untouched.
+        uint32_t* mappedData = static_cast<uint32_t*>(buffer.GetMappedRange(0, kTwoUint32Size));
+        ASSERT_NE(mappedData, nullptr);
+        mappedData[1] = kWrittenData;
+        buffer.Unmap();
+
+        EXPECT_BUFFER_U32_EQ(expectedAtOffset0, buffer, 0);
+        EXPECT_BUFFER_U32_EQ(kWrittenData, buffer, kBufferSize);
+    };
+
+    // initialized=true: pre-existing data at offset 0 is preserved.
+    runScenario(true, kInitialData);
+    // initialized=false: BeginAccess zeroes the buffer, so offset 0 is 0 despite kInitialData.
+    runScenario(false, 0u);
+}
+
 DAWN_INSTANTIATE_PREFIXED_TEST_P(D3D12,
                                  SharedBufferMemoryTests,
                                  {D3D12Backend()},

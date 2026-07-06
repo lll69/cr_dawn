@@ -278,6 +278,7 @@ ResultOrError<Ref<SharedBufferMemory>> SharedBufferMemory::Create(
 
     auto result = AcquireRef(new SharedBufferMemory(device, label, properties, std::move(heap),
                                                     std::move(placedResource)));
+    result->mIsCreatedFromFileMappingHandle = true;
     result->Initialize();
     return result;
 }
@@ -289,6 +290,10 @@ ResultOrError<Ref<BufferBase>> SharedBufferMemory::CreateBufferImpl(
 
 ID3D12Resource* SharedBufferMemory::GetD3DResource() const {
     return mResource.Get();
+}
+
+bool SharedBufferMemory::IsCreatedFromFileMappingHandle() const {
+    return mIsCreatedFromFileMappingHandle;
 }
 
 MaybeError SharedBufferMemory::BeginAccessImpl(
