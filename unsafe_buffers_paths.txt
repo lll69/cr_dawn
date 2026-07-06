@@ -27,7 +27,10 @@
 
 # See https://chromium.googlesource.com/chromium/src/+/main/docs/unsafe_buffers.md
 
-# Checks to enforce
+# Checks to enforce.
+# Docs: http://crsrc.org/v/docs/unsafe_buffers.md#syntax-of-unsafe-buffer-paths-file
+#
+# NOTE: If adding a check here, add a test to warning_nocompile.nc too.
 .buffers,libc
 
 # These directories are excluded because they come from outside Dawn and Tint and
