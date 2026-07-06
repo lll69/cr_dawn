@@ -53,6 +53,10 @@ class SharedBufferMemory final : public SharedBufferMemoryBase {
 
     ID3D12Resource* GetD3DResource() const;
 
+    // Returns true if this memory was created from a D3D12 shared memory file mapping handle,
+    // meaning the underlying heap is always CPU-accessible system memory.
+    bool IsCreatedFromFileMappingHandle() const;
+
   private:
     SharedBufferMemory(Device* device,
                        StringView label,
@@ -74,6 +78,8 @@ class SharedBufferMemory final : public SharedBufferMemoryBase {
                                                      ExecutionSerial lastUsageSerial,
                                                      UnpackedPtr<EndAccessState>& state) override;
 
+    // True when created from a D3D12 shared memory file mapping handle.
+    bool mIsCreatedFromFileMappingHandle = false;
     std::unique_ptr<Heap> mHeap;
     ComPtr<ID3D12Resource> mResource;
 };

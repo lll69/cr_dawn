@@ -102,6 +102,7 @@ class Buffer final : public BufferBase {
 
     ResourceHeapAllocation mResourceAllocation;
     bool mFixedResourceState = false;
+    bool mIsCPUWritableAtCreation = false;
     D3D12_RESOURCE_STATES mLastState = D3D12_RESOURCE_STATE_COMMON;
     ExecutionSerial mLastUsedSerial = std::numeric_limits<ExecutionSerial>::max();
 

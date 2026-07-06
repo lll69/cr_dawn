@@ -459,6 +459,90 @@ TEST_P(SharedBufferMemoryD3D12SharedFileHandleTests, UniformUsageValidation) {
     memory.CreateBuffer(&bufferDesc);
 }
 
+// Test that creating a buffer from shared file handle memory with non-zero initial data and no
+// MapWrite usage works correctly with mappedAtCreation. The initial data at offset 0 should be
+// preserved while new data written at offset kBufferSize through the mapped range is also correct.
+TEST_P(SharedBufferMemoryD3D12SharedFileHandleTests,
+       MappedAtCreationWithInitialDataNoMapWriteUsage) {
+    constexpr uint32_t kInitialData = 0x12345678;
+    constexpr uint32_t kWrittenData = 0x87654321;
+    constexpr uint32_t kTwoUint32Size = kBufferSize * 2;
+    constexpr wgpu::BufferUsage kStorageUsages =
+        wgpu::BufferUsage::CopySrc | wgpu::BufferUsage::CopyDst | wgpu::BufferUsage::Storage;
+
+    // Create shared buffer memory with non-zero initial data and no MapWrite usage.
+    wgpu::SharedBufferMemory memory = GetParam().mBackend->CreateSharedBufferMemory(
+        device, kStorageUsages, kTwoUint32Size, kInitialData);
+    wgpu::SharedBufferMemoryProperties properties;
+    memory.GetProperties(&properties);
+
+    // Create a buffer with mappedAtCreation = true (no MapWrite in usages).
+    wgpu::BufferDescriptor bufferDesc = {};
+    bufferDesc.size = kTwoUint32Size;
+    bufferDesc.usage = kStorageUsages;
+    bufferDesc.mappedAtCreation = true;
+    wgpu::Buffer buffer = memory.CreateBuffer(&bufferDesc);
+
+    // BeginAccess with initialized = true to preserve the initial data.
+    wgpu::SharedBufferMemoryBeginAccessDescriptor beginAccessDesc = {};
+    beginAccessDesc.initialized = true;
+    memory.BeginAccess(buffer, &beginAccessDesc);
+
+    // Write data at offset kBufferSize (a different place from the initial data at offset 0).
+    uint32_t* mappedData = static_cast<uint32_t*>(buffer.GetMappedRange(0, kTwoUint32Size));
+    ASSERT_NE(mappedData, nullptr);
+    mappedData[1] = kWrittenData;
+    buffer.Unmap();
+
+    // Verify the initial data at offset 0 is preserved.
+    EXPECT_BUFFER_U32_EQ(kInitialData, buffer, 0);
+    // Verify the written data at offset kBufferSize is correct.
+    EXPECT_BUFFER_U32_EQ(kWrittenData, buffer, kBufferSize);
+}
+
+// Test that a buffer created from shared file handle memory with non-zero existing contents is
+// correctly zeroed at BeginAccess when initialized=false. Data written through the mapped range
+// after BeginAccess should still be readable at the correct offset.
+TEST_P(SharedBufferMemoryD3D12SharedFileHandleTests,
+       MappedAtCreationZeroedWhenUninitializedNoMapWriteUsage) {
+    constexpr uint32_t kInitialData = 0x12345678;
+    constexpr uint32_t kWrittenData = 0x87654321;
+    constexpr uint32_t kTwoUint32Size = kBufferSize * 2;
+    constexpr wgpu::BufferUsage kStorageUsages =
+        wgpu::BufferUsage::CopySrc | wgpu::BufferUsage::CopyDst | wgpu::BufferUsage::Storage;
+
+    // Create shared buffer memory with non-zero initial data and no MapWrite usage.
+    wgpu::SharedBufferMemory memory = GetParam().mBackend->CreateSharedBufferMemory(
+        device, kStorageUsages, kTwoUint32Size, kInitialData);
+    wgpu::SharedBufferMemoryProperties properties;
+    memory.GetProperties(&properties);
+
+    // Create a buffer with mappedAtCreation = true (no MapWrite in usages).
+    wgpu::BufferDescriptor bufferDesc = {};
+    bufferDesc.size = kTwoUint32Size;
+    bufferDesc.usage = kStorageUsages;
+    bufferDesc.mappedAtCreation = true;
+    wgpu::Buffer buffer = memory.CreateBuffer(&bufferDesc);
+
+    // BeginAccess with initialized = false: the entire mapped range must be zeroed regardless of
+    // what the shared memory contained before.
+    wgpu::SharedBufferMemoryBeginAccessDescriptor beginAccessDesc = {};
+    beginAccessDesc.initialized = false;
+    memory.BeginAccess(buffer, &beginAccessDesc);
+
+    // Write data at offset kBufferSize; leave offset 0 untouched.
+    uint32_t* mappedData = static_cast<uint32_t*>(buffer.GetMappedRange(0, kTwoUint32Size));
+    ASSERT_NE(mappedData, nullptr);
+    mappedData[1] = kWrittenData;
+    buffer.Unmap();
+
+    // Offset 0 must be 0: initialized=false caused BeginAccess to zero the buffer, so the
+    // original kInitialData is gone.
+    EXPECT_BUFFER_U32_EQ(0u, buffer, 0);
+    // Verify the written data at offset kBufferSize is correct.
+    EXPECT_BUFFER_U32_EQ(kWrittenData, buffer, kBufferSize);
+}
+
 DAWN_INSTANTIATE_PREFIXED_TEST_P(D3D12,
                                  SharedBufferMemoryTests,
                                  {D3D12Backend()},

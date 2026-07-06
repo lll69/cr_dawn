@@ -158,6 +158,7 @@ ResultOrError<Ref<Buffer>> Buffer::CreateFromSharedBufferMemory(
     Ref<Buffer> buffer = AcquireRef(new Buffer(device, descriptor));
     DAWN_TRY(buffer->InitializeAsExternalBuffer(memory->GetD3DResource(), descriptor));
     buffer->mSharedResourceMemoryContents = memory->GetContents();
+    buffer->mIsCPUWritableAtCreation = memory->IsCreatedFromFileMappingHandle();
     return buffer;
 }
 
@@ -452,7 +453,12 @@ bool Buffer::IsCPUWritableAtCreation() const {
     // staging buffer, and copied from the staging buffer to the GPU memory of the current
     // buffer in the unmap() call.
     // TODO(enga): Handle CPU-visible memory on UMA
-    return (GetInternalUsage() & wgpu::BufferUsage::MapWrite) != 0;
+    if ((GetInternalUsage() & wgpu::BufferUsage::MapWrite) != 0) {
+        return true;
+    }
+    // Buffers created from SharedBufferMemory backed by a file mapping handle are always
+    // CPU-accessible since the underlying heap is system memory.
+    return mIsCPUWritableAtCreation;
 }
 
 MaybeError Buffer::MapInternal(bool isWrite, size_t offset, size_t size, const char* contextInfo) {
@@ -490,7 +496,8 @@ MaybeError Buffer::MapAtCreationImpl() {
     // We will use a staging buffer for MapRead buffers instead so we just clear the staging
     // buffer and initialize the original buffer by copying the staging buffer to the original
     // buffer one the first time Unmap() is called.
-    DAWN_ASSERT((GetInternalUsage() & wgpu::BufferUsage::MapWrite) != 0);
+    DAWN_ASSERT((GetInternalUsage() & wgpu::BufferUsage::MapWrite) != 0 ||
+                mIsCPUWritableAtCreation);
 
     // The buffers with mappedAtCreation == true will be initialized in
     // BufferBase::MapAtCreation().

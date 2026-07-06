@@ -602,7 +602,9 @@ MaybeError BufferBase::MapAtCreation() {
         // The staging buffer is created with `MappedAtCreation == true` and the main buffer will
         // actually get initialized when the staging data is copied in. (But we mark the main buffer
         // as initialized now.)
-        if (!usingStagingBuffer) {
+        // Skip zeroing for buffers backed by SharedBufferMemory, since their content comes from
+        // external shared memory that the application already controls.
+        if (!usingStagingBuffer && !mSharedResourceMemoryContents) {
             DAWN_UNSAFE_TODO(memset(ptr, uint8_t(0u), size));
             device->IncrementLazyClearCountForTesting();
         }
