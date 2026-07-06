@@ -192,6 +192,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "267f8f16_68558bd2",
+        "filename": "src/dawn/native/Texture.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2026-07-06T18:08:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d5864a7_583c7b50",
+      "revId": "4bcda22546b4b4bf5116998019e41ea319e25029",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "55a07d09_162771cf",
