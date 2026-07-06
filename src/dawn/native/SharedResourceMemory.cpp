@@ -199,9 +199,17 @@ MaybeError SharedResourceMemory::BeginAccess(Resource* resource,
     // For buffers created with mappedAtCreation=true, MapAtCreation() already called
     // SetInitialized(true). Don't override that with descriptor->initialized here, since
     // the buffer is mapped and the user is about to write into it through the mapped range.
+    // However, if `initialized = false` the mapped memory must be zeroed so the user sees a clean
+    // buffer instead of whatever was previously in the shared memory.
     if constexpr (std::is_same_v<Resource, BufferBase>) {
         if (resource->GetState() != BufferBase::BufferState::MappedAtCreation) {
             resource->SetInitialized(descriptor->initialized);
+        } else if (!descriptor->initialized) {
+            void* ptr = resource->GetMappedPointer();
+            if (ptr != nullptr) {
+                uint8_t* begin = static_cast<uint8_t*>(ptr);
+                std::fill(begin, begin + resource->GetAllocatedSize(), uint8_t{0});
+            }
         }
     } else {
         resource->SetInitialized(descriptor->initialized);
