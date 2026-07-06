@@ -22,6 +22,30 @@
       },
       "revId": "e5db1fc80be5d00c32650deb35f62a28fa0521c0",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e560c7df_9c368366",
+        "filename": "src/tint/lang/core/ir/transform/robustness.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 660,
+      "author": {
+        "id": 1002266
+      },
+      "writtenOn": "2026-07-06T13:58:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "377878f0_f0a937aa",
+      "range": {
+        "startLine": 660,
+        "startChar": 88,
+        "endLine": 660,
+        "endChar": 98
+      },
+      "revId": "e5db1fc80be5d00c32650deb35f62a28fa0521c0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
