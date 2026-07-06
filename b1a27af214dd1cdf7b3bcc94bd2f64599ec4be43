@@ -16,6 +16,137 @@
       "message": "PTAL, thanks!",
       "revId": "b1a27af214dd1cdf7b3bcc94bd2f64599ec4be43",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4cf642fb_9218c1c2",
+        "filename": "src/dawn/native/Buffer.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 605,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-06T09:37:27Z",
+      "side": 1,
+      "message": "I have slight concerns about adding this logic about SBM here because it entangles the logic more than needed. Instead we could check in the condition above if the buffer is initialized, then when creating the buffer from SBM, mark initialized before calling `MapAtCreation`.",
+      "revId": "b1a27af214dd1cdf7b3bcc94bd2f64599ec4be43",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3dc73711_d0319e1c",
+        "filename": "src/dawn/native/d3d12/BufferD3D12.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-06T09:37:27Z",
+      "side": 1,
+      "message": "Instead of storing a member, can we query the SBM at [1]?",
+      "revId": "b1a27af214dd1cdf7b3bcc94bd2f64599ec4be43",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0cf3bf27_8e1bf6b9",
+        "filename": "src/dawn/native/d3d12/BufferD3D12.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 460,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-06T09:37:27Z",
+      "side": 1,
+      "message": "[1]",
+      "revId": "b1a27af214dd1cdf7b3bcc94bd2f64599ec4be43",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9344667b_a5701738",
+        "filename": "src/dawn/native/d3d12/SharedBufferMemoryD3D12.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-06T09:37:27Z",
+      "side": 1,
+      "message": "Instead of special casing the file-backed memory, can we decide based on the heap properties whether it is CPU write mappable? We already have a lot of logic that looks at heap properties so it should be feasible to stuff it in there.",
+      "revId": "b1a27af214dd1cdf7b3bcc94bd2f64599ec4be43",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72e47212_c43ae651",
+        "filename": "src/dawn/tests/white_box/SharedBufferMemoryTests_win.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 466,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-06T09:37:27Z",
+      "side": 1,
+      "message": "This test doesn\u0027t seem specific to D3D12 so is could be in `src/dawn/tests/white_box/SharedBufferMemoryTests.cpp`",
+      "revId": "b1a27af214dd1cdf7b3bcc94bd2f64599ec4be43",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5366553_e4e63e7f",
+        "filename": "src/dawn/tests/white_box/SharedBufferMemoryTests_win.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-06T09:37:27Z",
+      "side": 1,
+      "message": "nit: can we use 4 or sizeof(uint32_t)? Here using `kBufferSize` is confusing because the buffer size will be twice that (contrary to what the name implies).",
+      "range": {
+        "startLine": 470,
+        "startChar": 40,
+        "endLine": 470,
+        "endChar": 51
+      },
+      "revId": "b1a27af214dd1cdf7b3bcc94bd2f64599ec4be43",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f77dce47_e86bacc9",
+        "filename": "src/dawn/tests/white_box/SharedBufferMemoryTests_win.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-06T09:37:27Z",
+      "side": 1,
+      "message": "nit: can we use 4 or sizeof(uint32_t)? Here using `kBufferSize` is confusing because the buffer size will be twice that (contrary to what the name implies).",
+      "range": {
+        "startLine": 470,
+        "startChar": 40,
+        "endLine": 470,
+        "endChar": 51
+      },
+      "revId": "b1a27af214dd1cdf7b3bcc94bd2f64599ec4be43",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
