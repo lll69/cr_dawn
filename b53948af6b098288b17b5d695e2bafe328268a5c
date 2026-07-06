@@ -34,6 +34,24 @@
       "parentUuid": "8cf6190a_29db0c90",
       "revId": "b53948af6b098288b17b5d695e2bafe328268a5c",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66c7d04a_97c8c50d",
+        "filename": "src/utils/BUILD.gn",
+        "patchSetId": 5
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-06T20:56:30Z",
+      "side": 1,
+      "message": "Also dawn_weverything defaults to true, so if we run into a case where for some reason we don\u0027t have the plugin, we\u0027ll find out.",
+      "parentUuid": "8d57e568_8f78efe3",
+      "revId": "b53948af6b098288b17b5d695e2bafe328268a5c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
