@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "3ec7b607_2b7dd5ca",
+        "filename": "src/tint/lang/wgsl/inspector/inspector.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1002266
+      },
+      "writtenOn": "2026-07-06T19:30:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d9af357_c6e98730",
+      "revId": "c6575819b5e60cd0271ce9d15f87b8e35e5da97f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "e1d110d4_c90f7810",
         "filename": "src/tint/lang/wgsl/resolver/resolver.cc",
         "patchSetId": 1
@@ -208,6 +226,30 @@
       "writtenOn": "2026-07-06T14:14:48Z",
       "side": 1,
       "message": "```suggestion\n        if (!where) {\n            continue;\n        }\n        \n        uint64_t mat_required_size \u003d *where;\n        mat_required_size +\u003d FindSubgroupMatrixStructOffset(arg);\n\n        Switch(\n            root,\n            [\u0026](const sem::GlobalVariable* global) {\n                const auto* ty \u003d global-\u003eType()-\u003eUnwrapPtrOrRef();\n                if (!ty-\u003eHasFixedFootprint()) {\n                    current_function_-\u003eAddTransitivelyReferencedSubgroupMatrixSize(\n                        global, mat_required_size);\n                }\n            },\n            [\u0026](const sem::Parameter* param) {\n                auto param_where \u003d subgroup_matrix_sizes_.GetOrAddEntry(\n                    param, [mat_required_size]() { return mat_required_size; });\n                param_where.value \u003d std::max(param_where.value, mat_required_size);\n            });\n        ```",
+      "range": {
+        "startLine": 1622,
+        "startChar": 0,
+        "endLine": 1640,
+        "endChar": 9
+      },
+      "revId": "c6575819b5e60cd0271ce9d15f87b8e35e5da97f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6aa16a69_13ea11c4",
+        "filename": "src/tint/lang/wgsl/resolver/resolver.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1640,
+      "author": {
+        "id": 1002266
+      },
+      "writtenOn": "2026-07-06T19:30:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6fa92cc2_0b984f93",
       "range": {
         "startLine": 1622,
         "startChar": 0,
