@@ -71,6 +71,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a063697_29e6978d",
+        "filename": "src/tint/lang/wgsl/resolver/resolver.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1500,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2026-07-06T14:44:24Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "20c308b9_5642a829",
+      "revId": "c6575819b5e60cd0271ce9d15f87b8e35e5da97f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cf02419e_1498a55b",
@@ -106,6 +124,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b216269_6a275c17",
+        "filename": "src/tint/lang/wgsl/resolver/resolver.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1624,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2026-07-06T14:44:24Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "29a8600c_ac15c960",
+      "revId": "c6575819b5e60cd0271ce9d15f87b8e35e5da97f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "04fe97ad_61ec7275",
@@ -137,6 +173,24 @@
       "side": 1,
       "message": "If the global has a fixed footprint we\u0027ll just use that for the buffer binding size reflected. No point caching this. Validation will ensure the subgroup matrix can fit.",
       "parentUuid": "04fe97ad_61ec7275",
+      "revId": "c6575819b5e60cd0271ce9d15f87b8e35e5da97f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54774178_0c71dd3e",
+        "filename": "src/tint/lang/wgsl/resolver/resolver.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1630,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2026-07-06T14:44:24Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "b3358acb_db9b0004",
       "revId": "c6575819b5e60cd0271ce9d15f87b8e35e5da97f",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
