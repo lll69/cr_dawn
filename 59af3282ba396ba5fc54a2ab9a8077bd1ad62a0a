@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2fb179cf_52d4dcaa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3758334
+      },
+      "writtenOn": "2026-07-06T08:19:53Z",
+      "side": 1,
+      "message": "PTAL, thanks! This CL also includes some stale helper function removement which previous CL forget to do.",
+      "revId": "59af3282ba396ba5fc54a2ab9a8077bd1ad62a0a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
