@@ -16,6 +16,125 @@
       "message": "Lots of changes! PTAL.",
       "revId": "4bcda22546b4b4bf5116998019e41ea319e25029",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e256092f_13f3b3a2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-06T09:58:34Z",
+      "side": 1,
+      "message": "LGTM and thanks for the iterations!",
+      "revId": "4bcda22546b4b4bf5116998019e41ea319e25029",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae70fb1d_019b2e15",
+        "filename": "src/dawn/native/ResourceTable.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 496,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-06T09:58:34Z",
+      "side": 1,
+      "message": "This is a lot more logic in `SetEntry` but I think it makes sense that it lives here because it has to do with the bookkeeping of the bidirectional mapping.",
+      "revId": "4bcda22546b4b4bf5116998019e41ea319e25029",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1de65bf_fdf81b2e",
+        "filename": "src/dawn/native/ResourceTable.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 526,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-06T09:58:34Z",
+      "side": 1,
+      "message": "Can we mark it non-visible, but insert the texture in `mDirtyStateTextures` so that we keep the logic of determining visibility only in `MakeResourcesVisibleExcept`?",
+      "revId": "4bcda22546b4b4bf5116998019e41ea319e25029",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d46b93a_ac962d50",
+        "filename": "src/dawn/native/ResourceTable.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 530,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-06T09:58:34Z",
+      "side": 1,
+      "message": "nit: we can also `ASSERT(inserted)` here.",
+      "revId": "4bcda22546b4b4bf5116998019e41ea319e25029",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2a9e2e1_c3dd9699",
+        "filename": "src/dawn/native/ResourceTable.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 553,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-06T09:58:34Z",
+      "side": 1,
+      "message": "I have slight concerns about this logic being here because it\u0027s again bookkeeping of the bidirectional mapping and somewhat unrelated to the visibility computations. It might be worth either handling it in `OnTextureStateChange`, or adding an `OnTextureDestroyed`, not sure.\n\nAlso let\u0027s not do it in this CL because we\u0027re close to landing this one, but let\u0027s figure out as a follow-up (and in this CL just have a TODO to better separate the logic).",
+      "revId": "4bcda22546b4b4bf5116998019e41ea319e25029",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8f4ce25_e978dee8",
+        "filename": "src/dawn/native/Texture.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-06T09:58:34Z",
+      "side": 1,
+      "message": "I think the only place where we\u0027ll clear the uses will be in `DestroyImp()` so we could inline it. In `Begin/EndAccess` we only need to mark dirty.",
+      "revId": "4bcda22546b4b4bf5116998019e41ea319e25029",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55a07d09_162771cf",
+        "filename": "src/dawn/native/Texture.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-06T09:58:34Z",
+      "side": 1,
+      "message": "Is there an additional word we could add to say what we notify of? Or maybe `MarkDirtyInResourceTables`? It\u0027s difficult to find a good name ^^\u0027",
+      "revId": "4bcda22546b4b4bf5116998019e41ea319e25029",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
