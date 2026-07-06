@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d0b21a2_bf3da30c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000277
+      },
+      "writtenOn": "2026-07-06T18:39:58Z",
+      "side": 1,
+      "message": "I\u0027d like to double check that these tests pass on the bots before this lands.\nTo force running ci_only tests you need to add here something like:\nInclude-Ci-Only-Tests: dawn:dawn-linux-x64-nvidia-gtx1660-rel|litert_lm_benchmark\n\nCould you resolve the merge conflict and trigger CQ Dry Run?\nThe bots will print the right footer then.\n\nI\u0027d also like to see how long it takes on the bots.\nWe have enough capacity on M2, but I\u0027m a bit concerned about GTX 1660.",
+      "revId": "b4187b1b46ba930312010385c8955a40bd1e62f5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
