@@ -1,0 +1,62 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36c76202_288ccde6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2026-07-06T21:27:20Z",
+      "side": 1,
+      "message": "LGTM but want Kai to take a look",
+      "revId": "10821b89138175b662ef4b53edd6b6cbb2646468",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a44a8e2e_ab5d3afb",
+        "filename": "src/utils/gtest.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2026-07-06T21:27:20Z",
+      "side": 1,
+      "message": "ubsan",
+      "range": {
+        "startLine": 80,
+        "startChar": 53,
+        "endLine": 80,
+        "endChar": 58
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "905f3c76_b2891c27",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/utils/gtest.h",
+              "range": {
+                "startLine": 80,
+                "startChar": 0,
+                "endLine": 81,
+                "endChar": 0
+              },
+              "replacement": "            InfoLog() \u003c\u003c \"Test: non-debug build with ubsan tests UB: \" \u003c\u003c reason; \\\n"
+            }
+          ]
+        }
+      ],
+      "revId": "10821b89138175b662ef4b53edd6b6cbb2646468",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
