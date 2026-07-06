@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e6be6ea_0a01a6d0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3460112
+      },
+      "writtenOn": "2026-07-06T19:37:26Z",
+      "side": 1,
+      "message": "Ah, I guess this is because the dawn_build_litert_lm gn arg is not set. Though I\u0027m not sure if that\u0027s necessary to keep as long as the deps are already gated by default on a gclient flag. Unless we have some build config that builds all targets by default? I\u0027ll try removing it in another CL and see if that passes before trying to set it to true in this one.",
+      "revId": "e4ddc908eedf075a6f1e996e0bfc7b40e7eb0577",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
