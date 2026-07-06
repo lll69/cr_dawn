@@ -22,6 +22,30 @@
       },
       "revId": "6d8102bbd8315a0478b765fbcbae7b509e2f5cbf",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ab9d3e9_2b7509f7",
+        "filename": "src/dawn/native/ResourceTable.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 530,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2026-07-06T18:09:21Z",
+      "side": 1,
+      "message": "Resolving to submit. Will follow up with something more elegant.",
+      "parentUuid": "61f22a57_6fc77e4d",
+      "range": {
+        "startLine": 530,
+        "startChar": 12,
+        "endLine": 530,
+        "endChar": 39
+      },
+      "revId": "6d8102bbd8315a0478b765fbcbae7b509e2f5cbf",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
