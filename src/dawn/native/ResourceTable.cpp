@@ -519,29 +519,37 @@ void ResourceTableBase::SetEntry(ResourceTableSlot slot, const BindingResource* 
 
     if (TextureViewBase* inputView = contents->textureView) {
         TextureBase* inputTexture = inputView->GetTexture();
-        // Add to mTextureState
-        auto [iter, added] = mTextureState.try_emplace(inputTexture);
-        TextureState& textureState = iter->second;
-        if (added) {
-            textureState.visible = !inputTexture->IsDestroyed() && inputTexture->HasAccess();
-            // Add the mapping to this table on the texture
-            inputTexture->AddResourceTableUse(this);
-            // Make it dirty to ensure it gets transitioned
-            if (textureState.visible) {
-                mDirtyStateTextures.insert(inputTexture);
+        // If the input texture is already destroyed, we don't bind the resource to the table, but
+        // we still add a slot state for it below.
+        if (!inputTexture->IsDestroyed()) {
+            // Add to mTextureState
+            auto [iter, added] = mTextureState.try_emplace(inputTexture);
+            TextureState& textureState = iter->second;
+            if (added) {
+                textureState.visible = inputTexture->HasAccess();
+                // Add the mapping to this table on the texture
+                inputTexture->AddResourceTableUse(this);
+                // Make it dirty to ensure it gets transitioned
+                if (textureState.visible) {
+                    mDirtyStateTextures.insert(inputTexture);
+                }
             }
-        }
-        [[maybe_unused]] const bool inserted = textureState.slots.insert(slot).second;
-        DAWN_ASSERT(inserted);
+            [[maybe_unused]] const bool inserted = textureState.slots.insert(slot).second;
+            DAWN_ASSERT(inserted);
 
-        state.resource = inputView;
-        state.visible = textureState.visible;
+            state.resource = inputView;
+            state.visible = textureState.visible;
+        }
     } else if (SamplerBase* sampler = contents->sampler) {
         state.resource = sampler;
     }
 
     state.typeId = ComputeTypeId(state.resource);
-    state.resourceDirty = true;
+    if (state.resource != state.lastResource) {
+        // Don't set resourceDirty if resource hasn't changed, e.g. adding a destroyed texture to an
+        // empty slot.
+        state.resourceDirty = true;
+    }
     MarkStateDirty(slot);
 }
 
@@ -554,24 +562,6 @@ absl::flat_hash_set<Ref<TextureBase>> ResourceTableBase::MakeResourcesVisibleExc
     absl::flat_hash_set<Ref<TextureBase>> texturesToTransition;
 
     auto HandleDirtyTexture = [&](TextureBase* texture) {
-        // If the texture was destroyed, clear all slots
-        // TODO(crbug.com/522749739): This probably shouldn't be here as the goal of this function
-        // is to compute visibility. Consider moving this to OnTextureStateChange, or adding an
-        // OnTextureDestroyed.
-        if (texture->IsDestroyed()) {
-            auto& textureState = mTextureState[texture];
-            for (auto slot : textureState.slots) {
-                SlotState& state = mSlots[slot];
-                state.resource = std::monostate{};
-                state.typeId = tint::ResourceType::kEmpty;
-                state.visible = false;
-                state.resourceDirty = true;
-                MarkStateDirty(slot);
-            }
-            mTextureState.erase(texture);
-            return;
-        }
-
         // Update visible flag
         bool visible = texture->HasAccess() && !writableTextures.contains(texture);
 
@@ -681,6 +671,21 @@ void ResourceTableBase::MarkStateDirty(ResourceTableSlot slot) {
 void ResourceTableBase::OnTextureStateChange(TextureBase* texture) {
     DAWN_ASSERT(mTextureState.contains(texture));
     mDirtyStateTextures.insert(texture);
+}
+
+void ResourceTableBase::OnTextureDestroyed(TextureBase* texture) {
+    auto iter = mTextureState.find(texture);
+    DAWN_ASSERT(iter != mTextureState.end());
+    for (auto slot : iter->second.slots) {
+        SlotState& state = mSlots[slot];
+        state.resource = std::monostate{};
+        state.typeId = tint::ResourceType::kEmpty;
+        state.visible = false;
+        state.resourceDirty = true;
+        MarkStateDirty(slot);
+    }
+    mTextureState.erase(iter);
+    mDirtyStateTextures.erase(texture);
 }
 
 }  // namespace dawn::native
