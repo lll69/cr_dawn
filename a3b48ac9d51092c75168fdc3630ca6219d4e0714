@@ -35,6 +35,23 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "39588ed3_4389a97d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2026-07-06T18:58:05Z",
+      "side": 1,
+      "message": "Ah, also, did you try and see if glInvalidateFramebuffer improved perf much when using textures?",
+      "revId": "a3b48ac9d51092c75168fdc3630ca6219d4e0714",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "077354e6_1d7b046b",
