@@ -264,17 +264,17 @@ private val defaultDeviceLostCallback get(): DeviceLostCallback {
 /** Initializes the native library. This method should be called before making any WebGPU calls. */
 public fun initLibrary(useBundled: Boolean = false, vararg requiredFeatures: WebGpuFeature) {
     System.loadLibrary("webgpu_jni")
+    val featureIds = requiredFeatures.map { it.id }.toIntArray()
     if (useBundled) {
         try {
             System.loadLibrary("webgpu_dawn_shared")
-            if (!nativeInitializeBundledDawn()) {
+            if (!nativeInitializeBundledDawn(featureIds)) {
                 throw IllegalStateException("Failed to initialize bundled Dawn native implementation.")
             }
         } catch (e: UnsatisfiedLinkError) {
             throw IllegalStateException("Bundled Dawn library not found. Did you exclude libwebgpu_dawn_shared.so in packagingOptions?", e)
         }
     } else {
-        val featureIds = requiredFeatures.map { it.id }.toIntArray()
         val getProcAddressPtr = try {
             androidx.webkit.WebViewDawn.getDawnGetProcAddress()
         } catch (e: NoClassDefFoundError) {
@@ -285,7 +285,8 @@ public fun initLibrary(useBundled: Boolean = false, vararg requiredFeatures: Web
 }
 
 @JvmName("nativeInitializeBundledDawn")
-private external fun nativeInitializeBundledDawn(): Boolean
+private external fun nativeInitializeBundledDawn(requiredFeatures: IntArray): Boolean
 
 @JvmName("nativeSetDawnGetProcAddress")
 public external fun nativeSetDawnGetProcAddress(getProcAddressPtr: Long, requiredFeatures: IntArray)
+
