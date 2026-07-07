@@ -35,6 +35,7 @@
 #include "src/dawn/native/ChainUtils.h"
 #include "src/dawn/native/Device.h"
 #include "src/dawn/native/Queue.h"
+#include "src/dawn/native/SharedBufferMemory.h"
 #include "src/dawn/native/Texture.h"
 #include "src/utils/compiler.h"
 
@@ -175,6 +176,15 @@ MaybeError SharedResourceMemory::BeginAccess(Resource* resource,
         DAWN_INVALID_IF(mExclusiveAccess != nullptr,
                         "Cannot begin access with %s on %s which is currently accessed by %s.",
                         resource, this, mExclusiveAccess.Get());
+        // Calling BeginAccess with initialized=true on a buffer created with mappedAtCreation=true
+        // is only valid when the SharedBufferMemory supports CPU writes (i.e. has MapWrite usage).
+        // If the memory lacks CPU write access, the user cannot actually write to the underlying
+        // resource through the mapped range (e.g. a D3D12 resource on a DEFAULT or READBACK heap).
+        DAWN_INVALID_IF(resource->IsMappedAtCreation() && descriptor->initialized &&
+                            !static_cast<SharedBufferMemoryBase*>(this)->CanBeWrittenByCPU(),
+                        "Cannot call BeginAccess with initialized=true on %s created with "
+                        "mappedAtCreation=true when %s does not support CPU writes.",
+                        resource, this);
         mContents->mSharedResourceAccessState = SharedResourceAccessState::Write;
         mExclusiveAccess = resource;
     }
