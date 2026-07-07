@@ -34,6 +34,24 @@
       "parentUuid": "31ab4098_32ae2749",
       "revId": "f44701622f6b3d9e3223dd543d759ff0178020c7",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96e4dacf_7635ba92",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3460112
+      },
+      "writtenOn": "2026-07-07T19:53:55Z",
+      "side": 1,
+      "message": "Ah, thanks for the clarification! I pulled that out into another CL to land separately first, hopefully that\u0027s right now: https://dawn-review.googlesource.com/c/dawn/+/322455",
+      "parentUuid": "b865d602_413ec33a",
+      "revId": "f44701622f6b3d9e3223dd543d759ff0178020c7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
