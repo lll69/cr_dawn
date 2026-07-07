@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54dee8ab_d98b87d0",
+        "filename": "src/dawn/native/d3d11/BufferD3D11.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-07T08:09:46Z",
+      "side": 1,
+      "message": "nit: there is no `DAWN_UNSAFE_BUFFERS` here",
+      "revId": "4e3001c1d750fd25d99c002e7b8a9ccac95d0293",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff3158e2_6bc4798e",
+        "filename": "src/dawn/native/d3d11/BufferD3D11.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-07T08:09:46Z",
+      "side": 1,
+      "message": "Can we have an issue to spanify `mMappedData`?",
+      "range": {
+        "startLine": 430,
+        "startChar": 4,
+        "endLine": 430,
+        "endChar": 15
+      },
+      "revId": "4e3001c1d750fd25d99c002e7b8a9ccac95d0293",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e307285_0722344d",
+        "filename": "src/dawn/native/d3d11/BufferD3D11.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 548,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-07T08:09:46Z",
+      "side": 1,
+      "message": "Do you mean to check this in the code, or to make a TODO?",
+      "revId": "4e3001c1d750fd25d99c002e7b8a9ccac95d0293",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78e14107_6a012ab8",
+        "filename": "src/dawn/native/d3d11/BufferD3D11.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 802,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-07T08:09:46Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "4e3001c1d750fd25d99c002e7b8a9ccac95d0293",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
