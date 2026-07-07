@@ -71,7 +71,11 @@ target_sources(webgpu_jni PRIVATE
     WebViewDawnProcMapper.cpp
 )
 
-target_include_directories(webgpu_jni PRIVATE ${CMAKE_CURRENT_SOURCE_DIR} ${DAWN_BUILD_GEN_DIR}/cpp)
+target_include_directories(webgpu_jni PRIVATE
+    ${CMAKE_CURRENT_SOURCE_DIR}
+    ${CMAKE_CURRENT_BINARY_DIR}/dawn/gen/cpp
+    ${CMAKE_CURRENT_BINARY_DIR}/dawn/gen/include
+)
 target_link_libraries(webgpu_jni PRIVATE android sync
         -Wl,--whole-archive
         dawn_proc
@@ -90,11 +94,22 @@ target_link_options(webgpu_dawn_shared PRIVATE "-Wl,-z,max-page-size=16384" "-Wl
 
 # Copy headers for webgpu_jni over.
 add_custom_target(copy_webgpu_header
-                   OUTPUT ${CMAKE_SOURCE_DIR}/gen/include/dawn/webgpu.h
-                   COMMAND rm -r "${CMAKE_SOURCE_DIR}/gen" || echo
+                   DEPENDS ${WEBGPU_JNI_HEADERS}
+                   COMMAND ${CMAKE_COMMAND} -E rm -rf "${CMAKE_SOURCE_DIR}/gen"
+                   COMMAND ${CMAKE_COMMAND} -E make_directory ${CMAKE_SOURCE_DIR}/gen/include/webgpu
+                   COMMAND ${CMAKE_COMMAND} -E make_directory ${CMAKE_SOURCE_DIR}/gen/include/dawn
                    COMMAND ${CMAKE_COMMAND} -E copy
-                           ${CMAKE_CURRENT_BINARY_DIR}/dawn/gen/include/dawn/webgpu.h
-                           ${CMAKE_SOURCE_DIR}/gen/include/dawn/webgpu.h)
+                           ${DAWN_DIR}/include/webgpu/webgpu.h
+                           ${CMAKE_SOURCE_DIR}/gen/include/webgpu/webgpu.h
+                   COMMAND ${CMAKE_COMMAND} -E copy
+                           ${CMAKE_CURRENT_BINARY_DIR}/dawn/gen/cpp/webgpu_android.h
+                           ${CMAKE_SOURCE_DIR}/gen/include/webgpu/webgpu_android.h
+                   COMMAND ${CMAKE_COMMAND} -E copy
+                           ${DAWN_DIR}/include/dawn/webgpu.h
+                           ${CMAKE_SOURCE_DIR}/gen/include/dawn/webgpu.h
+                   COMMAND ${CMAKE_COMMAND} -E copy
+                           ${CMAKE_CURRENT_BINARY_DIR}/dawn/gen/cpp/webgpu_android.h
+                           ${CMAKE_SOURCE_DIR}/gen/include/dawn/webgpu_android.h)
 
 # Make your library depend on this copy
 add_dependencies(webgpu_jni copy_webgpu_header)
@@ -106,7 +121,11 @@ add_dependencies(copy_webgpu_header dawn_proc)
 find_package(googletest REQUIRED CONFIG)
 find_package(junit-gtest REQUIRED CONFIG)
 add_library(webgpu_wrapper_tests SHARED ./../../androidTest/cpp/webgpu_wrapper_tests.cpp)
-target_include_directories(webgpu_wrapper_tests PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
+target_include_directories(webgpu_wrapper_tests PRIVATE
+    ${CMAKE_CURRENT_SOURCE_DIR}
+    ${CMAKE_CURRENT_BINARY_DIR}/dawn/gen/cpp
+    ${CMAKE_CURRENT_BINARY_DIR}/dawn/gen/include
+)
 target_link_libraries(webgpu_wrapper_tests
   PRIVATE
     webgpu_jni

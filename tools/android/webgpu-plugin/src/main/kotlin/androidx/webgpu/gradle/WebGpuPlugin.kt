@@ -35,6 +35,20 @@ class WebGpuPlugin : Plugin<Project> {
 
         val configureVariants = {
             val androidComponents = project.extensions.getByType(AndroidComponentsExtension::class.java)
+            androidComponents.beforeVariants(androidComponents.selector().all()) {
+                val useBundled = extension.useBundledDawn.getOrElse(false) || extension.enableExperimental.getOrElse(false)
+                if (useBundled) {
+                    val android = project.extensions.findByName("android") as? com.android.build.gradle.BaseExtension
+                    val cmake = android?.defaultConfig?.externalNativeBuild?.cmake
+                    if (cmake != null) {
+                        cmake.cppFlags("-DWEBGPU_ALLOW_CONDITIONAL_APIS")
+                        if (!cmake.arguments.contains("-DCMAKE_CXX_FLAGS=-DWEBGPU_ALLOW_CONDITIONAL_APIS")) {
+                            cmake.arguments.add("-DCMAKE_CXX_FLAGS=-DWEBGPU_ALLOW_CONDITIONAL_APIS")
+                        }
+                    }
+                }
+            }
+
             androidComponents.onVariants(androidComponents.selector().all()) { variant ->
                 val useBundled = extension.useBundledDawn.getOrElse(false) || extension.enableExperimental.getOrElse(false)
 
@@ -43,7 +57,16 @@ class WebGpuPlugin : Plugin<Project> {
                     BuildConfigField("boolean", useBundled.toString(), "Injected by WebGpuPlugin")
                 )
 
-                if (!useBundled) {
+                // Pick first for common shared libs to prevent duplicate file errors when both
+                // Kotlin (webgpu) and Native (webgpu-native) AARs or app native modules are included.
+                variant.packaging.jniLibs.pickFirsts.add("**/libwebgpu_jni.so")
+                variant.packaging.jniLibs.pickFirsts.add("**/libc++_shared.so")
+
+                if (useBundled) {
+                    // Bundled mode: include libwebgpu_dawn_shared.so, but pick first to avoid duplicate file error
+                    variant.packaging.jniLibs.pickFirsts.add("**/libwebgpu_dawn_shared.so")
+                } else {
+                    // WebView mode: exclude libwebgpu_dawn_shared.so entirely from the APK
                     variant.packaging.jniLibs.excludes.add("**/libwebgpu_dawn_shared.so")
                 }
             }

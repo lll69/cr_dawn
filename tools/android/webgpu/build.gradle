@@ -149,8 +149,19 @@ project.afterEvaluate {
             webgpu(MavenPublication) {
                 setGroupId 'net.android'
                 setArtifactId 'webgpu'
-                version = findProperty('libraryVersion') ?: '1.1.34'
-                artifact bundleReleaseAar
+                version = findProperty('libraryVersion') ?: '3.4.3'
+                artifact(createKotlinAar) {
+                    extension 'aar'
+                }
+                artifact sourcesJar
+            }
+            webgpuNative(MavenPublication) {
+                setGroupId 'net.android'
+                setArtifactId 'webgpu-native'
+                version = findProperty('libraryVersion') ?: '3.4.3'
+                artifact(createNativeAar) {
+                    extension 'aar'
+                }
                 artifact sourcesJar
             }
         }
@@ -179,6 +190,30 @@ tasks.register('generateDawnProcHeader', Exec) {
             '--targets', 'headers',
             '--jinja2-path', '../../third_party/jinja2',
             '--markupsafe-path', '../../third_party/markupsafe'
+}
+
+tasks.register('createNativeAar', Zip) {
+    archiveFileName = 'webgpu-native-release.aar'
+    destinationDirectory = file("${buildDir}/outputs/aar")
+
+    dependsOn 'bundleReleaseAar'
+
+    def bundleTask = tasks.named('bundleReleaseAar')
+    from(bundleTask.flatMap { it.archiveFile }.map { zipTree(it) }) {
+        exclude 'classes.jar'
+    }
+}
+
+tasks.register('createKotlinAar', Zip) {
+    archiveFileName = 'webgpu-kotlin-release.aar'
+    destinationDirectory = file("${buildDir}/outputs/aar")
+
+    dependsOn 'bundleReleaseAar'
+
+    def bundleTask = tasks.named('bundleReleaseAar')
+    from(bundleTask.flatMap { it.archiveFile }.map { zipTree(it) }) {
+        exclude 'prefab/'
+    }
 }
 
 tasks.register('createDirectory', Exec) {
