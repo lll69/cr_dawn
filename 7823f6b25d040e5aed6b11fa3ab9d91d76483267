@@ -20,6 +20,80 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "da368bdd_769e057f",
+        "filename": "src/dawn/native/vulkan/BufferVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-07T23:38:14Z",
+      "side": 1,
+      "message": "Maybe instead refactor this to return `std::optional\u003cuint32_t\u003e`",
+      "range": {
+        "startLine": 417,
+        "startChar": 46,
+        "endLine": 417,
+        "endChar": 63
+      },
+      "revId": "7823f6b25d040e5aed6b11fa3ab9d91d76483267",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9468b3ad_716747f2",
+        "filename": "src/dawn/native/vulkan/CommandBufferVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-07T23:38:14Z",
+      "side": 1,
+      "message": "I think these are `sign_cast`able. Or maybe renderArea should have `int32_t`s?",
+      "revId": "7823f6b25d040e5aed6b11fa3ab9d91d76483267",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9eeec404_df635b50",
+        "filename": "src/dawn/native/vulkan/CommandBufferVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 2102,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-07T23:38:14Z",
+      "side": 1,
+      "message": "sign_cast",
+      "revId": "7823f6b25d040e5aed6b11fa3ab9d91d76483267",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfe7c50a_7c790821",
+        "filename": "src/dawn/native/vulkan/PhysicalDeviceVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1685,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-07T23:38:14Z",
+      "side": 1,
+      "message": "The public API here should match Vulkan. Add a TODO or just do it",
+      "revId": "7823f6b25d040e5aed6b11fa3ab9d91d76483267",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "03cf9d46_1b2aaa90",
         "filename": "src/dawn/native/vulkan/UtilsVulkan.cpp",
         "patchSetId": 1
@@ -31,6 +105,24 @@
       "writtenOn": "2026-07-07T20:47:58Z",
       "side": 1,
       "message": "These can\u0027t use `sign_dcast` as-is because the origin components are a TypedInteger. We could try and expand it to handle those, potentially? Would appreciate your thoughts.",
+      "revId": "7823f6b25d040e5aed6b11fa3ab9d91d76483267",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be471884_70bbf736",
+        "filename": "src/dawn/native/vulkan/UtilsVulkan.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-07T23:38:14Z",
+      "side": 1,
+      "message": "You should double check this but IIRC `uint32_t{typedInteger}` is safe and will ONLY work if uint32_t matches the underlying type, e.g. `uint64_t{typedInteger}` or `int32_t{typedInteger}` wouldn\u0027t work.\n\nIn that case `sign_dcast(uint32_t{textureCopy.origin.x})` seems reasonable, it\u0027s not even really longer.",
+      "parentUuid": "03cf9d46_1b2aaa90",
       "revId": "7823f6b25d040e5aed6b11fa3ab9d91d76483267",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
