@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c93053b_3305ec01",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002701
+      },
+      "writtenOn": "2026-07-07T21:08:23Z",
+      "side": 1,
+      "message": "PTAL - cwallez/lokokung\nFYI - magchen",
+      "revId": "2dd33478f5997b2f45a57f01674d771786c574d6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
