@@ -249,6 +249,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "57250e0e_1eb43aa4",
+        "filename": "src/dawn/native/Texture.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1345,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2026-07-07T15:45:46Z",
+      "side": 1,
+      "message": "Shall I follow up with a CL that does that? I thought we needed to discuss with the group about whether begin/end access should hide in a table.",
+      "parentUuid": "833af38e_de9df9d2",
+      "range": {
+        "startLine": 1344,
+        "startChar": 0,
+        "endLine": 1345,
+        "endChar": 31
+      },
+      "revId": "e9d330f344dfd95b726de44a2798139a0b6a67b2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1dcf322b_5248e479",
         "filename": "src/dawn/native/Texture.cpp",
         "patchSetId": 1
