@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fee1f285_c0036f1c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2026-07-07T20:46:12Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by Spellchecker: \"preperations\" is a possible misspelling of \"preparations\".\n\nTo bypass Spellchec...\n\n\"preperations\" is a possible misspelling of \"preparations\".\n\nTo bypass Spellchecker, add a footer with DISABLE_SPELLCHECKER",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 12
+      },
+      "revId": "ddaab239ac3b7f0b2f23ab860b50496b14aa4d92",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
