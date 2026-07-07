@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b709a0ec_bdbcf0b1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2026-07-07T19:08:20Z",
+      "side": 1,
+      "message": "lgtm, but looks like it needs a rebase",
+      "revId": "c6b2ebcabe3db292dcc2d3572049497711905039",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
