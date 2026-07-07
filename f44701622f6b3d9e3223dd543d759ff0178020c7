@@ -16,6 +16,24 @@
       "message": "Is there any additional validation you\u0027d like to do before enabling these? It would be nice if they ran on CQ so we catch breakages pre-commit like we do with CMake. I\u0027m also not sure if we have any special infra magic needed to have them only run when reasonable/necessary.",
       "revId": "f44701622f6b3d9e3223dd543d759ff0178020c7",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b865d602_413ec33a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000277
+      },
+      "writtenOn": "2026-07-07T18:22:02Z",
+      "side": 1,
+      "message": "We do, actually.\nNow you have:\n`location_filters \u003d exclusion_filters.gn_clang_cq_file_exclusions`\nWhich effectively won\u0027t add them to CQ for changes to:\n```\ntest/tint/.+\nwebgpu-cts/[^/]*expectations.txt\n```\nI suspect you do want them to run on tint, and maybe exclude other paths?",
+      "parentUuid": "31ab4098_32ae2749",
+      "revId": "f44701622f6b3d9e3223dd543d759ff0178020c7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
