@@ -196,6 +196,11 @@ class BufferBase : public SharedResource, public WeakRefSupport<BufferBase> {
 
     BufferState GetState() const;
 
+    // Returns true if the buffer was created with mappedAtCreation=true and has not been
+    // unmapped yet via Unmap(). Used to check whether the MappedAtCreation state will be
+    // restored on BeginAccess.
+    bool IsMappedAtCreation() const { return mIsMappedAtCreation; }
+
   protected:
     BufferBase(DeviceBase* device, const UnpackedPtr<BufferDescriptor>& descriptor);
     BufferBase(DeviceBase* device, const BufferDescriptor* descriptor, ObjectBase::ErrorTag tag);

@@ -57,6 +57,12 @@ class SharedBufferMemoryBase : public SharedResourceMemory {
 
     ObjectType GetType() const override;
 
+    // Returns true if the underlying resource can be written by the CPU (i.e. the memory
+    // has MapWrite usage, such as a D3D12 UPLOAD heap or a CPU-accessible file mapping).
+    bool CanBeWrittenByCPU() const {
+        return (mProperties.usage & wgpu::BufferUsage::MapWrite) != 0;
+    }
+
   protected:
     SharedBufferMemoryBase(DeviceBase* device,
                            StringView label,
