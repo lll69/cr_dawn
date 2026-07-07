@@ -18,6 +18,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2395e9fb_e372c2e5",
+        "filename": "src/dawn/native/ResourceTable.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 506,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-07T08:14:35Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "0ef5336c_3c38f11d",
+      "revId": "6d8102bbd8315a0478b765fbcbae7b509e2f5cbf",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "61f22a57_6fc77e4d",
@@ -78,6 +96,24 @@
       "writtenOn": "2026-07-07T08:11:42Z",
       "side": 1,
       "message": "We always need the TextureState here, so we could try to get it early, and early out if it the texture is not in mTextureState. This would remove the need for the line at [a]",
+      "revId": "6d8102bbd8315a0478b765fbcbae7b509e2f5cbf",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "253acb4d_df24f4c6",
+        "filename": "src/dawn/native/ResourceTable.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 556,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-07T08:14:35Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "2a671aa8_8ae10355",
       "revId": "6d8102bbd8315a0478b765fbcbae7b509e2f5cbf",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
