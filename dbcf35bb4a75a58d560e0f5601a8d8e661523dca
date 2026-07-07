@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e3e699da_baf0406a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 12
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-07T08:00:34Z",
+      "side": 1,
+      "message": "IMHO we should have variants for \"normal\" HeapArray and the typed version of it, because the majority of cases should be using `size_t` as the index type so it\u0027s a bit unfortunate to have to spell it out everytime. `HeapArray` vs. `ityp::HeapArray` seems fine, or `HeapArray` vs `THeapArray` or `TypeHeapArray`.",
+      "parentUuid": "bd3f4e67_b06417dc",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 68
+      },
+      "revId": "dbcf35bb4a75a58d560e0f5601a8d8e661523dca",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ffb7b97c_3b532624",
         "filename": "/COMMIT_MSG",
         "patchSetId": 12

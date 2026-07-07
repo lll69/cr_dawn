@@ -1,0 +1,192 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09634d83_8b511a36",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-07T08:00:34Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "0ed9af49e33498d16d5a69bdaac7d46e08e38fe4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "503fb1ed_913bae40",
+        "filename": "src/utils/heap_array.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-07T08:00:34Z",
+      "side": 1,
+      "message": "```suggestion\n// To convert to an actual span, use `Span{heapArray}`, which constructs it via std::ranges.\n```",
+      "revId": "0ed9af49e33498d16d5a69bdaac7d46e08e38fe4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf8aa0a4_58b58771",
+        "filename": "src/utils/heap_array.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-07T08:00:34Z",
+      "side": 1,
+      "message": "haha I always like this trick.",
+      "range": {
+        "startLine": 122,
+        "startChar": 60,
+        "endLine": 122,
+        "endChar": 61
+      },
+      "revId": "0ed9af49e33498d16d5a69bdaac7d46e08e38fe4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5b611ba_b1e84fce",
+        "filename": "src/utils/heap_array.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-07T08:00:34Z",
+      "side": 1,
+      "message": "nit: maybe we can have `empty()` as well?",
+      "revId": "0ed9af49e33498d16d5a69bdaac7d46e08e38fe4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6fbfe665_ff82143f",
+        "filename": "src/utils/heap_array.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-07T08:00:34Z",
+      "side": 1,
+      "message": "nit: could this be an enum with Yes/No?",
+      "range": {
+        "startLine": 162,
+        "startChar": 52,
+        "endLine": 162,
+        "endChar": 69
+      },
+      "revId": "0ed9af49e33498d16d5a69bdaac7d46e08e38fe4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e475c17b_1584d39f",
+        "filename": "src/utils/heap_array.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-07T08:00:34Z",
+      "side": 1,
+      "message": "Did you mean to use the `compiler.h` macros?",
+      "revId": "0ed9af49e33498d16d5a69bdaac7d46e08e38fe4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "026db750_b8cd1cf9",
+        "filename": "src/utils/heap_array.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-07T08:00:34Z",
+      "side": 1,
+      "message": "Interesting, it might be possible to use `std::ranges::size` in `Span` instead of `decttype(std::declval\u003cR\u003e().size())`",
+      "revId": "0ed9af49e33498d16d5a69bdaac7d46e08e38fe4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be386338_f649fff0",
+        "filename": "src/utils/heap_array_nocompile.nc",
+        "patchSetId": 13
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-07T08:00:34Z",
+      "side": 1,
+      "message": "That\u0027s on purpose actually, do you see many places where we\u0027d want to not do that? Ah if we want to return TypedArrays through the API. I guess that would be rare.",
+      "revId": "0ed9af49e33498d16d5a69bdaac7d46e08e38fe4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4af1fcd_84e34bd6",
+        "filename": "src/utils/heap_array_test.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-07T08:00:34Z",
+      "side": 1,
+      "message": "```suggestion\n    [[maybe_unused]] HeapArray\u003cTypedInteger\u003cstruct KU8, uint8_t\u003e, int\u003e a;\n    [[maybe_unused]] HeapArray\u003cTypedInteger\u003cstruct KU32, uint32_t\u003e, int\u003e b;\n    [[maybe_unused]] HeapArray\u003cTypedInteger\u003cstruct KSizeT, size_t\u003e, int\u003e c;\n```",
+      "range": {
+        "startLine": 52,
+        "startChar": 48,
+        "endLine": 54,
+        "endChar": 56
+      },
+      "revId": "0ed9af49e33498d16d5a69bdaac7d46e08e38fe4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8835e2e_0e87900b",
+        "filename": "src/utils/heap_array_test.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-07T08:00:34Z",
+      "side": 1,
+      "message": "Wow I\u0027m surprised that this works. It\u0027s cool!",
+      "revId": "0ed9af49e33498d16d5a69bdaac7d46e08e38fe4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
