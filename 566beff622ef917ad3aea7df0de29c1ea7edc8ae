@@ -117,6 +117,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fd10ed2_040744ba",
+        "filename": "generator/templates/opengl/OpenGLFunctionsBase.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-07T07:55:33Z",
+      "side": 1,
+      "message": "GL is making me sad.",
+      "parentUuid": "3dccfa58_974d76e7",
+      "revId": "566beff622ef917ad3aea7df0de29c1ea7edc8ae",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a82021e2_005735c6",
@@ -506,6 +524,30 @@
       "side": 1,
       "message": "I still prefer it because it\u0027s stricter. I\u0027m actually hoping we can get rid of a lot of `static_cast`s for integers because they\u0027re too permissive.\n\nIf we want to come up with some shorter name conventions we could do that. Like `rcast` for release-checked cast and `dcast` for debug-checked cast. IDK.",
       "parentUuid": "59118cfd_7c1e2274",
+      "range": {
+        "startLine": 72,
+        "startChar": 11,
+        "endLine": 72,
+        "endChar": 22
+      },
+      "revId": "566beff622ef917ad3aea7df0de29c1ea7edc8ae",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2e0dcb1_ddf583e8",
+        "filename": "src/utils/numeric.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-07T07:55:33Z",
+      "side": 1,
+      "message": "+1 to be careful about verbosity and complexity for readers. When making codebase wide changes it\u0027s easy to look at them as fine enough in terms of readability, but when taking the perspective of understanding what the code does, it can case concept overload.",
+      "parentUuid": "94fbe757_24ce1651",
       "range": {
         "startLine": 72,
         "startChar": 11,
