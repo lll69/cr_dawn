@@ -1,0 +1,112 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9857eca7_c245e67f",
+        "filename": "src/dawn/native/ResourceTable.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 524,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-07T08:17:42Z",
+      "side": 1,
+      "message": "[a1]",
+      "revId": "e9d330f344dfd95b726de44a2798139a0b6a67b2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "397e9944_7b75dfe7",
+        "filename": "src/dawn/native/ResourceTable.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 533,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-07T08:17:42Z",
+      "side": 1,
+      "message": "Can we always make it dirty and make the logic in `MakeResourcesVisibleExcept` handle setting the correct visibility?",
+      "revId": "e9d330f344dfd95b726de44a2798139a0b6a67b2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0db0c39_107f6c0d",
+        "filename": "src/dawn/native/ResourceTable.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 548,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-07T08:17:42Z",
+      "side": 1,
+      "message": "[a2]",
+      "revId": "e9d330f344dfd95b726de44a2798139a0b6a67b2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e4a942a_44cd65b3",
+        "filename": "src/dawn/native/ResourceTable.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 564,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-07T08:17:42Z",
+      "side": 1,
+      "message": "We always need the TextureState here, so we could try to get it early, and early out if it the texture is not in mTextureState. This would remove the need for the conditions [a1] and [a2] and the line at [b]",
+      "revId": "e9d330f344dfd95b726de44a2798139a0b6a67b2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9985cc6e_bd264f16",
+        "filename": "src/dawn/native/ResourceTable.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 688,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-07T08:17:42Z",
+      "side": 1,
+      "message": "[b]",
+      "revId": "e9d330f344dfd95b726de44a2798139a0b6a67b2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32366307_6b61b8dc",
+        "filename": "src/dawn/native/Texture.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1345,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-07T08:17:42Z",
+      "side": 1,
+      "message": "I think that to support the TODO at [1] we can only call `MarkDirtyInResourceTables` here and in `OnBeginAccess`. It makes it more cleared that `Destroyed` means the texture is actually destroyed.",
+      "range": {
+        "startLine": 1344,
+        "startChar": 0,
+        "endLine": 1345,
+        "endChar": 31
+      },
+      "revId": "e9d330f344dfd95b726de44a2798139a0b6a67b2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
