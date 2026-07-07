@@ -236,6 +236,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ce4a40e5_c205c5c4",
+        "filename": "src/dawn/native/ImmediatesLayout.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-07T03:39:22Z",
+      "side": 1,
+      "message": "oops, I somehow failed to add this comment earlier:\n\nnit: perhaps move the sign_cast up here, where it\u0027s easy to see it\u0027s correct.",
+      "range": {
+        "startLine": 90,
+        "startChar": 14,
+        "endLine": 90,
+        "endChar": 20
+      },
+      "revId": "566beff622ef917ad3aea7df0de29c1ea7edc8ae",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ebe6a885_3a8a1c5f",
         "filename": "src/dawn/native/WaitAnySystemEvent.h",
         "patchSetId": 1
@@ -459,6 +482,30 @@
       "side": 1,
       "message": "made them a `dchecked_cast` internally for the moment, because that doesn\u0027t carry additional performance implications for release. I want to give some more thought to the naming, though, because `checked_sign_cast` is nearly as bad as `static_cast\u003csize_t\u003e` in terms of verbosity.",
       "parentUuid": "661ceb73_582784a7",
+      "range": {
+        "startLine": 72,
+        "startChar": 11,
+        "endLine": 72,
+        "endChar": 22
+      },
+      "revId": "566beff622ef917ad3aea7df0de29c1ea7edc8ae",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94fbe757_24ce1651",
+        "filename": "src/utils/numeric.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-07T03:39:22Z",
+      "side": 1,
+      "message": "I still prefer it because it\u0027s stricter. I\u0027m actually hoping we can get rid of a lot of `static_cast`s for integers because they\u0027re too permissive.\n\nIf we want to come up with some shorter name conventions we could do that. Like `rcast` for release-checked cast and `dcast` for debug-checked cast. IDK.",
+      "parentUuid": "59118cfd_7c1e2274",
       "range": {
         "startLine": 72,
         "startChar": 11,
