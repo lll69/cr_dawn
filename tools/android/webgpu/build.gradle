@@ -32,16 +32,12 @@ plugins {
     id 'com.android.application' apply false
 }
 
-def dawnBuildType = findProperty('dawnBuildType') ?: 'Debug'
-def nativeTargetsList = (findProperty('nativeTargets') ?: 'webgpu_c_bundled,webgpu_wrapper_tests').split(',').collect { it.trim() }.findAll { !it.isEmpty() }
-// When -PabiFilters= is set (comma-separated), native / CMake builds are limited to those ABIs only.
-// If unset, no abiFilters are applied here — same as before this property existed (AGP default ABIs).
+def dawnBuildType = findProperty('dawnBuildType') ?: 'Release'
 def abiFiltersProp = findProperty('abiFilters')
 def abiFiltersList = []
 if (abiFiltersProp != null && !abiFiltersProp.toString().trim().isEmpty()) {
     abiFiltersList = abiFiltersProp.toString().split(',').collect { it.trim() }.findAll { !it.isEmpty() }
 }
-
 
 android {
     namespace 'net.android.webgpu'
@@ -57,9 +53,18 @@ android {
         }
         externalNativeBuild {
             cmake {
-                arguments '-DANDROID_STL=c++_shared', '-DDAWN_FETCH_DEPENDENCIES=ON', '-DDAWN_BUILD_PROTOBUF=OFF'
+                arguments '-DANDROID_STL=c++_static',
+                          '-DDAWN_FETCH_DEPENDENCIES=ON',
+                          '-DDAWN_BUILD_PROTOBUF=OFF',
+                          '-DCMAKE_BUILD_TYPE=Release',
+                          '-DDAWN_ENABLE_OPENGLES=OFF',
+                          '-DDAWN_ENABLE_DESKTOP_GL=OFF',
+                          '-DDAWN_ENABLE_VULKAN=ON',
+                          '-DDAWN_ENABLE_NULL=OFF',
+                          '-DDAWN_ENABLE_SPIRV_VALIDATION=OFF',
+                          '-DDAWN_BUILD_SAMPLES=OFF'
                 version '3.22.1'
-                targets 'webgpu_jni', 'webgpu_dawn_shared', 'webgpu_wrapper_tests'
+                targets 'webgpu_jni', 'webgpu_c_bundled'
             }
         }
     }
@@ -76,12 +81,8 @@ android {
         webgpu_jni {
             headers "src/main/cpp/gen/include"
         }
-        webgpu_dawn_shared {
-        }
-        if (nativeTargetsList.contains('webgpu_wrapper_tests')) {
-            webgpu_wrapper_tests {
-                name "webgpu_wrapper_tests"
-            }
+        webgpu_c_bundled {
+            headers "src/main/cpp/gen/include"
         }
     }
     kotlinOptions {
@@ -98,11 +99,10 @@ android {
             java.srcDirs += "$project.projectDir/../../../out/${dawnBuildType}/gen/java"
         }
     }
-    packagingOptions {
-        pickFirst 'lib/x86/libc++_shared.so'
-        pickFirst 'lib/x86_64/libc++_shared.so'
-        pickFirst 'lib/armeabi-v7a/libc++_shared.so'
-        pickFirst 'lib/arm64-v8a/libc++_shared.so'
+    packaging {
+        jniLibs {
+            excludes += ['**/libc++_shared.so', '**/libwebgpu_wrapper_tests.so']
+        }
     }
     ndkVersion findProperty('ndkVersion') ?: '27.0.12077973'
 }
@@ -115,27 +115,8 @@ androidComponents {
 
 dependencies {
     implementation 'androidx.core:core-ktx:1.13.1'
-    implementation 'androidx.test.ext:junit-gtest:1.0.0-alpha01'
-    implementation 'com.android.ndk.thirdparty:googletest:1.11.0-beta-1'
-
     testImplementation 'junit:junit:4.13.2'
-    testImplementation 'org.reflections:reflections:0.10.2'
-    testImplementation("org.jetbrains.kotlin:kotlin-reflect")
-    testImplementation("org.jetbrains.kotlin:kotlin-test")
-    testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.9.0")
-    testImplementation("org.mockito:mockito-core:4.8.0")
-    testImplementation("org.mockito.kotlin:mockito-kotlin:4.0.0")
-    testImplementation("com.linkedin.dexmaker:dexmaker-mockito-inline:2.28.6")
-    testImplementation("net.bytebuddy:byte-buddy:1.14.9")
-
-    androidTestImplementation 'androidx.test.ext:junit-ktx:1.3.0'
-    androidTestImplementation 'androidx.test:runner:1.7.0'
-    androidTestImplementation 'org.jetbrains.kotlinx:kotlinx-coroutines-test:1.9.0'
-
-    androidTestUtil 'androidx.test:orchestrator:1.5.1'
-    // Webkit with required changes
     compileOnly 'androidx.webkit:webkit:1.17.0-alpha03'
-    androidTestImplementation 'androidx.webkit:webkit:1.17.0-alpha03'
 }
 
 tasks.register('sourcesJar', Jar) {
@@ -149,19 +130,8 @@ project.afterEvaluate {
             webgpu(MavenPublication) {
                 setGroupId 'net.android'
                 setArtifactId 'webgpu'
-                version = findProperty('libraryVersion') ?: '3.4.6'
-                artifact(createKotlinAar) {
-                    extension 'aar'
-                }
-                artifact sourcesJar
-            }
-            webgpuNative(MavenPublication) {
-                setGroupId 'net.android'
-                setArtifactId 'webgpu-native'
-                version = findProperty('libraryVersion') ?: '3.4.6'
-                artifact(createNativeAar) {
-                    extension 'aar'
-                }
+                version = findProperty('libraryVersion') ?: '3.7.0'
+                artifact bundleReleaseAar
                 artifact sourcesJar
             }
         }
@@ -190,30 +160,6 @@ tasks.register('generateDawnProcHeader', Exec) {
             '--targets', 'headers',
             '--jinja2-path', '../../third_party/jinja2',
             '--markupsafe-path', '../../third_party/markupsafe'
-}
-
-tasks.register('createNativeAar', Zip) {
-    archiveFileName = 'webgpu-native-release.aar'
-    destinationDirectory = file("${buildDir}/outputs/aar")
-
-    dependsOn 'bundleReleaseAar'
-
-    def bundleTask = tasks.named('bundleReleaseAar')
-    from(bundleTask.flatMap { it.archiveFile }.map { zipTree(it) }) {
-        exclude 'classes.jar'
-    }
-}
-
-tasks.register('createKotlinAar', Zip) {
-    archiveFileName = 'webgpu-kotlin-release.aar'
-    destinationDirectory = file("${buildDir}/outputs/aar")
-
-    dependsOn 'bundleReleaseAar'
-
-    def bundleTask = tasks.named('bundleReleaseAar')
-    from(bundleTask.flatMap { it.archiveFile }.map { zipTree(it) }) {
-        exclude 'prefab/'
-    }
 }
 
 tasks.register('createDirectory', Exec) {

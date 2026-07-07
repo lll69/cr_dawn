@@ -138,27 +138,30 @@ class WebGpuPlugin : Plugin<Project> {
             androidComponents.onVariants(androidComponents.selector().all()) { variant ->
                 val useBundled = extension.useBundledDawn.getOrElse(false)
 
-                variant.instrumentation.transformClassesWith(
-                    WebGpuClassVisitorFactory::class.java,
-                    InstrumentationScope.ALL
-                ) { params ->
-                    params.useBundled.set(useBundled)
+                if (useBundled) {
+                    variant.instrumentation.transformClassesWith(
+                        WebGpuClassVisitorFactory::class.java,
+                        InstrumentationScope.ALL
+                    ) { params ->
+                        params.useBundled.set(useBundled)
+                    }
+                    variant.instrumentation.setAsmFramesComputationMode(
+                        FramesComputationMode.COMPUTE_FRAMES_FOR_INSTRUMENTED_METHODS
+                    )
                 }
-                variant.instrumentation.setAsmFramesComputationMode(
-                    FramesComputationMode.COPY_FRAMES
-                )
 
                 variant.buildConfigFields.put(
                     "USE_BUNDLED_DAWN",
                     BuildConfigField("boolean", useBundled.toString(), "Injected by WebGpuPlugin")
                 )
 
-                variant.packaging.jniLibs.pickFirsts.add("**/libwebgpu_jni.so")
-                variant.packaging.jniLibs.pickFirsts.add("**/libc++_shared.so")
-
                 if (useBundled) {
-                    variant.packaging.jniLibs.pickFirsts.add("**/libwebgpu_dawn_shared.so")
+                    variant.packaging.jniLibs.pickFirsts.add("**/libwebgpu_c_bundled.so")
+                    variant.packaging.jniLibs.excludes.add("**/libwebgpu_jni.so")
+                    variant.packaging.jniLibs.excludes.add("**/libwebgpu_dawn_shared.so")
                 } else {
+                    variant.packaging.jniLibs.pickFirsts.add("**/libwebgpu_jni.so")
+                    variant.packaging.jniLibs.excludes.add("**/libwebgpu_c_bundled.so")
                     variant.packaging.jniLibs.excludes.add("**/libwebgpu_dawn_shared.so")
                 }
 

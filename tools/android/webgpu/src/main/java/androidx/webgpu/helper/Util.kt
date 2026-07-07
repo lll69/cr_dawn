@@ -19,7 +19,7 @@ import android.view.Surface
 
 public object Util {
     init {
-        System.loadLibrary("webgpu_jni")
+        initLibrary()
     }
 
     public external fun windowFromSurface(surface: Surface?): Long

@@ -1,4 +1,5 @@
 #include <jni.h>
+#include <vector>
 #include <dawn/dawn_proc.h>
 #include <dawn/dawn_proc_table.h>
 
@@ -16,30 +17,18 @@ extern void InitializeDawnProcsFromWebView(WGPUProcGetProcAddress getProcAddress
  * and invokes the auto-generated method
  * to correctly wire up all Dawn function pointers for the current Android app.
  */
-#include <dawn/native/DawnNative.h>
-#include <dlfcn.h>
-#include <android/log.h>
+extern "C" bool wgpuInitializeBundledDawn(const int* requiredFeatures, size_t requiredFeaturesCount);
 
 extern "C" JNIEXPORT jboolean JNICALL
-Java_androidx_webgpu_helper_WebGpuUtils_nativeInitializeBundledDawn(JNIEnv* env, jclass clazz) {
-    void* handle = dlopen("libwebgpu_dawn_shared.so", RTLD_NOW);
-    if (!handle) {
-        __android_log_print(ANDROID_LOG_ERROR, "WebGpu", "Failed to load libwebgpu_dawn_shared.so: %s", dlerror());
-        return JNI_FALSE;
+Java_androidx_webgpu_helper_WebGpuUtils_nativeInitializeBundledDawn(JNIEnv* env, jclass clazz, jintArray requiredFeatures) {
+    LOGI("Java_androidx_webgpu_helper_WebGpuUtils_nativeInitializeBundledDawn called");
+    std::vector<int> features;
+    if (requiredFeatures != nullptr && env != nullptr) {
+        jsize len = env->GetArrayLength(requiredFeatures);
+        features.resize(len);
+        env->GetIntArrayRegion(requiredFeatures, 0, len, features.data());
     }
-    
-    typedef const DawnProcTable* (*GetProcsFunc)();
-    GetProcsFunc getProcs = (GetProcsFunc)dlsym(handle, "getBundledDawnProcs");
-    if (!getProcs) {
-        __android_log_print(ANDROID_LOG_ERROR, "WebGpu", "Failed to find getBundledDawnProcs: %s", dlerror());
-        dlclose(handle);
-        return JNI_FALSE;
-    }
-    
-    const DawnProcTable* procs = getProcs();
-    dawnProcSetProcs(procs);
-    __android_log_print(ANDROID_LOG_INFO, "WebGpu", "Successfully initialized bundled Dawn dynamically.");
-    return JNI_TRUE;
+    return wgpuInitializeBundledDawn(features.data(), features.size()) ? JNI_TRUE : JNI_FALSE;
 }
 
 extern "C" JNIEXPORT void JNICALL

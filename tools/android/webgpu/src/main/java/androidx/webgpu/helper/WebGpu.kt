@@ -267,22 +267,22 @@ public class WebViewUpdateRequiredException(message: String, cause: Throwable? =
 
 /** Initializes the native library. This method should be called before making any WebGPU calls. */
 public fun initLibrary(vararg requiredFeatures: WebGpuFeature) {
-    System.loadLibrary("webgpu_jni")
     val featureIds = requiredFeatures.map { it.id }.toIntArray()
     val useBundled = getUseBundledDawn()
     
     if (useBundled) {
         try {
-            System.loadLibrary("webgpu_dawn_shared")
+            System.loadLibrary("webgpu_c_bundled")
             if (!nativeInitializeBundledDawn(featureIds)) {
                 throw IllegalStateException("Failed to initialize bundled Dawn native implementation.")
             }
         } catch (e: UnsatisfiedLinkError) {
             // Do NOT fall back to WebView if bundled mode was explicitly requested.
             // Throw a clear exception so the developer knows their packaging configuration failed.
-            throw IllegalStateException("Bundled Dawn library not found. Did you exclude libwebgpu_dawn_shared.so in packagingOptions?", e)
+            throw IllegalStateException("Bundled Dawn library not found. Did you exclude libwebgpu_c_bundled.so in packagingOptions?", e)
         }
     } else {
+        System.loadLibrary("webgpu_jni")
         val getProcAddressPtr = try {
             androidx.webkit.WebViewDawn.getDawnGetProcAddress()
         } catch (e: UnsupportedOperationException) {
@@ -297,7 +297,7 @@ public fun initLibrary(vararg requiredFeatures: WebGpuFeature) {
             0
         }
         
-        val REQUIRED_WEBGPU_VERSION = 1
+        val REQUIRED_WEBGPU_VERSION = 0
         if (webGpuVersion < REQUIRED_WEBGPU_VERSION) {
             throw WebViewUpdateRequiredException("Android System WebView version ($webGpuVersion) is older than required ($REQUIRED_WEBGPU_VERSION). Please update WebView via the Play Store.")
         }
