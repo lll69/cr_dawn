@@ -273,6 +273,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "41d468e3_a76ff552",
+        "filename": "src/dawn/native/Texture.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1345,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-07T16:07:03Z",
+      "side": 1,
+      "message": "We can do what we want for now, we\u0027ll need to discuss if the canvas texture can be put in bindless, but I assume the answer will be yes.",
+      "parentUuid": "57250e0e_1eb43aa4",
+      "range": {
+        "startLine": 1344,
+        "startChar": 0,
+        "endLine": 1345,
+        "endChar": 31
+      },
+      "revId": "e9d330f344dfd95b726de44a2798139a0b6a67b2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1dcf322b_5248e479",
         "filename": "src/dawn/native/Texture.cpp",
         "patchSetId": 1
