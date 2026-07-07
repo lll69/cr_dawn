@@ -71,6 +71,42 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "edbec425_c1fb35ee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-07T03:31:00Z",
+      "side": 1,
+      "message": "Not to speak for Brandon but in most cases these are based on guesses about what device IDs manufacturers use. It would be great if you can find some external or internal Huawei documentation about what device IDs are used for what hardware architectures and tell us what should be here.\n\nAre Mate60 and Mate80 using significantly different architectures? Generally we try not to divide up the architectures _too_ finely.",
+      "parentUuid": "0a638bbe_4ad95c27",
+      "revId": "1565cacc638f33c99e3ff85fc266e426b14f67cf",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83ec1fcc_b695d677",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-07T03:31:00Z",
+      "side": 1,
+      "message": "Would this work?\n\n```\n                attachment.colorWriteMask |\u003d VK_COLOR_COMPONENT_A_BIT;\n                attachment.blendEnable \u003d VK_TRUE;\n                attachment.srcAlphaBlendFactor \u003d VK_BLEND_FACTOR_ZERO;\n                attachment.dstAlphaBlendFactor \u003d VK_BLEND_FACTOR_ONE;\n                attachment.alphaBlendOp \u003d VK_BLEND_OP_ADD;\n```\n\nI\u0027m not totally sure if it\u0027s correct, but this should enable writing to the alpha channel without actually overwriting it.\n\nBTW you can `DAWN_ASSERT(format.IsBlendable());` because that\u0027ll always be true when alpha-to-coverage is enabled.",
+      "parentUuid": "5fd7134c_6be1094f",
+      "revId": "1565cacc638f33c99e3ff85fc266e426b14f67cf",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d7bb6bc8_5bfbb975",
         "filename": "src/dawn/native/vulkan/RenderPipelineVk.cpp",
         "patchSetId": 2
