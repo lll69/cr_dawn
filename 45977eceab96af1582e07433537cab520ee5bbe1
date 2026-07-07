@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35e8a722_8384592c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-07T02:33:43Z",
+      "side": 1,
+      "message": "Hmm, this doesn\u0027t seem right. The client should receive and process events in the order the server sends them (that\u0027s how the spec is designed). So the client should first see the pipeline failure and THEN the device loss.\n\nIf there is something that is sorting events by future ID, we might need to rethink that.",
+      "range": {
+        "startLine": 16,
+        "startChar": 39,
+        "endLine": 17,
+        "endChar": 25
+      },
+      "revId": "45977eceab96af1582e07433537cab520ee5bbe1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
