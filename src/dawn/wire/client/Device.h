@@ -59,7 +59,8 @@ class Device final : public RefCountedWithExternalCount<ObjectWithEventsBase> {
     void SetLimits(const WGPULimits* limits);
     void SetFeatures(const WGPUFeatureName* features, uint32_t featuresCount);
 
-    bool IsAlive() const;
+    bool IsDestroyed() const;
+    bool IsLost() const;
     Queue* GetQueue();
     const LimitsAndFeatures& GetLimitsAndFeatures() const;
 
@@ -110,7 +111,16 @@ class Device final : public RefCountedWithExternalCount<ObjectWithEventsBase> {
 
     Ref<Adapter> mAdapter;
     Ref<Queue> mQueue;
-    bool mIsAlive = true;
+
+    // Note that we differentiate between destroyed and lost in that destroyed is a client-side
+    // state that is immediately set once `APIDestroy()` is called, whereas lost is a server-side
+    // state that is updated only once our lost callback has been completed. This is an important
+    // distinction for some WebGPU APIs where the spec may require client-side guarantees, versus
+    // server-side guarantees. For client-side guarantees this includes stuff like buffer mapping,
+    // while for server-side guarantees, async pipeline creation is a good example where the results
+    // depends on the lost state instead of the destroyed state.
+    bool mIsDestroyed = false;
+    bool mIsLost = false;
 };
 
 }  // namespace dawn::wire::client

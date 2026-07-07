@@ -142,7 +142,7 @@ void Surface::APIGetCurrentTexture(WGPUSurfaceTexture* surfaceTexture) {
         return;
     }
 
-    if (!mConfiguredDevice->IsAlive()) {
+    if (mConfiguredDevice->IsDestroyed()) {
         surfaceTexture->status = WGPUSurfaceGetCurrentTextureStatus_SuccessOptimal;
         surfaceTexture->texture =
             Texture::CreateError(mConfiguredDevice.Get(), &mTextureDescriptor);
