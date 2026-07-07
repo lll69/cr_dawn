@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3883b418_e351becc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001591
+      },
+      "writtenOn": "2026-07-07T20:47:58Z",
+      "side": 1,
+      "message": "PTAL!",
+      "revId": "7823f6b25d040e5aed6b11fa3ab9d91d76483267",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03cf9d46_1b2aaa90",
+        "filename": "src/dawn/native/vulkan/UtilsVulkan.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1001591
+      },
+      "writtenOn": "2026-07-07T20:47:58Z",
+      "side": 1,
+      "message": "These can\u0027t use `sign_dcast` as-is because the origin components are a TypedInteger. We could try and expand it to handle those, potentially? Would appreciate your thoughts.",
+      "revId": "7823f6b25d040e5aed6b11fa3ab9d91d76483267",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
