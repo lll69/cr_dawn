@@ -107,6 +107,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cb832252_06a657a7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-07T03:31:47Z",
+      "side": 1,
+      "message": "I think you can also assume/assert that `GetColorAttachmentsMask()[kAlphaToCoverageAttachment]` is true for the same reason.",
+      "parentUuid": "83ec1fcc_b695d677",
+      "revId": "1565cacc638f33c99e3ff85fc266e426b14f67cf",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d7bb6bc8_5bfbb975",
         "filename": "src/dawn/native/vulkan/RenderPipelineVk.cpp",
         "patchSetId": 2
