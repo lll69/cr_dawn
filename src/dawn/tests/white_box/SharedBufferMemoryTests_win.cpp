@@ -219,7 +219,38 @@ class ExistingD3D12ResourceBackend : public SharedBufferMemoryTestBackend {
     ExistingD3D12ResourceBackend() {}
 };
 
-class SharedBufferMemoryExistingD3D12ResourceTests : public SharedBufferMemoryTests {};
+class SharedBufferMemoryExistingD3D12ResourceTests : public SharedBufferMemoryTests {
+  protected:
+    // Helper shared by the `BeginAccessInitializedTrueMappedAtCreation*` tests. Creates a
+    // SharedBufferMemory with `memoryUsages`, creates a `mappedAtCreation` buffer with
+    // `bufferUsages`, then verifies that BeginAccess(`initialized = true`) either errors or
+    // succeeds according to `expectError`.  When an error is expected the helper also asserts that
+    // `BeginAccess(initialized = false)` still succeeds.
+    void TestBeginAccessInitializedTrueMappedAtCreation(wgpu::BufferUsage memoryUsages,
+                                                        wgpu::BufferUsage bufferUsages,
+                                                        bool expectError) {
+        wgpu::SharedBufferMemory memory =
+            GetParam().mBackend->CreateSharedBufferMemory(device, memoryUsages, kBufferSize);
+
+        wgpu::BufferDescriptor bufferDesc = {};
+        bufferDesc.size = kBufferSize;
+        bufferDesc.usage = bufferUsages;
+        bufferDesc.mappedAtCreation = true;
+        wgpu::Buffer buffer = memory.CreateBuffer(&bufferDesc);
+        ASSERT_NE(buffer.Get(), nullptr);
+
+        wgpu::SharedBufferMemoryBeginAccessDescriptor beginDesc = {};
+        beginDesc.initialized = true;
+        if (expectError) {
+            ASSERT_DEVICE_ERROR(
+                EXPECT_EQ(memory.BeginAccess(buffer, &beginDesc), wgpu::Status::Error));
+            beginDesc.initialized = false;
+            EXPECT_EQ(memory.BeginAccess(buffer, &beginDesc), wgpu::Status::Success);
+        } else {
+            EXPECT_EQ(memory.BeginAccess(buffer, &beginDesc), wgpu::Status::Success);
+        }
+    }
+};
 
 // Ensure that importing a nullptr ID3D12Resource results in error.
 TEST_P(SharedBufferMemoryExistingD3D12ResourceTests, NullResourceFailure) {
@@ -334,6 +365,45 @@ TEST_P(SharedBufferMemoryExistingD3D12ResourceTests, CustomCrossAdapterHeapImpor
     ASSERT_TRUE(sharedBufferMemory.CreateBuffer().Get());
 }
 
+// Tests that calling BeginAccess with initialized=true on a buffer created with
+// `mappedAtCreation = true` is an error when the SharedBufferMemory has no CPU write access
+// (DEFAULT heap). Calling BeginAccess with initialized=false must still succeed.
+TEST_P(SharedBufferMemoryExistingD3D12ResourceTests,
+       BeginAccessInitializedTrueMappedAtCreationNoCPUWriteDefaultHeap) {
+    // Pass only GPU-accessible usages (no MapWrite/MapRead) to select the DEFAULT heap.
+    constexpr wgpu::BufferUsage kMemoryUsage =
+        wgpu::BufferUsage::CopySrc | wgpu::BufferUsage::CopyDst;
+    constexpr wgpu::BufferUsage kBufferUsage = wgpu::BufferUsage::CopySrc;
+    constexpr bool kExpectError = true;
+    TestBeginAccessInitializedTrueMappedAtCreation(kMemoryUsage, kBufferUsage, kExpectError);
+}
+
+// Tests that calling BeginAccess with initialized=true on a buffer created with
+// `mappedAtCreation = true` is an error when the SharedBufferMemory has no CPU write access
+// (READBACK heap). Calling BeginAccess with initialized=false must still succeed.
+TEST_P(SharedBufferMemoryExistingD3D12ResourceTests,
+       BeginAccessInitializedTrueMappedAtCreationNoCPUWriteReadbackHeap) {
+    // Pass MapRead usage to select the READBACK heap.
+    constexpr wgpu::BufferUsage kMemoryUsage =
+        wgpu::BufferUsage::MapRead | wgpu::BufferUsage::CopyDst;
+    constexpr wgpu::BufferUsage kBufferUsage = wgpu::BufferUsage::CopyDst;
+    constexpr bool kExpectError = true;
+    TestBeginAccessInitializedTrueMappedAtCreation(kMemoryUsage, kBufferUsage, kExpectError);
+}
+
+// Tests that calling BeginAccess with initialized=true on a buffer created with
+// `mappedAtCreation = true` succeeds when the SharedBufferMemory supports CPU writes (UPLOAD heap).
+TEST_P(SharedBufferMemoryExistingD3D12ResourceTests,
+       BeginAccessInitializedTrueMappedAtCreationCPUWriteUploadHeap) {
+    // Pass MapWrite usage to select the UPLOAD heap.
+    constexpr wgpu::BufferUsage kMemoryUsage =
+        wgpu::BufferUsage::MapWrite | wgpu::BufferUsage::CopySrc;
+    constexpr wgpu::BufferUsage kBufferUsage =
+        wgpu::BufferUsage::MapWrite | wgpu::BufferUsage::CopySrc;
+    constexpr bool kExpectError = false;
+    TestBeginAccessInitializedTrueMappedAtCreation(kMemoryUsage, kBufferUsage, kExpectError);
+}
+
 // Tests that creating SharedBufferMemory emits a specific error message if Uniform usage specified.
 TEST_P(SharedBufferMemoryExistingD3D12ResourceTests, UniformUsageValidation) {
     constexpr wgpu::BufferUsage kMapWriteUsages =
@@ -410,7 +480,33 @@ class D3D12SharedMemoryFileHandleBackend : public SharedBufferMemoryTestBackend 
     HANDLE mSharedMemoryHandle = nullptr;
 };
 
-class SharedBufferMemoryD3D12SharedFileHandleTests : public SharedBufferMemoryTests {};
+class SharedBufferMemoryD3D12SharedFileHandleTests : public SharedBufferMemoryTests {
+  protected:
+    // Helper shared by the `BeginAccessInitializedTrueMappedAtCreation*` tests. Creates a
+    // SharedBufferMemory with `memoryUsages`, creates a `mappedAtCreation` buffer with
+    // `bufferUsages`, then verifies that BeginAccess(`initialized = true`) either errors or
+    // succeeds according to `expectError`.  When an error is expected the helper also asserts that
+    // `BeginAccess(initialized = false)` still succeeds.
+    void TestBeginAccessInitializedTrueMappedAtCreation(wgpu::BufferUsage memoryUsages,
+                                                        wgpu::BufferUsage bufferUsages) {
+        wgpu::SharedBufferMemory memory = GetParam().mBackend->CreateSharedBufferMemory(
+            device, memoryUsages, kD3D12SharedBufferMemoryFileMappingHandleSizeAlignment);
+
+        wgpu::SharedBufferMemoryProperties properties;
+        memory.GetProperties(&properties);
+
+        wgpu::BufferDescriptor bufferDesc = {};
+        bufferDesc.size = properties.size;
+        bufferDesc.usage = bufferUsages;
+        bufferDesc.mappedAtCreation = true;
+        wgpu::Buffer buffer = memory.CreateBuffer(&bufferDesc);
+        ASSERT_NE(buffer.Get(), nullptr);
+
+        wgpu::SharedBufferMemoryBeginAccessDescriptor beginDesc = {};
+        beginDesc.initialized = true;
+        EXPECT_EQ(memory.BeginAccess(buffer, &beginDesc), wgpu::Status::Success);
+    }
+};
 
 // Ensure that importing a nullptr handle results in error.
 TEST_P(SharedBufferMemoryD3D12SharedFileHandleTests, nullResourceFailure) {
@@ -441,6 +537,30 @@ TEST_P(SharedBufferMemoryD3D12SharedFileHandleTests, MemorySizeNotAlignFailure) 
     wgpu::SharedBufferMemoryDescriptor desc;
     desc.nextInChain = &sharedFileHandleDesc;
     ASSERT_DEVICE_ERROR(device.ImportSharedBufferMemory(&desc));
+}
+
+// Tests that calling BeginAccess with initialized=true on a buffer created with
+// `mappedAtCreation = true` succeeds for SharedBufferMemory backed by a file mapping handle.
+// File-mapping-backed memory always supports CPU writes, so this combination must be valid.
+TEST_P(SharedBufferMemoryD3D12SharedFileHandleTests,
+       BeginAccessInitializedTrueMappedAtCreationCPUWriteFileHandle) {
+    constexpr wgpu::BufferUsage kMemoryUsage =
+        wgpu::BufferUsage::MapWrite | wgpu::BufferUsage::CopySrc;
+    constexpr wgpu::BufferUsage kBufferUsage =
+        wgpu::BufferUsage::MapWrite | wgpu::BufferUsage::CopySrc;
+    TestBeginAccessInitializedTrueMappedAtCreation(kMemoryUsage, kBufferUsage);
+}
+
+// Tests that calling BeginAccess with initialized=true on a buffer created without MapWrite usage
+// but with `mappedAtCreation = true` still succeeds when the SharedBufferMemory itself supports CPU
+// writes. The validation checks the memory's properties, not the buffer's usage flags.
+TEST_P(SharedBufferMemoryD3D12SharedFileHandleTests,
+       BeginAccessInitializedTrueMappedAtCreationBufferWithoutMapWrite) {
+    constexpr wgpu::BufferUsage kMemoryUsage =
+        wgpu::BufferUsage::MapWrite | wgpu::BufferUsage::CopySrc;
+    // Create the buffer with only CopySrc (no MapWrite) while the backing memory has MapWrite.
+    constexpr wgpu::BufferUsage kBufferUsage = wgpu::BufferUsage::CopySrc;
+    TestBeginAccessInitializedTrueMappedAtCreation(kMemoryUsage, kBufferUsage);
 }
 
 // Tests that no error occurs when we create a SharedBufferMemory with Uniform usage.

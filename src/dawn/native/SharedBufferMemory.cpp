@@ -87,6 +87,10 @@ ObjectType SharedBufferMemoryBase::GetType() const {
     return ObjectType::SharedBufferMemory;
 }
 
+bool SharedBufferMemoryBase::CanBeWrittenByCPU() const {
+    return (mProperties.usage & wgpu::BufferUsage::MapWrite) != 0;
+}
+
 wgpu::Status SharedBufferMemoryBase::APIGetProperties(
     SharedBufferMemoryProperties* properties) const {
     properties->usage = mProperties.usage;
