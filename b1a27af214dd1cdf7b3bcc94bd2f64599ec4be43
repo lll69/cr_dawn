@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b4655e40_eccdc30e",
+        "filename": "src/dawn/native/Buffer.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 605,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2026-07-07T08:25:26Z",
+      "side": 1,
+      "message": "But because we can specify `initialized` in `BeginAccess` here we cannot decide if we should clear the buffer to 0 or not. So I still think we should skip the check for SBM here because we should actually check if we should initialize it in `BeginAccess`.",
+      "parentUuid": "4cf642fb_9218c1c2",
+      "revId": "b1a27af214dd1cdf7b3bcc94bd2f64599ec4be43",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3dc73711_d0319e1c",
         "filename": "src/dawn/native/d3d12/BufferD3D12.cpp",
         "patchSetId": 3
