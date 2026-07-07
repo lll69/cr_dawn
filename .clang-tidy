@@ -112,7 +112,6 @@ Checks:
   - -cppcoreguidelines-virtual-class-destructor
   - -google-build-using-namespace
   - -google-default-arguments
-  - -google-explicit-constructor
   - -google-objc-function-naming
   - -google-objc-global-variable-declaration
   - -google-readability-avoid-underscore-in-googletest-name
