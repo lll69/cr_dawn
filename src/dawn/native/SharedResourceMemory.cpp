@@ -35,6 +35,7 @@
 #include "src/dawn/native/ChainUtils.h"
 #include "src/dawn/native/Device.h"
 #include "src/dawn/native/Queue.h"
+#include "src/dawn/native/SharedBufferMemory.h"
 #include "src/dawn/native/Texture.h"
 #include "src/utils/compiler.h"
 
@@ -175,6 +176,19 @@ MaybeError SharedResourceMemory::BeginAccess(Resource* resource,
         DAWN_INVALID_IF(mExclusiveAccess != nullptr,
                         "Cannot begin access with %s on %s which is currently accessed by %s.",
                         resource, this, mExclusiveAccess.Get());
+        // Calling `BeginAccess` with `initialized = true` on a buffer created with
+        // `mappedAtCreation = true` is only valid when the SharedBufferMemory has MapWrite usage
+        // because a staging buffer is always needed when we want to create a buffer with
+        // `mappedAtCreation = true` and the SharedBufferMemory does not have MapWrite usage. Then
+        // if `initialized = true` we have to first initialize the staging buffer with the original
+        // data in the SharedBufferMemory, which needs multiple extra copies (staging buffers cannot
+        // be the copy destination so we cannot copy from the shared buffer memory into the staging
+        // buffer) and we don't want to support right now.
+        DAWN_INVALID_IF(resource->IsMappedAtCreation() && descriptor->initialized &&
+                            !static_cast<SharedBufferMemoryBase*>(this)->CanBeWrittenByCPU(),
+                        "Cannot call BeginAccess with initialized = true on %s created with "
+                        "mappedAtCreation = true when %s does not support CPU writes.",
+                        resource, this);
         mContents->mSharedResourceAccessState = SharedResourceAccessState::Write;
         mExclusiveAccess = resource;
     }
@@ -196,7 +210,7 @@ MaybeError SharedResourceMemory::BeginAccess(Resource* resource,
 
     DAWN_CHECK(!resource->IsError());
     resource->OnBeginAccess();
-    // For buffers created with mappedAtCreation=true, MapAtCreation() already called
+    // For buffers created with mappedAtCreation = true, MapAtCreation() already called
     // SetInitialized(true). Don't override that with descriptor->initialized here, since
     // the buffer is mapped and the user is about to write into it through the mapped range.
     if constexpr (std::is_same_v<Resource, BufferBase>) {

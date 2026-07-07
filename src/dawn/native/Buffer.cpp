@@ -656,6 +656,10 @@ BufferBase::BufferState BufferBase::GetState() const {
     return mState.load(std::memory_order::acquire);
 }
 
+bool BufferBase::IsMappedAtCreation() const {
+    return mIsMappedAtCreation;
+}
+
 wgpu::MapMode BufferBase::MapMode() const {
     return mMapMode;
 }
