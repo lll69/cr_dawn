@@ -16,6 +16,228 @@
       "message": "PTAL, thanks! This CL also includes some stale helper function removement which previous CL forget to do.",
       "revId": "59af3282ba396ba5fc54a2ab9a8077bd1ad62a0a",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fcfa96b4_5deb8906",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-07T15:29:16Z",
+      "side": 1,
+      "message": "I haven\u0027t finished reviewing the D3D12 part I can take a look tomorrow hopefully. Antonio PTAL as well.",
+      "revId": "59af3282ba396ba5fc54a2ab9a8077bd1ad62a0a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c0479b0_eeee10f5",
+        "filename": "src/dawn/native/ImmediatesLayout.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-07T15:29:16Z",
+      "side": 1,
+      "message": "```suggestion\n    return dchecked_cast\u003cuint32_t\u003e((((uint64_t{1} \u003c\u003c layoutOffset) - 1u) \u0026 pipelineImmediateMask).count());\n```",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 93
+      },
+      "revId": "59af3282ba396ba5fc54a2ab9a8077bd1ad62a0a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5e062c9_7b3fd52e",
+        "filename": "src/dawn/native/ImmediatesLayout.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-07T15:29:16Z",
+      "side": 1,
+      "message": "```suggestion\n    return ((uint64_t{1} \u003c\u003c constantCount) - uint64_t{1}) \u003c\u003c firstIndex;\n```",
+      "revId": "59af3282ba396ba5fc54a2ab9a8077bd1ad62a0a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47db4c2b_b44d556b",
+        "filename": "src/dawn/native/ImmediatesLayout.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-07T15:29:16Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "59af3282ba396ba5fc54a2ab9a8077bd1ad62a0a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "677589c0_cac05c00",
+        "filename": "src/dawn/native/ImmediatesTracker.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-07T15:29:16Z",
+      "side": 1,
+      "message": "`Span\u003cstd::byte\u003e` that you can create with `SpanAsBytes`.",
+      "range": {
+        "startLine": 117,
+        "startChar": 45,
+        "endLine": 117,
+        "endChar": 85
+      },
+      "revId": "59af3282ba396ba5fc54a2ab9a8077bd1ad62a0a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da3b64bf_ecd099da",
+        "filename": "src/dawn/native/ImmediatesTracker.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-07T15:29:16Z",
+      "side": 1,
+      "message": "This becomes a call to `std::ranges::equal` with a TODO to use `Span::operator\u003d\u003d` (please create a child bug of https://crbug.com/439062058 to add such an operator).",
+      "revId": "59af3282ba396ba5fc54a2ab9a8077bd1ad62a0a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b47484a0_8bf699bc",
+        "filename": "src/dawn/native/ImmediatesTracker.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-07T15:29:16Z",
+      "side": 1,
+      "message": "This becomes a call to `std::ranges::equal` with a TODO to use `Span::CopyFrom` https://crbug.com/524406299",
+      "revId": "59af3282ba396ba5fc54a2ab9a8077bd1ad62a0a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d00413f_54074206",
+        "filename": "src/dawn/native/d3d12/ComputePipelineD3D12.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-07T15:29:16Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "59af3282ba396ba5fc54a2ab9a8077bd1ad62a0a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0c62b19_8b14ea87",
+        "filename": "src/dawn/native/d3d12/PipelineLayoutD3D12.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-07T15:29:16Z",
+      "side": 1,
+      "message": "This comment needs updating for the fact we are no longer using register offsets but immediates.",
+      "revId": "59af3282ba396ba5fc54a2ab9a8077bd1ad62a0a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee359e27_d4e868e9",
+        "filename": "src/dawn/native/d3d12/PipelineLayoutD3D12.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-07T15:29:16Z",
+      "side": 1,
+      "message": "`dynamicStorageBufferCount` as this is what we are computing now? The other one can be `bglCount` or `bglDynamicStorageBufferCount `",
+      "range": {
+        "startLine": 351,
+        "startChar": 13,
+        "endLine": 351,
+        "endChar": 57
+      },
+      "revId": "59af3282ba396ba5fc54a2ab9a8077bd1ad62a0a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b988f431_f1d2bfe8",
+        "filename": "src/dawn/native/d3d12/PipelineLayoutD3D12.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-07T15:29:16Z",
+      "side": 1,
+      "message": "Why is this required now that we are using immediates? Don\u0027t we have the transform that decompose the memory access that can take care of that for us?",
+      "revId": "59af3282ba396ba5fc54a2ab9a8077bd1ad62a0a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f6479bd_41d28c8b",
+        "filename": "src/dawn/native/d3d12/RenderPipelineD3D12.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-07T15:29:16Z",
+      "side": 1,
+      "message": "ditto, this should be possible to have as `array\u003cu32\u003e`",
+      "revId": "59af3282ba396ba5fc54a2ab9a8077bd1ad62a0a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
