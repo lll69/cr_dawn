@@ -233,11 +233,11 @@ class Ref {
   ~Ref() { Release(mValue); }
 
   // Constructors from nullptr.
-  // NOLINTNEXTLINE(runtime/explicit)
+  // NOLINTNEXTLINE(runtime/explicit) NOLINTNEXTLINE(google-explicit-constructor)
   constexpr Ref(std::nullptr_t) : Ref() {}
 
   // Constructors from T*.
-  // NOLINTNEXTLINE(runtime/explicit)
+  // NOLINTNEXTLINE(runtime/explicit) NOLINTNEXTLINE(google-explicit-constructor)
   Ref(T* value) : mValue(value) { AddRef(value); }
   Ref<T>& operator=(T* value) {
     Set(value);

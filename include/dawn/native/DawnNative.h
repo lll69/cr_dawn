@@ -82,7 +82,7 @@ struct FeatureInfo {
 class DAWN_NATIVE_EXPORT Adapter {
   public:
     Adapter();
-    // NOLINTNEXTLINE(runtime/explicit)
+    // NOLINTNEXTLINE(runtime/explicit) NOLINTNEXTLINE(google-explicit-constructor)
     Adapter(AdapterBase* impl);
     ~Adapter();
 

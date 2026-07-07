@@ -57,7 +57,7 @@ class RefBase {
     ~RefBase() { Release(mValue); }
 
     // Constructors from nullptr.
-    // NOLINTNEXTLINE(runtime/explicit)
+    // NOLINTNEXTLINE(runtime/explicit) NOLINTNEXTLINE(google-explicit-constructor)
     constexpr RefBase(std::nullptr_t) : RefBase() {}
 
     RefBase<T, Traits>& operator=(std::nullptr_t) {
@@ -66,7 +66,7 @@ class RefBase {
     }
 
     // Constructors from a value T.
-    // NOLINTNEXTLINE(runtime/explicit)
+    // NOLINTNEXTLINE(runtime/explicit) NOLINTNEXTLINE(google-explicit-constructor)
     RefBase(T value) : mValue(value) { AddRef(value); }
 
     RefBase<T, Traits>& operator=(const T& value) {

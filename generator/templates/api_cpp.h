@@ -136,11 +136,12 @@ namespace {{metadata.namespace}} {
 class {{BoolCppType}} {
   public:
     constexpr {{BoolCppType}}() = default;
-    // NOLINTNEXTLINE(runtime/explicit) allow implicit construction
+    // NOLINTNEXTLINE(google-explicit-constructor)
     constexpr {{BoolCppType}}(bool value) : mValue(static_cast<{{BoolCType}}>(value)) {}
-    // NOLINTNEXTLINE(runtime/explicit) allow implicit construction
+    // NOLINTNEXTLINE(google-explicit-constructor)
     {{BoolCppType}}({{BoolCType}} value): mValue(value) {}
 
+    // NOLINTNEXTLINE(google-explicit-constructor)
     constexpr operator bool() const { return static_cast<bool>(mValue); }
 
   private:
@@ -157,12 +158,12 @@ class {{BoolCppType}} {
 class {{OptionalBoolCppType}} {
   public:
     constexpr {{OptionalBoolCppType}}() = default;
-    // NOLINTNEXTLINE(runtime/explicit) allow implicit construction
+    // NOLINTNEXTLINE(google-explicit-constructor)
     constexpr {{OptionalBoolCppType}}(bool value) : mValue(static_cast<{{OptionalBoolCType}}>(value)) {}
-    // NOLINTNEXTLINE(runtime/explicit) allow implicit construction
+    // NOLINTNEXTLINE(google-explicit-constructor)
     constexpr {{OptionalBoolCppType}}(std::optional<bool> value) :
         mValue(value ? static_cast<{{OptionalBoolCType}}>(*value) : {{OptionalBoolUndefined}}) {}
-    // NOLINTNEXTLINE(runtime/explicit) allow implicit construction
+    // NOLINTNEXTLINE(google-explicit-constructor)
     constexpr {{OptionalBoolCppType}}({{OptionalBoolCType}} value): mValue(value) {}
 
     // Define the values that are equivalent to the enums.
@@ -185,7 +186,9 @@ class {{OptionalBoolCppType}} {
     }
 
     // Conversion functions.
+    // NOLINTNEXTLINE(google-explicit-constructor)
     operator {{OptionalBoolCType}}() const { return mValue; }
+    // NOLINTNEXTLINE(google-explicit-constructor)
     operator std::optional<bool>() const {
         if (mValue == {{OptionalBoolUndefined}}) {
             return std::nullopt;
@@ -214,13 +217,13 @@ class {{OptionalBoolCppType}} {
 // Used while callers switch to checking the Status enum instead of booleans.
 // TODO(crbug.com/42241199): Remove when all callers check the enum.
 struct ConvertibleStatus {
-    // NOLINTNEXTLINE(runtime/explicit) allow implicit construction
+    // NOLINTNEXTLINE(google-explicit-constructor)
     constexpr ConvertibleStatus(Status status) : status(status) {}
-    // NOLINTNEXTLINE(runtime/explicit) allow implicit conversion
+    // NOLINTNEXTLINE(google-explicit-constructor)
     constexpr operator bool() const {
         return status == Status::Success;
     }
-    // NOLINTNEXTLINE(runtime/explicit) allow implicit conversion
+    // NOLINTNEXTLINE(google-explicit-constructor)
     constexpr operator Status() const {
         return status;
     }
@@ -231,6 +234,7 @@ template<typename Derived, typename CType>
 class ObjectBase {
   public:
     ObjectBase() = default;
+    // NOLINTNEXTLINE(google-explicit-constructor)
     ObjectBase(CType handle): mHandle(handle) {
         if (mHandle) Derived::{{c_prefix}}AddRef(mHandle);
     }
@@ -265,6 +269,7 @@ class ObjectBase {
         return static_cast<Derived&>(*this);
     }
 
+    // NOLINTNEXTLINE(google-explicit-constructor)
     ObjectBase(std::nullptr_t) {}
     Derived& operator=(std::nullptr_t) {
         if (mHandle != nullptr) {
@@ -442,6 +447,7 @@ struct StringView {
 
     {{wgpu_string_members("StringView") | indent(4)}}
 
+    // NOLINTNEXTLINE(google-explicit-constructor)
     StringView(const detail::StringViewAdapter& s);
 };
 
@@ -462,10 +468,14 @@ struct StringViewAdapter {
     WGPUStringView sv;
     char* nullTerminated = nullptr;
 
+    // NOLINTNEXTLINE(google-explicit-constructor)
     StringViewAdapter(WGPUStringView sv) : sv(sv) {}
     ~StringViewAdapter() { delete[] nullTerminated; }
+    // NOLINTNEXTLINE(google-explicit-constructor)
     operator ::WGPUStringView() { return sv; }
+    // NOLINTNEXTLINE(google-explicit-constructor)
     operator StringView() { return {sv.data, sv.length}; }
+    // NOLINTNEXTLINE(google-explicit-constructor)
     operator const char*() {
         assert(sv.length != WGPU_STRLEN);
         assert(nullTerminated == nullptr);
@@ -704,6 +714,7 @@ static_assert(offsetof(ChainedStruct, sType) == offsetof({{c_prefix}}ChainedStru
         //* Init struct for designated initializers. For chained types, this sets the sType.
         {% if type.chained or HasCallbackInfo %}
             struct Init;
+            // NOLINTNEXTLINE(google-explicit-constructor)
             inline {{CppType}}(Init&& init);
         {% endif %}
         {% if type.has_free_members_function %}
@@ -714,6 +725,7 @@ static_assert(offsetof(ChainedStruct, sType) == offsetof({{c_prefix}}ChainedStru
             inline {{CppType}}& operator=({{CppType}}&&);
         {% endif %}
         //* Provide a conversion operator to the underlying C struct type.
+        // NOLINTNEXTLINE(google-explicit-constructor)
         inline operator const {{as_cType(type.name)}}&() const noexcept;
 
         {% if HasCallbackInfo %}

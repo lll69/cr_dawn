@@ -52,7 +52,7 @@ struct ObjectHandle : public Handle {
     ObjectHandle& operator=(const ObjectHandle& rhs);
 
     // Allow direct conversion from the base Handle type.
-    // NOLINTNEXTLINE(runtime/explicit)
+    // NOLINTNEXTLINE(runtime/explicit) NOLINTNEXTLINE(google-explicit-constructor)
     ObjectHandle(const Handle& rhs);
 
     // MSVC has a bug where it thinks the volatile copy assignment is a duplicate.

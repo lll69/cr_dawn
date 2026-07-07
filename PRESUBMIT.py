@@ -158,6 +158,26 @@ _BANNED_CPP_PATTERNS: Sequence[BanRule] = (
         treat_as_error=True,
         surface_as_gerrit_lint=True,
     ),
+    BanRule(
+        pattern=r'/runtime/explicit(?!.*google-explicit-constructor)',
+        explanation=(
+            "Any NOLINT on cpplint's runtime/explicit should also include a ",
+            "NOLINT for clang-tidy's google-explicit-constructor (which is ",
+            "more sensitive/accurate): ",
+            "// NOLINTNEXTLINE(runtime/explicit) NOLINTNEXTLINE(google-explicit-constructor)",
+        ),
+        treat_as_error=True,
+        surface_as_gerrit_lint=True,
+    ),
+    BanRule(
+        pattern=
+        r'/misc-explicit-constructor|cppcoreguidelines-explicit-constructor',
+        # These three checks are aliases, but the google-explicit-constructor
+        # version takes precedent for some reason, so we use that one.
+        explanation='Use google-explicitic-constructor instead.',
+        treat_as_error=True,
+        surface_as_gerrit_lint=True,
+    ),
 )
 
 EXPECTED_LICENSE_TEXT = {
@@ -713,8 +733,8 @@ def _GetMessageForMatchingType(input_api, affected_file, line_number, line,
     """
     result = []
 
-    # Ignore comments about banned types.
-    if input_api.re.search(r'^ *//', line):
+    # Ignore comments containing banned strings (but not NOLINT comments).
+    if input_api.re.search(r'^ *//(?! *NOLINT)', line):
         return result
     # A // nocheck comment will bypass this error.
     if line.endswith(' nocheck'):
