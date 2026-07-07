@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d64cfdc_287bc5ff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-07T23:12:38Z",
+      "side": 1,
+      "message": "PTAL. I hope you don\u0027t mind getting all these CLs.\n\nI\u0027m going to start trying to focus on more safety-related checks after this, this one was a bit of a distraction (though still valuable).",
+      "revId": "156d2304c2b93028d6b31ae3e4e7de3001481f81",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
