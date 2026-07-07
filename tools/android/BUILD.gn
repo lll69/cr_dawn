@@ -40,6 +40,8 @@ dawn_json_generator("jni_gen") {
     "${dawn_template_dir}/art/methods.cpp",
     "${dawn_template_dir}/art/structures.cpp",
     "${dawn_template_dir}/art/structures.h",
+    "${dawn_template_dir}/art/webgpu_android.h",
+    "${dawn_template_dir}/art/WebViewDawnProcInitializer.cpp",
   ]
   outputs = [
     "cpp/JNIClasses.cpp",
@@ -47,6 +49,8 @@ dawn_json_generator("jni_gen") {
     "cpp/methods.cpp",
     "cpp/structures.cpp",
     "cpp/structures.h",
+    "include/dawn/webgpu_android.h",
+    "cpp/WebViewDawnProcInitializer.cpp",
   ]
 }
 

@@ -81,6 +81,10 @@ const uint8_t* {{prefix}}ProcGetVersion() {
             {% if not loop.first %}, {% endif %}{{as_annotated_cType(arg)}}
         {%- endfor -%}
     ) {
+        if (!procs.{{as_varName(function.name)}}) {
+            dawn::ErrorLog() << "Attempted to call uninitialized or unrequested WebGPU API: {{as_cMethod(None, function.name)}}";
+            {% if function.returns %}return {};{% else %}return;{% endif %}
+        }
         {% if function.returns %}return {% endif %}
         procs.{{as_varName(function.name)}}(
             {%- for arg in function.arguments -%}
@@ -99,6 +103,10 @@ const uint8_t* {{prefix}}ProcGetVersion() {
                 , {{as_annotated_cType(arg)}}
             {%- endfor -%}
         ) {
+            if (!procs.{{as_varName(type.name, method.name)}}) {
+                dawn::ErrorLog() << "Attempted to call uninitialized or unrequested WebGPU API: {{as_cMethod(type.name, method.name)}}";
+                {% if method.returns %}return {};{% else %}return;{% endif %}
+            }
             {% if method.returns %}return {% endif %}
             procs.{{as_varName(type.name, method.name)}}({{as_varName(type.name)}}
                 {%- for arg in method.arguments -%}
