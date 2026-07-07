@@ -16,6 +16,24 @@
       "message": "I\u0027d prefer we kept this if possible, it runs in clangd so you get the error in your editor instead of having to wait for when you\u0027re doing a presubmit run.\n\nWhy do we need to disable it, is it due to gen files not being covered by cpplint? Can we just change the generation template to add `// NOLINT(misc-explicit-constructor)` or `// NOLINTNEXTLINE(misc-explicit-constructor)` entries?",
       "revId": "276eef9b6afc54ad9a52755602ddb72546e8f756",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d430d1a_906340db",
+        "filename": ".clang-tidy",
+        "patchSetId": 7
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-07T18:02:09Z",
+      "side": 1,
+      "message": "It was just because it was kind of a pain to make both cpplint and clang-tidy happy. Handled now in other CL.",
+      "parentUuid": "12ac0e32_a504639f",
+      "revId": "276eef9b6afc54ad9a52755602ddb72546e8f756",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
