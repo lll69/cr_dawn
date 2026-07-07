@@ -604,6 +604,30 @@
       },
       "revId": "566beff622ef917ad3aea7df0de29c1ea7edc8ae",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8bd6d4d6_afe7654c",
+        "filename": "src/utils/numeric.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-07T23:19:39Z",
+      "side": 1,
+      "message": "LGTM, I don\u0027t think any of the new CHECKed `sign_cast`s will be hotspots, though some of them definitely are valid by construction, and hopefully those get optimized away.",
+      "parentUuid": "5f4fc64e_75b3b379",
+      "range": {
+        "startLine": 72,
+        "startChar": 11,
+        "endLine": 72,
+        "endChar": 22
+      },
+      "revId": "566beff622ef917ad3aea7df0de29c1ea7edc8ae",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
