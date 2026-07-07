@@ -9,57 +9,127 @@ Checks:
   - google-*
   - misc-*
   - modernize-*
-  - performance-*
   - portability-*
   - readability-*
 
-  # Checks we're not really interested in re-enabling.
-  # - Prefers #ifdef over #if defined. Triggers a lot and doesn't really matter.
+  # P0. Most likely to help with hardening.
+  - -bugprone-derived-method-shadowing-base-method
+  - -bugprone-parent-virtual-call
+  - -bugprone-unhandled-code-paths
+  - -bugprone-unhandled-self-assignment
+  - -readability-suspicious-call-argument
+  # - Spanification (crbug.com/439062058/dependencies)
+  - -cppcoreguidelines-pro-bounds-array-to-pointer-decay
+  - -modernize-use-ranges
+  # - Memory initialization
+  - -cppcoreguidelines-init-variables
+  - -cppcoreguidelines-pro-type-member-init
+  # - Other memory safety
+  - -bugprone-casting-through-void
+  - -bugprone-sizeof-expression
+  - -bugprone-use-after-move
+  - -cppcoreguidelines-owning-memory
+  - -cppcoreguidelines-pro-bounds-pointer-arithmetic
+  # - Arithmetic (crbug.com/515527144/dependencies)
+  - -bugprone-implicit-widening-of-multiplication-result
+  - -bugprone-integer-division
+  - -bugprone-misplaced-widening-cast
+  - -bugprone-narrowing-conversions
+  - -bugprone-too-small-loop-variable
+  - -cppcoreguidelines-narrowing-conversions
+  - -cppcoreguidelines-pro-type-cstyle-cast
+  - -modernize-avoid-c-style-cast
+  - -modernize-use-integer-sign-comparison  # In most cases we'll fix this another way
+
+  # P1. Likely to help with hardening.
+  - -bugprone-branch-clone
+  - -bugprone-suspicious-memory-comparison
+  - -bugprone-suspicious-stringview-data-usage
+  - -bugprone-swapped-arguments
+  - -cppcoreguidelines-slicing
+  - -cppcoreguidelines-virtual-class-destructor
+  - -misc-misplaced-const
+  - -modernize-use-string-view
+  - -readability-math-missing-parentheses
+  - -readability-reference-to-constructed-temporary
+  # - Enums (crbug.com/515562283)
+  - -bugprone-invalid-enum-default-initialization
+  - -cppcoreguidelines-use-enum-class
+
+  # P2. Might help with hardening.
+  - -bugprone-argument-comment
+  - -bugprone-easily-swappable-parameters
+  - -bugprone-signed-bitwise
+  - -bugprone-string-constructor
+  - -cppcoreguidelines-pro-bounds-constant-array-index
+  - -cppcoreguidelines-pro-type-const-cast
+  - -cppcoreguidelines-pro-type-static-cast-downcast
+  - -cppcoreguidelines-pro-type-union-access
+  - -cppcoreguidelines-pro-type-vararg
+  - -misc-confusable-identifiers
+  - -modernize-avoid-c-arrays
+  - -portability-no-assembler
+  - -readability-else-after-return
+  - -readability-implicit-bool-conversion
+  - -readability-redundant-casting
+  - -readability-simplify-boolean-expr
+
+  # P3. Checks that could be nice, but probably don't help with hardening.
+  - -performance-*
+  - -bugprone-random-generator-seed
+  - -cppcoreguidelines-pro-type-reinterpret-cast
+  - -google-objc-avoid-nsobject-new
+  - -misc-multiple-inheritance
+  - -misc-override-with-different-visibility
+  - -misc-predictable-rand
+  - -modernize-avoid-variadic-functions
+  - -modernize-use-constraints
+  - -modernize-use-scoped-lock
+  - -modernize-use-structured-binding
+  - -readability-avoid-const-params-in-decls
+  - -readability-redundant-qualified-alias
+  - -readability-redundant-qualified-alias
+  - -readability-redundant-typename
+
+  # P4. Checks we might want to look at again someday.
+  - -readability-avoid-const-params-in-decls
+  - -readability-redundant-nested-if
+
+  # P∞. Checks we're not really interested in re-enabling.
+  # - Prefers #ifdef over #if defined.
   - -readability-use-concise-preprocessor-directives
+  # - Prefers [] {} over []() {} for lambdas with no arguments.
+  - -readability-redundant-lambda-parameter-list
+  # - Appears unnecessary since we use hardened libc++.
+  - -cppcoreguidelines-pro-bounds-avoid-unchecked-container-access
   # - Aliases of other checks. When adding a check here, verify that it didn't
   #   disable the check you wanted.
   - -cppcoreguidelines-explicit-constructor  # google-explicit-constructor
   - -misc-explicit-constructor               # google-explicit-constructor
 
-  # Untriaged checks that weren't passing on a first-pass over the codebase.
+  # P?. Untriaged checks that weren't passing on a first-pass over the codebase.
   - -abseil-faster-strsplit-delimiter
   - -abseil-string-find-startswith
   - -abseil-string-find-str-contains
-  - -bugprone-argument-comment
-  - -bugprone-branch-clone
   - -bugprone-copy-constructor-init
   - -bugprone-crtp-constructor-accessibility
-  - -bugprone-easily-swappable-parameters
   - -bugprone-forward-declaration-namespace
   - -bugprone-forwarding-reference-overload
-  - -bugprone-implicit-widening-of-multiplication-result
   - -bugprone-infinite-loop
-  - -bugprone-integer-division
   - -bugprone-lambda-function-name
   - -bugprone-macro-parentheses
-  - -bugprone-misplaced-widening-cast
   - -bugprone-move-forwarding-reference
   - -bugprone-multi-level-implicit-pointer-conversion
-  - -bugprone-narrowing-conversions
   - -bugprone-nondeterministic-pointer-iteration-order
-  - -bugprone-parent-virtual-call
   - -bugprone-reserved-identifier
   - -bugprone-return-const-ref-from-parameter
   - -bugprone-signed-char-misuse
-  - -bugprone-sizeof-expression
-  - -bugprone-string-constructor
   - -bugprone-suspicious-include
-  - -bugprone-suspicious-memory-comparison
-  - -bugprone-suspicious-stringview-data-usage
-  - -bugprone-swapped-arguments
   - -bugprone-switch-missing-default-case
   - -bugprone-throwing-static-initialization
-  - -bugprone-too-small-loop-variable
   - -bugprone-unchecked-optional-access
-  - -bugprone-unhandled-self-assignment
   - -bugprone-unintended-char-ostream-output
   - -bugprone-unused-local-non-trivial-variable
-  - -bugprone-use-after-move
   - -cert-arr39-c
   - -cert-dcl16-c
   - -cert-dcl21-cpp
@@ -90,30 +160,15 @@ Checks:
   - -cppcoreguidelines-avoid-non-const-global-variables
   - -cppcoreguidelines-c-copy-assignment-signature
   - -cppcoreguidelines-explicit-virtual-functions
-  - -cppcoreguidelines-init-variables
   - -cppcoreguidelines-interfaces-global-init
   - -cppcoreguidelines-macro-usage
   - -cppcoreguidelines-missing-std-forward
-  - -cppcoreguidelines-narrowing-conversions
   - -cppcoreguidelines-no-malloc
   - -cppcoreguidelines-non-private-member-variables-in-classes
-  - -cppcoreguidelines-owning-memory
   - -cppcoreguidelines-prefer-member-initializer
-  - -cppcoreguidelines-pro-bounds-array-to-pointer-decay
-  - -cppcoreguidelines-pro-bounds-avoid-unchecked-container-access
-  - -cppcoreguidelines-pro-bounds-constant-array-index
-  - -cppcoreguidelines-pro-bounds-pointer-arithmetic
-  - -cppcoreguidelines-pro-type-const-cast
-  - -cppcoreguidelines-pro-type-cstyle-cast
-  - -cppcoreguidelines-pro-type-reinterpret-cast
-  - -cppcoreguidelines-pro-type-static-cast-downcast
-  - -cppcoreguidelines-pro-type-union-access
-  - -cppcoreguidelines-pro-type-vararg
   - -cppcoreguidelines-rvalue-reference-param-not-moved
-  - -cppcoreguidelines-slicing
   - -cppcoreguidelines-special-member-functions
   - -cppcoreguidelines-use-default-member-init
-  - -cppcoreguidelines-virtual-class-destructor
   - -google-build-using-namespace
   - -google-default-arguments
   - -google-objc-function-naming
@@ -126,10 +181,8 @@ Checks:
   - -google-readability-todo
   - -google-runtime-float
   - -google-runtime-int
-  - -misc-confusable-identifiers
   - -misc-const-correctness
   - -misc-include-cleaner
-  - -misc-misplaced-const
   - -misc-new-delete-overloads
   - -misc-no-recursion
   - -misc-non-private-member-variables-in-classes
@@ -139,7 +192,6 @@ Checks:
   - -misc-unused-parameters
   - -misc-use-anonymous-namespace
   - -misc-use-internal-linkage
-  - -modernize-avoid-c-arrays
   - -modernize-concat-nested-namespaces
   - -modernize-deprecated-headers
   - -modernize-loop-convert
@@ -159,28 +211,14 @@ Checks:
   - -modernize-use-emplace
   - -modernize-use-equals-default
   - -modernize-use-equals-delete
-  - -modernize-use-integer-sign-comparison
   - -modernize-use-nodiscard
   - -modernize-use-nullptr
-  - -modernize-use-ranges
   - -modernize-use-starts-ends-with
   - -modernize-use-std-format
   - -modernize-use-std-numbers
   - -modernize-use-trailing-return-type
   - -modernize-use-transparent-functors
   - -modernize-use-using
-  - -performance-enum-size
-  - -performance-faster-string-find
-  - -performance-for-range-copy
-  - -performance-inefficient-algorithm
-  - -performance-inefficient-string-concatenation
-  - -performance-move-const-arg
-  - -performance-no-automatic-move
-  - -performance-no-int-to-ptr
-  - -performance-noexcept-move-constructor
-  - -performance-trivially-destructible
-  - -performance-unnecessary-copy-initialization
-  - -performance-unnecessary-value-param
   - -portability-template-virtual-member-function
   - -readability-avoid-nested-conditional-operator
   - -readability-avoid-return-with-void-value
@@ -190,23 +228,19 @@ Checks:
   - -readability-container-data-pointer
   - -readability-container-size-empty
   - -readability-convert-member-functions-to-static
-  - -readability-else-after-return
   - -readability-enum-initial-value
   - -readability-fn_size
   - -readability-function-cognitive-complexity
   - -readability-function-size
   - -readability-identifier-length
-  - -readability-implicit-bool-conversion
   - -readability-inconsistent-declaration-parameter-name
   - -readability-isolate-declaration
   - -readability-magic-numbers
   - -readability-make-member-function-const
-  - -readability-math-missing-parentheses
   - -readability-named-parameter
   - -readability-non-const-parameter
   - -readability-qualified-auto
   - -readability-redundant-access-specifiers
-  - -readability-redundant-casting
   - -readability-redundant-control-flow
   - -readability-redundant-declaration
   - -readability-redundant-inline-specifier
@@ -216,11 +250,8 @@ Checks:
   - -readability-redundant-smartptr-get
   - -readability-redundant-string-cstr
   - -readability-redundant-string-init
-  - -readability-reference-to-constructed-temporary
-  - -readability-simplify-boolean-expr
   - -readability-static-accessed-through-instance
   - -readability-static-definition-in-anonymous-namespace
-  - -readability-suspicious-call-argument
   - -readability-trailing-comma
   - -readability-uppercase-literal-suffix
   - -readability-use-anyofallof
