@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8635633_901ceba5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000277
+      },
+      "writtenOn": "2026-07-07T21:27:42Z",
+      "side": 1,
+      "message": "I double checked with https://chromium.googlesource.com/infra/luci/luci-go/+/HEAD/lucicfg/doc/README.md and seems like this would work.\nThe wording there is like an IQ test:\n```\nIf none of the LocationFilters match, then the file is considered included if the first rule is an exclude rule; else the file is excluded.\n```",
+      "revId": "069fc33c8041193a0d13299a89cfb3d1c61c5df4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
