@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2dcc1bc7_1508258c",
+        "filename": "src/dawn/native/Buffer.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 605,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-07T12:33:51Z",
+      "side": 1,
+      "message": "What I was suggesting is to always say \"assume you are initialized\" to the buffer when creating from an SBM, but override that on `BeginAccess` if needed.",
+      "parentUuid": "b4655e40_eccdc30e",
+      "revId": "b1a27af214dd1cdf7b3bcc94bd2f64599ec4be43",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3dc73711_d0319e1c",
         "filename": "src/dawn/native/d3d12/BufferD3D12.cpp",
         "patchSetId": 3
