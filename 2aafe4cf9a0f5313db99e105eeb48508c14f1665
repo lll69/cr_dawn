@@ -1,0 +1,141 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d9342d5_831cade1",
+        "filename": "src/dawn/wire/ChunkedCommandHandler.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-07T08:06:29Z",
+      "side": 1,
+      "message": "nit: and in other places with `std::ranges::copy` we should have a TODO to use `Span::CopyFrom` IMHO.\n\nOr we could have an issue to go through all existing usages of `std::ranges::copy` after adding `Span::CopyFrom`",
+      "revId": "2aafe4cf9a0f5313db99e105eeb48508c14f1665",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a731b6d5_e6b64d21",
+        "filename": "src/dawn/wire/ChunkedCommandHandler.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-07T08:06:29Z",
+      "side": 1,
+      "message": "```suggestion\n        size_t GetRemainingSize() const { return data.size() - putOffset; }\n```",
+      "revId": "2aafe4cf9a0f5313db99e105eeb48508c14f1665",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d616d753_1a18c41f",
+        "filename": "src/dawn/wire/ChunkedCommandSerializer.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-07T08:06:29Z",
+      "side": 1,
+      "message": "Can we have a TODO to spanify `SerializeBuffer` and `SerializeChunkedCommand`? (maybe Loko already has that WIP though)",
+      "revId": "2aafe4cf9a0f5313db99e105eeb48508c14f1665",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb0d8821_a22860f2",
+        "filename": "src/dawn/wire/client/ClientInlineMemoryTransferService.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-07T08:06:29Z",
+      "side": 1,
+      "message": "ditto for this member.",
+      "revId": "2aafe4cf9a0f5313db99e105eeb48508c14f1665",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43fa938c_97f364b0",
+        "filename": "src/dawn/wire/client/ClientInlineMemoryTransferService.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-07T08:06:29Z",
+      "side": 1,
+      "message": "This argument is no longer needed as it\u0027s the same size as the HeapArray.",
+      "range": {
+        "startLine": 101,
+        "startChar": 74,
+        "endLine": 101,
+        "endChar": 78
+      },
+      "revId": "2aafe4cf9a0f5313db99e105eeb48508c14f1665",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc2e1af9_9c75c0c6",
+        "filename": "src/dawn/wire/server/ServerQueue.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-07T08:06:29Z",
+      "side": 1,
+      "message": "```suggestion\n    // Otherwise, fall back to DeserializeDataUpdate.\n    auto backingData \u003d HeapArray\u003csize_t, std::byte\u003e(size, std::nothrow);\n    if (!backingData) {\n```",
+      "range": {
+        "startLine": 101,
+        "startChar": 0,
+        "endLine": 104,
+        "endChar": 0
+      },
+      "revId": "2aafe4cf9a0f5313db99e105eeb48508c14f1665",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0fa4878_6ae8ef77",
+        "filename": "src/dawn/wire/server/ServerQueue.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-07T08:06:29Z",
+      "side": 1,
+      "message": "```suggestion\n    // Otherwise, fall back to DeserializeDataUpdate.\n    auto backingData \u003d HeapArray\u003csize_t, std::byte\u003e(dataSize, std::nothrow);\n    if (!backingData) {\n```",
+      "range": {
+        "startLine": 162,
+        "startChar": 0,
+        "endLine": 165,
+        "endChar": 0
+      },
+      "revId": "2aafe4cf9a0f5313db99e105eeb48508c14f1665",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
