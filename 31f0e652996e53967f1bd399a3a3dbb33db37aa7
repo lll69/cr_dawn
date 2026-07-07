@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47701ec2_f656cb07",
+        "filename": "src/utils/gtest.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-07T03:17:54Z",
+      "side": 1,
+      "message": "Put this in compiler.h, and make it match `DAWN_ASAN_ENABLED()`",
+      "range": {
+        "startLine": 54,
+        "startChar": 8,
+        "endLine": 54,
+        "endChar": 28
+      },
+      "revId": "31f0e652996e53967f1bd399a3a3dbb33db37aa7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "baa4cb46_e185d291",
+        "filename": "src/utils/gtest.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-07T03:17:54Z",
+      "side": 1,
+      "message": "Use DAWN_ENABLE_ASSERTS",
+      "range": {
+        "startLine": 64,
+        "startChar": 7,
+        "endLine": 64,
+        "endChar": 13
+      },
+      "revId": "31f0e652996e53967f1bd399a3a3dbb33db37aa7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e82188d_71aced47",
+        "filename": "src/utils/typed_integer_tests.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-07T03:17:54Z",
+      "side": 1,
+      "message": "Can we test that it DOES crash when UBSan is enabled? Like this, or make a new\n`DAWN_EXPECT_DEBUG_OR_MSAN_DEATH_IF_SUPPORTED`, or\n`DAWN_EXPECT_DEATH_IF_SUPPORTED_IFF(defined(DAWN_ENABLE_ASSERTS) || DAWN_UBSAN_ENABLED(), condition, matcher)`:\n\n```suggestion\n    value++;                    // Doesn\u0027t overflow.\n#if defined(DAWN_ENABLE_ASSERTS) || DAWN_UBSAN_ENABLED()\n    DAWN_EXPECT_DEATH_IF_SUPPORTED(value++, \"\");  // Overflows.\n#else\n    value++;  // Uncaught overflow.\n#endif\n```",
+      "range": {
+        "startLine": 411,
+        "startChar": 0,
+        "endLine": 413,
+        "endChar": 69
+      },
+      "revId": "31f0e652996e53967f1bd399a3a3dbb33db37aa7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
