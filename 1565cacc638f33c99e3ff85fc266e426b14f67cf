@@ -125,6 +125,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "00fac883_2acee9f9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001591
+      },
+      "writtenOn": "2026-07-07T17:20:05Z",
+      "side": 1,
+      "message": "Kai pretty much covered it. The Mate60 and Mate80 would both report an architecture of \"Maleoon\" in this case, since the mask indicates that only the top 8 bits of the ID are matched.\n\nIn terms of architecture, we really want to try and break things up by GPU generations when possible. For example, all of the NVIDIA 40xx series GPUs report a different architecture than the 50xx series cards. I was unable to find any data about different architectural generations of Maleoon GPUs, which is why they currently all report as the same. If you have any information about logical dividing points for architectures and the corresponding ID patterns we should see with them, I\u0027d love to hear about it!",
+      "parentUuid": "edbec425_c1fb35ee",
+      "revId": "1565cacc638f33c99e3ff85fc266e426b14f67cf",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d7bb6bc8_5bfbb975",
         "filename": "src/dawn/native/vulkan/RenderPipelineVk.cpp",
         "patchSetId": 2
