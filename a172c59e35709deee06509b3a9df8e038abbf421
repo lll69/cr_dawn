@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6a0be84_163a6f8e",
+        "filename": "src/dawn/native/BindGroupTracker.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-07T07:51:12Z",
+      "side": 1,
+      "message": "nit: unrelated change, but also should use Span?",
+      "revId": "a172c59e35709deee06509b3a9df8e038abbf421",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "161a6bb2_38941912",
+        "filename": "src/dawn/native/null/DeviceNull.cpp",
+        "patchSetId": 15
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-07T07:51:12Z",
+      "side": 1,
+      "message": "nit: it would be worth adding todos for the spanification of CopyFromStaging, and using Span::CopyFrom here as it is less error-prone than std::ranges::copy.",
+      "revId": "a172c59e35709deee06509b3a9df8e038abbf421",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d529e01_7e449d95",
+        "filename": "src/dawn/native/null/DeviceNull.cpp",
+        "patchSetId": 15
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-07T07:51:12Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "a172c59e35709deee06509b3a9df8e038abbf421",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
