@@ -275,6 +275,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef81bc4b_a39742ff",
+        "filename": "src/dawn/native/ImmediatesLayout.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1001591
+      },
+      "writtenOn": "2026-07-07T20:05:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ce4a40e5_c205c5c4",
+      "range": {
+        "startLine": 90,
+        "startChar": 14,
+        "endLine": 90,
+        "endChar": 20
+      },
+      "revId": "566beff622ef917ad3aea7df0de29c1ea7edc8ae",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ebe6a885_3a8a1c5f",
@@ -548,6 +572,30 @@
       "side": 1,
       "message": "+1 to be careful about verbosity and complexity for readers. When making codebase wide changes it\u0027s easy to look at them as fine enough in terms of readability, but when taking the perspective of understanding what the code does, it can case concept overload.",
       "parentUuid": "94fbe757_24ce1651",
+      "range": {
+        "startLine": 72,
+        "startChar": 11,
+        "endLine": 72,
+        "endChar": 22
+      },
+      "revId": "566beff622ef917ad3aea7df0de29c1ea7edc8ae",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f4fc64e_75b3b379",
+        "filename": "src/utils/numeric.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1001591
+      },
+      "writtenOn": "2026-07-07T20:05:46Z",
+      "side": 1,
+      "message": "Changed to `sign_cast` for the `checked` variant and `sign_dcast` for the `dchecked` variant. Thoughts?",
+      "parentUuid": "a2e0dcb1_ddf583e8",
       "range": {
         "startLine": 72,
         "startChar": 11,
