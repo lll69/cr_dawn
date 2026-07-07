@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d207743_d33e7652",
+        "filename": "src/dawn/native/DeviceGuard.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1002831
+      },
+      "writtenOn": "2026-07-07T22:26:58Z",
+      "side": 1,
+      "message": "nit. Are these needed? Doesn\u0027t the `mRecursionStackDepth \u003d\u003d 0` check already handle this?",
+      "range": {
+        "startLine": 45,
+        "startChar": 4,
+        "endLine": 46,
+        "endChar": 92
+      },
+      "revId": "ad3814f4411573853346a50153b1993553ef094c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a38e69e_4552e5f7",
+        "filename": "src/dawn/native/DeviceGuard.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1002831
+      },
+      "writtenOn": "2026-07-07T22:26:58Z",
+      "side": 1,
+      "message": "nit. Maybe we could make this a constant and call it something meaningful?",
+      "range": {
+        "startLine": 66,
+        "startChar": 33,
+        "endLine": 66,
+        "endChar": 36
+      },
+      "revId": "ad3814f4411573853346a50153b1993553ef094c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
