@@ -107,6 +107,23 @@
       },
       "revId": "e9d330f344dfd95b726de44a2798139a0b6a67b2",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1dcf322b_5248e479",
+        "filename": "src/dawn/native/Texture.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1354,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-07T14:47:06Z",
+      "side": 1,
+      "message": "[1]",
+      "revId": "e9d330f344dfd95b726de44a2798139a0b6a67b2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
