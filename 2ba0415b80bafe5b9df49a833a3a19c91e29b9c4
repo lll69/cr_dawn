@@ -529,6 +529,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2af38f85_e7c04ca3",
+        "filename": "src/tint/lang/core/ir/transform/substitute_overrides.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2026-07-07T19:23:15Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "a9f20ec9_725a145e",
+      "range": {
+        "startLine": 329,
+        "startChar": 0,
+        "endLine": 332,
+        "endChar": 45
+      },
+      "revId": "2ba0415b80bafe5b9df49a833a3a19c91e29b9c4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9e3f5f86_a69394db",
