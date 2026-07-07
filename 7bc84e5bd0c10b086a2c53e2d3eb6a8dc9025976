@@ -16,6 +16,29 @@
       "message": "PTAL, thanks!",
       "revId": "7bc84e5bd0c10b086a2c53e2d3eb6a8dc9025976",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2d91fd6_db5e0599",
+        "filename": "src/dawn/tests/white_box/SharedBufferMemoryTests_win.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1002831
+      },
+      "writtenOn": "2026-07-07T18:23:11Z",
+      "side": 1,
+      "message": "These tests are essentially identical aside from the usage, maybe we could write a helper to deduplicate the test? I think it\u0027s also fine if you wanted to do them in a for-loop as long as we also have a SCOPED_TRACE call detailing the usage.\n\nYou could potentially generalize for the test below if we take two usages (I think?), one for the backing memory, and one for the buffer.",
+      "range": {
+        "startLine": 340,
+        "startChar": 0,
+        "endLine": 364,
+        "endChar": 0
+      },
+      "revId": "7bc84e5bd0c10b086a2c53e2d3eb6a8dc9025976",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
