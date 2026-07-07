@@ -35,6 +35,29 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "66818439_0c3f2af0",
+        "filename": "src/utils/heap_array.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1002831
+      },
+      "writtenOn": "2026-07-07T18:14:21Z",
+      "side": 1,
+      "message": "nit. an (same below)",
+      "range": {
+        "startLine": 101,
+        "startChar": 18,
+        "endLine": 101,
+        "endChar": 19
+      },
+      "revId": "0ed9af49e33498d16d5a69bdaac7d46e08e38fe4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "bf8aa0a4_58b58771",
