@@ -24,6 +24,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0302f59_f8b7bc30",
+        "filename": "src/tint/lang/core/ir/analysis/subgroup_matrix_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1002266
+      },
+      "writtenOn": "2026-07-07T16:52:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e5a54c3f_8a488a63",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 0
+      },
+      "revId": "2ba0415b80bafe5b9df49a833a3a19c91e29b9c4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d068a921_e4436080",
@@ -37,6 +61,30 @@
       "writtenOn": "2026-07-07T15:46:58Z",
       "side": 1,
       "message": "Please fix this WARNING reported by ClangTidy: check: misc-override-with-different-visibility\n\nvisibility of function \u0027SetUp\u0027 i...\n\ncheck: misc-override-with-different-visibility\n\nvisibility of function \u0027SetUp\u0027 is changed from protected in class \u0027Test\u0027 to public (https://clang.llvm.org/extra/clang-tidy/checks/misc/override-with-different-visibility.html)\n\n(Note: You can add `Skip-Clang-Tidy-Checks: misc-override-with-different-visibility` footer to the CL description to skip the check)\n\n(Lint observed on `android-clang-tidy-rel`, but not on `linux-clang-tidy-rel`)",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 0
+      },
+      "revId": "2ba0415b80bafe5b9df49a833a3a19c91e29b9c4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "445e5b97_ebdeef93",
+        "filename": "src/tint/lang/core/ir/const_param_validator_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1002266
+      },
+      "writtenOn": "2026-07-07T16:52:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d068a921_e4436080",
       "range": {
         "startLine": 54,
         "startChar": 0,
@@ -64,6 +112,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "825f82a9_1520e943",
+        "filename": "src/tint/lang/core/ir/module.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1002266
+      },
+      "writtenOn": "2026-07-07T16:52:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "957b0230_8f2258cf",
+      "revId": "2ba0415b80bafe5b9df49a833a3a19c91e29b9c4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3c0ae43d_7e2a1efa",
@@ -81,6 +147,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4bddfa87_eff756b2",
+        "filename": "src/tint/lang/core/ir/module.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1002266
+      },
+      "writtenOn": "2026-07-07T16:52:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3c0ae43d_7e2a1efa",
+      "revId": "2ba0415b80bafe5b9df49a833a3a19c91e29b9c4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "42e33cac_d70246ea",
@@ -94,6 +178,30 @@
       "writtenOn": "2026-07-07T15:46:58Z",
       "side": 1,
       "message": "Please fix this WARNING reported by ClangTidy: check: misc-override-with-different-visibility\n\nvisibility of function \u0027SetUp\u0027 i...\n\ncheck: misc-override-with-different-visibility\n\nvisibility of function \u0027SetUp\u0027 is changed from protected in class \u0027Test\u0027 to public (https://clang.llvm.org/extra/clang-tidy/checks/misc/override-with-different-visibility.html)\n\n(Note: You can add `Skip-Clang-Tidy-Checks: misc-override-with-different-visibility` footer to the CL description to skip the check)\n\n(Lint observed on `linux-clang-tidy-rel`, but not on `android-clang-tidy-rel`)",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 0
+      },
+      "revId": "2ba0415b80bafe5b9df49a833a3a19c91e29b9c4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "371545b9_e4a13a37",
+        "filename": "src/tint/lang/core/ir/transform/builtin_polyfill_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1002266
+      },
+      "writtenOn": "2026-07-07T16:52:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "42e33cac_d70246ea",
       "range": {
         "startLine": 43,
         "startChar": 0,
@@ -127,6 +235,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a838974f_27c5e412",
+        "filename": "src/tint/lang/core/ir/transform/builtin_polyfill_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3145,
+      "author": {
+        "id": 1002266
+      },
+      "writtenOn": "2026-07-07T16:52:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "29a9159b_fc4cae8d",
+      "range": {
+        "startLine": 3144,
+        "startChar": 0,
+        "endLine": 3145,
+        "endChar": 0
+      },
+      "revId": "2ba0415b80bafe5b9df49a833a3a19c91e29b9c4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "101b120a_b4f08b53",
@@ -140,6 +272,30 @@
       "writtenOn": "2026-07-07T15:46:58Z",
       "side": 1,
       "message": "Please fix this WARNING reported by ClangTidy: check: misc-override-with-different-visibility\n\nvisibility of function \u0027SetUp\u0027 i...\n\ncheck: misc-override-with-different-visibility\n\nvisibility of function \u0027SetUp\u0027 is changed from protected in class \u0027Test\u0027 to public (https://clang.llvm.org/extra/clang-tidy/checks/misc/override-with-different-visibility.html)\n\n(Note: You can add `Skip-Clang-Tidy-Checks: misc-override-with-different-visibility` footer to the CL description to skip the check)\n\n(Lint observed on `linux-clang-tidy-rel`, but not on `android-clang-tidy-rel`)",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 0
+      },
+      "revId": "2ba0415b80bafe5b9df49a833a3a19c91e29b9c4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "973ec5e1_6763e5d6",
+        "filename": "src/tint/lang/core/ir/transform/builtin_scalarize_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1002266
+      },
+      "writtenOn": "2026-07-07T16:52:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "101b120a_b4f08b53",
       "range": {
         "startLine": 44,
         "startChar": 0,
@@ -173,6 +329,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3aba0f7_49b97858",
+        "filename": "src/tint/lang/core/ir/transform/conversion_polyfill_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1002266
+      },
+      "writtenOn": "2026-07-07T16:52:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e8bf55ee_f6223100",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 0
+      },
+      "revId": "2ba0415b80bafe5b9df49a833a3a19c91e29b9c4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "07f1b742_0d9d6a41",
@@ -186,6 +366,30 @@
       "writtenOn": "2026-07-07T15:46:58Z",
       "side": 1,
       "message": "Please fix this WARNING reported by ClangTidy: check: misc-override-with-different-visibility\n\nvisibility of function \u0027SetUp\u0027 i...\n\ncheck: misc-override-with-different-visibility\n\nvisibility of function \u0027SetUp\u0027 is changed from protected in class \u0027Test\u0027 to public (https://clang.llvm.org/extra/clang-tidy/checks/misc/override-with-different-visibility.html)\n\n(Note: You can add `Skip-Clang-Tidy-Checks: misc-override-with-different-visibility` footer to the CL description to skip the check)\n\n(Lint observed on `android-clang-tidy-rel`, but not on `linux-clang-tidy-rel`)",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 0
+      },
+      "revId": "2ba0415b80bafe5b9df49a833a3a19c91e29b9c4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "831e7fe2_ad1b1d5e",
+        "filename": "src/tint/lang/core/ir/transform/dead_code_elimination_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1002266
+      },
+      "writtenOn": "2026-07-07T16:52:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "07f1b742_0d9d6a41",
       "range": {
         "startLine": 41,
         "startChar": 0,
@@ -219,6 +423,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "52e7858d_de3c3deb",
+        "filename": "src/tint/lang/core/ir/transform/std140_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1002266
+      },
+      "writtenOn": "2026-07-07T16:52:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c9f05736_79ceb346",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 0
+      },
+      "revId": "2ba0415b80bafe5b9df49a833a3a19c91e29b9c4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "371a373d_33caddcf",
@@ -236,6 +464,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a590255_3d78bcc7",
+        "filename": "src/tint/lang/core/ir/transform/substitute_overrides.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1002266
+      },
+      "writtenOn": "2026-07-07T16:52:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "371a373d_33caddcf",
+      "revId": "2ba0415b80bafe5b9df49a833a3a19c91e29b9c4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e08179e9_da181f41",
@@ -249,6 +495,30 @@
       "writtenOn": "2026-07-07T15:46:58Z",
       "side": 1,
       "message": "I wonder if something like `minimumScalarByteSize()` on ir::Module would be useful?",
+      "range": {
+        "startLine": 329,
+        "startChar": 0,
+        "endLine": 332,
+        "endChar": 45
+      },
+      "revId": "2ba0415b80bafe5b9df49a833a3a19c91e29b9c4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9f20ec9_725a145e",
+        "filename": "src/tint/lang/core/ir/transform/substitute_overrides.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1002266
+      },
+      "writtenOn": "2026-07-07T16:52:44Z",
+      "side": 1,
+      "message": "Maybe? This is only appears here and structural validator right now though.",
+      "parentUuid": "e08179e9_da181f41",
       "range": {
         "startLine": 329,
         "startChar": 0,
@@ -282,6 +552,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d700799f_1743507c",
+        "filename": "src/tint/lang/core/ir/transform/vectorize_scalar_matrix_constructors_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1002266
+      },
+      "writtenOn": "2026-07-07T16:52:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9e3f5f86_a69394db",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 0
+      },
+      "revId": "2ba0415b80bafe5b9df49a833a3a19c91e29b9c4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "df2701cb_e0a0e9b6",
@@ -295,6 +589,30 @@
       "writtenOn": "2026-07-07T15:46:58Z",
       "side": 1,
       "message": "Please fix this WARNING reported by ClangTidy: check: misc-override-with-different-visibility\n\nvisibility of function \u0027SetUp\u0027 i...\n\ncheck: misc-override-with-different-visibility\n\nvisibility of function \u0027SetUp\u0027 is changed from protected in class \u0027Test\u0027 to public (https://clang.llvm.org/extra/clang-tidy/checks/misc/override-with-different-visibility.html)\n\n(Note: You can add `Skip-Clang-Tidy-Checks: misc-override-with-different-visibility` footer to the CL description to skip the check)\n\n(Lint observed on `linux-clang-tidy-rel`, but not on `android-clang-tidy-rel`)",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 0
+      },
+      "revId": "2ba0415b80bafe5b9df49a833a3a19c91e29b9c4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6461e1f9_f263ab90",
+        "filename": "src/tint/lang/core/ir/transform/vertex_pulling_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1002266
+      },
+      "writtenOn": "2026-07-07T16:52:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df2701cb_e0a0e9b6",
       "range": {
         "startLine": 43,
         "startChar": 0,
@@ -328,6 +646,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ea1595f_5be45dcf",
+        "filename": "src/tint/lang/core/ir/transform/zero_init_workgroup_memory_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1002266
+      },
+      "writtenOn": "2026-07-07T16:52:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f1d0020_fc265095",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 0
+      },
+      "revId": "2ba0415b80bafe5b9df49a833a3a19c91e29b9c4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b39b2306_62a19adc",
@@ -341,6 +683,30 @@
       "writtenOn": "2026-07-07T15:46:58Z",
       "side": 1,
       "message": "Please fix this WARNING reported by ClangTidy: check: misc-override-with-different-visibility\n\nvisibility of function \u0027SetUp\u0027 i...\n\ncheck: misc-override-with-different-visibility\n\nvisibility of function \u0027SetUp\u0027 is changed from protected in class \u0027Test\u0027 to public (https://clang.llvm.org/extra/clang-tidy/checks/misc/override-with-different-visibility.html)\n\n(Note: You can add `Skip-Clang-Tidy-Checks: misc-override-with-different-visibility` footer to the CL description to skip the check)\n\n(Lint observed on `linux-clang-tidy-rel`, but not on `android-clang-tidy-rel`)",
+      "range": {
+        "startLine": 1474,
+        "startChar": 0,
+        "endLine": 1475,
+        "endChar": 0
+      },
+      "revId": "2ba0415b80bafe5b9df49a833a3a19c91e29b9c4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8278f02c_e05f680f",
+        "filename": "src/tint/lang/core/ir/validator_access_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1475,
+      "author": {
+        "id": 1002266
+      },
+      "writtenOn": "2026-07-07T16:52:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b39b2306_62a19adc",
       "range": {
         "startLine": 1474,
         "startChar": 0,
@@ -374,6 +740,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "68c35ea6_8bfa9c92",
+        "filename": "src/tint/lang/core/ir/validator_builtin_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1487,
+      "author": {
+        "id": 1002266
+      },
+      "writtenOn": "2026-07-07T16:52:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "922027f2_58cba842",
+      "range": {
+        "startLine": 1486,
+        "startChar": 0,
+        "endLine": 1487,
+        "endChar": 0
+      },
+      "revId": "2ba0415b80bafe5b9df49a833a3a19c91e29b9c4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9691b298_f927ac19",
@@ -387,6 +777,30 @@
       "writtenOn": "2026-07-07T15:46:58Z",
       "side": 1,
       "message": "Please fix this WARNING reported by ClangTidy: check: misc-override-with-different-visibility\n\nvisibility of function \u0027SetUp\u0027 i...\n\ncheck: misc-override-with-different-visibility\n\nvisibility of function \u0027SetUp\u0027 is changed from protected in class \u0027Test\u0027 to public (https://clang.llvm.org/extra/clang-tidy/checks/misc/override-with-different-visibility.html)\n\n(Note: You can add `Skip-Clang-Tidy-Checks: misc-override-with-different-visibility` footer to the CL description to skip the check)\n\n(Lint observed on `linux-clang-tidy-rel`, but not on `android-clang-tidy-rel`)",
+      "range": {
+        "startLine": 99,
+        "startChar": 0,
+        "endLine": 100,
+        "endChar": 0
+      },
+      "revId": "2ba0415b80bafe5b9df49a833a3a19c91e29b9c4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d26d6ecf_0a52a125",
+        "filename": "src/tint/lang/core/ir/validator_test.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1002266
+      },
+      "writtenOn": "2026-07-07T16:52:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9691b298_f927ac19",
       "range": {
         "startLine": 99,
         "startChar": 0,
@@ -420,6 +834,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c70d7fd_7424cbe3",
+        "filename": "src/tint/lang/core/ir/validator_type_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 784,
+      "author": {
+        "id": 1002266
+      },
+      "writtenOn": "2026-07-07T16:52:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "87428823_2679f726",
+      "range": {
+        "startLine": 783,
+        "startChar": 0,
+        "endLine": 784,
+        "endChar": 0
+      },
+      "revId": "2ba0415b80bafe5b9df49a833a3a19c91e29b9c4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0fccd860_ac0f032d",
@@ -433,6 +871,30 @@
       "writtenOn": "2026-07-07T15:46:58Z",
       "side": 1,
       "message": "Please fix this WARNING reported by ClangTidy: check: misc-override-with-different-visibility\n\nvisibility of function \u0027SetUp\u0027 i...\n\ncheck: misc-override-with-different-visibility\n\nvisibility of function \u0027SetUp\u0027 is changed from protected in class \u0027Test\u0027 to public (https://clang.llvm.org/extra/clang-tidy/checks/misc/override-with-different-visibility.html)\n\n(Note: You can add `Skip-Clang-Tidy-Checks: misc-override-with-different-visibility` footer to the CL description to skip the check)\n\n(Lint observed on `android-clang-tidy-rel`, but not on `linux-clang-tidy-rel`)",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 0
+      },
+      "revId": "2ba0415b80bafe5b9df49a833a3a19c91e29b9c4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4c89fe1_4beae74d",
+        "filename": "src/tint/lang/glsl/writer/helper_test.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1002266
+      },
+      "writtenOn": "2026-07-07T16:52:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0fccd860_ac0f032d",
       "range": {
         "startLine": 56,
         "startChar": 0,
@@ -466,6 +928,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7d5b2b6_b07b577c",
+        "filename": "src/tint/lang/glsl/writer/raise/binary_polyfill_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1002266
+      },
+      "writtenOn": "2026-07-07T16:52:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "857d1350_d098f48e",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 0
+      },
+      "revId": "2ba0415b80bafe5b9df49a833a3a19c91e29b9c4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dd909b79_59d063e6",
@@ -479,6 +965,30 @@
       "writtenOn": "2026-07-07T15:46:58Z",
       "side": 1,
       "message": "Please fix this WARNING reported by ClangTidy: check: misc-override-with-different-visibility\n\nvisibility of function \u0027SetUp\u0027 i...\n\ncheck: misc-override-with-different-visibility\n\nvisibility of function \u0027SetUp\u0027 is changed from protected in class \u0027Test\u0027 to public (https://clang.llvm.org/extra/clang-tidy/checks/misc/override-with-different-visibility.html)\n\n(Note: You can add `Skip-Clang-Tidy-Checks: misc-override-with-different-visibility` footer to the CL description to skip the check)\n\n(Lint observed on `android-clang-tidy-rel`, but not on `linux-clang-tidy-rel`)",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 0
+      },
+      "revId": "2ba0415b80bafe5b9df49a833a3a19c91e29b9c4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b024f8a8_95d3ceef",
+        "filename": "src/tint/lang/glsl/writer/raise/builtin_polyfill_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1002266
+      },
+      "writtenOn": "2026-07-07T16:52:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dd909b79_59d063e6",
       "range": {
         "startLine": 50,
         "startChar": 0,
@@ -512,6 +1022,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3f38dbf_01105639",
+        "filename": "src/tint/lang/hlsl/writer/helper_test.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1002266
+      },
+      "writtenOn": "2026-07-07T16:52:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "99cd1da0_81f23ccf",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 0
+      },
+      "revId": "2ba0415b80bafe5b9df49a833a3a19c91e29b9c4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7969080b_fea8eb0b",
@@ -525,6 +1059,30 @@
       "writtenOn": "2026-07-07T15:46:58Z",
       "side": 1,
       "message": "Please fix this WARNING reported by ClangTidy: check: misc-override-with-different-visibility\n\nvisibility of function \u0027SetUp\u0027 i...\n\ncheck: misc-override-with-different-visibility\n\nvisibility of function \u0027SetUp\u0027 is changed from protected in class \u0027Test\u0027 to public (https://clang.llvm.org/extra/clang-tidy/checks/misc/override-with-different-visibility.html)\n\n(Note: You can add `Skip-Clang-Tidy-Checks: misc-override-with-different-visibility` footer to the CL description to skip the check)\n\n(Lint observed on `android-clang-tidy-rel`, but not on `linux-clang-tidy-rel`)",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 0
+      },
+      "revId": "2ba0415b80bafe5b9df49a833a3a19c91e29b9c4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5478987_24ee6ae0",
+        "filename": "src/tint/lang/hlsl/writer/raise/binary_polyfill_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1002266
+      },
+      "writtenOn": "2026-07-07T16:52:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7969080b_fea8eb0b",
       "range": {
         "startLine": 42,
         "startChar": 0,
@@ -558,6 +1116,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e16eeef9_4ea95f30",
+        "filename": "src/tint/lang/hlsl/writer/raise/builtin_polyfill_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1002266
+      },
+      "writtenOn": "2026-07-07T16:52:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "90306894_7f985dbd",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 0
+      },
+      "revId": "2ba0415b80bafe5b9df49a833a3a19c91e29b9c4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c920735b_ca56fe09",
@@ -571,6 +1153,30 @@
       "writtenOn": "2026-07-07T15:46:58Z",
       "side": 1,
       "message": "Please fix this WARNING reported by ClangTidy: check: misc-override-with-different-visibility\n\nvisibility of function \u0027SetUp\u0027 i...\n\ncheck: misc-override-with-different-visibility\n\nvisibility of function \u0027SetUp\u0027 is changed from protected in class \u0027Test\u0027 to public (https://clang.llvm.org/extra/clang-tidy/checks/misc/override-with-different-visibility.html)\n\n(Note: You can add `Skip-Clang-Tidy-Checks: misc-override-with-different-visibility` footer to the CL description to skip the check)\n\n(Lint observed on `android-clang-tidy-rel`, but not on `linux-clang-tidy-rel`)",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 0
+      },
+      "revId": "2ba0415b80bafe5b9df49a833a3a19c91e29b9c4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7bfaabe0_cf97540e",
+        "filename": "src/tint/lang/hlsl/writer/raise/decompose_storage_access_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1002266
+      },
+      "writtenOn": "2026-07-07T16:52:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c920735b_ca56fe09",
       "range": {
         "startLine": 48,
         "startChar": 0,
@@ -604,6 +1210,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e98502b1_7524307b",
+        "filename": "src/tint/lang/msl/writer/helper_test.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1002266
+      },
+      "writtenOn": "2026-07-07T16:52:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d3993a17_b948a280",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 0
+      },
+      "revId": "2ba0415b80bafe5b9df49a833a3a19c91e29b9c4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fc593cc2_e7e31a87",
@@ -617,6 +1247,30 @@
       "writtenOn": "2026-07-07T15:46:58Z",
       "side": 1,
       "message": "Please fix this WARNING reported by ClangTidy: check: misc-override-with-different-visibility\n\nvisibility of function \u0027SetUp\u0027 i...\n\ncheck: misc-override-with-different-visibility\n\nvisibility of function \u0027SetUp\u0027 is changed from protected in class \u0027Test\u0027 to public (https://clang.llvm.org/extra/clang-tidy/checks/misc/override-with-different-visibility.html)\n\n(Note: You can add `Skip-Clang-Tidy-Checks: misc-override-with-different-visibility` footer to the CL description to skip the check)\n\n(Lint observed on `android-clang-tidy-rel`, but not on `linux-clang-tidy-rel`)",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 0
+      },
+      "revId": "2ba0415b80bafe5b9df49a833a3a19c91e29b9c4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b3b10a4_191ae930",
+        "filename": "src/tint/lang/msl/writer/raise/binary_polyfill_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1002266
+      },
+      "writtenOn": "2026-07-07T16:52:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fc593cc2_e7e31a87",
       "range": {
         "startLine": 44,
         "startChar": 0,
@@ -650,6 +1304,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e7d752e_ae941c19",
+        "filename": "src/tint/lang/msl/writer/raise/builtin_polyfill_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1002266
+      },
+      "writtenOn": "2026-07-07T16:52:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9269c52e_b9651341",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 0
+      },
+      "revId": "2ba0415b80bafe5b9df49a833a3a19c91e29b9c4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "50267bd9_b85dd3ab",
@@ -663,6 +1341,30 @@
       "writtenOn": "2026-07-07T15:46:58Z",
       "side": 1,
       "message": "Please fix this WARNING reported by ClangTidy: check: misc-override-with-different-visibility\n\nvisibility of function \u0027SetUp\u0027 i...\n\ncheck: misc-override-with-different-visibility\n\nvisibility of function \u0027SetUp\u0027 is changed from protected in class \u0027Test\u0027 to public (https://clang.llvm.org/extra/clang-tidy/checks/misc/override-with-different-visibility.html)\n\n(Note: You can add `Skip-Clang-Tidy-Checks: misc-override-with-different-visibility` footer to the CL description to skip the check)\n\n(Lint observed on `linux-clang-tidy-rel`, but not on `android-clang-tidy-rel`)",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 0
+      },
+      "revId": "2ba0415b80bafe5b9df49a833a3a19c91e29b9c4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6851e986_7ea5f5d6",
+        "filename": "src/tint/lang/msl/writer/raise/convert_print_to_log_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1002266
+      },
+      "writtenOn": "2026-07-07T16:52:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "50267bd9_b85dd3ab",
       "range": {
         "startLine": 42,
         "startChar": 0,
@@ -696,6 +1398,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d77fba86_ef5086dc",
+        "filename": "src/tint/lang/msl/writer/raise/fix_type_layout_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1002266
+      },
+      "writtenOn": "2026-07-07T16:52:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6dbfd755_f421d0ee",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 0
+      },
+      "revId": "2ba0415b80bafe5b9df49a833a3a19c91e29b9c4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "36a0b26d_dce7e1e1",
@@ -709,6 +1435,30 @@
       "writtenOn": "2026-07-07T15:46:58Z",
       "side": 1,
       "message": "Please fix this WARNING reported by ClangTidy: check: misc-override-with-different-visibility\n\nvisibility of function \u0027SetUp\u0027 i...\n\ncheck: misc-override-with-different-visibility\n\nvisibility of function \u0027SetUp\u0027 is changed from protected in class \u0027Test\u0027 to public (https://clang.llvm.org/extra/clang-tidy/checks/misc/override-with-different-visibility.html)\n\n(Note: You can add `Skip-Clang-Tidy-Checks: misc-override-with-different-visibility` footer to the CL description to skip the check)\n\n(Lint observed on `android-clang-tidy-rel`, but not on `linux-clang-tidy-rel`)",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 0
+      },
+      "revId": "2ba0415b80bafe5b9df49a833a3a19c91e29b9c4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3c180c9_70cf017c",
+        "filename": "src/tint/lang/msl/writer/raise/module_constant_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1002266
+      },
+      "writtenOn": "2026-07-07T16:52:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "36a0b26d_dce7e1e1",
       "range": {
         "startLine": 44,
         "startChar": 0,
@@ -742,6 +1492,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d842d36_ec7d7ad3",
+        "filename": "src/tint/lang/msl/writer/raise/simd_ballot_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1002266
+      },
+      "writtenOn": "2026-07-07T16:52:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b179116_7ba7b925",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 0
+      },
+      "revId": "2ba0415b80bafe5b9df49a833a3a19c91e29b9c4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "32fa7d80_eb350ad7",
@@ -755,6 +1529,30 @@
       "writtenOn": "2026-07-07T15:46:58Z",
       "side": 1,
       "message": "Please fix this WARNING reported by ClangTidy: check: misc-override-with-different-visibility\n\nvisibility of function \u0027SetUp\u0027 i...\n\ncheck: misc-override-with-different-visibility\n\nvisibility of function \u0027SetUp\u0027 is changed from protected in class \u0027Test\u0027 to public (https://clang.llvm.org/extra/clang-tidy/checks/misc/override-with-different-visibility.html)\n\n(Note: You can add `Skip-Clang-Tidy-Checks: misc-override-with-different-visibility` footer to the CL description to skip the check)\n\n(Lint observed on `linux-clang-tidy-rel`, but not on `android-clang-tidy-rel`)",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 0
+      },
+      "revId": "2ba0415b80bafe5b9df49a833a3a19c91e29b9c4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1cadc72f_c335c78a",
+        "filename": "src/tint/lang/msl/writer/raise/validate_subgroup_matrix_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1002266
+      },
+      "writtenOn": "2026-07-07T16:52:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "32fa7d80_eb350ad7",
       "range": {
         "startLine": 42,
         "startChar": 0,
@@ -788,6 +1586,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "de2698c3_e85a8e53",
+        "filename": "src/tint/lang/spirv/writer/common/helper_test.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1002266
+      },
+      "writtenOn": "2026-07-07T16:52:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e357b01_e0812371",
+      "range": {
+        "startLine": 95,
+        "startChar": 0,
+        "endLine": 96,
+        "endChar": 0
+      },
+      "revId": "2ba0415b80bafe5b9df49a833a3a19c91e29b9c4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ff12ab93_32ff0f5c",
@@ -811,6 +1633,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "409ce36c_3d9084a2",
+        "filename": "src/tint/lang/spirv/writer/raise/handle_matrix_arithmetic_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1002266
+      },
+      "writtenOn": "2026-07-07T16:52:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff12ab93_32ff0f5c",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 0
+      },
+      "revId": "2ba0415b80bafe5b9df49a833a3a19c91e29b9c4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bd177f18_fea9a60a",
@@ -824,6 +1670,30 @@
       "writtenOn": "2026-07-07T15:46:58Z",
       "side": 1,
       "message": "Please fix this WARNING reported by ClangTidy: check: misc-override-with-different-visibility\n\nvisibility of function \u0027SetUp\u0027 i...\n\ncheck: misc-override-with-different-visibility\n\nvisibility of function \u0027SetUp\u0027 is changed from protected in class \u0027Test\u0027 to public (https://clang.llvm.org/extra/clang-tidy/checks/misc/override-with-different-visibility.html)\n\n(Note: You can add `Skip-Clang-Tidy-Checks: misc-override-with-different-visibility` footer to the CL description to skip the check)\n\n(Lint observed on `linux-clang-tidy-rel`, but not on `android-clang-tidy-rel`)",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 0
+      },
+      "revId": "2ba0415b80bafe5b9df49a833a3a19c91e29b9c4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25c09191_becf0aa9",
+        "filename": "src/tint/lang/spirv/writer/raise/unary_polyfill_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1002266
+      },
+      "writtenOn": "2026-07-07T16:52:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd177f18_fea9a60a",
       "range": {
         "startLine": 39,
         "startChar": 0,
