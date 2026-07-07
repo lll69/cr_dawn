@@ -2213,6 +2213,9 @@ class MultiGeneratorFromDawnJSON(Generator):
                 FileRender('art/WebViewDawnProcInitializer.cpp', 'cpp/WebViewDawnProcInitializer.cpp',
                            [RENDER_PARAMS_BASE, params_kotlin]))
             renders.append(
+                FileRender('art/webgpu_android.h', 'cpp/webgpu_android.h',
+                           [RENDER_PARAMS_BASE, params_kotlin]))
+            renders.append(
                 FileRender('art/JNIClasses.h', 'cpp/JNIClasses.h',
                            [RENDER_PARAMS_BASE, params_kotlin]))
             renders.append(
