@@ -297,6 +297,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5f31ce10_72cd1147",
+        "filename": "src/dawn/native/Texture.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1345,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2026-07-07T17:34:01Z",
+      "side": 1,
+      "message": "I will follow up with this change. Right now, the assumption is that end-access is the same as destroyed. The next change will make it so that we can hide/unhide with end-access and begin-access.",
+      "parentUuid": "41d468e3_a76ff552",
+      "range": {
+        "startLine": 1344,
+        "startChar": 0,
+        "endLine": 1345,
+        "endChar": 31
+      },
+      "revId": "e9d330f344dfd95b726de44a2798139a0b6a67b2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1dcf322b_5248e479",
         "filename": "src/dawn/native/Texture.cpp",
         "patchSetId": 1
