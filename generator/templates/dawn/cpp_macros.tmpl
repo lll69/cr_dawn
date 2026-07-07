@@ -28,19 +28,19 @@
 {% macro wgpu_string_members(CppType) %}
     inline constexpr {{CppType}}() noexcept = default;
 
-    // NOLINTNEXTLINE(runtime/explicit) allow implicit construction
+    // NOLINTNEXTLINE(google-explicit-constructor)
     inline constexpr {{CppType}}(const std::string_view& sv) noexcept {
         this->data = sv.data();
         this->length = sv.length();
     }
 
-    // NOLINTNEXTLINE(runtime/explicit) allow implicit construction
+    // NOLINTNEXTLINE(google-explicit-constructor)
     inline constexpr {{CppType}}(const char* s) {
         this->data = s;
         this->length = WGPU_STRLEN;  // use strlen
     }
 
-    // NOLINTNEXTLINE(runtime/explicit) allow implicit construction
+    // NOLINTNEXTLINE(google-explicit-constructor)
     inline constexpr {{CppType}}(WGPUStringView s) {
         this->data = s.data;
         this->length = s.length;
@@ -51,13 +51,13 @@
         this->length = length;
     }
 
-    // NOLINTNEXTLINE(runtime/explicit) allow implicit construction
+    // NOLINTNEXTLINE(google-explicit-constructor)
     inline constexpr {{CppType}}(std::nullptr_t) {
         this->data = nullptr;
         this->length = WGPU_STRLEN;
     }
 
-    // NOLINTNEXTLINE(runtime/explicit) allow implicit construction
+    // NOLINTNEXTLINE(google-explicit-constructor)
     inline constexpr {{CppType}}(std::nullopt_t) {
         this->data = nullptr;
         this->length = WGPU_STRLEN;
@@ -67,7 +67,7 @@
         return this->data == nullptr && this->length == wgpu::kStrlen;
     }
 
-    // NOLINTNEXTLINE(runtime/explicit) allow implicit conversion
+    // NOLINTNEXTLINE(google-explicit-constructor)
     operator std::string_view() const {
         if (this->length == wgpu::kStrlen) {
             if (IsUndefined()) {

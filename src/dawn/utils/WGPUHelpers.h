@@ -164,7 +164,7 @@ struct BindingLayoutEntryInitializationHelper : wgpu::BindGroupLayoutEntry {
                                            wgpu::ShaderStage entryVisibility,
                                            wgpu::TexelBufferBindingLayout* bindingLayout);
 #endif  // __EMSCRIPTEN__
-    // NOLINTNEXTLINE(runtime/explicit)
+    // NOLINTNEXTLINE(runtime/explicit) NOLINTNEXTLINE(google-explicit-constructor)
     BindingLayoutEntryInitializationHelper(const wgpu::BindGroupLayoutEntry& entry);
 };
 

@@ -61,13 +61,13 @@ class WeakRef {
     WeakRef() {}
 
     // Constructors from nullptr.
-    // NOLINTNEXTLINE(runtime/explicit)
+    // NOLINTNEXTLINE(runtime/explicit) NOLINTNEXTLINE(google-explicit-constructor)
     constexpr WeakRef(std::nullptr_t) : WeakRef() {}
 
     // Constructors from a WeakRef<U>, where U can also equal T.
 
     template <typename U>
-    // NOLINTNEXTLINE(runtime/explicit, google-explicit-constructor)
+    // NOLINTNEXTLINE(runtime/explicit) NOLINTNEXTLINE(google-explicit-constructor)
     WeakRef(const WeakRef<U>& other)
         requires(std::is_base_of_v<T, U>)
         : mData(other.mData) {}
@@ -80,7 +80,7 @@ class WeakRef {
     }
 
     template <typename U>
-    // NOLINTNEXTLINE(runtime/explicit, google-explicit-constructor)
+    // NOLINTNEXTLINE(runtime/explicit) NOLINTNEXTLINE(google-explicit-constructor)
     WeakRef(WeakRef<U>&& other)
         requires(std::is_base_of_v<T, U>)
         : mData(std::move(other.mData)) {}
@@ -95,7 +95,7 @@ class WeakRef {
     }
 
     // Constructor from implicit WeakRefSupport<T>* is allowed.
-    // NOLINTNEXTLINE(runtime/explicit)
+    // NOLINTNEXTLINE(runtime/explicit) NOLINTNEXTLINE(google-explicit-constructor)
     WeakRef(WeakRefSupport<T>* support) : mData(support->mData) {}
 
     // Comparison operators.

@@ -55,7 +55,7 @@ class array : private ::std::array<Value, Size> {
     constexpr array() = default;
 
     template <typename... Values>
-    // NOLINTNEXTLINE(runtime/explicit)
+    // NOLINTNEXTLINE(runtime/explicit) NOLINTNEXTLINE(google-explicit-constructor)
     constexpr array(Values&&... values) : Base{std::forward<Values>(values)...} {}
 
     using Base::begin, Base::end;
