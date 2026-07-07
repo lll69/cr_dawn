@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "137f59e0_7464dcee",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2026-07-07T20:38:33Z",
+      "side": 1,
+      "message": "```suggestion\nhappens, we will create a Let instruction instead. The replace\n```",
+      "revId": "d79cfe65bd99befed7e201240edaeeea8ce6dfec",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4689f46_e6d55d61",
+        "filename": "src/tint/lang/spirv/reader/lower/transpose_row_major.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2026-07-07T20:38:33Z",
+      "side": 1,
+      "message": "Maybe add a `LetWithResult` into the IR builder (similar to AccessWithResult) then you could do something like:\n\n`b.InsertBefore(access, [\u0026] { b.LetWithResult(access-\u003eDetachResult(), access-\u003eObject()); }`",
+      "range": {
+        "startLine": 390,
+        "startChar": 0,
+        "endLine": 392,
+        "endChar": 68
+      },
+      "revId": "d79cfe65bd99befed7e201240edaeeea8ce6dfec",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f7089d4_05ba2116",
+        "filename": "src/tint/lang/spirv/reader/lower/transpose_row_major.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2026-07-07T20:38:33Z",
+      "side": 1,
+      "message": "Maybe just push to `instructions_to_remove_if_unused` here and let the cleanup happen at the end with the rest of them for consistency.",
+      "revId": "d79cfe65bd99befed7e201240edaeeea8ce6dfec",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4371c981_92911011",
+        "filename": "src/tint/lang/spirv/reader/lower/transpose_row_major_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4882,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2026-07-07T20:38:33Z",
+      "side": 1,
+      "message": "So, this would have been an empty access before? Was this returning a vec4 previously? I\u0027m not sure I see how the accesses above translated into these ones.",
+      "revId": "d79cfe65bd99befed7e201240edaeeea8ce6dfec",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
