@@ -1,5 +1,23 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ebf244f_d3e24d6f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3460112
+      },
+      "writtenOn": "2026-07-07T14:36:18Z",
+      "side": 1,
+      "message": "+Dan for OWNERS. Fix over here so it can self-approve next time: https://dawn-review.googlesource.com/c/dawn/+/322275",
+      "revId": "b12c30a5281d09ca8265667553883b8a6904b499",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
