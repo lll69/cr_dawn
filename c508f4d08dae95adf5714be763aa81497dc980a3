@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "400b739f_a9204ac6",
+        "filename": "src/dawn/native/ResourceTable.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 508,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-07T16:06:23Z",
+      "side": 1,
+      "message": "```suggestion\n                currTexture-\u003eRemoveResourceTableUse(this);\n            }\n        }\n```",
+      "range": {
+        "startLine": 504,
+        "startChar": 1,
+        "endLine": 508,
+        "endChar": 1
+      },
+      "revId": "c508f4d08dae95adf5714be763aa81497dc980a3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a50c683_8c620f4a",
+        "filename": "src/dawn/native/ResourceTable.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 533,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-07T16:06:23Z",
+      "side": 1,
+      "message": "I was also hoping that we could do this but I don\u0027t know that it works as is, it might trigger asserts though.\n\n```suggestion\n            // Add the mapping to this table on the texture\n            inputTexture-\u003eAddResourceTableUse(this);\n            // Make it dirty to ensure it gets transitioned\n            mDirtyStateTextures.insert(inputTexture);\n        }\n```",
+      "range": {
+        "startLine": 526,
+        "startChar": 0,
+        "endLine": 533,
+        "endChar": 9
+      },
+      "revId": "c508f4d08dae95adf5714be763aa81497dc980a3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
