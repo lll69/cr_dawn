@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfef953c_5a53705d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-07T08:11:42Z",
+      "side": 1,
+      "message": "Draft comments that I didn\u0027t have time to send ^^ Let\u0027s work on it in the next CL.",
+      "revId": "3cff2c9dca639141b0bb77f5777387731d9c0cf2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
