@@ -259,12 +259,9 @@ const LimitsAndFeatures& Device::GetLimitsAndFeatures() const {
 }
 
 void Device::WillDropLastExternalRef() {
-    mIsDestroyed = true;
     if (IsRegistered()) {
-        HandleDeviceLost(WGPUDeviceLostReason_Destroyed,
-                         ToOutputStringView("Device was destroyed."));
+        APIDestroy();
     }
-    Unregister();
 }
 
 WGPUStatus Device::APIGetLimits(WGPULimits* limits) const {
@@ -444,11 +441,12 @@ WireResult Client::DoDeviceCreateRenderPipelineAsyncCallback(ObjectHandle eventM
 }
 
 void Device::APIDestroy() {
+    mIsDestroyed = true;
+    HandleDeviceLost(WGPUDeviceLostReason_Destroyed, ToOutputStringView("Device was destroyed."));
+
     DeviceDestroyCmd cmd;
     cmd.self = ToAPI(this);
     GetClient()->SerializeCommand(cmd);
-
-    mIsDestroyed = true;
 }
 
 }  // namespace dawn::wire::client
