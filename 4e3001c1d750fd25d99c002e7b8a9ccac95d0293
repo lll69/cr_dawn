@@ -120,6 +120,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3438ea3f_93300d86",
+        "filename": "src/dawn/native/d3d11/BufferD3D11.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 548,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-08T20:56:41Z",
+      "side": 1,
+      "message": "@amaiorano@google.com maybe you could help me figure this out (and PTAL for second review)",
+      "parentUuid": "589b200e_590832b8",
+      "revId": "4e3001c1d750fd25d99c002e7b8a9ccac95d0293",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "78e14107_6a012ab8",
         "filename": "src/dawn/native/d3d11/BufferD3D11.cpp",
         "patchSetId": 8
