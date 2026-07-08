@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8be0e3f0_c35f1750",
+        "filename": "src/utils/span.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1002831
+      },
+      "writtenOn": "2026-07-08T20:55:36Z",
+      "side": 1,
+      "message": "Note I had to turn this check off for now for Android AMD because it seems like the Chromium implementation of `GetCmdSpace` does not guarantee 8-byte alignment on the pointer it returns. I will re-enable this once we migrate to the newer API that will require that also.",
+      "range": {
+        "startLine": 360,
+        "startChar": 4,
+        "endLine": 363,
+        "endChar": 76
+      },
+      "revId": "305889fd039296783ce08f10131049ec658ff075",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
