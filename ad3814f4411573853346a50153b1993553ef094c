@@ -48,6 +48,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1b85d11_0582492c",
+        "filename": "src/dawn/native/DeviceGuard.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1002701
+      },
+      "writtenOn": "2026-07-08T21:56:07Z",
+      "side": 1,
+      "message": "So you could have a `RecursiveMutex` that\u0027s being acquired on two separate threads. One of the threads might acquire it recursively and the other might not. The `mRecursionStackDepth` tracks the recursion depth on the thread that the lock is currently acquired on so we can\u0027t use it to determine if the lock is being acquired on another thread non-recursively for the first acquire on that thread - we certainly can\u0027t guard setting `startTime` based on it.",
+      "parentUuid": "7d207743_d33e7652",
+      "range": {
+        "startLine": 45,
+        "startChar": 4,
+        "endLine": 46,
+        "endChar": 92
+      },
+      "revId": "ad3814f4411573853346a50153b1993553ef094c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cd178658_218a1e7f",
@@ -71,6 +95,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f0cea54_88f6f1c2",
+        "filename": "src/dawn/native/DeviceGuard.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1002701
+      },
+      "writtenOn": "2026-07-08T21:56:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd178658_218a1e7f",
+      "range": {
+        "startLine": 47,
+        "startChar": 50,
+        "endLine": 47,
+        "endChar": 71
+      },
+      "revId": "ad3814f4411573853346a50153b1993553ef094c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b890e2dc_10edc8d8",
@@ -84,6 +132,24 @@
       "writtenOn": "2026-07-08T13:33:10Z",
       "side": 1,
       "message": "Isn\u0027t this always true in this case?",
+      "revId": "ad3814f4411573853346a50153b1993553ef094c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d54e22c7_2eef1c36",
+        "filename": "src/dawn/native/DeviceGuard.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1002701
+      },
+      "writtenOn": "2026-07-08T21:56:07Z",
+      "side": 1,
+      "message": "I believe so - I\u0027ve changed it to an assert.",
+      "parentUuid": "b890e2dc_10edc8d8",
       "revId": "ad3814f4411573853346a50153b1993553ef094c",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -134,6 +200,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a293780_361c276f",
+        "filename": "src/dawn/native/DeviceGuard.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1002701
+      },
+      "writtenOn": "2026-07-08T21:56:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a38e69e_4552e5f7",
+      "range": {
+        "startLine": 66,
+        "startChar": 33,
+        "endLine": 66,
+        "endChar": 36
+      },
+      "revId": "ad3814f4411573853346a50153b1993553ef094c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9eb456cc_e34d704d",
@@ -153,6 +243,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "22174e47_30a401fb",
+        "filename": "src/dawn/native/DeviceGuard.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1002701
+      },
+      "writtenOn": "2026-07-08T21:56:07Z",
+      "side": 1,
+      "message": "Not sure I follow the comment - we\u0027re already storing `std::thread::id()` here. Is your suggestion that we rename `mOwningThread` to `mLastOwningThread`? If so, I\u0027ve renamed it as you suggested.",
+      "parentUuid": "9eb456cc_e34d704d",
+      "revId": "ad3814f4411573853346a50153b1993553ef094c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dfef679d_e05aaa36",
         "filename": "src/dawn/native/DeviceGuard.h",
         "patchSetId": 3
@@ -164,6 +272,24 @@
       "writtenOn": "2026-07-08T13:33:10Z",
       "side": 1,
       "message": "[1] When do we pass nullptr? I don\u0027t see another instantiation of `DeviceMutex`",
+      "revId": "ad3814f4411573853346a50153b1993553ef094c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e8c6e68_deea7ca1",
+        "filename": "src/dawn/native/DeviceGuard.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1002701
+      },
+      "writtenOn": "2026-07-08T21:56:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dfef679d_e05aaa36",
       "revId": "ad3814f4411573853346a50153b1993553ef094c",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
