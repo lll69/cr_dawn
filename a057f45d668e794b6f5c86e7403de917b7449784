@@ -16,6 +16,23 @@
       "message": "LGTM!",
       "revId": "a057f45d668e794b6f5c86e7403de917b7449784",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ff3f502_029b6ad1",
+        "filename": "src/utils/heap_array.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-08T14:58:59Z",
+      "side": 1,
+      "message": "```\nC:\\b\\s\\w\\ir\\cache\\builder\\dawn\\src\\utils\\heap_array.h(208) : warning C4715: \u0027dawn::ityp::HeapArray\u003cdawn::detail::TypedIntegerImpl\u003cdawn::`anonymous namespace\u0027::KeyT,unsigned __int64\u003e,dawn::detail::TypedIntegerImpl\u003cdawn::`anonymous namespace\u0027::ValT,unsigned int\u003e \u003e::AllocNoThrow\u0027: not all control paths return a value\nC:\\b\\s\\w\\ir\\cache\\builder\\dawn\\src\\utils\\heap_array.h(181) : warning C4715: \u0027dawn::ityp::HeapArray\u003cdawn::detail::TypedIntegerImpl\u003cdawn::`anonymous namespace\u0027::KeyT,unsigned __int64\u003e,dawn::detail::TypedIntegerImpl\u003cdawn::`anonymous namespace\u0027::ValT,unsigned int\u003e \u003e::Alloc\u0027: not all control paths return a value\n```\n\nWe can add the `DAWN_UNREACHABLE()` in a `default:` case.",
+      "revId": "a057f45d668e794b6f5c86e7403de917b7449784",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
