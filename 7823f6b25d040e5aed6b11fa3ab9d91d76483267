@@ -65,6 +65,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "31eee075_63006f8d",
+        "filename": "src/dawn/native/vulkan/BufferVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-08T22:27:50Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "d3f1bb3a_3a33dc3c",
+      "range": {
+        "startLine": 417,
+        "startChar": 46,
+        "endLine": 417,
+        "endChar": 63
+      },
+      "revId": "7823f6b25d040e5aed6b11fa3ab9d91d76483267",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9468b3ad_716747f2",
@@ -255,6 +279,24 @@
       "side": 1,
       "message": "It feels strange to me to \"double up\" on casting just to be able to use a convenience function. I actually prefer it this way because we are clearly stating the type we intent to cast to, rather than casting to an intermediate type and then letting a template infer the type we actually want.",
       "parentUuid": "be471884_70bbf736",
+      "revId": "7823f6b25d040e5aed6b11fa3ab9d91d76483267",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f2363f4_de544b35",
+        "filename": "src/dawn/native/vulkan/UtilsVulkan.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-08T22:27:50Z",
+      "side": 1,
+      "message": "`sign_cast` is not just a convenience, it\u0027s also a lot stricter - `checked_cast` can cast to/from any integer (or `TypedInteger` or `enum`).\n\nThat said I think it\u0027s pretty clear what\u0027s going on here so I think this is fine, though `sign_cast` with TypedInteger arguments would probably be fine too - it\u0027s not _immediately_ obvious that that would decay to a plain integer, but there\u0027s no other possible meaning (it can\u0027t conjure up an oppositely-signed TypedInteger) so it would still be unambiguous, just require a little learning overhead.",
+      "parentUuid": "e36b5674_b17d48f3",
       "revId": "7823f6b25d040e5aed6b11fa3ab9d91d76483267",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
