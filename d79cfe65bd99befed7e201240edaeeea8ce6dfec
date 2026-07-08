@@ -151,6 +151,24 @@
       "parentUuid": "4371c981_92911011",
       "revId": "d79cfe65bd99befed7e201240edaeeea8ce6dfec",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e7d213a_3fb6182c",
+        "filename": "src/tint/lang/spirv/reader/lower/transpose_row_major_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4882,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2026-07-08T13:48:02Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "6322d966_0a09b31e",
+      "revId": "d79cfe65bd99befed7e201240edaeeea8ce6dfec",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
