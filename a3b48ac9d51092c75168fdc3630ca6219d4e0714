@@ -158,6 +158,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e4a4347_0dffbedf",
+        "filename": "src/dawn/native/opengl/TextureGL.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2026-07-08T17:55:32Z",
+      "side": 1,
+      "message": "Geoff decided in favour of the two-handle approach.\n\nAnd he close well, because it already caught a bug (sheepish face).",
+      "parentUuid": "1a46367f_89cfa1ec",
+      "revId": "a3b48ac9d51092c75168fdc3630ca6219d4e0714",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "70aaff47_b99cb863",
