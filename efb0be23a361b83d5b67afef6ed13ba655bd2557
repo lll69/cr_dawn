@@ -22,6 +22,30 @@
       },
       "revId": "efb0be23a361b83d5b67afef6ed13ba655bd2557",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4bfa9b17_d0a97c0a",
+        "filename": "scripts/run_litert_lm_benchmark.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 3460112
+      },
+      "writtenOn": "2026-07-08T19:09:17Z",
+      "side": 1,
+      "message": "It has prebuilt shared libs to dynamically link against in the out directory, so you can either run it from the out directory, or what I do when running locally is typically LD_LIBRARY_PATH\u003dout out/litert_lm_advanced_main --args-and-stuff.\n\nBefore these are going to be run by other devs I\u0027ll add a wrapper script for running it locally with the right env vars and args.",
+      "parentUuid": "e77b69d7_93b18833",
+      "range": {
+        "startLine": 42,
+        "startChar": 18,
+        "endLine": 42,
+        "endChar": 28
+      },
+      "revId": "efb0be23a361b83d5b67afef6ed13ba655bd2557",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
