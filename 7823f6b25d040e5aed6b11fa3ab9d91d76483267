@@ -78,6 +78,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "67284e72_d73f10ca",
+        "filename": "src/dawn/native/vulkan/CommandBufferVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-08T17:49:58Z",
+      "side": 1,
+      "message": "I don\u0027t think it needs to be, it\u0027s probably just because they used VkRect2D which has signed offsets for whatever reason. But maybe if we matched vulkan more closely we would need fewer casts? I\u0027m sure we would need a cast somewhere else though so IDK.",
+      "parentUuid": "771f853c_701cb481",
+      "revId": "7823f6b25d040e5aed6b11fa3ab9d91d76483267",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9eeec404_df635b50",
         "filename": "src/dawn/native/vulkan/CommandBufferVk.cpp",
         "patchSetId": 1
