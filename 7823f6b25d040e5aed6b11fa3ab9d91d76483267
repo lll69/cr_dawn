@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d3f1bb3a_3a33dc3c",
+        "filename": "src/dawn/native/vulkan/BufferVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1001591
+      },
+      "writtenOn": "2026-07-08T21:23:07Z",
+      "side": 1,
+      "message": "Refactored to `ResultOrError\u003cuint32_t\u003e`, since that made sense in the majority of use cases. Let me know what you think.",
+      "parentUuid": "da368bdd_769e057f",
+      "range": {
+        "startLine": 417,
+        "startChar": 46,
+        "endLine": 417,
+        "endChar": 63
+      },
+      "revId": "7823f6b25d040e5aed6b11fa3ab9d91d76483267",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9468b3ad_716747f2",
         "filename": "src/dawn/native/vulkan/CommandBufferVk.cpp",
         "patchSetId": 1
@@ -94,6 +118,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "93029302_8c6ac67e",
+        "filename": "src/dawn/native/vulkan/CommandBufferVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1001591
+      },
+      "writtenOn": "2026-07-08T21:23:07Z",
+      "side": 1,
+      "message": "Changed to a `sign_cast`. And yes, Vulkan is weird here. I thought it was because they use the same struct (`VkRect2D`) for setting viewports, but no. Those have their own struct. So I have no idea other than assuming that `VkRect2D` will eventually be used for something where that matters?",
+      "parentUuid": "771f853c_701cb481",
+      "revId": "7823f6b25d040e5aed6b11fa3ab9d91d76483267",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9eeec404_df635b50",
@@ -111,6 +153,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc37f609_49f8d1c2",
+        "filename": "src/dawn/native/vulkan/CommandBufferVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 2102,
+      "author": {
+        "id": 1001591
+      },
+      "writtenOn": "2026-07-08T21:23:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9eeec404_df635b50",
+      "revId": "7823f6b25d040e5aed6b11fa3ab9d91d76483267",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cfe7c50a_7c790821",
@@ -124,6 +184,24 @@
       "writtenOn": "2026-07-07T23:38:14Z",
       "side": 1,
       "message": "The public API here should match Vulkan. Add a TODO or just do it",
+      "revId": "7823f6b25d040e5aed6b11fa3ab9d91d76483267",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6a7cd19_bf8633e3",
+        "filename": "src/dawn/native/vulkan/PhysicalDeviceVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1685,
+      "author": {
+        "id": 1001591
+      },
+      "writtenOn": "2026-07-08T21:23:07Z",
+      "side": 1,
+      "message": "Turns out we don\u0027t have int64_t type support in dawn.json just yet. Not particularly eager to plumb that through just for this, so I\u0027m going to leave it as the cast for now.",
+      "parentUuid": "cfe7c50a_7c790821",
       "revId": "7823f6b25d040e5aed6b11fa3ab9d91d76483267",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -159,6 +237,24 @@
       "side": 1,
       "message": "You should double check this but IIRC `uint32_t{typedInteger}` is safe and will ONLY work if uint32_t matches the underlying type, e.g. `uint64_t{typedInteger}` or `int32_t{typedInteger}` wouldn\u0027t work.\n\nIn that case `sign_dcast(uint32_t{textureCopy.origin.x})` seems reasonable, it\u0027s not even really longer.",
       "parentUuid": "03cf9d46_1b2aaa90",
+      "revId": "7823f6b25d040e5aed6b11fa3ab9d91d76483267",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e36b5674_b17d48f3",
+        "filename": "src/dawn/native/vulkan/UtilsVulkan.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1001591
+      },
+      "writtenOn": "2026-07-08T21:23:07Z",
+      "side": 1,
+      "message": "It feels strange to me to \"double up\" on casting just to be able to use a convenience function. I actually prefer it this way because we are clearly stating the type we intent to cast to, rather than casting to an intermediate type and then letting a template infer the type we actually want.",
+      "parentUuid": "be471884_70bbf736",
       "revId": "7823f6b25d040e5aed6b11fa3ab9d91d76483267",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
