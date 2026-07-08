@@ -58,6 +58,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "38585aca_d66d7e0c",
+        "filename": "src/dawn/native/ImmediatesLayout.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 3758334
+      },
+      "writtenOn": "2026-07-08T09:15:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0c0479b0_eeee10f5",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 93
+      },
+      "revId": "59af3282ba396ba5fc54a2ab9a8077bd1ad62a0a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f5e062c9_7b3fd52e",
@@ -75,6 +99,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "becf39c8_27a5d8bf",
+        "filename": "src/dawn/native/ImmediatesLayout.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 3758334
+      },
+      "writtenOn": "2026-07-08T09:15:40Z",
+      "side": 1,
+      "message": "CPP knowledge ++. Thanks!",
+      "parentUuid": "f5e062c9_7b3fd52e",
+      "revId": "59af3282ba396ba5fc54a2ab9a8077bd1ad62a0a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "47db4c2b_b44d556b",
@@ -88,6 +130,24 @@
       "writtenOn": "2026-07-07T15:29:16Z",
       "side": 1,
       "message": "ditto",
+      "revId": "59af3282ba396ba5fc54a2ab9a8077bd1ad62a0a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1b7bafb_1a2d7db9",
+        "filename": "src/dawn/native/ImmediatesLayout.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 3758334
+      },
+      "writtenOn": "2026-07-08T09:15:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "47db4c2b_b44d556b",
       "revId": "59af3282ba396ba5fc54a2ab9a8077bd1ad62a0a",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -115,6 +175,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfac04d3_0b63d667",
+        "filename": "src/dawn/native/ImmediatesTracker.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 3758334
+      },
+      "writtenOn": "2026-07-08T09:15:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "677589c0_cac05c00",
+      "range": {
+        "startLine": 117,
+        "startChar": 45,
+        "endLine": 117,
+        "endChar": 85
+      },
+      "revId": "59af3282ba396ba5fc54a2ab9a8077bd1ad62a0a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "da3b64bf_ecd099da",
@@ -132,6 +216,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d2b1c16_8a375444",
+        "filename": "src/dawn/native/ImmediatesTracker.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 3758334
+      },
+      "writtenOn": "2026-07-08T09:15:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da3b64bf_ecd099da",
+      "revId": "59af3282ba396ba5fc54a2ab9a8077bd1ad62a0a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b47484a0_8bf699bc",
@@ -145,6 +247,24 @@
       "writtenOn": "2026-07-07T15:29:16Z",
       "side": 1,
       "message": "This becomes a call to `std::ranges::equal` with a TODO to use `Span::CopyFrom` https://crbug.com/524406299",
+      "revId": "59af3282ba396ba5fc54a2ab9a8077bd1ad62a0a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41a954d4_2cbd6784",
+        "filename": "src/dawn/native/ImmediatesTracker.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 3758334
+      },
+      "writtenOn": "2026-07-08T09:15:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b47484a0_8bf699bc",
       "revId": "59af3282ba396ba5fc54a2ab9a8077bd1ad62a0a",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -183,6 +303,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "742df37d_d99dae34",
+        "filename": "src/dawn/native/d3d12/PipelineLayoutD3D12.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 3758334
+      },
+      "writtenOn": "2026-07-08T09:15:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a0c62b19_8b14ea87",
+      "revId": "59af3282ba396ba5fc54a2ab9a8077bd1ad62a0a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ee359e27_d4e868e9",
@@ -196,6 +334,30 @@
       "writtenOn": "2026-07-07T15:29:16Z",
       "side": 1,
       "message": "`dynamicStorageBufferCount` as this is what we are computing now? The other one can be `bglCount` or `bglDynamicStorageBufferCount `",
+      "range": {
+        "startLine": 351,
+        "startChar": 13,
+        "endLine": 351,
+        "endChar": 57
+      },
+      "revId": "59af3282ba396ba5fc54a2ab9a8077bd1ad62a0a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f649571_34ea7e5a",
+        "filename": "src/dawn/native/d3d12/PipelineLayoutD3D12.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 3758334
+      },
+      "writtenOn": "2026-07-08T09:15:40Z",
+      "side": 1,
+      "message": "Done. Also rename `firstRegisterOffset` and `bindingAndRegisterOffset`.",
+      "parentUuid": "ee359e27_d4e868e9",
       "range": {
         "startLine": 351,
         "startChar": 13,
@@ -223,6 +385,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff973d15_0a90b027",
+        "filename": "src/dawn/native/d3d12/PipelineLayoutD3D12.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 3758334
+      },
+      "writtenOn": "2026-07-08T09:15:40Z",
+      "side": 1,
+      "message": "It\u0027s indeed not required. Thanks for catching this. Done.",
+      "parentUuid": "b988f431_f1d2bfe8",
+      "revId": "59af3282ba396ba5fc54a2ab9a8077bd1ad62a0a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9f6479bd_41d28c8b",
@@ -236,6 +416,24 @@
       "writtenOn": "2026-07-07T15:29:16Z",
       "side": 1,
       "message": "ditto, this should be possible to have as `array\u003cu32\u003e`",
+      "revId": "59af3282ba396ba5fc54a2ab9a8077bd1ad62a0a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "404d017d_7b064ada",
+        "filename": "src/dawn/native/d3d12/RenderPipelineD3D12.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 3758334
+      },
+      "writtenOn": "2026-07-08T09:15:40Z",
+      "side": 1,
+      "message": "For D3D12, immediates is backed by `cbuffer` which requires 16-byte alignment. For dynamic stoarge buffer length/offsets, to not spend too many space (due to decompose transforms), arrayLength/OffsetsFromImmediates transforms picks `array\u003cvec4\u003cu32\u003e\u003e` to store value in tight layout. I updated the comments here.",
+      "parentUuid": "9f6479bd_41d28c8b",
       "revId": "59af3282ba396ba5fc54a2ab9a8077bd1ad62a0a",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
