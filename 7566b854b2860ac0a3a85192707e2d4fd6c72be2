@@ -33,6 +33,24 @@
       "message": "We don\u0027t need to check the extra flag bits in the properties here as well?",
       "revId": "7566b854b2860ac0a3a85192707e2d4fd6c72be2",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5efbc5d_64890c0d",
+        "filename": "src/dawn/native/vulkan/ShaderModuleVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1002266
+      },
+      "writtenOn": "2026-07-08T13:45:08Z",
+      "side": 1,
+      "message": "I think no because if the toggle is set we\u0027re either going to use maximal reconvergence (precedence) or we\u0027ve checked them previously.",
+      "parentUuid": "6001ef2d_18fb31ea",
+      "revId": "7566b854b2860ac0a3a85192707e2d4fd6c72be2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
