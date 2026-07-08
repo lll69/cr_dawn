@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6351d76c_624dd07f",
+        "filename": "src/dawn/native/Buffer.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 600,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-08T09:23:06Z",
+      "side": 1,
+      "message": "Ah, I was hoping to avoid SharedBufferMemory logic altogether here but I guess that works.",
+      "revId": "c3c85958da283668621201db2a8a90dabb20ed6d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5630682a_1be84282",
+        "filename": "src/dawn/native/SharedResourceMemory.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-08T09:23:06Z",
+      "side": 1,
+      "message": "nit: // MapAtCreation is where zero-initialization of mappedAtCreation buffers is done, but it is never called again after the initial buffer creation, so zero-initialize manually here.",
+      "revId": "c3c85958da283668621201db2a8a90dabb20ed6d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6e2dfb6_5fc77303",
+        "filename": "src/dawn/tests/white_box/SharedBufferMemoryTests.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 910,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-08T09:23:06Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by Spellchecker: \"accssible\" is a possible misspelling of \"accessible\".\n\nTo bypass Spellchecker, ...\n\n\"accssible\" is a possible misspelling of \"accessible\".\n\nTo bypass Spellchecker, add a footer with DISABLE_SPELLCHECKER",
+      "range": {
+        "startLine": 910,
+        "startChar": 79,
+        "endLine": 910,
+        "endChar": 88
+      },
+      "revId": "c3c85958da283668621201db2a8a90dabb20ed6d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
