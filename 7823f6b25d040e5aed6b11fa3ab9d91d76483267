@@ -60,6 +60,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "771f853c_701cb481",
+        "filename": "src/dawn/native/vulkan/CommandBufferVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-08T09:15:51Z",
+      "side": 1,
+      "message": "When would a `renderArea` need signed numbers? IMHO Vulkan is a bit weird using signed ints for that.",
+      "parentUuid": "9468b3ad_716747f2",
+      "revId": "7823f6b25d040e5aed6b11fa3ab9d91d76483267",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9eeec404_df635b50",
         "filename": "src/dawn/native/vulkan/CommandBufferVk.cpp",
         "patchSetId": 1
