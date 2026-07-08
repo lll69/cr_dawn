@@ -1,0 +1,199 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0ee4774_4e2a6804",
+        "filename": "src/tint/lang/spirv/reader/lower/atomics.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2026-07-08T19:21:23Z",
+      "side": 1,
+      "message": "```suggestion\n        TINT_IR_ASSERT(ir, dst_str \u0026\u0026 src_str);\n```\n\n(And others below)",
+      "revId": "7b508f05ca46e040d848e9dce3de2354ff4b3a81",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f506e83e_f2ffb1e7",
+        "filename": "src/tint/lang/spirv/reader/lower/atomics.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2026-07-08T19:21:23Z",
+      "side": 1,
+      "message": "Using the member type is a bit clearer?\n\n```suggestion\n                if (src_member_ty !\u003d member-\u003eType()) {\n```",
+      "revId": "7b508f05ca46e040d848e9dce3de2354ff4b3a81",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65c309b2_00d32031",
+        "filename": "src/tint/lang/spirv/reader/lower/atomics.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2026-07-08T19:21:23Z",
+      "side": 1,
+      "message": "```suggestion\n            b.ConstructWithResult(ld-\u003eDetachResult(), std::move(member_values));\n```",
+      "range": {
+        "startLine": 382,
+        "startChar": 0,
+        "endLine": 383,
+        "endChar": 66
+      },
+      "revId": "7b508f05ca46e040d848e9dce3de2354ff4b3a81",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd41626f_8a8f14fb",
+        "filename": "src/tint/lang/spirv/reader/lower/atomics.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2026-07-08T19:21:23Z",
+      "side": 1,
+      "message": "```suggestion\n\n            b.ConstructWithResult(ld-\u003eDetahcResult(), std::move(elem_values));\n```",
+      "range": {
+        "startLine": 450,
+        "startChar": 0,
+        "endLine": 452,
+        "endChar": 66
+      },
+      "revId": "7b508f05ca46e040d848e9dce3de2354ff4b3a81",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08c98f9a_5d5f9832",
+        "filename": "src/tint/lang/spirv/reader/lower/atomics.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 499,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2026-07-08T19:21:23Z",
+      "side": 1,
+      "message": "```suggestion\n                    auto* ty \u003d ld-\u003eFrom()-\u003eType()-\u003eUnwrapPtr();\n                    if (ty-\u003eIs\u003ccore::type::Struct\u003e()) {\n                        DecomposeStructLoad(ld);\n                    } else if (ty-\u003eIs\u003ccore::type::Array\u003e()) {\n```",
+      "range": {
+        "startLine": 496,
+        "startChar": 0,
+        "endLine": 499,
+        "endChar": 60
+      },
+      "revId": "7b508f05ca46e040d848e9dce3de2354ff4b3a81",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9d1b6ef_472b5759",
+        "filename": "src/tint/lang/spirv/reader/lower/atomics.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 502,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2026-07-08T19:21:23Z",
+      "side": 1,
+      "message": "```suggestion\n                        TINT_ASSERT(ty-\u003eIs\u003ccore::type::Atomic\u003e());\n```",
+      "range": {
+        "startLine": 502,
+        "startChar": 36,
+        "endLine": 502,
+        "endChar": 68
+      },
+      "revId": "7b508f05ca46e040d848e9dce3de2354ff4b3a81",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83a33f3c_55e3379c",
+        "filename": "src/tint/lang/spirv/reader/lower/atomics.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 518,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2026-07-08T19:21:23Z",
+      "side": 1,
+      "message": "```suggestion\n                    auto* ty \u003d st-\u003eTo()-\u003eType()-\u003eUnwrapPtr();\n                    if (ty-\u003eIs\u003ccore::type::Struct\u003e()) {\n                        DecomposeStructStore(st);\n                    } else if (ty-\u003eIs\u003ccore::type::Array\u003e()) {\n                        DecomposeArrayStore(st);\n                    } else {\n                        TINT_ASSERT(ty-\u003eIs\u003ccore::type::Atomic\u003e());\n```",
+      "range": {
+        "startLine": 512,
+        "startChar": 0,
+        "endLine": 518,
+        "endChar": 65
+      },
+      "revId": "7b508f05ca46e040d848e9dce3de2354ff4b3a81",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87909416_a0cd96f3",
+        "filename": "src/tint/lang/spirv/reader/lower/atomics_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3396,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2026-07-08T19:21:23Z",
+      "side": 1,
+      "message": "It feels like we should be re-writing this struct construct and then storing that instead of creating the old struct, then creating stores based on that struct. Like, I don\u0027t think we should be referencing `S` at all in the converted result?",
+      "range": {
+        "startLine": 3396,
+        "startChar": 1,
+        "endLine": 3396,
+        "endChar": 29
+      },
+      "revId": "7b508f05ca46e040d848e9dce3de2354ff4b3a81",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5208f858_f3df5d20",
+        "filename": "src/tint/lang/spirv/reader/lower/atomics_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3492,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2026-07-08T19:21:23Z",
+      "side": 1,
+      "message": "Similar, I think `S` should be gone and we replace the uses with the correct atomic accesses into S_atomic",
+      "range": {
+        "startLine": 3492,
+        "startChar": 4,
+        "endLine": 3492,
+        "endChar": 27
+      },
+      "revId": "7b508f05ca46e040d848e9dce3de2354ff4b3a81",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
