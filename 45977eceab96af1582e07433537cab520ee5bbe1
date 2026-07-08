@@ -46,6 +46,30 @@
       },
       "revId": "45977eceab96af1582e07433537cab520ee5bbe1",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "012f2839_40b1677b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-08T21:55:43Z",
+      "side": 1,
+      "message": "In more detail, the spec doesn\u0027t specify an order between these events on the device timeline, so even though this makes the client see the events in a different order than the device timeline actually sent them, it should be fine because it would have been valid for the device timeline to send them in the other order.",
+      "parentUuid": "1156744f_772babdd",
+      "range": {
+        "startLine": 16,
+        "startChar": 39,
+        "endLine": 17,
+        "endChar": 25
+      },
+      "revId": "45977eceab96af1582e07433537cab520ee5bbe1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
