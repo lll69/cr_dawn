@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69d28cd6_b79a89b7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-08T21:31:38Z",
+      "side": 1,
+      "message": "waiting for conflict with https://dawn-review.googlesource.com/c/dawn/+/320697 (loko might just merge this into that)",
+      "revId": "cd02393337baab2f3cc21136fb17635ed15cfb06",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
