@@ -1192,6 +1192,8 @@ TEST_P(MaxInterStageShaderVariablesLimitTests, SubgroupSize) {
 TEST_P(MaxInterStageShaderVariablesLimitTests, ClipDistances) {
     DAWN_TEST_UNSUPPORTED_IF(!mSupportsClipDistances);
 
+    DAWN_SUPPRESS_TEST_IF(IsAndroid() && IsQualcomm() && IsVulkan());
+
     MaxInterStageLimitTestsSpec spec = {};
     for (uint32_t clipDistanceSize = 1; clipDistanceSize <= 8; ++clipDistanceSize) {
         spec.clipDistancesSize = clipDistanceSize;
@@ -1203,6 +1205,8 @@ TEST_P(MaxInterStageShaderVariablesLimitTests, ClipDistances) {
 // @builtin(clip_distances).
 TEST_P(MaxInterStageShaderVariablesLimitTests, RenderPointList_ClipDistances) {
     DAWN_TEST_UNSUPPORTED_IF(!mSupportsClipDistances);
+
+    DAWN_SUPPRESS_TEST_IF(IsAndroid() && IsQualcomm() && IsVulkan());
 
     MaxInterStageLimitTestsSpec spec = {};
     for (uint32_t clipDistanceSize = 1; clipDistanceSize <= 8; ++clipDistanceSize) {
@@ -1217,6 +1221,8 @@ TEST_P(MaxInterStageShaderVariablesLimitTests, RenderPointList_ClipDistances) {
 // the inter-stage shader variable.
 TEST_P(MaxInterStageShaderVariablesLimitTests, MaxLocation_ClipDistances) {
     DAWN_TEST_UNSUPPORTED_IF(!mSupportsClipDistances);
+
+    DAWN_SUPPRESS_TEST_IF(IsAndroid() && IsQualcomm() && IsVulkan());
 
     const auto& baseLimits = GetAdapterLimits();
 

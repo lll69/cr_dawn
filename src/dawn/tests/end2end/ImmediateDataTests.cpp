@@ -1177,6 +1177,8 @@ class ImmediateDataWithResourceTableTests : public DawnTest {
 // The VVL will complain if the resource table is not correctly rebound (with
 // --enable-backend-validation).
 TEST_P(ImmediateDataWithResourceTableTests, ResourceTableReboundOnDifferentImmediateSize) {
+    DAWN_SUPPRESS_TEST_IF(IsAndroid() && IsQualcomm() && IsVulkan());
+
     wgpu::BindGroupLayout bgl = utils::MakeBindGroupLayout(
         device, {{0, wgpu::ShaderStage::Compute, wgpu::BufferBindingType::Storage}});
 

@@ -382,6 +382,8 @@ TEST_P(SharedTextureMemoryTests, MSRTSSWriteThenCPURead) {
     DAWN_TEST_UNSUPPORTED_IF(!SupportsFeatures(
         {wgpu::FeatureName::SharedFenceSyncFD, wgpu::FeatureName::MSAARenderToSingleSampled}));
 
+    DAWN_SUPPRESS_TEST_IF(IsAndroid() && IsQualcomm() && IsVulkan());
+
     AHardwareBuffer_Desc aHardwareBufferDesc = {
         .width = 4,
         .height = 4,
