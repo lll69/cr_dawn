@@ -57,6 +57,7 @@
 #include "src/dawn/native/d3d12/UtilsD3D12.h"
 #include "src/dawn/native/utils/RenderDoc.h"
 #include "src/utils/compiler.h"
+#include "src/utils/numeric.h"
 
 namespace dawn::native::d3d12 {
 
@@ -484,7 +485,7 @@ void Texture::TrackUsageAndTransitionNow(CommandRecordingContext* commandContext
 
     std::vector<D3D12_RESOURCE_BARRIER> barriers;
 
-    int32_t aspectCount = std::popcount(static_cast<uint8_t>(range.aspects));
+    uint32_t aspectCount = sign_dcast(std::popcount(static_cast<uint8_t>(range.aspects)));
     barriers.reserve(range.levelCount * range.layerCount * aspectCount);
 
     TransitionUsageAndGetResourceBarrier(commandContext, &barriers, newState, range);
@@ -992,9 +993,10 @@ TextureView::TextureView(TextureBase* texture, const UnpackedPtr<TextureViewDesc
             swizzle = ComposeSwizzle(stencilSwizzle, swizzle);
         }
 
-        mSrvDesc.Shader4ComponentMapping = D3D12_ENCODE_SHADER_4_COMPONENT_MAPPING(
-            D3D12ComponentSwizzle(swizzle.r), D3D12ComponentSwizzle(swizzle.g),
-            D3D12ComponentSwizzle(swizzle.b), D3D12ComponentSwizzle(swizzle.a));
+        mSrvDesc.Shader4ComponentMapping =
+            static_cast<UINT>(D3D12_ENCODE_SHADER_4_COMPONENT_MAPPING(
+                D3D12ComponentSwizzle(swizzle.r), D3D12ComponentSwizzle(swizzle.g),
+                D3D12ComponentSwizzle(swizzle.b), D3D12ComponentSwizzle(swizzle.a)));
 
         // Currently we always use D3D12_TEX2D_ARRAY_SRV because we cannot specify base array layer
         // and layer count in D3D12_TEX2D_SRV. For 2D texture views, we treat them as 1-layer 2D
