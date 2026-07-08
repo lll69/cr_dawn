@@ -277,6 +277,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "d895e498_dc34b8fb",
+        "filename": "src/utils/heap_array.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-08T09:07:45Z",
+      "side": 1,
+      "message": "Yeah it was!",
+      "parentUuid": "06b41938_70b2e1d8",
+      "revId": "0ed9af49e33498d16d5a69bdaac7d46e08e38fe4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "be386338_f649fff0",
         "filename": "src/utils/heap_array_nocompile.nc",
         "patchSetId": 13
