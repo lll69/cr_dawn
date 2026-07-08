@@ -35,6 +35,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "795b0e9e_32ba1aba",
+        "filename": "src/utils/heap_array.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-08T01:16:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "503fb1ed_913bae40",
+      "revId": "0ed9af49e33498d16d5a69bdaac7d46e08e38fe4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "66818439_0c3f2af0",
@@ -48,6 +66,30 @@
       "writtenOn": "2026-07-07T18:14:21Z",
       "side": 1,
       "message": "nit. an (same below)",
+      "range": {
+        "startLine": 101,
+        "startChar": 18,
+        "endLine": 101,
+        "endChar": 19
+      },
+      "revId": "0ed9af49e33498d16d5a69bdaac7d46e08e38fe4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0fa3f2f7_197e3565",
+        "filename": "src/utils/heap_array.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-08T01:16:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "66818439_0c3f2af0",
       "range": {
         "startLine": 101,
         "startChar": 18,
@@ -98,6 +140,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b60f347_abda4817",
+        "filename": "src/utils/heap_array.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-08T01:16:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b5b611ba_b1e84fce",
+      "revId": "0ed9af49e33498d16d5a69bdaac7d46e08e38fe4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6fbfe665_ff82143f",
@@ -111,6 +171,30 @@
       "writtenOn": "2026-07-07T08:00:34Z",
       "side": 1,
       "message": "nit: could this be an enum with Yes/No?",
+      "range": {
+        "startLine": 162,
+        "startChar": 52,
+        "endLine": 162,
+        "endChar": 69
+      },
+      "revId": "0ed9af49e33498d16d5a69bdaac7d46e08e38fe4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "101fc5ea_c5aaa644",
+        "filename": "src/utils/heap_array.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-08T01:16:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6fbfe665_ff82143f",
       "range": {
         "startLine": 162,
         "startChar": 52,
@@ -138,6 +222,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "095f265b_04680c01",
+        "filename": "src/utils/heap_array.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-08T01:16:36Z",
+      "side": 1,
+      "message": "I copied this from `Alloc.h`. Updated.",
+      "parentUuid": "e475c17b_1584d39f",
+      "revId": "0ed9af49e33498d16d5a69bdaac7d46e08e38fe4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "026db750_b8cd1cf9",
@@ -157,6 +259,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "06b41938_70b2e1d8",
+        "filename": "src/utils/heap_array.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-08T01:16:36Z",
+      "side": 1,
+      "message": "I don\u0027t see that in span, possibly it was replaced by CompatibleRange?",
+      "parentUuid": "026db750_b8cd1cf9",
+      "revId": "0ed9af49e33498d16d5a69bdaac7d46e08e38fe4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "be386338_f649fff0",
         "filename": "src/utils/heap_array_nocompile.nc",
         "patchSetId": 13
@@ -168,6 +288,24 @@
       "writtenOn": "2026-07-07T08:00:34Z",
       "side": 1,
       "message": "That\u0027s on purpose actually, do you see many places where we\u0027d want to not do that? Ah if we want to return TypedArrays through the API. I guess that would be rare.",
+      "revId": "0ed9af49e33498d16d5a69bdaac7d46e08e38fe4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "12755170_83dea620",
+        "filename": "src/utils/heap_array_nocompile.nc",
+        "patchSetId": 13
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-08T01:16:36Z",
+      "side": 1,
+      "message": "It seems fine either way to me, we can keep it stricter until it comes up again.",
+      "parentUuid": "be386338_f649fff0",
       "revId": "0ed9af49e33498d16d5a69bdaac7d46e08e38fe4",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -197,6 +335,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "52905927_def56384",
+        "filename": "src/utils/heap_array_test.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-08T01:16:36Z",
+      "side": 1,
+      "message": "oops I keep doing this. (I already have a bug that includes linting for this.)",
+      "parentUuid": "c4af1fcd_84e34bd6",
+      "range": {
+        "startLine": 52,
+        "startChar": 48,
+        "endLine": 54,
+        "endChar": 56
+      },
+      "revId": "0ed9af49e33498d16d5a69bdaac7d46e08e38fe4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "d8835e2e_0e87900b",
         "filename": "src/utils/heap_array_test.cc",
         "patchSetId": 13
@@ -208,6 +370,24 @@
       "writtenOn": "2026-07-07T08:00:34Z",
       "side": 1,
       "message": "Wow I\u0027m surprised that this works. It\u0027s cool!",
+      "revId": "0ed9af49e33498d16d5a69bdaac7d46e08e38fe4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47803729_710a13fb",
+        "filename": "src/utils/heap_array_test.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-08T01:16:36Z",
+      "side": 1,
+      "message": "I happened to notice UnderlyingType was implemented for enums. I don\u0027t remember if we did this just for bitset or if we intended for it to work for other things too, but it does. I guess we should have real tests but I\u0027m sure it works fine.",
+      "parentUuid": "d8835e2e_0e87900b",
       "revId": "0ed9af49e33498d16d5a69bdaac7d46e08e38fe4",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
