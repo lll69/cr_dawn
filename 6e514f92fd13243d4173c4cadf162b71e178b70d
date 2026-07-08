@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c746e4fd_6c86367e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-08T21:11:11Z",
+      "side": 1,
+      "message": "After tons of trimming down and debugging stuff, it seems we just need to wait for the next version of MSVC to add the Span deduction guides 😛 https://godbolt.org/z/6zTEjba91",
+      "parentUuid": "29043e4d_e6913c17",
+      "revId": "6e514f92fd13243d4173c4cadf162b71e178b70d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "80dc54a7_014864a6",
         "filename": "src/utils/span_tests.cc",
         "patchSetId": 5
