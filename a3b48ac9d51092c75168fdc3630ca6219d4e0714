@@ -54,6 +54,42 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "b424005c_d45387df",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2026-07-08T15:34:42Z",
+      "side": 1,
+      "message": "There was a 38% nanobench improvement on Pixel 7 Pro: https://docs.google.com/spreadsheets/d/1aNU8Zq35SG2Ub0dT0_e6nCFYiDe-XyqaI0m00RMNuWU/edit?usp\u003dsharing\nAnd 9% improvement on Redmi A3 (PowerVR GE8320): https://docs.google.com/spreadsheets/d/1cos1C8cyXT8w9lcw353vfqER5hC0oXZv_JAHWtfyZFg/edit?usp\u003dsharing",
+      "parentUuid": "39588ed3_4389a97d",
+      "revId": "a3b48ac9d51092c75168fdc3630ca6219d4e0714",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96ae440c_9604e166",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2026-07-08T15:34:42Z",
+      "side": 1,
+      "message": "Good idea. Will do that in a followup.",
+      "parentUuid": "b5c7b30e_b6d443c8",
+      "revId": "a3b48ac9d51092c75168fdc3630ca6219d4e0714",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "077354e6_1d7b046b",
         "filename": "src/dawn/native/opengl/PhysicalDeviceGL.cpp",
         "patchSetId": 13
@@ -65,6 +101,24 @@
       "writtenOn": "2026-07-06T10:07:40Z",
       "side": 1,
       "message": "note: this is effectively just a signal for Graphite that transient attachments are implemented in the backend, but transient attachments are otherwise a base feature of WebGPU available everywhere. We should remove that feature enum that\u0027s doing nothing, once we find another way to signal to Graphite that the GPU is a tiler.",
+      "revId": "a3b48ac9d51092c75168fdc3630ca6219d4e0714",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dea7dbfd_041cae4b",
+        "filename": "src/dawn/native/opengl/PhysicalDeviceGL.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2026-07-08T15:34:42Z",
+      "side": 1,
+      "message": "Acknowledged.",
+      "parentUuid": "077354e6_1d7b046b",
       "revId": "a3b48ac9d51092c75168fdc3630ca6219d4e0714",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -88,6 +142,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1a46367f_89cfa1ec",
+        "filename": "src/dawn/native/opengl/TextureGL.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2026-07-08T15:34:42Z",
+      "side": 1,
+      "message": "I\u0027d prefer to keep it as-is. Geoff, do you want to break the tie?",
+      "parentUuid": "d487ec69_6c8b2e1c",
+      "revId": "a3b48ac9d51092c75168fdc3630ca6219d4e0714",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "70aaff47_b99cb863",
         "filename": "src/dawn/native/opengl/TextureGL.cpp",
         "patchSetId": 13
@@ -99,6 +171,30 @@
       "writtenOn": "2026-07-06T10:07:40Z",
       "side": 1,
       "message": "This is only used in the texture part.\n\nBut also given the low amount of reused code between renderbuffer and textures, we could have two distinct calls to `EnqueueGL` depending on the type.",
+      "range": {
+        "startLine": 273,
+        "startChar": 0,
+        "endLine": 274,
+        "endChar": 53
+      },
+      "revId": "a3b48ac9d51092c75168fdc3630ca6219d4e0714",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e324192_ecae4bb3",
+        "filename": "src/dawn/native/opengl/TextureGL.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2026-07-08T15:34:42Z",
+      "side": 1,
+      "message": "Good idea. Done.",
+      "parentUuid": "70aaff47_b99cb863",
       "range": {
         "startLine": 273,
         "startChar": 0,
@@ -128,6 +224,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b43186e2_016092a3",
+        "filename": "src/dawn/native/opengl/TextureGL.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 755,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2026-07-08T15:34:42Z",
+      "side": 1,
+      "message": "I\u0027ve put in the asserts, but this (along with the textureHandle) did require values from the prior computations. Does this work for you?",
+      "parentUuid": "c1b9dfaf_21816b08",
+      "revId": "a3b48ac9d51092c75168fdc3630ca6219d4e0714",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bd4201f1_77331daa",
         "filename": "webgpu-cts/compat-expectations.txt",
         "patchSetId": 13
@@ -139,6 +253,24 @@
       "writtenOn": "2026-07-06T10:07:40Z",
       "side": 1,
       "message": "Isn\u0027t this going to regress existing shipping compat configurations?",
+      "revId": "a3b48ac9d51092c75168fdc3630ca6219d4e0714",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a084a95a_bbc272e7",
+        "filename": "webgpu-cts/compat-expectations.txt",
+        "patchSetId": 13
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2026-07-08T15:34:42Z",
+      "side": 1,
+      "message": "Since neither Pixel 6 nor Pixel 10 is a compat target, I\u0027m not too concerned.",
+      "parentUuid": "bd4201f1_77331daa",
       "revId": "a3b48ac9d51092c75168fdc3630ca6219d4e0714",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
