@@ -242,6 +242,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e153bb34_59c3abe8",
+        "filename": "src/dawn/native/opengl/TextureGL.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 755,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-08T16:01:01Z",
+      "side": 1,
+      "message": "We could assert with frontend getters since transient textures have to be 2D and with a single miplevel / arraylayers. If we\u0027re a transient attachment then since there is a single view we can hardcode to use `ToBackend(GetTexture())-\u003eGetHandle()`? WDYT?\n\nOr keeping like that and seeing if it causes problems later is fine as well.",
+      "parentUuid": "b43186e2_016092a3",
+      "revId": "a3b48ac9d51092c75168fdc3630ca6219d4e0714",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bd4201f1_77331daa",
         "filename": "webgpu-cts/compat-expectations.txt",
         "patchSetId": 13
