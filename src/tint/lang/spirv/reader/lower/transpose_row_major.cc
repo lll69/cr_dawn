@@ -387,13 +387,15 @@ struct State {
             auto* idx = access->PopLastIndex();
 
             if (access->Indices().empty()) {
-                auto* let = b.Let(access->Object());
-                let->InsertBefore(access);
-                access->Result()->ReplaceAllUsesWith(let->Result());
+                core::ir::Let* let = nullptr;
+                b.InsertBefore(access, [&] {
+                    let = b.LetWithResult(access->DetachResult(), access->Object());
+                });
+                let->Result()->SetType(let->Value()->Type());
                 replaced_result_types.insert(let->Result());
                 access_to_vector_index.Add(let->Result(), idx);
                 results_to_update.Push(let->Result());
-                access->Destroy();
+                instructions_to_remove_if_unused.Push(access);
                 return;
             }
 
