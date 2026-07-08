@@ -709,6 +709,7 @@ MaybeError CommandBuffer::ExecuteRenderPass(
     }
 
     ID3D11DepthStencilView* d3d11DepthStencilView = nullptr;
+#if 0
     if (renderPass->attachmentState->HasDepthStencilAttachment()) {
         auto* attachmentInfo = &renderPass->depthStencilAttachment;
         const Format& attachmentFormat = attachmentInfo->view->GetTexture()->GetFormat();
@@ -733,6 +734,7 @@ MaybeError CommandBuffer::ExecuteRenderPass(
                                                   attachmentInfo->clearDepth,
                                                   attachmentInfo->clearStencil);
     }
+#endif
 
     d3d11DeviceContext->OMSetRenderTargets(static_cast<uint8_t>(attachmentCount),
                                            d3d11RenderTargetViews.data(), d3d11DepthStencilView);
