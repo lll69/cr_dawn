@@ -24,6 +24,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9360f99f_c1580770",
+        "filename": "src/utils/gtest.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2026-07-08T16:16:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "47701ec2_f656cb07",
+      "range": {
+        "startLine": 54,
+        "startChar": 8,
+        "endLine": 54,
+        "endChar": 28
+      },
+      "revId": "31f0e652996e53967f1bd399a3a3dbb33db37aa7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "baa4cb46_e185d291",
@@ -47,6 +71,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "927d3f6d_86a18f56",
+        "filename": "src/utils/gtest.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2026-07-08T16:16:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "baa4cb46_e185d291",
+      "range": {
+        "startLine": 64,
+        "startChar": 7,
+        "endLine": 64,
+        "endChar": 13
+      },
+      "revId": "31f0e652996e53967f1bd399a3a3dbb33db37aa7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8e82188d_71aced47",
@@ -60,6 +108,30 @@
       "writtenOn": "2026-07-07T03:17:54Z",
       "side": 1,
       "message": "Can we test that it DOES crash when UBSan is enabled? Like this, or make a new\n`DAWN_EXPECT_DEBUG_OR_MSAN_DEATH_IF_SUPPORTED`, or\n`DAWN_EXPECT_DEATH_IF_SUPPORTED_IFF(defined(DAWN_ENABLE_ASSERTS) || DAWN_UBSAN_ENABLED(), condition, matcher)`:\n\n```suggestion\n    value++;                    // Doesn\u0027t overflow.\n#if defined(DAWN_ENABLE_ASSERTS) || DAWN_UBSAN_ENABLED()\n    DAWN_EXPECT_DEATH_IF_SUPPORTED(value++, \"\");  // Overflows.\n#else\n    value++;  // Uncaught overflow.\n#endif\n```",
+      "range": {
+        "startLine": 411,
+        "startChar": 0,
+        "endLine": 413,
+        "endChar": 69
+      },
+      "revId": "31f0e652996e53967f1bd399a3a3dbb33db37aa7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "933714b7_1e3d74db",
+        "filename": "src/utils/typed_integer_tests.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2026-07-08T16:16:46Z",
+      "side": 1,
+      "message": "This is a great suggestion.\n\nIt turns out it\u0027s not really reliable.\n\nI implemented the idea like this:\n```\n#if defined(GTEST_HAS_DEATH_TEST) \u0026\u0026 (defined(DAWN_ENABLE_ASSERTS) || DAWN_UBSAN_ENABLED())\n   // Perform the statement and expect death.\n#define DAWN_EXPECT_ASSERT_OR_UBSAN_DEATH_IF_SUPPORTED(statement, matcher) \\\n  EXPECT_DEATH(statement, matcher)\n#else\n// Don\u0027t perform the statement, but print the warning that we couldn\u0027t do the\n// test.\n#define DAWN_EXPECT_ASSERT_OR_UBSAN_DEATH_IF_SUPPORTED(statement, matcher) \\\n    statement\n#endif\n```\n\nUnfortunately, the default mode of sanitizers is to detect an error and then *keep going*, so you can detect as many problems as possible.\nAlso, there are ways to disable certain checks at runtime, and also whether the on-error behaviour is keep-going or exit-out.\n\nHere\u0027s an example of what happens on one test:  The ub is detected but the process does not die.\n\n```\n ./dawn_unittests --gtest_filter\u003dTypedIntegerDeathTest.IncrementSignedOverflow\nNote: Google Test filter \u003d TypedIntegerDeathTest.IncrementSignedOverflow\n[\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d] Running 1 test from 1 test suite.\n[----------] Global test environment set-up.\n[----------] 1 test from TypedIntegerDeathTest\n[ RUN      ] TypedIntegerDeathTest.IncrementSignedOverflow\n../../src/utils/typed_integer_tests.cc:414: Failure\nDeath test: value++\n    Result: failed to die.\n Error msg:\n[  DEATH   ] ../../src/utils/typed_integer.h:120:9: runtime error: signed integer overflow: 2147483647 + 1 cannot be represented in type \u0027int\u0027\n[  DEATH   ]     #0 0x55e97412971c in operator++ src/utils/typed_integer.h:120:9\n[  DEATH   ]     #1 0x55e97412971c in dawn::(anonymous namespace)::TypedIntegerDeathTest_IncrementSignedOverflow_Test::TestBody() src/utils/typed_integer_tests.cc:414:52\n[  DEATH   ]     #2 0x55e974c4b2a9 in testing::Test::Run() third_party/googletest/googletest/src/gtest.cc:2746:5\n[  DEATH   ]     #3 0x55e974c4d3e8 in testing::TestInfo::Run() third_party/googletest/googletest/src/gtest.cc:2892:11\n[  DEATH   ]     #4 0x55e974c4f933 in testing::TestSuite::Run() third_party/googletest/googletest/src/gtest.cc:3070:30\n[  DEATH   ]     #5 0x55e974c68cf8 in testing::internal::UnitTestImpl::RunAllTests() third_party/googletest/googletest/src/gtest.cc:6062:44\n[  DEATH   ]     #6 0x55e974c6765f in testing::UnitTest::Run() third_party/googletest/googletest/src/gtest.cc:5602:10\n[  DEATH   ]     #7 0x55e97396d40f in RUN_ALL_TESTS third_party/googletest/googletest/include/gtest/gtest.h:2337:73\n[  DEATH   ]     #8 0x55e97396d40f in main src/dawn/tests/UnittestsMain.cpp:36:12\n[  DEATH   ]     #9 0x7f9345229f76 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16\n[  DEATH   ]     #10 0x7f934522a026 in __libc_start_main csu/../csu/libc-start.c:360:3\n[  DEATH   ]     #11 0x55e9728e8e79 in _start (/usr/local/google/home/dneto/project/dawn/out/gn-release-ubsan/dawn_unittests+0x1ebde79) (BuildId: 7d96c9ea3feeccb1)\n[  DEATH   ] \n[  DEATH   ] SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior ../../src/utils/typed_integer.h:120:9 \n[  DEATH   ] \n\n[  FAILED  ] TypedIntegerDeathTest.IncrementSignedOverflow (165 ms)\n[----------] 1 test from TypedIntegerDeathTest (165 ms total)\n\n[----------] Global test environment tear-down\n[\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d] 1 test from 1 test suite ran. (165 ms total)\n[  PASSED  ] 0 tests.\n[  FAILED  ] 1 test, listed below:\n[  FAILED  ] TypedIntegerDeathTest.IncrementSignedOverflow\n```",
+      "parentUuid": "8e82188d_71aced47",
       "range": {
         "startLine": 411,
         "startChar": 0,
