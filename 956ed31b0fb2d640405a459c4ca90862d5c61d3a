@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4056b297_eb77a7d5",
+        "filename": "src/dawn/native/IndirectDrawValidationEncoder.cpp",
+        "patchSetId": 20
+      },
+      "lineNbr": 654,
+      "author": {
+        "id": 1002831
+      },
+      "writtenOn": "2026-07-08T20:18:48Z",
+      "side": 1,
+      "message": "Why do we use the `.data()` here instead of `[]`?",
+      "range": {
+        "startLine": 654,
+        "startChar": 21,
+        "endLine": 654,
+        "endChar": 86
+      },
+      "revId": "956ed31b0fb2d640405a459c4ca90862d5c61d3a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
