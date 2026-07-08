@@ -140,6 +140,30 @@
       },
       "revId": "31f0e652996e53967f1bd399a3a3dbb33db37aa7",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8dcf8487_ded0ad17",
+        "filename": "src/utils/typed_integer_tests.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-08T17:44:45Z",
+      "side": 1,
+      "message": "Ah, didn\u0027t realize UBSan worked like that. ASan and MSan crash immediately. Too bad!",
+      "parentUuid": "933714b7_1e3d74db",
+      "range": {
+        "startLine": 411,
+        "startChar": 0,
+        "endLine": 413,
+        "endChar": 69
+      },
+      "revId": "31f0e652996e53967f1bd399a3a3dbb33db37aa7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
