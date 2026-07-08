@@ -436,6 +436,24 @@
       "parentUuid": "9f6479bd_41d28c8b",
       "revId": "59af3282ba396ba5fc54a2ab9a8077bd1ad62a0a",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dccd2f83_eebe3789",
+        "filename": "src/dawn/native/d3d12/RenderPipelineD3D12.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-08T09:42:40Z",
+      "side": 1,
+      "message": "But immediates should support `array\u003cu32\u003e` already and Tint will decompose it as `array\u003cvec4\u003cu32\u003e\u003e` so it should be fine to use something not aligned to 16 bytes.\n\nIs it that the Tint transform needs to be modified to not assume `array\u003cvec4\u003e`? Then let\u0027s do that here.",
+      "parentUuid": "404d017d_7b064ada",
+      "revId": "59af3282ba396ba5fc54a2ab9a8077bd1ad62a0a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }

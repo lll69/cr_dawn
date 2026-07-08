@@ -1,0 +1,112 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d30404e_7c36694f",
+        "filename": "src/dawn/native/ImmediatesTracker.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-08T09:42:40Z",
+      "side": 1,
+      "message": "Can we keep an UNSAFE_TODO so that we know to spanify this method call?",
+      "revId": "9f0345505ffad0fcf3c9d1227d92236b7d1a61ba",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "613e90d3_8bb11738",
+        "filename": "src/dawn/native/d3d12/CommandBufferD3D12.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 416,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-08T09:42:40Z",
+      "side": 1,
+      "message": "nit: slight preference for making them take `Span\u003cconst uint32_t\u003e` since they deal with uint32_t offsets and lengths, and doing the `SpanAsBytes` inside them.",
+      "range": {
+        "startLine": 410,
+        "startChar": 1,
+        "endLine": 416,
+        "endChar": 5
+      },
+      "revId": "9f0345505ffad0fcf3c9d1227d92236b7d1a61ba",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a2da160_0d2df873",
+        "filename": "src/dawn/native/d3d12/CommandBufferD3D12.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 794,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-08T09:42:40Z",
+      "side": 1,
+      "message": "Why `ityp::span` and not just `Span`?",
+      "revId": "9f0345505ffad0fcf3c9d1227d92236b7d1a61ba",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb4da8c6_f1d6f86c",
+        "filename": "src/dawn/native/d3d12/ImmediatesLayoutD3D12.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-08T09:42:40Z",
+      "side": 1,
+      "message": "nit: `std::array` ditto below.\n\nOr `using DynamicStorageBufferLengths \u003d std::array\u003c...\u003e`",
+      "revId": "9f0345505ffad0fcf3c9d1227d92236b7d1a61ba",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dfd4c99f_90064f33",
+        "filename": "src/dawn/native/d3d12/ImmediatesLayoutD3D12.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-08T09:42:40Z",
+      "side": 1,
+      "message": "The change to use `array\u003cu32\u003e` would remove this padding and all others.",
+      "revId": "9f0345505ffad0fcf3c9d1227d92236b7d1a61ba",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a324b8c_5e925892",
+        "filename": "src/dawn/native/d3d12/ImmediatesLayoutD3D12.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-08T09:42:40Z",
+      "side": 1,
+      "message": "The change to use `array\u003cu32\u003e` would remove this.",
+      "revId": "9f0345505ffad0fcf3c9d1227d92236b7d1a61ba",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
