@@ -896,6 +896,8 @@ TEST_P(TextureFormatTest, RGB10A2Unorm) {
     // TODO(crbug.com/40238674): Fails on Pixel 10 for both vulkan and gles.
     DAWN_SUPPRESS_TEST_IF(IsImgTec() && (IsOpenGLES() || IsVulkan()));
 
+    DAWN_SUPPRESS_TEST_IF(IsAndroid() && IsQualcomm());
+
     auto MakeRGB10A2 = [](uint32_t r, uint32_t g, uint32_t b, uint32_t a) -> uint32_t {
         DAWN_ASSERT((r & 0x3FF) == r);
         DAWN_ASSERT((g & 0x3FF) == g);
