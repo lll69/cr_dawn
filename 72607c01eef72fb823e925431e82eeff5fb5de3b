@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "277b3f4c_682ad58d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2026-07-08T19:27:20Z",
+      "side": 1,
+      "message": "PTAL, this is a speculative fix for issues that Chromium is having with rolling abseil, but needs to land in Dawn before it can be tested upstream.",
+      "revId": "72607c01eef72fb823e925431e82eeff5fb5de3b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
