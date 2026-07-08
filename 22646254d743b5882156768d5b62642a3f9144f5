@@ -51,6 +51,24 @@
       "message": "Put a comment on why the double loop",
       "revId": "22646254d743b5882156768d5b62642a3f9144f5",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a62d0d64_55a8fbcc",
+        "filename": "src/tint/lang/spirv/reader/lower/decompose_strided_matrix.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 4937707
+      },
+      "writtenOn": "2026-07-08T15:19:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1794bbe6_02a5794b",
+      "revId": "22646254d743b5882156768d5b62642a3f9144f5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
