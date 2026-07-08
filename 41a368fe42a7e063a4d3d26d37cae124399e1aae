@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c789347f_47f7cfd9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2026-07-08T13:56:58Z",
+      "side": 1,
+      "message": "```suggestion\nLetConstant_ArrayOfStruct. There was an early exit in the array case if\n```",
+      "revId": "41a368fe42a7e063a4d3d26d37cae124399e1aae",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31604416_08088917",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2026-07-08T13:56:58Z",
+      "side": 1,
+      "message": "```suggestion\nwe had not yet seen the row major attribute. However, that attribute\n```",
+      "revId": "41a368fe42a7e063a4d3d26d37cae124399e1aae",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
