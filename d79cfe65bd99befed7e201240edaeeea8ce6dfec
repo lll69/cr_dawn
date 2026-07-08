@@ -18,6 +18,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7225aa71_2dbb7026",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 4937707
+      },
+      "writtenOn": "2026-07-08T01:04:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "137f59e0_7464dcee",
+      "revId": "d79cfe65bd99befed7e201240edaeeea8ce6dfec",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d4689f46_e6d55d61",
@@ -31,6 +49,30 @@
       "writtenOn": "2026-07-07T20:38:33Z",
       "side": 1,
       "message": "Maybe add a `LetWithResult` into the IR builder (similar to AccessWithResult) then you could do something like:\n\n`b.InsertBefore(access, [\u0026] { b.LetWithResult(access-\u003eDetachResult(), access-\u003eObject()); }`",
+      "range": {
+        "startLine": 390,
+        "startChar": 0,
+        "endLine": 392,
+        "endChar": 68
+      },
+      "revId": "d79cfe65bd99befed7e201240edaeeea8ce6dfec",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a28e48c_2519fc0a",
+        "filename": "src/tint/lang/spirv/reader/lower/transpose_row_major.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 4937707
+      },
+      "writtenOn": "2026-07-08T01:04:13Z",
+      "side": 1,
+      "message": "Done. It does save iterating over all of the uses. I didn\u0027t see that pattern. Thanks.",
+      "parentUuid": "d4689f46_e6d55d61",
       "range": {
         "startLine": 390,
         "startChar": 0,
@@ -58,6 +100,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1cdda01d_dd14f639",
+        "filename": "src/tint/lang/spirv/reader/lower/transpose_row_major.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 4937707
+      },
+      "writtenOn": "2026-07-08T01:04:13Z",
+      "side": 1,
+      "message": "Yes. I\u0027m not sure why we don\u0027t destroy right away. I\u0027m guessing it is for extra safety because a pointer to the instruction will still exist.",
+      "parentUuid": "1f7089d4_05ba2116",
+      "revId": "d79cfe65bd99befed7e201240edaeeea8ce6dfec",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4371c981_92911011",
@@ -71,6 +131,24 @@
       "writtenOn": "2026-07-07T20:38:33Z",
       "side": 1,
       "message": "So, this would have been an empty access before? Was this returning a vec4 previously? I\u0027m not sure I see how the accesses above translated into these ones.",
+      "revId": "d79cfe65bd99befed7e201240edaeeea8ce6dfec",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6322d966_0a09b31e",
+        "filename": "src/tint/lang/spirv/reader/lower/transpose_row_major_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4882,
+      "author": {
+        "id": 4937707
+      },
+      "writtenOn": "2026-07-08T01:04:13Z",
+      "side": 1,
+      "message": "We start with \n\n    %5:ptr\u003cuniform, vec4\u003cf32\u003e, read\u003e \u003d access %4, 1i\n    %6:f32 \u003d load_vector_element %5, 2i\n    \nThe algorithm first processes the access instruction. It observes that this is an index into a row major matrix. It pops the last index and saves it for later.\n\nThen it process the load_vector_element. When doing that, it processes creates a new access with the 2, and then places the 1 in the load_vector element resulting in:\n\n    %5:ptr\u003cuniform, vec4\u003cf32\u003e, read\u003e \u003d access %4\n    %6:ptr\u003cuniform, vec4\u003cf32\u003e, read\u003e \u003d access %5, 2i\n    %7:f32 \u003d load_vector_element %6, 1i\n    \n The first access instruction is not valid. So I added code to replace the access with a let instruction when we popped the last index.",
+      "parentUuid": "4371c981_92911011",
       "revId": "d79cfe65bd99befed7e201240edaeeea8ce6dfec",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
