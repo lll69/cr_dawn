@@ -22,6 +22,30 @@
       },
       "revId": "45977eceab96af1582e07433537cab520ee5bbe1",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1156744f_772babdd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1002831
+      },
+      "writtenOn": "2026-07-08T04:07:55Z",
+      "side": 1,
+      "message": "As per our offline discussion, I think this should be fine for now.",
+      "parentUuid": "35e8a722_8384592c",
+      "range": {
+        "startLine": 16,
+        "startChar": 39,
+        "endLine": 17,
+        "endChar": 25
+      },
+      "revId": "45977eceab96af1582e07433537cab520ee5bbe1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
