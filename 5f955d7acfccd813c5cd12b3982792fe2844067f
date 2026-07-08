@@ -3,6 +3,46 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "35b0a929_0c1f25a0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 3470507
+      },
+      "writtenOn": "2026-07-08T15:34:52Z",
+      "side": 1,
+      "message": "Could you please fix the commit description?\n\n(e.g. removing the indentation) ?",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 0
+      },
+      "revId": "5f955d7acfccd813c5cd12b3982792fe2844067f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b04266e_df504a39",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3470507
+      },
+      "writtenOn": "2026-07-08T15:34:52Z",
+      "side": 1,
+      "message": "LGTM as well.\n\nI discussed with @cwallez@chromium.org who is doing some manual spanification in Dawn.\n\nI know we wanted to wait for the script removing the UNSAFE_TODO automatically, but maybe we can do it in a follow-up? Landing this patch quickly would avoid duplicated work, so it is fine landing it as is.",
+      "revId": "5f955d7acfccd813c5cd12b3982792fe2844067f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0dbdf828_549fd110",
         "filename": "src/dawn/tests/unittests/MathTests.cpp",
         "patchSetId": 4
@@ -14,6 +54,30 @@
       "writtenOn": "2026-06-19T13:09:14Z",
       "side": 1,
       "message": "Please let me know when you are able to automatically get rid of UNSAFE_TODO;",
+      "range": {
+        "startLine": 263,
+        "startChar": 27,
+        "endLine": 263,
+        "endChar": 43
+      },
+      "revId": "5f955d7acfccd813c5cd12b3982792fe2844067f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2c557f7_dc3e7d9b",
+        "filename": "src/dawn/tests/unittests/MathTests.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 3470507
+      },
+      "writtenOn": "2026-07-08T15:34:52Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "0dbdf828_549fd110",
       "range": {
         "startLine": 263,
         "startChar": 27,
