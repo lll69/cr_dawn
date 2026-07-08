@@ -350,6 +350,142 @@ struct State {
             TINT_ICE_ON_NO_MATCH);
     }
 
+    void DecomposeStructLoad(core::ir::Load* ld) {
+        auto* base_ptr = ld->From();
+        auto* ptr_ty = base_ptr->Type()->As<core::type::Pointer>();
+        auto* dst_str = ptr_ty->StoreType()->As<core::type::Struct>();
+        auto* src_str = ld->Result()->Type()->As<core::type::Struct>();
+        TINT_ASSERT(dst_str && src_str);
+
+        Vector<core::ir::Value*, 8> member_values;
+        b.InsertBefore(ld, [&] {
+            for (uint32_t i = 0; i < dst_str->Members().Length(); ++i) {
+                auto* member = dst_str->Members()[i];
+                auto* member_ptr_ty =
+                    ty.ptr(ptr_ty->AddressSpace(), member->Type(), ptr_ty->Access());
+                auto* member_ptr = b.Access(member_ptr_ty, base_ptr, u32(i))->Result();
+
+                auto* member_ld = b.Load(member_ptr);
+                member_values.Push(member_ld->Result());
+
+                // If the member type does not match between the source and
+                // destination type, then the member has been modified to
+                // contain an atomic. Queue the member access instruction to
+                // be fixed up (so its load usages are converted to atomic).
+                auto* src_member_ty = src_str->Members()[i]->Type();
+                if (src_member_ty != member_ptr_ty->UnwrapPtr()) {
+                    member_ld->Result()->SetType(src_member_ty);
+                    values_to_fix_usages_.Push(member_ptr);
+                }
+            }
+
+            auto* construct = b.Construct(src_str, std::move(member_values));
+            ld->Result()->ReplaceAllUsesWith(construct->Result());
+        });
+        ld->Destroy();
+    }
+
+    void DecomposeStructStore(core::ir::Store* st) {
+        auto* base_ptr = st->To();
+        auto* src_val = st->From();
+        auto* ptr_ty = base_ptr->Type()->As<core::type::Pointer>();
+        auto* dst_str = ptr_ty->StoreType()->As<core::type::Struct>();
+        auto* src_str = src_val->Type()->As<core::type::Struct>();
+        TINT_ASSERT(dst_str && src_str);
+
+        b.InsertBefore(st, [&] {
+            for (uint32_t i = 0; i < dst_str->Members().Length(); ++i) {
+                auto* member = dst_str->Members()[i];
+                auto* member_ptr_ty =
+                    ty.ptr(ptr_ty->AddressSpace(), member->Type(), ptr_ty->Access());
+                auto* member_ptr = b.Access(member_ptr_ty, base_ptr, u32(i))->Result();
+
+                auto* src_member_ty = src_str->Members()[i]->Type();
+                auto* member_val = b.Access(src_member_ty, src_val, u32(i))->Result();
+
+                b.Store(member_ptr, member_val);
+
+                // If the member type does not match between the source and
+                // destination type, then the member has been modified to
+                // contain an atomic. Queue the member access instruction to
+                // be fixed up (so its store usages are converted to atomic).
+                if (src_member_ty != member_ptr_ty->UnwrapPtr()) {
+                    values_to_fix_usages_.Push(member_ptr);
+                }
+            }
+        });
+        st->Destroy();
+    }
+
+    void DecomposeArrayLoad(core::ir::Load* ld) {
+        auto* base_ptr = ld->From();
+        auto* ptr_ty = base_ptr->Type()->As<core::type::Pointer>();
+        auto* dst_arr = ptr_ty->StoreType()->As<core::type::Array>();
+        auto* src_arr = ld->Result()->Type()->As<core::type::Array>();
+        TINT_ASSERT(dst_arr && src_arr);
+
+        Vector<core::ir::Value*, 8> elem_values;
+        b.InsertBefore(ld, [&] {
+            auto count = dst_arr->ConstantCount();
+            TINT_ASSERT(count);
+            for (uint32_t i = 0; i < *count; ++i) {
+                auto* elem_ptr_ty =
+                    ty.ptr(ptr_ty->AddressSpace(), dst_arr->ElemType(), ptr_ty->Access());
+                auto* elem_ptr = b.Access(elem_ptr_ty, base_ptr, u32(i))->Result();
+
+                auto* elem_ld = b.Load(elem_ptr);
+                // If the element type does not match between the source and
+                // destination type, then the element has been modified to
+                // contain an atomic. Leave the element load's type as the
+                // source type and queue the element access instruction to be
+                // fixed up (so its load usages are converted to atomic).
+                auto* src_elem_ty = src_arr->ElemType();
+                if (src_elem_ty != elem_ptr_ty->UnwrapPtr()) {
+                    elem_ld->Result()->SetType(src_elem_ty);
+                    values_to_fix_usages_.Push(elem_ptr);
+                }
+
+                elem_values.Push(elem_ld->Result());
+            }
+
+            auto* construct = b.Construct(src_arr, std::move(elem_values));
+            ld->Result()->ReplaceAllUsesWith(construct->Result());
+        });
+        ld->Destroy();
+    }
+
+    void DecomposeArrayStore(core::ir::Store* st) {
+        auto* base_ptr = st->To();
+        auto* src_val = st->From();
+        auto* ptr_ty = base_ptr->Type()->As<core::type::Pointer>();
+        auto* dst_arr = ptr_ty->StoreType()->As<core::type::Array>();
+        auto* src_arr = src_val->Type()->As<core::type::Array>();
+        TINT_ASSERT(dst_arr && src_arr);
+
+        b.InsertBefore(st, [&] {
+            auto count = dst_arr->ConstantCount();
+            TINT_ASSERT(count);
+            for (uint32_t i = 0; i < *count; ++i) {
+                auto* elem_ptr_ty =
+                    ty.ptr(ptr_ty->AddressSpace(), dst_arr->ElemType(), ptr_ty->Access());
+                auto* elem_ptr = b.Access(elem_ptr_ty, base_ptr, u32(i))->Result();
+
+                auto* elem_val = b.Access(src_arr->ElemType(), src_val, u32(i))->Result();
+
+                b.Store(elem_ptr, elem_val);
+
+                // If the element type does not match between the source and
+                // destination type, then the element has been modified to
+                // contain an atomic. Queue the element access instruction to
+                // be fixed up (so its store usages are converted to atomic).
+                if (src_arr->ElemType() != elem_ptr_ty->UnwrapPtr()) {
+                    values_to_fix_usages_.Push(elem_ptr);
+                }
+            }
+        });
+        st->Destroy();
+    }
+
     void ConvertUsagesToAtomic(core::ir::Value* val) {
         val->ForEachUseUnsorted([&](const core::ir::Usage& usage) {
             auto* inst = usage.instruction;
@@ -357,21 +493,35 @@ struct State {
             tint::Switch(  //
                 inst,
                 [&](core::ir::Load* ld) {
-                    TINT_ASSERT(ld->From()->Type()->UnwrapPtr()->Is<core::type::Atomic>());
+                    auto* T = ld->From()->Type()->UnwrapPtr();
+                    if (T->Is<core::type::Struct>()) {
+                        DecomposeStructLoad(ld);
+                    } else if (T->Is<core::type::Array>()) {
+                        DecomposeArrayLoad(ld);
+                    } else {
+                        TINT_ASSERT(ld->From()->Type()->UnwrapPtr()->Is<core::type::Atomic>());
 
-                    b.InsertBefore(ld, [&] {
-                        b.CallWithResult(ld->DetachResult(), core::BuiltinFn::kAtomicLoad,
-                                         ld->From());
-                    });
-                    ld->Destroy();
+                        b.InsertBefore(ld, [&] {
+                            b.CallWithResult(ld->DetachResult(), core::BuiltinFn::kAtomicLoad,
+                                             ld->From());
+                        });
+                        ld->Destroy();
+                    }
                 },
                 [&](core::ir::Store* st) {
-                    TINT_ASSERT(st->To()->Type()->UnwrapPtr()->Is<core::type::Atomic>());
+                    auto* T = st->To()->Type()->UnwrapPtr();
+                    if (T->Is<core::type::Struct>()) {
+                        DecomposeStructStore(st);
+                    } else if (T->Is<core::type::Array>()) {
+                        DecomposeArrayStore(st);
+                    } else {
+                        TINT_ASSERT(T->Is<core::type::Atomic>());
 
-                    b.InsertBefore(st, [&] {
-                        b.Call(ty.void_(), core::BuiltinFn::kAtomicStore, st->To(), st->From());
-                    });
-                    st->Destroy();
+                        b.InsertBefore(st, [&] {
+                            b.Call(ty.void_(), core::BuiltinFn::kAtomicStore, st->To(), st->From());
+                        });
+                        st->Destroy();
+                    }
                 },
                 [&](core::ir::Access* access) {
                     auto* res = access->Result();
