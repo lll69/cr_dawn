@@ -18,6 +18,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f66cfd7_a6573ae4",
+        "filename": "src/dawn/native/d3d11/BufferD3D11.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-08T17:23:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "54dee8ab_d98b87d0",
+      "revId": "4e3001c1d750fd25d99c002e7b8a9ccac95d0293",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ff3158e2_6bc4798e",
@@ -41,6 +59,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "da9966fd_d34c9526",
+        "filename": "src/dawn/native/d3d11/BufferD3D11.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-08T17:23:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff3158e2_6bc4798e",
+      "range": {
+        "startLine": 430,
+        "startChar": 4,
+        "endLine": 430,
+        "endChar": 15
+      },
+      "revId": "4e3001c1d750fd25d99c002e7b8a9ccac95d0293",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8e307285_0722344d",
@@ -54,6 +96,24 @@
       "writtenOn": "2026-07-07T08:09:46Z",
       "side": 1,
       "message": "Do you mean to check this in the code, or to make a TODO?",
+      "revId": "4e3001c1d750fd25d99c002e7b8a9ccac95d0293",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "589b200e_590832b8",
+        "filename": "src/dawn/native/d3d11/BufferD3D11.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 548,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-08T17:23:11Z",
+      "side": 1,
+      "message": "Oops, this was a question for myself, I forgot about it. I haven\u0027t figured out the answer though. Actually I have the same question about the D3D12 backend. I can\u0027t find what would initialize the buffer before it gets mapped, or initialize the mapping after it\u0027s mapped.",
+      "parentUuid": "8e307285_0722344d",
       "revId": "4e3001c1d750fd25d99c002e7b8a9ccac95d0293",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
