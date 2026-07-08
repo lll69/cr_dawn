@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3add035a_cb6dabbe",
+        "filename": "src/dawn/wire/client/Device.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-08T18:01:34Z",
+      "side": 1,
+      "message": "nit: Maybe something like \"IsKnownLost\" since it\u0027s reflecting a server-side state.",
+      "range": {
+        "startLine": 236,
+        "startChar": 13,
+        "endLine": 236,
+        "endChar": 19
+      },
+      "revId": "01bcf4122948b83142c76e87981012939cf33a38",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0d2f6d9_d6e4293e",
+        "filename": "src/dawn/wire/client/Surface.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-08T18:01:34Z",
+      "side": 1,
+      "message": "Is it OK that this now runs when the device is lost but not destroyed?",
+      "revId": "01bcf4122948b83142c76e87981012939cf33a38",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
