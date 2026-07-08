@@ -70,7 +70,7 @@ class ShaderModule::CompilationInfoEvent final : public TrackedEvent {
         mShader->mMessages.reserve(info->messageCount);
         mShader->mUtf16s.reserve(info->messageCount);
         for (size_t i = 0; i < info->messageCount; i++) {
-            DAWN_UNSAFE_TODO(DAWN_ASSERT(info->messages[i].length != WGPU_STRLEN));
+            DAWN_ASSERT(info->messages[i].length != WGPU_STRLEN);
             mShader->mMessageStrings.push_back(
                 ToString(DAWN_UNSAFE_TODO(info->messages[i]).message));
             mShader->mMessages.push_back(DAWN_UNSAFE_TODO(info->messages[i]));
