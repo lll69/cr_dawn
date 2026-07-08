@@ -51,7 +51,7 @@ MaybeError OpenGLVersion::Initialize(GLGetProcProc getProc) {
         mMinorVersion = DAWN_UNSAFE_TODO(version[12]) - '0';
 
         // The minor version shouldn't get to two digits.
-        DAWN_UNSAFE_TODO(DAWN_ASSERT(strlen(version) <= 13 || !isdigit(version[13])));
+        DAWN_ASSERT(strlen(version) <= 13 || !isdigit(version[13]));
     } else {
         // OpenGL spec states the GL_VERSION string will be in the following format:
         // <version number><space><vendor-specific information>
@@ -63,7 +63,7 @@ MaybeError OpenGLVersion::Initialize(GLGetProcProc getProc) {
         mMinorVersion = DAWN_UNSAFE_TODO(version[2]) - '0';
 
         // The minor version shouldn't get to two digits.
-        DAWN_UNSAFE_TODO(DAWN_ASSERT(strlen(version) <= 3 || !isdigit(version[3])));
+        DAWN_ASSERT(strlen(version) <= 3 || !isdigit(version[3]));
     }
 
     return {};
