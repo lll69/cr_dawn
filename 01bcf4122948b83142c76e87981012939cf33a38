@@ -81,6 +81,24 @@
       "parentUuid": "b0d2f6d9_d6e4293e",
       "revId": "01bcf4122948b83142c76e87981012939cf33a38",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64c4eee2_33c023c4",
+        "filename": "src/dawn/wire/client/Surface.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-08T21:19:20Z",
+      "side": 1,
+      "message": "GetCurrentTexture is weird because it\u0027s trying to span the two-timeline spec of WebGPU with the one-timeline spec of Canvas (where the multithread/multiprocess is supposed to be an implementation detail). But yes I think this seems correct.",
+      "parentUuid": "f0099b21_b7a25df7",
+      "revId": "01bcf4122948b83142c76e87981012939cf33a38",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
