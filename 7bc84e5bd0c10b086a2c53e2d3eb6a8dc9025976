@@ -39,6 +39,30 @@
       },
       "revId": "7bc84e5bd0c10b086a2c53e2d3eb6a8dc9025976",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77eb6ef3_48b257b8",
+        "filename": "src/dawn/tests/white_box/SharedBufferMemoryTests_win.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2026-07-08T03:27:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a2d91fd6_db5e0599",
+      "range": {
+        "startLine": 340,
+        "startChar": 0,
+        "endLine": 364,
+        "endChar": 0
+      },
+      "revId": "7bc84e5bd0c10b086a2c53e2d3eb6a8dc9025976",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
