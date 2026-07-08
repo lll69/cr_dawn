@@ -22,6 +22,30 @@
       },
       "revId": "956ed31b0fb2d640405a459c4ca90862d5c61d3a",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df282eab_40421111",
+        "filename": "src/dawn/native/IndirectDrawValidationEncoder.cpp",
+        "patchSetId": 20
+      },
+      "lineNbr": 654,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-08T21:15:16Z",
+      "side": 1,
+      "message": "I just found the `\u0026DAWN_UNSAFE_TODO(batchData[batch.dataBufferOffset])` hard to read, I\u0027ve also started to move away from `\u0026arr[i]` to get a pointer to more than one element. Really what I should do here is use a subspan though, so it\u0027s checked.",
+      "parentUuid": "4056b297_eb77a7d5",
+      "range": {
+        "startLine": 654,
+        "startChar": 21,
+        "endLine": 654,
+        "endChar": 86
+      },
+      "revId": "956ed31b0fb2d640405a459c4ca90862d5c61d3a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
