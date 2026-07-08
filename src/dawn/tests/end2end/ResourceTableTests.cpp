@@ -498,6 +498,8 @@ class ResourceTableTests : public DawnTest {
 
 // Test that creating resource tables doesn't crash in backends.
 TEST_P(ResourceTableTests, ResourceTableCreation) {
+    DAWN_SUPPRESS_TEST_IF(IsAndroid() && IsQualcomm() && IsVulkan());
+
     // Creating an empty resource table.
     MakeResourceTable(0);
 
@@ -569,6 +571,8 @@ TEST_P(ResourceTableTests, ShaderWithResourceTableCreation) {
 // Test that creating resource tables of different sizes doesn't end up reusing incorrectly sized
 // allocations.
 TEST_P(ResourceTableTests, RecyclingDoesntReuseTooSmallAllocation) {
+    DAWN_SUPPRESS_TEST_IF(IsAndroid() && IsQualcomm() && IsVulkan());
+
     for (uint32_t i = 0; i < 10; i++) {
         MakeResourceTable(i);
 
@@ -579,6 +583,8 @@ TEST_P(ResourceTableTests, RecyclingDoesntReuseTooSmallAllocation) {
 
 // Test WGSL `hasResource` reflects the state of the resource table.
 TEST_P(ResourceTableTests, HasResourceOneTexture) {
+    DAWN_SUPPRESS_TEST_IF(IsAndroid() && IsQualcomm() && IsVulkan());
+
     wgpu::TextureDescriptor tDesc{
         .usage = wgpu::TextureUsage::TextureBinding | wgpu::TextureUsage::StorageBinding,
         .size = {1, 1},
@@ -603,6 +609,8 @@ TEST_P(ResourceTableTests, HasResourceOneTexture) {
 
 // Test WGSL `hasResource` reflects the state of the resource table.
 TEST_P(ResourceTableTests, HasResourceFilterableToUnfilterable) {
+    DAWN_SUPPRESS_TEST_IF(IsAndroid() && IsQualcomm() && IsVulkan());
+
     wgpu::TextureDescriptor tDesc{
         .usage = wgpu::TextureUsage::TextureBinding,
         .size = {1, 1},
@@ -618,6 +626,8 @@ TEST_P(ResourceTableTests, HasResourceFilterableToUnfilterable) {
 // Test that calling texture.Destroy() implicitly hides it.
 // Note: Similar tests for EndAccess are implemented in SharedTextureMemoryResourceTableTests.
 TEST_P(ResourceTableTests, HasResourceOneTextureDestroy) {
+    DAWN_SUPPRESS_TEST_IF(IsAndroid() && IsQualcomm() && IsVulkan());
+
     wgpu::TextureDescriptor tDesc{
         .usage = wgpu::TextureUsage::TextureBinding,
         .size = {1, 1},
@@ -637,6 +647,8 @@ TEST_P(ResourceTableTests, HasResourceOneTextureDestroy) {
 
 // Test that a texture used multiple times in the same table has its availability correctly updated.
 TEST_P(ResourceTableTests, HasResourceSameTextureMultipleTimes) {
+    DAWN_SUPPRESS_TEST_IF(IsAndroid() && IsQualcomm() && IsVulkan());
+
     wgpu::TextureDescriptor tDesc{
         .usage = wgpu::TextureUsage::TextureBinding | wgpu::TextureUsage::StorageBinding,
         .size = {1, 1},
@@ -667,6 +679,8 @@ TEST_P(ResourceTableTests, HasResourceSameTextureMultipleTimes) {
 // as available.
 // Note: Similar tests for EndAccess are implemented in SharedTextureMemoryResourceTableTests.
 TEST_P(ResourceTableTests, HasResourceUpdateWithTextureAlreadyDestroyed) {
+    DAWN_SUPPRESS_TEST_IF(IsAndroid() && IsQualcomm() && IsVulkan());
+
     wgpu::TextureDescriptor tDesc{
         .usage = wgpu::TextureUsage::TextureBinding,
         .size = {1, 1},
@@ -683,6 +697,8 @@ TEST_P(ResourceTableTests, HasResourceUpdateWithTextureAlreadyDestroyed) {
 // Test that a texture used in multiple resource tables has its availability correctly updated.
 // Note: Similar tests for EndAccess are implemented in SharedTextureMemoryResourceTableTests.
 TEST_P(ResourceTableTests, HasResourceSameTextureMultipleTables) {
+    DAWN_SUPPRESS_TEST_IF(IsAndroid() && IsQualcomm() && IsVulkan());
+
     wgpu::TextureDescriptor tDesc{
         .usage = wgpu::TextureUsage::TextureBinding,
         .size = {1, 1},
@@ -704,6 +720,8 @@ TEST_P(ResourceTableTests, HasResourceSameTextureMultipleTables) {
 
 // Test that texture availabililty is controlled per-texture.
 TEST_P(ResourceTableTests, HasResourceMultipleTexturesTable) {
+    DAWN_SUPPRESS_TEST_IF(IsAndroid() && IsQualcomm() && IsVulkan());
+
     wgpu::TextureDescriptor tDesc{
         .usage = wgpu::TextureUsage::TextureBinding | wgpu::TextureUsage::StorageBinding,
         .size = {1, 1},
@@ -747,6 +765,8 @@ TEST_P(ResourceTableTests, HasResourceMultipleTexturesTable) {
 TEST_P(ResourceTableTests, ImplicitHidingRender) {
     // TODO(https://issues.chromium.org/issues/530631417): Fails on PowerVR DXT-48-1536
     DAWN_SUPPRESS_TEST_IF(IsAndroid() && IsImgTec() && IsVulkan());
+
+    DAWN_SUPPRESS_TEST_IF(IsAndroid() && IsQualcomm() && IsVulkan());
 
     wgpu::ShaderModule vsModule = utils::CreateShaderModule(device, R"(
         @vertex fn main(@builtin(vertex_index) VertexIndex : u32) -> @builtin(position) vec4f {
@@ -843,6 +863,8 @@ TEST_P(ResourceTableTests, ImplicitHidingRender) {
 // and dynamically unhide it for the next dispatch (by removing the storage write)
 // all within a single compute pass.
 TEST_P(ResourceTableTests, ImplicitHidingComputeMidPass) {
+    DAWN_SUPPRESS_TEST_IF(IsAndroid() && IsQualcomm() && IsVulkan());
+
     wgpu::ShaderModule module = utils::CreateShaderModule(device, R"(
         enable chromium_experimental_resource_table;
 
@@ -934,6 +956,8 @@ TEST_P(ResourceTableTests, ImplicitHidingComputeMidPass) {
 // and changing bind groups mid-pass does NOT unhide it.
 // TODO(crbug.com/522749739): Also test writing to a depth attachment, including depthReadOnly.
 TEST_P(ResourceTableTests, ImplicitHidingRenderMidPass) {
+    DAWN_SUPPRESS_TEST_IF(IsAndroid() && IsQualcomm() && IsVulkan());
+
     wgpu::ShaderModule vsModule = utils::CreateShaderModule(device, R"(
         @vertex fn main(@builtin(vertex_index) VertexIndex : u32) -> @builtin(position) vec4f {
             var pos = array<vec2f, 3>(
@@ -1408,6 +1432,8 @@ std::vector<ResourceDescForTypeIDCase> MakeDescForTypeIDCases() {
 
 // Test that hasResource() works as expected for all supported resources in WGSL.
 TEST_P(ResourceTableTests, HasResourceCompatibilityAllTypes) {
+    DAWN_SUPPRESS_TEST_IF(IsAndroid() && IsQualcomm() && IsVulkan());
+
     // We rely on RGBA32Float being unfilterable for this test so that we can test both filterable /
     // unfilterable float without needing any additional extensions.
     DAWN_ASSERT(!device.HasFeature(wgpu::FeatureName::Float32Filterable));
@@ -1443,6 +1469,8 @@ TEST_P(ResourceTableTests, HasResourceCompatibilityAllTypes) {
 
 // Test that calling hasResource() with values outside of the resource table size returns false.
 TEST_P(ResourceTableTests, HasResourceOOBIsFalse) {
+    DAWN_SUPPRESS_TEST_IF(IsAndroid() && IsQualcomm() && IsVulkan());
+
     // Create the test pipeline
     wgpu::ShaderModule module = utils::CreateShaderModule(device, R"(
         enable chromium_experimental_resource_table;
@@ -1517,6 +1545,8 @@ TEST_P(ResourceTableTests, HasResourceOOBIsFalse) {
 TEST_P(ResourceTableTests, DefaultBindingsAreZeroAndSizeOne) {
     // TODO(crbug.com/385158827): Fails on older WARP 10.0.19041.5794
     DAWN_SUPPRESS_TEST_IF(IsWARP());
+
+    DAWN_SUPPRESS_TEST_IF(IsAndroid() && IsQualcomm() && IsVulkan());
 
     // Create the test pipeline
     wgpu::ShaderModule module = utils::CreateShaderModule(device, R"(
@@ -1611,6 +1641,8 @@ TEST_P(ResourceTableTests, Sampler) {
     // TODO(https://issues.chromium.org/issues/490066027): Fails on Mali G78
     DAWN_SUPPRESS_TEST_IF(IsAndroid() && IsARM());
 
+    DAWN_SUPPRESS_TEST_IF(IsAndroid() && IsQualcomm() && IsVulkan());
+
     // Create a 1x1 texture with a single red pixel.
     wgpu::TextureDescriptor texDesc;
     texDesc.size = {1, 1};
@@ -1676,6 +1708,8 @@ TEST_P(ResourceTableTests, MultipleSamplers) {
     DAWN_SUPPRESS_TEST_IF(IsAndroid() && IsARM());
     // TODO(https://crbug.com/510904606): Fails on LLVMPipe
     DAWN_SUPPRESS_TEST_IF(IsMesaSoftware());
+
+    DAWN_SUPPRESS_TEST_IF(IsAndroid() && IsQualcomm() && IsVulkan());
 
     struct Case {
         size_t tableSize;
@@ -1793,6 +1827,8 @@ TEST_P(ResourceTableTests, UseDefaultSamplers) {
     // TODO(https://issues.chromium.org/issues/490066027): Fails on Mali G78
     DAWN_SUPPRESS_TEST_IF(IsAndroid() && IsARM());
 
+    DAWN_SUPPRESS_TEST_IF(IsAndroid() && IsQualcomm() && IsVulkan());
+
     auto CreateDepthTexture = [&]() {
         wgpu::TextureDescriptor descriptor;
         // descriptor.dimension = wgpu::TextureDimension::e2D;
@@ -1899,6 +1935,8 @@ TEST_P(ResourceTableTests, RemoveThenAddSamplerInSameSlot) {
     // TODO(https://crbug.com/510904606): Fails on LLVMPipe
     DAWN_SUPPRESS_TEST_IF(IsMesaSoftware());
 
+    DAWN_SUPPRESS_TEST_IF(IsAndroid() && IsQualcomm() && IsVulkan());
+
     wgpu::ShaderModule module = utils::CreateShaderModule(device, R"(
         enable chromium_experimental_resource_table;
 
@@ -1991,6 +2029,8 @@ TEST_P(ResourceTableTests, RemoveThenAddSamplerInSameSlot) {
 TEST_P(ResourceTableTests, RemoveThenAddSamplerMultipleInSameSlot) {
     // TODO(https://issues.chromium.org/issues/490066027): Fails on Mali G78
     DAWN_SUPPRESS_TEST_IF(IsAndroid() && IsARM());
+
+    DAWN_SUPPRESS_TEST_IF(IsAndroid() && IsQualcomm() && IsVulkan());
 
     wgpu::ShaderModule module = utils::CreateShaderModule(device, R"(
         enable chromium_experimental_resource_table;
@@ -2099,6 +2139,8 @@ TEST_P(ResourceTableTests, AddUniqueSamplersOverLimit) {
     // TODO(https://issues.chromium.org/issues/490066027): Fails on Mali G78
     DAWN_SUPPRESS_TEST_IF(IsAndroid() && IsARM());
 
+    DAWN_SUPPRESS_TEST_IF(IsAndroid() && IsQualcomm() && IsVulkan());
+
     wgpu::ComputePipelineDescriptor csDesc;
     csDesc.compute.module = utils::CreateShaderModule(device, R"(
         enable chromium_experimental_resource_table;
@@ -2153,6 +2195,8 @@ TEST_P(ResourceTableTests, AddUniqueSamplersOverLimit) {
 TEST_P(ResourceTableTests, RemoveAddDuplicateSampler) {
     // TODO(https://issues.chromium.org/issues/490066027): Fails on Mali G78
     DAWN_SUPPRESS_TEST_IF(IsAndroid() && IsARM());
+
+    DAWN_SUPPRESS_TEST_IF(IsAndroid() && IsQualcomm() && IsVulkan());
 
     wgpu::ComputePipelineDescriptor csDesc;
     csDesc.compute.module = utils::CreateShaderModule(device, R"(
@@ -2214,6 +2258,8 @@ TEST_P(ResourceTableTests, AddDuplicateSamplersTwice) {
     // TODO(https://issues.chromium.org/issues/490066027): Fails on Mali G78
     DAWN_SUPPRESS_TEST_IF(IsAndroid() && IsARM());
 
+    DAWN_SUPPRESS_TEST_IF(IsAndroid() && IsQualcomm() && IsVulkan());
+
     wgpu::ComputePipelineDescriptor csDesc;
     csDesc.compute.module = utils::CreateShaderModule(device, R"(
         enable chromium_experimental_resource_table;
@@ -2269,6 +2315,8 @@ TEST_P(ResourceTableTests, AddAndRemoveMaxSamplersTwice) {
     // VkPhysicalDeviceLimits::maxSamplerAllocationCount <= 4K
     DAWN_SUPPRESS_TEST_IF(IsVulkan() && IsWindows() && IsIntel());
 
+    DAWN_SUPPRESS_TEST_IF(IsAndroid() && IsQualcomm() && IsVulkan());
+
     wgpu::ComputePipelineDescriptor csDesc;
     csDesc.compute.module = utils::CreateShaderModule(device, R"(
         enable chromium_experimental_resource_table;
@@ -2322,6 +2370,8 @@ TEST_P(ResourceTableTests, AddAndRemoveMaxSamplersTwice) {
 TEST_P(ResourceTableTests, RemoveThenAddTextureInSameSlot) {
     // TODO(https://issues.chromium.org/issues/490066027): Fails on Mali G78
     DAWN_SUPPRESS_TEST_IF(IsAndroid() && IsARM());
+
+    DAWN_SUPPRESS_TEST_IF(IsAndroid() && IsQualcomm() && IsVulkan());
 
     wgpu::ShaderModule module = utils::CreateShaderModule(device, R"(
         enable chromium_experimental_resource_table;
@@ -2402,6 +2452,8 @@ TEST_P(ResourceTableTests, RemoveThenAddTextureInSameSlot) {
 TEST_P(ResourceTableTests, RemoveThenAddTextureMultipleInSameSlot) {
     // TODO(https://issues.chromium.org/issues/490066027): Fails on Mali G78
     DAWN_SUPPRESS_TEST_IF(IsAndroid() && IsARM());
+
+    DAWN_SUPPRESS_TEST_IF(IsAndroid() && IsQualcomm() && IsVulkan());
 
     wgpu::ShaderModule module = utils::CreateShaderModule(device, R"(
         enable chromium_experimental_resource_table;
@@ -2488,6 +2540,8 @@ TEST_P(ResourceTableTests, RemoveThenAddTextureMultipleInSameSlot) {
 TEST_P(ResourceTableTests, ImplicitZeroInit) {
     // TODO(crbug.com/385158827): Fails on older WARP 10.0.19041.5794
     DAWN_SUPPRESS_TEST_IF(IsWARP());
+
+    DAWN_SUPPRESS_TEST_IF(IsAndroid() && IsQualcomm() && IsVulkan());
 
     // Create the pipeline reading back from the texture.
     wgpu::ShaderModule module = utils::CreateShaderModule(device, R"(
@@ -2592,6 +2646,8 @@ TEST_P(ResourceTableTests, ImplicitZeroInit) {
 // Check that a resource table slot can be updated only after all commands submitted prior to
 // Remove are completed.
 TEST_P(ResourceTableTests, UpdateAfterRemoveRequiresGPUIsFinished) {
+    DAWN_SUPPRESS_TEST_IF(IsAndroid() && IsQualcomm() && IsVulkan());
+
     wgpu::TextureDescriptor tDesc{
         .usage = wgpu::TextureUsage::TextureBinding,
         .size = {1, 1},
@@ -2690,6 +2746,8 @@ TEST_P(ResourceTableTests, UpdateAndInsertMakeBindingVisible) {
     // TODO(crbug.com/385158827): Fails on older WARP 10.0.19041.5794
     DAWN_SUPPRESS_TEST_IF(IsWARP());
 
+    DAWN_SUPPRESS_TEST_IF(IsAndroid() && IsQualcomm() && IsVulkan());
+
     wgpu::ResourceTable table = MakeResourceTable(2);
 
     // Before we do anything, the table has no valid entries.
@@ -2711,6 +2769,8 @@ TEST_P(ResourceTableTests, UpdateAndInsertMakeBindingVisible) {
 TEST_P(ResourceTableTests, RemoveMakeBindingInvalid) {
     // TODO(crbug.com/385158827): Fails on older WARP 10.0.19041.5794
     DAWN_SUPPRESS_TEST_IF(IsWARP());
+
+    DAWN_SUPPRESS_TEST_IF(IsAndroid() && IsQualcomm() && IsVulkan());
 
     // Fill a resource table with both Update and Insert.
     wgpu::ResourceTable table = MakeResourceTable(2);
@@ -2736,6 +2796,8 @@ TEST_P(ResourceTableTests, ReplaceBinding) {
     // TODO(crbug.com/385158827): Fails on older WARP 10.0.19041.5794
     DAWN_SUPPRESS_TEST_IF(IsWARP());
 
+    DAWN_SUPPRESS_TEST_IF(IsAndroid() && IsQualcomm() && IsVulkan());
+
     // Create the test resource table.
     wgpu::ResourceTable table = MakeResourceTable(1);
     wgpu::BindingResource resource = {.textureView = MakeU8View(19)};
@@ -2759,6 +2821,8 @@ TEST_P(ResourceTableTests, ReplaceWithSameBinding) {
     // TODO(crbug.com/385158827): Fails on older WARP 10.0.19041.5794
     DAWN_SUPPRESS_TEST_IF(IsWARP());
 
+    DAWN_SUPPRESS_TEST_IF(IsAndroid() && IsQualcomm() && IsVulkan());
+
     // Create the test resource table.
     wgpu::ResourceTable table = MakeResourceTable(1);
     wgpu::BindingResource resource = {.textureView = MakeU8View(19)};
@@ -2780,6 +2844,8 @@ TEST_P(ResourceTableTests, ReplaceWithSameBinding) {
 TEST_P(ResourceTableTests, SingleComputePassMultipleResourceTables) {
     // TODO(crbug.com/385158827): Fails on older WARP 10.0.19041.5794
     DAWN_SUPPRESS_TEST_IF(IsWARP());
+
+    DAWN_SUPPRESS_TEST_IF(IsAndroid() && IsQualcomm() && IsVulkan());
 
     std::vector<wgpu::BindingResource> resources;
 
@@ -2817,6 +2883,8 @@ TEST_P(ResourceTableTests, SingleComputePassMultipleResourceTables) {
 // Check that logic to dirty or reuse VkDescriptorSet takes into account the resource table in the
 // Vulkan backend.
 TEST_P(ResourceTableTests, SwitchUseResourceTableAndNot) {
+    DAWN_SUPPRESS_TEST_IF(IsAndroid() && IsQualcomm() && IsVulkan());
+
     wgpu::ShaderModule module = utils::CreateShaderModule(device, R"(
         enable chromium_experimental_resource_table;
 

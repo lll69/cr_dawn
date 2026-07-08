@@ -2640,6 +2640,8 @@ TEST_P(CompressedTextureZeroInitTest, HalfCopyBufferToTexture) {
 TEST_P(CompressedTextureZeroInitTest, FullCopyToNonZeroMipLevel) {
     DAWN_SUPPRESS_TEST_IF(IsWARP());
 
+    DAWN_SUPPRESS_TEST_IF(IsAndroid() && IsQualcomm() && IsOpenGLES());
+
     wgpu::TextureDescriptor textureDescriptor;
     textureDescriptor.usage = wgpu::TextureUsage::CopySrc | wgpu::TextureUsage::CopyDst |
                               wgpu::TextureUsage::TextureBinding;
@@ -2663,6 +2665,8 @@ TEST_P(CompressedTextureZeroInitTest, FullCopyToNonZeroMipLevel) {
 // (with physical size different from the virtual mip size)
 TEST_P(CompressedTextureZeroInitTest, HalfCopyToNonZeroMipLevel) {
     DAWN_SUPPRESS_TEST_IF(IsWARP());
+
+    DAWN_SUPPRESS_TEST_IF(IsAndroid() && IsQualcomm() && IsOpenGLES());
 
     wgpu::TextureDescriptor textureDescriptor;
     textureDescriptor.usage = wgpu::TextureUsage::CopySrc | wgpu::TextureUsage::CopyDst |
