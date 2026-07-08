@@ -24,6 +24,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "144d0d1f_819af2d0",
+        "filename": "src/dawn/wire/client/Device.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1002831
+      },
+      "writtenOn": "2026-07-08T20:53:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3add035a_cb6dabbe",
+      "range": {
+        "startLine": 236,
+        "startChar": 13,
+        "endLine": 236,
+        "endChar": 19
+      },
+      "revId": "01bcf4122948b83142c76e87981012939cf33a38",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b0d2f6d9_d6e4293e",
@@ -37,6 +61,24 @@
       "writtenOn": "2026-07-08T18:01:34Z",
       "side": 1,
       "message": "Is it OK that this now runs when the device is lost but not destroyed?",
+      "revId": "01bcf4122948b83142c76e87981012939cf33a38",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0099b21_b7a25df7",
+        "filename": "src/dawn/wire/client/Surface.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1002831
+      },
+      "writtenOn": "2026-07-08T20:53:55Z",
+      "side": 1,
+      "message": "I decided to remove this branch entirely because I actually think it\u0027s wrong now. Looking at the spec, this is supposed to check if the server device is lost and then generate a validation error and error texture appropriately. This can only happen by just sending the command to the server so we should just unconditionally send the command.",
+      "parentUuid": "b0d2f6d9_d6e4293e",
       "revId": "01bcf4122948b83142c76e87981012939cf33a38",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
