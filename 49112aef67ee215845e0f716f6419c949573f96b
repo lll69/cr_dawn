@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "888c3743_7f7f5eaa",
+        "filename": "src/dawn/native/SharedBufferMemory.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-08T09:31:29Z",
+      "side": 1,
+      "message": "nit: that\u0027s backend specific and ultimately too much detail here.\n```suggestion\n    // Returns true if the underlying resource can be written by the CPU, detect by checking for MapWrite in the properties.\n```",
+      "range": {
+        "startLine": 60,
+        "startChar": 72,
+        "endLine": 61,
+        "endChar": 88
+      },
+      "revId": "49112aef67ee215845e0f716f6419c949573f96b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1cd353e6_da85b0bd",
+        "filename": "src/dawn/native/SharedResourceMemory.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-08T09:31:29Z",
+      "side": 1,
+      "message": "I\u0027m confused, mappedAtCreation uses a staging buffer when the resource is not CPU writable, what\u0027s different about that in this case? If we don\u0027t want to use the staging buffer for mappedAtCreation SBMs then it seems that we should do this check in CreateBuffer that mappedAtCreation \u003d\u003d true requires MapWrite in the properties no?",
+      "revId": "49112aef67ee215845e0f716f6419c949573f96b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
