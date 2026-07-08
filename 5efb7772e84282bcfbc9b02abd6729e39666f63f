@@ -33,6 +33,24 @@
       "message": "I\u0027m working on that here https://dawn-review.git.corp.google.com/c/dawn/+/320995 but MSVC was causing issues and I still need to set up my Windows box. Can we add a TODO in [1] instead?",
       "revId": "5efb7772e84282bcfbc9b02abd6729e39666f63f",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a1608c7_9e6ea4cf",
+        "filename": "src/utils/span.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-08T19:04:58Z",
+      "side": 1,
+      "message": "Eh, no TODO needed, it doesn\u0027t really matter to fix later.",
+      "parentUuid": "9846dd19_0b86213b",
+      "revId": "5efb7772e84282bcfbc9b02abd6729e39666f63f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
