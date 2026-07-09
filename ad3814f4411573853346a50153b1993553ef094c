@@ -277,6 +277,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1be621e2_4203080c",
+        "filename": "src/dawn/native/DeviceGuard.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1002701
+      },
+      "writtenOn": "2026-07-09T22:44:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20a9e5c9_4e669aaf",
+      "revId": "ad3814f4411573853346a50153b1993553ef094c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dfef679d_e05aaa36",
