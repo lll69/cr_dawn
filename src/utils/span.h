@@ -211,6 +211,12 @@ class SpanBase {
     // Returns a reference to the element of this at `index`. Will DAWN_CHECK() if OOB.
     constexpr reference operator[](Index index) const noexcept { return at(index); }
 
+    // Returns a pointer at index. Will DAWN_CHECK() if OOB.
+    constexpr pointer get_at(Index index) const {
+        DAWN_CHECK(index < size());
+        return DAWN_UNSAFE_TODO(data() + checked_cast<size_t>(index));
+    }
+
     // Returns a pointer at the contents of this.
     constexpr pointer data() const noexcept { return mData; }
 
