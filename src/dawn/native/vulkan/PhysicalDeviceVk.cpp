@@ -1107,7 +1107,13 @@ void PhysicalDevice::SetupBackendDeviceToggles(dawn::platform::Platform* platfor
     if (!GetDeviceInfo().HasExt(DeviceExt::ZeroInitializeWorkgroupMemory) ||
         GetDeviceInfo().zeroInitializeWorkgroupMemoryFeatures.shaderZeroInitializeWorkgroupMemory ==
             VK_FALSE ||
+<<<<<<< HEAD   (ca8c3eaadfeb15a8bd9be881a0e00f8f69957cd4 [M144-LTS][dawn][native] Dirty the validation aspect on SetI)
         IsAndroidARM()) {
+||||||| BASE   (9162c191dc179b9fb1d92a6e195d1416f9bfb523 Reland "[emscripten] Add support for immediates")
+        IsAndroidARM() || gpu_info::IsImgTec(GetVendorId())) {
+=======
+        gpu_info::IsARM(GetVendorId()) || gpu_info::IsImgTec(GetVendorId())) {
+>>>>>>> CHANGE (1147935a18b4dc9509d180621486ba78474f0c6b ZeroInit workaround on all Mali, not just Android)
         deviceToggles->ForceSet(Toggle::VulkanUseZeroInitializeWorkgroupMemoryExtension, false);
     }
     // By default try to initialize workgroup memory with OpConstantNull according to the Vulkan
