@@ -434,8 +434,9 @@ struct State {
     }
 
     /// @returns true if the immediate buffer_sizes member's array element type is a vector (the
-    /// vec4<u32> packing kept by backends that read the immediate struct directly), false when it is
-    /// a scalar u32 (the tightly packed layout produced when the immediate access is decomposed).
+    /// vec4<u32> packing kept by backends that read the immediate struct directly), false when it
+    /// is a scalar u32 (the tightly packed layout produced when the immediate access is
+    /// decomposed).
     bool BufferSizesElementIsVec4() {
         auto* ptr = immediate_data_layout.var->Result()->Type()->As<core::type::Pointer>();
         auto* str = ptr->StoreType()->As<core::type::Struct>();
@@ -479,8 +480,8 @@ struct State {
                 // element that correspond to the index that we want. For immediate data the element
                 // type is whatever the writer declared: HLSL decomposes immediate access into a
                 // tightly packed array<u32> (read the u32 directly by index), while backends that
-                // access the immediate struct directly may keep an array<vec4<u32>> (find the vector
-                // and element like the uniform path).
+                // access the immediate struct directly may keep an array<vec4<u32>> (find the
+                // vector and element like the uniform path).
                 const uint32_t size_index = bindpoint_to_size_index.at(info.binding_point);
                 Value* total_buffer_size = nullptr;
                 if (from_uniform) {
@@ -503,8 +504,8 @@ struct State {
                         ty.ptr(immediate, ty.array(ty.u32(), buffer_sizes_array_elements_num)),
                         immediate_data_layout.var,
                         u32(immediate_data_layout.IndexOf(buffer_sizes_offset)));
-                    auto* size_ptr = b.Access(ty.ptr(immediate, ty.u32()),
-                                              buffer_sizes->Result(), u32(size_index));
+                    auto* size_ptr = b.Access(ty.ptr(immediate, ty.u32()), buffer_sizes->Result(),
+                                              u32(size_index));
                     total_buffer_size = b.Load(size_ptr)->Result();
                 }
 

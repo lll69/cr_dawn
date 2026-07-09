@@ -115,6 +115,12 @@ class UserImmediatesTrackerBase {
         }
     }
 
+    void UpdateImmediates(size_t dataOffset, Span<const std::byte> data) {
+        if (WriteImmediates(dataOffset, data)) {
+            mDirty |= GetImmediateBlockBits(dataOffset, data.size());
+        }
+    }
+
     // Writes data into the immediate content at dataOffset if it differs from what is already
     // there. Returns true if the content changed.
     bool WriteImmediates(size_t dataOffset, Span<const std::byte> data) {
