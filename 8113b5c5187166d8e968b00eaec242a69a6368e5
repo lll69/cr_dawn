@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27c02d38_c051f20f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002831
+      },
+      "writtenOn": "2026-07-09T23:57:00Z",
+      "side": 1,
+      "message": "I have incorporated the some of these changes in my chain. FWIW, the following files I don\u0027t think I have touched yet so if you wanted to land those changes, you could probably revert the other files and keep those changes. +2 for that purpose on this CL.\n\nUnchanged in my chain ATM:\nsrc/dawn/wire/ChunkedCommandSerializer.h\nsrc/dawn/wire/client/ClientInlineMemoryTransferService.cpp\nsrc/dawn/wire/server/ServerQueue.cpp",
+      "revId": "8113b5c5187166d8e968b00eaec242a69a6368e5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
