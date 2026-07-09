@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad77ba9b_e94ed723",
+        "filename": "src/utils/BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2026-07-09T20:05:16Z",
+      "side": 1,
+      "message": "Wow this is really important to know.",
+      "revId": "1db9331ba7cf70dd3477663a3fd6838c8d988748",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
