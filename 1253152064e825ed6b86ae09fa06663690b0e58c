@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2237b09f_45c40031",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-09T13:16:12Z",
+      "side": 1,
+      "message": "LGTM!",
+      "revId": "1253152064e825ed6b86ae09fa06663690b0e58c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce36372c_2ba800b1",
+        "filename": "src/dawn/native/opengl/TextureGL.cpp",
+        "patchSetId": 18
+      },
+      "lineNbr": 696,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-09T13:16:12Z",
+      "side": 1,
+      "message": "u-nit: could we have two different lines? We don\u0027t gain much from that terseness.",
+      "revId": "1253152064e825ed6b86ae09fa06663690b0e58c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "192e8823_9b1be2f2",
+        "filename": "src/dawn/native/opengl/TextureGL.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-09T13:16:12Z",
+      "side": 1,
+      "message": "QQ: It that TODO still current?",
+      "revId": "1253152064e825ed6b86ae09fa06663690b0e58c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
