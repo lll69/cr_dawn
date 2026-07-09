@@ -982,6 +982,9 @@ def compute_kotlin_params(loaded_json,
             method.is_core = True
             method.conditional_feature_name = None
             method.conditional_feature_id = -1
+            
+        tags = method.json_data.get('tags', [])
+        method.is_experimental = 'art_experimental' in tags
         return True
         
     def annotate_function(function):
@@ -994,6 +997,9 @@ def compute_kotlin_params(loaded_json,
             function.is_core = True
             function.conditional_feature_name = None
             function.conditional_feature_id = -1
+            
+        tags = function.json_data.get('tags', [])
+        function.is_experimental = 'art_experimental' in tags
         return True
 
     for params in [params_kotlin]:
@@ -2166,6 +2172,8 @@ class MultiGeneratorFromDawnJSON(Generator):
                                                   doc_warn_log_file_path)
 
             imported_templates += [
+                "api.h",
+                "BSD_LICENSE",
                 "art/api_jni_types.cpp",
                 "art/kotlin_record_conversion.cpp",
             ]
@@ -2182,6 +2190,11 @@ class MultiGeneratorFromDawnJSON(Generator):
             renders.append(
                 FileRender('art/WebViewDawnProcInitializer.cpp', 'cpp/WebViewDawnProcInitializer.cpp',
                            [RENDER_PARAMS_BASE, params_kotlin]))
+            renders.append(
+                FileRender('api.h', 'cpp/webgpu.h',
+                           [RENDER_PARAMS_BASE, params_all, {
+                               'append_webgpu_android': True,
+                           }]))
             renders.append(
                 FileRender('art/webgpu_android.h', 'cpp/webgpu_android.h',
                            [RENDER_PARAMS_BASE, params_kotlin]))
