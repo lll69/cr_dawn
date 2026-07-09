@@ -28,8 +28,10 @@
 #ifndef SRC_UTILS_SPAN_H_
 #define SRC_UTILS_SPAN_H_
 
+#include <algorithm>
 #include <concepts>
 #include <cstdint>
+#include <iterator>
 #include <limits>
 #include <memory>
 #include <new>
@@ -267,6 +269,25 @@ class SpanBase {
         // result span is a subset of this. The argument to unchecked_at is already checked in range
         // in the first DAWN_CHECK above.
         return DAWN_UNSAFE_BUFFERS(SpanBase(&unchecked_at(offset), count));
+    }
+
+    // Copy methods
+
+    // Performs a deep copy of elements from `other` to `*this`. Spans must be the same size.
+    template <typename T2, typename Index2, typename PtrType2>
+    constexpr void copy_from(SpanBase<T2, Index2, PtrType2> other)
+        requires(!std::is_const_v<element_type> && std::is_assignable_v<element_type&, const T2&>)
+    {
+        DAWN_CHECK(size() == other.size());
+        std::ranges::copy(other, begin());
+    }
+
+    // Performs a deep copy of elements from `other` to `*this` up to `other.size()`.
+    template <typename T2, typename Index2, typename PtrType2>
+    constexpr void copy_prefix_from(SpanBase<T2, Index2, PtrType2> other)
+        requires(!std::is_const_v<element_type> && std::is_assignable_v<element_type&, const T2&>)
+    {
+        return first(other.size()).copy_from(other);
     }
 
     // Additions not part of std::span.
