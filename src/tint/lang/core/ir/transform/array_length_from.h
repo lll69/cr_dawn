@@ -91,8 +91,8 @@ Result<ArrayLengthResult> ArrayLengthFromUniform(
 /// @param bindpoint_to_size_index The map from binding point to an index which holds the size
 /// of that buffer.
 /// @param buffer_sizes_offset The offset in immediate block where buffer sizes start.
-/// @param buffer_sizes_array_elements_num the number of u32 elements used to store buffer sizes that
-/// will be set into the immediate block.
+/// @param buffer_sizes_array_elements_num the number of u32 elements used to store buffer sizes
+/// that will be set into the immediate block.
 /// @returns the transform result or failure
 /// TODO(crbug.com/366291600): Replace ArrayLengthFromUniform.
 Result<ArrayLengthResult> ArrayLengthFromImmediates(
