@@ -16,6 +16,29 @@
       "message": "PTAL. Apologies for some conflicts with https://dawn-review.googlesource.com/c/dawn/+/320939.\nI wanted to debug/understand the weird GN behaviors I noticed so I dove into this. While I was at it I did some triage and then tried to fix a few warnings.",
       "revId": "7cb682aae0016d5f16b97938a6593a12dad7a9c1",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3335c6ed_82bbbccd",
+        "filename": "src/utils/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2026-07-09T17:55:05Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by Spellchecker: \"specificially\" is a possible misspelling of \"specifically\".\n\nTo bypass Spellche...\n\n\"specificially\" is a possible misspelling of \"specifically\".\n\nTo bypass Spellchecker, add a footer with DISABLE_SPELLCHECKER",
+      "range": {
+        "startLine": 291,
+        "startChar": 63,
+        "endLine": 291,
+        "endChar": 76
+      },
+      "revId": "7cb682aae0016d5f16b97938a6593a12dad7a9c1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
