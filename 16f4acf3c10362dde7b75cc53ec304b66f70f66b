@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b5dad7d_f0e2f644",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001591
+      },
+      "writtenOn": "2026-07-09T18:02:58Z",
+      "side": 1,
+      "message": "Shockingly these were the only -Wsign-conversion warnings I found when building on Mac. 😮",
+      "revId": "16f4acf3c10362dde7b75cc53ec304b66f70f66b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
