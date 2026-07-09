@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "326c89a6_8eca6de5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4841230
+      },
+      "writtenOn": "2026-07-09T23:43:48Z",
+      "side": 1,
+      "message": "Hi, Daniel. I\u0027ve added a comment.",
+      "revId": "918789a33509f327b1b1ebccadfc8fdbc09490ac",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f8cad99_b3a4b1b5",
+        "filename": "src/utils/span.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 4841230
+      },
+      "writtenOn": "2026-07-09T23:43:48Z",
+      "side": 1,
+      "message": "Not sure if `\u003c\u003d` is the right choice here. I see the constructor from pointer + size CHECKs `count !\u003d DynamicExtent\u003cIndex\u003e`, though the iterator contructor also uses `\u003c\u003d`. Is there a reason we specifically need `\u003c\u003d` here?\n\nI would prefer `\u003c` and limit the span size to be 254 (for uint8_t). If someone needs a larger span they could use a larger index type.",
+      "range": {
+        "startLine": 147,
+        "startChar": 29,
+        "endLine": 147,
+        "endChar": 31
+      },
+      "revId": "918789a33509f327b1b1ebccadfc8fdbc09490ac",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
