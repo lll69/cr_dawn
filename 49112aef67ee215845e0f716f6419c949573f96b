@@ -24,6 +24,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6aab0d7a_15a7c09e",
+        "filename": "src/dawn/native/SharedBufferMemory.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2026-07-09T03:05:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "888c3743_7f7f5eaa",
+      "range": {
+        "startLine": 60,
+        "startChar": 72,
+        "endLine": 61,
+        "endChar": 88
+      },
+      "revId": "49112aef67ee215845e0f716f6419c949573f96b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1cd353e6_da85b0bd",
@@ -37,6 +61,24 @@
       "writtenOn": "2026-07-08T09:31:29Z",
       "side": 1,
       "message": "I\u0027m confused, mappedAtCreation uses a staging buffer when the resource is not CPU writable, what\u0027s different about that in this case? If we don\u0027t want to use the staging buffer for mappedAtCreation SBMs then it seems that we should do this check in CreateBuffer that mappedAtCreation \u003d\u003d true requires MapWrite in the properties no?",
+      "revId": "49112aef67ee215845e0f716f6419c949573f96b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7780d30c_9db358c3",
+        "filename": "src/dawn/native/SharedResourceMemory.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2026-07-09T03:05:35Z",
+      "side": 1,
+      "message": "It is because to support `BeginAccess` with `initialized \u003d\u003d true` on a `MappedAtCreation \u003d\u003d true` buffer created on a SBM without CPU access, we have to create a staging buffer, and initialize that buffer with the original data of SBM. The initialization needs multiple extra copies on GPU as the staging buffer (with `MapWrite | CopySrc` usage) cannot be a copy destination, and the SBM cannot be mapped to CPU). It is a bit too complicated and unnecessary so I suggest we currently disallow such use case.",
+      "parentUuid": "1cd353e6_da85b0bd",
       "revId": "49112aef67ee215845e0f716f6419c949573f96b",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
