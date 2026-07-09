@@ -900,5 +900,28 @@ TEST(SpanDeathTest, TakeFirstOOB) {
     EXPECT_DEATH_IF_SUPPORTED(sp.TakeFirst(sp.size() + 1), "");
 }
 
+TEST(SpanTest, CopyFromAndCopyPrefixFrom) {
+    int src[] = {1, 2, 3};
+    int dst[3] = {0, 0, 0};
+    // SAFETY: src has size 3.
+    Span<const int> DAWN_UNSAFE_BUFFERS(src_sp(src, 3u));
+    // SAFETY: dst has size 3.
+    Span<int> DAWN_UNSAFE_BUFFERS(dst_sp(dst, 3u));
+
+    dst_sp.copy_from(src_sp);
+    EXPECT_EQ(dst[0], 1);
+    EXPECT_EQ(dst[1], 2);
+    EXPECT_EQ(dst[2], 3);
+
+    int dst2[5] = {0, 0, 0, 0, 0};
+    // SAFETY: dst2 has size 5.
+    Span<int> DAWN_UNSAFE_BUFFERS(dst2_sp(dst2, 5u));
+    dst2_sp.copy_prefix_from(src_sp);
+    EXPECT_EQ(dst2[0], 1);
+    EXPECT_EQ(dst2[1], 2);
+    EXPECT_EQ(dst2[2], 3);
+    EXPECT_EQ(dst2[3], 0);
+}
+
 }  // anonymous namespace
 }  // namespace dawn
