@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b02da1b_04dcce37",
+        "filename": "src/utils/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2026-07-09T15:16:19Z",
+      "side": 1,
+      "message": "This is covered by \"Weverything\" isn\u0027t it? So it would already be enabled, do we need to list it here?",
+      "revId": "f1593f93b13fdd7dffa84ad01f6da40e25e9e764",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
