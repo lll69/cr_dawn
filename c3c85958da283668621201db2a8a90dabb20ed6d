@@ -35,6 +35,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b633b0fc_1a495af2",
+        "filename": "src/dawn/native/SharedResourceMemory.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2026-07-09T03:01:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5630682a_1be84282",
+      "revId": "c3c85958da283668621201db2a8a90dabb20ed6d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d6e2dfb6_5fc77303",
@@ -48,6 +66,30 @@
       "writtenOn": "2026-07-08T09:23:06Z",
       "side": 1,
       "message": "Please fix this WARNING reported by Spellchecker: \"accssible\" is a possible misspelling of \"accessible\".\n\nTo bypass Spellchecker, ...\n\n\"accssible\" is a possible misspelling of \"accessible\".\n\nTo bypass Spellchecker, add a footer with DISABLE_SPELLCHECKER",
+      "range": {
+        "startLine": 910,
+        "startChar": 79,
+        "endLine": 910,
+        "endChar": 88
+      },
+      "revId": "c3c85958da283668621201db2a8a90dabb20ed6d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba2598fd_ab39cf12",
+        "filename": "src/dawn/tests/white_box/SharedBufferMemoryTests.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 910,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2026-07-09T03:01:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d6e2dfb6_5fc77303",
       "range": {
         "startLine": 910,
         "startChar": 79,
