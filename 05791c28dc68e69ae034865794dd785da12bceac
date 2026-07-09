@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9536ab05_01c485e5",
+        "filename": "generator/templates/api.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2026-07-09T17:32:42Z",
+      "side": 0,
+      "message": "Note to myself: This looks like should also be changed to `#if defined(__EMSCRIPTEN__)`. But this file is generated to be webgpu.h which is excluded as system header now. We can fix it when we remove the gen webgpu.h files from system header together with fixing other warnings.",
+      "revId": "05791c28dc68e69ae034865794dd785da12bceac",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
