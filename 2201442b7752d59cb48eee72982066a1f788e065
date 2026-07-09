@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3ca0cde_77c860cf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2026-07-09T20:08:22Z",
+      "side": 1,
+      "message": "Will update the wip CL to remove warning flags in this form of on CL per flag.",
+      "revId": "2201442b7752d59cb48eee72982066a1f788e065",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
