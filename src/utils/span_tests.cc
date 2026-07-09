@@ -900,5 +900,29 @@ TEST(SpanDeathTest, TakeFirstOOB) {
     EXPECT_DEATH_IF_SUPPORTED(sp.TakeFirst(sp.size() + 1), "");
 }
 
+TEST(SpanTest, EqualityAndComparison) {
+    int data1[] = {1, 2, 3};
+    int data2[] = {1, 2, 3};
+    int data3[] = {1, 2, 4};
+    int data4[] = {1, 2};
+
+    // SAFETY: data1 has size 3.
+    Span<const int> DAWN_UNSAFE_BUFFERS(sp1(data1, 3u));
+    // SAFETY: data2 has size 3.
+    Span<const int> DAWN_UNSAFE_BUFFERS(sp2(data2, 3u));
+    // SAFETY: data3 has size 3.
+    Span<const int> DAWN_UNSAFE_BUFFERS(sp3(data3, 3u));
+    // SAFETY: data4 has size 2.
+    Span<const int> DAWN_UNSAFE_BUFFERS(sp4(data4, 2u));
+
+    EXPECT_TRUE(sp1 == sp2);
+    EXPECT_FALSE(sp1 == sp3);
+    EXPECT_FALSE(sp1 == sp4);
+
+    EXPECT_TRUE(sp1 <= sp2);
+    EXPECT_TRUE(sp1 < sp3);
+    EXPECT_TRUE(sp4 < sp1);
+}
+
 }  // anonymous namespace
 }  // namespace dawn
