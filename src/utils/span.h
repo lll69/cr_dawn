@@ -35,6 +35,7 @@
 #include <new>
 #include <ranges>
 #include <span>
+#include <utility>
 
 #include "src/utils/numeric.h"
 #include "src/utils/underlying_type.h"
@@ -267,6 +268,15 @@ class SpanBase {
         // result span is a subset of this. The argument to unchecked_at is already checked in range
         // in the first DAWN_CHECK above.
         return DAWN_UNSAFE_BUFFERS(SpanBase(&unchecked_at(offset), count));
+    }
+
+    // Splits a span at offset, returning a pair of spans before and after offset.
+    template <size_t Offset>
+    constexpr std::pair<SpanBase, SpanBase> split_at() const {
+        return split_at(checked_cast<Index>(Offset));
+    }
+    constexpr std::pair<SpanBase, SpanBase> split_at(Index offset) const {
+        return {first(offset), subspan(offset)};
     }
 
     // Additions not part of std::span.
