@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0c4dc3b_348bfd64",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002831
+      },
+      "writtenOn": "2026-07-09T23:53:03Z",
+      "side": 1,
+      "message": "Adding Kai to review again since Corentin is OOO, and because I needed to add some suppressions for alignment for now in ReintepretSpan until I update the callsites.",
+      "revId": "4f05169195171187c61c50b66881c712071896d7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
