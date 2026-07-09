@@ -62,11 +62,13 @@ static bool InitializeDawnProcsInternal(
                     procPtr = reinterpret_cast<WGPUProc>(baseProcs->{{as_varName(function.name)}});
                 }
 
-                {% if function.is_core %}
+                {% if function.is_core and not function.is_experimental %}
                 if (!procPtr) {
                     LOGE("Missing core API: {{as_cMethod(None, function.name)}}");
                     return false;
                 }
+                newProcs.{{as_varName(function.name)}} = reinterpret_cast<{{as_cProc(None, function.name)}}>(procPtr);
+                {% elif function.is_experimental %}
                 newProcs.{{as_varName(function.name)}} = reinterpret_cast<{{as_cProc(None, function.name)}}>(procPtr);
                 {% else %}
                 if (procPtr != nullptr) {
@@ -97,11 +99,13 @@ static bool InitializeDawnProcsInternal(
                     procPtr = reinterpret_cast<WGPUProc>(baseProcs->{{as_varName(type.name, method.name)}});
                 }
 
-                {% if method.is_core %}
+                {% if method.is_core and not method.is_experimental %}
                 if (!procPtr) {
                     LOGE("Missing core API: {{as_cMethod(type.name, method.name)}}");
                     return false;
                 }
+                newProcs.{{as_varName(type.name, method.name)}} = reinterpret_cast<{{as_cProc(type.name, method.name)}}>(procPtr);
+                {% elif method.is_experimental %}
                 newProcs.{{as_varName(type.name, method.name)}} = reinterpret_cast<{{as_cProc(type.name, method.name)}}>(procPtr);
                 {% else %}
                 if (procPtr != nullptr) {
