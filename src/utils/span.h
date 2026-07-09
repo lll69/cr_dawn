@@ -29,6 +29,8 @@
 #define SRC_UTILS_SPAN_H_
 
 #include <concepts>
+#include <cstdint>
+#include <iterator>
 #include <limits>
 #include <memory>
 #include <new>
@@ -123,6 +125,9 @@ class SpanBase {
     using reference = T&;
     using const_reference = const T&;
     using iterator = std::span<T>::iterator;
+    using const_iterator = std::span<const T>::iterator;
+    using reverse_iterator = std::reverse_iterator<iterator>;
+    using const_reverse_iterator = std::reverse_iterator<const_iterator>;
 
     static inline constexpr Index extent = DynamicExtent<Index>;
 
@@ -183,12 +188,32 @@ class SpanBase {
     // Iterators
     //
     // Note that iterators use the std::span iterators to take advantage of the hardened stdlib.
+    // This requires constructing a temporary std::span to pass the bounds information to the
+    // hardened iterator constructor (which may be a complex type wrapping the pointer and bounds).
+    // We cannot simply return raw pointers (like mData) as they cannot be implicitly converted
+    // to hardened iterators and lack bounds information.
 
     // DIFF: cbegin/cend missing to match LLVM's libc++
     // DIFF: r[c]begin/end missing to avoid including <iterator> until it is needed.
 
     constexpr iterator begin() const noexcept { return as_std_span().begin(); }
     constexpr iterator end() const noexcept { return as_std_span().end(); }
+    constexpr const_iterator cbegin() const noexcept {
+        // SAFETY: The constructed std::span has the same allocation and size as this.
+        return DAWN_UNSAFE_BUFFERS(std::span<const T>{mData, mSize}).begin();
+    }
+    constexpr const_iterator cend() const noexcept {
+        // SAFETY: The constructed std::span has the same allocation and size as this.
+        return DAWN_UNSAFE_BUFFERS(std::span<const T>{mData, mSize}).end();
+    }
+    constexpr reverse_iterator rbegin() const noexcept { return reverse_iterator(end()); }
+    constexpr reverse_iterator rend() const noexcept { return reverse_iterator(begin()); }
+    constexpr const_reverse_iterator crbegin() const noexcept {
+        return const_reverse_iterator(cend());
+    }
+    constexpr const_reverse_iterator crend() const noexcept {
+        return const_reverse_iterator(cbegin());
+    }
 
     // Element access
 

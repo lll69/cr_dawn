@@ -852,5 +852,23 @@ TEST(SpanTest, SpanFromRefTyped) {
     }
 }
 
+TEST(SpanTest, Iterators_ConstAndReverse) {
+    std::array<int, 4> data = {10, 20, 30, 40};
+    Span<const int> sp(data);
+
+    EXPECT_EQ(*sp.cbegin(), 10);
+    EXPECT_EQ(*(sp.cend() - 1), 40);
+    EXPECT_EQ(*sp.rbegin(), 40);
+    EXPECT_EQ(*(sp.rend() - 1), 10);
+    EXPECT_EQ(*sp.crbegin(), 40);
+    EXPECT_EQ(*(sp.crend() - 1), 10);
+
+    int sum = 0;
+    for (auto it = sp.rbegin(); it != sp.rend(); ++it) {
+        sum += *it;
+    }
+    EXPECT_EQ(sum, 100);
+}
+
 }  // anonymous namespace
 }  // namespace dawn
