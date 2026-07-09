@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0bfaf332_8c41c73b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2026-07-09T14:17:57Z",
+      "side": 1,
+      "message": "FYI. This was flagged by clang-tidy on the g3 import.\n\nhttps://clang.llvm.org/extra/clang-tidy/checks/readability/redundant-inline-specifier.html",
+      "revId": "40bd8dd1b0e41b92ae2391083c30980412d3b1d1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
