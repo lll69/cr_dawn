@@ -16,6 +16,24 @@
       "message": "Note to myself: This looks like should also be changed to `#if defined(__EMSCRIPTEN__)`. But this file is generated to be webgpu.h which is excluded as system header now. We can fix it when we remove the gen webgpu.h files from system header together with fixing other warnings.",
       "revId": "05791c28dc68e69ae034865794dd785da12bceac",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e7e2433_1bf1ad4c",
+        "filename": "generator/templates/api.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-09T21:26:23Z",
+      "side": 0,
+      "message": "`#ifdef` is equivalent to `#if defined()` and it doesn\u0027t matter which one we use. Eventually I want to add a presubmit warning disallowing `ifdef` and `defined` in favor of function style macros, but that\u0027s tracked in bug 515795864, and probably we would ignore it here anyway.",
+      "parentUuid": "9536ab05_01c485e5",
+      "revId": "05791c28dc68e69ae034865794dd785da12bceac",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
