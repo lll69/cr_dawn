@@ -34,6 +34,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Before
 import org.junit.Test
 
+@OptIn(androidx.webgpu.ConditionalApi::class)
 @Suppress("UNUSED_VARIABLE")
 @SmallTest
 class RenderPassEncoderTest {

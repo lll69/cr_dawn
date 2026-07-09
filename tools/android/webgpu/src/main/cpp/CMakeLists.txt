@@ -99,7 +99,7 @@ add_custom_target(copy_webgpu_header
                    COMMAND ${CMAKE_COMMAND} -E make_directory ${CMAKE_SOURCE_DIR}/gen/include/webgpu
                    COMMAND ${CMAKE_COMMAND} -E make_directory ${CMAKE_SOURCE_DIR}/gen/include/dawn
                    COMMAND ${CMAKE_COMMAND} -E copy
-                           ${DAWN_DIR}/include/webgpu/webgpu.h
+                           ${CMAKE_CURRENT_BINARY_DIR}/dawn/gen/cpp/webgpu.h
                            ${CMAKE_SOURCE_DIR}/gen/include/webgpu/webgpu.h
                    COMMAND ${CMAKE_COMMAND} -E copy
                            ${CMAKE_CURRENT_BINARY_DIR}/dawn/gen/cpp/webgpu_android.h
