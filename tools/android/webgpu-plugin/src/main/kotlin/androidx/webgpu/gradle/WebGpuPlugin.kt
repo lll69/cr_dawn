@@ -36,7 +36,7 @@ class WebGpuPlugin : Plugin<Project> {
         val configureVariants = {
             val androidComponents = project.extensions.getByType(AndroidComponentsExtension::class.java)
             androidComponents.beforeVariants(androidComponents.selector().all()) {
-                val useBundled = extension.useBundledDawn.getOrElse(false) || extension.enableExperimental.getOrElse(false)
+                val useBundled = extension.useBundledDawn.getOrElse(false)
                 if (useBundled) {
                     val android = project.extensions.findByName("android") as? com.android.build.gradle.BaseExtension
                     val cmake = android?.defaultConfig?.externalNativeBuild?.cmake
@@ -47,10 +47,21 @@ class WebGpuPlugin : Plugin<Project> {
                         }
                     }
                 }
+                val enableExp = extension.enableExperimental.getOrElse(false)
+                if (enableExp) {
+                    val android = project.extensions.findByName("android") as? com.android.build.gradle.BaseExtension
+                    val cmake = android?.defaultConfig?.externalNativeBuild?.cmake
+                    if (cmake != null) {
+                        cmake.cppFlags("-DWEBGPU_ALLOW_EXPERIMENTAL_APIS")
+                        if (!cmake.arguments.contains("-DCMAKE_CXX_FLAGS=-DWEBGPU_ALLOW_EXPERIMENTAL_APIS")) {
+                            cmake.arguments.add("-DCMAKE_CXX_FLAGS=-DWEBGPU_ALLOW_EXPERIMENTAL_APIS")
+                        }
+                    }
+                }
             }
 
             androidComponents.onVariants(androidComponents.selector().all()) { variant ->
-                val useBundled = extension.useBundledDawn.getOrElse(false) || extension.enableExperimental.getOrElse(false)
+                val useBundled = extension.useBundledDawn.getOrElse(false)
 
                 variant.buildConfigFields.put(
                     "USE_BUNDLED_DAWN",
