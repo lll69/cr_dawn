@@ -900,5 +900,30 @@ TEST(SpanDeathTest, TakeFirstOOB) {
     EXPECT_DEATH_IF_SUPPORTED(sp.TakeFirst(sp.size() + 1), "");
 }
 
+TEST(SpanTest, SplitAtAndTakeFirst) {
+    int data[] = {10, 20, 30, 40, 50};
+    // SAFETY: data has size 5.
+    Span<int> DAWN_UNSAFE_BUFFERS(sp(data, 5u));
+
+    auto [left, right] = sp.split_at<2>();
+    EXPECT_EQ(left.size(), 2u);
+    EXPECT_EQ(left[0], 10);
+    EXPECT_EQ(right.size(), 3u);
+    EXPECT_EQ(right[0], 30);
+
+    // SAFETY: data has size 5.
+    Span<int> DAWN_UNSAFE_BUFFERS(stream(data, 5u));
+    auto first2 = stream.take_first<2>();
+    EXPECT_EQ(first2.size(), 2u);
+    EXPECT_EQ(first2[0], 10);
+    EXPECT_EQ(stream.size(), 3u);
+    EXPECT_EQ(stream[0], 30);
+
+    int elem = stream.take_first_elem();
+    EXPECT_EQ(elem, 30);
+    EXPECT_EQ(stream.size(), 2u);
+    EXPECT_EQ(stream[0], 40);
+}
+
 }  // anonymous namespace
 }  // namespace dawn

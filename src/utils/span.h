@@ -35,6 +35,7 @@
 #include <new>
 #include <ranges>
 #include <span>
+#include <utility>
 
 #include "src/utils/numeric.h"
 #include "src/utils/underlying_type.h"
@@ -268,6 +269,29 @@ class SpanBase {
         // in the first DAWN_CHECK above.
         return DAWN_UNSAFE_BUFFERS(SpanBase(&unchecked_at(offset), count));
     }
+
+    // Splits a span at offset, returning a pair of spans before and after offset.
+    template <size_t Offset>
+    constexpr std::pair<SpanBase, SpanBase> split_at() const {
+        return split_at(checked_cast<Index>(Offset));
+    }
+    constexpr std::pair<SpanBase, SpanBase> split_at(Index offset) const {
+        return {first(offset), subspan(offset)};
+    }
+
+    // Returns a span of the first `count` elements, removing them from `*this`.
+    template <size_t Offset>
+    constexpr SpanBase take_first() {
+        return take_first(checked_cast<Index>(Offset));
+    }
+    constexpr SpanBase take_first(Index count) {
+        auto [first_part, rest] = split_at(count);
+        *this = rest;
+        return first_part;
+    }
+
+    // Returns the first element, removing it from `*this`.
+    constexpr reference take_first_elem() { return take_first(Index{1u}).front(); }
 
     // Additions not part of std::span.
 
