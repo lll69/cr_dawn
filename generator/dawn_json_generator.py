@@ -946,7 +946,8 @@ def analyze_converter_usage(params_kotlin):
 def compute_kotlin_params(loaded_json,
                           kotlin_json,
                           webgpu_kt_docs_data=None,
-                          doc_warn_log_file_path=None):
+                          doc_warn_log_file_path=None,
+                          params_all=None):
 
     params_kotlin = parse_json(loaded_json,
                                enabled_tags=['art', 'art_experimental'])
@@ -982,6 +983,9 @@ def compute_kotlin_params(loaded_json,
             method.is_core = True
             method.conditional_feature_name = None
             method.conditional_feature_id = -1
+            
+        tags = method.json_data.get('tags', [])
+        method.is_experimental = 'art_experimental' in tags or 'dawn' in tags or 'native' in tags
         return True
         
     def annotate_function(function):
@@ -994,9 +998,12 @@ def compute_kotlin_params(loaded_json,
             function.is_core = True
             function.conditional_feature_name = None
             function.conditional_feature_id = -1
+            
+        tags = function.json_data.get('tags', [])
+        function.is_experimental = 'art_experimental' in tags or 'dawn' in tags or 'native' in tags
         return True
 
-    for params in [params_kotlin]:
+    for params in [params_kotlin, params_all]:
         if not params:
             continue
         for obj in params['by_category']['object']:
@@ -1501,19 +1508,24 @@ def as_wire_clientType(metadata, typ):
 
 
 def c_methods(params, typ):
+    tags = typ.json_data.get('tags', [])
+    is_experimental = 'dawn' in tags or 'native' in tags
     if typ.category == 'object':
         add_ref = Method(Name('add ref'), None, [], False, {})
         release = Method(Name('release'), None, [], False, {})
         add_ref.is_core = True
         add_ref.conditional_feature_id = -1
+        add_ref.is_experimental = is_experimental
         release.is_core = True
         release.conditional_feature_id = -1
+        release.is_experimental = is_experimental
         return typ.methods + [add_ref, release]
     elif typ.category == 'structure':
         if typ.has_free_members_function:
             free_members = Method(Name('free members'), None, [], False, {})
             free_members.is_core = True
             free_members.conditional_feature_id = -1
+            free_members.is_experimental = is_experimental
             return [free_members]
         return []
     else:
@@ -2102,7 +2114,8 @@ class MultiGeneratorFromDawnJSON(Generator):
         if 'kotlin' in targets:
             params_kotlin = compute_kotlin_params(loaded_json, kotlin_json,
                                                   webgpu_kt_docs_data,
-                                                  doc_warn_log_file_path)
+                                                  doc_warn_log_file_path,
+                                                  params_all=params_all)
             kt_file_path = params_kotlin['kotlin_package'].replace('.', '/')
             jni_name = params_kotlin['jni_name']
 
@@ -2188,9 +2201,12 @@ class MultiGeneratorFromDawnJSON(Generator):
         if "jni" in targets:
             params_kotlin = compute_kotlin_params(loaded_json, kotlin_json,
                                                   webgpu_kt_docs_data,
-                                                  doc_warn_log_file_path)
+                                                  doc_warn_log_file_path,
+                                                  params_all=params_all)
 
             imported_templates += [
+                "api.h",
+                "BSD_LICENSE",
                 "art/api_jni_types.cpp",
                 "art/kotlin_record_conversion.cpp",
             ]
@@ -2206,7 +2222,12 @@ class MultiGeneratorFromDawnJSON(Generator):
                            [RENDER_PARAMS_BASE, params_kotlin]))
             renders.append(
                 FileRender('art/WebViewDawnProcInitializer.cpp', 'cpp/WebViewDawnProcInitializer.cpp',
-                           [RENDER_PARAMS_BASE, params_kotlin]))
+                           [RENDER_PARAMS_BASE, params_all]))
+            renders.append(
+                FileRender('api.h', 'cpp/webgpu.h',
+                           [RENDER_PARAMS_BASE, params_all, {
+                               'append_webgpu_android': True,
+                           }]))
             renders.append(
                 FileRender('art/webgpu_android.h', 'cpp/webgpu_android.h',
                            [RENDER_PARAMS_BASE, params_kotlin]))

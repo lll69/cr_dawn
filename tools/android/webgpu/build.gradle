@@ -47,7 +47,7 @@ android {
     namespace 'net.android.webgpu'
     defaultConfig {
         minSdkVersion 26
-        compileSdk 34
+        compileSdk 35
         testInstrumentationRunner 'androidx.test.runner.AndroidJUnitRunner'
         if (!abiFiltersList.isEmpty()) {
             ndk {
