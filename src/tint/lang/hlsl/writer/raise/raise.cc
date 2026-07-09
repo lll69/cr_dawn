@@ -144,8 +144,8 @@ Result<SuccessType> Raise(core::ir::Module& module, const Options& options) {
 
     if (array_offset_from_uniform_options.buffer_offsets_offset) {
         // Find the largest index declared in the map, in order to determine the number of
-        // elements needed in the array of buffer offsets. In the immediate address space each u32 is
-        // tightly packed (4-byte stride), so the offsets are stored directly as an array<u32>.
+        // elements needed in the array of buffer offsets. In the immediate address space each u32
+        // is tightly packed (4-byte stride), so the offsets are stored directly as an array<u32>.
         uint32_t max_index = 0;
         for (const auto& entry : array_offset_from_uniform_options.bindpoint_to_offset_index) {
             max_index = std::max(max_index, entry.second);
