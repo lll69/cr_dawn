@@ -81,6 +81,24 @@
       "parentUuid": "1cd353e6_da85b0bd",
       "revId": "49112aef67ee215845e0f716f6419c949573f96b",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d80325da_49c98292",
+        "filename": "src/dawn/native/SharedResourceMemory.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-09T17:17:53Z",
+      "side": 1,
+      "message": "Thanks, the complexity to support that is a good reason to not allow it. But also we could validate earlier in `CreateBuffer`. This way we don\u0027t have to care about the case where BeginAccess happens with a `mappedAtCreation` buffer, `initialized \u003d false` and `!CanBeWrittenByCPU`. It avoids even more complexity.",
+      "parentUuid": "7780d30c_9db358c3",
+      "revId": "49112aef67ee215845e0f716f6419c949573f96b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
