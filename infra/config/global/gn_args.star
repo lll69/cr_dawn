@@ -30,6 +30,33 @@
 load("@chromium-luci//gn_args.star", "gn_args")
 
 gn_args.config(
+    name = "android",
+    args = {
+        "target_os": "android",
+    },
+)
+
+gn_args.config(
+    name = "android_clang",
+    configs = [
+        "android",
+        "dawn_no_d3d12",
+        "siso",
+        "tint_hlsl_writer",
+        "tint_msl_writer",
+        "tint_spv_reader_writer",
+        "tint_wgsl_reader_writer",
+    ],
+)
+
+gn_args.config(
+    name = "arm",
+    args = {
+        "target_cpu": "arm",
+    },
+)
+
+gn_args.config(
     name = "arm64",
     args = {
         "target_cpu": "arm64",
