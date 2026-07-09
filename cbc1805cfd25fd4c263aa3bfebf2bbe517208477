@@ -34,6 +34,24 @@
       "parentUuid": "b15b5615_023b0b4e",
       "revId": "cbc1805cfd25fd4c263aa3bfebf2bbe517208477",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce99a503_16e2b972",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-09T21:38:34Z",
+      "side": 1,
+      "message": "We\u0027ll want Linux-host cross-compilation to various win/mac/android targets. It\u0027s not critical to have all of them on CQ - most things will be caught by the chromium build, so this is just to make sure cross-compilation stays green. But builds are pretty fast, so maybe we can.",
+      "parentUuid": "32d76cbd_5d6d67ff",
+      "revId": "cbc1805cfd25fd4c263aa3bfebf2bbe517208477",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
