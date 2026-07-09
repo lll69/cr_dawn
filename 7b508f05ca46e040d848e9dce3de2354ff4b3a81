@@ -18,6 +18,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4fefe2c0_2cbd9f01",
+        "filename": "src/tint/lang/spirv/reader/lower/atomics.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 4937707
+      },
+      "writtenOn": "2026-07-09T13:22:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c0ee4774_4e2a6804",
+      "revId": "7b508f05ca46e040d848e9dce3de2354ff4b3a81",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f506e83e_f2ffb1e7",
@@ -35,6 +53,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc245bf2_3342fc1f",
+        "filename": "src/tint/lang/spirv/reader/lower/atomics.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 4937707
+      },
+      "writtenOn": "2026-07-09T13:22:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f506e83e_f2ffb1e7",
+      "revId": "7b508f05ca46e040d848e9dce3de2354ff4b3a81",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "65c309b2_00d32031",
@@ -48,6 +84,30 @@
       "writtenOn": "2026-07-08T19:21:23Z",
       "side": 1,
       "message": "```suggestion\n            b.ConstructWithResult(ld-\u003eDetachResult(), std::move(member_values));\n```",
+      "range": {
+        "startLine": 382,
+        "startChar": 0,
+        "endLine": 383,
+        "endChar": 66
+      },
+      "revId": "7b508f05ca46e040d848e9dce3de2354ff4b3a81",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68fbd2ab_5ebd2860",
+        "filename": "src/tint/lang/spirv/reader/lower/atomics.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 4937707
+      },
+      "writtenOn": "2026-07-09T13:22:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "65c309b2_00d32031",
       "range": {
         "startLine": 382,
         "startChar": 0,
@@ -81,6 +141,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9b5e7cc_707780a8",
+        "filename": "src/tint/lang/spirv/reader/lower/atomics.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 4937707
+      },
+      "writtenOn": "2026-07-09T13:22:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fd41626f_8a8f14fb",
+      "range": {
+        "startLine": 450,
+        "startChar": 0,
+        "endLine": 452,
+        "endChar": 66
+      },
+      "revId": "7b508f05ca46e040d848e9dce3de2354ff4b3a81",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "08c98f9a_5d5f9832",
@@ -94,6 +178,30 @@
       "writtenOn": "2026-07-08T19:21:23Z",
       "side": 1,
       "message": "```suggestion\n                    auto* ty \u003d ld-\u003eFrom()-\u003eType()-\u003eUnwrapPtr();\n                    if (ty-\u003eIs\u003ccore::type::Struct\u003e()) {\n                        DecomposeStructLoad(ld);\n                    } else if (ty-\u003eIs\u003ccore::type::Array\u003e()) {\n```",
+      "range": {
+        "startLine": 496,
+        "startChar": 0,
+        "endLine": 499,
+        "endChar": 60
+      },
+      "revId": "7b508f05ca46e040d848e9dce3de2354ff4b3a81",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1b18a81_37176a12",
+        "filename": "src/tint/lang/spirv/reader/lower/atomics.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 499,
+      "author": {
+        "id": 4937707
+      },
+      "writtenOn": "2026-07-09T13:22:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "08c98f9a_5d5f9832",
       "range": {
         "startLine": 496,
         "startChar": 0,
@@ -127,6 +235,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "95f73209_81165d51",
+        "filename": "src/tint/lang/spirv/reader/lower/atomics.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 502,
+      "author": {
+        "id": 4937707
+      },
+      "writtenOn": "2026-07-09T13:22:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b9d1b6ef_472b5759",
+      "range": {
+        "startLine": 502,
+        "startChar": 36,
+        "endLine": 502,
+        "endChar": 68
+      },
+      "revId": "7b508f05ca46e040d848e9dce3de2354ff4b3a81",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "83a33f3c_55e3379c",
@@ -140,6 +272,30 @@
       "writtenOn": "2026-07-08T19:21:23Z",
       "side": 1,
       "message": "```suggestion\n                    auto* ty \u003d st-\u003eTo()-\u003eType()-\u003eUnwrapPtr();\n                    if (ty-\u003eIs\u003ccore::type::Struct\u003e()) {\n                        DecomposeStructStore(st);\n                    } else if (ty-\u003eIs\u003ccore::type::Array\u003e()) {\n                        DecomposeArrayStore(st);\n                    } else {\n                        TINT_ASSERT(ty-\u003eIs\u003ccore::type::Atomic\u003e());\n```",
+      "range": {
+        "startLine": 512,
+        "startChar": 0,
+        "endLine": 518,
+        "endChar": 65
+      },
+      "revId": "7b508f05ca46e040d848e9dce3de2354ff4b3a81",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3eb9250_647e6733",
+        "filename": "src/tint/lang/spirv/reader/lower/atomics.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 518,
+      "author": {
+        "id": 4937707
+      },
+      "writtenOn": "2026-07-09T13:22:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "83a33f3c_55e3379c",
       "range": {
         "startLine": 512,
         "startChar": 0,
@@ -173,6 +329,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e95b3750_81c54ee0",
+        "filename": "src/tint/lang/spirv/reader/lower/atomics_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3396,
+      "author": {
+        "id": 4937707
+      },
+      "writtenOn": "2026-07-09T13:22:15Z",
+      "side": 1,
+      "message": "Discussed in person. Since this `S` is being used as an intermediate value only. Making it the atomic version does not change the semantics. It does mean we have two versions of the struct and we could use just one, and it could cause confusion for people reading the wgsl that it produced. However, we do not think this is worth the extra complication at this time.",
+      "parentUuid": "87909416_a0cd96f3",
+      "range": {
+        "startLine": 3396,
+        "startChar": 1,
+        "endLine": 3396,
+        "endChar": 29
+      },
+      "revId": "7b508f05ca46e040d848e9dce3de2354ff4b3a81",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5208f858_f3df5d20",
@@ -186,6 +366,30 @@
       "writtenOn": "2026-07-08T19:21:23Z",
       "side": 1,
       "message": "Similar, I think `S` should be gone and we replace the uses with the correct atomic accesses into S_atomic",
+      "range": {
+        "startLine": 3492,
+        "startChar": 4,
+        "endLine": 3492,
+        "endChar": 27
+      },
+      "revId": "7b508f05ca46e040d848e9dce3de2354ff4b3a81",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f2b1643_65adc50b",
+        "filename": "src/tint/lang/spirv/reader/lower/atomics_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3492,
+      "author": {
+        "id": 4937707
+      },
+      "writtenOn": "2026-07-09T13:22:15Z",
+      "side": 1,
+      "message": "As discussed above.",
+      "parentUuid": "5208f858_f3df5d20",
       "range": {
         "startLine": 3492,
         "startChar": 4,
