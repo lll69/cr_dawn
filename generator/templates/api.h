@@ -380,6 +380,13 @@ extern "C" {
 {% endfor %}
 #endif  // !defined({{API}}_SKIP_DECLARATIONS)
 
+{% if append_webgpu_android %}
+    #ifndef WEBGPU_ANDROID_INCLUDED_
+    #define WEBGPU_ANDROID_INCLUDED_
+    #include <webgpu/webgpu_android.h>
+    #endif
+{% endif %}
+
 #ifdef __cplusplus
 } // extern "C"
 #endif
