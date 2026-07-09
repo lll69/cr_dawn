@@ -35,6 +35,7 @@ import org.junit.Assert.assertThrows
 import org.junit.Assume
 import org.junit.Before
 
+@OptIn(androidx.webgpu.ConditionalApi::class)
 @Suppress("UNUSED_VARIABLE")
 @RunWith(AndroidJUnit4::class)
 @SmallTest
