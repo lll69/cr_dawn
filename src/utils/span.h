@@ -29,6 +29,7 @@
 #define SRC_UTILS_SPAN_H_
 
 #include <concepts>
+#include <cstdint>
 #include <limits>
 #include <memory>
 #include <new>
@@ -136,6 +137,16 @@ class SpanBase {
     // challenging to duplicate the exact logic while keeping support for custom index types.
 
     constexpr SpanBase() noexcept = default;
+
+    // Constructor from a C-style array.
+    template <typename ElementType, size_t N>
+        requires LegalDataConversion<ElementType, T>
+    explicit constexpr SpanBase(ElementType (&arr)[N]) noexcept
+        : mSize(checked_cast<size_t>(N)), mData(arr) {
+        if constexpr (sizeof(size_t) > sizeof(Index)) {
+            DAWN_CHECK(mSize <= size_t{UnderlyingType<Index>{DynamicExtent<Index>}});
+        }
+    }
 
     // Constructor from a pointer + size. This is UNSAFE_BUFFER_USAGE as other methods should be
     // preferred to create spans directly from ranges. Will DAWN_CHECK() if the size doesn't fit in
