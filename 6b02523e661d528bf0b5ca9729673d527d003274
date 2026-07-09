@@ -16,6 +16,23 @@
       "message": "PTAL.",
       "revId": "6b02523e661d528bf0b5ca9729673d527d003274",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa57e161_447c1106",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-09T20:38:33Z",
+      "side": 1,
+      "message": "Verified here, LGTM\nhttps://github.com/kainino0x/dawn/actions/runs/29048264478",
+      "revId": "6b02523e661d528bf0b5ca9729673d527d003274",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
