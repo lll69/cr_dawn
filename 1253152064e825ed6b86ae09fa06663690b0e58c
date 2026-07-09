@@ -69,6 +69,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c8b1d28_b19a3e0d",
+        "filename": "src/dawn/native/opengl/TextureGL.cpp",
+        "patchSetId": 18
+      },
+      "lineNbr": 696,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2026-07-09T15:18:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ce36372c_2ba800b1",
+      "revId": "1253152064e825ed6b86ae09fa06663690b0e58c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "192e8823_9b1be2f2",
@@ -82,6 +100,24 @@
       "writtenOn": "2026-07-09T13:16:12Z",
       "side": 1,
       "message": "QQ: It that TODO still current?",
+      "revId": "1253152064e825ed6b86ae09fa06663690b0e58c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fa7d516_1db1ba8e",
+        "filename": "src/dawn/native/opengl/TextureGL.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2026-07-09T15:18:04Z",
+      "side": 1,
+      "message": "I don\u0027t think so. Removed.",
+      "parentUuid": "192e8823_9b1be2f2",
       "revId": "1253152064e825ed6b86ae09fa06663690b0e58c",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
