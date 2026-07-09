@@ -1255,7 +1255,8 @@ MaybeError Texture::ClearTexture(CommandRecordingContext* recordingContext,
                 colorAttachment.view = beginCmd.colorAttachments[ca0].view.Get();
 
                 beginCmd.colorAttachments[ca0].clearColor = colorAttachment.clearValue = {
-                    fClearColor, fClearColor, fClearColor, fClearColor};
+                    static_cast<double>(fClearColor), static_cast<double>(fClearColor),
+                    static_cast<double>(fClearColor), static_cast<double>(fClearColor)};
                 beginCmd.colorAttachments[ca0].loadOp = colorAttachment.loadOp =
                     wgpu::LoadOp::Clear;
                 beginCmd.colorAttachments[ca0].storeOp = colorAttachment.storeOp =
