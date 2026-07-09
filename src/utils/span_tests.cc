@@ -900,5 +900,14 @@ TEST(SpanDeathTest, TakeFirstOOB) {
     EXPECT_DEATH_IF_SUPPORTED(sp.TakeFirst(sp.size() + 1), "");
 }
 
+TEST(SpanTest, GetAt) {
+    int data[] = {100, 200, 300};
+    // SAFETY: data has size 3.
+    Span<int> DAWN_UNSAFE_BUFFERS(sp(data, 3u));
+
+    EXPECT_EQ(sp.get_at(0), &data[0]);
+    EXPECT_EQ(*sp.get_at(1), 200);
+}
+
 }  // anonymous namespace
 }  // namespace dawn
