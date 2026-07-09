@@ -55,7 +55,6 @@ if (DAWN_WEVERYTHING)
         "-Wno-poison-system-directories"
         "-Wno-shadow"
         "-Wno-shadow-field-in-constructor"
-        "-Wno-unsafe-buffer-usage"
     )
   endif()
 endif()
