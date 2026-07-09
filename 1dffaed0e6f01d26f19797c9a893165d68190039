@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "647ada4a_b71a013d",
+        "filename": "src/dawn/native/d3d11/BufferD3D11.cpp",
+        "patchSetId": 15
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2026-07-09T15:40:40Z",
+      "side": 1,
+      "message": "How come we still need these `DAWN_UNSAFE` macros when using `HeapArray`?",
+      "range": {
+        "startLine": 232,
+        "startChar": 12,
+        "endLine": 232,
+        "endChar": 31
+      },
+      "revId": "1dffaed0e6f01d26f19797c9a893165d68190039",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}

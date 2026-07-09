@@ -138,6 +138,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "66a67e81_dfc6450d",
+        "filename": "src/dawn/native/d3d11/BufferD3D11.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 548,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2026-07-09T15:40:40Z",
+      "side": 1,
+      "message": "I used Gemini to help me understand this, as it\u0027s not obvious. For this case, calling `MapInternal` ends up setting `mD3DMapTypeUsed` to `D3D11_MAP_READ_WRITE` because `NeedsInitialization()` returns true, so `mMappedData` is writable. Then, the next `Tick` calls `BufferBase::MapAsyncEvent::Complete` on this event, which calls `Buffer::FinalizeMapImpl` before running the user callback. `FinalizeMapImpl` in BufferD3D11 calls `EnsureDataInitialized`.\n\nFor D3D12, it seems more straightfoward: `MapAsyncImpl` checks if `NeedsInitialization` and calls `EnsureDataInitialized`.",
+      "parentUuid": "3438ea3f_93300d86",
+      "revId": "4e3001c1d750fd25d99c002e7b8a9ccac95d0293",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "78e14107_6a012ab8",
         "filename": "src/dawn/native/d3d11/BufferD3D11.cpp",
         "patchSetId": 8
