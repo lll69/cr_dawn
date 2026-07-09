@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6b4be31_108219ac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002831
+      },
+      "writtenOn": "2026-07-09T23:54:24Z",
+      "side": 1,
+      "message": "Adding Kai since Corentin is OOO and since I incorporated the changes from https://dawn-review.git.corp.google.com/c/dawn/+/304235",
+      "revId": "0b08fc6de9336cad1a363bf35a4f2d966e99f29f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}

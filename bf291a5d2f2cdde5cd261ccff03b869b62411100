@@ -18,6 +18,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "99486411_63f44250",
+        "filename": "generator/templates/dawn/wire/WireCmd.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 568,
+      "author": {
+        "id": 1002831
+      },
+      "writtenOn": "2026-07-09T23:54:24Z",
+      "side": 1,
+      "message": "Done in parent.",
+      "parentUuid": "963fa19f_3db1be48",
+      "revId": "bf291a5d2f2cdde5cd261ccff03b869b62411100",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c7b636fb_93a47e72",
@@ -31,6 +49,24 @@
       "writtenOn": "2026-07-01T07:45:33Z",
       "side": 1,
       "message": "u-u-unit: it\u0027s the same but I would have checked for empty()",
+      "revId": "bf291a5d2f2cdde5cd261ccff03b869b62411100",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29272550_cb83e6ed",
+        "filename": "generator/templates/dawn/wire/WireCmd.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 582,
+      "author": {
+        "id": 1002831
+      },
+      "writtenOn": "2026-07-09T23:54:24Z",
+      "side": 1,
+      "message": "It\u0027s actually necessary to check the ptr and not just empty because empty only checks the size, and its not an error if we asked for `count \u003d 0` for some empty struct handling. Added a comment.",
+      "parentUuid": "c7b636fb_93a47e72",
       "revId": "bf291a5d2f2cdde5cd261ccff03b869b62411100",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -52,6 +88,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3564fb0d_1f4a194c",
+        "filename": "src/dawn/wire/WireDeserializeAllocator.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1002831
+      },
+      "writtenOn": "2026-07-09T23:54:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "70641057_10728f3d",
+      "revId": "bf291a5d2f2cdde5cd261ccff03b869b62411100",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4e50e692_09eb4854",
@@ -65,6 +119,24 @@
       "writtenOn": "2026-07-01T07:45:33Z",
       "side": 1,
       "message": "Can we have a TODO to use HeapArray?",
+      "revId": "bf291a5d2f2cdde5cd261ccff03b869b62411100",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "781d85c8_36ad0f72",
+        "filename": "src/dawn/wire/WireDeserializeAllocator.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1002831
+      },
+      "writtenOn": "2026-07-09T23:54:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4e50e692_09eb4854",
       "revId": "bf291a5d2f2cdde5cd261ccff03b869b62411100",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -86,6 +158,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "df055bf0_09461a49",
+        "filename": "src/dawn/wire/WireDeserializeAllocator.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1002831
+      },
+      "writtenOn": "2026-07-09T23:54:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ff36022_39318216",
+      "revId": "bf291a5d2f2cdde5cd261ccff03b869b62411100",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5f49e3d9_754e7dfa",
@@ -103,6 +193,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3df2b31e_5901f7da",
+        "filename": "src/dawn/wire/WireDeserializeAllocator.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1002831
+      },
+      "writtenOn": "2026-07-09T23:54:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f49e3d9_754e7dfa",
+      "revId": "bf291a5d2f2cdde5cd261ccff03b869b62411100",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "297fb284_4fd7841f",
@@ -116,6 +224,24 @@
       "writtenOn": "2026-07-01T07:45:33Z",
       "side": 1,
       "message": "nit: std::array",
+      "revId": "bf291a5d2f2cdde5cd261ccff03b869b62411100",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82b0418e_deeacc23",
+        "filename": "src/dawn/wire/WireDeserializeAllocator.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1002831
+      },
+      "writtenOn": "2026-07-09T23:54:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "297fb284_4fd7841f",
       "revId": "bf291a5d2f2cdde5cd261ccff03b869b62411100",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
