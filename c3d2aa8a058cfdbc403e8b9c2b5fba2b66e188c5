@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44e5885e_29cd099e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000193
+      },
+      "writtenOn": "2026-07-09T23:26:44Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "c3d2aa8a058cfdbc403e8b9c2b5fba2b66e188c5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8b92a11_2586aa1a",
+        "filename": "infra/config/global/generated/builders/ci/dawn-android-arm-builder-rel/gn-args.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000193
+      },
+      "writtenOn": "2026-07-09T23:26:44Z",
+      "side": 1,
+      "message": "Not sure if these are the exact args we want, but they\u0027re effectively the Linux GN args with the target OS and arch swapped out.",
+      "revId": "c3d2aa8a058cfdbc403e8b9c2b5fba2b66e188c5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
