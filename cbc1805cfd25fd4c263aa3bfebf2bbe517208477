@@ -16,6 +16,24 @@
       "message": "oops, forgot about this a bit. Rebased and should be ready to go now.\n\nSmall changes needed due to enabling new warnings. Definitely might need a compile bot for this at some point.",
       "revId": "cbc1805cfd25fd4c263aa3bfebf2bbe517208477",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32d76cbd_5d6d67ff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000193
+      },
+      "writtenOn": "2026-07-09T17:30:21Z",
+      "side": 1,
+      "message": "Once this lands and seems to stick for ~1 day I\u0027ll put together a compile-only CI and CQ bot. I\u0027m guessing we\u0027ll want both arm and arm64 coverage?",
+      "parentUuid": "b15b5615_023b0b4e",
+      "revId": "cbc1805cfd25fd4c263aa3bfebf2bbe517208477",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
