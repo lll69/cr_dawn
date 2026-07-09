@@ -389,6 +389,10 @@ class ImmediateTracker : public T {
   public:
     ImmediateTracker() = default;
 
+    using ImmediateType = std::conditional_t<std::is_same_v<T, RenderImmediatesTracker>,
+                                             RenderImmediates,
+                                             ComputeImmediates>;
+
     void SetFirstVertexAndInstanceIndex(uint32_t firstVertexIndex, uint32_t firstInstanceIndex) {
         FirstIndexOffset firstIndexOffset;
         firstIndexOffset.firstVertex = firstVertexIndex;
@@ -403,6 +407,14 @@ class ImmediateTracker : public T {
         numWorkgroupsDimensions.numWorkgroupsZ = numWorkgroupZ;
 
         this->UpdateImmediates(offsetof(ComputeImmediates, numWorkgroups), numWorkgroupsDimensions);
+    }
+
+    void SetDynamicStorageBufferLength(uint32_t offset, Span<const std::byte> data) {
+        this->UpdateImmediates(offsetof(ImmediateType, storageBufferDynamicLengths) + offset, data);
+    }
+
+    void SetDynamicStorageBufferOffset(uint32_t offset, Span<const std::byte> data) {
+        this->UpdateImmediates(offsetof(ImmediateType, storageBufferDynamicOffsets) + offset, data);
     }
 
     // Calling this after BindGroupTrackerBase::Apply() to update root signature.
@@ -456,6 +468,9 @@ class DescriptorHeapState;
 template <typename PipelineType>
 class BindGroupStateTracker : public BindGroupTrackerBase<false> {
     using Base = BindGroupTrackerBase<false>;
+    using ImmediateTrackerType = std::conditional_t<std::is_same_v<PipelineType, RenderPipeline>,
+                                                    ImmediateTracker<RenderImmediatesTracker>,
+                                                    ImmediateTracker<ComputeImmediatesTracker>>;
 
   public:
     BindGroupStateTracker(Device* device, DescriptorHeapState* heapState)
@@ -471,7 +486,7 @@ class BindGroupStateTracker : public BindGroupTrackerBase<false> {
                    CurrentPipeline()->GetPipelineLayoutHandle();
     }
 
-    MaybeError Apply(CommandRecordingContext* commandContext) {
+    MaybeError Apply(CommandRecordingContext* commandContext, ImmediateTrackerType* immediates) {
         BeforeApply();
 
         ID3D12GraphicsCommandList* commandList = commandContext->GetCommandList();
@@ -559,7 +574,8 @@ class BindGroupStateTracker : public BindGroupTrackerBase<false> {
 
         for (BindGroupIndex index : mDirtyBindGroupsObjectChangedOrIsDynamic) {
             BindGroup* group = ToBackend(mBindGroups[index]);
-            ApplyBindGroup(commandList, pipelineLayout, index, group, GetDynamicOffsets(index));
+            ApplyBindGroup(commandList, immediates, pipelineLayout, index, group,
+                           GetDynamicOffsets(index));
         }
 
         if (usesResourceTable) {
@@ -659,21 +675,6 @@ class BindGroupStateTracker : public BindGroupTrackerBase<false> {
         }
     }
 
-    void SetRootConstant(ID3D12GraphicsCommandList* commandList,
-                         uint32_t parameterIndex,
-                         uint32_t rootConstantsLength,
-                         const void* rootConstantsData,
-                         uint32_t registerOffset) {
-        if constexpr (kIsRenderPipeline) {
-            commandList->SetGraphicsRoot32BitConstants(parameterIndex, rootConstantsLength,
-                                                       rootConstantsData, registerOffset);
-        } else {
-            static_assert(kIsComputePipeline);
-            commandList->SetComputeRoot32BitConstants(parameterIndex, rootConstantsLength,
-                                                      rootConstantsData, registerOffset);
-        }
-    }
-
     void UpdateRootSignatureIfNecessary(ID3D12GraphicsCommandList* commandList) {
         if (!AreLayoutsCompatible()) {
             SetRootSignature(commandList);
@@ -704,6 +705,7 @@ class BindGroupStateTracker : public BindGroupTrackerBase<false> {
     }
 
     void ApplyBindGroup(ID3D12GraphicsCommandList* commandList,
+                        ImmediateTrackerType* immediates,
                         const PipelineLayout* pipelineLayout,
                         BindGroupIndex index,
                         BindGroup* group,
@@ -790,13 +792,11 @@ class BindGroupStateTracker : public BindGroupTrackerBase<false> {
         const auto& dynamicStorageBufferLengths = group->GetDynamicStorageBufferLengths();
         if (!dynamicStorageBufferLengths.empty()) {
             // Both lengths and offsets use the same register offsets
-            uint32_t firstRegisterOffset =
-                pipelineLayout->GetDynamicStorageBufferInfo()[index].firstRegisterOffset;
-
-            uint32_t lengthsParameterIndex =
-                pipelineLayout->GetDynamicStorageBufferLengthsParameterIndex();
-            SetRootConstant(commandList, lengthsParameterIndex, dynamicStorageBufferLengths.size(),
-                            dynamicStorageBufferLengths.data(), firstRegisterOffset);
+            uint32_t firstImmediateIndex =
+                pipelineLayout->GetDynamicStorageBufferInfo()[index].firstImmediateIndex;
+            immediates->SetDynamicStorageBufferLength(
+                firstImmediateIndex * kImmediateElementByteSize,
+                SpanAsBytes(ityp::span<uint32_t, const uint32_t>(dynamicStorageBufferLengths)));
         }
     }
 
@@ -1467,7 +1467,7 @@ MaybeError CommandBuffer::RecordComputePass(CommandRecordingContext* commandCont
                 }
 
                 DAWN_TRY(TransitionAndClearForSyncScope(commandContext, scope));
-                DAWN_TRY(bindingTracker->Apply(commandContext));
+                DAWN_TRY(bindingTracker->Apply(commandContext, &immediates));
                 immediates.SetNumWorkgroups(dispatch->x, dispatch->y, dispatch->z);
                 immediates.Apply(commandContext);
 
@@ -1482,7 +1482,7 @@ MaybeError CommandBuffer::RecordComputePass(CommandRecordingContext* commandCont
                     resourceUsages.dispatchUsages[currentDispatch++];
 
                 DAWN_TRY(TransitionAndClearForSyncScope(commandContext, scope));
-                DAWN_TRY(bindingTracker->Apply(commandContext));
+                DAWN_TRY(bindingTracker->Apply(commandContext, &immediates));
                 immediates.Apply(commandContext);
 
                 ComPtr<ID3D12CommandSignature> signature =
@@ -1827,7 +1827,7 @@ MaybeError CommandBuffer::RecordRenderPass(CommandRecordingContext* commandConte
             case Command::Draw: {
                 DrawCmd* draw = iter->NextCommand<DrawCmd>();
 
-                DAWN_TRY(bindingTracker->Apply(commandContext));
+                DAWN_TRY(bindingTracker->Apply(commandContext, &immediates));
                 vertexBufferTracker.Apply(commandList, lastPipeline);
                 immediates.SetFirstVertexAndInstanceIndex(draw->firstVertex, draw->firstInstance);
                 immediates.Apply(commandContext);
@@ -1839,7 +1839,7 @@ MaybeError CommandBuffer::RecordRenderPass(CommandRecordingContext* commandConte
             case Command::DrawIndexed: {
                 DrawIndexedCmd* draw = iter->NextCommand<DrawIndexedCmd>();
 
-                DAWN_TRY(bindingTracker->Apply(commandContext));
+                DAWN_TRY(bindingTracker->Apply(commandContext, &immediates));
                 vertexBufferTracker.Apply(commandList, lastPipeline);
                 immediates.SetFirstVertexAndInstanceIndex(static_cast<uint32_t>(draw->baseVertex),
                                                           draw->firstInstance);
@@ -1853,7 +1853,7 @@ MaybeError CommandBuffer::RecordRenderPass(CommandRecordingContext* commandConte
             case Command::DrawIndirect: {
                 DrawIndirectCmd* draw = iter->NextCommand<DrawIndirectCmd>();
 
-                DAWN_TRY(bindingTracker->Apply(commandContext));
+                DAWN_TRY(bindingTracker->Apply(commandContext, &immediates));
                 vertexBufferTracker.Apply(commandList, lastPipeline);
                 immediates.Apply(commandContext);
 
@@ -1873,7 +1873,7 @@ MaybeError CommandBuffer::RecordRenderPass(CommandRecordingContext* commandConte
             case Command::DrawIndexedIndirect: {
                 DrawIndexedIndirectCmd* draw = iter->NextCommand<DrawIndexedIndirectCmd>();
 
-                DAWN_TRY(bindingTracker->Apply(commandContext));
+                DAWN_TRY(bindingTracker->Apply(commandContext, &immediates));
                 vertexBufferTracker.Apply(commandList, lastPipeline);
                 immediates.Apply(commandContext);
 
@@ -1893,7 +1893,7 @@ MaybeError CommandBuffer::RecordRenderPass(CommandRecordingContext* commandConte
             case Command::MultiDrawIndirect: {
                 MultiDrawIndirectCmd* draw = iter->NextCommand<MultiDrawIndirectCmd>();
 
-                DAWN_TRY(bindingTracker->Apply(commandContext));
+                DAWN_TRY(bindingTracker->Apply(commandContext, &immediates));
                 vertexBufferTracker.Apply(commandList, lastPipeline);
                 immediates.Apply(commandContext);
 
@@ -1920,7 +1920,7 @@ MaybeError CommandBuffer::RecordRenderPass(CommandRecordingContext* commandConte
                 MultiDrawIndexedIndirectCmd* draw =
                     iter->NextCommand<MultiDrawIndexedIndirectCmd>();
 
-                DAWN_TRY(bindingTracker->Apply(commandContext));
+                DAWN_TRY(bindingTracker->Apply(commandContext, &immediates));
                 vertexBufferTracker.Apply(commandList, lastPipeline);
                 immediates.Apply(commandContext);
 
