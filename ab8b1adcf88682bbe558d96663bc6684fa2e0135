@@ -18,6 +18,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4eb30c9_3b0cd517",
+        "filename": "src/dawn/utils/TerribleCommandBuffer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1002831
+      },
+      "writtenOn": "2026-07-09T23:53:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f57cf8cf_d6b27f43",
+      "revId": "ab8b1adcf88682bbe558d96663bc6684fa2e0135",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cd5c872c_a9c3aa5d",
@@ -31,6 +49,24 @@
       "writtenOn": "2026-07-01T07:40:43Z",
       "side": 1,
       "message": "nit: can this be an std::array? We\u0027re going to move away from C-style arrays with spanification.",
+      "revId": "ab8b1adcf88682bbe558d96663bc6684fa2e0135",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77645f82_9645e122",
+        "filename": "src/dawn/utils/TerribleCommandBuffer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1002831
+      },
+      "writtenOn": "2026-07-09T23:53:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd5c872c_a9c3aa5d",
       "revId": "ab8b1adcf88682bbe558d96663bc6684fa2e0135",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
