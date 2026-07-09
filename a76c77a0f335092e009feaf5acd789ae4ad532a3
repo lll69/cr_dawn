@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06075f66_ab5e26a4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-09T09:12:53Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "a76c77a0f335092e009feaf5acd789ae4ad532a3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fb41d5d_796b7b87",
+        "filename": "src/dawn/native/DeviceGuard.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-09T09:12:53Z",
+      "side": 1,
+      "message": "I think in histograms we often note the unit at the end to avoid the need to look in the source.\n\n```suggestion\n\n            DAWN_HISTOGRAM_CUSTOM_MICROSECOND_TIMES(mPlatform, \"GPU.Dawn.DeviceLockAcquireTimeAvgUS\",\n                                                    static_cast\u003cint\u003e(avgTimeUs), 1, 1\u0027000\u0027000, 50);\n            DAWN_HISTOGRAM_CUSTOM_MICROSECOND_TIMES(mPlatform, \"GPU.Dawn.DeviceLockAcquireTimeMaxUS\",\n                                                    static_cast\u003cint\u003e(maxTimeUs), 1, 1\u0027000\u0027000, 50);\n\n```",
+      "range": {
+        "startLine": 75,
+        "startChar": 0,
+        "endLine": 80,
+        "endChar": 0
+      },
+      "revId": "a76c77a0f335092e009feaf5acd789ae4ad532a3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
