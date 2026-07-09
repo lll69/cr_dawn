@@ -28,6 +28,7 @@
 #ifndef SRC_UTILS_SPAN_H_
 #define SRC_UTILS_SPAN_H_
 
+#include <algorithm>
 #include <concepts>
 #include <cstdint>
 #include <limits>
@@ -267,6 +268,26 @@ class SpanBase {
         // result span is a subset of this. The argument to unchecked_at is already checked in range
         // in the first DAWN_CHECK above.
         return DAWN_UNSAFE_BUFFERS(SpanBase(&unchecked_at(offset), count));
+    }
+
+    // Operators
+
+    template <typename T2, typename Index2, typename PtrType2>
+        requires std::equality_comparable_with<const T, const T2>
+    friend constexpr bool operator==(const SpanBase& lhs,
+                                     const SpanBase<T2, Index2, PtrType2>& rhs) {
+        if (checked_cast<size_t>(lhs.size()) != checked_cast<size_t>(rhs.size())) {
+            return false;
+        }
+        return std::ranges::equal(lhs, rhs);
+    }
+
+    template <typename T2, typename Index2, typename PtrType2>
+        requires std::three_way_comparable_with<const T, const T2>
+    friend constexpr auto operator<=>(const SpanBase& lhs,
+                                      const SpanBase<T2, Index2, PtrType2>& rhs) {
+        return std::lexicographical_compare_three_way(lhs.begin(), lhs.end(), rhs.begin(),
+                                                      rhs.end());
     }
 
     // Additions not part of std::span.
