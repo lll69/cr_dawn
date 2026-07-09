@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f374a546_66a11278",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002831
+      },
+      "writtenOn": "2026-07-09T22:57:56Z",
+      "side": 1,
+      "message": "Should be ok to reland this now that optimization_guide has been rolled up to date.",
+      "revId": "9bea460d8f301a7d30b174ae9dde7be2de943142",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
