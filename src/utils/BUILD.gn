@@ -116,7 +116,6 @@ config("dawn_warnings") {
       "-Wno-reserved-identifier",
       "-Wno-unused-member-function",
       "-Wno-tautological-type-limit-compare",
-      "-Wno-unsafe-buffer-usage",
       "-Wno-nonportable-system-include-path",
     ]
 
@@ -164,6 +163,7 @@ config("dawn_warnings") {
         "-Wunreachable-code-aggressive",
         "-Wunused-but-set-variable",
         "-Wunused-macros",
+        "-Wunsafe-buffer-usage",
 
         # TODO(crbug.com/523358231): We probably want to enable these globally,
         # but currently, suppressing just for specific targets is not working,
