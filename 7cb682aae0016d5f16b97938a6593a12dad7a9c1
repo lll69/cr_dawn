@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5683b390_de8b3dfb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-09T17:48:14Z",
+      "side": 1,
+      "message": "PTAL. Apologies for some conflicts with https://dawn-review.googlesource.com/c/dawn/+/320939.\nI wanted to debug/understand the weird GN behaviors I noticed so I dove into this. While I was at it I did some triage and then tried to fix a few warnings.",
+      "revId": "7cb682aae0016d5f16b97938a6593a12dad7a9c1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
