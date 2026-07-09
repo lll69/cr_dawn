@@ -16,6 +16,23 @@
       "message": "Whoops, I think all of them are TODOs that I forgot to remove while spanifying the input API of Dawn.",
       "revId": "b1903317909fab8f2a93b50094e4df5885128f21",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18677402_1366392a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3470507
+      },
+      "writtenOn": "2026-07-09T10:30:21Z",
+      "side": 1,
+      "message": "Nice! Thanks!",
+      "revId": "b1903317909fab8f2a93b50094e4df5885128f21",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
