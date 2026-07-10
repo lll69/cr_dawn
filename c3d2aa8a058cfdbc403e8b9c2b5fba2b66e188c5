@@ -35,6 +35,23 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "443537b2_c50c41ce",
+        "filename": "infra/config/global/generated/builders/ci/dawn-android-arm-builder-rel/gn-args.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-10T18:32:09Z",
+      "side": 1,
+      "message": "this also has a default, but setting it to true does serve as verification that `dawn_node` is set, so probably keep",
+      "revId": "c3d2aa8a058cfdbc403e8b9c2b5fba2b66e188c5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d25c3538_6ad61767",
@@ -48,6 +65,30 @@
       "writtenOn": "2026-07-10T15:58:32Z",
       "side": 1,
       "message": "Feels weird to have to specify this, probably should be auto-disabled?",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 4,
+        "endChar": 31
+      },
+      "revId": "c3d2aa8a058cfdbc403e8b9c2b5fba2b66e188c5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43ce5944_99ba3c93",
+        "filename": "infra/config/global/generated/builders/ci/dawn-android-arm-builder-rel/gn-args.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-10T18:32:09Z",
+      "side": 1,
+      "message": "it should be:\n```\ndawn_enable_d3d12 \u003d is_win\n```\nso yes should be able to remove this",
+      "parentUuid": "d25c3538_6ad61767",
       "range": {
         "startLine": 4,
         "startChar": 0,
@@ -94,6 +135,30 @@
       "writtenOn": "2026-07-10T15:58:32Z",
       "side": 1,
       "message": "Do we need these?\nMaybe SPIR-V yes, but others no?",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 35
+      },
+      "revId": "c3d2aa8a058cfdbc403e8b9c2b5fba2b66e188c5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3932e9c_0a285476",
+        "filename": "infra/config/global/generated/builders/ci/dawn-android-arm-builder-rel/gn-args.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-10T18:32:09Z",
+      "side": 1,
+      "message": "I think we should skip all of these, Tint\u0027s build files can be responsible for setting the defaults (which are always `true` for all of them)",
+      "parentUuid": "131b3253_856d1c61",
       "range": {
         "startLine": 10,
         "startChar": 0,
