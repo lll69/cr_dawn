@@ -33,6 +33,98 @@
       "message": "Not sure if these are the exact args we want, but they\u0027re effectively the Linux GN args with the target OS and arch swapped out.",
       "revId": "c3d2aa8a058cfdbc403e8b9c2b5fba2b66e188c5",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d25c3538_6ad61767",
+        "filename": "infra/config/global/generated/builders/ci/dawn-android-arm-builder-rel/gn-args.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1000277
+      },
+      "writtenOn": "2026-07-10T15:58:32Z",
+      "side": 1,
+      "message": "Feels weird to have to specify this, probably should be auto-disabled?",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 4,
+        "endChar": 31
+      },
+      "revId": "c3d2aa8a058cfdbc403e8b9c2b5fba2b66e188c5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f299231f_2424f193",
+        "filename": "infra/config/global/generated/builders/ci/dawn-android-arm-builder-rel/gn-args.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1000277
+      },
+      "writtenOn": "2026-07-10T15:58:32Z",
+      "side": 1,
+      "message": "deprecated on Android, please remove.",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 31
+      },
+      "revId": "c3d2aa8a058cfdbc403e8b9c2b5fba2b66e188c5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "131b3253_856d1c61",
+        "filename": "infra/config/global/generated/builders/ci/dawn-android-arm-builder-rel/gn-args.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000277
+      },
+      "writtenOn": "2026-07-10T15:58:32Z",
+      "side": 1,
+      "message": "Do we need these?\nMaybe SPIR-V yes, but others no?",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 35
+      },
+      "revId": "c3d2aa8a058cfdbc403e8b9c2b5fba2b66e188c5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0f9da1f_05db8a05",
+        "filename": "infra/config/global/gn_standalone_try.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1000277
+      },
+      "writtenOn": "2026-07-10T15:58:32Z",
+      "side": 1,
+      "message": "need to allocate GCEs for these",
+      "range": {
+        "startLine": 162,
+        "startChar": 0,
+        "endLine": 178,
+        "endChar": 1
+      },
+      "revId": "c3d2aa8a058cfdbc403e8b9c2b5fba2b66e188c5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
