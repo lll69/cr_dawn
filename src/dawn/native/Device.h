@@ -36,6 +36,7 @@
 #include <utility>
 #include <vector>
 
+#include "absl/container/flat_hash_map.h"
 #include "absl/container/flat_hash_set.h"
 #include "dawn/native/DawnNative.h"
 #include "dawn/native/ObjectType_autogen.h"
@@ -57,6 +58,7 @@
 #include "src/dawn/native/DeviceGuard.h"
 #include "src/dawn/native/Error.h"
 #include "src/dawn/native/ErrorSink.h"
+#include "src/dawn/native/EventManager.h"
 #include "src/dawn/native/ExecutionQueue.h"
 #include "src/dawn/native/Features.h"
 #include "src/dawn/native/Format.h"
@@ -67,6 +69,7 @@
 #include "src/dawn/native/Toggles.h"
 #include "src/dawn/native/UsageValidationMode.h"
 #include "src/dawn/native/dawn_platform.h"
+#include "src/utils/non_copyable.h"
 #include "src/utils/non_movable.h"
 
 namespace dawn::platform {
@@ -93,6 +96,24 @@ struct ShaderModuleParseResult;
 enum class ValidationMode {
     Validate,
     Skip,
+};
+
+class DeviceBase;
+
+// RAII helper for tracking the active duration of a pending CreatePipelineAsyncEvent.
+// Useful for identifying slow or hanging pipeline creations during debugging.
+class ScopedCreatePipelineTimeTracker : public NonCopyable {
+  public:
+    ScopedCreatePipelineTimeTracker() = default;
+    ScopedCreatePipelineTimeTracker(DeviceBase* device, std::string label);
+    ~ScopedCreatePipelineTimeTracker();
+
+    ScopedCreatePipelineTimeTracker(ScopedCreatePipelineTimeTracker&&) = default;
+    ScopedCreatePipelineTimeTracker& operator=(ScopedCreatePipelineTimeTracker&&) = default;
+
+  private:
+    raw_ptr<DeviceBase> mDevice = nullptr;
+    std::string mLabel;
 };
 
 class DeviceBase : public ErrorSink,
@@ -151,6 +172,11 @@ class DeviceBase : public ErrorSink,
     AdapterBase* GetAdapter() const;
     PhysicalDeviceBase* GetPhysicalDevice() const;
     dawn::platform::Platform* GetPlatform() const;
+
+    friend class ScopedCreatePipelineTimeTracker;
+
+    std::unique_ptr<ScopedCreatePipelineTimeTracker> TrackCreatePipelineEvent(std::string label);
+    std::vector<CreatePipelineEventInfo> GetPendingCreatePipelineInfos() const;
 
     // Returns the Format corresponding to the wgpu::TextureFormat or an error if the format
     // isn't a valid wgpu::TextureFormat or isn't supported by this device.
@@ -654,6 +680,9 @@ class DeviceBase : public ErrorSink,
     std::atomic<uint32_t> mEmittedCompilationLogCount = 0;
 
     absl::flat_hash_set<std::string> mWarnings;
+
+    // Tracking assumes each pipeline uses a unique label.
+    MutexProtected<absl::flat_hash_map<std::string, double>> mPendingCreatePipelineEvents;
 
     std::atomic<State> mState = State::BeingCreated;
 

@@ -101,6 +101,7 @@ CreatePipelineAsyncEvent<PipelineType, CreatePipelineAsyncCallbackInfo>::CreateP
       mPipeline(std::move(pipeline)) {
     if (!readyAtCreation) {
         mScopedUseShaderPrograms = mPipeline->UseShaderPrograms();
+        mScopedTimeTracker = device->TrackCreatePipelineEvent(mPipeline->GetLabel());
     }
 }
 

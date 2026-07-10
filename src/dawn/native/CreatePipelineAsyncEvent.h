@@ -31,6 +31,7 @@
 #include <webgpu/webgpu.h>
 
 #include <memory>
+#include <optional>
 #include <string>
 #include <type_traits>
 
@@ -47,6 +48,7 @@ class ComputePipelineBase;
 class DeviceBase;
 class PipelineLayoutBase;
 class RenderPipelineBase;
+class ScopedCreatePipelineTimeTracker;
 class ShaderModuleBase;
 
 // CreatePipelineAsyncEvent represents the async event managed by event manager,
@@ -95,6 +97,11 @@ class CreatePipelineAsyncEvent final : public EventManager::TrackedEvent {
     std::unique_ptr<ErrorData> mError;
     // Used to keep ShaderModuleBase::mTintProgram alive until pipeline initialization is done.
     PipelineBase::ScopedUseShaderPrograms mScopedUseShaderPrograms;
+    // Tracks the elapsed time while this event remains pending. Tracking automatically stops once
+    // the event completes (when this object is destructed); it does not record the final completion
+    // duration. This mechanism is intended to help debug slow or hanging pipeline creation
+    // requests.
+    std::unique_ptr<ScopedCreatePipelineTimeTracker> mScopedTimeTracker;
 };
 
 using CreateComputePipelineAsyncEvent =
