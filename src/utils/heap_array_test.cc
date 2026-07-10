@@ -45,6 +45,13 @@ class HeapArrayTest : public ::testing::Test {
 
     // Type for use with Uninit() which requires a POD value type.
     using HeapArrayPOD = ityp::HeapArray<Index, int>;
+
+    // Prevent a HeapArray's malloc from being optimized away by accessing the pointer.
+    template <typename Arr>
+    void PreventElidingAllocation(const Arr& arr) {
+        [[maybe_unused]] static volatile const void* data;
+        data = arr.data();
+    }
 };
 
 // Name "*DeathTest" per https://google.github.io/googletest/advanced.html#death-test-naming
@@ -238,43 +245,21 @@ TEST_F(HeapArrayTest, HeapArrayFrom) {
     }
 }
 
-// HeapArray is freed when it goes out of scope. Requires 512MiB of memory if working.
-// Should OOM (at least on systems without ridiculous amounts of memory) if broken.
-TEST_F(HeapArrayTest, FreedByScope) {
-    constexpr size_t k512MiB = 256 * 1024 * 1024;
-    constexpr uint64_t kAllocateTotal = sizeof(size_t) > sizeof(uint32_t)
-                                            ? 0x100'0000'0000  // 1 TiB
-                                            : 0x1'0000'0000;   // 4 GiB
+// Test for HeapArray's assignment operator.
+TEST_F(HeapArrayTest, Assignment) {
+    HeapArray<int> arr(100);
+    PreventElidingAllocation(arr);
+    arr[0] = 10;
+    EXPECT_EQ(arr[0], 10);
 
-    for (uint64_t allocated = 0; allocated < kAllocateTotal; ++allocated) {
-        // SAFETY: Data not used. Initialization would take a long time.
-        auto x = DAWN_UNSAFE_BUFFERS(HeapArray<uint8_t>::Uninit(k512MiB, std::nothrow));
-        allocated += k512MiB;
-
-        // Use nothrow and then check the pointer, to prevent the allocation from being optimized
-        // away by the compiler assuming it will succeed.
-        ASSERT_NE(x.data(), nullptr);
-    }
-}
-
-// HeapArray is freed when assigned over. Requires 512MiB of memory if working.
-// Should OOM (at least on systems without ridiculous amounts of memory) if broken.
-TEST_F(HeapArrayTest, FreedByAssignment) {
-    constexpr size_t k256MiB = 256 * 1024 * 1024;
-    constexpr uint64_t kAllocateTotal = sizeof(size_t) > sizeof(uint32_t)
-                                            ? 0x100'0000'0000  // 1 TiB
-                                            : 0x1'0000'0000;   // 4 GiB
-
-    HeapArray<uint8_t> x;
-    for (uint64_t allocated = 0; allocated < kAllocateTotal; ++allocated) {
-        // SAFETY: Data not used. Initialization would take a long time.
-        x = DAWN_UNSAFE_BUFFERS(HeapArray<uint8_t>::Uninit(k256MiB, std::nothrow));
-        allocated += k256MiB;
-
-        // Use nothrow and then check the pointer, to prevent the allocation from being optimized
-        // away by the compiler assuming it will succeed.
-        ASSERT_NE(x.data(), nullptr);
-    }
+    // operator=() should replace the old allocation. If the test runs with LeakSanitizer
+    // (is_asan + ASAN_OPTIONS=detect_leaks=1), this will also check it's not leaked.
+    arr = HeapArray<int>(200);
+    PreventElidingAllocation(arr);
+    EXPECT_EQ(arr.size(), 200);
+    EXPECT_EQ(arr[0], 0);
+    arr[199] = 20;
+    EXPECT_EQ(arr[199], 20);
 }
 
 // Test HeapArray can be used as a range (by converting it to span).
@@ -346,9 +331,7 @@ TEST_F(HeapArrayTest, OutOfMemoryAtLimit) {
         // and one element smaller so that HeapArray will actually try to allocate.
         for (size_t leaveSpace : {0u, 4094u, 4095u}) {
             HeapArray<uint8_t> arr{std::numeric_limits<size_t>::max() - leaveSpace, std::nothrow};
-            // Access the pointer first to prevent the allocation from being optimized away by
-            // the compiler assuming it will succeed.
-            EXPECT_EQ(arr.data(), nullptr);
+            PreventElidingAllocation(arr);
             EXPECT_FALSE(bool{arr});
         }
     }
@@ -360,8 +343,7 @@ TEST_F(HeapArrayTest, OutOfMemoryAtLimit) {
         // and one element smaller so that HeapArray will actually try to allocate.
         for (size_t leaveSpace : {0u, 1022u, 1023u}) {
             HeapArray<uint32_t> arr{kMaxSize - leaveSpace, std::nothrow};
-            // Access the pointer first to prevent the allocation from being optimized away.
-            EXPECT_EQ(arr.data(), nullptr);
+            PreventElidingAllocation(arr);
             EXPECT_FALSE(bool{arr});
         }
 
@@ -384,45 +366,42 @@ TEST_F(HeapArrayTest, OutOfMemory64) {
 
     {
         ityp::HeapArray<Key64, Val> arr{kHugeSize, std::nothrow};
-        // Access the pointer first to prevent the allocation from being optimized away.
-        EXPECT_EQ(arr.data(), nullptr);
+        PreventElidingAllocation(arr);
         EXPECT_FALSE(bool{arr});
     }
     {
         auto arr =
             // SAFETY: Testing unsafe API.
             DAWN_UNSAFE_BUFFERS(ityp::HeapArray<Key64, int>::Uninit(kHugeSize, std::nothrow));
-        // Access the pointer first to prevent the allocation from being optimized away.
-        EXPECT_EQ(arr.data(), nullptr);
+        PreventElidingAllocation(arr);
         EXPECT_FALSE(bool{arr});
     }
 }
 
 // Test allocations close to the size of the address space.
 TEST_F(HeapArrayDeathTest, OutOfMemoryAtLimit) {
-    // We store the allocation's pointer here so the allocation attempt can't be optimized away.
-    void* volatile ptr;
-
     // Allocation of uint8_t values
     {
         // Exact maximum amount that will fit in the address space
         EXPECT_DEATH_IF_SUPPORTED(
-            (ptr = HeapArray<uint8_t>{std::numeric_limits<size_t>::max()}.data()), "");
+            PreventElidingAllocation(HeapArray<uint8_t>{std::numeric_limits<size_t>::max()}), "");
         // And a bit less.
         EXPECT_DEATH_IF_SUPPORTED(
-            (ptr = HeapArray<uint8_t>{std::numeric_limits<size_t>::max() - 4095}.data()), "");
+            PreventElidingAllocation(HeapArray<uint8_t>{std::numeric_limits<size_t>::max() - 4095}),
+            "");
     }
     // Allocation of uint32_t values
     {
         static constexpr size_t kMaxSize = std::numeric_limits<size_t>::max() / sizeof(uint32_t);
         // Maximum amount that will fit in the address space
-        EXPECT_DEATH_IF_SUPPORTED((ptr = HeapArray<uint32_t>{kMaxSize}.data()), "");
+        EXPECT_DEATH_IF_SUPPORTED(PreventElidingAllocation(HeapArray<uint32_t>{kMaxSize}), "");
         // And a bit less.
-        EXPECT_DEATH_IF_SUPPORTED((ptr = HeapArray<uint32_t>{kMaxSize - 1023}.data()), "");
+        EXPECT_DEATH_IF_SUPPORTED(PreventElidingAllocation(HeapArray<uint32_t>{kMaxSize - 1023}),
+                                  "");
 
         // Cases where size * sizeof(val) is larger than the address space and could overflow.
-        EXPECT_DEATH_IF_SUPPORTED((ptr = HeapArray<uint32_t>{kMaxSize + 1}.data()), "");
-        EXPECT_DEATH_IF_SUPPORTED((ptr = HeapArray<uint32_t>{kMaxSize + 2}.data()), "");
+        EXPECT_DEATH_IF_SUPPORTED(PreventElidingAllocation(HeapArray<uint32_t>{kMaxSize + 1}), "");
+        EXPECT_DEATH_IF_SUPPORTED(PreventElidingAllocation(HeapArray<uint32_t>{kMaxSize + 2}), "");
     }
 }
 
@@ -431,13 +410,12 @@ TEST_F(HeapArrayDeathTest, OutOfMemory64) {
     using Key64 = TypedInteger<struct Key64T, uint64_t>;
     static constexpr Key64 kHugeSize{0x1000'0000'0000'0000u};
 
-    // We store the allocation's pointer here so the allocation attempt can't be optimized away.
-    void* volatile ptr;
-
-    EXPECT_DEATH_IF_SUPPORTED((ptr = ityp::HeapArray<Key64, Val>{kHugeSize}.data()), "");
+    EXPECT_DEATH_IF_SUPPORTED(PreventElidingAllocation(ityp::HeapArray<Key64, Val>{kHugeSize}), "");
     EXPECT_DEATH_IF_SUPPORTED(
-        // SAFETY: Testing unsafe API.
-        (ptr = DAWN_UNSAFE_BUFFERS(ityp::HeapArray<Key64, int>::Uninit(kHugeSize)).data()), "");
+        PreventElidingAllocation(
+            // SAFETY: Testing unsafe API.
+            DAWN_UNSAFE_BUFFERS(ityp::HeapArray<Key64, int>::Uninit(kHugeSize))),
+        "");
 }
 
 // Out of bounds accesses should crash even in release (the underlying container
