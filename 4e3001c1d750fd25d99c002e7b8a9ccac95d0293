@@ -154,6 +154,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e53c7b0e_1997a746",
+        "filename": "src/dawn/native/d3d11/BufferD3D11.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 548,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-10T01:04:59Z",
+      "side": 1,
+      "message": "Ohh, I should have searched for EnsureDataInitialized. Updated the comments.\n\nSilly that I missed the D3D12 one, sorry. (I know I saw it the first time, but when looking at it again yesterday I confused myself because I was expecting it to be initialized after mapping like in D3D11. In fact it\u0027s a bit goofy because it seems that when you ask to map an uninitialized buffer, it maps, clears, unmaps, then maps again.)",
+      "parentUuid": "66a67e81_dfc6450d",
+      "revId": "4e3001c1d750fd25d99c002e7b8a9ccac95d0293",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "78e14107_6a012ab8",

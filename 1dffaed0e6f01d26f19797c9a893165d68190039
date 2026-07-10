@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4da50e2b_0022a322",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-10T01:04:59Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "1dffaed0e6f01d26f19797c9a893165d68190039",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "647ada4a_b71a013d",
@@ -14,6 +31,30 @@
       "writtenOn": "2026-07-09T15:40:40Z",
       "side": 1,
       "message": "How come we still need these `DAWN_UNSAFE` macros when using `HeapArray`?",
+      "range": {
+        "startLine": 232,
+        "startChar": 12,
+        "endLine": 232,
+        "endChar": 31
+      },
+      "revId": "1dffaed0e6f01d26f19797c9a893165d68190039",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f40664ae_c20a52c2",
+        "filename": "src/dawn/native/d3d11/BufferD3D11.cpp",
+        "patchSetId": 15
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-10T01:04:59Z",
+      "side": 1,
+      "message": "`HeapArray::Uninit` is marked as being unsafe, so that users of it are required to add a SAFETY comment about how the data is going to get initialized. Or decide to use the non-Uninit version.",
+      "parentUuid": "647ada4a_b71a013d",
       "range": {
         "startLine": 232,
         "startChar": 12,
