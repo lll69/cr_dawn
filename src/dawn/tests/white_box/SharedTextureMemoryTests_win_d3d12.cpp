@@ -445,5 +445,11 @@ DAWN_INSTANTIATE_PREFIXED_TEST_P(D3D12,
                                  {BackendD3D12::GetInstance<Mode::D3D12Resource>()},
                                  {1});
 
+DAWN_INSTANTIATE_PREFIXED_TEST_P(D3D12,
+                                 SharedTextureMemoryResourceTableTests,
+                                 {D3D12Backend()},
+                                 {BackendD3D12::GetInstance<Mode::D3D12Resource>()},
+                                 {1});
+
 }  // anonymous namespace
 }  // namespace dawn
