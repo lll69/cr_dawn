@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2effdf70_e2752300",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-10T09:23:18Z",
+      "side": 1,
+      "message": "LGTM, feel free to punt on the additional internal changes.",
+      "revId": "bf7b27c2325cb53c958198753ade4c2938225f9a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15be5fa7_fc6de327",
+        "filename": "src/dawn/utils/TerribleCommandBuffer.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-10T09:23:18Z",
+      "side": 1,
+      "message": "```suggestion\n    return mBackingBuffer.size();\n```",
+      "range": {
+        "startLine": 45,
+        "startChar": 11,
+        "endLine": 45,
+        "endChar": 18
+      },
+      "revId": "bf7b27c2325cb53c958198753ade4c2938225f9a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e99cd4c_62b46f9a",
+        "filename": "src/dawn/utils/TerribleCommandBuffer.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-10T09:23:18Z",
+      "side": 1,
+      "message": "```suggestion\n    if (size \u003e mBackingBuffer.size()) {\n```",
+      "revId": "bf7b27c2325cb53c958198753ade4c2938225f9a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fdd6e7d_5105375b",
+        "filename": "src/dawn/utils/TerribleCommandBuffer.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-10T09:23:18Z",
+      "side": 1,
+      "message": "Ah, I\u0027d have thought we\u0027d keep `mBuffer` updated to the current available range of `mBackingBuffer` using `TakeFirst` for example.",
+      "revId": "bf7b27c2325cb53c958198753ade4c2938225f9a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
