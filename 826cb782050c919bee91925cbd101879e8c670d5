@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e64f537_8e354a92",
+        "filename": "src/utils/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-10T06:08:38Z",
+      "side": 1,
+      "message": "Put this in the P4 section since we\u0027re likely to revisit it.",
+      "revId": "826cb782050c919bee91925cbd101879e8c670d5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25f53629_a4d546e3",
+        "filename": "src/utils/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-10T06:08:38Z",
+      "side": 1,
+      "message": "Also P4.",
+      "revId": "826cb782050c919bee91925cbd101879e8c670d5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1975b0b7_fc924b2b",
+        "filename": "src/utils/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-10T06:08:38Z",
+      "side": 1,
+      "message": "That\u0027s kind of weird, it seems confusing and maybe we should avoid it? P4",
+      "revId": "826cb782050c919bee91925cbd101879e8c670d5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
