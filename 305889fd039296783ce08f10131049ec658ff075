@@ -46,6 +46,30 @@
       },
       "revId": "305889fd039296783ce08f10131049ec658ff075",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15b44187_66fb0a87",
+        "filename": "src/utils/span.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1002831
+      },
+      "writtenOn": "2026-07-10T22:46:17Z",
+      "side": 1,
+      "message": "Good idea! Done!",
+      "parentUuid": "29b503a9_f6d9345f",
+      "range": {
+        "startLine": 360,
+        "startChar": 4,
+        "endLine": 363,
+        "endChar": 76
+      },
+      "revId": "305889fd039296783ce08f10131049ec658ff075",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
