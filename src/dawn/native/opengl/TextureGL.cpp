@@ -30,6 +30,7 @@
 #include <algorithm>
 #include <limits>
 #include <utility>
+#include <vector>
 
 #include "src/dawn/common/Constants.h"
 #include "src/dawn/common/Math.h"
@@ -37,7 +38,6 @@
 #include "src/dawn/native/Device.h"
 #include "src/dawn/native/EnumMaskIterator.h"
 #include "src/dawn/native/Queue.h"
-#include "src/dawn/native/opengl/BufferGL.h"
 #include "src/dawn/native/opengl/CommandBufferGL.h"
 #include "src/dawn/native/opengl/DeviceGL.h"
 #include "src/dawn/native/opengl/SharedFenceGL.h"
@@ -577,7 +577,7 @@ MaybeError Texture::ClearTexture(const OpenGLFunctions& gl,
     } else {
         DAWN_ASSERT(range.aspects == Aspect::Color);
 
-        // create temp buffer with clear color to copy to the texture image
+        // Create temp data with clear color to copy to the texture image.
         const TexelBlockInfo& blockInfo = GetFormat().GetAspectInfo(Aspect::Color).block;
         DAWN_ASSERT(kTextureBytesPerRowAlignment % blockInfo.byteSize == 0);
 
@@ -598,21 +598,8 @@ MaybeError Texture::ClearTexture(const OpenGLFunctions& gl,
         }
         size_t bufferSize = static_cast<size_t>(bufferSize64);
 
-        dawn::native::BufferDescriptor descriptor = {};
-        descriptor.mappedAtCreation = true;
-        descriptor.usage = wgpu::BufferUsage::CopySrc;
-        descriptor.size = bufferSize;
-
-        // We don't count the lazy clear of srcBuffer because it is an internal buffer.
-        // TODO(natlee@microsoft.com): use Dynamic Uploader here for temp buffer
-        Ref<Buffer> srcBuffer;
-        DAWN_TRY_ASSIGN(srcBuffer, Buffer::CreateInternalBuffer(device, &descriptor, false));
-
-        // Fill the buffer with clear color
-        DAWN_UNSAFE_TODO(memset(srcBuffer->GetMappedRange(0, bufferSize), clearColor, bufferSize));
-        DAWN_TRY(srcBuffer->Unmap());
-
-        DAWN_GL_TRY(gl, BindBuffer(GL_PIXEL_UNPACK_BUFFER, srcBuffer->GetHandle()));
+        std::vector<uint8_t> clearData(bufferSize, clearColor);
+        DAWN_GL_TRY(gl, BindBuffer(GL_PIXEL_UNPACK_BUFFER, 0));
         for (uint32_t level = range.baseMipLevel; level < range.baseMipLevel + range.levelCount;
              ++level) {
             TextureCopy textureCopy;
@@ -638,10 +625,9 @@ MaybeError Texture::ClearTexture(const OpenGLFunctions& gl,
                 }
 
                 textureCopy.origin.z = TexelCount{layer};
-                DAWN_TRY(DoTexSubImage(gl, textureCopy, nullptr, dataLayout, mipSize));
+                DAWN_TRY(DoTexSubImage(gl, textureCopy, clearData.data(), dataLayout, mipSize));
             }
         }
-        DAWN_GL_TRY(gl, BindBuffer(GL_PIXEL_UNPACK_BUFFER, 0));
     }
     if (clearValue == TextureBase::ClearValue::Zero) {
         SetIsSubresourceContentInitialized(true, range);
