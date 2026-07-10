@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3b142bf_5cbd0540",
+        "filename": "src/dawn/wire/BufferConsumer.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-10T23:17:12Z",
+      "side": 1,
+      "message": "actually sorry on the other CL it ended up being just 8 bytes, not max_align_t. Just FYI for when you get back to this",
+      "range": {
+        "startLine": 103,
+        "startChar": 62,
+        "endLine": 103,
+        "endChar": 78
+      },
+      "revId": "7b36467b4ffa93972041569fa459621b4583db72",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
