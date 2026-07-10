@@ -482,6 +482,12 @@ DAWN_INSTANTIATE_PREFIXED_TEST_P(Vulkan,
                                  {SharedTextureMemoryTestAndroidVulkanBackend::GetInstance()},
                                  {1});
 
+DAWN_INSTANTIATE_PREFIXED_TEST_P(Vulkan,
+                                 SharedTextureMemoryResourceTableTests,
+                                 {VulkanBackend()},
+                                 {SharedTextureMemoryTestAndroidVulkanBackend::GetInstance()},
+                                 {1});
+
 DAWN_INSTANTIATE_PREFIXED_TEST_P(
     OpenGLES_SyncFD,
     SharedTextureMemoryNoFeatureTests,
