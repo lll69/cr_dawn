@@ -16,6 +16,23 @@
       "message": "FYI. This was flagged by clang-tidy on the g3 import.\n\nhttps://clang.llvm.org/extra/clang-tidy/checks/readability/redundant-inline-specifier.html",
       "revId": "40bd8dd1b0e41b92ae2391083c30980412d3b1d1",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "152f68ef_6d3599b0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-10T01:06:54Z",
+      "side": 1,
+      "message": "good to know, thanks for the fix",
+      "revId": "40bd8dd1b0e41b92ae2391083c30980412d3b1d1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
