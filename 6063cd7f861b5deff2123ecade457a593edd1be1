@@ -144,6 +144,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1b8213a9_d00acaef",
+        "filename": "src/dawn/native/d3d11/CommandBufferD3D11.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 793,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-10T22:22:14Z",
+      "side": 1,
+      "message": "I couldn\u0027t find it earlier either, but I don\u0027t think we ever use vertex pulling in HLSL.\n\nDug through the git blame (even though that\u0027s a pain). It came from this:\nhttps://dawn-review.googlesource.com/c/dawn/+/37620\nhttps://dawn-review.googlesource.com/c/tint/+/34600\nfor making the `vertex_idx` (now `vertex_index`) builtin give the correct value.\n\nIDK exactly what is supposed to happen if `baseVertex` is too negative, but that would trigger vertex buffer robustness and it probably doesn\u0027t really matter what `vertex_index` says in that case. Also pretty sure this would overflow the same way on all platforms anyway so the static_cast looks right.\n\nMaybe add a comment why we\u0027re `static_cast`ing there.",
+      "parentUuid": "efa78112_9b1c6c18",
+      "revId": "6063cd7f861b5deff2123ecade457a593edd1be1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8cef7371_b4303bac",
         "filename": "src/dawn/native/d3d12/CommandBufferD3D12.cpp",
         "patchSetId": 2
