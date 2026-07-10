@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79cfaa1d_492d2698",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000193
+      },
+      "writtenOn": "2026-07-10T20:24:52Z",
+      "side": 1,
+      "message": "Trybot looks to get past the step that was hitting the assert before and actually starts compiling, so progress.",
+      "revId": "2e724f20cbc3f11d9972322b8dfa50043af9f7ec",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
