@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6b7a44f_837bd2ab",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-10T06:05:43Z",
+      "side": 1,
+      "message": "FWIW it looks like pretty much all of these are either in constexpr (where it doesn\u0027t matter and it\u0027s annoying that it warns at all) or just became explicit upgrades, so I don\u0027t think it\u0027ll actually affect performance. But LGTM",
+      "range": {
+        "startLine": 9,
+        "startChar": 16,
+        "endLine": 9,
+        "endChar": 27
+      },
+      "revId": "f96856869cd96b2aa4fc37c310b3f0cde530693c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
