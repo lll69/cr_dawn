@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2c807ed_881fbaa3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4997125
+      },
+      "writtenOn": "2026-07-10T22:36:18Z",
+      "side": 1,
+      "message": "Hello, could you please this OpenGL texture clear memory optimization?\n\nLocal validation:\n- autoninja -C out/Debug -j 2 dawn_end2end_tests\n- git cl presubmit --force\n\nThanks, have a nice day.",
+      "revId": "474d9c9892305bcaaa52ff23df28d5aa6db7b718",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
