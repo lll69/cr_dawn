@@ -40,8 +40,16 @@ gn_args.config(
     name = "android_clang",
     configs = [
         "android",
+        "android_static_analysis_off",
         "siso",
     ],
+)
+
+gn_args.config(
+    name = "android_static_analysis_off",
+    args = {
+        "android_static_analysis": "off",
+    },
 )
 
 gn_args.config(
