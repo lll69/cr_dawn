@@ -22,6 +22,30 @@
       },
       "revId": "305889fd039296783ce08f10131049ec658ff075",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29b503a9_f6d9345f",
+        "filename": "src/utils/span.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-10T05:43:39Z",
+      "side": 1,
+      "message": "oof, that\u0027s a bug. Fortunately proooooobably doesn\u0027t have any impact?\n\nAnyway could you use reinterpret_cast instead of ReinterpretSpan for now so that the workaround is localized just to that one spot in the wire instead of in span.h? Even though it\u0027s not used for anything else right now.",
+      "parentUuid": "8be0e3f0_c35f1750",
+      "range": {
+        "startLine": 360,
+        "startChar": 4,
+        "endLine": 363,
+        "endChar": 76
+      },
+      "revId": "305889fd039296783ce08f10131049ec658ff075",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }

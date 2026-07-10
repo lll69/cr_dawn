@@ -16,6 +16,29 @@
       "message": "Adding Kai to review again since Corentin is OOO, and because I needed to add some suppressions for alignment for now in ReintepretSpan until I update the callsites.",
       "revId": "4f05169195171187c61c50b66881c712071896d7",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14bf5216_5203c4b7",
+        "filename": "src/utils/span.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-10T05:43:39Z",
+      "side": 1,
+      "message": "should be `max_align_t`",
+      "range": {
+        "startLine": 375,
+        "startChar": 94,
+        "endLine": 376,
+        "endChar": 14
+      },
+      "revId": "4f05169195171187c61c50b66881c712071896d7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
