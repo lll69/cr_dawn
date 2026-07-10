@@ -420,5 +420,11 @@ DAWN_INSTANTIATE_PREFIXED_TEST_P(Metal,
                                  {Backend::GetInstance()},
                                  {1});
 
+DAWN_INSTANTIATE_PREFIXED_TEST_P(Metal,
+                                 SharedTextureMemoryResourceTableTests,
+                                 {MetalBackend(), WebGPUBackend()},
+                                 {Backend::GetInstance()},
+                                 {1});
+
 }  // anonymous namespace
 }  // namespace dawn

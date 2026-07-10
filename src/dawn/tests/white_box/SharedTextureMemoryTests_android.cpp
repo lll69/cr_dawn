@@ -482,6 +482,12 @@ DAWN_INSTANTIATE_PREFIXED_TEST_P(Vulkan,
                                  {SharedTextureMemoryTestAndroidVulkanBackend::GetInstance()},
                                  {1});
 
+DAWN_INSTANTIATE_PREFIXED_TEST_P(Vulkan,
+                                 SharedTextureMemoryResourceTableTests,
+                                 {VulkanBackend()},
+                                 {SharedTextureMemoryTestAndroidVulkanBackend::GetInstance()},
+                                 {1});
+
 DAWN_INSTANTIATE_PREFIXED_TEST_P(
     OpenGLES_SyncFD,
     SharedTextureMemoryNoFeatureTests,
@@ -492,6 +498,13 @@ DAWN_INSTANTIATE_PREFIXED_TEST_P(
 DAWN_INSTANTIATE_PREFIXED_TEST_P(
     OpenGLES_SyncFD,
     SharedTextureMemoryTests,
+    {OpenGLESBackend()},
+    {SharedTextureMemoryTestAndroidSyncFDOpenGLESBackend::GetInstance()},
+    {1});
+
+DAWN_INSTANTIATE_PREFIXED_TEST_P(
+    OpenGLES_SyncFD,
+    SharedTextureMemoryResourceTableTests,
     {OpenGLESBackend()},
     {SharedTextureMemoryTestAndroidSyncFDOpenGLESBackend::GetInstance()},
     {1});
@@ -506,6 +519,13 @@ DAWN_INSTANTIATE_PREFIXED_TEST_P(
 DAWN_INSTANTIATE_PREFIXED_TEST_P(
     OpenGLES_EGLSync,
     SharedTextureMemoryTests,
+    {OpenGLESBackend()},
+    {SharedTextureMemoryTestAndroidEGLSyncOpenGLESBackend::GetInstance()},
+    {1});
+
+DAWN_INSTANTIATE_PREFIXED_TEST_P(
+    OpenGLES_EGLSync,
+    SharedTextureMemoryResourceTableTests,
     {OpenGLESBackend()},
     {SharedTextureMemoryTestAndroidEGLSyncOpenGLESBackend::GetInstance()},
     {1});

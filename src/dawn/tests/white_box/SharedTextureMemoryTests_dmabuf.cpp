@@ -238,5 +238,13 @@ DAWN_INSTANTIATE_PREFIXED_TEST_P(
      Backend<wgpu::FeatureName::SharedFenceSyncFD>::GetInstance()},
     {1});
 
+DAWN_INSTANTIATE_PREFIXED_TEST_P(
+    Vulkan,
+    SharedTextureMemoryResourceTableTests,
+    {VulkanBackend()},
+    {Backend<wgpu::FeatureName::SharedFenceVkSemaphoreOpaqueFD>::GetInstance(),
+     Backend<wgpu::FeatureName::SharedFenceSyncFD>::GetInstance()},
+    {1});
+
 }  // anonymous namespace
 }  // namespace dawn

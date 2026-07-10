@@ -804,6 +804,166 @@ void SharedTextureMemoryTests::CheckFourColors(wgpu::Device& deviceObj,
 // Allow tests to be uninstantiated since it's possible no backends are available.
 GTEST_ALLOW_UNINSTANTIATED_PARAMETERIZED_TEST(SharedTextureMemoryNoFeatureTests);
 GTEST_ALLOW_UNINSTANTIATED_PARAMETERIZED_TEST(SharedTextureMemoryTests);
+GTEST_ALLOW_UNINSTANTIATED_PARAMETERIZED_TEST(SharedTextureMemoryResourceTableTests);
+
+std::vector<wgpu::FeatureName> SharedTextureMemoryResourceTableTests::GetRequiredFeatures() {
+    std::vector<wgpu::FeatureName> features = SharedTextureMemoryTests::GetRequiredFeatures();
+    if (SupportsFeatures({wgpu::FeatureName::ChromiumExperimentalSamplingResourceTable})) {
+        features.push_back(wgpu::FeatureName::ChromiumExperimentalSamplingResourceTable);
+    }
+    return features;
+}
+
+void SharedTextureMemoryResourceTableTests::SetUp() {
+    SharedTextureMemoryTests::SetUp();
+    if (IsSkipped() || HasFatalFailure()) {
+        return;
+    }
+    DAWN_TEST_UNSUPPORTED_IF(
+        !SupportsFeatures({wgpu::FeatureName::ChromiumExperimentalSamplingResourceTable}));
+    DAWN_SUPPRESS_TEST_IF(IsSwiftshader());
+}
+
+wgpu::ResourceTable SharedTextureMemoryResourceTableTests::MakeResourceTable(
+    wgpu::Device& deviceObj,
+    uint32_t size,
+    std::vector<std::pair<uint32_t, wgpu::BindingResource>> resources) {
+    wgpu::ResourceTableDescriptor desc;
+    desc.size = size;
+    wgpu::ResourceTable table = deviceObj.CreateResourceTable(&desc);
+
+    for (auto& [slot, resource] : resources) {
+        EXPECT_EQ(wgpu::Status::Success, table.Update(slot, &resource));
+    }
+
+    return table;
+}
+
+wgpu::ResourceTable SharedTextureMemoryResourceTableTests::MakeResourceTable(
+    uint32_t size,
+    std::vector<std::pair<uint32_t, wgpu::BindingResource>> resources) {
+    return MakeResourceTable(device, size, resources);
+}
+
+std::pair<wgpu::CommandBuffer, wgpu::Texture>
+SharedTextureMemoryResourceTableTests::MakeCheckBySamplingResourceTableCommandBuffer(
+    wgpu::Device& deviceObj,
+    wgpu::ResourceTable table,
+    wgpu::Texture& texture) {
+    wgpu::ShaderModule module = utils::CreateShaderModule(deviceObj, R"(
+      enable chromium_experimental_resource_table;
+
+      @vertex fn vert_main(@builtin(vertex_index) VertexIndex : u32) -> @builtin(position) vec4f {
+          let pos = array(
+            vec2( 1.0,  1.0),
+            vec2( 1.0, -1.0),
+            vec2(-1.0, -1.0),
+            vec2( 1.0,  1.0),
+            vec2(-1.0, -1.0),
+            vec2(-1.0,  1.0),
+          );
+          return vec4f(pos[VertexIndex], 0.0, 1.0);
+      }
+
+      @fragment fn frag_main(@builtin(position) coord_in: vec4<f32>) -> @location(0) vec4f {
+        let t = getResource<texture_2d<f32>>(0);
+        return textureLoad(t, vec2u(coord_in.xy), 0);
+      }
+    )");
+
+    wgpu::TextureDescriptor textureDesc = {};
+    textureDesc.format = wgpu::TextureFormat::RGBA8Unorm;
+    textureDesc.dimension = wgpu::TextureDimension::e2D;
+    textureDesc.usage = wgpu::TextureUsage::RenderAttachment | wgpu::TextureUsage::CopySrc;
+    textureDesc.size = {texture.GetWidth(), texture.GetHeight(), 1};
+    textureDesc.label = "intermediate check texture";
+
+    wgpu::Texture colorTarget = deviceObj.CreateTexture(&textureDesc);
+
+    utils::ComboRenderPipelineDescriptor pipelineDesc;
+    pipelineDesc.vertex.module = module;
+    pipelineDesc.cFragment.module = module;
+    pipelineDesc.cTargets[0].format = colorTarget.GetFormat();
+
+    wgpu::RenderPipeline pipeline = deviceObj.CreateRenderPipeline(&pipelineDesc);
+
+    wgpu::CommandEncoder encoder = deviceObj.CreateCommandEncoder();
+    for (uint32_t layer = 0; layer < texture.GetDepthOrArrayLayers(); ++layer) {
+        wgpu::TextureViewDescriptor viewDesc;
+        viewDesc.dimension = wgpu::TextureViewDimension::e2D;
+        viewDesc.baseArrayLayer = layer;
+        viewDesc.arrayLayerCount = 1;
+        utils::ComboRenderPassDescriptor passDescriptor({colorTarget.CreateView(&viewDesc)});
+        passDescriptor.cColorAttachments[0].storeOp = wgpu::StoreOp::Store;
+
+        wgpu::RenderPassEncoder pass = encoder.BeginRenderPass(&passDescriptor);
+        pass.SetResourceTable(table);
+        pass.SetPipeline(pipeline);
+        pass.Draw(6);
+        pass.End();
+    }
+    return {encoder.Finish(), colorTarget};
+}
+
+wgpu::TextureView SharedTextureMemoryResourceTableTests::CreateViewForTable(
+    const wgpu::Texture& tex) {
+    wgpu::TextureViewDescriptor desc;
+    desc.usage = wgpu::TextureUsage::TextureBinding;
+    return tex.CreateView(&desc);
+}
+
+void SharedTextureMemoryResourceTableTests::TestHasResource(wgpu::ResourceTable table,
+                                                            std::vector<bool> expected,
+                                                            std::string wgslType) {
+    ASSERT_EQ(table.GetSize(), expected.size());
+
+    std::string shader = R"(
+        enable chromium_experimental_resource_table;
+
+        @group(0) @binding(0) var<storage, read_write> results : array<u32>;
+        var<immediate> resourceCount : u32;
+        @compute @workgroup_size(1) fn main() {
+            for (var i = 0u; i < resourceCount; i++) {
+                results[i] = u32(hasResource<)" +
+                         wgslType + R"(>(i));
+            }
+        }
+    )";
+
+    wgpu::ShaderModule module = utils::CreateShaderModule(device, shader.c_str());
+
+    wgpu::ComputePipelineDescriptor cpDesc;
+    cpDesc.compute.module = module;
+    wgpu::ComputePipeline pipeline = device.CreateComputePipeline(&cpDesc);
+
+    wgpu::BufferDescriptor bufDesc;
+    bufDesc.size = expected.size() * sizeof(uint32_t);
+    bufDesc.usage = wgpu::BufferUsage::Storage | wgpu::BufferUsage::CopySrc;
+    wgpu::Buffer resultBuffer = device.CreateBuffer(&bufDesc);
+
+    wgpu::BindGroup bindGroup =
+        utils::MakeBindGroup(device, pipeline.GetBindGroupLayout(0), {{0, resultBuffer}});
+
+    uint32_t count = static_cast<uint32_t>(expected.size());
+    wgpu::CommandEncoder encoder = device.CreateCommandEncoder();
+    wgpu::ComputePassEncoder pass = encoder.BeginComputePass();
+    pass.SetResourceTable(table);
+    pass.SetPipeline(pipeline);
+    pass.SetBindGroup(0, bindGroup);
+    pass.SetImmediates(0, &count, sizeof(count));
+    pass.DispatchWorkgroups(1);
+    pass.End();
+
+    wgpu::CommandBuffer commands = encoder.Finish();
+    queue.Submit(1, &commands);
+
+    std::vector<uint32_t> expectedU32(expected.size());
+    for (size_t i = 0; i < expected.size(); i++) {
+        expectedU32[i] = expected[i] ? 1 : 0;
+    }
+
+    EXPECT_BUFFER_U32_RANGE_EQ(expectedU32.data(), resultBuffer, 0, expected.size());
+}
 
 namespace {
 
@@ -2987,6 +3147,208 @@ TEST_P(SharedTextureMemoryTests, WriteTextureThenReadSample) {
 
         // Check all the sampled colors are correct.
         CheckFourColors(devices[1], texture1.GetFormat(), resultTarget);
+    }
+}
+
+// Test that calling memory.EndAccess() implicitly hides the texture, and BeginAccess() unhides it.
+TEST_P(SharedTextureMemoryResourceTableTests, HasResourceOneTextureEndAccess) {
+    wgpu::SharedTextureMemory memory =
+        GetParam().mBackend->CreateSharedTextureMemory(device, GetParam().mLayerCount);
+    wgpu::Texture texture = memory.CreateTexture();
+
+    wgpu::SharedTextureMemoryBeginAccessDescriptor beginDesc = {};
+    auto backendBeginState = GetParam().mBackend->ChainInitialBeginState(&beginDesc);
+    memory.BeginAccess(texture, &beginDesc);
+
+    wgpu::ResourceTable table =
+        MakeResourceTable(3, {{1, {.textureView = CreateViewForTable(texture)}}});
+
+    // Has one valid entry
+    TestHasResource(table, {false, true, false});
+
+    // After EndAccess it has no more valid entries.
+    wgpu::SharedTextureMemoryEndAccessState endState = {};
+    auto backendEndState = GetParam().mBackend->ChainEndState(&endState);
+    memory.EndAccess(texture, &endState);
+    TestHasResource(table, {false, false, false});
+
+    // After BeginAccess again it has the valid entry again.
+    wgpu::SharedTextureMemoryBeginAccessDescriptor beginDesc2 = {};
+    auto backendBeginState2 = GetParam().mBackend->ChainBeginState(&beginDesc2, endState);
+    memory.BeginAccess(texture, &beginDesc2);
+    TestHasResource(table, {false, true, false});
+}
+
+// Test that updating a table with a texture whose access has ended works, but doesn't show that
+// entry as available until BeginAccess is called.
+TEST_P(SharedTextureMemoryResourceTableTests, HasResourceUpdateWithTextureAlreadyEndedAccess) {
+    wgpu::SharedTextureMemory memory =
+        GetParam().mBackend->CreateSharedTextureMemory(device, GetParam().mLayerCount);
+    wgpu::Texture texture = memory.CreateTexture();
+
+    // Begin access and then end access so that access is ended.
+    wgpu::SharedTextureMemoryBeginAccessDescriptor beginDesc = {};
+    auto backendBeginState = GetParam().mBackend->ChainInitialBeginState(&beginDesc);
+    memory.BeginAccess(texture, &beginDesc);
+
+    wgpu::SharedTextureMemoryEndAccessState endState = {};
+    auto backendEndState = GetParam().mBackend->ChainEndState(&endState);
+    memory.EndAccess(texture, &endState);
+
+    wgpu::ResourceTable table =
+        MakeResourceTable(1, {{0, {.textureView = CreateViewForTable(texture)}}});
+
+    TestHasResource(table, {false});
+
+    // When access is begun again, it becomes available in the table.
+    wgpu::SharedTextureMemoryBeginAccessDescriptor beginDesc2 = {};
+    auto backendBeginState2 = GetParam().mBackend->ChainBeginState(&beginDesc2, endState);
+    memory.BeginAccess(texture, &beginDesc2);
+    TestHasResource(table, {true});
+}
+
+// Test that a texture used in multiple resource tables has its availability correctly updated on
+// EndAccess and BeginAccess.
+TEST_P(SharedTextureMemoryResourceTableTests, HasResourceSameTextureMultipleTablesEndAccess) {
+    wgpu::SharedTextureMemory memory =
+        GetParam().mBackend->CreateSharedTextureMemory(device, GetParam().mLayerCount);
+    wgpu::Texture texture = memory.CreateTexture();
+
+    wgpu::SharedTextureMemoryBeginAccessDescriptor beginDesc = {};
+    auto backendBeginState = GetParam().mBackend->ChainInitialBeginState(&beginDesc);
+    memory.BeginAccess(texture, &beginDesc);
+
+    wgpu::ResourceTable table1 =
+        MakeResourceTable(3, {{1, {.textureView = CreateViewForTable(texture)}}});
+    wgpu::ResourceTable table2 =
+        MakeResourceTable(1, {{0, {.textureView = CreateViewForTable(texture)}}});
+
+    // Table bound textures are visible by default
+    TestHasResource(table1, {false, true, false});
+    TestHasResource(table2, {true});
+
+    // After EndAccess on the texture, both tables show the texture as unavailable.
+    wgpu::SharedTextureMemoryEndAccessState endState = {};
+    auto backendEndState = GetParam().mBackend->ChainEndState(&endState);
+    memory.EndAccess(texture, &endState);
+    TestHasResource(table1, {false, false, false});
+    TestHasResource(table2, {false});
+
+    // After BeginAccess again, both tables show the texture as available again.
+    wgpu::SharedTextureMemoryBeginAccessDescriptor beginDesc2 = {};
+    auto backendBeginState2 = GetParam().mBackend->ChainBeginState(&beginDesc2, endState);
+    memory.BeginAccess(texture, &beginDesc2);
+    TestHasResource(table1, {false, true, false});
+    TestHasResource(table2, {true});
+}
+
+// Test synchronization and memory barriers across two devices sharing the same SharedTextureMemory,
+// where one device interacts via a bindful render attachment and the other via a bindless resource
+// table.
+TEST_P(SharedTextureMemoryResourceTableTests, InterDeviceRenderAttachmentAndBindlessTexture) {
+    // crbug.com/358166479
+    DAWN_SUPPRESS_TEST_IF(IsLinux() && IsNvidia() && IsVulkan());
+
+    // crbug.com/475503907
+    DAWN_SUPPRESS_TEST_IF(IsOpenGLES() && IsImgTec());
+
+    std::vector<wgpu::Device> devices = {device, CreateDevice()};
+
+    for (const auto& memories :
+         GetParam().mBackend->CreatePerDeviceSharedTextureMemoriesFilterByUsage(
+             devices,
+             wgpu::TextureUsage::RenderAttachment | wgpu::TextureUsage::TextureBinding |
+                 wgpu::TextureUsage::StorageBinding | wgpu::TextureUsage::CopySrc,
+             GetParam().mLayerCount)) {
+        // Create the textures on each SharedTextureMemory.
+        wgpu::Texture texture0 = memories[0].CreateTexture();
+        wgpu::Texture texture1 = memories[1].CreateTexture();
+
+        // --- Phase 1: Bindful Render Write on Device 0 -> Bindless Read on Device 1 ---
+
+        // Make a command buffer to render four colors in quadrants to texture0 on Device 0.
+        wgpu::CommandBuffer commandBuffer0 = MakeFourColorsClearCommandBuffer(devices[0], texture0);
+
+        wgpu::SharedTextureMemoryBeginAccessDescriptor beginDesc0 = {};
+        beginDesc0.concurrentRead = false;
+        beginDesc0.initialized = false;
+        auto backendBeginState0 = GetParam().mBackend->ChainInitialBeginState(&beginDesc0);
+
+        wgpu::SharedTextureMemoryEndAccessState endState0 = {};
+        auto backendEndState0 = GetParam().mBackend->ChainEndState(&endState0);
+
+        // Begin access on memory 0, submit render pass command buffer, end access.
+        memories[0].BeginAccess(texture0, &beginDesc0);
+        devices[0].GetQueue().Submit(1, &commandBuffer0);
+        memories[0].EndAccess(texture0, &endState0);
+
+        // Import fences from Device 0 to Device 1.
+        std::vector<wgpu::SharedFence> sharedFences(endState0.fenceCount);
+        for (size_t i = 0; i < endState0.fenceCount; ++i) {
+            sharedFences[i] = GetParam().mBackend->ImportFenceTo(devices[1], endState0.fences[i]);
+        }
+        wgpu::SharedTextureMemoryBeginAccessDescriptor beginDesc1 = {};
+        beginDesc1.fenceCount = endState0.fenceCount;
+        beginDesc1.fences = sharedFences.data();
+        beginDesc1.signaledValueCount = endState0.signaledValueCount;
+        beginDesc1.signaledValues = endState0.signaledValues;
+        beginDesc1.concurrentRead = false;
+        beginDesc1.initialized = endState0.initialized;
+        auto backendBeginState1 = GetParam().mBackend->ChainBeginState(&beginDesc1, endState0);
+
+        wgpu::SharedTextureMemoryEndAccessState endState1 = {};
+        auto backendEndState1 = GetParam().mBackend->ChainEndState(&endState1);
+
+        // Create a resource table on Device 1 containing texture1.
+        wgpu::ResourceTable table1 =
+            MakeResourceTable(devices[1], 1, {{0, {.textureView = CreateViewForTable(texture1)}}});
+
+        // Make a command buffer to sample texture1 via the resource table and check contents.
+        wgpu::Texture resultTarget1;
+        wgpu::CommandBuffer commandBuffer1;
+        std::tie(commandBuffer1, resultTarget1) =
+            MakeCheckBySamplingResourceTableCommandBuffer(devices[1], table1, texture1);
+
+        // Begin access on memory 1, submit sampling command buffer, end access.
+        memories[1].BeginAccess(texture1, &beginDesc1);
+        devices[1].GetQueue().Submit(1, &commandBuffer1);
+        memories[1].EndAccess(texture1, &endState1);
+
+        // Check that all the sampled colors on Device 1 are correct.
+        CheckFourColors(devices[1], texture1.GetFormat(), resultTarget1);
+
+        // --- Phase 2: EndAccess on Device 1 (after bindless read) -> BeginAccess on Device 0 ---
+
+        // Import fences from Device 1 back to Device 0.
+        std::vector<wgpu::SharedFence> sharedFences2(endState1.fenceCount);
+        for (size_t i = 0; i < endState1.fenceCount; ++i) {
+            sharedFences2[i] = GetParam().mBackend->ImportFenceTo(devices[0], endState1.fences[i]);
+        }
+        wgpu::SharedTextureMemoryBeginAccessDescriptor beginDesc2 = {};
+        beginDesc2.fenceCount = endState1.fenceCount;
+        beginDesc2.fences = sharedFences2.data();
+        beginDesc2.signaledValueCount = endState1.signaledValueCount;
+        beginDesc2.signaledValues = endState1.signaledValues;
+        beginDesc2.concurrentRead = false;
+        beginDesc2.initialized = endState1.initialized;
+        auto backendBeginState2 = GetParam().mBackend->ChainBeginState(&beginDesc2, endState1);
+
+        wgpu::SharedTextureMemoryEndAccessState endState2 = {};
+        auto backendEndState2 = GetParam().mBackend->ChainEndState(&endState2);
+
+        // Make a command buffer on Device 0 to sample texture0 using standard bindful sampling.
+        wgpu::Texture resultTarget0;
+        wgpu::CommandBuffer commandBuffer2;
+        std::tie(commandBuffer2, resultTarget0) =
+            MakeCheckBySamplingCommandBuffer(devices[0], texture0);
+
+        // Begin access on memory 0, submit sampling command buffer, end access.
+        memories[0].BeginAccess(texture0, &beginDesc2);
+        devices[0].GetQueue().Submit(1, &commandBuffer2);
+        memories[0].EndAccess(texture0, &endState2);
+
+        // Check that all the sampled colors on Device 0 are correct.
+        CheckFourColors(devices[0], texture0.GetFormat(), resultTarget0);
     }
 }
 
