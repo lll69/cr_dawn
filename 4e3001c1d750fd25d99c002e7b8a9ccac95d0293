@@ -172,6 +172,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "837d636e_b86acff1",
+        "filename": "src/dawn/native/d3d11/BufferD3D11.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 548,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2026-07-10T13:08:25Z",
+      "side": 1,
+      "message": "It\u0027s still not very obvious at the outset!",
+      "parentUuid": "e53c7b0e_1997a746",
+      "revId": "4e3001c1d750fd25d99c002e7b8a9ccac95d0293",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "78e14107_6a012ab8",
