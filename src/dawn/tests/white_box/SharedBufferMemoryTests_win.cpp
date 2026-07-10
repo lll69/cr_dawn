@@ -350,6 +350,35 @@ TEST_P(SharedBufferMemoryExistingD3D12ResourceTests, UniformUsageValidation) {
     ASSERT_DEVICE_ERROR_MSG(memory.CreateBuffer(&bufferDesc), testing::HasSubstr("Uniform"));
 }
 
+// Verify missing READ_CONTROL access in DuplicateHandle will cause failure in
+// OpenExistingHeapFromFileMapping()
+TEST_P(SharedBufferMemoryExistingD3D12ResourceTests, MissingReadControlAccess) {
+    ComPtr<ID3D12Device> d3d12Device =
+        static_cast<ExistingD3D12ResourceBackend*>(GetParam().mBackend)
+            ->CreateD3D12Device(device, false);
+    ComPtr<ID3D12Device3> d3d12Device3;
+    HRESULT hr = d3d12Device->QueryInterface(IID_PPV_ARGS(&d3d12Device3));
+    DAWN_TEST_UNSUPPORTED_IF(hr != S_OK);
+
+    LARGE_INTEGER largeSize = {};
+    largeSize.QuadPart = kD3D12SharedBufferMemoryFileMappingHandleSizeAlignment;
+    HANDLE handle = CreateFileMapping(INVALID_HANDLE_VALUE, nullptr, PAGE_READWRITE,
+                                      largeSize.HighPart, largeSize.LowPart, nullptr);
+    EXPECT_NE(handle, nullptr);
+
+    // Import the duplicated handle to align with the behavior in Chromium.
+    HANDLE duplicatedHandle = nullptr;
+    HANDLE process = GetCurrentProcess();
+    constexpr DWORD kInvalidAccess = FILE_MAP_READ | FILE_MAP_WRITE | SECTION_QUERY;
+    EXPECT_TRUE(
+        DuplicateHandle(process, handle, process, &duplicatedHandle, kInvalidAccess, FALSE, 0));
+
+    ComPtr<ID3D12Heap> d3d12Heap;
+    HRESULT error_hr =
+        d3d12Device3->OpenExistingHeapFromFileMapping(duplicatedHandle, IID_PPV_ARGS(&d3d12Heap));
+    EXPECT_NE(S_OK, error_hr);
+}
+
 class D3D12SharedMemoryFileHandleBackend : public SharedBufferMemoryTestBackend {
   public:
     static Backend GetInstance() {
@@ -361,6 +390,10 @@ class D3D12SharedMemoryFileHandleBackend : public SharedBufferMemoryTestBackend 
         if (mSharedMemoryHandle != nullptr) {
             CloseHandle(mSharedMemoryHandle);
             mSharedMemoryHandle = nullptr;
+        }
+        if (mDuplicatedSharedMemoryHandle != nullptr) {
+            CloseHandle(mDuplicatedSharedMemoryHandle);
+            mDuplicatedSharedMemoryHandle = nullptr;
         }
     }
 
@@ -385,9 +418,15 @@ class D3D12SharedMemoryFileHandleBackend : public SharedBufferMemoryTestBackend 
                                                 largeSize.HighPart, largeSize.LowPart, nullptr);
         EXPECT_NE(mSharedMemoryHandle, nullptr);
 
+        // Import the duplicated handle to align with the behavior in Chromium.
+        HANDLE process = GetCurrentProcess();
+        EXPECT_TRUE(DuplicateHandle(
+            process, mSharedMemoryHandle, process, &mDuplicatedSharedMemoryHandle,
+            FILE_MAP_READ | FILE_MAP_WRITE | SECTION_QUERY | READ_CONTROL, FALSE, 0));
+
         if (initializationData) {
             // Get mapped pointer to the file mapping object for test
-            void* ptr = MapViewOfFile(mSharedMemoryHandle, FILE_MAP_ALL_ACCESS, 0, 0, 0);
+            void* ptr = MapViewOfFile(mDuplicatedSharedMemoryHandle, FILE_MAP_ALL_ACCESS, 0, 0, 0);
             EXPECT_NE(ptr, nullptr);
 
             DAWN_UNSAFE_TODO(memcpy(ptr, &initializationData, sizeof(initializationData)));
@@ -397,7 +436,7 @@ class D3D12SharedMemoryFileHandleBackend : public SharedBufferMemoryTestBackend 
 
         wgpu::SharedBufferMemoryDescriptor desc;
         wgpu::SharedBufferMemoryD3D12SharedMemoryFileMappingHandleDescriptor sharedFileHandleDesc;
-        sharedFileHandleDesc.handle = mSharedMemoryHandle;
+        sharedFileHandleDesc.handle = mDuplicatedSharedMemoryHandle;
         sharedFileHandleDesc.size = alignedHeapSize;
         desc.nextInChain = &sharedFileHandleDesc;
 
@@ -408,6 +447,7 @@ class D3D12SharedMemoryFileHandleBackend : public SharedBufferMemoryTestBackend 
     D3D12SharedMemoryFileHandleBackend() {}
 
     HANDLE mSharedMemoryHandle = nullptr;
+    HANDLE mDuplicatedSharedMemoryHandle = nullptr;
 };
 
 class SharedBufferMemoryD3D12SharedFileHandleTests : public SharedBufferMemoryTests {};
