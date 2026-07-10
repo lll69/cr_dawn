@@ -40,13 +40,23 @@ WireResult Server::DoSurfaceGetCurrentTexture(Known<WGPUSurface> surface,
     mProcs.surfaceGetCurrentTexture(surface->handle, &surfaceTexture);
 
     if (surfaceTexture.texture != nullptr) {
-        return FillReservation(texture.id, surfaceTexture.texture);
+        return FillReservation(textureHandle, surfaceTexture.texture);
     } else {
         // The client always assumes that a texture will be associated with the reservation, so
         // create an error texture on the configured device.
         WGPUTextureDescriptor desc = WGPU_TEXTURE_DESCRIPTOR_INIT;
+<<<<<<< HEAD   (ca8c3eaadfeb15a8bd9be881a0e00f8f69957cd4 [M144-LTS][dawn][native] Dirty the validation aspect on SetI)
         WGPUTexture errorTexture = mProcs.deviceCreateErrorTexture(configuredDevice->handle, &desc);
         return FillReservation(texture.id, errorTexture);
+||||||| BASE   (892d764d3450ff893388896d8abfded084f281dc [procs] Add a DAWN_CHECK to validate the proc version table.)
+        WGPUTexture errorTexture =
+            mProcs->deviceCreateErrorTexture(configuredDevice->handle, &desc);
+        return FillReservation(texture.id, errorTexture);
+=======
+        WGPUTexture errorTexture =
+            mProcs->deviceCreateErrorTexture(configuredDevice->handle, &desc);
+        return FillReservation(textureHandle, errorTexture);
+>>>>>>> CHANGE (1c5131547e777334e1fbe6de7c669e094ada7678 [wire] Fixes potential UAF when dealing with injected Unregi)
     }
 }
 
