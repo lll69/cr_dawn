@@ -16,6 +16,29 @@
       "message": "PTAL!",
       "revId": "54c5471491a21cf7cd852d71e66a5ff007f23108",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f78d6287_839ffc65",
+        "filename": "src/dawn/native/CommandAllocator.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-10T18:51:56Z",
+      "side": 1,
+      "message": "I was going to suggest this could be `max_align_t` (probably 16 bytes for `long double`), but IIUC that\u0027s unnecessary since the templates prevent us from using this incorrectly. Which is also good because it protects against over-aligned types too (`alignas(256)` or whatever).",
+      "range": {
+        "startLine": 89,
+        "startChar": 70,
+        "endLine": 89,
+        "endChar": 78
+      },
+      "revId": "54c5471491a21cf7cd852d71e66a5ff007f23108",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
