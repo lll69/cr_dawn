@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ac92c8d_fa0f21b4",
+        "filename": "src/utils/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-10T06:02:41Z",
+      "side": 1,
+      "message": "Ohhhhhhhhhh that\u0027s the rebuild bug I was seeing. Nice find, thank you for the fix!",
+      "revId": "edf1e2bb038b13bbde35bbfa3fa1dd9379597626",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
