@@ -219,6 +219,7 @@ enum class Toggle {
     ShadowCopyMapWrite,
     DisableTransientAttachment,
     AutoMapBackendBuffer,
+    TrackPendingCreatePipelineTime,
 
     EnumCount,
     InvalidEnum = EnumCount,

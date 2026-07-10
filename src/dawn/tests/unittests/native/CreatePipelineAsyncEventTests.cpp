@@ -216,5 +216,61 @@ TEST_F(CreatePipelineAsyncEventTests, InitializationInternalErrorInCreateCompute
     EXPECT_CALL(*computePipelineMock.Get(), DestroyImpl).Times(1);
 }
 
+class TimerPlatform : public dawn::platform::Platform {
+  public:
+    double MonotonicallyIncreasingTime() override {
+        return std::chrono::duration<double>(std::chrono::steady_clock::now().time_since_epoch())
+            .count();
+    }
+};
+
+class TrackPendingCreatePipelineTimeTests : public CreatePipelineAsyncEventTests {
+  protected:
+    void SetUp() override {
+        mDeviceToggles.SetForTesting(Toggle::TrackPendingCreatePipelineTime, true, true);
+        CreatePipelineAsyncEventTests::SetUp();
+        mDeviceMock->GetInstance()->SetPlatformForTesting(&mTimerPlatform);
+    }
+
+    void TearDown() override {
+        mDeviceMock->GetInstance()->SetPlatformForTesting(nullptr);
+        CreatePipelineAsyncEventTests::TearDown();
+    }
+
+    TimerPlatform mTimerPlatform;
+};
+
+// Test that pending CreatePipelineAsyncEvent tracking works when toggle
+// TrackPendingCreatePipelineTime is enabled.
+TEST_F(TrackPendingCreatePipelineTimeTests, TrackPendingCreatePipelineTime) {
+    wgpu::ComputePipelineDescriptor desc = {};
+    desc.label = "test_pending_pipeline";
+    desc.compute.module = utils::CreateShaderModule(device, kComputeShader.data());
+    Ref<ComputePipelineMock> computePipelineMock =
+        ComputePipelineMock::Create(mDeviceMock, FromCppAPI(&desc));
+
+    ON_CALL(*computePipelineMock.Get(), InitializeImpl)
+        .WillByDefault([]() -> ResultOrError<Extent3D> { return Extent3D{1, 1, 1}; });
+    ON_CALL(*mDeviceMock.get(), CreateUninitializedComputePipelineImpl)
+        .WillByDefault(testing::Return(testing::ByMove(computePipelineMock)));
+
+    EXPECT_CALL(mockComputePipelineCb, Call(_, _, _)).Times(1);
+
+    device.CreateComputePipelineAsync(&desc, wgpu::CallbackMode::AllowProcessEvents,
+                                      mockComputePipelineCb.Callback());
+
+    std::this_thread::sleep_for(std::chrono::milliseconds(50));
+
+    std::vector<CreatePipelineEventInfo> pendingInfos = GetPendingCreatePipelineInfos(device.Get());
+    ASSERT_EQ(pendingInfos.size(), 1u);
+    EXPECT_EQ(pendingInfos[0].label, "test_pending_pipeline");
+    EXPECT_GE(pendingInfos[0].elapsedTime, 0.05);
+
+    ProcessEvents();
+
+    pendingInfos = GetPendingCreatePipelineInfos(device.Get());
+    EXPECT_EQ(pendingInfos.size(), 0u);
+}
+
 }  // anonymous namespace
 }  // namespace dawn::native

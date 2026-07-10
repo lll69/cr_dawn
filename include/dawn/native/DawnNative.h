@@ -363,6 +363,13 @@ DAWN_NATIVE_EXPORT void PerformIdleTasks(const wgpu::Device& device);
 
 DAWN_NATIVE_EXPORT bool IsDeviceLost(WGPUDevice device);
 
+struct DAWN_NATIVE_EXPORT CreatePipelineEventInfo {
+    std::string label;
+    double elapsedTime;
+};
+DAWN_NATIVE_EXPORT std::vector<CreatePipelineEventInfo> GetPendingCreatePipelineInfos(
+    WGPUDevice device);
+
 }  // namespace dawn::native
 
 #endif  // INCLUDE_DAWN_NATIVE_DAWNNATIVE_H_

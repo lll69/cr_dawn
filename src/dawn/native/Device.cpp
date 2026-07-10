@@ -1314,6 +1314,42 @@ ComputePipelineBase* DeviceBase::APICreateComputePipeline(
     }
     return ReturnToAPI(std::move(result));
 }
+
+ScopedCreatePipelineTimeTracker::ScopedCreatePipelineTimeTracker(DeviceBase* device,
+                                                                 std::string label)
+    : mDevice(device), mLabel(std::move(label)) {
+    if (mDevice != nullptr && !mLabel.empty()) {
+        double now = mDevice->GetPlatform()->MonotonicallyIncreasingTime();
+        mDevice->mPendingCreatePipelineEvents->emplace(mLabel, now);
+    }
+}
+
+ScopedCreatePipelineTimeTracker::~ScopedCreatePipelineTimeTracker() {
+    if (mDevice != nullptr && !mLabel.empty()) {
+        mDevice->mPendingCreatePipelineEvents->erase(mLabel);
+    }
+}
+
+std::unique_ptr<ScopedCreatePipelineTimeTracker> DeviceBase::TrackCreatePipelineEvent(
+    std::string label) {
+    if (!IsToggleEnabled(Toggle::TrackPendingCreatePipelineTime)) {
+        return nullptr;
+    }
+    return std::make_unique<ScopedCreatePipelineTimeTracker>(this, std::move(label));
+}
+
+std::vector<CreatePipelineEventInfo> DeviceBase::GetPendingCreatePipelineInfos() const {
+    double now = GetPlatform()->MonotonicallyIncreasingTime();
+    std::vector<CreatePipelineEventInfo> result;
+    mPendingCreatePipelineEvents.Use([&](auto pendingEvents) {
+        result.reserve(pendingEvents->size());
+        for (const auto& [label, timestamp] : *pendingEvents) {
+            result.push_back({label, now - timestamp});
+        }
+    });
+    return result;
+}
+
 Future DeviceBase::APICreateComputePipelineAsync(
     const ComputePipelineDescriptor* descriptor,
     const WGPUCreateComputePipelineAsyncCallbackInfo& callbackInfo) {

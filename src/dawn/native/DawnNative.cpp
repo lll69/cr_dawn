@@ -315,4 +315,9 @@ bool IsDeviceLost(WGPUDevice device) {
     return FromAPI(device)->IsLost();
 }
 
+std::vector<CreatePipelineEventInfo> GetPendingCreatePipelineInfos(WGPUDevice device) {
+    auto deviceGuard = FromAPI(device)->GetGuard();
+    return FromAPI(device)->GetPendingCreatePipelineInfos();
+}
+
 }  // namespace dawn::native
