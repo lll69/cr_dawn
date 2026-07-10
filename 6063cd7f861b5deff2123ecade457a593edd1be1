@@ -65,6 +65,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "99fbde83_7b6b11e0",
+        "filename": "src/dawn/native/d3d/QueueD3D.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1001591
+      },
+      "writtenOn": "2026-07-10T21:49:40Z",
+      "side": 1,
+      "message": "What he said. ☝️",
+      "parentUuid": "bde104a9_46b7a447",
+      "range": {
+        "startLine": 74,
+        "startChar": 56,
+        "endLine": 74,
+        "endChar": 72
+      },
+      "revId": "6063cd7f861b5deff2123ecade457a593edd1be1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ffdd951b_e876d26a",
@@ -96,6 +120,24 @@
       "side": 1,
       "message": "This is an interesting one, I wonder if there\u0027s a real bug here. There\u0027s shared code for baseVertex (signed) and firstVertex (unsigned) which would have to be separated. But I suspect it\u0027s proper to just static_cast (or bit_cast) it because it\u0027s going to get added in an unchecked way later anyway?",
       "parentUuid": "ffdd951b_e876d26a",
+      "revId": "6063cd7f861b5deff2123ecade457a593edd1be1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efa78112_9b1c6c18",
+        "filename": "src/dawn/native/d3d11/CommandBufferD3D11.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 793,
+      "author": {
+        "id": 1001591
+      },
+      "writtenOn": "2026-07-10T21:49:40Z",
+      "side": 1,
+      "message": "This is what the bots are all failing on. (The checked cast fails with `DrawIndexedTest.NegativeBaseVertex`, which makes sense.)\n\nI\u0027m not fully clear on where this gets exposed to the eventual HLSL output. I presume we\u0027re using this to support vertex fetching in the shader, so do we emit two different immediate structs? One with an int for indexed draws and one with a uint for non-indexed draws? If so Kai\u0027s assertion that this should be a `static_cast` is probably correct.\n\nAlternately, we could maybe make this value a union in the struct? Functionally accomplishes the same thing with maybe a better mental model of how the value is going to be used. Might screw with some of the offset calculations we\u0027re doing.",
+      "parentUuid": "bc4b07de_abe223ad",
       "revId": "6063cd7f861b5deff2123ecade457a593edd1be1",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },

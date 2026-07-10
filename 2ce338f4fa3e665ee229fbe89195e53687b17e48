@@ -24,6 +24,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f06ced6_46afd5c0",
+        "filename": "src/dawn/native/d3d12/CPUDescriptorHeapAllocationD3D12.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1001591
+      },
+      "writtenOn": "2026-07-10T21:49:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8f385c09_1748788e",
+      "range": {
+        "startLine": 56,
+        "startChar": 26,
+        "endLine": 56,
+        "endChar": 62
+      },
+      "revId": "2ce338f4fa3e665ee229fbe89195e53687b17e48",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4d15aaf2_251dd7d3",
@@ -37,6 +61,30 @@
       "writtenOn": "2026-07-10T05:21:04Z",
       "side": 1,
       "message": "ah this is very silly. It\u0027s because `D3D12_SHADER_COMPONENT_MAPPING` is an enum and enums are always signed. I think you could alternately fix it by having `D3D12ComponentSwizzle` return a `UINT`?",
+      "range": {
+        "startLine": 997,
+        "startChar": 12,
+        "endLine": 997,
+        "endChar": 23
+      },
+      "revId": "2ce338f4fa3e665ee229fbe89195e53687b17e48",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73630ede_352ff18f",
+        "filename": "src/dawn/native/d3d12/TextureD3D12.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 997,
+      "author": {
+        "id": 1001591
+      },
+      "writtenOn": "2026-07-10T21:49:40Z",
+      "side": 1,
+      "message": "That does work, though I agree it\u0027s pretty silly to have to do that.",
+      "parentUuid": "4d15aaf2_251dd7d3",
       "range": {
         "startLine": 997,
         "startChar": 12,
