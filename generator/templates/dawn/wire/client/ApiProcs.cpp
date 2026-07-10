@@ -120,11 +120,21 @@ namespace {
         WGPUProc proc;
         std::string_view name;
     };
+
+    // The casts from specific function pointer types to the generic WGPUProc are intentional.
+    // GetProcAddress returns a generic function pointer that the caller casts back.
+#if defined(__clang__)
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wcast-function-type-strict"
+#endif
     static const ProcEntry sProcMap[] = {
         {% for (type, method) in c_methods_sorted_by_name %}
             { reinterpret_cast<WGPUProc>({{as_cMethodNamespaced(type.name, method.name, Name('dawn wire client'))}}), "{{as_cMethod(type.name, method.name)}}" },
         {% endfor %}
     };
+#if defined(__clang__)
+#pragma clang diagnostic pop
+#endif
     static constexpr size_t sProcMapSize = sizeof(sProcMap) / sizeof(sProcMap[0]);
 }  // anonymous namespace
 
@@ -147,12 +157,19 @@ DAWN_WIRE_EXPORT WGPUProc {{as_cMethodNamespaced(None, Name('get proc address'),
 
     // Special case the free-standing functions of the API.
     // TODO(dawn:1238) Checking string one by one is slow, it needs to be optimized.
+#if defined(__clang__)
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wcast-function-type-strict"
+#endif
     {% for function in by_category["function"] %}
         if (procName == "{{as_cMethod(None, function.name)}}") {
             return reinterpret_cast<WGPUProc>({{as_cMethodNamespaced(None, function.name, Name('dawn wire client'))}});
         }
 
     {% endfor %}
+#if defined(__clang__)
+#pragma clang diagnostic pop
+#endif
     return nullptr;
 }
 
