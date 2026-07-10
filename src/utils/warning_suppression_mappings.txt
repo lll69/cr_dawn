@@ -30,7 +30,7 @@ src:*src/dawn/native/opengl/OpenGLVersion.cpp
 src:*src/dawn/native/vulkan/VulkanFunctions.cpp
 # Needed to cast procs in webgpu.h.
 src:*gen/src/dawn/native/ProcTable.cpp
-src:*gen/src/dawn/wire/client/ApiProcs_autogen.cpp.inc
+src:*gen/src{/,\\}dawn/wire/client/ApiProcs_autogen.cpp.inc  # For some unknown reason this one can get a backslash.
 src:*src/dawn/tests/end2end/EventTests.cpp
 src:*src/dawn/tests/unittests/GetProcAddressTests.cpp
 # Needed to cast procs in Windows.
