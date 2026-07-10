@@ -16,6 +16,29 @@
       "message": "Adding Kai since Corentin is OOO and since I incorporated the changes from https://dawn-review.git.corp.google.com/c/dawn/+/304235",
       "revId": "0b08fc6de9336cad1a363bf35a4f2d966e99f29f",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6acd9ebb_42c0b2cc",
+        "filename": "generator/templates/dawn/wire/WireCmd.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 581,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-10T06:23:57Z",
+      "side": 1,
+      "message": "It would be less confusing (wouldn\u0027t need a comment) if this used `std::optional`, maybe that would be better?\n\nSame could be said for `HeapArray(std::nothrow)` - I differentiated `{nullptr, 0}` from `{non-nullptr, 0}` to match the behavior of `new[]`, but it\u0027s admittedly kind of bad and now I\u0027m reconsidering. Especially because it lets you get a span of a failed allocation.",
+      "range": {
+        "startLine": 581,
+        "startChar": 27,
+        "endLine": 581,
+        "endChar": 35
+      },
+      "revId": "0b08fc6de9336cad1a363bf35a4f2d966e99f29f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
