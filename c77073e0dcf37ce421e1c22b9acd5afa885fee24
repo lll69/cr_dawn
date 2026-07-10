@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a578b32b_e0ce6502",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-10T21:54:59Z",
+      "side": 1,
+      "message": "This should already be fixed by https://dawn-review.googlesource.com/c/dawn/+/323255 but LGTM if you still need to land it",
+      "revId": "c77073e0dcf37ce421e1c22b9acd5afa885fee24",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
