@@ -41,6 +41,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7e57b74_64c4a2d0",
+        "filename": "src/dawn/utils/TerribleCommandBuffer.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1002831
+      },
+      "writtenOn": "2026-07-10T22:46:30Z",
+      "side": 1,
+      "message": "Oops, good catches!",
+      "parentUuid": "15be5fa7_fc6de327",
+      "range": {
+        "startLine": 45,
+        "startChar": 11,
+        "endLine": 45,
+        "endChar": 18
+      },
+      "revId": "bf7b27c2325cb53c958198753ade4c2938225f9a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5e99cd4c_62b46f9a",
@@ -58,6 +82,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f03f571a_a567fdf0",
+        "filename": "src/dawn/utils/TerribleCommandBuffer.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1002831
+      },
+      "writtenOn": "2026-07-10T22:46:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e99cd4c_62b46f9a",
+      "revId": "bf7b27c2325cb53c958198753ade4c2938225f9a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9fdd6e7d_5105375b",
@@ -71,6 +113,24 @@
       "writtenOn": "2026-07-10T09:23:18Z",
       "side": 1,
       "message": "Ah, I\u0027d have thought we\u0027d keep `mBuffer` updated to the current available range of `mBackingBuffer` using `TakeFirst` for example.",
+      "revId": "bf7b27c2325cb53c958198753ade4c2938225f9a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "014f30c8_f57e149a",
+        "filename": "src/dawn/utils/TerribleCommandBuffer.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1002831
+      },
+      "writtenOn": "2026-07-10T22:46:30Z",
+      "side": 1,
+      "message": "I tried that, but because of the `mLastFlushedOffset`, it\u0027s actually a bit harder to do it that way in terms of code complexity. I figured this is a bit easier to understand at the cost of the `size_t` members, but this is for testing anyways so I didn\u0027t bother over optimizing it.",
+      "parentUuid": "9fdd6e7d_5105375b",
       "revId": "bf7b27c2325cb53c958198753ade4c2938225f9a",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
