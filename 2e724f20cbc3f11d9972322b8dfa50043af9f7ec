@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "03e51b39_e3f9ed48",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000193
+      },
+      "writtenOn": "2026-07-10T20:53:31Z",
+      "side": 1,
+      "message": "Fair enough. Updated.",
+      "parentUuid": "b8138c49_7f3970db",
+      "range": {
+        "startLine": 14,
+        "startChar": 1,
+        "endLine": 14,
+        "endChar": 4
+      },
+      "revId": "2e724f20cbc3f11d9972322b8dfa50043af9f7ec",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "79cfaa1d_492d2698",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
