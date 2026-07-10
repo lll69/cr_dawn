@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0047863b_80c4e187",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000193
+      },
+      "writtenOn": "2026-07-10T21:31:33Z",
+      "side": 1,
+      "message": "PTAL\n\nFor transparency, the investigation was fully done by Jetski, so it\u0027s possible that the comment is completely wrong. It sounds plausible, though.",
+      "revId": "cd12e95a0621bf62d476fe7c3ea03cb74e5e9d03",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
