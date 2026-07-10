@@ -194,6 +194,28 @@ class SharedTextureMemoryTests : public DawnTestWithParams<SharedTextureMemoryTe
                          wgpu::Texture& colorTarget);
 };
 
+class SharedTextureMemoryResourceTableTests : public SharedTextureMemoryTests {
+  protected:
+    std::vector<wgpu::FeatureName> GetRequiredFeatures() override;
+    void SetUp() override;
+
+    wgpu::ResourceTable MakeResourceTable(
+        wgpu::Device& deviceObj,
+        uint32_t size,
+        std::vector<std::pair<uint32_t, wgpu::BindingResource>> resources = {});
+    wgpu::ResourceTable MakeResourceTable(
+        uint32_t size,
+        std::vector<std::pair<uint32_t, wgpu::BindingResource>> resources = {});
+    wgpu::TextureView CreateViewForTable(const wgpu::Texture& tex);
+    void TestHasResource(wgpu::ResourceTable table,
+                         std::vector<bool> expected,
+                         std::string wgslType = "texture_2d<f32>");
+    std::pair<wgpu::CommandBuffer, wgpu::Texture> MakeCheckBySamplingResourceTableCommandBuffer(
+        wgpu::Device& deviceObj,
+        wgpu::ResourceTable table,
+        wgpu::Texture& texture);
+};
+
 }  // namespace dawn
 
 #endif  // SRC_DAWN_TESTS_WHITE_BOX_SHAREDTEXTUREMEMORYTESTS_H_
