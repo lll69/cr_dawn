@@ -99,6 +99,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2934b2f6_d578e55e",
+        "filename": "infra/config/global/generated/builders/ci/dawn-android-arm-builder-rel/gn-args.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1000193
+      },
+      "writtenOn": "2026-07-10T18:36:19Z",
+      "side": 1,
+      "message": "It is [only on by default for Windows](https://source.chromium.org/chromium/chromium/src/+/main:third_party/dawn/scripts/dawn_features.gni;l\u003d108?q\u003d-file:%5Eout%20-file:%5Egen%20dawn_enable_d3d12%20file:gni), but Linux explicitly sets it. IIRC you wanted it to be explicit for some reason when we were originally switching to the new recipe, but I can\u0027t remember what the reasoning was and I doubt I\u0027d be able to find that specific CL at this point.\n\nRemoved.",
+      "parentUuid": "d25c3538_6ad61767",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 4,
+        "endChar": 31
+      },
+      "revId": "c3d2aa8a058cfdbc403e8b9c2b5fba2b66e188c5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f299231f_2424f193",
@@ -112,6 +136,30 @@
       "writtenOn": "2026-07-10T15:58:32Z",
       "side": 1,
       "message": "deprecated on Android, please remove.",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 31
+      },
+      "revId": "c3d2aa8a058cfdbc403e8b9c2b5fba2b66e188c5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "948095fd_94d24f87",
+        "filename": "infra/config/global/generated/builders/ci/dawn-android-arm-builder-rel/gn-args.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1000193
+      },
+      "writtenOn": "2026-07-10T18:36:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f299231f_2424f193",
       "range": {
         "startLine": 6,
         "startChar": 0,
@@ -169,6 +217,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b36d32fa_70e40df7",
+        "filename": "infra/config/global/generated/builders/ci/dawn-android-arm-builder-rel/gn-args.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000193
+      },
+      "writtenOn": "2026-07-10T18:36:19Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "131b3253_856d1c61",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 35
+      },
+      "revId": "c3d2aa8a058cfdbc403e8b9c2b5fba2b66e188c5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e0f9da1f_05db8a05",
@@ -182,6 +254,30 @@
       "writtenOn": "2026-07-10T15:58:32Z",
       "side": 1,
       "message": "need to allocate GCEs for these",
+      "range": {
+        "startLine": 162,
+        "startChar": 0,
+        "endLine": 178,
+        "endChar": 1
+      },
+      "revId": "c3d2aa8a058cfdbc403e8b9c2b5fba2b66e188c5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "412a0973_d56ef416",
+        "filename": "infra/config/global/gn_standalone_try.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1000193
+      },
+      "writtenOn": "2026-07-10T18:36:19Z",
+      "side": 1,
+      "message": "The Linux trybot pool looks like it should be fine with the extra traffic? It usually has 20+ GCE instances free. It has hit capacity once in the past week, but only for a few minutes before quickly dropping back down.\n\nWe can enable one at at time and monitor the pool for capacity issues.",
+      "parentUuid": "e0f9da1f_05db8a05",
       "range": {
         "startLine": 162,
         "startChar": 0,
