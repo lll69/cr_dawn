@@ -631,6 +631,16 @@ DAWN_INSTANTIATE_PREFIXED_TEST_P(
      Backend::GetInstanceWithoutEndAccessFence<Mode::D3D11Texture2D>()},
     {1, 2});
 
+DAWN_INSTANTIATE_PREFIXED_TEST_P(
+    D3D11,
+    SharedTextureMemoryResourceTableTests,
+    {D3D11Backend(), D3D11Backend({"d3d11_delay_flush_to_gpu"}),
+     D3D11Backend({"d3d11_disable_fence"})},
+    {Backend::GetInstance<Mode::D3D11Texture2D>(),
+     Backend::GetKeyedMutexInstance<Mode::D3D11Texture2D>(),
+     Backend::GetInstanceWithoutEndAccessFence<Mode::D3D11Texture2D>()},
+    {1, 2});
+
 DAWN_INSTANTIATE_PREFIXED_TEST_P(D3D11,
                                  SharedTextureMemoryWithFenceDisabledTests,
                                  {D3D11Backend({"d3d11_disable_fence"}),
