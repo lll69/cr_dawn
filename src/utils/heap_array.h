@@ -71,7 +71,8 @@ class HeapArray :
 
     constexpr HeapArray(HeapArray<Index, Value>&& other) { *this = std::move(other); }
     constexpr HeapArray<Index, Value>& operator=(HeapArray<Index, Value>&& other) {
-        std::swap(mOwnedData, other.mOwnedData);
+        mOwnedData = other.mOwnedData;
+        other.mOwnedData = {};
         return *this;
     }
 
