@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8138c49_7f3970db",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000277
+      },
+      "writtenOn": "2026-07-10T20:45:02Z",
+      "side": 1,
+      "message": "I set ANGLE to \"on\" (which was the default before it became configurable).\nMy thinking is that additional testing is good, and it doesn\u0027t take long.",
+      "range": {
+        "startLine": 14,
+        "startChar": 1,
+        "endLine": 14,
+        "endChar": 4
+      },
+      "revId": "2e724f20cbc3f11d9972322b8dfa50043af9f7ec",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "79cfaa1d_492d2698",
