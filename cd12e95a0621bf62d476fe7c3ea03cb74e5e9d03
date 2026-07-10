@@ -16,6 +16,23 @@
       "message": "PTAL\n\nFor transparency, the investigation was fully done by Jetski, so it\u0027s possible that the comment is completely wrong. It sounds plausible, though.",
       "revId": "cd12e95a0621bf62d476fe7c3ea03cb74e5e9d03",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68d17f46_1a4eaf0c",
+        "filename": "src/utils/warning_nocompile.nc",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-10T21:51:18Z",
+      "side": 1,
+      "message": "LGTM, I think we _could_ check directly:\n`#if !defined(_FORTIFY_SOURCE) || _FORTIFY_SOURCE \u003d\u003d 0`\n\nbut it shouldn\u0027t make any difference because there isn\u0027t anything android-specific about whether we turn on certain flags.",
+      "revId": "cd12e95a0621bf62d476fe7c3ea03cb74e5e9d03",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
