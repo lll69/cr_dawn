@@ -467,9 +467,12 @@ struct WriteTimestampCmd {
 };
 
 // This needs to be called before the CommandIterator is freed so that the Ref<> present in
-// the commands have a chance to run their destructor and remove internal references.
+// the commands have a chance to run their destructor and remove internal references. Hands the
+// freed blocks to `device`'s command block pool, stamped with the queue's last submitted serial,
+// instead of freeing them directly.
 class CommandIterator;
-void FreeCommands(CommandIterator* commands);
+class DeviceBase;
+void FreeCommands(CommandIterator* commands, DeviceBase* device);
 
 // Helper function to allow skipping over a command when it is unimplemented, while still
 // consuming the correct amount of data from the command iterator.
