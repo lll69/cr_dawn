@@ -162,6 +162,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b22255a6_4775a0d1",
+        "filename": "src/dawn/native/d3d11/CommandBufferD3D11.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 793,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-11T09:45:23Z",
+      "side": 1,
+      "message": "The data in the immediateTracker is passed to the shader as immediates (including internal immediates). That `firstVertex` is unsigned seems to be an error [here](https://source.chromium.org/chromium/chromium/src/+/main:third_party/dawn/src/dawn/native/d3d11/ImmediatesLayoutD3D11.h;drc\u003d33bf90bf682a5c1ff15c13ff1f9285629e1d028a;l\u003d44) so we can fix it to use `int32_t` and change the function signature? The generated HLSL is produced to generate the correct int32 value [here](https://source.chromium.org/chromium/chromium/src/+/main:third_party/dawn/src/tint/lang/hlsl/writer/raise/raise.cc;drc\u003d33bf90bf682a5c1ff15c13ff1f9285629e1d028a;l\u003d107) (though it uses `u32` instead of `i32`), configured [here](https://source.chromium.org/chromium/chromium/src/+/main:third_party/dawn/src/dawn/native/d3d11/ShaderModuleD3D11.cpp;drc\u003dcfed5ffdc346f14f69d910f6941fef9e0ebeb92d;l\u003d145) by Dawn.",
+      "parentUuid": "1b8213a9_d00acaef",
+      "revId": "6063cd7f861b5deff2123ecade457a593edd1be1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8cef7371_b4303bac",
         "filename": "src/dawn/native/d3d12/CommandBufferD3D12.cpp",
         "patchSetId": 2
