@@ -109,6 +109,10 @@ CommandIterator* CommandBufferBase::GetCommandIteratorForTesting() {
     return &mCommands;
 }
 
+void CommandBufferBase::MarkUsed(ExecutionSerial serial) {
+    mCommands.MarkUsed(serial);
+}
+
 bool IsCompleteSubresourceCopiedTo(const TextureBase* texture,
                                    const TexelExtent3D& copySize,
                                    const uint32_t mipLevel,

@@ -171,6 +171,7 @@ void QueueBase::APISubmit(Span<CommandBufferBase* const> commands) {
 
     // Destroy the command buffers even if SubmitInternal failed. (crbug.com/dawn/1863)
     for (CommandBufferBase* commandBuffer : commands) {
+        commandBuffer->MarkUsed(GetLastSubmittedCommandSerial());
         commandBuffer->Destroy();
     }
 
