@@ -52,6 +52,7 @@ CommandIterator::~CommandIterator() {
 CommandIterator::CommandIterator(CommandIterator&& other) {
     if (!other.IsEmpty()) {
         mBlocks = std::move(other.mBlocks);
+        mPool = std::move(other.mPool);
         other.Reset();
     }
     Reset();
@@ -61,13 +62,15 @@ CommandIterator& CommandIterator::operator=(CommandIterator&& other) {
     DAWN_ASSERT(IsEmpty());
     if (!other.IsEmpty()) {
         mBlocks = std::move(other.mBlocks);
+        mPool = std::move(other.mPool);
         other.Reset();
     }
     Reset();
     return *this;
 }
 
-CommandIterator::CommandIterator(CommandAllocator allocator) : mBlocks(allocator.AcquireBlocks()) {
+CommandIterator::CommandIterator(CommandAllocator allocator)
+    : mBlocks(allocator.AcquireBlocks()), mPool(allocator.mPool) {
     Reset();
 }
 
@@ -77,6 +80,9 @@ void CommandIterator::AcquireCommandBlocks(std::vector<CommandAllocator> allocat
 
     size_t totalBlocksCount = 0;
     for (CommandAllocator& allocator : allocators) {
+        // All allocators being merged into this iterator must use the same pool.
+        DAWN_ASSERT(mPool == nullptr || mPool == allocator.mPool);
+        mPool = allocator.mPool;
         totalBlocksCount += allocator.GetCommandBlocksCount();
     }
 
@@ -123,6 +129,7 @@ void CommandIterator::MakeEmptyAsDataWasDestroyed() {
     }
 
     mCurrentPtr = reinterpret_cast<std::byte*>(&mEndOfBlock);
+    mPool->Deallocate(std::move(mBlocks), mLastUsedSerial);
     mBlocks.clear();
     Reset();
     DAWN_ASSERT(IsEmpty());
@@ -140,7 +147,7 @@ bool CommandIterator::IsEmpty() const {
 //  - Better block allocation, maybe have Dawn API to say command buffer is going to have size
 //    close to another
 
-CommandAllocator::CommandAllocator() {
+CommandAllocator::CommandAllocator(CommandBlockPool* pool) : mPool(pool) {
     ResetPointers();
 }
 
@@ -149,7 +156,11 @@ CommandAllocator::~CommandAllocator() {
 }
 
 CommandAllocator::CommandAllocator(CommandAllocator&& other)
-    : mBlocks(std::move(other.mBlocks)), mLastAllocationSize(other.mLastAllocationSize) {
+    // We don't move the other's pool because the other might be used to allocate new blocks after
+    // this move. A move copy shouldn't make the other allocator unusable (with null pool).
+    : mPool(other.mPool),
+      mBlocks(std::move(other.mBlocks)),
+      mLastAllocationSize(other.mLastAllocationSize) {
     other.mBlocks.clear();
     if (!other.IsEmpty()) {
         mCurrentPtr = other.mCurrentPtr;
@@ -162,6 +173,7 @@ CommandAllocator::CommandAllocator(CommandAllocator&& other)
 
 CommandAllocator& CommandAllocator::operator=(CommandAllocator&& other) {
     Reset();
+    mPool = other.mPool;
     if (!other.IsEmpty()) {
         std::swap(mBlocks, other.mBlocks);
         mLastAllocationSize = other.mLastAllocationSize;
@@ -217,11 +229,13 @@ std::byte* CommandAllocator::AllocateInNewBlock(uint32_t commandId, size_t comma
 }
 
 void CommandAllocator::AppendNewBlock(size_t minimumSize) {
-    // Allocate blocks doubling sizes each time, to a maximum of 16k (or at least minimumSize).
-    mLastAllocationSize = std::max(minimumSize, std::min(mLastAllocationSize * 2, size_t(16384)));
+    // Allocate blocks doubling sizes each time, to a maximum of kMaxBlockSize (or at least
+    // minimumSize).
+    mLastAllocationSize =
+        std::max(minimumSize, std::min(mLastAllocationSize * CommandBlockPool::kGrowthFactor,
+                                       CommandBlockPool::kMaxBlockSize));
 
-    // SAFETY: This is a pool allocation that will be initialized when it's suballocated.
-    auto block = DAWN_UNSAFE_BUFFERS(HeapArray<std::byte>::Uninit(mLastAllocationSize));
+    BlockDef block = mPool->Allocate(mLastAllocationSize);
     DAWN_ASSERT(IsPtrAligned(block.data(), kMaxAllocatedCommandAlignment));
 
     mCurrentPtr = block.data();
