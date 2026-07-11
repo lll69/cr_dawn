@@ -31,6 +31,7 @@
 #include "src/dawn/native/Buffer.h"
 #include "src/dawn/native/CommandAllocator.h"
 #include "src/dawn/native/ComputePipeline.h"
+#include "src/dawn/native/Device.h"
 #include "src/dawn/native/QuerySet.h"
 #include "src/dawn/native/RenderBundle.h"
 #include "src/dawn/native/RenderPipeline.h"
@@ -40,7 +41,7 @@
 
 namespace dawn::native {
 
-void FreeCommands(CommandIterator* commands) {
+void FreeCommands(CommandIterator* commands, DeviceBase* device) {
     commands->Reset();
 
     Command type;
@@ -255,7 +256,7 @@ void FreeCommands(CommandIterator* commands) {
         }
     }
 
-    commands->MakeEmptyAsDataWasDestroyed();
+    commands->MakeEmptyAsDataWasDestroyed(device->GetCommandBlockPool());
 }
 
 void SkipCommand(CommandIterator* commands, Command type) {

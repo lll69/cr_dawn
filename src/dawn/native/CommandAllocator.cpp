@@ -117,12 +117,13 @@ void CommandIterator::Reset() {
     DAWN_ASSERT(IsPtrAligned(mCurrentPtr, kMaxAllocatedCommandAlignment));
 }
 
-void CommandIterator::MakeEmptyAsDataWasDestroyed() {
+void CommandIterator::MakeEmptyAsDataWasDestroyed(CommandBlockPool* pool) {
     if (IsEmpty()) {
         return;
     }
 
     mCurrentPtr = reinterpret_cast<std::byte*>(&mEndOfBlock);
+    pool->Deallocate(std::move(mBlocks), mLastUsedSerial);
     mBlocks.clear();
     Reset();
     DAWN_ASSERT(IsEmpty());
@@ -140,7 +141,7 @@ bool CommandIterator::IsEmpty() const {
 //  - Better block allocation, maybe have Dawn API to say command buffer is going to have size
 //    close to another
 
-CommandAllocator::CommandAllocator() {
+CommandAllocator::CommandAllocator(CommandBlockPool* pool) : mPool(pool) {
     ResetPointers();
 }
 
@@ -149,7 +150,9 @@ CommandAllocator::~CommandAllocator() {
 }
 
 CommandAllocator::CommandAllocator(CommandAllocator&& other)
-    : mBlocks(std::move(other.mBlocks)), mLastAllocationSize(other.mLastAllocationSize) {
+    : mPool(other.mPool),
+      mBlocks(std::move(other.mBlocks)),
+      mLastAllocationSize(other.mLastAllocationSize) {
     other.mBlocks.clear();
     if (!other.IsEmpty()) {
         mCurrentPtr = other.mCurrentPtr;
@@ -217,11 +220,13 @@ std::byte* CommandAllocator::AllocateInNewBlock(uint32_t commandId, size_t comma
 }
 
 void CommandAllocator::AppendNewBlock(size_t minimumSize) {
-    // Allocate blocks doubling sizes each time, to a maximum of 16k (or at least minimumSize).
-    mLastAllocationSize = std::max(minimumSize, std::min(mLastAllocationSize * 2, size_t(16384)));
+    // Allocate blocks doubling sizes each time, to a maximum of kMaxBlockSize (or at least
+    // minimumSize).
+    mLastAllocationSize =
+        std::max(minimumSize, std::min(mLastAllocationSize * CommandBlockPool::kGrowthFactor,
+                                       CommandBlockPool::kMaxBlockSize));
 
-    // SAFETY: This is a pool allocation that will be initialized when it's suballocated.
-    auto block = DAWN_UNSAFE_BUFFERS(HeapArray<std::byte>::Uninit(mLastAllocationSize));
+    BlockDef block = mPool->Allocate(mLastAllocationSize);
     DAWN_ASSERT(IsPtrAligned(block.data(), kMaxAllocatedCommandAlignment));
 
     mCurrentPtr = block.data();

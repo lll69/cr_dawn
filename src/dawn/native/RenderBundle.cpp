@@ -33,6 +33,7 @@
 #include "dawn/native/ObjectType_autogen.h"
 #include "src/dawn/native/Commands.h"
 #include "src/dawn/native/Device.h"
+#include "src/dawn/native/Queue.h"
 #include "src/dawn/native/RenderBundleEncoder.h"
 
 namespace dawn::native {
@@ -58,7 +59,7 @@ RenderBundleBase::RenderBundleBase(RenderBundleEncoder* encoder,
 
 void RenderBundleBase::DestroyImpl(DestroyReason reason) {
     mIndirectDrawMetadata.ClearIndexedIndirectBufferValidationInfo();
-    FreeCommands(&mCommands);
+    FreeCommands(&mCommands, GetDevice());
 
     // Remove reference to the attachment state so that we don't have lingering references to
     // it preventing it from being uncached in the device.
@@ -100,6 +101,7 @@ void RenderBundleBase::SetEncoderLabel(std::string encoderLabel) {
 }
 
 CommandIterator* RenderBundleBase::GetCommands() {
+    mCommands.MarkUsed(GetDevice()->GetQueue()->GetPendingCommandSerial());
     return &mCommands;
 }
 
