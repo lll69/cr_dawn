@@ -71,6 +71,10 @@ class CommandBufferBase : public ApiObjectBase {
 
     CommandIterator* GetCommandIteratorForTesting();
 
+    // Records that this command buffer's commands were used as of `serial`, so its blocks are
+    // returned to the pool stamped with that serial when they are eventually freed.
+    void MarkUsed(ExecutionSerial serial);
+
   protected:
     void DestroyImpl(DestroyReason reason) override;
 
