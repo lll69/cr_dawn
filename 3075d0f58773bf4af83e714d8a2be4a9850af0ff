@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0a4210c_e012a58a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4841230
+      },
+      "writtenOn": "2026-07-11T00:14:13Z",
+      "side": 1,
+      "message": "Non-owner LGTM.",
+      "revId": "3075d0f58773bf4af83e714d8a2be4a9850af0ff",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
