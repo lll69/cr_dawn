@@ -76,19 +76,22 @@ struct CommandSmall {
 
 // Test allocating nothing works
 TEST(CommandAllocator, DoNothingAllocator) {
-    CommandAllocator allocator;
+    CommandBlockPool pool;
+    CommandAllocator allocator(&pool);
 }
 
 // Test iterating over nothing works
 TEST(CommandAllocator, DoNothingAllocatorWithIterator) {
-    CommandAllocator allocator;
+    CommandBlockPool pool;
+    CommandAllocator allocator(&pool);
     CommandIterator iterator(std::move(allocator));
-    iterator.MakeEmptyAsDataWasDestroyed();
+    iterator.MakeEmptyAsDataWasDestroyed(&pool, kBeginningOfGPUTime);
 }
 
 // Test basic usage of allocator + iterator
 TEST(CommandAllocator, Basic) {
-    CommandAllocator allocator;
+    CommandBlockPool pool;
+    CommandAllocator allocator(&pool);
 
     uint64_t myPipeline = 0xDEADBEEFBEEFDEAD;
     uint32_t myAttachmentPoint = 2;
@@ -128,13 +131,14 @@ TEST(CommandAllocator, Basic) {
         hasNext = iterator.NextCommandId(&type);
         ASSERT_FALSE(hasNext);
 
-        iterator.MakeEmptyAsDataWasDestroyed();
+        iterator.MakeEmptyAsDataWasDestroyed(&pool, kBeginningOfGPUTime);
     }
 }
 
 // Test basic usage of allocator + iterator with data
 TEST(CommandAllocator, BasicWithData) {
-    CommandAllocator allocator;
+    CommandBlockPool pool;
+    CommandAllocator allocator(&pool);
 
     uint8_t mySize = 8;
     uint8_t myOffset = 3;
@@ -171,13 +175,14 @@ TEST(CommandAllocator, BasicWithData) {
         hasNext = iterator.NextCommandId(&type);
         ASSERT_FALSE(hasNext);
 
-        iterator.MakeEmptyAsDataWasDestroyed();
+        iterator.MakeEmptyAsDataWasDestroyed(&pool, kBeginningOfGPUTime);
     }
 }
 
 // Test basic iterating several times
 TEST(CommandAllocator, MultipleIterations) {
-    CommandAllocator allocator;
+    CommandBlockPool pool;
+    CommandAllocator allocator(&pool);
 
     uint32_t myFirst = 42;
     uint32_t myCount = 16;
@@ -216,12 +221,13 @@ TEST(CommandAllocator, MultipleIterations) {
         hasNext = iterator.NextCommandId(&type);
         ASSERT_FALSE(hasNext);
 
-        iterator.MakeEmptyAsDataWasDestroyed();
+        iterator.MakeEmptyAsDataWasDestroyed(&pool, kBeginningOfGPUTime);
     }
 }
 // Test large commands work
 TEST(CommandAllocator, LargeCommands) {
-    CommandAllocator allocator;
+    CommandBlockPool pool;
+    CommandAllocator allocator(&pool);
 
     const int kCommandCount = 5;
 
@@ -249,12 +255,13 @@ TEST(CommandAllocator, LargeCommands) {
     }
     ASSERT_EQ(numCommands, kCommandCount);
 
-    iterator.MakeEmptyAsDataWasDestroyed();
+    iterator.MakeEmptyAsDataWasDestroyed(&pool, kBeginningOfGPUTime);
 }
 
 // Test many small commands work
 TEST(CommandAllocator, ManySmallCommands) {
-    CommandAllocator allocator;
+    CommandBlockPool pool;
+    CommandAllocator allocator(&pool);
 
     // Stay under max representable uint16_t
     const int kCommandCount = 50000;
@@ -279,7 +286,7 @@ TEST(CommandAllocator, ManySmallCommands) {
     }
     ASSERT_EQ(numCommands, kCommandCount);
 
-    iterator.MakeEmptyAsDataWasDestroyed();
+    iterator.MakeEmptyAsDataWasDestroyed(&pool, kBeginningOfGPUTime);
 }
 
 /*        ________
@@ -294,7 +301,8 @@ TEST(CommandAllocator, ManySmallCommands) {
 
 // Test usage of iterator.Reset
 TEST(CommandAllocator, IteratorReset) {
-    CommandAllocator allocator;
+    CommandBlockPool pool;
+    CommandAllocator allocator(&pool);
 
     uint64_t myPipeline = 0xDEADBEEFBEEFDEAD;
     uint32_t myAttachmentPoint = 2;
@@ -344,24 +352,25 @@ TEST(CommandAllocator, IteratorReset) {
         hasNext = iterator.NextCommandId(&type);
         ASSERT_FALSE(hasNext);
 
-        iterator.MakeEmptyAsDataWasDestroyed();
+        iterator.MakeEmptyAsDataWasDestroyed(&pool, kBeginningOfGPUTime);
     }
 }
 
 // Test iterating empty iterators
 TEST(CommandAllocator, EmptyIterator) {
+    CommandBlockPool pool;
     {
-        CommandAllocator allocator;
+        CommandAllocator allocator(&pool);
         CommandIterator iterator(std::move(allocator));
 
         CommandType type;
         bool hasNext = iterator.NextCommandId(&type);
         ASSERT_FALSE(hasNext);
 
-        iterator.MakeEmptyAsDataWasDestroyed();
+        iterator.MakeEmptyAsDataWasDestroyed(&pool, kBeginningOfGPUTime);
     }
     {
-        CommandAllocator allocator;
+        CommandAllocator allocator(&pool);
         CommandIterator iterator1(std::move(allocator));
         CommandIterator iterator2(std::move(iterator1));
 
@@ -369,7 +378,7 @@ TEST(CommandAllocator, EmptyIterator) {
         bool hasNext = iterator2.NextCommandId(&type);
         ASSERT_FALSE(hasNext);
 
-        iterator2.MakeEmptyAsDataWasDestroyed();
+        iterator2.MakeEmptyAsDataWasDestroyed(&pool, kBeginningOfGPUTime);
     }
     {
         CommandIterator iterator1;
@@ -379,7 +388,7 @@ TEST(CommandAllocator, EmptyIterator) {
         bool hasNext = iterator2.NextCommandId(&type);
         ASSERT_FALSE(hasNext);
 
-        iterator2.MakeEmptyAsDataWasDestroyed();
+        iterator2.MakeEmptyAsDataWasDestroyed(&pool, kBeginningOfGPUTime);
     }
 }
 
@@ -390,7 +399,8 @@ struct alignas(A) AlignedStruct {
 
 // Test for overflows in Allocate's computations, size 1 variant
 TEST(CommandAllocator, AllocationOverflow_1) {
-    CommandAllocator allocator;
+    CommandBlockPool pool;
+    CommandAllocator allocator(&pool);
     AlignedStruct<1>* data =
         allocator.AllocateData<AlignedStruct<1>>(std::numeric_limits<size_t>::max() / 1);
     ASSERT_EQ(data, nullptr);
@@ -398,7 +408,8 @@ TEST(CommandAllocator, AllocationOverflow_1) {
 
 // Test for overflows in Allocate's computations, size 2 variant
 TEST(CommandAllocator, AllocationOverflow_2) {
-    CommandAllocator allocator;
+    CommandBlockPool pool;
+    CommandAllocator allocator(&pool);
     AlignedStruct<2>* data =
         allocator.AllocateData<AlignedStruct<2>>(std::numeric_limits<size_t>::max() / 2);
     ASSERT_EQ(data, nullptr);
@@ -406,7 +417,8 @@ TEST(CommandAllocator, AllocationOverflow_2) {
 
 // Test for overflows in Allocate's computations, size 4 variant
 TEST(CommandAllocator, AllocationOverflow_4) {
-    CommandAllocator allocator;
+    CommandBlockPool pool;
+    CommandAllocator allocator(&pool);
     AlignedStruct<4>* data =
         allocator.AllocateData<AlignedStruct<4>>(std::numeric_limits<size_t>::max() / 4);
     ASSERT_EQ(data, nullptr);
@@ -414,7 +426,8 @@ TEST(CommandAllocator, AllocationOverflow_4) {
 
 // Test for overflows in Allocate's computations, size 8 variant
 TEST(CommandAllocator, AllocationOverflow_8) {
-    CommandAllocator allocator;
+    CommandBlockPool pool;
+    CommandAllocator allocator(&pool);
     AlignedStruct<8>* data =
         allocator.AllocateData<AlignedStruct<8>>(std::numeric_limits<size_t>::max() / 8);
     ASSERT_EQ(data, nullptr);
@@ -429,7 +442,8 @@ struct IntWithDefault {
 
 // Test that the allcator correctly defaults initalizes data for Allocate
 TEST(CommandAllocator, AllocateDefaultInitializes) {
-    CommandAllocator allocator;
+    CommandBlockPool pool;
+    CommandAllocator allocator(&pool);
 
     IntWithDefault<42>* int42 = allocator.Allocate<IntWithDefault<42>>(CommandType::Draw);
     ASSERT_EQ(int42->value, 42);
@@ -441,12 +455,13 @@ TEST(CommandAllocator, AllocateDefaultInitializes) {
     ASSERT_EQ(int44->value, 44);
 
     CommandIterator iterator(std::move(allocator));
-    iterator.MakeEmptyAsDataWasDestroyed();
+    iterator.MakeEmptyAsDataWasDestroyed(&pool, kBeginningOfGPUTime);
 }
 
 // Test that the allocator correctly default-initalizes data for AllocateData
 TEST(CommandAllocator, AllocateDataDefaultInitializes) {
-    CommandAllocator allocator;
+    CommandBlockPool pool;
+    CommandAllocator allocator(&pool);
 
     IntWithDefault<33>* int33 = allocator.AllocateData<IntWithDefault<33>>(1);
     ASSERT_EQ(int33[0].value, 33);
@@ -461,7 +476,7 @@ TEST(CommandAllocator, AllocateDataDefaultInitializes) {
     ASSERT_EQ(int35[2].value, 35);
 
     CommandIterator iterator(std::move(allocator));
-    iterator.MakeEmptyAsDataWasDestroyed();
+    iterator.MakeEmptyAsDataWasDestroyed(&pool, kBeginningOfGPUTime);
 }
 
 // Tests flattening of multiple CommandAllocators into a single CommandIterator using
@@ -481,7 +496,12 @@ TEST(CommandAllocator, AcquireCommandBlocks) {
     const std::array<std::array<const uint32_t, kNumCommandsPerAllocator>, kNumAllocators> counts =
         {{{16, 32}, {4, 8}}};
 
-    std::vector<CommandAllocator> allocators(kNumAllocators);
+    CommandBlockPool pool;
+    std::vector<CommandAllocator> allocators;
+    allocators.reserve(kNumAllocators);
+    for (size_t j = 0; j < kNumAllocators; j++) {
+        allocators.emplace_back(&pool);
+    }
     for (size_t j = 0; j < kNumAllocators; ++j) {
         CommandAllocator& allocator = allocators[j];
         for (size_t i = 0; i < kNumCommandsPerAllocator; ++i) {
@@ -519,7 +539,7 @@ TEST(CommandAllocator, AcquireCommandBlocks) {
     }
     CommandType type;
     ASSERT_FALSE(iterator.NextCommandId(&type));
-    iterator.MakeEmptyAsDataWasDestroyed();
+    iterator.MakeEmptyAsDataWasDestroyed(&pool, kBeginningOfGPUTime);
 }
 
 }  // namespace dawn::native

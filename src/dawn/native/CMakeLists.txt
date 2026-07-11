@@ -70,6 +70,7 @@ set(private_headers
     "CallbackTaskManager.h"
     "ChainUtils.h"
     "CommandAllocator.h"
+    "CommandBlockPool.h"
     "CommandBuffer.h"
     "CommandBufferStateTracker.h"
     "CommandEncoder.h"
