@@ -36,11 +36,12 @@
 #include <string_view>
 #include <vector>
 
+#include "partition_alloc/pointers/raw_ptr.h"
 #include "partition_alloc/pointers/raw_ptr_exclusion.h"
 #include "src/dawn/common/Math.h"
+#include "src/dawn/native/CommandBlockPool.h"
 #include "src/utils/assert.h"
 #include "src/utils/compiler.h"
-#include "src/utils/heap_array.h"
 #include "src/utils/non_copyable.h"
 
 namespace dawn::native {
@@ -73,11 +74,6 @@ namespace dawn::native {
 // deletion.
 // TODO(crbug.com/491867541): Move Ref<T>s out of the commands and onto the CommandEncoder instead,
 // so that we don't need to walk all the commands to free the Refs.
-
-// These are the lists of blocks, should not be used directly, only through CommandAllocator
-// and CommandIterator
-using BlockDef = HeapArray<std::byte>;
-using CommandBlocks = std::vector<BlockDef>;
 
 namespace detail {
 constexpr uint32_t kEndOfBlock = std::numeric_limits<uint32_t>::max();
@@ -124,8 +120,9 @@ class CommandIterator : public NonCopyable {
     void Reset();
 
     // This method must to be called after commands have been deleted. This indicates that the
-    // commands have been submitted and they are no longer valid.
-    void MakeEmptyAsDataWasDestroyed();
+    // commands have been submitted and they are no longer valid. Hands the blocks to `pool`,
+    // stamped with `submitSerial`, instead of freeing them directly.
+    void MakeEmptyAsDataWasDestroyed(CommandBlockPool* pool, ExecutionSerial submitSerial);
 
   private:
     bool IsEmpty() const;
@@ -179,7 +176,7 @@ class CommandIterator : public NonCopyable {
 
 class CommandAllocator : public NonCopyable {
   public:
-    CommandAllocator();
+    explicit CommandAllocator(CommandBlockPool* pool);
     ~CommandAllocator();
 
     // NOTE: A moved-from CommandAllocator is reset to its initial empty state.
@@ -226,8 +223,11 @@ class CommandAllocator : public NonCopyable {
         kMaxAllocatedCommandAlignment +  // The padding after the command data.
         sizeof(uint32_t);                // The EndOfBlock tag.
 
-    // The default value of mLastAllocationSize.
-    static constexpr size_t kDefaultBaseAllocationSize = 2048;
+    // The default value of mLastAllocationSize. Set one growth step below kMinBlockSize so that
+    // the first AppendNewBlock call (which multiplies by kGrowthFactor) lands exactly on
+    // kMinBlockSize, without special-casing the first allocation.
+    static constexpr size_t kDefaultBaseAllocationSize =
+        CommandBlockPool::kMinBlockSize / CommandBlockPool::kGrowthFactor;
 
     friend CommandIterator;
     CommandBlocks&& AcquireBlocks();
@@ -280,6 +280,7 @@ class CommandAllocator : public NonCopyable {
 
     void ResetPointers();
 
+    raw_ptr<CommandBlockPool> mPool;
     CommandBlocks mBlocks;
     size_t mLastAllocationSize = kDefaultBaseAllocationSize;
 

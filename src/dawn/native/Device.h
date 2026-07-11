@@ -80,6 +80,7 @@ class AttachmentStateBlueprint;
 class Blob;
 class BlobCache;
 class CallbackTaskManager;
+class CommandBlockPool;
 class DynamicUploader;
 class ErrorScope;
 class ErrorScopeStack;
@@ -337,6 +338,8 @@ class DeviceBase : public ErrorSink,
                                         const Extent3D& copySizePixels);
 
     DynamicUploader* GetDynamicUploader() const;
+
+    CommandBlockPool* GetCommandBlockPool();
 
     // The device state which is a combination of creation state and loss state.
     //
@@ -649,6 +652,7 @@ class DeviceBase : public ErrorSink,
     Ref<TextureViewBase> mExternalTexturePlaceholderView;
 
     std::unique_ptr<DynamicUploader> mDynamicUploader;
+    std::unique_ptr<CommandBlockPool> mCommandBlockPool;
     Ref<QueueBase> mQueue;
 
     std::atomic<uint32_t> mEmittedCompilationLogCount = 0;
