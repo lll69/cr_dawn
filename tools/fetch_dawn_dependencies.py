@@ -137,7 +137,7 @@ def process_dir(args, dir_path, required_submodules):
     DEPS = open(deps_path).read()
 
     ldict = {}
-    exec(DEPS, globals(), ldict)
+    exec(DEPS, {**globals(), 'Str': lambda x: x}, ldict)
     deps = ldict.get('deps')
     variables = ldict.get('vars', {})
 
