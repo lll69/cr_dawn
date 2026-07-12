@@ -103,7 +103,7 @@ class HeapArray :
     // This can only be used with POD types, as other types are always initialized.
     [[nodiscard]] DAWN_UNSAFE_BUFFER_USAGE static constexpr HeapArray<Index, Value> Uninit(
         Index count)
-        requires std::is_trivially_default_constructible_v<Value>
+        requires std::is_trivially_copyable_v<Value> && std::is_trivially_destructible_v<Value>
     {
         return HeapArray<Index, Value>{Alloc(count, InitType::Uninit), count};
     }
@@ -112,7 +112,7 @@ class HeapArray :
     [[nodiscard]] DAWN_UNSAFE_BUFFER_USAGE static constexpr HeapArray<Index, Value> Uninit(
         Index count,
         std::nothrow_t)
-        requires std::is_trivially_default_constructible_v<Value>
+        requires std::is_trivially_copyable_v<Value> && std::is_trivially_destructible_v<Value>
     {
         return HeapArray<Index, Value>{AllocNoThrow(count, InitType::Uninit), count};
     }

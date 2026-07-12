@@ -52,9 +52,27 @@ void TestConstValue() {
 
 // Uninit can only be used when the value type is capable of being uninitialized.
 void TestUninit() {
+    struct NonTrivialCopy {
+        NonTrivialCopy& operator= (const NonTrivialCopy& other) {
+            counter = other.counter + 1;
+            return *this;
+        }
+        int counter;
+    };
+    struct NonTrivialDestructor {
+        ~NonTrivialDestructor() { DAWN_ASSERT(counter != 0);}
+        int counter;
+    };
+    struct HasDefaultMemberValues {
+        int counter = 0;
+    };
+
     (void)HeapArray<int>::Uninit(4);
     (void)HeapArray<Val>::Uninit(4);
-    (void)HeapArray<Index>::Uninit(4);  // expected-error {{no matching function for call to 'Uninit'}}
+    (void)HeapArray<Index>::Uninit(4);
+    (void)HeapArray<HasDefaultMemberValues>::Uninit(4);
+    (void)HeapArray<NonTrivialCopy>::Uninit(4);  // expected-error {{no matching function for call to 'Uninit'}}
+    (void)HeapArray<NonTrivialDestructor>::Uninit(4);  // expected-error {{no matching function for call to 'Uninit'}}
 }
 
 void TestConversionToSpan() {
