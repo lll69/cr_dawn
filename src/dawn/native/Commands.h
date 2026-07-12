@@ -476,8 +476,9 @@ void FreeCommands(CommandIterator* commands);
 // consuming the correct amount of data from the command iterator.
 void SkipCommand(CommandIterator* commands, Command type);
 
-// Helper function to copy a wgpu::StringView into a safely null-terminated C-string in commands.
-const char* AddNullTerminatedString(CommandAllocator* allocator, StringView s, size_t* length);
+// Helper function to copy a wgpu::StringView into a safely null-terminated std::string_view in
+// commands.
+std::string_view AddNullTerminatedString(CommandAllocator* allocator, StringView s, size_t* length);
 
 }  // namespace dawn::native
 
