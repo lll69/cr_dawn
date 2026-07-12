@@ -205,19 +205,20 @@ class CommandAllocator : public NonCopyable {
         return result;
     }
 
-    template <typename T>
-        requires(alignof(T) <= kMaxAllocatedCommandAlignment)
-    T* AllocateData(size_t count) {
+    template <typename T, typename Index>
+        requires(alignof(T) <= kMaxAllocatedCommandAlignment &&
+                 (std::is_same_v<Index, size_t> || !std::is_integral_v<Index>))
+    ityp::span<Index, T> AllocateData(Index count) {
         Span<std::byte> allocation = AllocateData(sizeof(T) * count);
         if (allocation.empty()) {
-            return nullptr;
+            return {};
         }
 
-        Span<T> results = ReinterpretSpan<T>(allocation);
+        ityp::span<Index, T> results = ReinterpretSpan<T, Index>(allocation);
         for (auto& value : results) {
             new (&value) T;
         }
-        return results.data();
+        return results;
     }
 
     size_t GetCommandBlocksCount() const;
