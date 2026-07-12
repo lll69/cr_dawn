@@ -1694,14 +1694,12 @@ MaybeError CommandBuffer::EncodeComputePass(CommandRecordingContext* commandCont
 
             case Command::SetBindGroup: {
                 SetBindGroupCmd* cmd = mCommands.NextCommand<SetBindGroupCmd>();
-                Span<const uint32_t> dynamicOffsets;
-                if (cmd->dynamicOffsetCount != 0) {
+                ityp::span<BindingIndex, const uint32_t> dynamicOffsets;
+                if (cmd->dynamicOffsetCount != BindingIndex{0u}) {
                     dynamicOffsets = mCommands.NextData<uint32_t>(cmd->dynamicOffsetCount);
                 }
 
-                // TODO(https://crbug.com/532944732): Spanify BindGroupTracker.
-                bindGroups.OnSetBindGroup(cmd->index, ToBackend(cmd->group.Get()),
-                                          dynamicOffsets.size(), dynamicOffsets.data());
+                bindGroups.OnSetBindGroup(cmd->index, ToBackend(cmd->group.Get()), dynamicOffsets);
                 break;
             }
 
@@ -2008,14 +2006,12 @@ MaybeError CommandBuffer::EncodeRenderPass(
 
             case Command::SetBindGroup: {
                 SetBindGroupCmd* cmd = iter->NextCommand<SetBindGroupCmd>();
-                Span<const uint32_t> dynamicOffsets;
-                if (cmd->dynamicOffsetCount != 0) {
+                ityp::span<BindingIndex, const uint32_t> dynamicOffsets;
+                if (cmd->dynamicOffsetCount != BindingIndex{0u}) {
                     dynamicOffsets = iter->NextData<uint32_t>(cmd->dynamicOffsetCount);
                 }
 
-                // TODO(https://crbug.com/532944732): Spanify BindGroupTracker.
-                bindGroups.OnSetBindGroup(cmd->index, ToBackend(cmd->group.Get()),
-                                          dynamicOffsets.size(), dynamicOffsets.data());
+                bindGroups.OnSetBindGroup(cmd->index, ToBackend(cmd->group.Get()), dynamicOffsets);
                 break;
             }
 
