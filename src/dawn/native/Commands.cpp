@@ -434,18 +434,22 @@ void SkipCommand(CommandIterator* commands, Command type) {
     }
 }
 
-const char* AddNullTerminatedString(CommandAllocator* allocator, StringView s, size_t* length) {
+std::string_view AddNullTerminatedString(CommandAllocator* allocator,
+                                         StringView s,
+                                         size_t* length) {
     std::string_view view = s;
     *length = view.length();
 
     // Include extra null-terminator character. The string_view may not be null-terminated. It also
     // may already have a null-terminator inside of it, in which case adding the null-terminator is
     // unnecessary. However, this is unlikely, so always include the extra character.
-    char* out = allocator->AllocateData<char>(view.length() + 1);
-    DAWN_UNSAFE_TODO(memcpy(out, view.data(), view.length()));
+    Span<char> out = allocator->AllocateData<char>(view.length() + 1);
+
+    // TODO(https://crbug.com/524406299): Use Span::CopyFrom.
+    std::ranges::copy(view, out.data());
     DAWN_UNSAFE_TODO(out[view.length()]) = '\0';
 
-    return out;
+    return {out.data(), out.size()};
 }
 
 TimestampWrites::TimestampWrites() = default;
