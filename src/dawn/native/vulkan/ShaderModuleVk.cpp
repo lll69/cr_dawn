@@ -347,6 +347,10 @@ ResultOrError<ShaderModule::ModuleAndSpirv> ShaderModule::GetHandleAndSpirv(
     }
 
     // Set internal immediate offsets
+    // Size the immediate block to the pipeline's used slots so the decomposed array matches
+    // the push constant range reserved by the pipeline layout.
+    auto immediateCount = RoundUp(in.immediateMask.count(), 4u);
+    req.tintOptions.minimum_immediate_size = immediateCount * kImmediateElementByteSize;
     if (HasImmediates(&RenderImmediates::clampFragDepth, in.immediateMask)) {
         uint32_t offsetStartBytes =
             GetImmediateByteOffsetInPipeline(&RenderImmediates::clampFragDepth, in.immediateMask);
