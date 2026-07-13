@@ -36,6 +36,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e8de7d4_d6d00c4f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-13T18:05:51Z",
+      "side": 1,
+      "message": "Sorry, I meant that I assume that you have a WIP commit that\u0027s the result of running the spanifier with these changes and I was interested in looking at it. But this CL is useful as is anyway!",
+      "parentUuid": "e94554d5_bc2335c9",
+      "revId": "3075d0f58773bf4af83e714d8a2be4a9850af0ff",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e965a795_0b96be77",
