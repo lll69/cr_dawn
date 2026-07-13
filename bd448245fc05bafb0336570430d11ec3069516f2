@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb2bb2c8_d8c5528f",
+        "filename": "src/dawn/native/CommandAllocator.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-13T22:41:46Z",
+      "side": 1,
+      "message": "You can checked_cast directly.\n```suggestion\n        size_t size \u003d sizeof(T) * checked_cast\u003csize_t\u003e(count);\n```",
+      "revId": "bd448245fc05bafb0336570430d11ec3069516f2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42360e36_96184bc8",
+        "filename": "src/dawn/native/CommandAllocator.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-13T22:41:46Z",
+      "side": 1,
+      "message": "```suggestion\n        size_t size \u003d sizeof(T) * checked_cast\u003csize_t\u003e(count);\n```",
+      "revId": "bd448245fc05bafb0336570430d11ec3069516f2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
