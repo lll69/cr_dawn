@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38b34b2a_668fbca8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-13T17:39:48Z",
+      "side": 1,
+      "message": "FWIW I think this was implied by is_trivially_default_constructible because the data could be uninitialized. If it\u0027s uninitialized how could the destructor do anything?\nThough cppreference mentions that\u0027s only sometimes true.",
+      "range": {
+        "startLine": 16,
+        "startChar": 3,
+        "endLine": 17,
+        "endChar": 8
+      },
+      "revId": "2fbb959108de9a2e339313d01d786c31382d5264",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
