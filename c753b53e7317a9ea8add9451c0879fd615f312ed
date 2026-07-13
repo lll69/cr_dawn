@@ -46,6 +46,30 @@
       },
       "revId": "c753b53e7317a9ea8add9451c0879fd615f312ed",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3b0073c_2cb6f6ee",
+        "filename": "src/utils/heap_array_nocompile.nc",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-13T17:51:22Z",
+      "side": 1,
+      "message": "The problem is, I think that due to the definition of `SubgroupMatrixConfig` having default field values, `Uninit` _appears_ to leave the data uninitialized, but actually doesn\u0027t and you secretly pay the initialization cost. That may be fine in `HeapArrayFrom` which probably can optimize out the initialization but it\u0027s still confusing.\n\nMaybe `Uninit` should allocate the memory in a different way so that it\u0027s actually uninitialized?",
+      "parentUuid": "b31c8b37_e6a4c54a",
+      "range": {
+        "startLine": 73,
+        "startChar": 4,
+        "endLine": 73,
+        "endChar": 55
+      },
+      "revId": "c753b53e7317a9ea8add9451c0879fd615f312ed",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
