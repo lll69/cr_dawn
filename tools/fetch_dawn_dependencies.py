@@ -138,6 +138,7 @@ def process_dir(args, dir_path, required_submodules):
 
     ldict = {}
     exec(DEPS, globals(), ldict)
+
     deps = ldict.get('deps')
     variables = ldict.get('vars', {})
 
@@ -218,6 +219,22 @@ def shallow_clone(git, git_url, git_tag):
 def log(msg):
     """Just makes it look good in the CMake log flow."""
     print(f"-- -- {msg}")
+
+
+class Str:
+    """
+    Mock Str class, that the content of DEPS files assume to exist when they
+    are exec-ed.
+    """
+
+    def __init__(self, name):
+        self.name = name
+
+    def __add__(self, text):
+        return self.name + text
+
+    def __radd__(self, text):
+        return text + self.name
 
 
 class Var:
