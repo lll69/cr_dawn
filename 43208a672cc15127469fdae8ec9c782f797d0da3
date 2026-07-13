@@ -52,6 +52,24 @@
       "parentUuid": "20b742a7_f91b3845",
       "revId": "43208a672cc15127469fdae8ec9c782f797d0da3",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e6663ca_9757b3e1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2026-07-13T18:15:54Z",
+      "side": 1,
+      "message": "I don\u0027t think we should speculatively add features. We can leave them off until we have a use for them and then add them as required.",
+      "parentUuid": "7914042d_a090c443",
+      "revId": "43208a672cc15127469fdae8ec9c782f797d0da3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
