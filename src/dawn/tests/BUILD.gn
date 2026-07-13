@@ -678,6 +678,7 @@ source_set("end2end_tests_sources") {
     "end2end/TextureSubresourceTests.cpp",
     "end2end/TextureViewTests.cpp",
     "end2end/TextureZeroInitTests.cpp",
+    "end2end/TransientAttachmentAliasingTests.cpp",
     "end2end/VertexFormatTests.cpp",
     "end2end/VertexOnlyRenderPipelineTests.cpp",
     "end2end/VertexStateTests.cpp",
