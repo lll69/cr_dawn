@@ -16,6 +16,58 @@
       "message": "Reland with renderbuffers for depth/stencil formats only. This is enough to allow EXT_multisampled_render_to_texture to work (perf improvements are identical), fixes the Skia dm failures and should fix the CTS failures.",
       "revId": "c06df79b0d90e49f85398a5fd75637ba6a90f7a9",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e61d5b2d_143a9653",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-13T15:23:08Z",
+      "side": 1,
+      "message": "In general for relands it\u0027s best to press the \"reland\" button in Gerrit, then take that CL and modify it: it lets reviewers see the diff from the previously reverted version (and know that patchset 1 is exactly the one that was reverted). I looked at the diff locally and posted it in a comment here.\n\nDo you know why only DS is working? Do we still want to enable color? (then we should have an issue for that and a TODO)",
+      "parentUuid": "59406f93_800feffd",
+      "revId": "c06df79b0d90e49f85398a5fd75637ba6a90f7a9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08fe3820_630fc1df",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-13T15:23:08Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "c06df79b0d90e49f85398a5fd75637ba6a90f7a9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11a39435_172a468b",
+        "filename": "src/dawn/native/opengl/TextureGL.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-13T15:23:08Z",
+      "side": 1,
+      "message": "This is the (inverse) diff from the original:\n\n```\n bool Texture::IsRenderbuffer() const {\n-    return ((GetUsage() \u0026 wgpu::TextureUsage::TransientAttachment) !\u003d 0) \u0026\u0026\n-           GetFormat().HasDepthOrStencil();\n+    return ((GetUsage() \u0026 wgpu::TextureUsage::TransientAttachment) !\u003d 0);\n }\n```\n\nAs well as the removal of all expectation failures that were for color textures.",
+      "revId": "c06df79b0d90e49f85398a5fd75637ba6a90f7a9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
