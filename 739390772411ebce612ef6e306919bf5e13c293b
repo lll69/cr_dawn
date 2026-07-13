@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3da4c573_08a7afe4",
+        "filename": "src/dawn/native/CommandAllocator.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-13T17:57:46Z",
+      "side": 1,
+      "message": "[1]",
+      "revId": "739390772411ebce612ef6e306919bf5e13c293b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "77becb21_e3dd5748",
@@ -24,6 +41,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8d5dd97_56609849",
+        "filename": "src/dawn/native/CommandAllocator.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-13T17:57:46Z",
+      "side": 1,
+      "message": "It\u0027s a bit weird, but a first ID is always consumed before `NextCommand` to let the switch decide that what command to handle. However NextData checks for a specific ID as a way to debug that if data was added after the command, then it is consumed. (otherwise we\u0027d go back to [1] and go in the DAWN_UNREACHABLE() part of the switch). Agreed though that it is ad-hoc and weird.",
+      "parentUuid": "77becb21_e3dd5748",
+      "range": {
+        "startLine": 153,
+        "startChar": 38,
+        "endLine": 153,
+        "endChar": 49
+      },
+      "revId": "739390772411ebce612ef6e306919bf5e13c293b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2cde19f7_de3d5daf",
@@ -37,6 +78,30 @@
       "writtenOn": "2026-07-13T17:22:06Z",
       "side": 1,
       "message": "nit. Doesn\u0027t this have a new signature with the `std::optional` now?",
+      "range": {
+        "startLine": 162,
+        "startChar": 8,
+        "endLine": 162,
+        "endChar": 40
+      },
+      "revId": "739390772411ebce612ef6e306919bf5e13c293b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f28ea61b_5a28fecf",
+        "filename": "src/dawn/native/CommandAllocator.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-13T17:57:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2cde19f7_de3d5daf",
       "range": {
         "startLine": 162,
         "startChar": 8,
