@@ -117,9 +117,13 @@ Result<SuccessType> Raise(core::ir::Module& module, const Options& options) {
     }
 
     if (options.num_workgroups_start_offset) {
+        // Store num_workgroups as an array<u32, 3> rather than a vec3<u32> so it only requires
+        // 4-byte alignment. A vec3<u32> requires 16-byte alignment, which cannot be guaranteed when
+        // the internal immediate follows a user immediate block whose size is not a multiple of 16.
         TINT_CHECK_RESULT(immediate_data_config.AddInternalImmediateData(
             options.num_workgroups_start_offset.value(),
-            module.symbols.New("tint_num_workgroups_start_offset"), module.Types().vec3u()));
+            module.symbols.New("tint_num_workgroups_start_offset"),
+            module.Types().array(module.Types().u32(), 3)));
     }
 
     if (array_length_from_uniform_options.buffer_sizes_offset) {
