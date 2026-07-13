@@ -40,6 +40,7 @@ import os
 import sys
 import subprocess
 import argparse
+import re
 from pathlib import Path
 
 parser = argparse.ArgumentParser(
@@ -135,6 +136,7 @@ def process_dir(args, dir_path, required_submodules):
 
     log(f"Listing dependencies from {dir_path}")
     DEPS = open(deps_path).read()
+    DEPS = re.sub(r"Str\((.*?)\)", r"str(\1)", DEPS)
 
     ldict = {}
     exec(DEPS, globals(), ldict)
