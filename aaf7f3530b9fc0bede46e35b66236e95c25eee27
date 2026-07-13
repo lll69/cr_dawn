@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64fac396_0edf0346",
+        "filename": "src/dawn/native/CommandAllocator.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-13T22:34:15Z",
+      "side": 1,
+      "message": "Better to return std::optional, to force checking. Currently none of the users seem to check if allocation failed and will just crash by attempting to write to nullptr. Or instead of adding checking you could just crash here.\n\nSee https://dawn-review.git.corp.google.com/c/dawn/+/321056/comment/6acd9ebb_42c0b2cc/",
+      "revId": "aaf7f3530b9fc0bede46e35b66236e95c25eee27",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3cca3c5f_71355d82",
+        "filename": "src/dawn/native/CommandEncoder.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 2223,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-13T22:34:15Z",
+      "side": 1,
+      "message": "switch this to std::ranges::copy now?\n```suggestion\n            // SAFETY: API contract requires this to be valid\n            auto src \u003d DAWN_UNSAFE_BUFFERS(Span\u003cconst uint8_t\u003e(data, size));\n            std::ranges::copy(src, inlinedData.begin());\n```",
+      "revId": "aaf7f3530b9fc0bede46e35b66236e95c25eee27",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6d831d2_f163bfb8",
+        "filename": "src/dawn/native/Commands.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-13T22:34:15Z",
+      "side": 1,
+      "message": "Should be checked:\n```suggestion\n    std::ranges::copy(view, out.begin());\n```",
+      "revId": "aaf7f3530b9fc0bede46e35b66236e95c25eee27",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e1a9a56_f2e15979",
+        "filename": "src/dawn/native/Commands.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-13T22:34:15Z",
+      "side": 1,
+      "message": "nit: nice to be checked too, and when we get to C++23 we can use the range constructor.\n```suggestion\n    return {out.begin(), out.end()};\n```",
+      "revId": "aaf7f3530b9fc0bede46e35b66236e95c25eee27",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
