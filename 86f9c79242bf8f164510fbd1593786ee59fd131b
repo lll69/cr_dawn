@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28d3b10a_f88adeb8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-13T20:30:40Z",
+      "side": 1,
+      "message": "Fortunately due to the definition of `DAWN_UNSAFE_TODO` this doesn\u0027t actually happen. When it\u0027s substituted it doesn\u0027t insert any parentheses (though that\u0027s confusing and maybe it should change), it just spits out its `__VA_ARGS__` verbatim except with `_Pragma`s around them, which become `#pragma`s like so:\n\n```\n#pragma here\n  pSrcData +\u003d (rowsPerImage - size.height)\n#pragma here\n    * bytesPerRow;\n```",
+      "revId": "86f9c79242bf8f164510fbd1593786ee59fd131b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "186898c0_40ce0a4b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-13T20:30:40Z",
+      "side": 1,
+      "message": "@bajones@chromium.org has been working on narrowing-related warnings in bug 42240462 (so far just sign conversion), so be sure to coordinate since there will be some overlap between the checks.\n\nI\u0027m also working on clang-tidy stuff in bug 501491694, but the only stuff I have outstanding is [prioritizing the clang-tidy checks](https://dawn-review.googlesource.com/c/dawn/+/322377), so don\u0027t worry about conflicts there - I\u0027m already avoiding code changes related to narrowing.",
+      "revId": "86f9c79242bf8f164510fbd1593786ee59fd131b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
