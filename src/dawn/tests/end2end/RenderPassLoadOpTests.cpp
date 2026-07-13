@@ -160,9 +160,9 @@ class RenderPassLoadOpTests : public DawnTest {
     wgpu::Texture renderTarget;
     wgpu::TextureView renderTargetView;
 
-    std::array<utils::RGBA8, kRTSize * kRTSize> expectZero;
-    std::array<utils::RGBA8, kRTSize * kRTSize> expectGreen;
-    std::array<utils::RGBA8, kRTSize * kRTSize> expectBlue;
+    std::array<utils::RGBA8, static_cast<size_t>(kRTSize) * kRTSize> expectZero;
+    std::array<utils::RGBA8, static_cast<size_t>(kRTSize) * kRTSize> expectGreen;
+    std::array<utils::RGBA8, static_cast<size_t>(kRTSize) * kRTSize> expectBlue;
 
     DrawQuad blueQuad = {};
 };

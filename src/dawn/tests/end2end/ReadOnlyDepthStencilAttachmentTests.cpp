@@ -275,14 +275,15 @@ class ReadOnlyDepthStencilAttachmentTests
     }
 
     void CheckFullColor(wgpu::Texture color, utils::RGBA8 fullColor) {
-        std::vector<utils::RGBA8> expected(kSize * kSize, fullColor);
+        std::vector<utils::RGBA8> expected(static_cast<size_t>(kSize) * kSize, fullColor);
         EXPECT_TEXTURE_EQ(expected.data(), color, {0, 0}, {kSize, kSize});
     }
 
     void CheckTopBottomColor(wgpu::Texture color, utils::RGBA8 topColor, utils::RGBA8 bottomColor) {
-        std::vector<utils::RGBA8> expectedTop(kSize * kSize / 2, topColor);
+        std::vector<utils::RGBA8> expectedTop((static_cast<size_t>(kSize) * kSize) / 2, topColor);
         EXPECT_TEXTURE_EQ(expectedTop.data(), color, {0, 0}, {kSize, kSize / 2});
-        std::vector<utils::RGBA8> expectedBottom(kSize * kSize / 2, bottomColor);
+        std::vector<utils::RGBA8> expectedBottom((static_cast<size_t>(kSize) * kSize) / 2,
+                                                 bottomColor);
         EXPECT_TEXTURE_EQ(expectedBottom.data(), color, {0, kSize / 2}, {kSize, kSize / 2});
     }
 
