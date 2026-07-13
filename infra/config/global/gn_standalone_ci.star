@@ -214,6 +214,7 @@ dawn_linux_parent_builder(
             apply_configs = [
                 "dawn_node",
                 "dawn_wasm",
+                "checkout_litert_lm",
             ],
         ),
         chromium_config = builder_config.chromium_config(
@@ -375,6 +376,7 @@ dawn_mac_parent_builder(
             apply_configs = [
                 "dawn_node",
                 "dawn_wasm",
+                "checkout_litert_lm",
             ],
         ),
         chromium_config = builder_config.chromium_config(
@@ -1127,6 +1129,7 @@ ci.thin_tester(
     targets = targets.bundle(
         targets = [
             "real_hardware_common_gtests",
+            "litert_lm_benchmark",
         ],
         mixins = [
             "linux_nvidia_gtx_1660_stable",
@@ -1381,6 +1384,7 @@ ci.thin_tester(
     targets = targets.bundle(
         targets = [
             "real_hardware_common_gtests",
+            "litert_lm_benchmark",
         ],
         mixins = [
             "mac_arm64_apple_m2_retina_gpu_stable",
