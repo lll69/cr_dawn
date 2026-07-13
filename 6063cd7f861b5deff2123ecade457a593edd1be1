@@ -180,6 +180,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c05d025b_4996953e",
+        "filename": "src/dawn/native/d3d11/CommandBufferD3D11.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 793,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-13T16:52:11Z",
+      "side": 1,
+      "message": "The tracker uses the same slot for both `draw`\u0027s `firstVertex` (correctly unsigned) and `drawIndexed`\u0027s `baseVertex` (should be signed).\n\nThe thing is, WGSL\u0027s `vertex_index` is going to be u32 anyway, so unless we some clamped/checked addition in the shader, it\u0027s going to have to be a u32+u32-\u003eu32 addition anyway. Assuming addition in HLSL (like C) is the same in i32 and u32 except i32 has UB on overflow, it seems correct to just cast this to a large u32 and let it add and wrap in the shader. I don\u0027t think there\u0027s anything more correct we could reasonably do with u32+i32.\n\nIn the invalid case where this addition is going to result in a negative number (i.e. wrap to a huge u32) then it\u0027s already an OOB vertex and thus undefined what the vertex attributes are so IDK what `vertex_index` should be.",
+      "parentUuid": "b22255a6_4775a0d1",
+      "revId": "6063cd7f861b5deff2123ecade457a593edd1be1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8cef7371_b4303bac",
         "filename": "src/dawn/native/d3d12/CommandBufferD3D12.cpp",
         "patchSetId": 2
