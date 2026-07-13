@@ -1070,11 +1070,11 @@ TEST_P(ColorStateTest, IndependentColorState) {
     testPipeline = device.CreateRenderPipeline(&testDescriptor);
 
     for (unsigned int c = 0; c < kColors.size(); ++c) {
-        utils::RGBA8 base = kColors[((c + 31) * 29) % kColors.size()];
-        utils::RGBA8 color0 = kColors[((c + 19) * 13) % kColors.size()];
-        utils::RGBA8 color1 = kColors[((c + 11) * 43) % kColors.size()];
-        utils::RGBA8 color2 = kColors[((c + 7) * 3) % kColors.size()];
-        utils::RGBA8 color3 = kColors[((c + 13) * 71) % kColors.size()];
+        utils::RGBA8 base = kColors[((static_cast<size_t>(c) + 31) * 29) % kColors.size()];
+        utils::RGBA8 color0 = kColors[((static_cast<size_t>(c) + 19) * 13) % kColors.size()];
+        utils::RGBA8 color1 = kColors[((static_cast<size_t>(c) + 11) * 43) % kColors.size()];
+        utils::RGBA8 color2 = kColors[((static_cast<size_t>(c) + 7) * 3) % kColors.size()];
+        utils::RGBA8 color3 = kColors[((static_cast<size_t>(c) + 13) * 71) % kColors.size()];
 
         utils::RGBA8 expected0 = color0 + base;
         utils::RGBA8 expected1 = color1 - base;
