@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b886a101_f589144f",
+        "filename": "src/dawn/native/BindGroupTracker.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1002831
+      },
+      "writtenOn": "2026-07-13T17:55:06Z",
+      "side": 1,
+      "message": "nit. `TODO` to use `CopyFrom`? (Btw I should have that CL out soon, sorry for the delay...)",
+      "range": {
+        "startLine": 73,
+        "startChar": 8,
+        "endLine": 73,
+        "endChar": 82
+      },
+      "revId": "4c03e147000c52738722d3b3380772f322f3171b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e81b8c8_d23c44ab",
+        "filename": "src/dawn/native/CommandAllocator.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1002831
+      },
+      "writtenOn": "2026-07-13T17:55:06Z",
+      "side": 1,
+      "message": "nit. So did this and `AllocatData` below just not actually work for `Index` types in https://dawn-review.git.corp.google.com/c/dawn/+/323079? Maybe we should pull this change up to that one then, though honestly not that important if you will just be submitting all of this stack... (Feel free to Ack and close.)",
+      "range": {
+        "startLine": 125,
+        "startChar": 8,
+        "endLine": 125,
+        "endChar": 85
+      },
+      "revId": "4c03e147000c52738722d3b3380772f322f3171b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
