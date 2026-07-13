@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77becb21_e3dd5748",
+        "filename": "src/dawn/native/CommandAllocator.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1002831
+      },
+      "writtenOn": "2026-07-13T17:22:06Z",
+      "side": 1,
+      "message": "nit. It seemed a bit weird when I was reading this that this helper doesn\u0027t `ASSERT` that we have a `NextCommandId` but the `NextData` helper does. Should we have that assertion here also, but loosened such that it just checks that the id exists? It\u0027s not urgent so feel free to leave as is also, otherwise, I think the best way to do it is to have a third helper that both of these call and then have the respective assertions in the separate implementations.",
+      "range": {
+        "startLine": 153,
+        "startChar": 38,
+        "endLine": 153,
+        "endChar": 49
+      },
+      "revId": "739390772411ebce612ef6e306919bf5e13c293b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2cde19f7_de3d5daf",
+        "filename": "src/dawn/native/CommandAllocator.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1002831
+      },
+      "writtenOn": "2026-07-13T17:22:06Z",
+      "side": 1,
+      "message": "nit. Doesn\u0027t this have a new signature with the `std::optional` now?",
+      "range": {
+        "startLine": 162,
+        "startChar": 8,
+        "endLine": 162,
+        "endChar": 40
+      },
+      "revId": "739390772411ebce612ef6e306919bf5e13c293b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
