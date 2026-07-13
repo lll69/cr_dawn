@@ -24,6 +24,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb9464b7_ed222426",
+        "filename": "src/tint/lang/spirv/reader/lower/atomics.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 629,
+      "author": {
+        "id": 4937707
+      },
+      "writtenOn": "2026-07-13T18:58:50Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "6176b1c3_7e1e2664",
+      "range": {
+        "startLine": 629,
+        "startChar": 16,
+        "endLine": 629,
+        "endChar": 100
+      },
+      "revId": "b60297b18e0555607c5c706b1647cda189ef5d65",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f3d9ef77_0659a7ab",
@@ -37,6 +61,30 @@
       "writtenOn": "2026-07-13T18:57:31Z",
       "side": 1,
       "message": "```suggestion\n                [\u0026](const core::type::Vector* vec) { cur_ty \u003d vec-\u003eType(); },  //\n                TINT_ICE_ON_NO_MATCH);\n```",
+      "range": {
+        "startLine": 652,
+        "startChar": 16,
+        "endLine": 652,
+        "endChar": 100
+      },
+      "revId": "b60297b18e0555607c5c706b1647cda189ef5d65",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a86b191f_45479394",
+        "filename": "src/tint/lang/spirv/reader/lower/atomics.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 652,
+      "author": {
+        "id": 4937707
+      },
+      "writtenOn": "2026-07-13T18:58:50Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "f3d9ef77_0659a7ab",
       "range": {
         "startLine": 652,
         "startChar": 16,
