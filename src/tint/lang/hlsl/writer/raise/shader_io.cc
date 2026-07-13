@@ -616,9 +616,15 @@ struct StateImpl : core::ir::transform::ShaderIOBackendState {
                 auto* immediate_data = config.immediate_data_layout.var;
                 auto num_workgroup_idx = u32(config.immediate_data_layout.IndexOf(
                     config.num_workgroups_start_offset.value()));
-                auto* load = builder.Load(
-                    builder.Access<ptr<immediate, vec3<u32>>>(immediate_data, num_workgroup_idx));
-                return load->Result();
+                // num_workgroups is stored as an array<u32, 3> (4-byte aligned); load each element
+                // and reconstruct the vec3<u32> value the builtin expects.
+                auto* arr = builder.Access<ptr<immediate, array<u32, 3>>>(immediate_data,
+                                                                          num_workgroup_idx);
+                auto* e0 = builder.Load(builder.Access<ptr<immediate, u32>>(arr, 0_u));
+                auto* e1 = builder.Load(builder.Access<ptr<immediate, u32>>(arr, 1_u));
+                auto* e2 = builder.Load(builder.Access<ptr<immediate, u32>>(arr, 2_u));
+                return builder.Construct(ty.vec3u(), e0->Result(), e1->Result(), e2->Result())
+                    ->Result();
             }
             return GetInputForNumWorkgroups(builder);
         }
