@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "84e218b8_008bbc79",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2026-07-13T13:42:18Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "837b2793_03fa6c4d",
+      "revId": "f5e0f78c41103af50013c2566fde26eed4a2ceb8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "74cb1868_065f67d8",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -48,6 +66,24 @@
       "writtenOn": "2026-07-13T13:31:00Z",
       "side": 1,
       "message": "Instead we should pass `Str` as a function in addition to the dictionnay globals() here.",
+      "revId": "f5e0f78c41103af50013c2566fde26eed4a2ceb8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48ae9ac8_4aa1529c",
+        "filename": "tools/fetch_dawn_dependencies.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2026-07-13T13:42:18Z",
+      "side": 1,
+      "message": "I can create a `Str` class similar to `Var` and that seems to work.",
+      "parentUuid": "34364a5a_9e2bec82",
       "revId": "f5e0f78c41103af50013c2566fde26eed4a2ceb8",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
