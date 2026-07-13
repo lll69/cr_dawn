@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31ee2500_ff4e845d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 4303746
+      },
+      "writtenOn": "2026-07-13T13:40:22Z",
+      "side": 1,
+      "message": "Sorry when does the clang plugin generate this? Obviously base::span has this method but I don\u0027t see it in our plugin? Did I miss something?\n\nAnd we could always just use `\u0026span[idx]`. So this really comes down to the preferred style (function or direct address taking).",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 53
+      },
+      "revId": "3be5951a2154d52e6971572b2a80d95bb4641e2c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b5745bc_22999727",
+        "filename": "src/utils/span_tests.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 906,
+      "author": {
+        "id": 4303746
+      },
+      "writtenOn": "2026-07-13T13:40:22Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be able to just be a span from data?\n\n```c++\nint data[] \u003d {100, 200, 300};\nSpan\u003cint\u003e sp{data};\n```",
+      "revId": "3be5951a2154d52e6971572b2a80d95bb4641e2c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e534df3_de5d7509",
+        "filename": "src/utils/span_tests.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 908,
+      "author": {
+        "id": 4303746
+      },
+      "writtenOn": "2026-07-13T13:40:22Z",
+      "side": 1,
+      "message": "Should also check the last address?",
+      "range": {
+        "startLine": 908,
+        "startChar": 1,
+        "endLine": 908,
+        "endChar": 38
+      },
+      "revId": "3be5951a2154d52e6971572b2a80d95bb4641e2c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
