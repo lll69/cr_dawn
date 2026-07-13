@@ -32,7 +32,9 @@
 #include "src/tint/lang/core/ir/builder.h"
 #include "src/tint/lang/core/ir/module.h"
 #include "src/tint/lang/core/ir/validator.h"
+#include "src/tint/lang/core/type/array.h"
 #include "src/tint/lang/core/type/struct.h"
+#include "src/tint/lang/core/type/vector.h"
 #include "src/tint/utils/ice/ice.h"
 
 using namespace tint::core::number_suffixes;  // NOLINT
@@ -42,6 +44,29 @@ namespace tint::core::ir::transform {
 namespace {
 
 constexpr uint32_t kMaxImmediateBlockSize = 0x1000;
+
+// Returns the relaxed (std430-style) alignment used to validate the offset of an internal immediate
+// member. The compacted offset of an internal immediate follows the variable-sized user immediate
+// block, so it is only guaranteed 4-byte aligned; the std140 rule that rounds vectors and array
+// elements up to 16 bytes would reject valid layouts. This relaxation applies ONLY to the offset
+// validation below; the member is still stored with its true type Align(), so the generated block's
+// physical layout is unchanged.
+//
+// IMPORTANT: relaxing the offset check does NOT make it correct to place a member that requires
+// 16-byte alignment at a 4-byte-aligned offset. For example a vec3<u32> at a non-16 offset compiles
+// but reads the wrong data, because the decomposed cbuffer load for a vec3 assumes 16-byte
+// alignment. Such members must instead be laid out in a form whose read path only needs 4-byte
+// alignment (e.g. array<u32> / scalar u32) to actually benefit from a relaxed offset. This is why
+// num_workgroups is stored as an array<u32, 3> rather than a vec3<u32>.
+uint32_t RelaxedImmediateAlign(const core::type::Type* type) {
+    if (auto* vec = type->As<core::type::Vector>()) {
+        return vec->Type()->Align();
+    }
+    if (auto* arr = type->As<core::type::Array>()) {
+        return RelaxedImmediateAlign(arr->ElemType());
+    }
+    return type->Align();
+}
 
 /// PIMPL state for the transform.
 struct State {
@@ -108,10 +133,11 @@ struct State {
                                    members.Back()->Name().Name() + "'");
                 }
             }
-            if (offset & (internal.second.type->Align() - 1)) {
+            if (offset & (RelaxedImmediateAlign(internal.second.type) - 1)) {
                 return Failure("immediate offset for '" + internal.second.name.Name() +
                                "' must be aligned to " +
-                               std::to_string(internal.second.type->Align()) + " bytes");
+                               std::to_string(RelaxedImmediateAlign(internal.second.type)) +
+                               " bytes");
             }
             if (static_cast<uint64_t>(offset) + internal.second.type->Size() >
                 kMaxImmediateBlockSize) {
