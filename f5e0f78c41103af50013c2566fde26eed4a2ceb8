@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "837b2793_03fa6c4d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-13T13:30:03Z",
+      "side": 1,
+      "message": "```suggestion\nThe gclient DEPS file has been updated to have a `Str` entry in it. This\n```",
+      "revId": "f5e0f78c41103af50013c2566fde26eed4a2ceb8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "74cb1868_065f67d8",
