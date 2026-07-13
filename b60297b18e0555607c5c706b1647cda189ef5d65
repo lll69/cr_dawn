@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6176b1c3_7e1e2664",
+        "filename": "src/tint/lang/spirv/reader/lower/atomics.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 629,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2026-07-13T18:57:31Z",
+      "side": 1,
+      "message": "```suggestion\n                [\u0026](const core::type::Vector* vec) { cur_ty \u003d vec-\u003eType(); },  //\n                TINT_ICE_ON_NO_MATCH);\n```",
+      "range": {
+        "startLine": 629,
+        "startChar": 16,
+        "endLine": 629,
+        "endChar": 100
+      },
+      "revId": "b60297b18e0555607c5c706b1647cda189ef5d65",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3d9ef77_0659a7ab",
+        "filename": "src/tint/lang/spirv/reader/lower/atomics.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 652,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2026-07-13T18:57:31Z",
+      "side": 1,
+      "message": "```suggestion\n                [\u0026](const core::type::Vector* vec) { cur_ty \u003d vec-\u003eType(); },  //\n                TINT_ICE_ON_NO_MATCH);\n```",
+      "range": {
+        "startLine": 652,
+        "startChar": 16,
+        "endLine": 652,
+        "endChar": 100
+      },
+      "revId": "b60297b18e0555607c5c706b1647cda189ef5d65",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
