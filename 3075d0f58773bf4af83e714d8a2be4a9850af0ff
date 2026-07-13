@@ -1,6 +1,46 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "29d953f4_e6634cab",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-13T09:02:37Z",
+      "side": 1,
+      "message": "Do you have an example that shows how this is used for the automatic spanifier? This change is necessary for other reasons, but I\u0027m less clear about the other additions.",
+      "revId": "3075d0f58773bf4af83e714d8a2be4a9850af0ff",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e965a795_0b96be77",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-13T09:02:37Z",
+      "side": 1,
+      "message": "```suggestion\n\nBug: 532554331\nChange-Id: I611e79c29880103dd0d1597a9791945c35d6fb61\n```",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 0
+      },
+      "revId": "3075d0f58773bf4af83e714d8a2be4a9850af0ff",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "a0a4210c_e012a58a",
@@ -14,6 +54,23 @@
       "writtenOn": "2026-07-11T00:14:13Z",
       "side": 1,
       "message": "Non-owner LGTM.",
+      "revId": "3075d0f58773bf4af83e714d8a2be4a9850af0ff",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f506a55_0b5511db",
+        "filename": "src/utils/span_tests.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 924,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-13T09:02:37Z",
+      "side": 1,
+      "message": "We shouldn\u0027t allow this because we want conversion between non-typed and typed ranges to be very explicit, to avoid confusion between index types. Can we have a test in span_nocompile.nc for this case?",
       "revId": "3075d0f58773bf4af83e714d8a2be4a9850af0ff",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
