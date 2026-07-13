@@ -3,6 +3,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "66ff9bdd_1dae6a37",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-13T22:03:01Z",
+      "side": 1,
+      "message": "Small chance this could cause failures on dawn-\u003echromium roll, if there are any external deps that trigger warnings in a chromium build. And open us up to that happening in the future. Should be fine though because this was how it worked until very recently.\n\nMoving these toward `warning_suppression_mappings.txt` will also reduce the chance of issues.",
+      "revId": "e3f8111d8c41c28d78234394cda8abad2b957514",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "f0167b38_b71eb42c",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
