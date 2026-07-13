@@ -33,6 +33,23 @@
       "message": "PTAL.",
       "revId": "f5e0f78c41103af50013c2566fde26eed4a2ceb8",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34364a5a_9e2bec82",
+        "filename": "tools/fetch_dawn_dependencies.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-13T13:31:00Z",
+      "side": 1,
+      "message": "Instead we should pass `Str` as a function in addition to the dictionnay globals() here.",
+      "revId": "f5e0f78c41103af50013c2566fde26eed4a2ceb8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
