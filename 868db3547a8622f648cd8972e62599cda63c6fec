@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc1f5ed5_5c694643",
+        "filename": "src/dawn/native/Commands.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 450,
+      "author": {
+        "id": 1002831
+      },
+      "writtenOn": "2026-07-13T17:46:56Z",
+      "side": 1,
+      "message": "nit. Is this still `UNSAFE_TODO` now that its a `Span`? I\u0027m not sure if it\u0027s even `UNSAFE`, but if it is, we can probably use a `// SAFETY` here?",
+      "range": {
+        "startLine": 450,
+        "startChar": 4,
+        "endLine": 450,
+        "endChar": 48
+      },
+      "revId": "868db3547a8622f648cd8972e62599cda63c6fec",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce9c8f7c_7a58f44e",
+        "filename": "src/dawn/native/Commands.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 481,
+      "author": {
+        "id": 1002831
+      },
+      "writtenOn": "2026-07-13T17:46:56Z",
+      "side": 1,
+      "message": "nit. From what I can tell, now that we are returning a `std::string_view` do we still need this `length` return arg?",
+      "range": {
+        "startLine": 481,
+        "startChar": 84,
+        "endLine": 481,
+        "endChar": 98
+      },
+      "revId": "868db3547a8622f648cd8972e62599cda63c6fec",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
