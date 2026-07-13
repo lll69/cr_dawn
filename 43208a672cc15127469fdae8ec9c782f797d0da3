@@ -16,6 +16,24 @@
       "message": "Do you information about when the tool adds these? Right now we don\u0027t do deep comparison of pointers in Dawn, so I\u0027m a bit surprised that this would be needed and a functional noop.",
       "revId": "43208a672cc15127469fdae8ec9c782f797d0da3",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20b742a7_f91b3845",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 4303746
+      },
+      "writtenOn": "2026-07-13T13:53:28Z",
+      "side": 1,
+      "message": "+1, I asked this on the other one CL as well. I don\u0027t think the clang plugin generates any equality operators? \n\nBut at least in this case I could imagine there are equality operators already for pointers, but I think the plugin generates `.data()` for these? I don\u0027t think we generate any that use `span \u003d\u003d anotherSpan` or `span \u003c\u003d\u003e anotherSpan`.\n\nDo you have some examples of\n1) When the plugin generates this?\n2) Where in Dawn you saw the failing patch that needs this?\n\nIf you have a lot of these, it would be helpful to have a write up somewhere.\n\ncrbug.com/532554331 says we should update our plugin to work with dawn\u0027s span, but I don\u0027t see any doc or comment explaining what you found as differences. It would be useful to list all the ones with examples for the two questions above I listed.",
+      "parentUuid": "027c0e73_48a91f89",
+      "revId": "43208a672cc15127469fdae8ec9c782f797d0da3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
