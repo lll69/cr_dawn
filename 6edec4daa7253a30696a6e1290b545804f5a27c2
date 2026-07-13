@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca585566_4044e736",
+        "filename": "src/dawn/native/CommandAllocator.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1002831
+      },
+      "writtenOn": "2026-07-13T17:39:55Z",
+      "side": 1,
+      "message": "nit. Maybe it makes sense to keep this as a `std::array\u003cuint32_t, 1\u003e` and use `SpanAsBytes` appropriately when setting `mCurrentBlock`?",
+      "range": {
+        "startLine": 284,
+        "startChar": 43,
+        "endLine": 284,
+        "endChar": 85
+      },
+      "revId": "6edec4daa7253a30696a6e1290b545804f5a27c2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
