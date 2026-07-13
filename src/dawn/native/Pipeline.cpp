@@ -78,12 +78,12 @@ uint32_t ComputeNumTextureSamplerCombinations(const dawn::native::EntryPointMeta
     }
 
     // count the number of non-sampled that are not referenced by sampled pairs.
-    auto numNonSampled = std::count_if(nonSampled.begin(), nonSampled.end(),
-                                       [&](const WGSLBindPoint& nonSampledBindingPoint) {
-                                           return !sampledTextures.contains(nonSampledBindingPoint);
-                                       });
+    auto numNonSampled = static_cast<uint32_t>(
+        std::ranges::count_if(nonSampled, [&](const WGSLBindPoint& nonSampledBindingPoint) {
+            return !sampledTextures.contains(nonSampledBindingPoint);
+        }));
     return numSamplerTexturePairs + numNonSampled + numSamplerExternalTexturePairs * 3 +
-           uint32_t(sampledExternalTextures.size());
+           static_cast<uint32_t>(sampledExternalTextures.size());
 }
 
 }  // namespace
