@@ -24,6 +24,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a3f5285_7178b98c",
+        "filename": "src/dawn/native/Commands.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 450,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-13T18:02:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc1f5ed5_5c694643",
+      "range": {
+        "startLine": 450,
+        "startChar": 4,
+        "endLine": 450,
+        "endChar": 48
+      },
+      "revId": "868db3547a8622f648cd8972e62599cda63c6fec",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ce9c8f7c_7a58f44e",
@@ -37,6 +61,30 @@
       "writtenOn": "2026-07-13T17:46:56Z",
       "side": 1,
       "message": "nit. From what I can tell, now that we are returning a `std::string_view` do we still need this `length` return arg?",
+      "range": {
+        "startLine": 481,
+        "startChar": 84,
+        "endLine": 481,
+        "endChar": 98
+      },
+      "revId": "868db3547a8622f648cd8972e62599cda63c6fec",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72a717d6_e3515759",
+        "filename": "src/dawn/native/Commands.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 481,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-13T18:02:41Z",
+      "side": 1,
+      "message": "Got catch. I\u0027ll update it tomorrow because setting the command\u0027s length to the view\u0027s size will be one more than what the current code does, so I\u0027ll need to remove the +1 in all the backends. (which is a good thing in itself as it is error prone)",
+      "parentUuid": "ce9c8f7c_7a58f44e",
       "range": {
         "startLine": 481,
         "startChar": 84,
