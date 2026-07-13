@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b464de13_6cfe5757",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001591
+      },
+      "writtenOn": "2026-07-13T21:58:40Z",
+      "side": 1,
+      "message": "PTAL! Really simple toggle blocklisting.",
+      "revId": "461e21ea76c23348aed7b2fbad50b77b8132eeeb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
