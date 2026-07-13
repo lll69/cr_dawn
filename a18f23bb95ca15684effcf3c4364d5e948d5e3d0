@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7bff1369_00211776",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2026-07-13T18:07:57Z",
+      "side": 1,
+      "message": "```suggestion\n```glsl\nstruct T { int i; };\nstruct S { T t; };\n\nlayout(location \u003d 0) in T in_var;\n```\n```",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 37
+      },
+      "revId": "a18f23bb95ca15684effcf3c4364d5e948d5e3d0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
