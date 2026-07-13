@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9693bd6d_81e2e93f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000277
+      },
+      "writtenOn": "2026-07-13T17:47:50Z",
+      "side": 1,
+      "message": "TSAN claims there are potential deadlocks\nhttps://ci.chromium.org/ui/p/dawn/builders/ci/dawn-linux-x64-sws-tsan/1518/overview",
+      "revId": "11ab3f92ed451db8c1e1366abcddd9c202e0738d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
