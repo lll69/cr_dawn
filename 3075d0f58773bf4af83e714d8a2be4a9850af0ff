@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e94554d5_bc2335c9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 4889860
+      },
+      "writtenOn": "2026-07-13T17:53:40Z",
+      "side": 1,
+      "message": "the C-style array constructor it is used by this test https://source.chromium.org/chromium/chromium/src/+/main:tools/clang/spanify/tests/chrome/basics-expected.cc;drc\u003df1ab6f14f0190cb01e263f07b8d6391240732dbe;l\u003d164",
+      "parentUuid": "29d953f4_e6634cab",
+      "revId": "3075d0f58773bf4af83e714d8a2be4a9850af0ff",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e965a795_0b96be77",
         "filename": "/COMMIT_MSG",
         "patchSetId": 4
@@ -31,6 +49,30 @@
       "writtenOn": "2026-07-13T09:02:37Z",
       "side": 1,
       "message": "```suggestion\n\nBug: 532554331\nChange-Id: I611e79c29880103dd0d1597a9791945c35d6fb61\n```",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 0
+      },
+      "revId": "3075d0f58773bf4af83e714d8a2be4a9850af0ff",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fdef750_84360e5e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 4889860
+      },
+      "writtenOn": "2026-07-13T17:53:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e965a795_0b96be77",
       "range": {
         "startLine": 13,
         "startChar": 0,
@@ -71,6 +113,24 @@
       "writtenOn": "2026-07-13T09:02:37Z",
       "side": 1,
       "message": "We shouldn\u0027t allow this because we want conversion between non-typed and typed ranges to be very explicit, to avoid confusion between index types. Can we have a test in span_nocompile.nc for this case?",
+      "revId": "3075d0f58773bf4af83e714d8a2be4a9850af0ff",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfa538a2_2bf9c7ef",
+        "filename": "src/utils/span_tests.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 924,
+      "author": {
+        "id": 4889860
+      },
+      "writtenOn": "2026-07-13T17:53:40Z",
+      "side": 1,
+      "message": "let me add this",
+      "parentUuid": "9f506a55_0b5511db",
       "revId": "3075d0f58773bf4af83e714d8a2be4a9850af0ff",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
