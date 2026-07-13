@@ -118,6 +118,30 @@
       },
       "revId": "c753b53e7317a9ea8add9451c0879fd615f312ed",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e30b86f_12861521",
+        "filename": "src/utils/heap_array_nocompile.nc",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-13T20:37:56Z",
+      "side": 1,
+      "message": "We could always take away the guarantee that you can free it with `delete[]`, and instead require it to be transferred back into a HeapArray to be freed.\n\nIDK the easiest fix for now though. Leave as is? (Probably fine.) Switch back to `is_trivially_default_constructible` but don\u0027t use `Uninit` in `HeapArrayFrom`?",
+      "parentUuid": "65149ea7_2c428d55",
+      "range": {
+        "startLine": 73,
+        "startChar": 4,
+        "endLine": 73,
+        "endChar": 55
+      },
+      "revId": "c753b53e7317a9ea8add9451c0879fd615f312ed",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
