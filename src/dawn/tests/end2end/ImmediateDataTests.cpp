@@ -26,9 +26,11 @@
 // OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 #include <array>
+#include <cstring>
 #include <limits>
 #include <vector>
 
+#include "src/dawn/common/Math.h"
 #include "src/dawn/tests/DawnTest.h"
 #include "src/dawn/utils/ComboRenderPipelineDescriptor.h"
 #include "src/dawn/utils/WGPUHelpers.h"
@@ -86,6 +88,32 @@ class ImmediateDataTests : public DawnTest {
         mStorageBuffer = device.CreateBuffer(&bufferDesc);
     }
 
+    std::vector<wgpu::FeatureName> GetRequiredFeatures() override {
+        // Only the F16Immediate test uses f16; the other tests are unaffected by the feature being
+        // enabled. Request it only when the adapter supports it (and, on D3D12, when DXC is used),
+        // so that device creation keeps succeeding on adapters without f16.
+        mIsShaderF16SupportedOnAdapter = SupportsFeatures({wgpu::FeatureName::ShaderF16});
+        if (!mIsShaderF16SupportedOnAdapter) {
+            return {};
+        }
+
+        if (!IsD3D12()) {
+            mUseDxcEnabledOrNonD3D12 = true;
+        } else {
+            for (auto* enabledToggle : GetParam().forceEnabledWorkarounds) {
+                if (DAWN_UNSAFE_TODO(strncmp(enabledToggle, "use_dxc", 7)) == 0) {
+                    mUseDxcEnabledOrNonD3D12 = true;
+                    break;
+                }
+            }
+        }
+
+        if (mUseDxcEnabledOrNonD3D12) {
+            return {wgpu::FeatureName::ShaderF16};
+        }
+        return {};
+    }
+
     wgpu::BindGroupLayout CreateBindGroupLayout() {
         wgpu::BindGroupLayoutEntry entries[1];
         entries[0].binding = 0;
@@ -133,6 +161,8 @@ class ImmediateDataTests : public DawnTest {
 
     wgpu::ShaderModule mShaderModule;
     wgpu::Buffer mStorageBuffer;
+    bool mIsShaderF16SupportedOnAdapter = false;
+    bool mUseDxcEnabledOrNonD3D12 = false;
 };
 
 // ImmediateData has been uploaded successfully.
@@ -322,6 +352,61 @@ TEST_P(ImmediateDataTests, BasicComputePipeline) {
     queue.Submit(1, &commands);
 
     EXPECT_BUFFER_U32_RANGE_EQ(immediateData.data(), mStorageBuffer, 0, immediateData.size());
+}
+
+// Authoritative check that Tint's f16 immediate member byte offsets agree with the bytes Dawn
+// uploads via SetImmediates. Four f16 members sit at byte offsets 0/2/4/6; the host packs four f16
+// values into the same 8 bytes and the shader widens them back to f32 for read-back.
+TEST_P(ImmediateDataTests, F16Immediate) {
+    DAWN_TEST_UNSUPPORTED_IF(!mIsShaderF16SupportedOnAdapter);
+    DAWN_TEST_UNSUPPORTED_IF(!device.HasFeature(wgpu::FeatureName::ShaderF16));
+
+    wgpu::ShaderModule module = utils::CreateShaderModule(device, R"(
+        enable f16;
+        struct Immediate {
+            a: f16,
+            b: f16,
+            c: f16,
+            d: f16,
+        };
+        var<immediate> imm: Immediate;
+        @group(0) @binding(0) var<storage, read_write> output : vec4f;
+
+        @compute @workgroup_size(1, 1, 1)
+        fn csMain() {
+            output = vec4f(f32(imm.a), f32(imm.b), f32(imm.c), f32(imm.d));
+        })");
+
+    wgpu::ComputePipelineDescriptor csDesc;
+    csDesc.compute.module = module;
+    wgpu::ComputePipeline pipeline = device.CreateComputePipeline(&csDesc);
+
+    wgpu::BindGroup bindGroup =
+        utils::MakeBindGroup(device, pipeline.GetBindGroupLayout(0), {{0, mStorageBuffer}});
+
+    // These values are exactly representable in f16 but carry dense mantissa bits and mixed signs,
+    // so they catch bit-level packing errors as well as offset/stride/ordering errors. Packed
+    // contiguously, the four uint16_t values occupy byte offsets 0/2/4/6 -- matching the WGSL
+    // struct member offsets.
+    std::array<float, 4> values = {1.5f, -2.25f, 3.75f, -4.625f};
+    std::array<uint16_t, 4> packed = {
+        Float32ToFloat16(values[0]),
+        Float32ToFloat16(values[1]),
+        Float32ToFloat16(values[2]),
+        Float32ToFloat16(values[3]),
+    };
+
+    wgpu::CommandEncoder commandEncoder = device.CreateCommandEncoder();
+    wgpu::ComputePassEncoder computePassEncoder = commandEncoder.BeginComputePass();
+    computePassEncoder.SetPipeline(pipeline);
+    computePassEncoder.SetImmediates(0, packed.data(), packed.size() * sizeof(uint16_t));
+    computePassEncoder.SetBindGroup(0, bindGroup);
+    computePassEncoder.DispatchWorkgroups(1);
+    computePassEncoder.End();
+    wgpu::CommandBuffer commands = commandEncoder.Finish();
+    queue.Submit(1, &commands);
+
+    EXPECT_BUFFER_FLOAT_RANGE_EQ(values.data(), mStorageBuffer, 0, values.size());
 }
 
 // SetImmediates with offset on immediate data range.
@@ -995,6 +1080,7 @@ TEST_P(ImmediateDataTests, AutoCalculatedPipelineLayoutImmediateSize) {
 DAWN_INSTANTIATE_TEST(ImmediateDataTests,
                       D3D11Backend(),
                       D3D12Backend(),
+                      D3D12Backend({}, {"use_dxc"}),
                       MetalBackend(),
                       OpenGLESBackend(),
                       VulkanBackend(),
