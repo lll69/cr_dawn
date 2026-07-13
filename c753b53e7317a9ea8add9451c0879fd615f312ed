@@ -70,6 +70,30 @@
       },
       "revId": "c753b53e7317a9ea8add9451c0879fd615f312ed",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c0ed8d6_5e8b8043",
+        "filename": "src/utils/heap_array_nocompile.nc",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-13T18:08:53Z",
+      "side": 1,
+      "message": "Ah that makes sense!\n\nYeah I think Uninit should allocate a std::byte[] that it casts. This way it still works with `delete[]` but we\u0027ll need to check the C++ standard to see if this is valid or if the types need to be the same.",
+      "parentUuid": "a3b0073c_2cb6f6ee",
+      "range": {
+        "startLine": 73,
+        "startChar": 4,
+        "endLine": 73,
+        "endChar": 55
+      },
+      "revId": "c753b53e7317a9ea8add9451c0879fd615f312ed",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
