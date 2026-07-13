@@ -151,6 +151,24 @@
       "parentUuid": "9f506a55_0b5511db",
       "revId": "3075d0f58773bf4af83e714d8a2be4a9850af0ff",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7edc7230_9ea2c1a3",
+        "filename": "src/utils/span_tests.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 924,
+      "author": {
+        "id": 4889860
+      },
+      "writtenOn": "2026-07-13T20:24:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cfa538a2_2bf9c7ef",
+      "revId": "3075d0f58773bf4af83e714d8a2be4a9850af0ff",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
