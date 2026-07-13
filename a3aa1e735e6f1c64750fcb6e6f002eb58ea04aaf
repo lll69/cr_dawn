@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "2af93d78_2983ece3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000277
+      },
+      "writtenOn": "2026-07-13T17:51:47Z",
+      "side": 1,
+      "message": "While they are compile-only, I\u0027d expect there is enough capacity for both.\nBut this might change when they start running tests and the build holds the GCE for a longer time.",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 22
+      },
+      "revId": "a3aa1e735e6f1c64750fcb6e6f002eb58ea04aaf",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "13067da8_a400ed60",
