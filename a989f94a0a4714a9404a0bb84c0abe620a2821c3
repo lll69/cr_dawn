@@ -16,6 +16,23 @@
       "message": "PTAL, thanks!",
       "revId": "a989f94a0a4714a9404a0bb84c0abe620a2821c3",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31a99765_dcabab4d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-13T13:59:05Z",
+      "side": 1,
+      "message": "LGTM, it looks like just a rebase?",
+      "revId": "a989f94a0a4714a9404a0bb84c0abe620a2821c3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
