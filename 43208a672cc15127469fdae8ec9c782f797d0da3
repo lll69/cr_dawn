@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "027c0e73_48a91f89",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-13T13:47:19Z",
+      "side": 1,
+      "message": "Do you information about when the tool adds these? Right now we don\u0027t do deep comparison of pointers in Dawn, so I\u0027m a bit surprised that this would be needed and a functional noop.",
+      "revId": "43208a672cc15127469fdae8ec9c782f797d0da3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
