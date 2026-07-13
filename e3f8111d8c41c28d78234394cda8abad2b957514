@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0167b38_b71eb42c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2026-07-13T18:51:47Z",
+      "side": 1,
+      "message": "Local verified with the following steps in a chromium checkout build:\n```\nautoninja -C out/Release obj/third_party/dawn/src/dawn/native/sources/Instance.o\nsiso query deps -C out/Release obj/third_party/dawn/src/dawn/native/sources/Instance.o | grep \"absl\"\n\n# Before this CL: no */absl/* file\n# After this CL: many */absl/* files\n```",
+      "revId": "e3f8111d8c41c28d78234394cda8abad2b957514",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
