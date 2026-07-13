@@ -94,6 +94,30 @@
       },
       "revId": "c753b53e7317a9ea8add9451c0879fd615f312ed",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65149ea7_2c428d55",
+        "filename": "src/utils/heap_array_nocompile.nc",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-13T18:17:16Z",
+      "side": 1,
+      "message": "The robot shed some light: C++ compiler can store the size of the array before the allocation and multiply it with `sizeof(T)` to pass to the \"sized delete\" implementation that takes the size as a parameter.\n\nI guess that we could always allocate as bytes and use placement new as TODO that we might never get to.",
+      "parentUuid": "2c0ed8d6_5e8b8043",
+      "range": {
+        "startLine": 73,
+        "startChar": 4,
+        "endLine": 73,
+        "endChar": 55
+      },
+      "revId": "c753b53e7317a9ea8add9451c0879fd615f312ed",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
