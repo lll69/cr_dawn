@@ -86,6 +86,24 @@
       "parentUuid": "34364a5a_9e2bec82",
       "revId": "f5e0f78c41103af50013c2566fde26eed4a2ceb8",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af610179_e7021ee4",
+        "filename": "tools/fetch_dawn_dependencies.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2026-07-13T13:49:08Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "48ae9ac8_4aa1529c",
+      "revId": "f5e0f78c41103af50013c2566fde26eed4a2ceb8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
