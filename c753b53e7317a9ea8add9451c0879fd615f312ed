@@ -22,6 +22,30 @@
       },
       "revId": "c753b53e7317a9ea8add9451c0879fd615f312ed",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b31c8b37_e6a4c54a",
+        "filename": "src/utils/heap_array_nocompile.nc",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-13T17:44:21Z",
+      "side": 1,
+      "message": "Isn\u0027t it different if members have a default values? The initialization will walk the whole array once to just do the init, and then in this case `HeapArrayFrom` will write each entry again.\n\nThe `DAWN_UNSAFE_BUFFERS` and SAFETY comment should let people realize that they shouldn\u0027t reach for `Uninit` unless they have very specific reasons to do so. Here it\u0027s part of `HeapArrayFrom` that\u0027s used for code like `subgroupMatrixConfigs-\u003econfigs \u003d HeapArrayFrom(supportedConfigs).MoveToSpan();` which is always safe since all entries will be overwritten.",
+      "parentUuid": "01f26820_065b5793",
+      "range": {
+        "startLine": 73,
+        "startChar": 4,
+        "endLine": 73,
+        "endChar": 55
+      },
+      "revId": "c753b53e7317a9ea8add9451c0879fd615f312ed",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
