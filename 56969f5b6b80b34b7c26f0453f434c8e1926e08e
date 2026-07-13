@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e2c8e0b_e6ab1854",
+        "filename": "src/dawn/native/d3d11/CommandBufferD3D11.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 1097,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-13T20:20:12Z",
+      "side": 1,
+      "message": "We should CHECK the string is actually null terminated before doing this. Maybe in a helper function for span -\u003e C string.\n\nWould be nice to spanify, filed https://crbug.com/534403402",
+      "range": {
+        "startLine": 1097,
+        "startChar": 33,
+        "endLine": 1097,
+        "endChar": 43
+      },
+      "revId": "56969f5b6b80b34b7c26f0453f434c8e1926e08e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1fd5e873_72fd38b9",
+        "filename": "src/dawn/native/d3d12/CommandBufferD3D12.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 1366,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-13T20:20:12Z",
+      "side": 1,
+      "message": "same, 6 instances\n\nActually, according to the function signature, this string is a `formatString`, which means we shouldn\u0027t be passing the label directly. If `PIXSetMarkerOnCommandList` is like [`PIXSetMarker`](https://learn.microsoft.com/en-us/gaming/gdk/docs/reference/tools/pix3/functions/pixsetmarker?view\u003dgdk-2604), it must actually be a variadic function. If so, the function signature we\u0027re using isn\u0027t even correct (though, to the extent there is [any documentation](https://devblogs.microsoft.com/pix/winpixeventruntime/#:~:text\u003dPIXEndEventOnCommandList%22%29%3B%0ASetMarkerOnCommandList-,pixSetMarkerOnCommandList,-%3D%20%28SetMarkerOnCommandList%29), it doesn\u0027t mention this). Feel free to file a bug and leave a TODO for this.",
+      "range": {
+        "startLine": 1366,
+        "startChar": 81,
+        "endLine": 1366,
+        "endChar": 93
+      },
+      "revId": "56969f5b6b80b34b7c26f0453f434c8e1926e08e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e91b03d_52930416",
+        "filename": "src/dawn/native/metal/CommandBufferMTL.mm",
+        "patchSetId": 7
+      },
+      "lineNbr": 1528,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-13T20:20:12Z",
+      "side": 1,
+      "message": "same, 5 instances\n\ncould use `initWithBytes` instead of adding a CHECK\n\n(Importance would be reduced if this were conditional on something like in the other backends, but I think it\u0027s easier to just fix)",
+      "range": {
+        "startLine": 1528,
+        "startChar": 70,
+        "endLine": 1528,
+        "endChar": 82
+      },
+      "revId": "56969f5b6b80b34b7c26f0453f434c8e1926e08e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "836dbbca_c0366667",
+        "filename": "src/dawn/native/vulkan/CommandBufferVk.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 1475,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-13T20:20:12Z",
+      "side": 1,
+      "message": "same, 6 instances",
+      "range": {
+        "startLine": 1475,
+        "startChar": 44,
+        "endLine": 1475,
+        "endChar": 56
+      },
+      "revId": "56969f5b6b80b34b7c26f0453f434c8e1926e08e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
