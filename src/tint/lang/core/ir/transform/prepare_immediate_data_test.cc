@@ -328,15 +328,40 @@ TEST_F(IR_PrepareImmediateDataTests, ValidateInternalImmediate_MisalignedScalar)
               R"(immediate offset for 'internal_constant' must be aligned to 4 bytes)");
 }
 
-TEST_F(IR_PrepareImmediateDataTests, ValidateInternalImmediate_MisalignedArray) {
+TEST_F(IR_PrepareImmediateDataTests, ValidateInternalImmediate_RelaxedVectorAlignment) {
+    // The generated immediate block uses relaxed (std430-style) alignment: a vec3<u32> only needs
+    // its element's natural alignment (4 bytes), not the std140 16-byte rule. An offset of 4 is
+    // therefore accepted. This is the num_workgroups case placed after a non-16-byte user block.
+    PrepareImmediateDataConfig config;
+    ASSERT_EQ(config.AddInternalImmediateData(4u, mod.symbols.New("internal_constant"), ty.vec3u()),
+              Success);
+    auto result = Run(config);
+    EXPECT_EQ(result, Success);
+}
+
+TEST_F(IR_PrepareImmediateDataTests, ValidateInternalImmediate_RelaxedArrayAlignment) {
+    // The generated immediate block uses relaxed (std430-style) alignment: an array<vec4<u32>>
+    // only needs its element's natural alignment (4 bytes), not the std140 16-byte rule. An offset
+    // of 8 (4-aligned) is therefore accepted.
     PrepareImmediateDataConfig config;
     ASSERT_EQ(config.AddInternalImmediateData(8u, mod.symbols.New("internal_constant"),
                                               ty.array<vec4u, 4>()),
               Success);
     auto result = Run(config);
+    EXPECT_EQ(result, Success);
+}
+
+TEST_F(IR_PrepareImmediateDataTests, ValidateInternalImmediate_MisalignedArray) {
+    // Even with relaxed alignment, an array<vec4<u32>> must be aligned to its element's natural
+    // alignment (4 bytes); an offset of 2 is rejected.
+    PrepareImmediateDataConfig config;
+    ASSERT_EQ(config.AddInternalImmediateData(2u, mod.symbols.New("internal_constant"),
+                                              ty.array<vec4u, 4>()),
+              Success);
+    auto result = Run(config);
     ASSERT_NE(result, Success);
     EXPECT_EQ(result.Failure().reason,
-              R"(immediate offset for 'internal_constant' must be aligned to 16 bytes)");
+              R"(immediate offset for 'internal_constant' must be aligned to 4 bytes)");
 }
 
 TEST_F(IR_PrepareImmediateDataTests, ValidateInternalImmediate_OffsetExceedsMax) {
