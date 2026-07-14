@@ -1,0 +1,161 @@
+  INFO: You are building `autoninja` which is equivalent to `autoninja all`.
+    The `all` target will be a long, slow build, and may
+    cause your machine to become unresponsive at times.
+    You may want to consider a smaller target, like `autoninja chrome`.
+    To suppress this message, set NINJA_CHECK_ALL_TARGET=0
+ninja: Entering directory `out/Debug'
+[11 running, 1/124 @ ?/s 0.6/s : 1.807s]ACTION //src/dawn:dawn_version_gen__json_tarball(//build/toolchain/win:win_clang_x64)
+[11 running, 2/124 @ 23.0/s 1.1/s : 1.894s]ACTION //src/dawn:dawn_version_gen(//build/toolchain/win:win_clang_x64)
+[24 running, 3/124 @ 1.1/s 0.6/s : 4.622s]CXX obj/src/dawn/proc_shared/dawn_proc.obj
+[24 running, 4/124 @ 1.4/s 0.9/s : 4.690s]CXX obj/src/dawn/proc_shared/dawn_thread_dispatch_proc.obj
+[24 running, 5/124 @ 1.5/s 1.0/s : 5.239s]LINK(DLL) dawn_proc.dll dawn_proc.dll.lib dawn_proc.dll.pdb
+[24 running, 6/124 @ 1.0/s 0.7/s : 8.012s]CXX obj/src/tint/lang/msl/writer/raise/raise/raise.obj
+[24 running, 7/124 @ 1.0/s 0.8/s : 8.941s]CXX obj/src/tint/lang/glsl/writer/raise/raise/raise.obj
+[24 running, 8/124 @ 1.1/s 0.9/s : 8.974s]CXX obj/src/tint/lang/core/ir/transform/transform/prepare_immediate_data.obj
+[24 running, 9/124 @ 1.2/s 1.0/s : 9.009s]CXX obj/src/tint/lang/hlsl/writer/raise/raise/array_offset_from_immediate.obj
+[24 running, 10/124 @ 1.4/s 1.1/s : 9.039s]CXX obj/src/dawn/wire/static/WireClient.obj
+[24 running, 11/124 @ 1.4/s 1.1/s : 9.584s]CXX obj/src/tint/lang/hlsl/writer/raise/raise/raise.obj
+[24 running, 12/124 @ 1.5/s 1.2/s : 9.942s]CXX obj/src/tint/lang/core/ir/transform/transform/array_length_from.obj
+[24 running, 13/124 @ 1.5/s 1.3/s : 10.201s]CXX obj/src/tint/lang/hlsl/writer/raise/unittests/array_offset_from_immediate_test.obj
+[24 running, 14/124 @ 1.6/s 1.4/s : 10.364s]CXX obj/src/tint/lang/core/ir/transform/unittests/prepare_immediate_data_test.obj
+[24 running, 15/124 @ 1.7/s 1.4/s : 10.486s]CXX obj/src/tint/lang/core/ir/transform/unittests/array_length_from_uniform_test.obj
+[24 running, 16/124 @ 1.8/s 1.5/s : 10.929s]CXX obj/src/tint/lang/core/ir/transform/unittests/array_length_from_immediate_test.obj
+[24 running, 17/124 @ 1.8/s 1.5/s : 11.294s]CXX obj/src/dawn/native/sources/ImmediatesLayout.obj
+[24 running, 18/124 @ 1.3/s 1.1/s : 15.759s]CXX obj/src/dawn/native/sources/CreatePipelineAsyncEvent.obj
+[24 running, 19/124 @ 1.3/s 1.1/s : 16.740s]CXX obj/src/dawn/native/sources/BlitDepthToDepth.obj
+[24 running, 20/124 @ 1.3/s 1.2/s : 16.781s]CXX obj/src/dawn/native/sources/BlobCache.obj
+[24 running, 21/124 @ 1.4/s 1.2/s : 16.820s]CXX obj/src/dawn/native/sources/Commands.obj
+[24 running, 22/124 @ 1.5/s 1.3/s : 16.860s]CXX obj/src/dawn/native/sources/ApplyClearColorValueWithDrawHelper.obj
+[24 running, 23/124 @ 1.5/s 1.4/s : 16.938s]CXX obj/src/dawn/native/sources/CommandBufferStateTracker.obj
+[24 running, 24/124 @ 1.6/s 1.4/s : 16.973s]CXX obj/src/dawn/native/sources/CommandValidation.obj
+[24 running, 25/124 @ 1.6/s 1.5/s : 17.016s]CXX obj/src/dawn/native/sources/BlitBufferToTexture.obj
+[24 running, 26/124 @ 1.9/s 1.5/s : 17.185s]CXX obj/src/dawn/native/sources/BlitBufferToDepthStencil.obj
+[24 running, 27/124 @ 1.9/s 1.6/s : 17.219s]CXX obj/src/dawn/native/sources/CopyTextureForBrowserHelper.obj
+[24 running, 28/124 @ 1.8/s 1.5/s : 18.266s]CXX obj/src/dawn/native/sources/BlitColorToColorWithDraw.obj
+[24 running, 29/124 @ 2.1/s 1.5/s : 19.403s]CXX obj/src/dawn/native/sources/CommandEncoder.obj
+[24 running, 30/124 @ 1.8/s 1.4/s : 21.936s]CXX obj/src/dawn/native/sources/ProcTable.obj
+[24 running, 31/124 @ 1.7/s 1.4/s : 22.911s]CXX obj/src/dawn/native/sources/InternalPipelineStore.obj
+[24 running, 32/124 @ 1.7/s 1.4/s : 23.229s]CXX obj/src/dawn/native/sources/IndirectDrawValidationEncoder.obj
+[24 running, 33/124 @ 1.6/s 1.4/s : 23.895s]CXX obj/src/dawn/native/sources/Pipeline.obj
+[24 running, 34/124 @ 1.7/s 1.4/s : 24.112s]CXX obj/src/dawn/native/sources/RenderBundleEncoder.obj
+[24 running, 35/124 @ 1.6/s 1.4/s : 24.563s]CXX obj/src/dawn/native/sources/TintUtils.obj
+[24 running, 36/124 @ 1.6/s 1.4/s : 24.951s]CXX obj/src/dawn/native/sources/RenderPassEncoder.obj
+[24 running, 37/124 @ 1.4/s 1.3/s : 27.603s]CXX obj/src/dawn/native/sources/PipelineStateTrackerD3D11.obj
+[24 running, 38/124 @ 1.4/s 1.4/s : 28.098s]CXX obj/src/dawn/native/sources/Queue.obj
+[24 running, 39/124 @ 1.3/s 1.3/s : 29.023s]CXX obj/src/dawn/native/sources/RenderPipeline.obj
+[24 running, 40/124 @ 1.4/s 1.4/s : 29.065s]CXX obj/src/dawn/native/sources/RenderEncoderBase.obj
+[24 running, 41/124 @ 1.2/s 1.2/s : 35.058s]CXX obj/src/dawn/native/sources/CommandRecordingContextD3D11.obj
+[24 running, 42/124 @ 1.2/s 1.2/s : 35.942s]CXX obj/src/dawn/native/sources/PipelineLayoutD3D11.obj
+[24 running, 43/124 @ 1.2/s 1.2/s : 35.983s]CXX obj/src/dawn/native/sources/Device.obj
+[24 running, 44/124 @ 1.2/s 1.2/s : 36.022s]CXX obj/src/dawn/native/sources/ShaderModule.obj
+[24 running, 45/124 @ 1.2/s 1.2/s : 36.063s]CXX obj/src/dawn/native/sources/BindGroupLayoutD3D11.obj
+[24 running, 46/124 @ 1.3/s 1.3/s : 36.095s]CXX obj/src/dawn/native/sources/webgpu_absl_format.obj
+[24 running, 47/124 @ 1.2/s 1.3/s : 36.755s]CXX obj/src/dawn/native/sources/BindGroupD3D11.obj
+[24 running, 48/124 @ 1.2/s 1.3/s : 36.804s]CXX obj/src/dawn/native/sources/BufferD3D11.obj
+[24 running, 49/124 @ 1.2/s 1.3/s : 36.839s]CXX obj/src/dawn/native/sources/ComputePipelineD3D11.obj
+[24 running, 50/124 @ 1.2/s 1.4/s : 36.873s]CXX obj/src/dawn/native/sources/QuerySetD3D11.obj
+[24 running, 51/124 @ 1.3/s 1.4/s : 36.919s]CXX obj/src/dawn/native/sources/SharedTextureMemoryD3D11.obj
+[24 running, 52/124 @ 1.4/s 1.4/s : 37.162s]CXX obj/src/dawn/native/sources/SharedFenceD3D11.obj
+[24 running, 53/124 @ 1.6/s 1.4/s : 37.198s]CXX obj/src/dawn/native/sources/SamplerD3D11.obj
+[24 running, 54/124 @ 1.7/s 1.4/s : 37.245s]CXX obj/src/dawn/native/sources/PhysicalDeviceD3D11.obj
+[24 running, 55/124 @ 1.6/s 1.4/s : 38.472s]CXX obj/src/dawn/native/sources/CommandBufferD3D11.obj
+[24 running, 56/124 @ 1.6/s 1.5/s : 38.615s]CXX obj/src/dawn/native/sources/RenderPipelineD3D11.obj
+[24 running, 57/124 @ 1.6/s 1.5/s : 38.692s]CXX obj/src/dawn/native/sources/DeviceD3D11.obj
+[24 running, 58/124 @ 1.7/s 1.5/s : 38.799s]CXX obj/src/dawn/native/sources/BindGroupTrackerD3D11.obj
+[24 running, 59/124 @ 1.4/s 1.4/s : 41.689s]CXX obj/src/dawn/native/sources/ShaderModuleD3D11.obj
+[24 running, 60/124 @ 1.6/s 1.4/s : 42.699s]CXX obj/src/dawn/native/sources/QueueD3D11.obj
+[24 running, 61/124 @ 1.6/s 1.4/s : 43.440s]CXX obj/src/dawn/native/sources/SwapChainD3D11.obj
+[24 running, 62/124 @ 1.5/s 1.4/s : 45.028s]CXX obj/src/dawn/native/sources/TextureD3D11.obj
+[24 running, 63/124 @ 1.5/s 1.4/s : 45.100s]CXX obj/src/dawn/native/sources/UtilsD3D11.obj
+[24 running, 64/124 @ 2.1/s 1.4/s : 46.290s]CXX obj/src/dawn/native/sources/CommandBufferD3D12.obj
+[24 running, 65/124 @ 1.5/s 1.3/s : 51.803s]CXX obj/src/dawn/native/sources/PipelineLayoutHandle.obj
+[24 running, 66/124 @ 1.4/s 1.3/s : 52.728s]CXX obj/src/dawn/native/sources/ResourceTableD3D12.obj
+[24 running, 67/124 @ 1.4/s 1.3/s : 52.770s]CXX obj/src/dawn/native/sources/BindGroupWGPU.obj
+[24 running, 68/124 @ 1.4/s 1.3/s : 52.808s]CXX obj/src/dawn/native/sources/RenderPipelineGL.obj
+[24 running, 69/124 @ 1.4/s 1.3/s : 53.692s]CXX obj/src/dawn/native/sources/RenderBundleWGPU.obj
+[24 running, 70/124 @ 1.4/s 1.3/s : 54.367s]CXX obj/src/dawn/native/sources/CommandBufferWGPU.obj
+[24 running, 71/124 @ 1.4/s 1.3/s : 54.410s]CXX obj/src/dawn/native/sources/BindGroupLayoutWGPU.obj
+[24 running, 72/124 @ 1.4/s 1.3/s : 54.454s]LIB obj/src/dawn/wire/dawn_wire_static.lib
+[24 running, 73/124 @ 1.4/s 1.3/s : 54.569s]CXX obj/src/dawn/native/sources/CommandBufferHelpers.obj
+[24 running, 74/124 @ 1.4/s 1.4/s : 54.613s]CXX obj/src/dawn/native/sources/PipelineLayoutD3D12.obj
+[24 running, 75/124 @ 1.3/s 1.4/s : 55.172s]CXX obj/src/dawn/native/sources/DeviceNull.obj
+[24 running, 76/124 @ 1.3/s 1.4/s : 55.267s]CXX obj/src/dawn/native/sources/RenderPipelineWGPU.obj
+[24 running, 77/124 @ 1.3/s 1.4/s : 56.331s]CXX obj/src/dawn/native/sources/CommandBufferGL.obj
+[24 running, 78/124 @ 1.3/s 1.4/s : 56.539s]CXX obj/src/dawn/native/sources/DeviceGL.obj
+[24 running, 79/124 @ 1.3/s 1.4/s : 56.646s]CXX obj/src/dawn/native/sources/DeviceD3D12.obj
+[24 running, 80/124 @ 1.3/s 1.4/s : 57.027s]CXX obj/src/dawn/native/sources/ComputePipelineD3D12.obj
+[24 running, 81/124 @ 1.3/s 1.4/s : 57.778s]CXX obj/src/dawn/native/sources/DeviceWGPU.obj
+[24 running, 82/124 @ 1.4/s 1.4/s : 59.022s]CXX obj/src/dawn/native/sources/RenderPipelineD3D12.obj
+[24 running, 83/124 @ 1.3/s 1.3/s : 61.711s]CXX obj/src/dawn/native/sources/ComputePipelineVk.obj
+[24 running, 84/124 @ 1.3/s 1.3/s : 62.245s]CXX obj/src/dawn/native/sources/RenderPipelineVk.obj
+[24 running, 85/124 @ 1.1/s 1.3/s : 66.268s]CXX obj/src/dawn/native/sources/DeviceVk.obj
+[24 running, 86/124 @ 1.1/s 1.3/s : 67.603s]CXX obj/src/dawn/native/sources/ShaderModuleD3D12.obj
+[24 running, 87/124 @ 1.1/s 1.3/s : 67.690s]CXX obj/src/dawn/native/sources/PhysicalDeviceVk.obj
+[24 running, 88/124 @ 1.4/s 1.3/s : 68.810s]CXX obj/src/dawn/tests/dawn_unittests/PerThreadProcTests.obj
+[24 running, 89/124 @ 1.5/s 1.3/s : 69.215s]CXX obj/src/dawn/tests/dawn_unittests/BlobCacheTests.obj
+[24 running, 90/124 @ 1.3/s 1.3/s : 70.885s]CXX obj/src/dawn/tests/dawn_unittests/FeatureTests.obj
+[24 running, 91/124 @ 1.3/s 1.3/s : 71.155s]CXX obj/src/dawn/native/sources/ShaderModuleGL.obj
+[24 running, 92/124 @ 1.3/s 1.3/s : 71.621s]CXX obj/src/dawn/tests/dawn_unittests/ImmediatesTrackerTests.obj
+[24 running, 93/124 @ 1.4/s 1.3/s : 71.768s]CXX obj/src/dawn/native/sources/ShaderModuleVk.obj
+[24 running, 94/124 @ 1.3/s 1.3/s : 72.222s]CXX obj/src/dawn/native/static/NullBackend.obj
+[24 running, 95/124 @ 1.3/s 1.3/s : 73.236s]CXX obj/src/dawn/native/sources/CommandBufferVk.obj
+[24 running, 96/124 @ 1.3/s 1.3/s : 73.595s]CXX obj/src/dawn/tests/native_mocks_sources/BindGroupLayoutMock.obj
+[24 running, 97/124 @ 1.2/s 1.3/s : 74.483s]CXX obj/src/dawn/native/static/D3D11Backend.obj
+[24 running, 98/124 @ 1.2/s 1.3/s : 74.971s]CXX obj/src/dawn/tests/dawn_unittests/BufferBaseTests.obj
+[24 running, 99/124 @ 1.2/s 1.3/s : 75.680s]CXX obj/src/dawn/tests/dawn_unittests/GetProcAddressTests.obj
+[23 running, 100/124 @ 1.0/s 1.3/s : 79.906s]CXX obj/src/dawn/tests/dawn_unittests/DeviceAsyncTaskTests.obj
+[22 running, 101/124 @ 1.0/s 1.3/s : 80.202s]CXX obj/src/dawn/tests/dawn_unittests/SkipValidationTests.obj
+[21 running, 102/124 @ 1.0/s 1.3/s : 80.561s]CXX obj/src/dawn/tests/dawn_unittests/DestroyObjectTests.obj
+[20 running, 103/124 @ 1.0/s 1.3/s : 81.059s]CXX obj/src/dawn/tests/dawn_unittests/CreatePipelineAsyncEventTests.obj
+[19 running, 104/124 @ 1.0/s 1.3/s : 81.507s]CXX obj/src/dawn/native/sources/ResolveTextureLoadingUtilsVk.obj
+[19 running, 105/124 @ 1.0/s 1.3/s : 82.246s]CXX obj/src/dawn/tests/dawn_unittests/MemoryInstrumentationTests.obj
+[18 running, 106/124 @ 1.2/s 1.3/s : 82.248s]CXX obj/src/dawn/tests/native_mocks_sources/BindGroupMock.obj
+[17 running, 107/124 @ 1.2/s 1.3/s : 82.327s]LINK tint_unittests.exe tint_unittests.exe.pdb
+[16 running, 108/124 @ 1.5/s 1.3/s : 82.330s]LIB obj/src/dawn/native/dawn_native_static.lib
+[15 running, 109/124 @ 1.5/s 1.3/s : 84.120s]CXX obj/src/dawn/tests/dawn_unittests/AllowedErrorTests.obj
+[14 running, 110/124 @ 1.4/s 1.3/s : 84.519s]CXX obj/src/dawn/tests/native_mocks_sources/BufferMock.obj
+[13 running, 111/124 @ 1.5/s 1.3/s : 84.807s]CXX obj/src/dawn/tests/native_mocks_sources/ComputePipelineMock.obj
+[12 running, 112/124 @ 1.4/s 1.3/s : 86.505s]CXX obj/src/dawn/tests/native_mocks_sources/PipelineLayoutMock.obj
+[11 running, 113/124 @ 1.5/s 1.3/s : 87.226s]CXX obj/src/dawn/tests/native_mocks_sources/QueueMock.obj
+[10 running, 114/124 @ 1.4/s 1.3/s : 88.408s]CXX obj/src/dawn/tests/native_mocks_sources/CommandBufferMock.obj
+[9 running, 115/124 @ 1.4/s 1.3/s : 88.852s]CXX obj/src/dawn/tests/native_mocks_sources/SamplerMock.obj
+[8 running, 116/124 @ 1.4/s 1.3/s : 89.385s]CXX obj/src/dawn/tests/native_mocks_sources/ExternalTextureMock.obj
+[7 running, 117/124 @ 1.4/s 1.3/s : 89.429s]CXX obj/src/dawn/tests/native_mocks_sources/QuerySetMock.obj
+[6 running, 118/124 @ 1.5/s 1.3/s : 89.772s]CXX obj/src/dawn/tests/native_mocks_sources/DawnMockTest.obj
+[5 running, 119/124 @ 1.5/s 1.3/s : 89.915s]CXX obj/src/dawn/tests/native_mocks_sources/RenderPipelineMock.obj
+[4 running, 120/124 @ 1.5/s 1.3/s : 90.006s]CXX obj/src/dawn/tests/native_mocks_sources/ShaderModuleMock.obj
+[3 running, 121/124 @ 1.6/s 1.3/s : 90.074s]CXX obj/src/dawn/tests/native_mocks_sources/DeviceMock.obj
+[2 running, 122/124 @ 1.6/s 1.3/s : 90.371s]CXX obj/src/dawn/tests/native_mocks_sources/TextureMock.obj
+[1 running, 123/124 @ 1.8/s 1.3/s : 93.176s]CXX obj/src/dawn/tests/dawn_unittests/mock_webgpu.obj
+[1 running, 124/124 @ 1.4/s 1.3/s : 97.013s]LINK dawn_unittests.exe dawn_unittests.exe.pdb
+[E2026-07-17T11:22:58.831684+08:00 31572 0 builder.go:223] 
+Not deleting C:\Users\shaoboyan\AppData\Local\vpython-root.0\store\python_venv-o2pnp7q8lc2nipfuvie8b819h0\contents\Scripts
+Using base prefix 'C:\\Users\\shaoboyan\\AppData\\Local\\vpython-root.0\\store\\cpython+thphtagkhqeptnpap1bons9d28\\contents\\bin'
+New python executable in C:\Users\shaoboyan\AppData\Local\vpython-root.0\store\python_venv-o2pnp7q8lc2nipfuvie8b819h0\contents\Scripts\python3.exe
+Also creating executable in C:\Users\shaoboyan\AppData\Local\vpython-root.0\store\python_venv-o2pnp7q8lc2nipfuvie8b819h0\contents\Scripts\python.exe
+Installing setuptools, pip, wheel...
+done.
+
+============================================================
+vpython AR INSTALL FAILED
+Looking in indexes: https://us-python.pkg.dev/chrome-python-ar/chrome-python-ar/simple/
+
+ERROR: Could not find a version that satisfies the requirement applicationinsights==0.11.7
+
+ERROR: No matching distribution found for applicationinsights==0.11.7
+
+
+If you see this, it means some python packages are missing from Artifact Registry or installation failed.
+Please report this issue at https://crbug.com/492362903
+============================================================
+Traceback (most recent call last):
+  File "C:\Users\shaoboyan\AppData\Local\vpython-root.0\store\bootstrap+kf6f38pmrvn4c9qaml43pqn51s\contents\bootstrap.py", line 125, in <module>
+    subprocess.check_output(command, env=env, stderr=subprocess.STDOUT)
+  File "C:\Users\shaoboyan\AppData\Local\vpython-root.0\store\cpython+thphtagkhqeptnpap1bons9d28\contents\bin\lib\subprocess.py", line 415, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+  File "C:\Users\shaoboyan\AppData\Local\vpython-root.0\store\cpython+thphtagkhqeptnpap1bons9d28\contents\bin\lib\subprocess.py", line 516, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['C:\\Users\\shaoboyan\\AppData\\Local\\vpython-root.0\\store\\python_venv-o2pnp7q8lc2nipfuvie8b819h0\\contents\\Scripts\\pip.exe', 'install', '--disable-pip-version-check', '--isolated', '--no-cache-dir', '--compile', '--only-binary=:all:', '--index-url', 'https://us-python.pkg.dev/chrome-python-ar/chrome-python-ar/simple/', '--requirement', 'C:\\Users\\shaoboyan\\AppData\\Local\\vpython-root.0\\store\\wheels+jg6nq1aan8oo9l19hobaubf240\\contents\\requirements.txt']' returned non-zero exit status 1.
+
+failed to generate venv derivation: failed to build package: python_venv-o2pnp7q8lc2nipfuvie8b819h0: failed to execute builder: exit status 1
+failed to build package: python_venv-o2pnp7q8lc2nipfuvie8b819h0: failed to execute builder: exit status 1

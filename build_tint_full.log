@@ -1,0 +1,38 @@
+  INFO: You are building `autoninja` which is equivalent to `autoninja all`.
+    The `all` target will be a long, slow build, and may
+    cause your machine to become unresponsive at times.
+    You may want to consider a smaller target, like `autoninja chrome`.
+    To suppress this message, set NINJA_CHECK_ALL_TARGET=0
+ninja: Entering directory `out/Debug'
+ninja: no work to do.
+[E2026-07-17T11:18:58.595707+08:00 8000 0 builder.go:223] 
+Not deleting C:\Users\shaoboyan\AppData\Local\vpython-root.0\store\python_venv-o2pnp7q8lc2nipfuvie8b819h0\contents\Scripts
+Using base prefix 'C:\\Users\\shaoboyan\\AppData\\Local\\vpython-root.0\\store\\cpython+thphtagkhqeptnpap1bons9d28\\contents\\bin'
+New python executable in C:\Users\shaoboyan\AppData\Local\vpython-root.0\store\python_venv-o2pnp7q8lc2nipfuvie8b819h0\contents\Scripts\python3.exe
+Also creating executable in C:\Users\shaoboyan\AppData\Local\vpython-root.0\store\python_venv-o2pnp7q8lc2nipfuvie8b819h0\contents\Scripts\python.exe
+Installing setuptools, pip, wheel...
+done.
+
+============================================================
+vpython AR INSTALL FAILED
+Looking in indexes: https://us-python.pkg.dev/chrome-python-ar/chrome-python-ar/simple/
+
+ERROR: Could not find a version that satisfies the requirement applicationinsights==0.11.7
+
+ERROR: No matching distribution found for applicationinsights==0.11.7
+
+
+If you see this, it means some python packages are missing from Artifact Registry or installation failed.
+Please report this issue at https://crbug.com/492362903
+============================================================
+Traceback (most recent call last):
+  File "C:\Users\shaoboyan\AppData\Local\vpython-root.0\store\bootstrap+kf6f38pmrvn4c9qaml43pqn51s\contents\bootstrap.py", line 125, in <module>
+    subprocess.check_output(command, env=env, stderr=subprocess.STDOUT)
+  File "C:\Users\shaoboyan\AppData\Local\vpython-root.0\store\cpython+thphtagkhqeptnpap1bons9d28\contents\bin\lib\subprocess.py", line 415, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+  File "C:\Users\shaoboyan\AppData\Local\vpython-root.0\store\cpython+thphtagkhqeptnpap1bons9d28\contents\bin\lib\subprocess.py", line 516, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['C:\\Users\\shaoboyan\\AppData\\Local\\vpython-root.0\\store\\python_venv-o2pnp7q8lc2nipfuvie8b819h0\\contents\\Scripts\\pip.exe', 'install', '--disable-pip-version-check', '--isolated', '--no-cache-dir', '--compile', '--only-binary=:all:', '--index-url', 'https://us-python.pkg.dev/chrome-python-ar/chrome-python-ar/simple/', '--requirement', 'C:\\Users\\shaoboyan\\AppData\\Local\\vpython-root.0\\store\\wheels+jg6nq1aan8oo9l19hobaubf240\\contents\\requirements.txt']' returned non-zero exit status 1.
+
+failed to generate venv derivation: failed to build package: python_venv-o2pnp7q8lc2nipfuvie8b819h0: failed to execute builder: exit status 1
+failed to build package: python_venv-o2pnp7q8lc2nipfuvie8b819h0: failed to execute builder: exit status 1
