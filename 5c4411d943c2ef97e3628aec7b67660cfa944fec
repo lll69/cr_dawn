@@ -104,6 +104,24 @@
       "parentUuid": "4aa6c98b_13ef1ffe",
       "revId": "5c4411d943c2ef97e3628aec7b67660cfa944fec",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0136175d_e4d686bc",
+        "filename": "src/dawn/native/Buffer.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-14T21:12:55Z",
+      "side": 1,
+      "message": "Looking at it again it may not be _that_ hard to do incrementally (especially now with cross-compilation), but this was an easy place to cut the transition without doing work in every backend. Something to do later, though I don\u0027t have plans to look at this again very soon myself.\n\nIIRC there was also some complication in mapping-at-creation, from the fact that `mAllocatedSize` is set by the backends.",
+      "parentUuid": "32f44892_55f3109d",
+      "revId": "5c4411d943c2ef97e3628aec7b67660cfa944fec",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
