@@ -39,6 +39,30 @@
       },
       "revId": "0bda9f835aa9bda1707b3b18edc91c6d814b45bb",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c5133bf_c520ae82",
+        "filename": "src/dawn/native/webgpu/PhysicalDeviceWGPU.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-14T22:23:52Z",
+      "side": 1,
+      "message": "`git cl format` has a tendency to move it to another line depending on the exact contents of the line. I\u0027ve been solving it by just putting the SAFETY comment in the middle:\n```\n    Span\u003cconst WGPUTextureFormat\u003e innerSurfaceFormats \u003d\n        // SAFETY: ...\n        DAWN_UNSAFE_BUFFERS({innerCapabilities.formats, innerCapabilities.formatCount});\n```\nwhich is formatting-stable (it won\u0027t move the comment), but it doesn\u0027t prevent the fragility. Possibly workaround would be to just use a style like:\n```\n    DAWN_UNSAFE_BUFFERS(\n        Span\u003cconst WGPUTextureFormat\u003e innerSurfaceFormats \u003d innerCapabilities.formats, innerCapabilities.formatCount};)\n```\nbut this is also weird because DAWN_UNSAFE_BUFFERS looks like an expression (even though it is not).\n\nMaybe the presubmit should allow there to be 1 or 2 extra lines between the DAWN_UNSAFE_BUFFERS and the SAFETY comment?",
+      "parentUuid": "22de1905_2064c49b",
+      "range": {
+        "startLine": 124,
+        "startChar": 0,
+        "endLine": 125,
+        "endChar": 0
+      },
+      "revId": "0bda9f835aa9bda1707b3b18edc91c6d814b45bb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
