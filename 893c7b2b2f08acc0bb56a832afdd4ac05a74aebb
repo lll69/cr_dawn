@@ -20,6 +20,40 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b0ec1b54_a1e25f95",
+        "filename": "src/dawn/native/vulkan/BackendVk.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-14T23:09:55Z",
+      "side": 1,
+      "message": "https://gitlab.freedesktop.org/mesa/mesa/-/blob/22.2/src/amd/vulkan/radv_device.c#L1201",
+      "revId": "893c7b2b2f08acc0bb56a832afdd4ac05a74aebb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a027542c_ae1231f3",
+        "filename": "src/dawn/native/vulkan/BackendVk.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-14T23:09:55Z",
+      "side": 1,
+      "message": "Isn\u0027t this condition inverted? Also shouldn\u0027t it just be `message \u003d\u003d \"VK_SUCCESS\"`?",
+      "revId": "893c7b2b2f08acc0bb56a832afdd4ac05a74aebb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "544f00d9_58a63f5d",
         "filename": "src/dawn/native/vulkan/BufferVk.cpp",
         "patchSetId": 6
@@ -37,6 +71,47 @@
         "endLine": 725,
         "endChar": 85
       },
+      "revId": "893c7b2b2f08acc0bb56a832afdd4ac05a74aebb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a395e619_87d5f590",
+        "filename": "src/dawn/native/vulkan/BufferVk.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 725,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-14T23:09:55Z",
+      "side": 1,
+      "message": "The presubmit allows this because the comment containing SAFETY ends on the line immediately before DAWN_UNSAFE_BUFFERS. It understands when SAFETY is not on the last line of the comment, it just doesn\u0027t understand when DAWN_UNSAFE_BUFFERS is not on the first line of the following code.",
+      "parentUuid": "544f00d9_58a63f5d",
+      "range": {
+        "startLine": 722,
+        "startChar": 8,
+        "endLine": 725,
+        "endChar": 85
+      },
+      "revId": "893c7b2b2f08acc0bb56a832afdd4ac05a74aebb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fef6a3a2_0d4611c3",
+        "filename": "src/dawn/native/vulkan/CommandBufferVk.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 627,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-14T23:09:55Z",
+      "side": 1,
+      "message": "Use CopyFrom for these?",
       "revId": "893c7b2b2f08acc0bb56a832afdd4ac05a74aebb",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -83,6 +158,23 @@
         "endLine": 864,
         "endChar": 87
       },
+      "revId": "893c7b2b2f08acc0bb56a832afdd4ac05a74aebb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ac84909_7bff0c44",
+        "filename": "src/dawn/native/vulkan/SwapChainVk.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-14T23:09:55Z",
+      "side": 1,
+      "message": "nit: foreach",
       "revId": "893c7b2b2f08acc0bb56a832afdd4ac05a74aebb",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
