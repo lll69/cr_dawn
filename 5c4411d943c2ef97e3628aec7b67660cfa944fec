@@ -18,6 +18,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "18197d5c_57884f2c",
+        "filename": "src/dawn/native/Buffer.cpp",
+        "patchSetId": 23
+      },
+      "lineNbr": 835,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-14T18:37:36Z",
+      "side": 1,
+      "message": "Whoops I thought I had already dry run this CL earlier. Done.",
+      "parentUuid": "88a3fd28_4ab37f8d",
+      "revId": "5c4411d943c2ef97e3628aec7b67660cfa944fec",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4a4913b3_34d3fb1e",
@@ -35,6 +53,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f03221d_541c3e14",
+        "filename": "src/dawn/native/Buffer.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-14T18:37:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a4913b3_34d3fb1e",
+      "revId": "5c4411d943c2ef97e3628aec7b67660cfa944fec",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4aa6c98b_13ef1ffe",
@@ -48,6 +84,24 @@
       "writtenOn": "2026-07-14T08:26:47Z",
       "side": 1,
       "message": "Won\u0027t we want to return a const ref in the future?",
+      "revId": "5c4411d943c2ef97e3628aec7b67660cfa944fec",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32f44892_55f3109d",
+        "filename": "src/dawn/native/Buffer.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-14T18:37:36Z",
+      "side": 1,
+      "message": "A `const Mapping\u0026`? Doesn\u0027t really matter, it\u0027s just a span (plus size_t). Maybe we\u0027ll store a `Mapping` in the buffer once we spanify `mMappedPointer`, but doing that is much harder. Right now there\u0027s no object to ref.",
+      "parentUuid": "4aa6c98b_13ef1ffe",
       "revId": "5c4411d943c2ef97e3628aec7b67660cfa944fec",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
