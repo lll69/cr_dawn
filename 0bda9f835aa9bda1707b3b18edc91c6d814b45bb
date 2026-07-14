@@ -16,6 +16,29 @@
       "message": "PTAL!",
       "revId": "0bda9f835aa9bda1707b3b18edc91c6d814b45bb",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22de1905_2064c49b",
+        "filename": "src/dawn/native/webgpu/PhysicalDeviceWGPU.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1002831
+      },
+      "writtenOn": "2026-07-14T18:42:41Z",
+      "side": 1,
+      "message": "I\u0027ve seen this multiple times where the PRESUBMIT scripts are struggling to correctly identify that there is a `SAFETY` comment if it is not in the line directly preceding the `DAWN_UNSAFE_BUFFERS` call. Idk if we could either fix the scripts or maybe fix it here by moving the comment around and maybe shortening it a bit also?",
+      "range": {
+        "startLine": 124,
+        "startChar": 0,
+        "endLine": 125,
+        "endChar": 0
+      },
+      "revId": "0bda9f835aa9bda1707b3b18edc91c6d814b45bb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
