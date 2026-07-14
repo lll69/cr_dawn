@@ -33,6 +33,24 @@
       "message": "LGTM, it looks like just a rebase?",
       "revId": "a989f94a0a4714a9404a0bb84c0abe620a2821c3",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4dda5f55_4a0c8a0f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2026-07-14T00:57:38Z",
+      "side": 1,
+      "message": "Yes it\u0027s a rebase but I lost your CQ+2.",
+      "parentUuid": "31a99765_dcabab4d",
+      "revId": "a989f94a0a4714a9404a0bb84c0abe620a2821c3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
