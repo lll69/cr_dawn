@@ -1,0 +1,238 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14e81958_77e61d1b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-14T15:29:55Z",
+      "side": 1,
+      "message": "I haven\u0027t reviewed everything in details yet because I was trying to figure out the architectural issue first.",
+      "revId": "8b3f49a8394ee39a42c739f6e5e903e58ab163c5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12f2a256_8b7c3555",
+        "filename": "src/dawn/native/CommandAllocator.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-14T15:29:55Z",
+      "side": 1,
+      "message": "Do you think this optimization is actually useful, or would passing blocks of 16k always be just fine? It would be nice if we could get rid of the complexity.",
+      "revId": "8b3f49a8394ee39a42c739f6e5e903e58ab163c5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b16a475a_2ae2dc1b",
+        "filename": "src/dawn/native/CommandAllocator.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-14T15:29:55Z",
+      "side": 1,
+      "message": "Can we instead do a min with `kMinBlockSize` in `AppendNewBlock` and remove this constant? `mLastAllocationSize` can be initialized to 0.",
+      "revId": "8b3f49a8394ee39a42c739f6e5e903e58ab163c5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06f631db_d5fce6ef",
+        "filename": "src/dawn/native/CommandBlockPool.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-14T15:29:55Z",
+      "side": 1,
+      "message": "nit: this an all other cold code can be in the .cpp file. (so everything but the \"good\" case for Allocate and Deallocate)",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 34
+      },
+      "revId": "8b3f49a8394ee39a42c739f6e5e903e58ab163c5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f26cf5d_f77392e3",
+        "filename": "src/dawn/native/CommandBlockPool.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-14T15:29:55Z",
+      "side": 1,
+      "message": "This can use dawn::NonMovable instaed.",
+      "range": {
+        "startLine": 75,
+        "startChar": 1,
+        "endLine": 76,
+        "endChar": 66
+      },
+      "revId": "8b3f49a8394ee39a42c739f6e5e903e58ab163c5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33e7d919_d7f5cd6d",
+        "filename": "src/dawn/native/CommandBlockPool.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-14T15:29:55Z",
+      "side": 1,
+      "message": "I\u0027d **really** like to avoid the need for this because it means that things that allocate all of a sudden need to be aware that there is a ticking and frame loops and whatever. It is not there concern and this class should handle it transparently.\n\nFor example in Tick we could for each bucket size estimate how many we need to keep in the worst case. Either with a history buffer that we take the max of, or something like:\n\n```\nfloat estimatedMax \u003d 0;\n\nTick()\n  blockRequestedSinceLastTick \u003d ...\n  // 1.5 * 0.99^50 ~\u003d 1, this is to match your current kDefaultKeepWindow\n  estimatedMax \u003d max(blockRequestedSinceLastTick + 50%, estimatedMax * 0.99)\n  trim anything morn than estimatedMax\n```",
+      "range": {
+        "startLine": 106,
+        "startChar": 49,
+        "endLine": 106,
+        "endChar": 86
+      },
+      "revId": "8b3f49a8394ee39a42c739f6e5e903e58ab163c5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e88dc5a_a00313a5",
+        "filename": "src/dawn/native/CommandBlockPool.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-14T15:29:55Z",
+      "side": 1,
+      "message": "Encoding the call graph in a comment rarely brings more value than the issues it has when it gets out of date.\n\n```suggestion\n    // Frees everything. All previous raw_ptr pointing at the allocations must have been reset.\n```",
+      "range": {
+        "startLine": 134,
+        "startChar": 24,
+        "endLine": 134,
+        "endChar": 90
+      },
+      "revId": "8b3f49a8394ee39a42c739f6e5e903e58ab163c5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fdd1c7c_cde316a3",
+        "filename": "src/dawn/native/Device.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 584,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-14T15:29:55Z",
+      "side": 1,
+      "message": "[1]",
+      "revId": "8b3f49a8394ee39a42c739f6e5e903e58ab163c5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40de4d72_50ee25fe",
+        "filename": "src/dawn/native/Device.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 635,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-14T15:29:55Z",
+      "side": 1,
+      "message": "We should be able to destroy all the blocks if in `DestroyObjects` at [1] we destroy the `CommandEncoders` in such a way the the `raw_ptr` are not dangling.",
+      "revId": "8b3f49a8394ee39a42c739f6e5e903e58ab163c5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9e29c7a_50267c04",
+        "filename": "src/dawn/native/Device.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-14T15:29:55Z",
+      "side": 1,
+      "message": "Can we make this a generic \"block allocator\"? It will be useful not just for `CommandAllocator` but for more things in the future. (I think we should have some `AppendList` that will be useful for many things, like gathering memory barriers, descriptor writes, etc, without the need to go through the allocator).",
+      "range": {
+        "startLine": 342,
+        "startChar": 22,
+        "endLine": 342,
+        "endChar": 41
+      },
+      "revId": "8b3f49a8394ee39a42c739f6e5e903e58ab163c5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39e673c1_e73caf39",
+        "filename": "src/dawn/native/Queue.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-14T15:29:55Z",
+      "side": 1,
+      "message": "XXX",
+      "revId": "8b3f49a8394ee39a42c739f6e5e903e58ab163c5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc30c4d7_3869e9b2",
+        "filename": "src/dawn/tests/unittests/CommandAllocatorTests.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-14T15:29:55Z",
+      "side": 1,
+      "message": "nit: for these tests, WDYT of defining a helper class like this?\n```\n// Some comment explaining why\nclass CommandAllocatorAndPool : public CommandAllocator {\n  public:\n    CommandAllocatorAndPool() : CommandAllocator(\u0026mBlockAllocator) {}\n\n  private:\n    BlockAllocator mBlockAllocator;\n}\n\n```",
+      "revId": "8b3f49a8394ee39a42c739f6e5e903e58ab163c5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
