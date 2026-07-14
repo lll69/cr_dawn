@@ -54,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6b06c845_1beeefb4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2026-07-14T17:05:25Z",
+      "side": 1,
+      "message": "Hm, I can go with the second, i dislike the `;` version as I find it really hard to read.",
+      "parentUuid": "c0043335_9d793659",
+      "revId": "83dc85c0dcbbaaabf67475f85f47b1fc413b6788",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "044fff0a_dff6e86a",
         "filename": "src/tint/lang/wgsl/reader/program_to_ir/program_to_ir.cc",
         "patchSetId": 2
