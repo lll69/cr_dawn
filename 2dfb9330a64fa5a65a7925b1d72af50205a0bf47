@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "2dfb9330a64fa5a65a7925b1d72af50205a0bf47",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f27eca40_f3cb50c9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002831
+      },
+      "writtenOn": "2026-07-14T18:47:39Z",
+      "side": 1,
+      "message": "Looks like the errors are from the parent change.",
+      "revId": "2dfb9330a64fa5a65a7925b1d72af50205a0bf47",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
