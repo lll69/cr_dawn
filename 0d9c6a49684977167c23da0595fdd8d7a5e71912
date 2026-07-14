@@ -33,6 +33,80 @@
       "message": "Can you enable the f16 immediate tests in the expectation file so we can see them start passing with this CL? I believe they should have been added to expectations when we rolled CTS last.",
       "revId": "0d9c6a49684977167c23da0595fdd8d7a5e71912",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5241ecd9_22fefe6f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2026-07-14T14:09:00Z",
+      "side": 1,
+      "message": "Can you add some end2end tests in test/tint/extensions/immediates which has a few different immediate examples including f16?",
+      "revId": "0d9c6a49684977167c23da0595fdd8d7a5e71912",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bdb4d266_08c55de3",
+        "filename": "src/dawn/tests/end2end/ImmediateDataTests.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2026-07-14T14:09:00Z",
+      "side": 1,
+      "message": "Do `mIsShaderF16SupportOnAdapter` and `mUseDxcEnabledOrNonDeD12` need to be class variables? Can\u0027t they just be local to this function as they\u0027re only used here?",
+      "revId": "0d9c6a49684977167c23da0595fdd8d7a5e71912",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b244645_186498b9",
+        "filename": "src/tint/lang/spirv/writer/raise/raise.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2026-07-14T14:09:00Z",
+      "side": 1,
+      "message": "```suggestion\n        module, {\n            .immediate \u003d true,\n            .minimum_array_size \u003d options.minimum_immediate_size,\n        }));\n```\n\n(Note, I\u0027m pretty sure my formatting is wrong here)",
+      "range": {
+        "startLine": 266,
+        "startChar": 0,
+        "endLine": 266,
+        "endChar": 92
+      },
+      "revId": "0d9c6a49684977167c23da0595fdd8d7a5e71912",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a466176_356da0c1",
+        "filename": "src/tint/lang/spirv/writer/raise/raise.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2026-07-14T14:09:00Z",
+      "side": 1,
+      "message": "Why was this not needed before the f16 change?",
+      "revId": "0d9c6a49684977167c23da0595fdd8d7a5e71912",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
