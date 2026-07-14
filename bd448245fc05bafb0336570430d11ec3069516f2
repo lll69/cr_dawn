@@ -18,6 +18,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "67eb489b_a508841e",
+        "filename": "src/dawn/native/CommandAllocator.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-14T14:27:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb2bb2c8_d8c5528f",
+      "revId": "bd448245fc05bafb0336570430d11ec3069516f2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "42360e36_96184bc8",
@@ -31,6 +49,24 @@
       "writtenOn": "2026-07-13T22:41:46Z",
       "side": 1,
       "message": "```suggestion\n        size_t size \u003d sizeof(T) * checked_cast\u003csize_t\u003e(count);\n```",
+      "revId": "bd448245fc05bafb0336570430d11ec3069516f2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0c32cc2_02cb20c5",
+        "filename": "src/dawn/native/CommandAllocator.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-14T14:27:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "42360e36_96184bc8",
       "revId": "bd448245fc05bafb0336570430d11ec3069516f2",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }

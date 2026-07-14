@@ -48,6 +48,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2fd1751_e832eb2f",
+        "filename": "src/dawn/native/BindGroupTracker.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-14T14:27:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a2175594_298e8af7",
+      "range": {
+        "startLine": 73,
+        "startChar": 8,
+        "endLine": 73,
+        "endChar": 82
+      },
+      "revId": "4c03e147000c52738722d3b3380772f322f3171b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6e81b8c8_d23c44ab",
