@@ -16,6 +16,29 @@
       "message": "Loko PTAL for second review.",
       "revId": "dad36f3f22e94bd275d92e4eea63ea3f40a51dbc",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b51874ea_5b0bd01e",
+        "filename": "src/utils/span_tests.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 924,
+      "author": {
+        "id": 1002831
+      },
+      "writtenOn": "2026-07-14T18:51:35Z",
+      "side": 1,
+      "message": "This is a failure case in the nocompile test, so it probably shouldn\u0027t be here? Or I guess it depends on what the expected design we want for this to be? Personally, I feel like this should be allowed, (maybe with one of the UNSAFE_BUFFER macros?), but IMO, idk why that should be necessary.",
+      "range": {
+        "startLine": 924,
+        "startChar": 8,
+        "endLine": 924,
+        "endChar": 39
+      },
+      "revId": "dad36f3f22e94bd275d92e4eea63ea3f40a51dbc",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
