@@ -41,6 +41,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0ee7b5b_8dd62d29",
+        "filename": "src/utils/span_nocompile.nc",
+        "patchSetId": 6
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 4889860
+      },
+      "writtenOn": "2026-07-14T16:55:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eeab6e8c_832d93ee",
+      "range": {
+        "startLine": 201,
+        "startChar": 44,
+        "endLine": 201,
+        "endChar": 72
+      },
+      "revId": "986a28595e61bac0a50681c7eba2f301be11c112",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2bff2d19_763503a8",
@@ -64,6 +88,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d87fc29_1f9c93b2",
+        "filename": "src/utils/span_nocompile.nc",
+        "patchSetId": 6
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 4889860
+      },
+      "writtenOn": "2026-07-14T16:55:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2bff2d19_763503a8",
+      "range": {
+        "startLine": 202,
+        "startChar": 32,
+        "endLine": 202,
+        "endChar": 72
+      },
+      "revId": "986a28595e61bac0a50681c7eba2f301be11c112",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3e2a156d_136f82ba",
@@ -77,6 +125,30 @@
       "writtenOn": "2026-07-14T08:06:50Z",
       "side": 1,
       "message": "Please fix this WARNING reported by Trailing Whitespace: Please remove the trailing whitespace.",
+      "range": {
+        "startLine": 206,
+        "startChar": 30,
+        "endLine": 206,
+        "endChar": 31
+      },
+      "revId": "986a28595e61bac0a50681c7eba2f301be11c112",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c27dbf7_1bf51f9a",
+        "filename": "src/utils/span_nocompile.nc",
+        "patchSetId": 6
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 4889860
+      },
+      "writtenOn": "2026-07-14T16:55:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e2a156d_136f82ba",
       "range": {
         "startLine": 206,
         "startChar": 30,
