@@ -18,6 +18,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a791f64f_c4d936f8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2026-07-14T14:51:43Z",
+      "side": 1,
+      "message": "I am so used to macros inserting some sort of scoping, I didn\u0027t even thing to double check about that. I agree that the emitted code will behave as expected.",
+      "parentUuid": "28d3b10a_f88adeb8",
+      "revId": "86f9c79242bf8f164510fbd1593786ee59fd131b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "186898c0_40ce0a4b",
@@ -31,6 +49,24 @@
       "writtenOn": "2026-07-13T20:30:40Z",
       "side": 1,
       "message": "@bajones@chromium.org has been working on narrowing-related warnings in bug 42240462 (so far just sign conversion), so be sure to coordinate since there will be some overlap between the checks.\n\nI\u0027m also working on clang-tidy stuff in bug 501491694, but the only stuff I have outstanding is [prioritizing the clang-tidy checks](https://dawn-review.googlesource.com/c/dawn/+/322377), so don\u0027t worry about conflicts there - I\u0027m already avoiding code changes related to narrowing.",
+      "revId": "86f9c79242bf8f164510fbd1593786ee59fd131b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99238402_b1eea6a7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2026-07-14T14:51:43Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "186898c0_40ce0a4b",
       "revId": "86f9c79242bf8f164510fbd1593786ee59fd131b",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
