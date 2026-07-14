@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d187a1a5_c39c3702",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2026-07-14T13:52:27Z",
+      "side": 1,
+      "message": "CI failure example: https://ci.chromium.org/ui/p/dawn/builders/ci/dawn-win-x64-nvidia-gtx1660-exp-rel/1592/overview",
+      "revId": "695dec48644f1fc544e89ba64d3f245541e104ba",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
