@@ -16,6 +16,75 @@
       "message": "PTAL!",
       "revId": "893c7b2b2f08acc0bb56a832afdd4ac05a74aebb",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "544f00d9_58a63f5d",
+        "filename": "src/dawn/native/vulkan/BufferVk.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 725,
+      "author": {
+        "id": 1002831
+      },
+      "writtenOn": "2026-07-14T18:46:46Z",
+      "side": 1,
+      "message": "See comment at https://dawn-review.git.corp.google.com/c/dawn/+/323896/comment/22de1905_2064c49b/ since I suspect this will also trigger that PRESUBMIT :/ (Also a bunch of other places in the other files too, marked them with [1])",
+      "range": {
+        "startLine": 722,
+        "startChar": 8,
+        "endLine": 725,
+        "endChar": 85
+      },
+      "revId": "893c7b2b2f08acc0bb56a832afdd4ac05a74aebb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56090cfc_a00cbca1",
+        "filename": "src/dawn/native/vulkan/ResourceMemoryAllocatorVk.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1002831
+      },
+      "writtenOn": "2026-07-14T18:46:46Z",
+      "side": 1,
+      "message": "[1]",
+      "range": {
+        "startLine": 247,
+        "startChar": 4,
+        "endLine": 250,
+        "endChar": 98
+      },
+      "revId": "893c7b2b2f08acc0bb56a832afdd4ac05a74aebb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15b431fa_5b5809ee",
+        "filename": "src/dawn/native/vulkan/SharedTextureMemoryVk.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 864,
+      "author": {
+        "id": 1002831
+      },
+      "writtenOn": "2026-07-14T18:46:46Z",
+      "side": 1,
+      "message": "[1]",
+      "range": {
+        "startLine": 861,
+        "startChar": 8,
+        "endLine": 864,
+        "endChar": 87
+      },
+      "revId": "893c7b2b2f08acc0bb56a832afdd4ac05a74aebb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
