@@ -247,6 +247,24 @@
       "parentUuid": "702de967_2503be17",
       "revId": "0d9c6a49684977167c23da0595fdd8d7a5e71912",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27c3b1d9_7bdea65d",
+        "filename": "src/tint/lang/spirv/writer/raise/raise.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 3758334
+      },
+      "writtenOn": "2026-07-14T15:33:46Z",
+      "side": 1,
+      "message": "Good point. The reason is that internal immediates are inserted in shader io phase. Maybe we can create a standalone transform and do it before this stage?",
+      "parentUuid": "e4e4d123_974eb8bb",
+      "revId": "0d9c6a49684977167c23da0595fdd8d7a5e71912",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
