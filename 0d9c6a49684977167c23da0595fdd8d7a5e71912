@@ -265,6 +265,24 @@
       "parentUuid": "e4e4d123_974eb8bb",
       "revId": "0d9c6a49684977167c23da0595fdd8d7a5e71912",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6274441d_c4650c42",
+        "filename": "src/tint/lang/spirv/writer/raise/raise.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2026-07-14T15:35:10Z",
+      "side": 1,
+      "message": "Ah, I see. I don\u0027t think we want to split ShaderIO.\n\nCould we remove the other BlockDecoratedStructs call so it only happens once and we call DecomposeAccess twice?",
+      "parentUuid": "27c3b1d9_7bdea65d",
+      "revId": "0d9c6a49684977167c23da0595fdd8d7a5e71912",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
