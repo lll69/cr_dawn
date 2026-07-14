@@ -24,6 +24,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "00ee7a0e_126b9a5c",
+        "filename": "src/dawn/native/d3d11/CommandBufferD3D11.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 1097,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-14T13:33:16Z",
+      "side": 1,
+      "message": "The strings in the command stream are always null-terminated because they are added with `AddNullTerminatedString`. In handling the comments in https://dawn-review.git.corp.google.com/c/dawn/+/323676/comment/ce9c8f7c_7a58f44e/ I\u0027ll add a `NextNullTerminatedString` mirror function that does the ASSERT.",
+      "parentUuid": "0e2c8e0b_e6ab1854",
+      "range": {
+        "startLine": 1097,
+        "startChar": 33,
+        "endLine": 1097,
+        "endChar": 43
+      },
+      "revId": "56969f5b6b80b34b7c26f0453f434c8e1926e08e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1fd5e873_72fd38b9",
@@ -37,6 +61,30 @@
       "writtenOn": "2026-07-13T20:20:12Z",
       "side": 1,
       "message": "same, 6 instances\n\nActually, according to the function signature, this string is a `formatString`, which means we shouldn\u0027t be passing the label directly. If `PIXSetMarkerOnCommandList` is like [`PIXSetMarker`](https://learn.microsoft.com/en-us/gaming/gdk/docs/reference/tools/pix3/functions/pixsetmarker?view\u003dgdk-2604), it must actually be a variadic function. If so, the function signature we\u0027re using isn\u0027t even correct (though, to the extent there is [any documentation](https://devblogs.microsoft.com/pix/winpixeventruntime/#:~:text\u003dPIXEndEventOnCommandList%22%29%3B%0ASetMarkerOnCommandList-,pixSetMarkerOnCommandList,-%3D%20%28SetMarkerOnCommandList%29), it doesn\u0027t mention this). Feel free to file a bug and leave a TODO for this.",
+      "range": {
+        "startLine": 1366,
+        "startChar": 81,
+        "endLine": 1366,
+        "endChar": 93
+      },
+      "revId": "56969f5b6b80b34b7c26f0453f434c8e1926e08e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cef7a0fa_3367dea5",
+        "filename": "src/dawn/native/d3d12/CommandBufferD3D12.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 1366,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-14T13:33:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1fd5e873_72fd38b9",
       "range": {
         "startLine": 1366,
         "startChar": 81,
@@ -70,6 +118,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "39482381_c7164b1d",
+        "filename": "src/dawn/native/metal/CommandBufferMTL.mm",
+        "patchSetId": 7
+      },
+      "lineNbr": 1528,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-14T13:33:16Z",
+      "side": 1,
+      "message": "I\u0027ll add a helper at the same time as `NextNullTerminatedString` that\u0027s `NextNSString` and scoped to this file.",
+      "parentUuid": "2e91b03d_52930416",
+      "range": {
+        "startLine": 1528,
+        "startChar": 70,
+        "endLine": 1528,
+        "endChar": 82
+      },
+      "revId": "56969f5b6b80b34b7c26f0453f434c8e1926e08e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "836dbbca_c0366667",
@@ -83,6 +155,30 @@
       "writtenOn": "2026-07-13T20:20:12Z",
       "side": 1,
       "message": "same, 6 instances",
+      "range": {
+        "startLine": 1475,
+        "startChar": 44,
+        "endLine": 1475,
+        "endChar": 56
+      },
+      "revId": "56969f5b6b80b34b7c26f0453f434c8e1926e08e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f081e62_981e687d",
+        "filename": "src/dawn/native/vulkan/CommandBufferVk.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 1475,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-14T13:33:16Z",
+      "side": 1,
+      "message": "ditto",
+      "parentUuid": "836dbbca_c0366667",
       "range": {
         "startLine": 1475,
         "startChar": 44,
