@@ -70,6 +70,24 @@
       "parentUuid": "7914042d_a090c443",
       "revId": "43208a672cc15127469fdae8ec9c782f797d0da3",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ad80cd4_d68b9dac",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 4303746
+      },
+      "writtenOn": "2026-07-14T09:29:48Z",
+      "side": 1,
+      "message": "+1 lets wait until we have an example. I\u0027ll reply on the bug as well.",
+      "parentUuid": "6e6663ca_9757b3e1",
+      "revId": "43208a672cc15127469fdae8ec9c782f797d0da3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
