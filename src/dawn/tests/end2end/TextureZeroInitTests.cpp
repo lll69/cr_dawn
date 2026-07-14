@@ -1965,7 +1965,7 @@ TEST_P(TextureZeroInitTest, CopyTextureToBufferNonRenderableUnaligned) {
 
         // Create and initialize the destination buffer to ensure we only count the times of
         // texture lazy initialization in this test.
-        const uint64_t bufferSize = kUnalignedSize * bytesPerRow;
+        const uint64_t bufferSize = static_cast<uint64_t>(kUnalignedSize) * bytesPerRow;
         const std::vector<uint8_t> initialBufferData(bufferSize, 0u);
         wgpu::Buffer buffer = utils::CreateBufferFromData(device, initialBufferData.data(),
                                                           bufferSize, wgpu::BufferUsage::CopyDst);
@@ -2894,10 +2894,11 @@ TEST_P(CompressedTextureZeroInitTest, Copy2DArrayCompressedB2T2B) {
     std::vector<uint8_t> expected(data.size(), 0);
     for (uint32_t z = 0; z < copyExtent3D.depthOrArrayLayers; ++z) {
         for (uint32_t y = 0; y < copyHeightInBlock; ++y) {
-            DAWN_UNSAFE_TODO(memcpy(
-                &expected[copyBytesPerRow * y + copyBytesPerRow * copyRowsPerImage * z],
-                &data[copyBytesPerRow * y + copyBytesPerRow * copyRowsPerImage * z],
-                copyWidthInBlock * utils::GetTexelBlockSizeInBytes(textureDescriptor.format)));
+            DAWN_UNSAFE_TODO(
+                memcpy(&expected[copyBytesPerRow * y + copyBytesPerRow * copyRowsPerImage * z],
+                       &data[copyBytesPerRow * y + copyBytesPerRow * copyRowsPerImage * z],
+                       static_cast<size_t>(copyWidthInBlock) *
+                           utils::GetTexelBlockSizeInBytes(textureDescriptor.format)));
         }
     }
     // Check final contents
