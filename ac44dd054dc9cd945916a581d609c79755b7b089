@@ -39,6 +39,48 @@
       },
       "revId": "ac44dd054dc9cd945916a581d609c79755b7b089",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88a7ce30_96b26462",
+        "filename": "src/tint/lang/core/type/type.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2026-07-14T18:04:50Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "80e01f81_a780822f",
+      "range": {
+        "startLine": 48,
+        "startChar": 77,
+        "endLine": 48,
+        "endChar": 82
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "0201cf75_f2567710",
+          "description": "GET_AI_FIX_FOR_COMMENT prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/tint/lang/core/type/type.h",
+              "range": {
+                "startLine": 48,
+                "startChar": 0,
+                "endLine": 50,
+                "endChar": 0
+              },
+              "replacement": "    /// Type is core to Tint. (Note, this doesn\u0027t mean it\u0027s core in WGSL, it may be from an\n    /// extension but it is _not_ a dialect type.)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ac44dd054dc9cd945916a581d609c79755b7b089",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
