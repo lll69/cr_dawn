@@ -712,8 +712,56 @@ func emitBuildFiles(p *Project, fsReaderWriter oswrapper.FilesystemReaderWriter)
 			}
 			w.WriteString(common.Header(string(existing), CanonicalizePath(relTmplPath), "#"))
 
+			platformOSMap := map[string]string{
+				"tint_build_is_win":   "@platforms//os:windows",
+				"tint_build_is_linux": "@platforms//os:linux",
+				"tint_build_is_mac":   "@platforms//os:macos",
+			}
+
 			// Write the template output
-			err = templates[tmplPath].Run(w, dir, map[string]any{})
+			err = templates[tmplPath].Run(w, dir, map[string]any{
+				"ShouldSkipUnary": func(unary cnf.Unary) bool {
+					_, ok := platformOSMap[unary.Var]
+					return ok
+				},
+				"ShouldSkipOrs": func(ors cnf.Ors) bool {
+					for _, unary := range ors {
+						if !unary.Negate {
+							return false
+						}
+						if _, ok := platformOSMap[unary.Var]; !ok {
+							return false
+						}
+					}
+					return true
+				},
+				"ShouldSkipAnds": func(ands cnf.Ands) bool {
+					for _, ors := range ands {
+						for _, unary := range ors {
+							if !unary.Negate {
+								return false
+							}
+							if _, ok := platformOSMap[unary.Var]; !ok {
+								return false
+							}
+						}
+					}
+					return true
+				},
+				"PlatformLabel": func(variable string) string {
+					return platformOSMap[variable]
+				},
+				"ConditionTargetLabel": func(variable string, isNegated bool) string {
+					if label, ok := platformOSMap[variable]; ok {
+						return label
+					}
+					suffix := "_true"
+					if isNegated {
+						suffix = "_false"
+					}
+					return "//src/tint:" + variable + suffix
+				},
+			})
 			if err != nil {
 				return nil, err
 			}
