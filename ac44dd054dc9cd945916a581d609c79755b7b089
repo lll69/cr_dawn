@@ -16,6 +16,29 @@
       "message": "PTAL.",
       "revId": "ac44dd054dc9cd945916a581d609c79755b7b089",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80e01f81_a780822f",
+        "filename": "src/tint/lang/core/type/type.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2026-07-14T18:02:42Z",
+      "side": 1,
+      "message": "nit: maybe -\u003e may be",
+      "range": {
+        "startLine": 48,
+        "startChar": 77,
+        "endLine": 48,
+        "endChar": 82
+      },
+      "revId": "ac44dd054dc9cd945916a581d609c79755b7b089",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
