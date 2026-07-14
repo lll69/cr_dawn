@@ -45,8 +45,7 @@ inline constexpr size_t kMetalBufferTableSize = 31;
 // The layout of ImmediateBlock:
 // struct ImmediateBlock {
 //    - Normal render/compute immediates, ref to ImmediateLayout.h
-//    - Optional Paddings to align the following vec4 to 16 bytes
-//    - Storage Buffer sizes - vec4<u32> arrays
+//    - Storage Buffer sizes - tightly packed array<u32>
 // };
 inline constexpr size_t kImmediateBlockBufferSlot = kMetalBufferTableSize - 1;
 // The number of Metal buffers Dawn can use in a generic way (i.e. that aren't reserved)
