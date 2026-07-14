@@ -336,6 +336,7 @@ void Functional::CheckFunction(const Function* func) {
         CheckFunctionParam(param);
     }
 
+    CheckType(func->ReturnType(), [&]() -> diag::Diagnostic& { return AddError(func); });
     CheckBlock(func->Block());
 }
 
@@ -465,6 +466,8 @@ void Functional::CheckFunctionParam(const FunctionParam* param) {
                             << ", must be constructible, a pointer, or a handle";
         }
     }
+
+    CheckType(param->Type(), [&]() -> diag::Diagnostic& { return AddError(param); });
 
     AddressSpace address_space = AddressSpace::kUndefined;
     auto* mv = param->Type()->As<core::type::MemoryView>();
@@ -1615,6 +1618,13 @@ void Functional::CheckReturn(const Return* ret) {
     } else if (ret->Value()->Type() != func->ReturnType()) {
         AddError(ret) << "return value type " << NameOf(ret->Value()->Type())
                       << " does not match function return type " << NameOf(func->ReturnType());
+    }
+}
+
+void Functional::CheckType(const core::type::Type* ty, std::function<diag::Diagnostic&()> diag) {
+    // Types can get re-used many times, only validate each type once
+    if (!already_validated_types_.Add(ty)) {
+        return;
     }
 }
 

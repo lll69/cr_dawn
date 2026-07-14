@@ -165,6 +165,8 @@ class Functional {
     void CheckUserCall(const UserCall* call);
     void CheckVar(const Var* var);
 
+    void CheckType(const core::type::Type* ty, std::function<diag::Diagnostic&()> diag);
+
     const Module& ir_;
     diag::List& diag_;
     ErrorSource error_source_;
@@ -178,6 +180,7 @@ class Functional {
     Hashset<OverrideId, 8> seen_override_ids_;
     Hashmap<const Loop*, const Continue*, 4> first_continues_;
     Hashset<std::string, 4> entry_point_names_;
+    Hashset<const core::type::Type*, 16> already_validated_types_{};
 };
 
 }  // namespace tint::core::ir::validator
