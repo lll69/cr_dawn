@@ -35,6 +35,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "83ec6b19_043d5d0a",
+        "filename": "src/dawn/native/CommandEncoder.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 2223,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-14T14:27:58Z",
+      "side": 1,
+      "message": "Done, note that we won\u0027t spanify this function and instead we will remove it sometime during the summer.",
+      "parentUuid": "3cca3c5f_71355d82",
+      "revId": "aaf7f3530b9fc0bede46e35b66236e95c25eee27",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a6d831d2_f163bfb8",
@@ -52,6 +70,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "feab860e_3872560c",
+        "filename": "src/dawn/native/Commands.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-14T14:27:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a6d831d2_f163bfb8",
+      "revId": "aaf7f3530b9fc0bede46e35b66236e95c25eee27",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3e1a9a56_f2e15979",
@@ -65,6 +101,24 @@
       "writtenOn": "2026-07-13T22:34:15Z",
       "side": 1,
       "message": "nit: nice to be checked too, and when we get to C++23 we can use the range constructor.\n```suggestion\n    return {out.begin(), out.end()};\n```",
+      "revId": "aaf7f3530b9fc0bede46e35b66236e95c25eee27",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91dae20a_a84b6ebd",
+        "filename": "src/dawn/native/Commands.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-14T14:27:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e1a9a56_f2e15979",
       "revId": "aaf7f3530b9fc0bede46e35b66236e95c25eee27",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }

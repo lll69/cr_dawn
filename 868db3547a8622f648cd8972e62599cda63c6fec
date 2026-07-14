@@ -93,6 +93,30 @@
       },
       "revId": "868db3547a8622f648cd8972e62599cda63c6fec",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "481df906_0cdaa30d",
+        "filename": "src/dawn/native/Commands.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 481,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-14T14:27:58Z",
+      "side": 1,
+      "message": "As per https://dawn-review.git.corp.google.com/c/dawn/+/323079/comment/0e2c8e0b_e6ab1854/ this will be done by adding a `NextNullTerminatedString` function.",
+      "parentUuid": "72a717d6_e3515759",
+      "range": {
+        "startLine": 481,
+        "startChar": 84,
+        "endLine": 481,
+        "endChar": 98
+      },
+      "revId": "868db3547a8622f648cd8972e62599cda63c6fec",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
