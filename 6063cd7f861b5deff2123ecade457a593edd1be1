@@ -229,6 +229,24 @@
       "message": "ditto",
       "revId": "6063cd7f861b5deff2123ecade457a593edd1be1",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f5a9786_ad7b1a72",
+        "filename": "src/dawn/native/d3d12/CommandBufferD3D12.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1837,
+      "author": {
+        "id": 1001591
+      },
+      "writtenOn": "2026-07-14T21:10:38Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "8cef7371_b4303bac",
+      "revId": "6063cd7f861b5deff2123ecade457a593edd1be1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
