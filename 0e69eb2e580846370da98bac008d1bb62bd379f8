@@ -16,6 +16,24 @@
       "message": "I assume the builders do some clever caching that makes this not an issue, but just a heads up that this is the step that will check out the large model file from CIPD, which is by far the heaviest part of the end-to-end build and run loop for this benchmark.",
       "revId": "0e69eb2e580846370da98bac008d1bb62bd379f8",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71cf19f3_05594708",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000277
+      },
+      "writtenOn": "2026-07-14T18:28:03Z",
+      "side": 1,
+      "message": "Ack. If dawn-linux-x64-nvidia-gtx1660-rel and dawn-mac-arm64-apple-m2-rel will start timing out bot_update, we\u0027ll need to use `use_test_trigger_cas` on them, which Brian implemented for ANGLE in anglebug.com/514246372.",
+      "parentUuid": "e3bd75e8_ffe7c63a",
+      "revId": "0e69eb2e580846370da98bac008d1bb62bd379f8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
