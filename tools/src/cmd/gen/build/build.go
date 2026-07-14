@@ -713,7 +713,68 @@ func emitBuildFiles(p *Project, fsReaderWriter oswrapper.FilesystemReaderWriter)
 			w.WriteString(common.Header(string(existing), CanonicalizePath(relTmplPath), "#"))
 
 			// Write the template output
-			err = templates[tmplPath].Run(w, dir, map[string]any{})
+			err = templates[tmplPath].Run(w, dir, map[string]any{
+				"IsNegativeCondition": func(cond cnf.Expr) bool {
+					if len(cond) == 0 {
+						return false
+					}
+					for _, ors := range cond {
+						for _, unary := range ors {
+							if !unary.Negate {
+								return false
+							}
+						}
+					}
+					return true
+				},
+				"GetPositiveVarsOfNegativeCondition": func(cond cnf.Expr) []string {
+					vars := []string{}
+					seen := map[string]bool{}
+					for _, ors := range cond {
+						for _, unary := range ors {
+							if unary.Negate && !seen[unary.Var] {
+								seen[unary.Var] = true
+								vars = append(vars, unary.Var)
+							}
+						}
+					}
+					sort.Strings(vars)
+					return vars
+				},
+				"ShouldSkipUnary": func(unary cnf.Unary) bool {
+					return unary.Var == "tint_build_is_win" || unary.Var == "tint_build_is_linux" || unary.Var == "tint_build_is_mac"
+				},
+				"ShouldSkipOrs": func(ors cnf.Ors) bool {
+					for _, unary := range ors {
+						if !unary.Negate || (unary.Var != "tint_build_is_win" && unary.Var != "tint_build_is_linux" && unary.Var != "tint_build_is_mac") {
+							return false
+						}
+					}
+					return true
+				},
+				"ShouldSkipAnds": func(ands cnf.Ands) bool {
+					for _, ors := range ands {
+						for _, unary := range ors {
+							if !unary.Negate || (unary.Var != "tint_build_is_win" && unary.Var != "tint_build_is_linux" && unary.Var != "tint_build_is_mac") {
+								return false
+							}
+						}
+					}
+					return true
+				},
+				"PlatformLabel": func(variable string) string {
+					switch variable {
+					case "tint_build_is_win":
+						return "@platforms//os:windows"
+					case "tint_build_is_linux":
+						return "@platforms//os:linux"
+					case "tint_build_is_mac":
+						return "@platforms//os:macos"
+					default:
+						return ""
+					}
+				},
+			})
 			if err != nil {
 				return nil, err
 			}
