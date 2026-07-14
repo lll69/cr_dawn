@@ -712,8 +712,65 @@ func emitBuildFiles(p *Project, fsReaderWriter oswrapper.FilesystemReaderWriter)
 			}
 			w.WriteString(common.Header(string(existing), CanonicalizePath(relTmplPath), "#"))
 
+			// platformOSMap maps Tint's build-flag variables to standard Bazel platform constraints.
+			// This makes it easier for clients to build w/o needing to set too many flags.
+			platformOSMap := map[string]string{
+				"tint_build_is_win":   "@platforms//os:windows",
+				"tint_build_is_linux": "@platforms//os:linux",
+				"tint_build_is_mac":   "@platforms//os:macos",
+			}
+
 			// Write the template output
-			err = templates[tmplPath].Run(w, dir, map[string]any{})
+			err = templates[tmplPath].Run(w, dir, map[string]any{
+				"ShouldSkipUnary": func(unary cnf.Unary) bool {
+					_, ok := platformOSMap[unary.Var]
+					return ok
+				},
+				"ShouldSkipOrs": func(ors cnf.Ors) bool {
+					for _, unary := range ors {
+						if !unary.Negate {
+							return false
+						}
+						if _, ok := platformOSMap[unary.Var]; !ok {
+							return false
+						}
+					}
+					return true
+				},
+				"ShouldSkipAnds": func(ands cnf.Ands) bool {
+					for _, ors := range ands {
+						for _, unary := range ors {
+							if !unary.Negate {
+								return false
+							}
+							if _, ok := platformOSMap[unary.Var]; !ok {
+								return false
+							}
+						}
+					}
+					return true
+				},
+				"PlatformLabel": func(variable string) string {
+					return platformOSMap[variable]
+				},
+				// ConditionTargetLabel returns a Bazel target label for a build variable and optional negation.
+				// For platform constraints, it returns the standard @platforms//os target.
+				// For custom flags, it returns the global //src/tint config settings.
+				//
+				// Examples:
+				//   ConditionTargetLabel("tint_build_is_win", false)     => "@platforms//os:windows"
+				//   ConditionTargetLabel("tint_build_glsl_writer", true) => "//src/tint:tint_build_glsl_writer_false"
+				"ConditionTargetLabel": func(variable string, isNegated bool) string {
+					if label, ok := platformOSMap[variable]; ok {
+						return label
+					}
+					suffix := "_true"
+					if isNegated {
+						suffix = "_false"
+					}
+					return "//src/tint:" + variable + suffix
+				},
+			})
 			if err != nil {
 				return nil, err
 			}
