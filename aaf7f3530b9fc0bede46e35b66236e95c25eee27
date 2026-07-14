@@ -18,6 +18,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e18d00af_83ae1803",
+        "filename": "src/dawn/native/CommandAllocator.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-14T14:42:04Z",
+      "side": 1,
+      "message": "Done using a DAWN_CHECK in both Allocate and AllocateData.",
+      "parentUuid": "64fac396_0edf0346",
+      "revId": "aaf7f3530b9fc0bede46e35b66236e95c25eee27",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3cca3c5f_71355d82",
