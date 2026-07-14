@@ -16,6 +16,23 @@
       "message": "PTAL, thanks!",
       "revId": "0d9c6a49684977167c23da0595fdd8d7a5e71912",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0eaafb8_07b6a47d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2026-07-14T13:52:39Z",
+      "side": 1,
+      "message": "Can you enable the f16 immediate tests in the expectation file so we can see them start passing with this CL? I believe they should have been added to expectations when we rolled CTS last.",
+      "revId": "0d9c6a49684977167c23da0595fdd8d7a5e71912",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
