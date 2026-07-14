@@ -196,6 +196,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb46928f_803dda09",
+        "filename": "src/dawn/native/d3d11/CommandBufferD3D11.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 793,
+      "author": {
+        "id": 1001591
+      },
+      "writtenOn": "2026-07-14T21:09:29Z",
+      "side": 1,
+      "message": "Given Kai\u0027s last message, I think this is in a good place to land. If we want to investigate this specific call further it probably deserves it\u0027s own issue.",
+      "parentUuid": "c05d025b_4996953e",
+      "revId": "6063cd7f861b5deff2123ecade457a593edd1be1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8cef7371_b4303bac",
