@@ -88,6 +88,24 @@
       "parentUuid": "6e6663ca_9757b3e1",
       "revId": "43208a672cc15127469fdae8ec9c782f797d0da3",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2777aa92_a4d95c2b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 4303746
+      },
+      "writtenOn": "2026-07-14T09:41:15Z",
+      "side": 1,
+      "message": "Although I do see some examples of [memcmp](https://source.chromium.org/chromium/chromium/src/+/main:third_party/dawn/src/dawn/native/ImmediatesTracker.h;l\u003d83;drc\u003df6c6358c226dbf0466fa37955a600070f5ed0333) which is commonly replaced by equality operators for spans, so you might want to clean those up to use span comparisons.",
+      "parentUuid": "1ad80cd4_d68b9dac",
+      "revId": "43208a672cc15127469fdae8ec9c782f797d0da3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
