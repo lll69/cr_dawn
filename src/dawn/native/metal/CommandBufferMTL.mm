@@ -1523,7 +1523,7 @@ MaybeError CommandBuffer::FillCommands(CommandRecordingContext* commandContext) 
 
             case Command::PushDebugGroup: {
                 PushDebugGroupCmd* cmd = mCommands.NextCommand<PushDebugGroupCmd>();
-                Span<const char> label = mCommands.NextData<char>(cmd->length + 1);
+                std::string_view label = NextNullTerminatedString(&mCommands, cmd->length);
                 NSRef<NSString> mtlLabel =
                     AcquireNSRef([[NSString alloc] initWithUTF8String:label.data()]);
                 [commandContext->GetCommands() pushDebugGroup:mtlLabel.Get()];
@@ -1716,7 +1716,7 @@ MaybeError CommandBuffer::EncodeComputePass(CommandRecordingContext* commandCont
 
             case Command::InsertDebugMarker: {
                 InsertDebugMarkerCmd* cmd = mCommands.NextCommand<InsertDebugMarkerCmd>();
-                Span<const char> label = mCommands.NextData<char>(cmd->length + 1);
+                std::string_view label = NextNullTerminatedString(&mCommands, cmd->length);
                 NSRef<NSString> mtlLabel =
                     AcquireNSRef([[NSString alloc] initWithUTF8String:label.data()]);
                 [encoder insertDebugSignpost:mtlLabel.Get()];
@@ -1732,7 +1732,7 @@ MaybeError CommandBuffer::EncodeComputePass(CommandRecordingContext* commandCont
 
             case Command::PushDebugGroup: {
                 PushDebugGroupCmd* cmd = mCommands.NextCommand<PushDebugGroupCmd>();
-                Span<const char> label = mCommands.NextData<char>(cmd->length + 1);
+                std::string_view label = NextNullTerminatedString(&mCommands, cmd->length);
                 NSRef<NSString> mtlLabel =
                     AcquireNSRef([[NSString alloc] initWithUTF8String:label.data()]);
                 [encoder pushDebugGroup:mtlLabel.Get()];
@@ -1951,7 +1951,7 @@ MaybeError CommandBuffer::EncodeRenderPass(
 
             case Command::InsertDebugMarker: {
                 InsertDebugMarkerCmd* cmd = iter->NextCommand<InsertDebugMarkerCmd>();
-                Span<const char> label = iter->NextData<char>(cmd->length + 1);
+                std::string_view label = NextNullTerminatedString(iter, cmd->length);
                 NSRef<NSString> mtlLabel =
                     AcquireNSRef([[NSString alloc] initWithUTF8String:label.data()]);
                 [encoder insertDebugSignpost:mtlLabel.Get()];
@@ -1967,7 +1967,7 @@ MaybeError CommandBuffer::EncodeRenderPass(
 
             case Command::PushDebugGroup: {
                 PushDebugGroupCmd* cmd = iter->NextCommand<PushDebugGroupCmd>();
-                Span<const char> label = iter->NextData<char>(cmd->length + 1);
+                std::string_view label = NextNullTerminatedString(iter, cmd->length);
                 NSRef<NSString> mtlLabel =
                     AcquireNSRef([[NSString alloc] initWithUTF8String:label.data()]);
                 [encoder pushDebugGroup:mtlLabel.Get()];
