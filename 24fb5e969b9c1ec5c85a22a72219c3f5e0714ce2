@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d606fe53_7cebb46d",
+        "filename": "src/dawn/native/Buffer.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1002831
+      },
+      "writtenOn": "2026-07-14T20:14:11Z",
+      "side": 1,
+      "message": "As per our discussion offline, maybe rename to something more reflective that this is representing the \"valid\" mapped region of the last map async call.",
+      "range": {
+        "startLine": 166,
+        "startChar": 4,
+        "endLine": 166,
+        "endChar": 20
+      },
+      "revId": "24fb5e969b9c1ec5c85a22a72219c3f5e0714ce2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a8a561d_701f0e3b",
+        "filename": "src/dawn/native/Buffer.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1002831
+      },
+      "writtenOn": "2026-07-14T20:14:11Z",
+      "side": 1,
+      "message": "nit. I think it would be helpful to add some comments here about this member and how it\u0027s a pointer to potentially invalid memory before applying the map async offset. It would help explain why we need the `GetMapping()` to get the ACTUAL valid mapped region, and then why we need to the `offset - offsetFromBase` call later on as well.",
+      "range": {
+        "startLine": 332,
+        "startChar": 4,
+        "endLine": 332,
+        "endChar": 62
+      },
+      "revId": "24fb5e969b9c1ec5c85a22a72219c3f5e0714ce2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
