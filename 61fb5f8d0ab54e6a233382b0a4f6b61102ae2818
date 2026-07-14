@@ -1,0 +1,228 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffe8212c_51cec3d2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000193
+      },
+      "writtenOn": "2026-07-14T21:25:00Z",
+      "side": 1,
+      "message": "Words got swapped?",
+      "range": {
+        "startLine": 13,
+        "startChar": 20,
+        "endLine": 13,
+        "endChar": 34
+      },
+      "revId": "61fb5f8d0ab54e6a233382b0a4f6b61102ae2818",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2857fa6_dfab12d0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000193
+      },
+      "writtenOn": "2026-07-14T21:25:00Z",
+      "side": 1,
+      "message": "Overall looks fine, although I\u0027m not very familiar with fuzzing so I definitely could have missed something.",
+      "revId": "61fb5f8d0ab54e6a233382b0a4f6b61102ae2818",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee7e2523_c449abd6",
+        "filename": "tools/src/cmd/fuzz/experiment.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1000193
+      },
+      "writtenOn": "2026-07-14T21:25:00Z",
+      "side": 1,
+      "message": "Nit: Use a string enum instead of a plain string if there are only a few valid values?",
+      "range": {
+        "startLine": 83,
+        "startChar": 1,
+        "endLine": 83,
+        "endChar": 75
+      },
+      "revId": "61fb5f8d0ab54e6a233382b0a4f6b61102ae2818",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ee9d630_6d1d1cd9",
+        "filename": "tools/src/cmd/fuzz/experiment.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1000193
+      },
+      "writtenOn": "2026-07-14T21:25:00Z",
+      "side": 1,
+      "message": "Ditto?",
+      "range": {
+        "startLine": 87,
+        "startChar": 1,
+        "endLine": 87,
+        "endChar": 65
+      },
+      "revId": "61fb5f8d0ab54e6a233382b0a4f6b61102ae2818",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "085ec055_d16e79f4",
+        "filename": "tools/src/cmd/fuzz/experiment.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1000193
+      },
+      "writtenOn": "2026-07-14T21:25:00Z",
+      "side": 1,
+      "message": "Since this is looping over the same slice and performing the same switch/case checks, it seems like the two should just be combined?",
+      "range": {
+        "startLine": 261,
+        "startChar": 2,
+        "endLine": 268,
+        "endChar": 3
+      },
+      "revId": "61fb5f8d0ab54e6a233382b0a4f6b61102ae2818",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7cb311c_f7b6da05",
+        "filename": "tools/src/cmd/fuzz/experiment.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1000193
+      },
+      "writtenOn": "2026-07-14T21:25:00Z",
+      "side": 1,
+      "message": "Nit: Might be better to collect lines in a slice and use `strings.Join()`? That\u0027s the idiomatic way of doing things in Python, not sure about Go. IMO it\u0027s nicer since it\u0027s clearer about what the resulting string will look, particularly if there are a lot of line breaks scattered around.",
+      "range": {
+        "startLine": 314,
+        "startChar": 2,
+        "endLine": 323,
+        "endChar": 20
+      },
+      "revId": "61fb5f8d0ab54e6a233382b0a4f6b61102ae2818",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "586be061_325b430c",
+        "filename": "tools/src/cmd/fuzz/experiment.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1000193
+      },
+      "writtenOn": "2026-07-14T21:25:00Z",
+      "side": 1,
+      "message": "Nit: `Println` instead of `Printf` since you aren\u0027t actually formatting anything? I thought we had presubmit checks that complained about this specific thing.",
+      "range": {
+        "startLine": 333,
+        "startChar": 5,
+        "endLine": 333,
+        "endChar": 11
+      },
+      "revId": "61fb5f8d0ab54e6a233382b0a4f6b61102ae2818",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2203ba80_de9392cc",
+        "filename": "tools/src/cmd/fuzz/experiment.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1000193
+      },
+      "writtenOn": "2026-07-14T21:25:00Z",
+      "side": 1,
+      "message": "Nit: `Fprintln` to avoid the need for the `\\n`. Ditto in other places in the file.",
+      "range": {
+        "startLine": 334,
+        "startChar": 5,
+        "endLine": 334,
+        "endChar": 11
+      },
+      "revId": "61fb5f8d0ab54e6a233382b0a4f6b61102ae2818",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7147de90_58f7e012",
+        "filename": "tools/src/cmd/fuzz/experiment.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 669,
+      "author": {
+        "id": 1000193
+      },
+      "writtenOn": "2026-07-14T21:25:00Z",
+      "side": 1,
+      "message": "Since this string value is used in a number of places that (I think) should always stay in sync, this seems like this should be a constant.",
+      "range": {
+        "startLine": 669,
+        "startChar": 35,
+        "endLine": 669,
+        "endChar": 44
+      },
+      "revId": "61fb5f8d0ab54e6a233382b0a4f6b61102ae2818",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0bfd359e_35bed6b5",
+        "filename": "tools/src/cmd/fuzz/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1000193
+      },
+      "writtenOn": "2026-07-14T21:25:00Z",
+      "side": 1,
+      "message": "Nit: This is getting long enough that Gerrit has to wrap the line, so probably better wrap in parens and manually add a line break where it makes sense.",
+      "range": {
+        "startLine": 313,
+        "startChar": 4,
+        "endLine": 313,
+        "endChar": 134
+      },
+      "revId": "61fb5f8d0ab54e6a233382b0a4f6b61102ae2818",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
