@@ -142,6 +142,30 @@
       },
       "revId": "c753b53e7317a9ea8add9451c0879fd615f312ed",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2fed2b6_c8295d06",
+        "filename": "src/utils/heap_array_nocompile.nc",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-14T14:43:32Z",
+      "side": 1,
+      "message": "Yeah I\u0027ll do that. Abandoning this CL.",
+      "parentUuid": "4e30b86f_12861521",
+      "range": {
+        "startLine": 73,
+        "startChar": 4,
+        "endLine": 73,
+        "endChar": 55
+      },
+      "revId": "c753b53e7317a9ea8add9451c0879fd615f312ed",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
