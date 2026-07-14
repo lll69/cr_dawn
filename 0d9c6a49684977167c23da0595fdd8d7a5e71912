@@ -70,6 +70,23 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7054be3b_e7463707",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3758334
+      },
+      "writtenOn": "2026-07-14T15:23:43Z",
+      "side": 1,
+      "message": "Seems bots are unhappy. I\u0027ll handle it.",
+      "revId": "0d9c6a49684977167c23da0595fdd8d7a5e71912",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bdb4d266_08c55de3",
@@ -100,6 +117,24 @@
       "writtenOn": "2026-07-14T14:59:58Z",
       "side": 1,
       "message": "This is copy pasted from `ShaderF16`, but is it still needed? It\u0027s quite a hack that we gate extension checks on toggles like that.",
+      "revId": "0d9c6a49684977167c23da0595fdd8d7a5e71912",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15972578_4be9df4c",
+        "filename": "src/dawn/tests/end2end/ImmediateDataTests.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 3758334
+      },
+      "writtenOn": "2026-07-14T15:23:43Z",
+      "side": 1,
+      "message": "Let\u0027s split f16 test cases out to a new test suites and get rid of this check.",
+      "parentUuid": "04d0d7d8_1f927373",
       "revId": "0d9c6a49684977167c23da0595fdd8d7a5e71912",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -174,6 +209,24 @@
       "writtenOn": "2026-07-14T14:09:00Z",
       "side": 1,
       "message": "Why was this not needed before the f16 change?",
+      "revId": "0d9c6a49684977167c23da0595fdd8d7a5e71912",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "702de967_2503be17",
+        "filename": "src/tint/lang/spirv/writer/raise/raise.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 3758334
+      },
+      "writtenOn": "2026-07-14T15:23:43Z",
+      "side": 1,
+      "message": "I think it also runs BlockDecoratedStrcuts, see line 192",
+      "parentUuid": "6a466176_356da0c1",
       "revId": "0d9c6a49684977167c23da0595fdd8d7a5e71912",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
