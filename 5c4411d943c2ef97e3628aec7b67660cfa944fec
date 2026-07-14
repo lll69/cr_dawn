@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88a3fd28_4ab37f8d",
+        "filename": "src/dawn/native/Buffer.cpp",
+        "patchSetId": 23
+      },
+      "lineNbr": 835,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-14T08:26:47Z",
+      "side": 1,
+      "message": "The CQ failures are most likely because `kWholeMapSize` is passed here. We should ASSERT that it isn\u0027t the case, and fix all callers to decay the size prior.",
+      "revId": "5c4411d943c2ef97e3628aec7b67660cfa944fec",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a4913b3_34d3fb1e",
+        "filename": "src/dawn/native/Buffer.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-14T08:26:47Z",
+      "side": 1,
+      "message": "```suggestion\n        Span\u003cstd::byte\u003e SubspanFromBase(size_t offset, size_t size) const;\n```",
+      "revId": "5c4411d943c2ef97e3628aec7b67660cfa944fec",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4aa6c98b_13ef1ffe",
+        "filename": "src/dawn/native/Buffer.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-14T08:26:47Z",
+      "side": 1,
+      "message": "Won\u0027t we want to return a const ref in the future?",
+      "revId": "5c4411d943c2ef97e3628aec7b67660cfa944fec",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
