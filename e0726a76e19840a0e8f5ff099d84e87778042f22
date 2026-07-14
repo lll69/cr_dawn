@@ -20,6 +20,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "2ec43b24_984a6817",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2026-07-14T06:01:07Z",
+      "side": 1,
+      "message": "PTAL, thanks!",
+      "revId": "e0726a76e19840a0e8f5ff099d84e87778042f22",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "08d3b6ce_8a1dc142",
         "filename": "src/dawn/tests/unittests/native/CreatePipelineAsyncEventTests.cpp",
         "patchSetId": 1
