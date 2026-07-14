@@ -75,6 +75,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d231b14_20cb3c7e",
+        "filename": "src/tint/lang/wgsl/reader/program_to_ir/program_to_ir.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1171,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2026-07-14T17:04:28Z",
+      "side": 1,
+      "message": "I dislike the `;` syntax inside an `if` so prefer to leave these as separate.",
+      "parentUuid": "044fff0a_dff6e86a",
+      "range": {
+        "startLine": 1170,
+        "startChar": 0,
+        "endLine": 1171,
+        "endChar": 0
+      },
+      "revId": "83dc85c0dcbbaaabf67475f85f47b1fc413b6788",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3bb40b04_6e6d12d9",
@@ -98,6 +122,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c9564bc_612fefca",
+        "filename": "src/tint/lang/wgsl/reader/program_to_ir/program_to_ir.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1422,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2026-07-14T17:04:28Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "3bb40b04_6e6d12d9",
+      "range": {
+        "startLine": 1421,
+        "startChar": 0,
+        "endLine": 1422,
+        "endChar": 0
+      },
+      "revId": "83dc85c0dcbbaaabf67475f85f47b1fc413b6788",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "00512aa7_0c2cb502",
@@ -111,6 +159,30 @@
       "writtenOn": "2026-07-14T16:55:32Z",
       "side": 1,
       "message": "Please fix this WARNING reported by ClangTidy: check: readability-redundant-nested-if\n\nnested \u0027if\u0027 statements can be merged tog...\n\ncheck: readability-redundant-nested-if\n\nnested \u0027if\u0027 statements can be merged together (https://clang.llvm.org/extra/clang-tidy/checks/readability/redundant-nested-if.html)\n\n(Note: You can add `Skip-Clang-Tidy-Checks: readability-redundant-nested-if` footer to the CL description to skip the check)\n\n(Lint observed on `linux-clang-tidy-rel`, but not on `android-clang-tidy-rel` or `mac-clang-tidy-rel`)",
+      "range": {
+        "startLine": 1440,
+        "startChar": 0,
+        "endLine": 1441,
+        "endChar": 0
+      },
+      "revId": "83dc85c0dcbbaaabf67475f85f47b1fc413b6788",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfc1dbc6_034f01a1",
+        "filename": "src/tint/lang/wgsl/reader/program_to_ir/program_to_ir.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1441,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2026-07-14T17:04:28Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "00512aa7_0c2cb502",
       "range": {
         "startLine": 1440,
         "startChar": 0,
