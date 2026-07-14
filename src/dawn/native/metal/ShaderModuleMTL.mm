@@ -33,7 +33,6 @@
 
 #include "dawn/platform/DawnPlatform.h"
 #include "src/dawn/common/MatchVariant.h"
-#include "src/dawn/common/Math.h"
 #include "src/dawn/common/Range.h"
 #include "src/dawn/native/Adapter.h"
 #include "src/dawn/native/BindGroupLayout.h"
@@ -281,10 +280,11 @@ ResultOrError<CacheResult<MslCompilation>> TranslateToMSL(
     }
 
     if (!arrayLengthFromConstants.bindpoint_to_size_index.empty()) {
-        // Based on Immediate block layouts describes in PipelineLayoutMTL.h, it requires
-        // vec4<u32> array aligns to 16 bytes.
+        // The storage buffer sizes are stored as a tightly packed array<u32> immediately after the
+        // pipeline immediates, so the start offset is 4-byte aligned. This must match the
+        // bufferSizeOffset computed on the upload side in CommandBufferMTL.mm.
         arrayLengthFromConstants.buffer_sizes_offset =
-            RoundUp(pipelineImmediateMask.count() * kImmediateElementByteSize, 16);
+            pipelineImmediateMask.count() * kImmediateElementByteSize;
     }
 
     std::unordered_map<uint32_t, uint32_t> pixelLocalAttachments;
