@@ -71,6 +71,57 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "04d0d7d8_1f927373",
+        "filename": "src/dawn/tests/end2end/ImmediateDataTests.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-14T14:59:58Z",
+      "side": 1,
+      "message": "This is copy pasted from `ShaderF16`, but is it still needed? It\u0027s quite a hack that we gate extension checks on toggles like that.",
+      "revId": "0d9c6a49684977167c23da0595fdd8d7a5e71912",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ae332ba_0af0bc78",
+        "filename": "src/dawn/tests/end2end/ImmediateDataTests.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-14T14:59:58Z",
+      "side": 1,
+      "message": "Why is this one needed in addition to the check for `HasFeature`?",
+      "revId": "0d9c6a49684977167c23da0595fdd8d7a5e71912",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "519ce2cd_90fc9435",
+        "filename": "src/dawn/tests/end2end/ImmediateDataTests.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-14T14:59:58Z",
+      "side": 1,
+      "message": "Could we have only 3 values to check what happens if the last uint32_t is partially used?",
+      "revId": "0d9c6a49684977167c23da0595fdd8d7a5e71912",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5b244645_186498b9",
         "filename": "src/tint/lang/spirv/writer/raise/raise.cc",
         "patchSetId": 4
