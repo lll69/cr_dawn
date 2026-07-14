@@ -229,6 +229,24 @@
       "parentUuid": "6a466176_356da0c1",
       "revId": "0d9c6a49684977167c23da0595fdd8d7a5e71912",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4e4d123_974eb8bb",
+        "filename": "src/tint/lang/spirv/writer/raise/raise.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2026-07-14T15:29:40Z",
+      "side": 1,
+      "message": "Why can\u0027t we combine this DecomposeAccess call with the previous one? We\u0027d prefer to not have to run transforms multiple times if possible, so if we can just set immediates to true in the config above and the min binding size, then it will already be running the block decorated structs transform, no?",
+      "parentUuid": "702de967_2503be17",
+      "revId": "0d9c6a49684977167c23da0595fdd8d7a5e71912",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
