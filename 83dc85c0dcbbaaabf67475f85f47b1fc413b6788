@@ -72,6 +72,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a035ca74_922c741e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2026-07-14T17:11:16Z",
+      "side": 1,
+      "message": "The second option I think then is probably the best for our code base since it makes it explicit the condition is a compound condition instead of having an implicit \u0027and\u0027 for the nested ifs.",
+      "parentUuid": "6b06c845_1beeefb4",
+      "revId": "83dc85c0dcbbaaabf67475f85f47b1fc413b6788",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "044fff0a_dff6e86a",
         "filename": "src/tint/lang/wgsl/reader/program_to_ir/program_to_ir.cc",
         "patchSetId": 2
