@@ -33,6 +33,92 @@
       "message": "LGTM.",
       "revId": "83dc85c0dcbbaaabf67475f85f47b1fc413b6788",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0043335_9d793659",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2026-07-14T16:55:32Z",
+      "side": 1,
+      "message": "lgtm other than style nits.\n\nI would prefer converting `if (auto* var \u003d ...) { if (cond) { ...` to `if (auto* var \u003d ...; cond) {`, but would be fine with `auto* var \u003d ... if (var \u0026\u0026 cond) { ...` if you prefer.",
+      "revId": "83dc85c0dcbbaaabf67475f85f47b1fc413b6788",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "044fff0a_dff6e86a",
+        "filename": "src/tint/lang/wgsl/reader/program_to_ir/program_to_ir.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1171,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2026-07-14T16:55:32Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by ClangTidy: check: readability-redundant-nested-if\n\nnested \u0027if\u0027 statements can be merged tog...\n\ncheck: readability-redundant-nested-if\n\nnested \u0027if\u0027 statements can be merged together (https://clang.llvm.org/extra/clang-tidy/checks/readability/redundant-nested-if.html)\n\n(Note: You can add `Skip-Clang-Tidy-Checks: readability-redundant-nested-if` footer to the CL description to skip the check)\n\n(Lint observed on `android-clang-tidy-rel`, but not on `linux-clang-tidy-rel` or `mac-clang-tidy-rel`)",
+      "range": {
+        "startLine": 1170,
+        "startChar": 0,
+        "endLine": 1171,
+        "endChar": 0
+      },
+      "revId": "83dc85c0dcbbaaabf67475f85f47b1fc413b6788",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3bb40b04_6e6d12d9",
+        "filename": "src/tint/lang/wgsl/reader/program_to_ir/program_to_ir.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1422,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2026-07-14T16:55:32Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by ClangTidy: check: readability-redundant-nested-if\n\nnested \u0027if\u0027 statements can be merged tog...\n\ncheck: readability-redundant-nested-if\n\nnested \u0027if\u0027 statements can be merged together (https://clang.llvm.org/extra/clang-tidy/checks/readability/redundant-nested-if.html)\n\n(Note: You can add `Skip-Clang-Tidy-Checks: readability-redundant-nested-if` footer to the CL description to skip the check)\n\n(Lint observed on `mac-clang-tidy-rel`, but not on `android-clang-tidy-rel` or `linux-clang-tidy-rel`)",
+      "range": {
+        "startLine": 1421,
+        "startChar": 0,
+        "endLine": 1422,
+        "endChar": 0
+      },
+      "revId": "83dc85c0dcbbaaabf67475f85f47b1fc413b6788",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00512aa7_0c2cb502",
+        "filename": "src/tint/lang/wgsl/reader/program_to_ir/program_to_ir.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1441,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2026-07-14T16:55:32Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by ClangTidy: check: readability-redundant-nested-if\n\nnested \u0027if\u0027 statements can be merged tog...\n\ncheck: readability-redundant-nested-if\n\nnested \u0027if\u0027 statements can be merged together (https://clang.llvm.org/extra/clang-tidy/checks/readability/redundant-nested-if.html)\n\n(Note: You can add `Skip-Clang-Tidy-Checks: readability-redundant-nested-if` footer to the CL description to skip the check)\n\n(Lint observed on `linux-clang-tidy-rel`, but not on `android-clang-tidy-rel` or `mac-clang-tidy-rel`)",
+      "range": {
+        "startLine": 1440,
+        "startChar": 0,
+        "endLine": 1441,
+        "endChar": 0
+      },
+      "revId": "83dc85c0dcbbaaabf67475f85f47b1fc413b6788",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
