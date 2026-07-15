@@ -117,6 +117,7 @@ set(private_headers
     "Pipeline.h"
     "PipelineCache.h"
     "PipelineLayout.h"
+    "PoolAllocator.h"
     "PooledResourceMemoryAllocator.h"
     "ProgrammableEncoder.h"
     "QueryHelper.h"
