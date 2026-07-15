@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5fcf4f7_75f85470",
+        "filename": "src/dawn/native/ImmediatesTracker.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 3758334
+      },
+      "writtenOn": "2026-07-15T07:50:42Z",
+      "side": 1,
+      "message": "[Corentin on 321575, ImmediatesTracker.h] \"Can we keep an UNSAFE_TODO so that we know to spanify this method call?\"\n\nStatus: Dawn presubmit now bans new DAWN_UNSAFE_TODO, so this keeps DAWN_UNSAFE_BUFFERS + // SAFETY: and adds a // TODO(crbug.com/366291600): Spanify this method... note to preserve the intent.",
+      "revId": "f7ee852e6ce94f47180f967405c450079a8dd6ac",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5309034e_d442090e",
+        "filename": "src/dawn/native/ImmediatesTracker.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 3758334
+      },
+      "writtenOn": "2026-07-15T07:50:42Z",
+      "side": 1,
+      "message": "[Corentin on 321575, ImmediatesTracker.h] \"Span\u003cstd::byte\u003e that you can create with SpanAsBytes.\"\n\nStatus: Done. WriteImmediates takes Span\u003cconst std::byte\u003e.",
+      "revId": "f7ee852e6ce94f47180f967405c450079a8dd6ac",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fc612f6_741f4549",
+        "filename": "src/dawn/native/ImmediatesTracker.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 3758334
+      },
+      "writtenOn": "2026-07-15T07:50:42Z",
+      "side": 1,
+      "message": "[Corentin on 321575, ImmediatesTracker.h] \"This becomes a call to std::ranges::equal with a TODO to use Span::operator\u003d\u003d (please create a child bug of https://crbug.com/439062058 to add such an operator).\"\n\nStatus: Done. Uses std::ranges::equal with TODO(crbug.com/532229506).",
+      "revId": "f7ee852e6ce94f47180f967405c450079a8dd6ac",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "694db40d_2523f089",
+        "filename": "src/dawn/native/ImmediatesTracker.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 3758334
+      },
+      "writtenOn": "2026-07-15T07:50:42Z",
+      "side": 1,
+      "message": "[Corentin on 321575, ImmediatesTracker.h] \"This becomes a call to std::ranges::equal with a TODO to use Span::CopyFrom https://crbug.com/524406299\"\n\nStatus: Done. Uses std::ranges::copy with TODO(crbug.com/524406299). Note: Span::CopyFrom has since landed (a7f696b69f); a follow-up could switch to it.",
+      "revId": "f7ee852e6ce94f47180f967405c450079a8dd6ac",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
