@@ -16,6 +16,23 @@
       "message": "PTAL\n\nThis was generated via Gemini originally, and then I did a review/revision pass to make sure things looked reasonable and refactored some of the fixes to be cleaner when it was obvious from the context of the change they could be improved (i.e. changing a loop variable type instead of casting it a bunch of times or using a literal ULL instead of a static_cast\u003cuint64_t\u003e).\n\nBut the majority of the changes are just local spot fixes, since all we need to do is make sure that the first operand is of the desired precision to force the operations to be performed at that precision.\n\nFor some these there might a better higher level refactoring to avoid the cast that wasn\u0027t obvious when I was reviewing.",
       "revId": "f45725fd649b5dcf16c173f0f5e8e9d48bb3a1e5",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1e55ac7_7ca472c0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2026-07-15T04:13:19Z",
+      "side": 1,
+      "message": "Also the two banned pattern warnings are pre-existing usages, apparently I changed the code enough that the check thinks they are new...",
+      "revId": "f45725fd649b5dcf16c173f0f5e8e9d48bb3a1e5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
