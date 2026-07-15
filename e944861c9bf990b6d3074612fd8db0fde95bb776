@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37a342df_25e1e1bf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000193
+      },
+      "writtenOn": "2026-07-15T21:10:01Z",
+      "side": 1,
+      "message": "LGTM % a few more cases of moving hard-coded strings to constants.",
+      "revId": "e944861c9bf990b6d3074612fd8db0fde95bb776",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db4aa60e_3720248f",
+        "filename": "tools/src/cmd/fuzz/experiment.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 501,
+      "author": {
+        "id": 1000193
+      },
+      "writtenOn": "2026-07-15T21:10:01Z",
+      "side": 1,
+      "message": "Seems like this is also used in multiple places and thus should be moved to a constant.",
+      "range": {
+        "startLine": 501,
+        "startChar": 43,
+        "endLine": 501,
+        "endChar": 51
+      },
+      "revId": "e944861c9bf990b6d3074612fd8db0fde95bb776",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b48af32_9ffa6601",
+        "filename": "tools/src/cmd/fuzz/experiment.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 713,
+      "author": {
+        "id": 1000193
+      },
+      "writtenOn": "2026-07-15T21:10:01Z",
+      "side": 1,
+      "message": "Ditto.",
+      "range": {
+        "startLine": 713,
+        "startChar": 32,
+        "endLine": 713,
+        "endChar": 37
+      },
+      "revId": "e944861c9bf990b6d3074612fd8db0fde95bb776",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d219d90_0a0c6427",
+        "filename": "tools/src/cmd/fuzz/experiment.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 868,
+      "author": {
+        "id": 1000193
+      },
+      "writtenOn": "2026-07-15T21:10:01Z",
+      "side": 1,
+      "message": "Ditto.",
+      "range": {
+        "startLine": 868,
+        "startChar": 42,
+        "endLine": 868,
+        "endChar": 54
+      },
+      "revId": "e944861c9bf990b6d3074612fd8db0fde95bb776",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}

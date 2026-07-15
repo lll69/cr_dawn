@@ -300,6 +300,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "80db3895_6cd0ef12",
+        "filename": "tools/src/cmd/fuzz/experiment.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1000193
+      },
+      "writtenOn": "2026-07-15T21:10:01Z",
+      "side": 1,
+      "message": "I vaguely remember having to fix a number of cases like this when tests started complaining. Perhaps it was `Sprintf`, though.",
+      "parentUuid": "3e705c6b_87080304",
+      "range": {
+        "startLine": 333,
+        "startChar": 5,
+        "endLine": 333,
+        "endChar": 11
+      },
+      "revId": "61fb5f8d0ab54e6a233382b0a4f6b61102ae2818",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2203ba80_de9392cc",
@@ -337,6 +361,30 @@
       "side": 1,
       "message": "I agree dropping the \u0027\\n\u0027s makes the code more readable.\n\nUnfortunately Fprintln doesn\u0027t support formatted printing. In general there isn\u0027t any printf + ln function in fmt, but for the simple cases I can just write the call to be Println using the fact that Println does a join w/ space on multiple args that are Stringers, or for more complex cases using Sprintf into a Println.",
       "parentUuid": "2203ba80_de9392cc",
+      "range": {
+        "startLine": 334,
+        "startChar": 5,
+        "endLine": 334,
+        "endChar": 11
+      },
+      "revId": "61fb5f8d0ab54e6a233382b0a4f6b61102ae2818",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d063628e_c9cb6f0f",
+        "filename": "tools/src/cmd/fuzz/experiment.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1000193
+      },
+      "writtenOn": "2026-07-15T21:10:01Z",
+      "side": 1,
+      "message": "Ah, I misread the docstring for `Fprintln`. I thought it supported formatted printing.",
+      "parentUuid": "326629be_83dac928",
       "range": {
         "startLine": 334,
         "startChar": 5,
