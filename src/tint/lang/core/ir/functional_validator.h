@@ -165,6 +165,20 @@ class Functional {
     void CheckUserCall(const UserCall* call);
     void CheckVar(const Var* var);
 
+    void CheckType(const core::type::Type* ty, std::function<diag::Diagnostic&()> diag);
+    bool CheckBuffer(const core::type::Buffer* buf, std::function<diag::Diagnostic&()>& diag);
+    bool Check8BitInteger(std::function<diag::Diagnostic&()>& diag);
+    bool Check16BitInteger(std::function<diag::Diagnostic&()>& diag);
+    bool Check64BitInteger(std::function<diag::Diagnostic&()>& diag);
+    bool Check16BitFloat(std::function<diag::Diagnostic&()>& diag);
+    bool CheckBindingArray(const core::type::BindingArray* ba,
+                           std::function<diag::Diagnostic&()>& diag,
+                           core::AddressSpace addrspace);
+    bool CheckSubgroupMatrix(const core::type::SubgroupMatrix* m,
+                             std::function<diag::Diagnostic&()>& diag,
+                             core::AddressSpace addrspace);
+    bool CheckArray(const core::type::Array* arr, std::function<diag::Diagnostic&()>& diag);
+
     const Module& ir_;
     diag::List& diag_;
     ErrorSource error_source_;
@@ -178,6 +192,7 @@ class Functional {
     Hashset<OverrideId, 8> seen_override_ids_;
     Hashmap<const Loop*, const Continue*, 4> first_continues_;
     Hashset<std::string, 4> entry_point_names_;
+    Hashset<const core::type::Type*, 16> already_validated_types_{};
 };
 
 }  // namespace tint::core::ir::validator

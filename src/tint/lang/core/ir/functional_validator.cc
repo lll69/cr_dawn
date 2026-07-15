@@ -31,7 +31,7 @@
 #include "src/tint/lang/core/ir/discard.h"
 #include "src/tint/lang/core/ir/exit_if.h"
 #include "src/tint/lang/core/ir/exit_switch.h"
-#include "src/tint/lang/core/ir/multi_in_block.h"
+#include "src/tint/lang/core/ir/multi_in_block.h"  // IWYU pragma: export
 #include "src/tint/lang/core/ir/next_iteration.h"
 #include "src/tint/lang/core/ir/phony.h"
 #include "src/tint/lang/core/ir/terminate_invocation.h"
@@ -39,6 +39,7 @@
 #include "src/tint/lang/core/ir/unreachable.h"
 #include "src/tint/lang/core/ir/unused.h"
 #include "src/tint/lang/core/type/array.h"
+#include "src/tint/lang/core/type/binding_array.h"
 #include "src/tint/lang/core/type/bool.h"
 #include "src/tint/lang/core/type/f16.h"
 #include "src/tint/lang/core/type/f32.h"
@@ -48,6 +49,7 @@
 #include "src/tint/lang/core/type/memory_view.h"
 #include "src/tint/lang/core/type/pointer.h"
 #include "src/tint/lang/core/type/reference.h"
+#include "src/tint/lang/core/type/u16.h"
 #include "src/tint/lang/core/type/u32.h"
 #include "src/tint/lang/core/type/u64.h"
 #include "src/tint/lang/core/type/u8.h"
@@ -336,6 +338,7 @@ void Functional::CheckFunction(const Function* func) {
         CheckFunctionParam(param);
     }
 
+    CheckType(func->ReturnType(), [&]() -> diag::Diagnostic& { return AddError(func); });
     CheckBlock(func->Block());
 }
 
@@ -465,6 +468,8 @@ void Functional::CheckFunctionParam(const FunctionParam* param) {
                             << ", must be constructible, a pointer, or a handle";
         }
     }
+
+    CheckType(param->Type(), [&]() -> diag::Diagnostic& { return AddError(param); });
 
     AddressSpace address_space = AddressSpace::kUndefined;
     auto* mv = param->Type()->As<core::type::MemoryView>();
@@ -1616,6 +1621,178 @@ void Functional::CheckReturn(const Return* ret) {
         AddError(ret) << "return value type " << NameOf(ret->Value()->Type())
                       << " does not match function return type " << NameOf(func->ReturnType());
     }
+}
+
+void Functional::CheckType(const core::type::Type* root, std::function<diag::Diagnostic&()> diag) {
+    if (!ir_.properties.Contains(Property::kAllowNonCoreTypes) && !root->IsCore()) {
+        diag() << "non-core types not allowed in core IR";
+        return;
+    }
+
+    AddressSpace addrspace = AddressSpace::kUndefined;
+    if (auto* mv = root->As<core::type::MemoryView>()) {
+        addrspace = mv->AddressSpace();
+    }
+
+    Vector<const core::type::Type*, 8> stack{root};
+    while (!stack.IsEmpty()) {
+        const core::type::Type* ty = stack.Pop();
+        TINT_ASSERT(ty);
+
+        // Types can get re-used many times, only validate each type once
+        if (!already_validated_types_.Add(ty)) {
+            continue;
+        }
+
+        if (ty->IsAbstract()) {
+            diag() << "abstracts should have already been made concrete";
+            return;
+        }
+
+        bool chk = tint::Switch(
+            ty,  //
+            [&](const core::type::I8*) { return Check8BitInteger(diag); },
+            [&](const core::type::U8*) { return Check8BitInteger(diag); },
+            [&](const core::type::U16*) { return Check16BitInteger(diag); },
+            [&](const core::type::U64*) { return Check64BitInteger(diag); },
+            [&](const core::type::F16*) { return Check16BitFloat(diag); },
+            [&](const core::type::Array* arr) { return CheckArray(arr, diag); },
+            [&](const core::type::Buffer* buf) { return CheckBuffer(buf, diag); },
+            [&](const core::type::SubgroupMatrix* m) {
+                return CheckSubgroupMatrix(m, diag, addrspace);
+            },
+            [&](const core::type::BindingArray* t) {
+                return CheckBindingArray(t, diag, addrspace);
+            },
+            [](Default) { return true; }  //
+        );
+
+        if (!chk) {
+            return;
+        }
+
+        // Push any sub-types into the stack
+        if (auto* view = ty->As<core::type::MemoryView>()) {
+            stack.Push(view->StoreType());
+            continue;
+        }
+
+        // Visit the elements of a composite type.
+        auto type_count = ty->Elements();
+
+        // Every element has the same type (e.g. array, vector, matrix, ...)
+        if (type_count.type) {
+            stack.Push(type_count.type);
+            continue;
+        }
+        // Different elements have different types (e.g. a struct)
+        for (uint32_t i = 0; i < type_count.count; i++) {
+            if (auto* subtype = ty->Element(i)) {
+                stack.Push(subtype);
+            }
+        }
+    }
+}
+
+// 8-bit integer types are guarded by the Allow8BitIntegers property.
+// They can be used as the component type of a subgroup matrix without the property.
+bool Functional::Check8BitInteger(std::function<diag::Diagnostic&()>& diag) {
+    if (!ir_.properties.Contains(Property::kAllow8BitIntegers)) {
+        diag() << "8-bit integer types are not permitted";
+        return false;
+    }
+    return true;
+}
+
+// 16-bit integer types are guarded by the Allow16BitIntegers property.
+bool Functional::Check16BitInteger(std::function<diag::Diagnostic&()>& diag) {
+    if (!ir_.properties.Contains(Property::kAllow16BitIntegers)) {
+        diag() << "16-bit integer types are not permitted";
+        return false;
+    }
+    return true;
+}
+
+// 64-bit integer types are guarded by the Allow64BitIntegers property.
+bool Functional::Check64BitInteger(std::function<diag::Diagnostic&()>& diag) {
+    if (!ir_.properties.Contains(Property::kAllow64BitIntegers)) {
+        diag() << "64-bit integer types are not permitted";
+        return false;
+    }
+    return true;
+}
+
+// 16-bit float types are guarded by the Allow16BitFloats property.
+bool Functional::Check16BitFloat(std::function<diag::Diagnostic&()>& diag) {
+    if (!ir_.properties.Contains(Property::kAllow16BitFloats)) {
+        diag() << "16-bit float types are not permitted";
+        return false;
+    }
+    return true;
+}
+
+bool Functional::CheckBuffer(const core::type::Buffer* buf,
+                             std::function<diag::Diagnostic&()>& diag) {
+    if (!ir_.properties.Contains(Property::kAllowBufferTypes)) {
+        diag() << "buffer types are not allowed in this context";
+        return false;
+    }
+    if (auto count = buf->ConstantCount()) {
+        const bool allow_16_bits = ir_.properties.Contains(Property::kAllow16BitFloats) ||
+                                   ir_.properties.Contains(Property::kAllow16BitIntegers);
+        const uint32_t divisor = allow_16_bits ? 2 : 4;
+        if (count.value() % divisor != 0) {
+            diag() << "buffer size must be evenly divisible by " << divisor;
+            return false;
+        }
+    }
+    return true;
+}
+
+bool Functional::CheckBindingArray(const core::type::BindingArray* ba,
+                                   std::function<diag::Diagnostic&()>& diag,
+                                   core::AddressSpace addrspace) {
+    auto count = ba->Count()->As<core::type::ConstantArrayCount>()->value;
+    if (count == 0) {
+        diag() << "binding array requires a constant array size > 0";
+        return false;
+    }
+
+    if (!(addrspace == AddressSpace::kUndefined || addrspace == AddressSpace::kHandle) &&
+        !ir_.properties.Contains(Property::kAllowMslEntryPointInterface)) {
+        diag() << "invalid address space for binding_array : " << addrspace;
+        return false;
+    }
+
+    if (!ir_.properties.Contains(Property::kAllowNonCoreTypes)) {
+        if (!ba->ElemType()->Is<core::type::SampledTexture>()) {
+            diag() << "binding_array element type must be a sampled texture type";
+            return false;
+        }
+    }
+    return true;
+}
+
+bool Functional::CheckSubgroupMatrix(const core::type::SubgroupMatrix* m,
+                                     std::function<diag::Diagnostic&()>& diag,
+                                     core::AddressSpace addrspace) {
+    if (!(addrspace == AddressSpace::kUndefined || addrspace == AddressSpace::kFunction)) {
+        diag() << "invalid address space for subgroup matrix : " << addrspace;
+        return false;
+    }
+    return true;
+}
+
+bool Functional::CheckArray(const core::type::Array* arr,
+                            std::function<diag::Diagnostic&()>& diag) {
+    if (auto* count = arr->Count()->As<core::type::ConstantArrayCount>()) {
+        if (count->value == 0) {
+            diag() << "array requires a constant array size > 0";
+            return false;
+        }
+        return true;
+    }
+    return true;
 }
 
 }  // namespace tint::core::ir::validator

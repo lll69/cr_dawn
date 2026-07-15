@@ -378,33 +378,13 @@ class Structural {
     /// @param diag a function that creates an error diagnostic for the source of the type
     /// @param addrspace the address space of the root type
     bool CheckSubgroupMatrix(const core::type::SubgroupMatrix* m,
-                             std::function<diag::Diagnostic&()>& diag,
-                             core::AddressSpace addrspace);
+                             std::function<diag::Diagnostic&()>& diag);
     /// Checks that `ba` is a valid binding array
     /// @param ba the binding array
     /// @param diag a function that creates an error diagnostic for the source of the type
     /// @param addrspace the address space of the root type
     bool CheckBindingArray(const core::type::BindingArray* ba,
-                           std::function<diag::Diagnostic&()>& diag,
-                           core::AddressSpace addrspace);
-
-    /// Checks that buffers are available
-    /// @param diag a function that creates an error diagnostic for the source of the type
-    bool CheckBuffer(const core::type::Buffer* buf, std::function<diag::Diagnostic&()>& diag);
-
-    /// Checks that 8-bit integer types are permitted
-    /// @param diag a function that creates an error diagnostic for the source of the type
-    bool Check8BitInteger(std::function<diag::Diagnostic&()>& diag);
-    /// Checks that 16-bit integer types are permitted
-    /// @param diag a function that creates an error diagnostic for the source of the type
-    bool Check16BitInteger(std::function<diag::Diagnostic&()>& diag);
-    /// Checks that 64-bit integer types are permitted
-    /// @param diag a function that creates an error diagnostic for the source of the type
-    bool Check64BitInteger(std::function<diag::Diagnostic&()>& diag);
-
-    /// Checks that 16-bit floats are allowed.
-    /// @param diag a function that creates an error diagnostic for the source of the type
-    bool Check16BitFloat(std::function<diag::Diagnostic&()>& diag);
+                           std::function<diag::Diagnostic&()>& diag);
 
     /// Checks that `ptr` is a valid pointer type
     /// @param ptr the pointer to check
