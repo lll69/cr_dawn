@@ -387,6 +387,12 @@ static constexpr ToggleEnumAndInfoList kToggleNameAndInfoList = {{
       "subresource are completely initialized, and StoreOp::Discard is always translated as a "
       "Store.",
       "https://crbug.com/dawn/838", ToggleStage::Device}},
+    {Toggle::MetalForceClearDepthStencilTexture,
+     {"metal_force_clear_depth_stencil_texture",
+      "Always clear depth and stencil textures on creation. Works around an issue on AMD Macs "
+      "where "
+      "depth and stencil textures are flakily uninitialized.",
+      "https://crbug.com/532123166", ToggleStage::Device}},
     {Toggle::MetalPolyfillUnpack2x16snorm,
      {"metal_polyfill_unpack_2x16_snorm",
       "Polyfill unpack2x16snorm for MSL due to CTS failures on Mac AMD and M3+ devices.",
