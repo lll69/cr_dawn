@@ -202,7 +202,10 @@ TEST_F(DeviceCreationTest, CreateDeviceRequiringExperimentalFeatures) {
         }
 
         // wgpu::FeatureName::CoreFeaturesAndLimits is required implicitly in core mode
-        static constexpr uint32_t kDefaultExpectedFeatureCount = 1u;
+        // wgpu::FeatureName::SharedBufferMemoryFromWindowsHandle is required implicitly if it is
+        // supported
+        const uint32_t defaultExpectedFeatureCount =
+            1u + (feature == Feature::SharedBufferMemoryFromWindowsHandle ? 0 : 1);
 
         wgpu::DeviceDescriptor deviceDescriptor;
         deviceDescriptor.requiredFeatures = &featureName;
@@ -223,7 +226,7 @@ TEST_F(DeviceCreationTest, CreateDeviceRequiringExperimentalFeatures) {
 
             wgpu::SupportedFeatures supportedFeatures;
             device.GetFeatures(&supportedFeatures);
-            uint32_t expectedFeatureCount = kDefaultExpectedFeatureCount +
+            uint32_t expectedFeatureCount = defaultExpectedFeatureCount +
                                             utils::FeatureAndImplicitlyEnabled(featureName).size();
 
             ASSERT_EQ(expectedFeatureCount, supportedFeatures.featureCount);
@@ -255,7 +258,7 @@ TEST_F(DeviceCreationTest, CreateDeviceRequiringExperimentalFeatures) {
                 wgpu::SupportedFeatures supportedFeatures;
                 device.GetFeatures(&supportedFeatures);
                 uint32_t expectedFeatureCount =
-                    kDefaultExpectedFeatureCount +
+                    defaultExpectedFeatureCount +
                     utils::FeatureAndImplicitlyEnabled(featureName).size();
 
                 ASSERT_EQ(expectedFeatureCount, supportedFeatures.featureCount);
@@ -278,7 +281,7 @@ TEST_F(DeviceCreationTest, CreateDeviceRequiringExperimentalFeatures) {
                 wgpu::SupportedFeatures supportedFeatures;
                 device.GetFeatures(&supportedFeatures);
                 uint32_t expectedFeatureCount =
-                    kDefaultExpectedFeatureCount +
+                    defaultExpectedFeatureCount +
                     utils::FeatureAndImplicitlyEnabled(featureName).size();
 
                 ASSERT_EQ(expectedFeatureCount, supportedFeatures.featureCount);

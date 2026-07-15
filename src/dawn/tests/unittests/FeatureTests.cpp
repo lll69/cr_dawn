@@ -168,12 +168,27 @@ TEST_F(FeatureTests, RequireAndGetEnabledFeatures) {
                 deviceBase->APIGetFeatures(&enabledFeatures);
                 bool explicitlyRequireCore =
                     requiredFeaturesSet.contains(wgpu::FeatureName::CoreFeaturesAndLimits);
-                // wgpu::FeatureName::CoreFeaturesAndLimits is required implicitly in core mode
-                ASSERT_EQ(requiredFeaturesSet.size() + (explicitlyRequireCore ? 0 : 1),
+                // SharedBufferMemoryFromWindowsHandle is implicitly enabled only if the
+                // physical device supports it (gated by AllowUnsafeAPIs since it's
+                // experimental).
+                bool implicitlyEnabledSharedBufferMemory =
+                    !requiredFeaturesSet.contains(
+                        wgpu::FeatureName::SharedBufferMemoryFromWindowsHandle) &&
+                    deviceBase->HasFeature(native::Feature::SharedBufferMemoryFromWindowsHandle);
+                // Some features are implicitly enabled:
+                // - CoreFeaturesAndLimits is required implicitly in core mode
+                // - SharedBufferMemoryFromWindowsHandle is enabled if supported
+                size_t implicitFeatureCount =
+                    (explicitlyRequireCore ? 0 : 1) + (implicitlyEnabledSharedBufferMemory ? 1 : 0);
+                ASSERT_EQ(requiredFeaturesSet.size() + implicitFeatureCount,
                           enabledFeatures.features.size());
                 for (wgpu::FeatureName enabledFeature : enabledFeatures.features) {
                     if (!explicitlyRequireCore &&
                         enabledFeature == wgpu::FeatureName::CoreFeaturesAndLimits) {
+                        continue;
+                    }
+                    if (implicitlyEnabledSharedBufferMemory &&
+                        enabledFeature == wgpu::FeatureName::SharedBufferMemoryFromWindowsHandle) {
                         continue;
                     }
                     EXPECT_TRUE(requiredFeaturesSet.contains(enabledFeature));

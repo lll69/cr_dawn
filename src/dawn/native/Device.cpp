@@ -1730,6 +1730,12 @@ void DeviceBase::ApplyFeatures(const UnpackedPtr<DeviceDescriptor>& deviceDescri
         mEnabledFeatures.EnableFeature(Feature::Subgroups);
     }
 
+    // Always enable SharedBufferMemoryFromWindowsHandle if the physical device supports it.
+    if (GetPhysicalDevice()->IsFeatureSupportedWithToggles(
+            wgpu::FeatureName::SharedBufferMemoryFromWindowsHandle, mToggles)) {
+        mEnabledFeatures.EnableFeature(Feature::SharedBufferMemoryFromWindowsHandle);
+    }
+
     if (level == wgpu::FeatureLevel::Core) {
         // Core-defaulting adapters always support the "core-features-and-limits" feature.
         // It is automatically enabled on devices created from such adapters.
