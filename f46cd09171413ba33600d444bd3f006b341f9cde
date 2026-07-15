@@ -16,6 +16,24 @@
       "message": "This will leak the error, you need to add `std::unique_ptr\u003cErrorData\u003e errorData \u003d maybeError.AcquireError();`. But also can you open an issue to make `FindBestTypeIndex` return an optional and move the error handling to the callers?",
       "revId": "f46cd09171413ba33600d444bd3f006b341f9cde",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "127eda1a_ac1be2fb",
+        "filename": "src/dawn/native/vulkan/SharedTextureMemoryVk.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 463,
+      "author": {
+        "id": 4981413
+      },
+      "writtenOn": "2026-07-15T17:06:06Z",
+      "side": 1,
+      "message": "Thanks, also fixed code in `src/dawn/native/vulkan/external_memory/MemoryServiceImplementationDmaBuf.cpp`",
+      "parentUuid": "13f8ffd0_dec96901",
+      "revId": "f46cd09171413ba33600d444bd3f006b341f9cde",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
