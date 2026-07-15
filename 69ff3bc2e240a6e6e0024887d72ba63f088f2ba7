@@ -34,6 +34,24 @@
       "parentUuid": "424f2bf9_6216d8eb",
       "revId": "69ff3bc2e240a6e6e0024887d72ba63f088f2ba7",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bee2d851_fd800b73",
+        "filename": "include/dawn/wire/Wire.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1002831
+      },
+      "writtenOn": "2026-07-15T01:17:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf2e5fa1_593aa4cd",
+      "revId": "69ff3bc2e240a6e6e0024887d72ba63f088f2ba7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
