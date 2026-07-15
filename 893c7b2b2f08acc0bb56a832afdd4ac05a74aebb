@@ -35,6 +35,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aeeb6e65_69d61e12",
+        "filename": "src/dawn/native/vulkan/BackendVk.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-15T10:29:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b0ec1b54_a1e25f95",
+      "revId": "893c7b2b2f08acc0bb56a832afdd4ac05a74aebb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a027542c_ae1231f3",
@@ -48,6 +66,24 @@
       "writtenOn": "2026-07-14T23:09:55Z",
       "side": 1,
       "message": "Isn\u0027t this condition inverted? Also shouldn\u0027t it just be `message \u003d\u003d \"VK_SUCCESS\"`?",
+      "revId": "893c7b2b2f08acc0bb56a832afdd4ac05a74aebb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff31b75d_1d7af511",
+        "filename": "src/dawn/native/vulkan/BackendVk.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-15T10:29:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a027542c_ae1231f3",
       "revId": "893c7b2b2f08acc0bb56a832afdd4ac05a74aebb",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -99,6 +135,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fc855d1_c1dcac07",
+        "filename": "src/dawn/native/vulkan/BufferVk.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 725,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-15T10:29:40Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "a395e619_87d5f590",
+      "range": {
+        "startLine": 722,
+        "startChar": 8,
+        "endLine": 725,
+        "endChar": 85
+      },
+      "revId": "893c7b2b2f08acc0bb56a832afdd4ac05a74aebb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fef6a3a2_0d4611c3",
@@ -116,6 +176,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "404b3d47_fb194e0f",
+        "filename": "src/dawn/native/vulkan/CommandBufferVk.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 627,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-15T10:29:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fef6a3a2_0d4611c3",
+      "revId": "893c7b2b2f08acc0bb56a832afdd4ac05a74aebb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "56090cfc_a00cbca1",
@@ -129,6 +207,30 @@
       "writtenOn": "2026-07-14T18:46:46Z",
       "side": 1,
       "message": "[1]",
+      "range": {
+        "startLine": 247,
+        "startChar": 4,
+        "endLine": 250,
+        "endChar": 98
+      },
+      "revId": "893c7b2b2f08acc0bb56a832afdd4ac05a74aebb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3199fd92_27dca6fc",
+        "filename": "src/dawn/native/vulkan/ResourceMemoryAllocatorVk.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-15T10:29:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "56090cfc_a00cbca1",
       "range": {
         "startLine": 247,
         "startChar": 4,
@@ -162,6 +264,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe1045c3_9c81db07",
+        "filename": "src/dawn/native/vulkan/SharedTextureMemoryVk.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 864,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-15T10:29:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "15b431fa_5b5809ee",
+      "range": {
+        "startLine": 861,
+        "startChar": 8,
+        "endLine": 864,
+        "endChar": 87
+      },
+      "revId": "893c7b2b2f08acc0bb56a832afdd4ac05a74aebb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6ac84909_7bff0c44",
@@ -175,6 +301,24 @@
       "writtenOn": "2026-07-14T23:09:55Z",
       "side": 1,
       "message": "nit: foreach",
+      "revId": "893c7b2b2f08acc0bb56a832afdd4ac05a74aebb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d44668d8_7340707f",
+        "filename": "src/dawn/native/vulkan/SwapChainVk.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-15T10:29:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6ac84909_7bff0c44",
       "revId": "893c7b2b2f08acc0bb56a832afdd4ac05a74aebb",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
