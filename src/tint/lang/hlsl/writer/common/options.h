@@ -271,6 +271,9 @@ struct Options {
     // Configuration for substitute overrides
     SubstituteOverridesConfig substitute_overrides_config = {};
 
+    /// Vertex shader locations that use the snorm10-10-10-2 format (which is emulated on D3D).
+    std::vector<uint32_t> snorm10_10_10_2_locations = {};
+
     /// Reflect the fields of this class so that it can be used by tint::ForeachField()
     TINT_REFLECT(Options,
                  entry_point_name,
@@ -296,7 +299,8 @@ struct Options {
                  ignored_by_robustness_transform,
                  pixel_local,
                  resource_table,
-                 substitute_overrides_config);
+                 substitute_overrides_config,
+                 snorm10_10_10_2_locations);
     bool operator==(const Options&) const = default;
 };
 
