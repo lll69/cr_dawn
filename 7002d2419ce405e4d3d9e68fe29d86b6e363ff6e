@@ -34,6 +34,24 @@
       "parentUuid": "450e99c9_f7cde8ea",
       "revId": "7002d2419ce405e4d3d9e68fe29d86b6e363ff6e",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebdd2b1b_e09427a2",
+        "filename": "src/cmake/DawnCompilerWarningFlags.cmake",
+        "patchSetId": 6
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 4783995
+      },
+      "writtenOn": "2026-07-15T17:55:34Z",
+      "side": 0,
+      "message": "Got it, thanks Kai!\nI Will abandon this CL",
+      "parentUuid": "58325d0a_91adead7",
+      "revId": "7002d2419ce405e4d3d9e68fe29d86b6e363ff6e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
