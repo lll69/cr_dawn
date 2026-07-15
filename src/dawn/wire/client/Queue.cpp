@@ -224,10 +224,10 @@ void Queue::WriteBufferXL(WGPUBuffer cBuffer,
         cmd,
         // Extensions to replace fields skipped by skip_serialize.
         CommandExtension{memoryHandleCreateInfoLength,
-                         [&](Span<std::byte> serializeBuffer) {
+                         [&](Span<volatile std::byte> serializeBuffer) {
                              memoryHandle->SerializeCreate(serializeBuffer);
                          }},
-        CommandExtension{memoryDataUpdateInfoLength, [&](Span<std::byte> serializeBuffer) {
+        CommandExtension{memoryDataUpdateInfoLength, [&](Span<volatile std::byte> serializeBuffer) {
                              memoryHandle->SerializeDataUpdate(serializeBuffer, 0u, size);
                          }});
 }
@@ -293,10 +293,10 @@ void Queue::WriteTextureXL(const WGPUTexelCopyTextureInfo* destination,
         cmd,
         // Extensions to replace fields skipped by skip_serialize.
         CommandExtension{memoryHandleCreateInfoLength,
-                         [&](Span<std::byte> serializeBuffer) {
+                         [&](Span<volatile std::byte> serializeBuffer) {
                              memoryHandle->SerializeCreate(serializeBuffer);
                          }},
-        CommandExtension{memoryDataUpdateInfoLength, [&](Span<std::byte> serializeBuffer) {
+        CommandExtension{memoryDataUpdateInfoLength, [&](Span<volatile std::byte> serializeBuffer) {
                              memoryHandle->SerializeDataUpdate(serializeBuffer, 0u, dataSize);
                          }});
 }
