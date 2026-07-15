@@ -34,6 +34,24 @@
       "parentUuid": "13f8ffd0_dec96901",
       "revId": "f46cd09171413ba33600d444bd3f006b341f9cde",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1ff8c23_698d74dd",
+        "filename": "src/dawn/native/vulkan/SharedTextureMemoryVk.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 463,
+      "author": {
+        "id": 4981413
+      },
+      "writtenOn": "2026-07-15T17:14:41Z",
+      "side": 1,
+      "message": "created crbug.com/535209129",
+      "parentUuid": "127eda1a_ac1be2fb",
+      "revId": "f46cd09171413ba33600d444bd3f006b341f9cde",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
