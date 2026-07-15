@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc415516_9cd83c13",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-15T21:44:43Z",
+      "side": 1,
+      "message": "LGTM but there are still failures in the node bindings (you\u0027ll need `dawn_node` to build, see `standalone-maximal.gclient`)",
+      "revId": "f7042f47acf7280ba32cbf385d162db33f1c0277",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
