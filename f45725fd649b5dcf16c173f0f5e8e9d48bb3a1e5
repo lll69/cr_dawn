@@ -33,6 +33,133 @@
       "message": "Also the two banned pattern warnings are pre-existing usages, apparently I changed the code enough that the check thinks they are new...",
       "revId": "f45725fd649b5dcf16c173f0f5e8e9d48bb3a1e5",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4fb16655_0e6f96d1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-15T06:57:39Z",
+      "side": 1,
+      "message": "Did you look into clang-tidy auto-fixes at all, and if so were they useful? They show up in IDEs, but we don\u0027t have good automation for them - except I do have a working script over [here](https://dawn-review.googlesource.com/c/dawn/+/322376).\n\nFortunate that there aren\u0027t many production code changes here (they look good, they might fix real bugs). Unfortunate that there are so many in tests, but whatever, they\u0027re not too bad. They could be cleaned up but probably not worth effort right now.",
+      "parentUuid": "89643ee5_55364bae",
+      "revId": "f45725fd649b5dcf16c173f0f5e8e9d48bb3a1e5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec873a0c_c1390db0",
+        "filename": "src/dawn/fuzzers/DawnWireServerFuzzer.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-15T06:57:39Z",
+      "side": 1,
+      "message": "Unfortunate that clang-tidy can\u0027t detect that this multiplication is in a constant expression with a known value and so can\u0027t overflow.",
+      "revId": "f45725fd649b5dcf16c173f0f5e8e9d48bb3a1e5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2de87e59_1ab0e439",
+        "filename": "src/dawn/fuzzers/DawnWireServerFuzzer.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-15T06:57:39Z",
+      "side": 1,
+      "message": "On 32-bit this looks like it may cause an integer narrowing warning (`unsigned long long` -\u003e `size_t`), but I guess none triggers here. Well, we can handle it later if it comes up as we enable more warnings. Maybe (hopefully) in cases like this the compiler can see that it\u0027s fine because it can statically see that there\u0027s no narrowing.",
+      "range": {
+        "startLine": 53,
+        "startChar": 15,
+        "endLine": 53,
+        "endChar": 22
+      },
+      "revId": "f45725fd649b5dcf16c173f0f5e8e9d48bb3a1e5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b109ec31_045c185b",
+        "filename": "src/dawn/native/BlitTextureToBuffer.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1141,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-15T06:57:39Z",
+      "side": 1,
+      "message": "Weird that Align requires the alignment to be a size_t, filed crbug.com/[TODO]",
+      "range": {
+        "startLine": 1141,
+        "startChar": 34,
+        "endLine": 1141,
+        "endChar": 39
+      },
+      "revId": "f45725fd649b5dcf16c173f0f5e8e9d48bb3a1e5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc21d454_996b083a",
+        "filename": "src/dawn/native/d3d11/TextureD3D11.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 766,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-15T06:57:39Z",
+      "side": 1,
+      "message": "Factor this out to a `uint32_t bytesPerImage \u003d bytesPerRow * rowsPerImage;` (should be safe due to frontend validation) and use it both here and above where it has `bytesPerRow * rowsPerImage`",
+      "range": {
+        "startLine": 766,
+        "startChar": 37,
+        "endLine": 766,
+        "endChar": 84
+      },
+      "revId": "f45725fd649b5dcf16c173f0f5e8e9d48bb3a1e5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e59c0c54_1ce0824d",
+        "filename": "src/utils/heap_array_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-15T06:57:39Z",
+      "side": 1,
+      "message": "huh, I messed up this code and made `k512MiB` \u003d 256MiB. Whoops. Would you mind fixing this to 512?",
+      "range": {
+        "startLine": 244,
+        "startChar": 51,
+        "endLine": 244,
+        "endChar": 54
+      },
+      "revId": "f45725fd649b5dcf16c173f0f5e8e9d48bb3a1e5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
