@@ -1,0 +1,140 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb8502ef_19c53b6c",
+        "filename": "src/dawn/native/Texture.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1345,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-15T10:56:59Z",
+      "side": 1,
+      "message": "nit: this can be done before the `MarkDirtyInResourceTables` just to make sure that if it is accessed right then, it is seen as not accessible (even if we know it\u0027s deferred).",
+      "revId": "4c6fcf454bb3709b6bcc68be0afd3a7ff869bcc8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b282c94_fda2e25f",
+        "filename": "src/dawn/tests/white_box/D3D12DescriptorHeapTests.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1620,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-15T10:56:59Z",
+      "side": 1,
+      "message": "Why is this needed in this CL when it wasn\u0027t there before?",
+      "revId": "4c6fcf454bb3709b6bcc68be0afd3a7ff869bcc8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7888fe7e_8c1eb379",
+        "filename": "src/dawn/tests/white_box/SharedTextureMemoryTests.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 809,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-15T10:56:59Z",
+      "side": 1,
+      "message": "optional: I wonder if we could somehow use the same fixture, it would avoid the duplication of the instantiations and would likely be cleaner in the future when the ResourceTable utilities are shared. We\u0027d always enable `ChromiumExperimentalSamplingResourceTable` when present and SKIP_TEST_IF at the start of the resource table-specific tests.",
+      "revId": "4c6fcf454bb3709b6bcc68be0afd3a7ff869bcc8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b07156a8_591c47f0",
+        "filename": "src/dawn/tests/white_box/SharedTextureMemoryTests.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 3253,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-15T10:56:59Z",
+      "side": 1,
+      "message": "nit: here and for memories, command buffers etc, can we have more descriptive names than 0/1? Like `renderDevice` / `sampleDevice`?",
+      "revId": "4c6fcf454bb3709b6bcc68be0afd3a7ff869bcc8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "762c351e_1902535b",
+        "filename": "src/dawn/tests/white_box/SharedTextureMemoryTests.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 3291,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-15T10:56:59Z",
+      "side": 1,
+      "message": "```suggestion\n            beginDesc1.fenceCount \u003d sharedFences.count();\n```",
+      "revId": "4c6fcf454bb3709b6bcc68be0afd3a7ff869bcc8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb87a577_af386bb6",
+        "filename": "src/dawn/tests/white_box/SharedTextureMemoryTests.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 3323,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-15T10:56:59Z",
+      "side": 1,
+      "message": "```suggestion\n            std::vector\u003cwgpu::SharedFence\u003e sharedFences(endState1.fenceCount);\n```",
+      "revId": "4c6fcf454bb3709b6bcc68be0afd3a7ff869bcc8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9da61735_a8f14040",
+        "filename": "src/dawn/tests/white_box/SharedTextureMemoryTests.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 3329,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-15T10:56:59Z",
+      "side": 1,
+      "message": "```suggestion\n            beginDesc2.fenceCount \u003d shaedFences2.size();\n```",
+      "revId": "4c6fcf454bb3709b6bcc68be0afd3a7ff869bcc8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7dc2bccd_4b349571",
+        "filename": "src/dawn/tests/white_box/SharedTextureMemoryTests.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 3340,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-15T10:56:59Z",
+      "side": 1,
+      "message": "Can we actually render again instead (for example by clearing to zero)? This is to ensure that the READ -\u003e WRITE barriers is handled correctly.",
+      "revId": "4c6fcf454bb3709b6bcc68be0afd3a7ff869bcc8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
