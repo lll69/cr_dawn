@@ -283,6 +283,24 @@
       "parentUuid": "27c3b1d9_7bdea65d",
       "revId": "0d9c6a49684977167c23da0595fdd8d7a5e71912",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b28d682_e4e9d958",
+        "filename": "src/tint/lang/spirv/writer/raise/raise.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 3758334
+      },
+      "writtenOn": "2026-07-15T03:33:20Z",
+      "side": 1,
+      "message": "I\u0027m not quite sure, because `CombineAccessInstructions` and `RemoveUniformVectorComponentLoads` seems relies on first `BlockDecoratedStructs` result? I think maybe they can be moved to later place but it will skip lots of current transforms and not sure whether this reorder introduce problems. Maybe you can provide the judgement.",
+      "parentUuid": "6274441d_c4650c42",
+      "revId": "0d9c6a49684977167c23da0595fdd8d7a5e71912",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
