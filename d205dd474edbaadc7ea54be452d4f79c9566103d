@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a3a1769_520acb62",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-15T10:01:45Z",
+      "side": 1,
+      "message": "That\u0027s not how we should do it. Right now all the implicitly enabled features are for features that are a subset of others. Instead the feature should be added to this list. https://source.chromium.org/chromium/chromium/src/+/main:gpu/command_buffer/service/webgpu_decoder_impl.cc;drc\u003dc7cd4e04686ff267d888ed45f18b56b4de604415;l\u003d1520",
+      "revId": "d205dd474edbaadc7ea54be452d4f79c9566103d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "4dbc3d87_7869bdba",
