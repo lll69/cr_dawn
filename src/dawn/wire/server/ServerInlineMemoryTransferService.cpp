@@ -46,6 +46,7 @@ class InlineMemoryTransferService : public MemoryTransferService {
             return size;
         }
 
+        // TODO(https://crbug.com/528027992): Remove non-volatile overload once implemented.
         void SerializeDataUpdate(std::span<std::byte> serializeData,
                                  size_t offset,
                                  size_t size,
@@ -55,6 +56,17 @@ class InlineMemoryTransferService : public MemoryTransferService {
 
             // TODO(https://crbug.com/524406299): Use span::copy_from
             DAWN_UNSAFE_TODO(memcpy(serializeData.data(), data.data(), size));
+        }
+        void SerializeDataUpdate(std::span<volatile std::byte> serializeData,
+                                 size_t offset,
+                                 size_t size,
+                                 std::span<const std::byte> data) const override {
+            DAWN_ASSERT(serializeData.size() == GetSerializeDataUpdateSize(offset, size));
+            DAWN_ASSERT(data.size() == size);
+
+            // TODO(https://crbug.com/524406299): Use span::copy_from
+            DAWN_UNSAFE_TODO(
+                memcpy(const_cast<std::byte*>(serializeData.data()), data.data(), size));
         }
 
         bool DeserializeDataUpdate(std::span<const std::byte> deserializeData,

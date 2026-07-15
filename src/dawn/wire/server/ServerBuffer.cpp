@@ -235,7 +235,8 @@ void Server::OnBufferMapAsyncCallback(MapUserdata* data,
                 SerializeCommand(
                     cmd,
                     // Extensions to replace fields skipped by skip_serialize.
-                    CommandExtension{dataUpdateInfoLength, [&](Span<std::byte> serializeBuffer) {
+                    CommandExtension{dataUpdateInfoLength,
+                                     [&](Span<volatile std::byte> serializeBuffer) {
                                          // The in-flight map request returned successfully.
                                          mapState->memoryHandle->SerializeDataUpdate(
                                              serializeBuffer, data->offset, data->size,
