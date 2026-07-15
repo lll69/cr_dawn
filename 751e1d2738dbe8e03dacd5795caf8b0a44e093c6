@@ -39,6 +39,23 @@
       },
       "revId": "751e1d2738dbe8e03dacd5795caf8b0a44e093c6",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31668698_ad8790d0",
+        "filename": "src/dawn/native/ImmediatesTracker.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-15T22:06:53Z",
+      "side": 1,
+      "message": "personally prefer `std::ranges::equal`, `operator\u003d\u003d` would be ambiguous whether it checks the contents or the pointers",
+      "revId": "751e1d2738dbe8e03dacd5795caf8b0a44e093c6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
