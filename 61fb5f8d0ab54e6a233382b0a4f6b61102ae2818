@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "0f940e31_a80224a0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2026-07-15T20:58:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ffe8212c_51cec3d2",
+      "range": {
+        "startLine": 13,
+        "startChar": 20,
+        "endLine": 13,
+        "endChar": 34
+      },
+      "revId": "61fb5f8d0ab54e6a233382b0a4f6b61102ae2818",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "f2857fa6_dfab12d0",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 4
@@ -64,6 +88,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f4135a4_c6b07a34",
+        "filename": "tools/src/cmd/fuzz/experiment.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2026-07-15T20:58:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee7e2523_c449abd6",
+      "range": {
+        "startLine": 83,
+        "startChar": 1,
+        "endLine": 83,
+        "endChar": 75
+      },
+      "revId": "61fb5f8d0ab54e6a233382b0a4f6b61102ae2818",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9ee9d630_6d1d1cd9",
@@ -77,6 +125,30 @@
       "writtenOn": "2026-07-14T21:25:00Z",
       "side": 1,
       "message": "Ditto?",
+      "range": {
+        "startLine": 87,
+        "startChar": 1,
+        "endLine": 87,
+        "endChar": 65
+      },
+      "revId": "61fb5f8d0ab54e6a233382b0a4f6b61102ae2818",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d5b8331_cbdb75e8",
+        "filename": "tools/src/cmd/fuzz/experiment.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2026-07-15T20:58:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ee9d630_6d1d1cd9",
       "range": {
         "startLine": 87,
         "startChar": 1,
@@ -110,6 +182,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "392fc848_332f05c4",
+        "filename": "tools/src/cmd/fuzz/experiment.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2026-07-15T20:58:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "085ec055_d16e79f4",
+      "range": {
+        "startLine": 261,
+        "startChar": 2,
+        "endLine": 268,
+        "endChar": 3
+      },
+      "revId": "61fb5f8d0ab54e6a233382b0a4f6b61102ae2818",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b7cb311c_f7b6da05",
@@ -123,6 +219,30 @@
       "writtenOn": "2026-07-14T21:25:00Z",
       "side": 1,
       "message": "Nit: Might be better to collect lines in a slice and use `strings.Join()`? That\u0027s the idiomatic way of doing things in Python, not sure about Go. IMO it\u0027s nicer since it\u0027s clearer about what the resulting string will look, particularly if there are a lot of line breaks scattered around.",
+      "range": {
+        "startLine": 314,
+        "startChar": 2,
+        "endLine": 323,
+        "endChar": 20
+      },
+      "revId": "61fb5f8d0ab54e6a233382b0a4f6b61102ae2818",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8d8e2c3_0ab7f509",
+        "filename": "tools/src/cmd/fuzz/experiment.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2026-07-15T20:58:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b7cb311c_f7b6da05",
       "range": {
         "startLine": 314,
         "startChar": 2,
@@ -156,6 +276,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e705c6b_87080304",
+        "filename": "tools/src/cmd/fuzz/experiment.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2026-07-15T20:58:05Z",
+      "side": 1,
+      "message": "Done\n\nThe go vet presubmit will catch using the wrong replacement symbol like %d on a string and it will catch using println with a formatting replacement symbols, but I don\u0027t think it catches if Printf isn\u0027t needed at all.",
+      "parentUuid": "586be061_325b430c",
+      "range": {
+        "startLine": 333,
+        "startChar": 5,
+        "endLine": 333,
+        "endChar": 11
+      },
+      "revId": "61fb5f8d0ab54e6a233382b0a4f6b61102ae2818",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2203ba80_de9392cc",
@@ -169,6 +313,30 @@
       "writtenOn": "2026-07-14T21:25:00Z",
       "side": 1,
       "message": "Nit: `Fprintln` to avoid the need for the `\\n`. Ditto in other places in the file.",
+      "range": {
+        "startLine": 334,
+        "startChar": 5,
+        "endLine": 334,
+        "endChar": 11
+      },
+      "revId": "61fb5f8d0ab54e6a233382b0a4f6b61102ae2818",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "326629be_83dac928",
+        "filename": "tools/src/cmd/fuzz/experiment.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2026-07-15T20:58:05Z",
+      "side": 1,
+      "message": "I agree dropping the \u0027\\n\u0027s makes the code more readable.\n\nUnfortunately Fprintln doesn\u0027t support formatted printing. In general there isn\u0027t any printf + ln function in fmt, but for the simple cases I can just write the call to be Println using the fact that Println does a join w/ space on multiple args that are Stringers, or for more complex cases using Sprintf into a Println.",
+      "parentUuid": "2203ba80_de9392cc",
       "range": {
         "startLine": 334,
         "startChar": 5,
@@ -202,6 +370,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "92048b31_89003751",
+        "filename": "tools/src/cmd/fuzz/experiment.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 669,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2026-07-15T20:58:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7147de90_58f7e012",
+      "range": {
+        "startLine": 669,
+        "startChar": 35,
+        "endLine": 669,
+        "endChar": 44
+      },
+      "revId": "61fb5f8d0ab54e6a233382b0a4f6b61102ae2818",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0bfd359e_35bed6b5",
@@ -215,6 +407,30 @@
       "writtenOn": "2026-07-14T21:25:00Z",
       "side": 1,
       "message": "Nit: This is getting long enough that Gerrit has to wrap the line, so probably better wrap in parens and manually add a line break where it makes sense.",
+      "range": {
+        "startLine": 313,
+        "startChar": 4,
+        "endLine": 313,
+        "endChar": 134
+      },
+      "revId": "61fb5f8d0ab54e6a233382b0a4f6b61102ae2818",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "428e0e7a_2d5d0b5e",
+        "filename": "tools/src/cmd/fuzz/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2026-07-15T20:58:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0bfd359e_35bed6b5",
       "range": {
         "startLine": 313,
         "startChar": 4,
