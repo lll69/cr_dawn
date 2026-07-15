@@ -2899,5 +2899,29 @@ DAWN_INSTANTIATE_TEST(CompressedTextureZeroInitTest,
                                        "nonzero_clear_resources_on_creation_for_testing"}),
                       VulkanBackend({"nonzero_clear_resources_on_creation_for_testing"}));
 
+class MetalForceClearTextureTest : public TextureZeroInitTest {};
+
+TEST_P(MetalForceClearTextureTest, EagerInitializationOfDepthStencilOnCreation) {
+    DAWN_TEST_UNSUPPORTED_IF(HasToggleEnabled("nonzero_clear_resources_on_creation_for_testing"));
+    DAWN_TEST_UNSUPPORTED_IF(!HasToggleEnabled("metal_force_clear_depth_stencil_texture"));
+
+    wgpu::TextureDescriptor descriptor;
+    descriptor.dimension = wgpu::TextureDimension::e2D;
+    descriptor.size = {kSize, kSize, 1};
+    descriptor.sampleCount = 1;
+    descriptor.format = wgpu::TextureFormat::Depth24PlusStencil8;
+    descriptor.mipLevelCount = 1;
+    descriptor.usage = wgpu::TextureUsage::RenderAttachment;
+
+    wgpu::Texture texture = device.CreateTexture(&descriptor);
+
+    // The subresource must be fully initialized eagerly on creation.
+    EXPECT_TRUE(native::IsTextureSubresourceInitialized(texture.Get(), 0, 1, 0, 1));
+}
+
+DAWN_INSTANTIATE_TEST(MetalForceClearTextureTest,
+                      MetalBackend({"metal_force_clear_depth_stencil_texture"},
+                                   {"nonzero_clear_resources_on_creation_for_testing"}));
+
 }  // anonymous namespace
 }  // namespace dawn

@@ -700,6 +700,14 @@ wgpu::TextureUsage AddInternalUsages(const DeviceBase* device,
         internalUsage |= wgpu::TextureUsage::TextureBinding;
     }
 
+    if (device->IsToggleEnabled(Toggle::MetalForceClearDepthStencilTexture) &&
+        format.HasDepthOrStencil()) {
+        internalUsage |= wgpu::TextureUsage::RenderAttachment;
+        if (!(internalUsage & wgpu::TextureUsage::TransientAttachment)) {
+            internalUsage |= wgpu::TextureUsage::TextureBinding;
+        }
+    }
+
     return internalUsage;
 }
 

@@ -542,6 +542,12 @@ void PhysicalDevice::SetupBackendDeviceToggles(dawn::platform::Platform* platfor
         deviceToggles->Default(Toggle::MetalKeepMultisubresourceDepthStencilTexturesInitialized,
                                true);
     }
+    // On AMD Macs lazy zero-initialization of depth and stencil textures is flaky
+    // (crbug.com/532123166), so forcing them to be eagerly cleared on creation works around this
+    // driver issue.
+    if (gpu_info::IsAMD(vendorId)) {
+        deviceToggles->Default(Toggle::MetalForceClearDepthStencilTexture, true);
+    }
 
     if (gpu_info::IsApple(vendorId)) {
         deviceToggles->Default(Toggle::MetalFillEmptyOcclusionQueriesWithZero, true);
