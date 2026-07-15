@@ -380,6 +380,7 @@ source_set("sources") {
     "PipelineCache.h",
     "PipelineLayout.cpp",
     "PipelineLayout.h",
+    "PoolAllocator.h",
     "PooledResourceMemoryAllocator.cpp",
     "PooledResourceMemoryAllocator.h",
     "ProgrammableEncoder.cpp",
