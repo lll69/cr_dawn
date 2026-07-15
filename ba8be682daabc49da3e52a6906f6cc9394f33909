@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95dc6933_cdbc5458",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-15T16:38:05Z",
+      "side": 1,
+      "message": "LGTM!",
+      "revId": "ba8be682daabc49da3e52a6906f6cc9394f33909",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6bd2114_f94a2860",
+        "filename": "src/dawn/native/metal/PhysicalDeviceMTL.mm",
+        "patchSetId": 1
+      },
+      "lineNbr": 421,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-15T16:38:05Z",
+      "side": 1,
+      "message": "Just notes on my thoughts for the record, might be relevant to you:\n\nIt seems likely that Apple missed this bug because it only manifests if targeting iOS \u003c16.0. Otherwise you\u0027re supposed to use the new `supportsFamily` method.\n\nWe\u0027re just assuming here that if iOS \u003e\u003d16.0, the feature will be available, but I think that\u0027s actually wrong? At least on the oldest of iOS devices.",
+      "revId": "ba8be682daabc49da3e52a6906f6cc9394f33909",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
