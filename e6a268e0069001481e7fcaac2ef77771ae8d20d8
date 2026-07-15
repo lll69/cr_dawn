@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2757244e_a3dba650",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3758334
+      },
+      "writtenOn": "2026-07-15T08:42:41Z",
+      "side": 1,
+      "message": "The spanify changes which affect exist immediate file. PTAL, thanks!",
+      "revId": "e6a268e0069001481e7fcaac2ef77771ae8d20d8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
