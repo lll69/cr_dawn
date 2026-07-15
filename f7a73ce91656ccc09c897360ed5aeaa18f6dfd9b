@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6f2de24_7bf8e273",
+        "filename": "src/dawn/tests/unittests/CommandAllocatorTests.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-15T16:56:52Z",
+      "side": 1,
+      "message": "Kai WDYT of this change? I think it\u0027s ok but it is a \"functional\" change.",
+      "revId": "f7a73ce91656ccc09c897360ed5aeaa18f6dfd9b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
