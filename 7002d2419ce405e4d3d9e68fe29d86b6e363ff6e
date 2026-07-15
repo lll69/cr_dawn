@@ -16,6 +16,24 @@
       "message": "I\u0027m not sure why the build succeeded, but I don\u0027t think we can remove this. Our CMake build is not configured to run Chromium\u0027s unsafe buffers plugin which controls Clang\u0027s builtin `-Wunsafe-buffer-usage`, specifically applying the configuration and suppressions in `unsafe_buffers_paths.txt` (which we also do not pass to our CMake build).",
       "revId": "7002d2419ce405e4d3d9e68fe29d86b6e363ff6e",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58325d0a_91adead7",
+        "filename": "src/cmake/DawnCompilerWarningFlags.cmake",
+        "patchSetId": 6
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-15T05:38:05Z",
+      "side": 0,
+      "message": "Oh we probably don\u0027t build with DAWN_WEVERYTHING on CQ. That was just added for exploring new compiler options (which we are now doing through GN because we figured out how to deal with third-party include files)",
+      "parentUuid": "450e99c9_f7cde8ea",
+      "revId": "7002d2419ce405e4d3d9e68fe29d86b6e363ff6e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
