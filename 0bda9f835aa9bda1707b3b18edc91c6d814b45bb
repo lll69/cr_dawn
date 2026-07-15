@@ -63,6 +63,30 @@
       },
       "revId": "0bda9f835aa9bda1707b3b18edc91c6d814b45bb",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aededb33_b70b36b7",
+        "filename": "src/dawn/native/webgpu/PhysicalDeviceWGPU.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-15T10:29:19Z",
+      "side": 1,
+      "message": "Resolving to be able to land the CL, but +CC Arthur",
+      "parentUuid": "1c5133bf_c520ae82",
+      "range": {
+        "startLine": 124,
+        "startChar": 0,
+        "endLine": 125,
+        "endChar": 0
+      },
+      "revId": "0bda9f835aa9bda1707b3b18edc91c6d814b45bb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
