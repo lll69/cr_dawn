@@ -64,6 +64,7 @@
 #include "src/dawn/native/Limits.h"
 #include "src/dawn/native/LogEmitter.h"
 #include "src/dawn/native/ObjectBase.h"
+#include "src/dawn/native/PoolAllocator.h"
 #include "src/dawn/native/Toggles.h"
 #include "src/dawn/native/UsageValidationMode.h"
 #include "src/dawn/native/dawn_platform.h"
@@ -337,6 +338,8 @@ class DeviceBase : public ErrorSink,
                                         const Extent3D& copySizePixels);
 
     DynamicUploader* GetDynamicUploader() const;
+
+    DefaultBlockAllocator* GetCommandBlockPool();
 
     // The device state which is a combination of creation state and loss state.
     //
@@ -649,6 +652,7 @@ class DeviceBase : public ErrorSink,
     Ref<TextureViewBase> mExternalTexturePlaceholderView;
 
     std::unique_ptr<DynamicUploader> mDynamicUploader;
+    std::unique_ptr<DefaultBlockAllocator> mCommandBlockPool;
     Ref<QueueBase> mQueue;
 
     std::atomic<uint32_t> mEmittedCompilationLogCount = 0;
