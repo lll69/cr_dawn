@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f53c6525_34cef6d0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-15T16:05:34Z",
+      "side": 1,
+      "message": "IDK bazel or any of this bazel generation (which I didn\u0027t even know we had, wow that\u0027s annoyingly complicated) but if it works it works",
+      "revId": "308014b2591f50a79d59240088881ede123b5e40",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
