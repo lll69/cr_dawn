@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "69399907_79ad4227",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2026-07-15T16:44:40Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by Spellchecker: \"equivilent\" is a possible misspelling of \"equivalent\".\n\nTo bypass Spellchecker,...\n\n\"equivilent\" is a possible misspelling of \"equivalent\".\n\nTo bypass Spellchecker, add a footer with DISABLE_SPELLCHECKER",
+      "range": {
+        "startLine": 29,
+        "startChar": 3,
+        "endLine": 29,
+        "endChar": 13
+      },
+      "revId": "308014b2591f50a79d59240088881ede123b5e40",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "f53c6525_34cef6d0",
