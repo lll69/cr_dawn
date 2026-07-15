@@ -16,6 +16,24 @@
       "message": "Kai WDYT of this change? I think it\u0027s ok but it is a \"functional\" change.",
       "revId": "f7a73ce91656ccc09c897360ed5aeaa18f6dfd9b",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "393ebaef_fc75fdcb",
+        "filename": "src/dawn/tests/unittests/CommandAllocatorTests.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-15T21:36:41Z",
+      "side": 1,
+      "message": "AFAIK fine, I don\u0027t think this change is going to add any new crashes to production, just move the crash earlier which is good.",
+      "parentUuid": "d6f2de24_7bf8e273",
+      "revId": "f7a73ce91656ccc09c897360ed5aeaa18f6dfd9b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
