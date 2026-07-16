@@ -18,6 +18,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aae7bf58_f9d62c95",
+        "filename": "src/tint/lang/spirv/reader/parser/parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 4937707
+      },
+      "writtenOn": "2026-07-16T18:02:04Z",
+      "side": 1,
+      "message": "The test SpirvParserTest.PrimitiveIndex needs it (See \nsrc/tint/lang/spirv/reader/parser/var_test.cc). \n\nIt is probably a mistake in the spec, but we have to deal with it. If we want to use the PrimitiveId builtin, we have to have one of the following capabilities, even if it used in a Fragment shader: \n\nGeometry Tessellation RayTracingKHR MeshShadingNV MeshShadingEXT RayTracingNV\n\nSee https://godbolt.org/z/nzf311co1 for the failed validation without Geometry.",
+      "parentUuid": "e4be13f1_17e2aa49",
+      "revId": "f14db8eba1468ad3e0617d7ca455853047d49c79",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a59cf9c6_6a5b50dd",
@@ -31,6 +49,30 @@
       "writtenOn": "2026-07-16T15:17:48Z",
       "side": 1,
       "message": "```suggestion\n                case spv::Capability::ClipDistance:\n                case spv::Capability::DerivativeControl:\n                case spv::Capability::Float16:\n                case spv::Capability::Geometry:\n                case spv::Capability::GroupNonUniform:\n                case spv::Capability::GroupNonUniformArithmetic:\n                case spv::Capability::GroupNonUniformBallot:\n                case spv::Capability::GroupNonUniformQuad:\n                case spv::Capability::GroupNonUniformShuffle:\n                case spv::Capability::GroupNonUniformShuffleRelative:\n                case spv::Capability::GroupNonUniformVote:\n                case spv::Capability::Image1D:\n                case spv::Capability::ImageQuery:\n                case spv::Capability::InputAttachment:\n                case spv::Capability::Matrix:\n                case spv::Capability::Sampled1D:\n                case spv::Capability::SampledCubeArray:\n                case spv::Capability::SampleRateShading:\n                case spv::Capability::Shader:\n                case spv::Capability::StorageBuffer16BitAccess:\n                case spv::Capability::StorageImageExtendedFormats:\n                case spv::Capability::StorageInputOutput16:\n                case spv::Capability::StoragePushConstant16:\n                case spv::Capability::UniformAndStorageBuffer16BitAccess:\n                case spv::Capability::VulkanMemoryModel:\n                case spv::Capability::VulkanMemoryModelDeviceScope:\n```\n\n(Sorted the list)",
+      "range": {
+        "startLine": 156,
+        "startChar": 0,
+        "endLine": 181,
+        "endChar": 55
+      },
+      "revId": "f14db8eba1468ad3e0617d7ca455853047d49c79",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20a936a4_e64b3c95",
+        "filename": "src/tint/lang/spirv/reader/parser/parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 4937707
+      },
+      "writtenOn": "2026-07-16T18:02:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a59cf9c6_6a5b50dd",
       "range": {
         "startLine": 156,
         "startChar": 0,
