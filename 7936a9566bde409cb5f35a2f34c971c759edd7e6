@@ -1,0 +1,79 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49ae1547_219e485b",
+        "filename": "src/tint/lang/spirv/reader/parser/parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1145,
+      "author": {
+        "id": 4937707
+      },
+      "writtenOn": "2026-07-16T14:50:45Z",
+      "side": 1,
+      "message": "Removing this ICE is very invasive, so I\u0027m leaving it for a follow up CL.",
+      "fixSuggestions": [
+        {
+          "fixId": "5b354bfd_b3f7ff17",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/tint/lang/spirv/reader/parser/parser.cc",
+              "range": {
+                "startLine": 832,
+                "startChar": 0,
+                "endLine": 833,
+                "endChar": 0
+              },
+              "replacement": "                    auto str_ty_res \u003d EmitStruct(id);\n                    if (str_ty_res !\u003d Success) {\n                        return str_ty_res.Failure();\n                    }\n"
+            },
+            {
+              "path": "src/tint/lang/spirv/reader/parser/parser.cc",
+              "range": {
+                "startLine": 834,
+                "startChar": 0,
+                "endLine": 835,
+                "endChar": 0
+              },
+              "replacement": "                        storage_buffer_types_.insert(str_ty_res.Get());\n"
+            },
+            {
+              "path": "src/tint/lang/spirv/reader/parser/parser.cc",
+              "range": {
+                "startLine": 836,
+                "startChar": 0,
+                "endLine": 837,
+                "endChar": 0
+              },
+              "replacement": "                    return str_ty_res.Get();\n"
+            },
+            {
+              "path": "src/tint/lang/spirv/reader/parser/parser.cc",
+              "range": {
+                "startLine": 1078,
+                "startChar": 0,
+                "endLine": 1079,
+                "endChar": 0
+              },
+              "replacement": "    Result\u003cconst core::type::Struct*\u003e EmitStruct(uint32_t type_id) {\n"
+            },
+            {
+              "path": "src/tint/lang/spirv/reader/parser/parser.cc",
+              "range": {
+                "startLine": 1145,
+                "startChar": 0,
+                "endLine": 1146,
+                "endChar": 0
+              },
+              "replacement": "                                return builtin_res.Failure();\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7936a9566bde409cb5f35a2f34c971c759edd7e6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
