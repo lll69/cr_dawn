@@ -142,5 +142,54 @@ TEST_F(SpirvParserDeathTest, ExecutionMode_EarlyFragmentTest) {
         "ExecutionMode EarlyFragmentTests is not supported");
 }
 
+TEST_F(SpirvParserTest, EntryPoint_UnhandledExecutionModel) {
+    auto spirv_asm = R"(
+               OpCapability Shader
+               OpCapability Geometry
+               OpMemoryModel Logical GLSL450
+               OpEntryPoint Geometry %main "main"
+               OpExecutionMode %main InputPoints
+               OpExecutionMode %main OutputPoints
+               OpExecutionMode %main OutputVertices 3
+               OpName %main "main"
+        %void = OpTypeVoid
+           %6 = OpTypeFunction %void
+        %main = OpFunction %void None %6
+          %15 = OpLabel
+                OpReturn
+                OpFunctionEnd
+)";
+
+    auto binary = Assemble(spirv_asm, SPV_ENV_UNIVERSAL_1_0);
+    ASSERT_TRUE(binary == Success);
+    auto res = Parse(binary.Get(), options);
+    EXPECT_NE(res, Success);
+    EXPECT_EQ(res.Failure().reason, "unhandled execution model: 3");
+}
+
+TEST_F(SpirvParserTest, ExecutionMode_Unhandled) {
+    auto spirv_asm = R"(
+               OpCapability Shader
+               OpMemoryModel Logical GLSL450
+               OpEntryPoint GLCompute %main "main"
+               OpExecutionModeId %main LocalSizeId %uint_1 %uint_1 %uint_1
+               OpName %main "main"
+        %void = OpTypeVoid
+        %uint = OpTypeInt 32 0
+      %uint_1 = OpConstant %uint 1
+           %6 = OpTypeFunction %void
+        %main = OpFunction %void None %6
+          %15 = OpLabel
+                OpReturn
+                OpFunctionEnd
+)";
+
+    auto binary = Assemble(spirv_asm, SPV_ENV_UNIVERSAL_1_3);
+    ASSERT_TRUE(binary == Success);
+    auto res = Parse(binary.Get(), options);
+    EXPECT_NE(res, Success);
+    EXPECT_EQ(res.Failure().reason, "unhandled execution mode: 38");
+}
+
 }  // namespace
 }  // namespace tint::spirv::reader
