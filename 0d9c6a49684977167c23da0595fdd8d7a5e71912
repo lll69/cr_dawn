@@ -379,6 +379,24 @@
       "parentUuid": "6274441d_c4650c42",
       "revId": "0d9c6a49684977167c23da0595fdd8d7a5e71912",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df161b44_0d60a87c",
+        "filename": "src/tint/lang/spirv/writer/raise/raise.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2026-07-16T16:44:25Z",
+      "side": 1,
+      "message": "K, let\u0027s leave this for now. We\u0027ll probably want to revisit it, but I don\u0027t think we should block this CL on it.",
+      "parentUuid": "8b28d682_e4e9d958",
+      "revId": "0d9c6a49684977167c23da0595fdd8d7a5e71912",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
