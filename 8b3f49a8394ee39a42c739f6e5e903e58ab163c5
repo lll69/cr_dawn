@@ -35,6 +35,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "87e77906_5d477517",
+        "filename": "src/dawn/native/CommandAllocator.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1003516
+      },
+      "writtenOn": "2026-07-16T06:52:37Z",
+      "side": 1,
+      "message": "I think uniform 16KB is better. It might be a waste if the app always allocate small command buffers, but I don\u0027t think it\u0027s common nor a big deal.",
+      "parentUuid": "12f2a256_8b7c3555",
+      "revId": "8b3f49a8394ee39a42c739f6e5e903e58ab163c5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b16a475a_2ae2dc1b",
@@ -52,6 +70,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b13844be_9d53dc0f",
+        "filename": "src/dawn/native/CommandAllocator.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1003516
+      },
+      "writtenOn": "2026-07-16T06:52:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b16a475a_2ae2dc1b",
+      "revId": "8b3f49a8394ee39a42c739f6e5e903e58ab163c5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "06f631db_d5fce6ef",
@@ -65,6 +101,30 @@
       "writtenOn": "2026-07-14T15:29:55Z",
       "side": 1,
       "message": "nit: this an all other cold code can be in the .cpp file. (so everything but the \"good\" case for Allocate and Deallocate)",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 34
+      },
+      "revId": "8b3f49a8394ee39a42c739f6e5e903e58ab163c5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75296a42_ba224d36",
+        "filename": "src/dawn/native/CommandBlockPool.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1003516
+      },
+      "writtenOn": "2026-07-16T06:52:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "06f631db_d5fce6ef",
       "range": {
         "startLine": 71,
         "startChar": 0,
@@ -98,6 +158,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea610a88_15542580",
+        "filename": "src/dawn/native/CommandBlockPool.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1003516
+      },
+      "writtenOn": "2026-07-16T06:52:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f26cf5d_f77392e3",
+      "range": {
+        "startLine": 75,
+        "startChar": 1,
+        "endLine": 76,
+        "endChar": 66
+      },
+      "revId": "8b3f49a8394ee39a42c739f6e5e903e58ab163c5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "33e7d919_d7f5cd6d",
@@ -121,6 +205,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e7912ba_da13bdea",
+        "filename": "src/dawn/native/CommandBlockPool.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1003516
+      },
+      "writtenOn": "2026-07-16T06:52:37Z",
+      "side": 1,
+      "message": "You are right. Thinking again this class doesn\u0027t need to know the submission serial at all. It can track its own serial in `Tick()`.\n\nI will keep the age based eviction for now. It\u0027s simpler unless you still prefer the decaying formula.",
+      "parentUuid": "33e7d919_d7f5cd6d",
+      "range": {
+        "startLine": 106,
+        "startChar": 49,
+        "endLine": 106,
+        "endChar": 86
+      },
+      "revId": "8b3f49a8394ee39a42c739f6e5e903e58ab163c5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8e88dc5a_a00313a5",
@@ -134,6 +242,30 @@
       "writtenOn": "2026-07-14T15:29:55Z",
       "side": 1,
       "message": "Encoding the call graph in a comment rarely brings more value than the issues it has when it gets out of date.\n\n```suggestion\n    // Frees everything. All previous raw_ptr pointing at the allocations must have been reset.\n```",
+      "range": {
+        "startLine": 134,
+        "startChar": 24,
+        "endLine": 134,
+        "endChar": 90
+      },
+      "revId": "8b3f49a8394ee39a42c739f6e5e903e58ab163c5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eac290d6_8f47a135",
+        "filename": "src/dawn/native/CommandBlockPool.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1003516
+      },
+      "writtenOn": "2026-07-16T06:52:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e88dc5a_a00313a5",
       "range": {
         "startLine": 134,
         "startChar": 24,
@@ -178,6 +310,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2f74374_b5b32ea4",
+        "filename": "src/dawn/native/Device.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 635,
+      "author": {
+        "id": 1003516
+      },
+      "writtenOn": "2026-07-16T06:52:37Z",
+      "side": 1,
+      "message": "sometime `CommandAllocator` inside `EncodingContext` would be kept alive if the `CommandEncoder` is left alive after the device is destroy. If we want to avoid dangling raw_ptr we have to add a new `Destroy` method to CommandAllocator so that it can be explicitly destroyed.",
+      "parentUuid": "40de4d72_50ee25fe",
+      "revId": "8b3f49a8394ee39a42c739f6e5e903e58ab163c5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a9e29c7a_50267c04",
@@ -191,6 +341,30 @@
       "writtenOn": "2026-07-14T15:29:55Z",
       "side": 1,
       "message": "Can we make this a generic \"block allocator\"? It will be useful not just for `CommandAllocator` but for more things in the future. (I think we should have some `AppendList` that will be useful for many things, like gathering memory barriers, descriptor writes, etc, without the need to go through the allocator).",
+      "range": {
+        "startLine": 342,
+        "startChar": 22,
+        "endLine": 342,
+        "endChar": 41
+      },
+      "revId": "8b3f49a8394ee39a42c739f6e5e903e58ab163c5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74d7e6a0_c871d72b",
+        "filename": "src/dawn/native/Device.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1003516
+      },
+      "writtenOn": "2026-07-16T06:52:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a9e29c7a_50267c04",
       "range": {
         "startLine": 342,
         "startChar": 22,
@@ -218,6 +392,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "de70e3c1_bac32461",
+        "filename": "src/dawn/native/Queue.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1003516
+      },
+      "writtenOn": "2026-07-16T06:52:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "39e673c1_e73caf39",
+      "revId": "8b3f49a8394ee39a42c739f6e5e903e58ab163c5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bc30c4d7_3869e9b2",
@@ -231,6 +423,24 @@
       "writtenOn": "2026-07-14T15:29:55Z",
       "side": 1,
       "message": "nit: for these tests, WDYT of defining a helper class like this?\n```\n// Some comment explaining why\nclass CommandAllocatorAndPool : public CommandAllocator {\n  public:\n    CommandAllocatorAndPool() : CommandAllocator(\u0026mBlockAllocator) {}\n\n  private:\n    BlockAllocator mBlockAllocator;\n}\n\n```",
+      "revId": "8b3f49a8394ee39a42c739f6e5e903e58ab163c5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54472d10_fcb72ee0",
+        "filename": "src/dawn/tests/unittests/CommandAllocatorTests.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1003516
+      },
+      "writtenOn": "2026-07-16T06:52:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc30c4d7_3869e9b2",
       "revId": "8b3f49a8394ee39a42c739f6e5e903e58ab163c5",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
