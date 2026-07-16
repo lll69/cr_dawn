@@ -144,6 +144,24 @@
       "parentUuid": "3d1cb29f_0a41fcaa",
       "revId": "7936a9566bde409cb5f35a2f34c971c759edd7e6",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbf46c45_86c6db22",
+        "filename": "src/tint/lang/spirv/reader/parser/parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1854,
+      "author": {
+        "id": 4937707
+      },
+      "writtenOn": "2026-07-16T18:40:32Z",
+      "side": 1,
+      "message": "I cannot add a test for this that passes validation. It serves as a fail safe for the future. The test I had added was not correct because it requires a later version of vulkan.",
+      "parentUuid": "b5fa65a7_81f700ed",
+      "revId": "7936a9566bde409cb5f35a2f34c971c759edd7e6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
