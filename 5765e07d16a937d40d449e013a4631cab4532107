@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59cd3f11_285e5129",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002886
+      },
+      "writtenOn": "2026-07-16T13:30:44Z",
+      "side": 1,
+      "message": "PTAL - had to make some edits to bypass mac support",
+      "revId": "5765e07d16a937d40d449e013a4631cab4532107",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
