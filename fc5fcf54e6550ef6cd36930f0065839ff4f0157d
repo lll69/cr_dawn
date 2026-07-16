@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ec91277_2afee414",
+        "filename": "src/tint/lang/hlsl/writer/raise/decompose_snorm10_10_10_2.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2026-07-16T16:54:15Z",
+      "side": 1,
+      "message": "I\u0027m still confused by this, why do we need to do all this extra work? It would be a lot simpler to just, take the access above, decode the instruction and replace all uses of the access with the new decode, no?\n\nI\u0027m not worred about downstream liveness or register pressure at this point (downstream makes so many changes already we\u0027d just be guessing about what they\u0027re doing).\n\nIf you\u0027re just adding the decode and replacing uses, you don\u0027t, technically, even need the accesses list, you could just append the code instructions after the access as they won\u0027t add uses of the parameter, they\u0027d use the access result.",
+      "range": {
+        "startLine": 91,
+        "startChar": 20,
+        "endLine": 114,
+        "endChar": 21
+      },
+      "revId": "fc5fcf54e6550ef6cd36930f0065839ff4f0157d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
