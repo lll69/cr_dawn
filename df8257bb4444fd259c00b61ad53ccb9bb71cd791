@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa615ef4_19f9ba3d",
+        "filename": "webgpu-cts/compat-expectations.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 800,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-16T05:10:28Z",
+      "side": 1,
+      "message": "All should be Failure instead of Skip, so that these will come back when they start passing (otherwise Unexpected Pass Finder can\u0027t know they\u0027re passing). Unless they are causing other tests to fail.",
+      "range": {
+        "startLine": 800,
+        "startChar": 170,
+        "endLine": 800,
+        "endChar": 174
+      },
+      "revId": "df8257bb4444fd259c00b61ad53ccb9bb71cd791",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
