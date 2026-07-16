@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01a62d8b_b95ce811",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001961
+      },
+      "writtenOn": "2026-07-16T17:53:15Z",
+      "side": 1,
+      "message": "Corentin, Geoff: PTAL. Thanks!\n\n(Note: this fix was lifted verbatim from Fortify\u0027s solution; no editing was done.)",
+      "revId": "1ef60033f38a330fed2722747b41524be4914e63",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
