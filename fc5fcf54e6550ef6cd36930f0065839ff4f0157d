@@ -22,6 +22,30 @@
       },
       "revId": "fc5fcf54e6550ef6cd36930f0065839ff4f0157d",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e9558d7_61146edc",
+        "filename": "src/tint/lang/hlsl/writer/raise/decompose_snorm10_10_10_2.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 4906021
+      },
+      "writtenOn": "2026-07-16T18:00:03Z",
+      "side": 1,
+      "message": "(I have removed the accesses list as suggested. ) The reason why i added this extra block is trying to fix this case:\n\nLet\u0027s say the original shader is this:\n``` \n%pos:vec4\u003cf32\u003e \u003d access %input, 0u\n%use:vec4\u003cf32\u003e \u003d add %pos, vec4f(1.0f)\n```\n\nAfter calling Decode(%pos), we add this decoding block:\n```\n%scaled:vec4\u003cf32\u003e \u003d mul %pos, vec4f(1023.0f)\n...\n%decoded:vec4\u003cf32\u003e \u003d max(...)\n```\n\nmy concern is that if we use ReplaceAllUsesWith(%decoded), the compiler will replace all usage of %pos with %decoded, including the one in the decoding block itself:\n```\n%scaled \u003d mul %decoded, vec4f(1023.0f) \u003c- this is wrong here to replace %pos with %decoded\n...\n%decoded \u003d max(...)\n```\n\nIt is very possible that i misunderstand on this part, and let me know if you see other solutions. thanks :)",
+      "parentUuid": "0ec91277_2afee414",
+      "range": {
+        "startLine": 91,
+        "startChar": 20,
+        "endLine": 114,
+        "endChar": 21
+      },
+      "revId": "fc5fcf54e6550ef6cd36930f0065839ff4f0157d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
