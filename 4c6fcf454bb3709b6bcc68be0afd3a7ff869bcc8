@@ -18,6 +18,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c58192c_41f75e20",
+        "filename": "src/dawn/native/Texture.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1345,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2026-07-16T15:53:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb8502ef_19c53b6c",
+      "revId": "4c6fcf454bb3709b6bcc68be0afd3a7ff869bcc8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5b282c94_fda2e25f",
@@ -31,6 +49,24 @@
       "writtenOn": "2026-07-15T10:56:59Z",
       "side": 1,
       "message": "Why is this needed in this CL when it wasn\u0027t there before?",
+      "revId": "4c6fcf454bb3709b6bcc68be0afd3a7ff869bcc8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61e2968b_3dbb04b3",
+        "filename": "src/dawn/tests/white_box/D3D12DescriptorHeapTests.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1620,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2026-07-16T15:53:55Z",
+      "side": 1,
+      "message": "Because if the base class SetUp() does a skip (when calling `D3D12DescriptorHeapTests::SetUp()`), we will continue running the rest of this function, which crashes when we run `SupportsFeatures` because device is null. This happened on an earlier CQ run on this CL. Anyway, this pattern exists in the codebase in cases when we derive from test fixtures like this.",
+      "parentUuid": "5b282c94_fda2e25f",
       "revId": "4c6fcf454bb3709b6bcc68be0afd3a7ff869bcc8",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -69,6 +105,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "80d4b5d2_fae4855e",
+        "filename": "src/dawn/tests/white_box/SharedTextureMemoryTests.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 3253,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2026-07-16T15:53:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b07156a8_591c47f0",
+      "revId": "4c6fcf454bb3709b6bcc68be0afd3a7ff869bcc8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "762c351e_1902535b",
@@ -82,6 +136,24 @@
       "writtenOn": "2026-07-15T10:56:59Z",
       "side": 1,
       "message": "```suggestion\n            beginDesc1.fenceCount \u003d sharedFences.count();\n```",
+      "revId": "4c6fcf454bb3709b6bcc68be0afd3a7ff869bcc8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e72a5326_3f0ddd81",
+        "filename": "src/dawn/tests/white_box/SharedTextureMemoryTests.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 3291,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2026-07-16T15:53:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "762c351e_1902535b",
       "revId": "4c6fcf454bb3709b6bcc68be0afd3a7ff869bcc8",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -103,6 +175,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d3f8f98_076915d7",
+        "filename": "src/dawn/tests/white_box/SharedTextureMemoryTests.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 3323,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2026-07-16T15:53:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb87a577_af386bb6",
+      "revId": "4c6fcf454bb3709b6bcc68be0afd3a7ff869bcc8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9da61735_a8f14040",
@@ -120,6 +210,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0fdd4f7_71c130e9",
+        "filename": "src/dawn/tests/white_box/SharedTextureMemoryTests.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 3329,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2026-07-16T15:53:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9da61735_a8f14040",
+      "revId": "4c6fcf454bb3709b6bcc68be0afd3a7ff869bcc8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7dc2bccd_4b349571",
@@ -133,6 +241,24 @@
       "writtenOn": "2026-07-15T10:56:59Z",
       "side": 1,
       "message": "Can we actually render again instead (for example by clearing to zero)? This is to ensure that the READ -\u003e WRITE barriers is handled correctly.",
+      "revId": "4c6fcf454bb3709b6bcc68be0afd3a7ff869bcc8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "220ba20a_4cc47fb7",
+        "filename": "src/dawn/tests/white_box/SharedTextureMemoryTests.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 3340,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2026-07-16T15:53:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7dc2bccd_4b349571",
       "revId": "4c6fcf454bb3709b6bcc68be0afd3a7ff869bcc8",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
