@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f3e4c51_de980f69",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 21
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2026-07-16T18:18:14Z",
+      "side": 1,
+      "message": "PTAL. Thanks!\n\nFor now, I have tightened Feature::MSAARenderToSingleSampled to reflect GL_EXT_multisampled_render_to_texture\u0027s limitations: only color attachment zero may be used and depth/stencil must be TransientAttachment (in order to be able to use a renderbuffer for it). This is enough to satisfy Graphite\u0027s uses cases, but there is no front-end validation for these new restrictions.\n\nIf the consensus is to leave core as-is, the Feature spec will have to be modified to make these restrictions Compat-only, and the new validation should only be performed in Compat.\n\nNote that glRenderbufferStorageMultisampleEXT() and glRenderbufferStorageMultisample() actually have different semantics: the former allocates a single-sampled renderbuffer which will allocate a transient multisampled target adn auto-resolve back to single-sampled. The latter is ES3.0-style multisampling, and will actually allocate a fully multisampled renderbuffer. In the case that EXT_multisampled_render_to_texture is available, both the color buffer and depth/stencil will use the transient form. If it is not, regular ES 3.0 multisampling will be used with a multisampled renderbuffer for depth/stencil. So both calls are necessary.",
+      "revId": "e471a039473a27f0b397127bd7adaefff5a890c0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
