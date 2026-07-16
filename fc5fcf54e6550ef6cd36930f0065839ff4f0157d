@@ -46,6 +46,30 @@
       },
       "revId": "fc5fcf54e6550ef6cd36930f0065839ff4f0157d",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ab1e9b7_3735b8ff",
+        "filename": "src/tint/lang/hlsl/writer/raise/decompose_snorm10_10_10_2.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2026-07-16T18:02:05Z",
+      "side": 1,
+      "message": "No, I think what you have here is correct. We should probably come up with a better pattern for this (if we were deleting the original use we could DetachResult, but we\u0027re keeping it around in this case, maybe a SwapResult which shoves in a new one and gives us access to the old). So, nothing to do for this CL, I think it\u0027s good.",
+      "parentUuid": "2e9558d7_61146edc",
+      "range": {
+        "startLine": 91,
+        "startChar": 20,
+        "endLine": 114,
+        "endChar": 21
+      },
+      "revId": "fc5fcf54e6550ef6cd36930f0065839ff4f0157d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
