@@ -33,6 +33,24 @@
       "message": "I would also check it for the various ReadPixels calls in CommandBufferGL.",
       "revId": "1ef60033f38a330fed2722747b41524be4914e63",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1bd2f5ef_3ff77c14",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2026-07-16T17:59:18Z",
+      "side": 1,
+      "message": "Unresolving.",
+      "parentUuid": "56a278fe_c0687c05",
+      "revId": "1ef60033f38a330fed2722747b41524be4914e63",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
