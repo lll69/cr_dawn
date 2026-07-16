@@ -1,0 +1,140 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "132cb049_061f22d3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-16T16:50:53Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "227bfbe96beab326d7f17fbc681ce67940c239fb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "791b1b63_ad71dca5",
+        "filename": "src/dawn/native/CommandAllocator.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-16T16:50:53Z",
+      "side": 1,
+      "message": "When does this condition happen? The iterator should always have a pool if it\u0027s not empty as far as I can tell.",
+      "revId": "227bfbe96beab326d7f17fbc681ce67940c239fb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "939cf5ec_4fa3aa53",
+        "filename": "src/dawn/native/CommandAllocator.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-16T16:50:53Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "227bfbe96beab326d7f17fbc681ce67940c239fb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be872017_f9bbe877",
+        "filename": "src/dawn/native/CommandAllocator.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-16T16:50:53Z",
+      "side": 1,
+      "message": "The move above should already have cleared it.",
+      "revId": "227bfbe96beab326d7f17fbc681ce67940c239fb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b870de9_b9a9e46d",
+        "filename": "src/dawn/native/CommandAllocator.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-16T16:50:53Z",
+      "side": 1,
+      "message": "nit: could this be a forward declaration or does something prevent it?",
+      "revId": "227bfbe96beab326d7f17fbc681ce67940c239fb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7815bed9_fcf163fd",
+        "filename": "src/dawn/native/Device.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-16T16:50:53Z",
+      "side": 1,
+      "message": "nit: forward declare and include in files that use it.",
+      "revId": "227bfbe96beab326d7f17fbc681ce67940c239fb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b20973a_0f27067b",
+        "filename": "src/dawn/native/Device.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-16T16:50:53Z",
+      "side": 1,
+      "message": "```suggestion\n    MemoryBlockAllocator* GetMemoryBlockAllocator();\n```\n\n(and the rename should propagate)",
+      "revId": "227bfbe96beab326d7f17fbc681ce67940c239fb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41a17ced_d4abcdba",
+        "filename": "src/dawn/native/RenderBundle.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-16T16:50:53Z",
+      "side": 1,
+      "message": "nit: leftover.",
+      "revId": "227bfbe96beab326d7f17fbc681ce67940c239fb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
