@@ -39,6 +39,30 @@
       },
       "revId": "dad36f3f22e94bd275d92e4eea63ea3f40a51dbc",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a343fa6_455d4517",
+        "filename": "src/utils/span_tests.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 924,
+      "author": {
+        "id": 4889860
+      },
+      "writtenOn": "2026-07-16T17:18:25Z",
+      "side": 1,
+      "message": "as Corentin said we want conversion between non-typed and typed ranges to be very explicit, to avoid confusion between index types. So it shouldn\u0027t be here, already removed it.",
+      "parentUuid": "b51874ea_5b0bd01e",
+      "range": {
+        "startLine": 924,
+        "startChar": 8,
+        "endLine": 924,
+        "endChar": 39
+      },
+      "revId": "dad36f3f22e94bd275d92e4eea63ea3f40a51dbc",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
