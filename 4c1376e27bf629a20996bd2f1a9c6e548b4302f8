@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3aafe0cf_400c67c7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001591
+      },
+      "writtenOn": "2026-07-16T16:45:12Z",
+      "side": 1,
+      "message": "Got the node bindings issue fixed, but it cleared the prior approvals. PTA(nother)L!",
+      "revId": "4c1376e27bf629a20996bd2f1a9c6e548b4302f8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
