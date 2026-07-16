@@ -16,6 +16,24 @@
       "message": "Can we add tests for the new failures?",
       "revId": "71da69b56185a429d7fcbb850b228967f4c10ebc",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50f2f840_59caab58",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4937707
+      },
+      "writtenOn": "2026-07-16T18:48:51Z",
+      "side": 1,
+      "message": "I added a test for an unimplemented instruction.\n\nI changed one failure to an unreachable because an earlier change ensures it cannot be reached.\n\nAll of the glsl extended instructions seems to be handled, so I change that to unreachable too.",
+      "parentUuid": "eb86a71f_6574381f",
+      "revId": "71da69b56185a429d7fcbb850b228967f4c10ebc",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
