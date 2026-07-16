@@ -74,6 +74,40 @@
       ],
       "revId": "7936a9566bde409cb5f35a2f34c971c759edd7e6",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0d7e96e_b3ea305a",
+        "filename": "src/tint/lang/spirv/reader/parser/parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1782,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2026-07-16T15:21:57Z",
+      "side": 1,
+      "message": "Can we add a test for this?",
+      "revId": "7936a9566bde409cb5f35a2f34c971c759edd7e6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d1cb29f_0a41fcaa",
+        "filename": "src/tint/lang/spirv/reader/parser/parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1854,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2026-07-16T15:21:57Z",
+      "side": 1,
+      "message": "test? (And for other things that were converted to failures?)",
+      "revId": "7936a9566bde409cb5f35a2f34c971c759edd7e6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
