@@ -41,6 +41,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e392ae7b_58e6f60f",
+        "filename": "tools/src/cmd/fuzz/experiment.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 501,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2026-07-16T17:54:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db4aa60e_3720248f",
+      "range": {
+        "startLine": 501,
+        "startChar": 43,
+        "endLine": 501,
+        "endChar": 51
+      },
+      "revId": "e944861c9bf990b6d3074612fd8db0fde95bb776",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1b48af32_9ffa6601",
@@ -64,6 +88,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0990a91_e0a7cbb8",
+        "filename": "tools/src/cmd/fuzz/experiment.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 713,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2026-07-16T17:54:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1b48af32_9ffa6601",
+      "range": {
+        "startLine": 713,
+        "startChar": 32,
+        "endLine": 713,
+        "endChar": 37
+      },
+      "revId": "e944861c9bf990b6d3074612fd8db0fde95bb776",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9d219d90_0a0c6427",
@@ -77,6 +125,30 @@
       "writtenOn": "2026-07-15T21:10:01Z",
       "side": 1,
       "message": "Ditto.",
+      "range": {
+        "startLine": 868,
+        "startChar": 42,
+        "endLine": 868,
+        "endChar": 54
+      },
+      "revId": "e944861c9bf990b6d3074612fd8db0fde95bb776",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f7e067d_7ccf4101",
+        "filename": "tools/src/cmd/fuzz/experiment.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 868,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2026-07-16T17:54:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9d219d90_0a0c6427",
       "range": {
         "startLine": 868,
         "startChar": 42,
