@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14f037ac_b001d702",
+        "filename": "src/tint/lang/msl/writer/raise/switch_return.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2026-07-16T17:53:21Z",
+      "side": 1,
+      "message": "The other transforms all use a pattern to wrap this into a `State` object and then the main call just does a `State{ir}.Process()` call. Can we switch to the more common pattern here?",
+      "revId": "f7b3672b09a2ecb44761a773b928cd5ad26089dd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b41718c_17980c16",
+        "filename": "src/tint/lang/msl/writer/raise/switch_return_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2026-07-16T17:53:21Z",
+      "side": 1,
+      "message": "Add a test that also returns a value",
+      "revId": "f7b3672b09a2ecb44761a773b928cd5ad26089dd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
