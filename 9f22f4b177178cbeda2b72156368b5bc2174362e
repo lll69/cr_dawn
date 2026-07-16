@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fbbfaf4_0d777d91",
+        "filename": "src/tint/lang/spirv/reader/parser/execution_mode_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2026-07-16T15:24:26Z",
+      "side": 1,
+      "message": "We should file a bug to support these (if we didn\u0027t already), we\u0027ve added the frag_depth extension to Tint, so we should be able to convert these now I think.",
+      "revId": "9f22f4b177178cbeda2b72156368b5bc2174362e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
