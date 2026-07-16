@@ -1,0 +1,181 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d881b202_e589be62",
+        "filename": "src/dawn/native/BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-16T16:46:49Z",
+      "side": 1,
+      "message": "nit: `MemoryBlockAllocator/Recycler` maybe? PoolAllocator sounds like a class templated on T that does suballocation in a block (like `SlabAllocator`, speaking of which maybe we should make it use `MemoryBlockAllocator` in a follow-up?) where MemoryBlock sounds like an untyped thing.",
+      "revId": "49a9cfbc6fdf3556da623ee4492dc0df5e0bf03a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6e5119b_390e7ceb",
+        "filename": "src/dawn/native/PoolAllocator.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-16T16:46:49Z",
+      "side": 1,
+      "message": "In the future we might have contention, we can deal with it later.",
+      "revId": "49a9cfbc6fdf3556da623ee4492dc0df5e0bf03a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b32297f_0e3a6f22",
+        "filename": "src/dawn/native/PoolAllocator.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-16T16:46:49Z",
+      "side": 1,
+      "message": "Let\u0027s tone down the LLM\u0027s boasting here. It\u0027s N calls to `pop_front`, not magic sauce algorithms.\n\n\u003e Oldest blocks are at the back and can be evicted in O(1) each in Tick().\n\nThis makes me think that the mechanism  with the keepalive window will always tend to reduce the amount of blocks such that extra allocations are needed, after `KeepAlice` calls to Tick(), only max(blocks required between the last KeepAlive ticks) will be in the allocator, so any frame variation in the number of allocated blocks will cause extra allocations. That\u0027s fine but something we might want to fix one day.",
+      "range": {
+        "startLine": 54,
+        "startChar": 50,
+        "endLine": 54,
+        "endChar": 60
+      },
+      "revId": "49a9cfbc6fdf3556da623ee4492dc0df5e0bf03a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8201994e_fdf84608",
+        "filename": "src/dawn/native/PoolAllocator.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-16T16:46:49Z",
+      "side": 1,
+      "message": "Neither of these need to be a template parameter instead of members? And IMHO we can hardcode constant until we find the need to configure them. (it also allows moving the implementation in a cpp file, only Allocate is hot, and not even that much compared to the cost of filling the 16k)",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 0
+      },
+      "revId": "49a9cfbc6fdf3556da623ee4492dc0df5e0bf03a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4395eec7_84938cc8",
+        "filename": "src/dawn/native/PoolAllocator.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-16T16:46:49Z",
+      "side": 1,
+      "message": "nit: TrimMemory? Clear sounds like it could free all previous allocations and not just the ones that are waiting to be recycled.",
+      "range": {
+        "startLine": 68,
+        "startChar": 9,
+        "endLine": 68,
+        "endChar": 14
+      },
+      "revId": "49a9cfbc6fdf3556da623ee4492dc0df5e0bf03a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3bf95df1_94f6e9f8",
+        "filename": "src/dawn/native/PoolAllocator.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-16T16:46:49Z",
+      "side": 1,
+      "message": "optional: Would it make sense for this be `MutexProtected\u003cSerialQueue\u003cFreeBlock, TickSerial\u003e\u003e` (the backing storage is a vector, but IIRC it\u0027s like that in part because std::dequeue used to be super slow in MSVC)",
+      "revId": "49a9cfbc6fdf3556da623ee4492dc0df5e0bf03a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c898f74_99800bef",
+        "filename": "src/dawn/native/PoolAllocator.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-16T16:46:49Z",
+      "side": 1,
+      "message": "Let\u0027s use uint64_t or a different TypedInteger because the ExecutionSerial has a very specific meaning, and while the current implementation will happen to match the ExecutionSerial (maybe? Noop Tick might make it not match), it\u0027s conceptually a different type of serial.",
+      "revId": "49a9cfbc6fdf3556da623ee4492dc0df5e0bf03a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a98f892_e0e04797",
+        "filename": "src/dawn/native/PoolAllocator.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-16T16:46:49Z",
+      "side": 1,
+      "message": "`[[unlikely]]` can pessimize perf a lot (as in code being in a non-resident page slow), so we only want to use it for things we don\u0027t mind being 100x slower than normal code. Here the CPU branch predictor should do a good job for us.\n\n```suggestion\n    if (minimumSize \u003e kBlockSize) {\n```",
+      "range": {
+        "startLine": 85,
+        "startChar": 34,
+        "endLine": 85,
+        "endChar": 46
+      },
+      "revId": "49a9cfbc6fdf3556da623ee4492dc0df5e0bf03a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb1b2d5f_8a022142",
+        "filename": "src/dawn/native/PoolAllocator.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-16T16:46:49Z",
+      "side": 1,
+      "message": "nit: this condition is unnecessary and will be taken only the first few frames. Better to not have a condition IMHO.",
+      "revId": "49a9cfbc6fdf3556da623ee4492dc0df5e0bf03a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
