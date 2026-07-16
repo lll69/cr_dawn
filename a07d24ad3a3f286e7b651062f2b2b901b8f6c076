@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9702c4c_ce02198e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-16T08:12:52Z",
+      "side": 1,
+      "message": "LGTM!",
+      "revId": "a07d24ad3a3f286e7b651062f2b2b901b8f6c076",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41cba67f_fde97d8f",
+        "filename": "src/dawn/native/CommandAllocator.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-16T08:12:52Z",
+      "side": 1,
+      "message": "[1]",
+      "revId": "a07d24ad3a3f286e7b651062f2b2b901b8f6c076",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "830593da_65062540",
+        "filename": "src/dawn/native/CommandAllocator.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-16T08:12:52Z",
+      "side": 1,
+      "message": "Can we add a TODO on the same issue as [1] to remove the use of storing refs directly in the command stream?",
+      "revId": "a07d24ad3a3f286e7b651062f2b2b901b8f6c076",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
