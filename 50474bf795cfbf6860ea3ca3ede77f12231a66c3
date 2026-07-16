@@ -18,6 +18,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c86bbb1_2cc7b854",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4906021
+      },
+      "writtenOn": "2026-07-16T15:25:09Z",
+      "side": 1,
+      "message": "the git issue only mentioned vertex format, if we want to have texture format support for 1010102_snorm, i can create a separate bug and add it in a separate CL. the emulation is only needed for d3d (both 11 and 12) since there is no native support of 1010102_snorm. both vk and gl have native support of 1010102_snorm, so no need for any changes in glsl.",
+      "parentUuid": "d10e081a_fb43677e",
+      "revId": "50474bf795cfbf6860ea3ca3ede77f12231a66c3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eecd8fb0_28126b65",
@@ -35,6 +53,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2578ec2_dee9fc7c",
+        "filename": "src/tint/lang/core/ir/transform/vertex_pulling.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 690,
+      "author": {
+        "id": 4906021
+      },
+      "writtenOn": "2026-07-16T15:25:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eecd8fb0_28126b65",
+      "revId": "50474bf795cfbf6860ea3ca3ede77f12231a66c3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5e79a57f_20afd753",
@@ -48,6 +84,30 @@
       "writtenOn": "2026-07-16T14:15:45Z",
       "side": 1,
       "message": "```suggestion\n    /// Offsets of num_workgroups push constant.\n    std::optional\u003cuint32_t\u003e num_workgroups_start_offset;\n\n    /// The bindings\n    Bindings bindings;\n\n    /// The binding points that will be ignored by the rebustness transform.\n    std::vector\u003cBindingPoint\u003e ignored_by_robustness_transform;\n\n    /// Vertex shader locations that use the snorm10-10-10-2 format (which is emulated on D3D).\n    std::vector\u003cuint32_t\u003e snorm10_10_10_2_locations \u003d {};\n\n    /// Pixel local configuration\n    PixelLocalOptions pixel_local;\n\n    /// Resource table information\n    std::optional\u003cResourceTableConfig\u003e resource_table;\n\n    // Configuration for substitute overrides\n    SubstituteOverridesConfig substitute_overrides_config \u003d {};\n\n```",
+      "range": {
+        "startLine": 256,
+        "startChar": 1,
+        "endLine": 276,
+        "endChar": 0
+      },
+      "revId": "50474bf795cfbf6860ea3ca3ede77f12231a66c3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72e45b9c_9ab10b87",
+        "filename": "src/tint/lang/hlsl/writer/common/options.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 4906021
+      },
+      "writtenOn": "2026-07-16T15:25:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e79a57f_20afd753",
       "range": {
         "startLine": 256,
         "startChar": 1,
@@ -81,6 +141,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0dd2203_437b9cc5",
+        "filename": "src/tint/lang/hlsl/writer/common/options.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 4906021
+      },
+      "writtenOn": "2026-07-16T15:25:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8b61d5f7_239461b6",
+      "range": {
+        "startLine": 298,
+        "startChar": 0,
+        "endLine": 303,
+        "endChar": 42
+      },
+      "revId": "50474bf795cfbf6860ea3ca3ede77f12231a66c3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "792af843_70a5c8fb",
@@ -94,6 +178,24 @@
       "writtenOn": "2026-07-16T14:15:45Z",
       "side": 1,
       "message": "If there are unittests that do this, but it can\u0027t happen in reality because of the transform order, I think we should just fix the unittests and remove this check.\n\nThen below the `if` becomes something like:\n\n```\nauto* struct_ty \u003d param-\u003eType()-\u003eAs\u003ccore::type::Struct\u003e()\nTINT_ASSERT(struct_ty);\n```",
+      "revId": "50474bf795cfbf6860ea3ca3ede77f12231a66c3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b644cb75_70e40096",
+        "filename": "src/tint/lang/hlsl/writer/raise/decompose_snorm10_10_10_2.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 4906021
+      },
+      "writtenOn": "2026-07-16T15:25:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "792af843_70a5c8fb",
       "revId": "50474bf795cfbf6860ea3ca3ede77f12231a66c3",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -138,6 +240,48 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea77f9da_ea6f9521",
+        "filename": "src/tint/lang/hlsl/writer/raise/decompose_snorm10_10_10_2.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 4906021
+      },
+      "writtenOn": "2026-07-16T15:25:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f0d5f80_b01bf981",
+      "revId": "50474bf795cfbf6860ea3ca3ede77f12231a66c3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96436717_a6194e50",
+        "filename": "src/tint/lang/hlsl/writer/raise/decompose_snorm10_10_10_2.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 4906021
+      },
+      "writtenOn": "2026-07-16T15:25:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e2648af_c6902679",
+      "range": {
+        "startLine": 93,
+        "startChar": 68,
+        "endLine": 93,
+        "endChar": 73
+      },
+      "revId": "50474bf795cfbf6860ea3ca3ede77f12231a66c3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0fca4405_b750134c",
@@ -151,6 +295,24 @@
       "writtenOn": "2026-07-16T14:15:45Z",
       "side": 1,
       "message": "Can you expand `CSE`?",
+      "revId": "50474bf795cfbf6860ea3ca3ede77f12231a66c3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b294302_d99578a4",
+        "filename": "src/tint/lang/hlsl/writer/raise/decompose_snorm10_10_10_2.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 4906021
+      },
+      "writtenOn": "2026-07-16T15:25:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0fca4405_b750134c",
       "revId": "50474bf795cfbf6860ea3ca3ede77f12231a66c3",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -172,6 +334,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "458be955_f6db8e35",
+        "filename": "src/tint/lang/hlsl/writer/raise/decompose_snorm10_10_10_2.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 4906021
+      },
+      "writtenOn": "2026-07-16T15:25:09Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "50238a18_d17745e1",
+      "revId": "50474bf795cfbf6860ea3ca3ede77f12231a66c3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cf4dfc53_5c9fc2df",
@@ -189,6 +369,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3925c3a9_0f6bfba3",
+        "filename": "src/tint/lang/hlsl/writer/raise/decompose_snorm10_10_10_2.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 4906021
+      },
+      "writtenOn": "2026-07-16T15:25:09Z",
+      "side": 1,
+      "message": "added some comments to explain this",
+      "parentUuid": "cf4dfc53_5c9fc2df",
+      "revId": "50474bf795cfbf6860ea3ca3ede77f12231a66c3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e9c856c3_a47bd828",
@@ -202,6 +400,24 @@
       "writtenOn": "2026-07-16T14:15:45Z",
       "side": 1,
       "message": "```suggestion\n                                      b.Splat\u003cvec4f\u003e(-1_f));\n```",
+      "revId": "50474bf795cfbf6860ea3ca3ede77f12231a66c3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10d1ef01_6a47c16f",
+        "filename": "src/tint/lang/hlsl/writer/raise/decompose_snorm10_10_10_2.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 4906021
+      },
+      "writtenOn": "2026-07-16T15:25:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e9c856c3_a47bd828",
       "revId": "50474bf795cfbf6860ea3ca3ede77f12231a66c3",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
