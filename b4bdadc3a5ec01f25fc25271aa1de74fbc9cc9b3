@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fd6cba8_77dab44c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2026-07-16T16:48:32Z",
+      "side": 1,
+      "message": "LGTM, leaving for cwallez to take another look.",
+      "revId": "b4bdadc3a5ec01f25fc25271aa1de74fbc9cc9b3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
