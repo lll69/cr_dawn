@@ -16,6 +16,23 @@
       "message": "Corentin, Geoff: PTAL. Thanks!\n\n(Note: this fix was lifted verbatim from Fortify\u0027s solution; no editing was done.)",
       "revId": "1ef60033f38a330fed2722747b41524be4914e63",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56a278fe_c0687c05",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2026-07-16T17:59:04Z",
+      "side": 1,
+      "message": "I would also check it for the various ReadPixels calls in CommandBufferGL.",
+      "revId": "1ef60033f38a330fed2722747b41524be4914e63",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
