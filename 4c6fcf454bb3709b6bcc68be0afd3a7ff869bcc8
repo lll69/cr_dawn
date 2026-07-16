@@ -88,6 +88,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5bc182c8_b5dc4b66",
+        "filename": "src/dawn/tests/white_box/SharedTextureMemoryTests.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 809,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2026-07-16T17:58:11Z",
+      "side": 1,
+      "message": "I did this, and yeah it\u0027s cleaner. I renamed `TestHasResource` to `TestTableHasResource` to make it clearer that this helper is for resource tables (the other helpers also have \u0027Table\u0027 in their name).",
+      "parentUuid": "7888fe7e_8c1eb379",
+      "revId": "4c6fcf454bb3709b6bcc68be0afd3a7ff869bcc8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b07156a8_591c47f0",
