@@ -1,0 +1,209 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d10e081a_fb43677e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2026-07-16T14:15:45Z",
+      "side": 1,
+      "message": "Does the SPIRV printer.cc need an entry in TexelFormat as well to handle this? What about GLSL?",
+      "revId": "50474bf795cfbf6860ea3ca3ede77f12231a66c3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eecd8fb0_28126b65",
+        "filename": "src/tint/lang/core/ir/transform/vertex_pulling.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 690,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2026-07-16T14:15:45Z",
+      "side": 1,
+      "message": "```suggestion\n                                              b.Splat\u003cvec4f\u003e(-1_f));\n```",
+      "revId": "50474bf795cfbf6860ea3ca3ede77f12231a66c3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e79a57f_20afd753",
+        "filename": "src/tint/lang/hlsl/writer/common/options.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2026-07-16T14:15:45Z",
+      "side": 1,
+      "message": "```suggestion\n    /// Offsets of num_workgroups push constant.\n    std::optional\u003cuint32_t\u003e num_workgroups_start_offset;\n\n    /// The bindings\n    Bindings bindings;\n\n    /// The binding points that will be ignored by the rebustness transform.\n    std::vector\u003cBindingPoint\u003e ignored_by_robustness_transform;\n\n    /// Vertex shader locations that use the snorm10-10-10-2 format (which is emulated on D3D).\n    std::vector\u003cuint32_t\u003e snorm10_10_10_2_locations \u003d {};\n\n    /// Pixel local configuration\n    PixelLocalOptions pixel_local;\n\n    /// Resource table information\n    std::optional\u003cResourceTableConfig\u003e resource_table;\n\n    // Configuration for substitute overrides\n    SubstituteOverridesConfig substitute_overrides_config \u003d {};\n\n```",
+      "range": {
+        "startLine": 256,
+        "startChar": 1,
+        "endLine": 276,
+        "endChar": 0
+      },
+      "revId": "50474bf795cfbf6860ea3ca3ede77f12231a66c3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b61d5f7_239461b6",
+        "filename": "src/tint/lang/hlsl/writer/common/options.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2026-07-16T14:15:45Z",
+      "side": 1,
+      "message": "```suggestion\n                 bindings,\n                 snorm10_10_10_2_locations,\n                 ignored_by_robustness_transform,\n                 pixel_local,\n                 resource_table,\n                 substitute_overrides_config);\n```",
+      "range": {
+        "startLine": 298,
+        "startChar": 0,
+        "endLine": 303,
+        "endChar": 42
+      },
+      "revId": "50474bf795cfbf6860ea3ca3ede77f12231a66c3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "792af843_70a5c8fb",
+        "filename": "src/tint/lang/hlsl/writer/raise/decompose_snorm10_10_10_2.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2026-07-16T14:15:45Z",
+      "side": 1,
+      "message": "If there are unittests that do this, but it can\u0027t happen in reality because of the transform order, I think we should just fix the unittests and remove this check.\n\nThen below the `if` becomes something like:\n\n```\nauto* struct_ty \u003d param-\u003eType()-\u003eAs\u003ccore::type::Struct\u003e()\nTINT_ASSERT(struct_ty);\n```",
+      "revId": "50474bf795cfbf6860ea3ca3ede77f12231a66c3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f0d5f80_b01bf981",
+        "filename": "src/tint/lang/hlsl/writer/raise/decompose_snorm10_10_10_2.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2026-07-16T14:15:45Z",
+      "side": 1,
+      "message": "Can we invert this and early `continue` then we can drop the nesting in the rest of this.",
+      "revId": "50474bf795cfbf6860ea3ca3ede77f12231a66c3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e2648af_c6902679",
+        "filename": "src/tint/lang/hlsl/writer/raise/decompose_snorm10_10_10_2.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2026-07-16T14:15:45Z",
+      "side": 1,
+      "message": "```suggestion\n                        if (member_loc.has_value() \u0026\u0026 emulated_locs.contains(member_loc.value())) {\n```",
+      "range": {
+        "startLine": 93,
+        "startChar": 68,
+        "endLine": 93,
+        "endChar": 73
+      },
+      "revId": "50474bf795cfbf6860ea3ca3ede77f12231a66c3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fca4405_b750134c",
+        "filename": "src/tint/lang/hlsl/writer/raise/decompose_snorm10_10_10_2.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2026-07-16T14:15:45Z",
+      "side": 1,
+      "message": "Can you expand `CSE`?",
+      "revId": "50474bf795cfbf6860ea3ca3ede77f12231a66c3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50238a18_d17745e1",
+        "filename": "src/tint/lang/hlsl/writer/raise/decompose_snorm10_10_10_2.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2026-07-16T14:15:45Z",
+      "side": 1,
+      "message": "This appears to create the same access instruction, so why do we destroy the old and create a new one? (Oh, this is for the liveness comment above? I\u0027d be inclined to leave the access instruction where it is as it\u0027s already in the correct scope. Then just append the Decode after it and replace the results.",
+      "revId": "50474bf795cfbf6860ea3ca3ede77f12231a66c3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf4dfc53_5c9fc2df",
+        "filename": "src/tint/lang/hlsl/writer/raise/decompose_snorm10_10_10_2.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2026-07-16T14:15:45Z",
+      "side": 1,
+      "message": "Is the value coming into the HLSL transform different from vertex pulling? In MSL above we did `auto* shl \u003d b.ShiftLeft(s32s, b.Composite\u003cvec4u\u003e(22_u, 12_u, 2_u, 0_u));` but here the shifts are different?",
+      "revId": "50474bf795cfbf6860ea3ca3ede77f12231a66c3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9c856c3_a47bd828",
+        "filename": "src/tint/lang/hlsl/writer/raise/decompose_snorm10_10_10_2.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2026-07-16T14:15:45Z",
+      "side": 1,
+      "message": "```suggestion\n                                      b.Splat\u003cvec4f\u003e(-1_f));\n```",
+      "revId": "50474bf795cfbf6860ea3ca3ede77f12231a66c3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
