@@ -15,15 +15,21 @@ src:*src/dawn/tests/white_box/SharedTextureMemoryTests_win.cpp
 src:*src/dawn/tests/white_box/SharedTextureMemoryTests_win_d3d12.cpp
 src:*src/tint/lang/hlsl/validate/validate.cc
 src:*src/tint/utils/rtti/castable.h
+# For KHR platform headers which use MSVC-specific __int32/__int64 typedefs on Windows
+src:*third_party/EGL-Registry/src/api/KHR/*
 
 [sign-conversion]
 # The OpenGL API forces an excessive amount of sign conversion that is not useful to fix.
 src:*src/dawn/native/opengl/*
 src:*src/dawn/tests/*
+# Google Mock's gmock-actions.h contains sign conversion warnings.
+src:*third_party/googletest/googlemock/*
 
 [zero-as-null-pointer-constant]
 # Used by EGL macros.
 src:*src/dawn/native/opengl/*EGL*
+# Node Addon API headers contain zero as null pointer constant warnings.
+src:*third_party/node-addon-api/*
 
 [cast-function-type-strict]
 # Needed to cast procs in GL.
@@ -46,6 +52,13 @@ src:*src/tint/lang/hlsl/validate/validate.cc
 [old-style-cast]
 # For C-Style casts used by RenderDoc macros
 src:*src/dawn/native/vulkan/TextureVk.cpp
+# For C-Style casts in Vulkan macros from vulkan_core.h
+src:*src/dawn/native/vulkan/BackendVk.h
+src:*src/dawn/native/vulkan/PhysicalDeviceVk.cpp
+src:*src/dawn/native/vulkan/UtilsVulkan.cpp
+src:*src/dawn/native/vulkan/VulkanExtensions.cpp
+src:*src/dawn/native/vulkan/VulkanFunctions.cpp
+src:*src/dawn/native/vulkan/VulkanInfo.cpp
 
 [double-promotion]
 # Performance warning for float-to-double promotion, common in tests.
@@ -58,3 +71,7 @@ src:*third_party/googletest/{,src/}googletest/include/gtest/gtest.h
 # Happens inside EXPECT_EQ macros and similar in our tests. Should be fixed, but not critical.
 # Path differs currently in Dawn vs Chromium.
 src:*third_party/googletest/{,src/}googletest/include/gtest/gtest.h
+
+[used-but-marked-unused]
+# Google Benchmark's state.h defines internal types/methods using "Value", which is marked as unused, triggering this warning.
+src:*third_party/google_benchmark/*
