@@ -18,6 +18,47 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "09d9b609_da796f1c",
+        "filename": "src/tint/lang/msl/writer/raise/switch_return.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 3460112
+      },
+      "writtenOn": "2026-07-16T18:24:23Z",
+      "side": 1,
+      "message": "Ah thanks, done.",
+      "parentUuid": "14f037ac_b001d702",
+      "revId": "f7b3672b09a2ecb44761a773b928cd5ad26089dd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83d4b72d_9f69670f",
+        "filename": "src/tint/lang/msl/writer/raise/switch_return.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 3460112
+      },
+      "writtenOn": "2026-07-16T18:24:23Z",
+      "side": 1,
+      "message": "Gemini: \n\u003ePlease fix this WARNING reported by autoreview issue finding: This exits the immediate parent of the return block. If the return was nested inside an \u0027if\u0027 which was inside a \u0027switch\u0027, this will only emit an \u0027exit_if\u0027. \n\u003e To better preserve the original semantics (and avoid making subsequent code in the switch case reachable on the \"fake\" path), it would be better to exit the innermost Switch instruction that was found during the search phase (lines 51-56).\n\nI removed the deeply nested traversal since the crash doesn\u0027t actually reproduce when it\u0027s a nested return (presumably that also modifies the CFG enough to also bypass the bug).",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 0
+      },
+      "revId": "f7b3672b09a2ecb44761a773b928cd5ad26089dd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0b41718c_17980c16",
@@ -31,6 +72,24 @@
       "writtenOn": "2026-07-16T17:53:21Z",
       "side": 1,
       "message": "Add a test that also returns a value",
+      "revId": "f7b3672b09a2ecb44761a773b928cd5ad26089dd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b243809_a6395728",
+        "filename": "src/tint/lang/msl/writer/raise/switch_return_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 3460112
+      },
+      "writtenOn": "2026-07-16T18:24:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b41718c_17980c16",
       "revId": "f7b3672b09a2ecb44761a773b928cd5ad26089dd",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
