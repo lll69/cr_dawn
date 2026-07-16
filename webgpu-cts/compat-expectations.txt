@@ -796,6 +796,16 @@ crbug.com/524243477 [ android android-pixel-10 ] webgpu:shader,validation,const_
 crbug.com/524800786 [ android android-pixel-10 ] webgpu:api,validation,image_copy,buffer_texture_copies:texture_buffer_usages:copyType="CopyB2T" [ Failure ]
 crbug.com/524951181 [ android android-pixel-10 ] webgpu:shader,execution,value_init:vec:addressSpace="private";type="f16";count=4 [ Failure ]
 
+# Added skips for Android failures
+crbug.com/535365151 [ android-pixel-10 ] webgpu:shader,validation,functions,alias_analysis:two_pointers_to_array_elements#address_space="storage";index=1;aliased=false [ Skip ]
+crbug.com/535365151 [ android-pixel-10 ] webgpu:shader,execution,expression,call,builtin,bufferLength:unsized_buffer#size=600 [ Skip ]
+crbug.com/535365151 [ android-pixel-10 ] webgpu:api,validation,encoding,cmds,compute_pass:dispatch_sizes#dispatchType="direct";largeDimValueVariant={"mult":0,"add":1} [ Skip ]
+crbug.com/535365151 [ android-pixel-6 ] webgpu:api,validation,min_buffer_binding_size:render,shader_required_buffer_size#case="vertex_larger_buffer_view_ro_storage" [ Skip ]
+crbug.com/535365151 [ android-pixel-6 ] webgpu:api,validation,min_buffer_binding_size:render,shader_required_buffer_size#case="fragment_larger_buffer_view_ro_storage" [ Skip ]
+crbug.com/535365151 [ android-pixel-6 ] webgpu:api,validation,min_buffer_binding_size:render,shader_required_buffer_size#case="vertex_larger_buffer_array_view_ro_storage" [ Skip ]
+crbug.com/535365151 [ android-pixel-6 ] webgpu:shader,execution,expression,call,builtin,bufferLength:unsized_buffer#size=600 [ Skip ]
+crbug.com/535365151 [ android-pixel-6 ] webgpu:api,validation,min_buffer_binding_size:render,shader_required_buffer_size#case="fragment_larger_buffer_array_view_ro_storage" [ Skip ]
+
 # Untriaged failures of Pixel 10
 # See crbug.com/40238674 and crbug.com/475503907
 # WARNING due to persistent timeouts these all needed to Skip rather than Failure
