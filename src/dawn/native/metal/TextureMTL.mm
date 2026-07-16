@@ -288,10 +288,13 @@ ResultOrError<Ref<Texture>> Texture::Create(Device* device,
         DAWN_TRY(texture->ClearTexture(ToBackend(device->GetQueue())->GetPendingCommandContext(),
                                        texture->GetAllSubresources(),
                                        TextureBase::ClearValue::NonZero));
-    } else if (texture->ShouldKeepInitialized()) {
+    } else if (texture->ShouldKeepInitialized() ||
+               (device->IsToggleEnabled(Toggle::MetalForceClearDepthStencilTexture) &&
+                texture->GetFormat().HasDepthOrStencil())) {
         DAWN_TRY(texture->ClearTexture(ToBackend(device->GetQueue())->GetPendingCommandContext(),
                                        texture->GetAllSubresources(),
                                        TextureBase::ClearValue::Zero));
+        texture->SetIsSubresourceContentInitialized(true, texture->GetAllSubresources());
     }
 
     return texture;
