@@ -163,18 +163,18 @@ class BufferBase : public SharedResource, public WeakRefSupport<BufferBase> {
     void SetInitialized(bool initialized) override;
     bool IsResourceInitialized() const override;
 
-    struct CurrentMapping {
-        // The region of valid memory that is mapped. Empty if not mapped.
-        Span<std::byte> mappedSpan;
-        // Offset from the base pointer of the whole buffer to the beginning of mValidSpan.
-        size_t offsetFromBufferStartToMappedSpan = 0;
+    Span<std::byte> GetMappedRange(size_t offset = 0, size_t size = wgpu::kWholeMapSize);
+    template <typename T>
+    Span<T> GetMappedRangeSpan(size_t offset = 0, size_t size = wgpu::kWholeMapSize) {
+        return ReinterpretSpan<T>(GetMappedRange(offset, size));
+    }
+    template <typename T>
+    T* GetMappedDataAs() {
+        return GetMappedRangeSpan<T>(0, sizeof(T)).data();
+    }
 
-        Span<std::byte> GetMappedSubspan(size_t offsetFromBufferStartToSubrange,
-                                         size_t subrangeSize) const;
-    };
-    CurrentMapping GetCurrentMapping();
-
-    void* GetMappedRange(size_t offset, size_t size, bool writable = true);
+    // Returns the mapped memory allocation, including padding bytes.
+    Span<std::byte> GetFullMappedAllocatedRange();
 
     // Internal non-reentrant version of Unmap. This is used in workarounds or additional copies.
     // Note that this will fail if the map event is pending since that should never happen
@@ -252,6 +252,11 @@ class BufferBase : public SharedResource, public WeakRefSupport<BufferBase> {
     MaybeError ValidateMapAsync(wgpu::MapMode mode, size_t offset, size_t size) const;
     MaybeError ValidateUnmap() const;
     bool CanGetMappedRange(bool writable, size_t offset, size_t size) const;
+
+    // Return std::nullopt on validation error.
+    std::optional<Span<std::byte>> GetMappedRangeInternal(size_t offset,
+                                                          size_t size,
+                                                          bool writable);
     MaybeError UnmapInternal(bool forDestroy);
 
     // Updates internal state to reflect that the buffer is now mapped.
