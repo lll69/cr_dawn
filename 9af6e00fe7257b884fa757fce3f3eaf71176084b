@@ -16,6 +16,23 @@
       "message": "Brian, PTAL.\nI was getting an error in `authenticator.authenticate(gerrit_adapter)` without this, maybe because I have linked accounts.\nIt failed to get my other email address via something like\nhttp://chromium.googlesource.com/accounts/self/emails\nbut it works with\nhttp://chromium-review.googlesource.com/accounts/self/emails",
       "revId": "9af6e00fe7257b884fa757fce3f3eaf71176084b",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32da8205_d4b3e714",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000193
+      },
+      "writtenOn": "2026-07-17T19:23:52Z",
+      "side": 1,
+      "message": "Still seems to work for me locally with this applied, so LGTM.",
+      "revId": "9af6e00fe7257b884fa757fce3f3eaf71176084b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
