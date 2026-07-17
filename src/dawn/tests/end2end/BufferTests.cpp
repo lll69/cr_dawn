@@ -288,6 +288,8 @@ TEST_P(BufferMappingTests, MapWrite_Basic) {
     }
 }
 
+// XXX test WriteMappedRange and ReadMappedRange of size 0
+
 // Test that the simplest map write works with a range.
 TEST_P(BufferMappingTests, MapWrite_BasicRange) {
     wgpu::Buffer buffer = CreateMapWriteBuffer(4);
