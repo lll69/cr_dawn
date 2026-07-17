@@ -32,3 +32,5 @@
 ################################################################################
 
 build --cxxopt='-std=c++20'
+# Allow Bazel & apple_support to discover Xcode outside of /Applications/
+build --repo_env=BAZEL_ALLOW_NON_APPLICATIONS_XCODE=1
