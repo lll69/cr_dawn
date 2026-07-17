@@ -16,6 +16,24 @@
       "message": "I have a question here. This function is introduced due to MSL doesn\u0027t do decompose for uniform access. And in API side, we need to handle the padding explicitly. The benefit is that some native supported type like `f16` (in MSL it is `half`) is unchanged. But it makes immediate blocks has different behavior among backend.\n\nMaybe it is OK because MSL requires a very large space (larger than 64 bit mask) to store array lengths and hard to use one single ImmediateMask to management.\n\nBut I want to seek your opinions on this: whether we should do decompose for MSL immediate block to make it align with current Spirv(instead of check .uniformAndStorageBuffer16BitAccess, we always to decompose) and HLSL.",
       "revId": "faeb0dfc2922be408b6062d1cfbac536dffc384f",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c7f2d24_bb27e99a",
+        "filename": "src/tint/lang/core/ir/transform/array_length_from.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 3758334
+      },
+      "writtenOn": "2026-07-17T06:53:13Z",
+      "side": 1,
+      "message": "I realized that even without decompose, MSL could also use array\u003cu32\u003e with some API side changes. Mark this as done.",
+      "parentUuid": "2a9b001d_f10dfb31",
+      "revId": "faeb0dfc2922be408b6062d1cfbac536dffc384f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
