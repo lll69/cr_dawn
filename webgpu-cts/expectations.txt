@@ -91,7 +91,7 @@
 # results: [ Failure RetryOnFailure Skip Slow ]
 # END TAG HEADER
 
-# Last rolled: 2026-07-15 08:16:51AM
+# Last rolled: 2026-07-17 05:04:18AM
 
 # conflicts_allowed: true
 # full_wildcard_support: true
@@ -1689,7 +1689,6 @@ crbug.com/526671415 webgpu:api,validation,encoding,cmds,setImmediates:alignment:
 
 # Benign OOM from trying to create a big buffer (in theory avoidable by reducing maxBufferSize)
 [ android-pixel-4 ] webgpu:api,validation,buffer,create:limit:* [ Failure ] # CAT:Spurious
-
 
 # New failures on Qualcomm Snapdragon X Elite (win11 arm64)
 crbug.com/501070661 [ dawn-backend-validation qualcomm webgpu-adapter-default win11 ] webgpu:web_platform,copyToTexture,ImageBitmap:* [ Failure ]
