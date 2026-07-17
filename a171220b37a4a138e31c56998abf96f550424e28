@@ -16,6 +16,23 @@
       "message": "PTAL, thanks!",
       "revId": "a171220b37a4a138e31c56998abf96f550424e28",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d94d6fe4_58e664d5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002831
+      },
+      "writtenOn": "2026-07-17T06:03:27Z",
+      "side": 1,
+      "message": "LGTM, I think it might also work with something like `1u` or something like that, but I see that we already have the explicit `size_t{}` casts elsewhere so LGTM",
+      "revId": "a171220b37a4a138e31c56998abf96f550424e28",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
