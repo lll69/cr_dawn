@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7153f489_f33d9c82",
+        "filename": "src/utils/span.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 4303746
+      },
+      "writtenOn": "2026-07-17T11:08:52Z",
+      "side": 1,
+      "message": "No longer needed",
+      "fixSuggestions": [
+        {
+          "fixId": "5fcf7e80_9aa925ae",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/utils/span.h",
+              "range": {
+                "startLine": 34,
+                "startChar": 0,
+                "endLine": 35,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "4ec72543b9f52c92e61436a1f2f6df90d99ec72e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e3a2cf4_53607871",
+        "filename": "src/utils/span_tests.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 907,
+      "author": {
+        "id": 4303746
+      },
+      "writtenOn": "2026-07-17T11:08:52Z",
+      "side": 1,
+      "message": "I Think I added support for making spans from C arrays? Could you do\n\n`Span\u003cconst int\u003e src_sp(src)`?\n\nHere and below?",
+      "fixSuggestions": [
+        {
+          "fixId": "12125bcb_9d38cc1d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/utils/span_tests.cc",
+              "range": {
+                "startLine": 906,
+                "startChar": 0,
+                "endLine": 910,
+                "endChar": 0
+              },
+              "replacement": "    Span\u003cconst int\u003e src_sp(src);\n    Span\u003cint\u003e dst_sp(dst);\n"
+            },
+            {
+              "path": "src/utils/span_tests.cc",
+              "range": {
+                "startLine": 917,
+                "startChar": 0,
+                "endLine": 919,
+                "endChar": 0
+              },
+              "replacement": "    Span\u003cint\u003e dst2_sp(dst2);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4ec72543b9f52c92e61436a1f2f6df90d99ec72e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d84321a3_51b6933d",
+        "filename": "src/utils/span_tests.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 918,
+      "author": {
+        "id": 4303746
+      },
+      "writtenOn": "2026-07-17T11:08:52Z",
+      "side": 1,
+      "message": "Does DAWN support DEATH_TESTS? We should check the runtime invariants if so.",
+      "fixSuggestions": [
+        {
+          "fixId": "b4e03205_45f31670",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/utils/span_tests.cc",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "TEST(SpanDeathTest, CopyFromMismatchedSizes) {\n    int src[] \u003d {1, 2, 3};\n    int dst[2] \u003d {0, 0};\n    // SAFETY: src has size 3.\n    Span\u003cconst int\u003e DAWN_UNSAFE_BUFFERS(src_sp(src, 3u));\n    // SAFETY: dst has size 2.\n    Span\u003cint\u003e DAWN_UNSAFE_BUFFERS(dst_sp(dst, 2u));\n\n    EXPECT_DEATH_IF_SUPPORTED(dst_sp.copy_from(src_sp), \"\");\n}\n\nTEST(SpanDeathTest, CopyPrefixFromDstTooSmall) {\n    int src[] \u003d {1, 2, 3};\n    int dst[2] \u003d {0, 0};\n    // SAFETY: src has size 3.\n    Span\u003cconst int\u003e DAWN_UNSAFE_BUFFERS(src_sp(src, 3u));\n    // SAFETY: dst has size 2.\n    Span\u003cint\u003e DAWN_UNSAFE_BUFFERS(dst_sp(dst, 2u));\n\n    EXPECT_DEATH_IF_SUPPORTED(dst_sp.copy_prefix_from(src_sp), \"\");\n}\n\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4ec72543b9f52c92e61436a1f2f6df90d99ec72e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
