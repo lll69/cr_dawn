@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "521a8ce3c864b216d777f73eb1eb0d794e2e9973",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2130d678_4ea33f61",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000277
+      },
+      "writtenOn": "2026-07-17T19:52:57Z",
+      "side": 1,
+      "message": "Ah, sorry, was working on my CL and didn\u0027t notice yours.\nI guess something changed that it works without a new console now?\nI think bots had to be at least in one view before.",
+      "revId": "521a8ce3c864b216d777f73eb1eb0d794e2e9973",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ],
   "submitRequirementResults": [
