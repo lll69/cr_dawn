@@ -1344,10 +1344,10 @@ ci.thin_tester(
         ),
         run_tests_serially = True,
     ),
+    # When this is actually running tests, it should run the same tests as
+    # dawn-mac-arm64-apple-m2-rel.
     targets = targets.bundle(
-        targets = [
-            "real_hardware_common_gtests",
-        ],
+        targets = [],
         mixins = [
             "mac_arm64_apple_m2_retina_gpu_experimental",
         ],
@@ -1356,10 +1356,11 @@ ci.thin_tester(
         browser_config = targets.browser_config.RELEASE,
         os_type = targets.os_type.MAC,
     ),
-    console_view_entry = consoles.console_view_entry(
-        category = "mac|test|clang|exp|arm64",
-        short_name = "m2",
-    ),
+    # Uncomment this when an experiment is ongoing.
+    # console_view_entry = consoles.console_view_entry(
+    #     category = "mac|test|clang|exp|arm64",
+    #     short_name = "m2",
+    # ),
 )
 
 ci.thin_tester(
