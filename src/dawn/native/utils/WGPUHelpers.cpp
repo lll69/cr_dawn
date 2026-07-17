@@ -72,7 +72,7 @@ ResultOrError<Ref<BufferBase>> CreateBufferFromData(DeviceBase* device,
     descriptor.mappedAtCreation = true;
     Ref<BufferBase> buffer;
     DAWN_TRY_ASSIGN(buffer, device->CreateBuffer(&descriptor));
-    DAWN_UNSAFE_TODO(memcpy(buffer->GetMappedRange(0, size), data, size));
+    std::ranges::fill(buffer->GetMappedRange(), std::byte(0));
     DAWN_TRY(buffer->Unmap());
     return buffer;
 }

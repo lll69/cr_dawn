@@ -31,6 +31,7 @@
 #include <string_view>
 #include <utility>
 
+#include "src/dawn/common/Algebra.h"
 #include "src/dawn/common/Strings.h"
 #include "src/dawn/native/BindGroup.h"
 #include "src/dawn/native/CommandBuffer.h"
@@ -47,6 +48,11 @@ namespace dawn::native {
 
 namespace {
 
+// Keep in sync with the WGSL structure below.
+struct Params {
+    math::Vec2u origin;
+};
+
 constexpr char kBlitRG8ToDepthShaders[] = DAWN_MULTILINE(
     @vertex fn vert_fullscreen_quad(
         @builtin(vertex_index) vertex_index : u32
@@ -58,8 +64,9 @@ constexpr char kBlitRG8ToDepthShaders[] = DAWN_MULTILINE(
         return vec4f(pos[vertex_index], 0.0, 1.0);
     }
 
+    // Keep in sync with the C++ struct above.
     struct Params {
-    origin : vec2u
+        origin : vec2u
     };
 
     @group(0) @binding(0) var src_tex : texture_2d<u32>;
@@ -302,15 +309,16 @@ MaybeError BlitRG8ToDepth16Unorm(DeviceBase* device,
         Ref<BufferBase> paramsBuffer;
         {
             BufferDescriptor bufferDesc = {};
-            bufferDesc.size = sizeof(uint32_t) * 2;
+            bufferDesc.size = sizeof(Params);
             bufferDesc.usage = wgpu::BufferUsage::Uniform;
             bufferDesc.mappedAtCreation = true;
             DAWN_TRY_ASSIGN(paramsBuffer, device->CreateBuffer(&bufferDesc));
 
-            uint32_t* params =
-                static_cast<uint32_t*>(paramsBuffer->GetMappedRange(0, bufferDesc.size));
-            params[0] = dchecked_cast<uint32_t>(dst.origin.x);
-            DAWN_UNSAFE_TODO(params[1]) = dchecked_cast<uint32_t>(dst.origin.y);
+            Params* params = paramsBuffer->GetMappedDataAs<Params>();
+            params->origin = {
+                dchecked_cast<uint32_t>(dst.origin.x),
+                dchecked_cast<uint32_t>(dst.origin.y),
+            };
             DAWN_TRY(paramsBuffer->Unmap());
         }
 
@@ -406,15 +414,16 @@ MaybeError BlitR8ToStencil(DeviceBase* device,
     Ref<BufferBase> paramsBuffer;
     {
         BufferDescriptor bufferDesc = {};
-        bufferDesc.size = sizeof(uint32_t) * 4;
+        bufferDesc.size = sizeof(Params);
         bufferDesc.usage = wgpu::BufferUsage::Uniform | wgpu::BufferUsage::CopyDst;
         bufferDesc.mappedAtCreation = true;
         DAWN_TRY_ASSIGN(paramsBuffer, device->CreateBuffer(&bufferDesc));
 
-        uint32_t* params = static_cast<uint32_t*>(paramsBuffer->GetMappedRange(0, bufferDesc.size));
-        params[0] = dchecked_cast<uint32_t>(dst.origin.x);
-        DAWN_UNSAFE_TODO(params[1]) = dchecked_cast<uint32_t>(dst.origin.y);
-        DAWN_UNSAFE_TODO(params[2]) = 0;
+        Params* params = paramsBuffer->GetMappedDataAs<Params>();
+        params->origin = {
+            dchecked_cast<uint32_t>(dst.origin.x),
+            dchecked_cast<uint32_t>(dst.origin.y),
+        };
         DAWN_TRY(paramsBuffer->Unmap());
     }
 
