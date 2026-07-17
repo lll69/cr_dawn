@@ -35,6 +35,7 @@
 ################################################################################
 
 load("@rules_cc//cc:defs.bzl", "cc_binary", "cc_library")
+load("@rules_cc//cc:objc_library.bzl", "objc_library")
 load("//src/tint:flags.bzl", "COPTS")
 load("@bazel_skylib//lib:selects.bzl", "selects")
 
@@ -44,11 +45,7 @@ cc_library(
   name = "validate",
   srcs = [
     "validate.cc",
-  ] + select({
-    "@platforms//os:macos": [
-    ],
-    "//conditions:default": [],
-  }),
+  ],
   hdrs = [
     "validate.h",
   ],
@@ -63,11 +60,35 @@ cc_library(
     "//src/utils",
   ] + select({
     "@platforms//os:macos": [
+      ":validate_objc",
     ],
     "//conditions:default": [],
   }),
   copts = COPTS,
   visibility = ["//visibility:public"],
+)
+
+objc_library(
+  name = "validate_objc",
+  srcs = [
+    "validate_metal.mm",
+  ],
+  hdrs = [
+    "validate.h",
+  ],
+  copts = COPTS,
+  deps = [
+    "//src/tint/utils",
+    "//src/tint/utils/command",
+    "//src/tint/utils/file",
+    "//src/tint/utils/ice",
+    "//src/tint/utils/macros",
+    "//src/tint/utils/rtti",
+    "//src/tint/utils/text",
+    "//src/utils",
+  ],
+  target_compatible_with = ["@platforms//os:macos"],
+  visibility = ["//visibility:private"],
 )
 
 alias(
