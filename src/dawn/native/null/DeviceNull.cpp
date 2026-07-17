@@ -389,7 +389,7 @@ void Buffer::CopyFromStaging(BufferBase* staging,
                              uint64_t destinationOffset,
                              uint64_t size) {
     // TODO(https://crbug.com/524406299): Use Span::CopyFrom.
-    std::ranges::copy(staging->GetCurrentMapping().GetMappedSubspan(sourceOffset, size),
+    std::ranges::copy(staging->GetMappedRange(sourceOffset, size),
                       mBackingData.begin() + sign_cast(destinationOffset));
 }
 

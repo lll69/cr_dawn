@@ -174,7 +174,20 @@ class BufferBase : public SharedResource, public WeakRefSupport<BufferBase> {
     };
     CurrentMapping GetCurrentMapping();
 
-    void* GetMappedRange(size_t offset, size_t size, bool writable = true);
+    // Returns a span with data() = nullptr on error.
+    Span<std::byte> GetMappedRange(size_t offset = 0,
+                                   size_t size = wgpu::kWholeMapSize,
+                                   bool writable = true);
+    template <typename T>
+    Span<T> GetMappedRangeSpan(size_t offset = 0,
+                               size_t size = wgpu::kWholeMapSize,
+                               bool writable = true) {
+        return ReinterpretSpan<T>(GetMappedRange(offset, size, writable));
+    }
+    template <typename T>
+    T* GetMappedDataAs() {
+        return reinterpret_cast<T*>(GetMappedRange(0, sizeof(T)).data());
+    }
 
     // Internal non-reentrant version of Unmap. This is used in workarounds or additional copies.
     // Note that this will fail if the map event is pending since that should never happen

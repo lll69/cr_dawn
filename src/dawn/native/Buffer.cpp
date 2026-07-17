@@ -784,34 +784,30 @@ Future BufferBase::APIMapAsync(wgpu::MapMode mode,
 }
 
 void* BufferBase::APIGetMappedRange(size_t offset, size_t size) {
-    return GetMappedRange(offset, size == wgpu::kWholeMapSize ? mSize - offset : size, true);
+    return GetMappedRange(offset, size, true).data();
 }
 
 const void* BufferBase::APIGetConstMappedRange(size_t offset, size_t size) {
-    return GetMappedRange(offset, size == wgpu::kWholeMapSize ? mSize - offset : size, false);
+    return GetMappedRange(offset, size, false).data();
 }
 
 wgpu::Status BufferBase::APIWriteMappedRange(size_t offset, Span<const std::byte> data) {
-    // TODO(https://crbug.com/501491697) Use a GetMappedRange that returns a span.
-    void* range = APIGetMappedRange(offset, data.size());
-    if (range == nullptr) {
+    Span<std::byte> range = GetMappedRange(offset, data.size(), true);
+    if (range.data() == nullptr) {
         return wgpu::Status::Error;
     }
 
-    // // TODO(https://crbug.com/524406299): Use Span::CopyFrom.
-    DAWN_UNSAFE_TODO(memcpy(range, data.data(), data.size()));
+    range.CopyFrom(data);
     return wgpu::Status::Success;
 }
 
 wgpu::Status BufferBase::APIReadMappedRange(size_t offset, Span<std::byte> data) {
-    // TODO(https://crbug.com/501491697) Use a GetConstMappedRange that returns a span.
-    const void* range = APIGetConstMappedRange(offset, data.size());
-    if (range == nullptr) {
+    Span<const std::byte> range = GetMappedRange(offset, data.size(), false);
+    if (range.data() == nullptr) {
         return wgpu::Status::Error;
     }
 
-    // // TODO(https://crbug.com/524406299): Use Span::CopyFrom.
-    DAWN_UNSAFE_TODO(memcpy(data.data(), range, data.size()));
+    data.CopyFrom(range);
     return wgpu::Status::Success;
 }
 
@@ -834,14 +830,14 @@ BufferBase::CurrentMapping BufferBase::GetCurrentMapping() {
     return {span, mMapOffset};
 }
 
-// TODO(https://crbug.com/501491697): Return a span here for internal use, only APIGetMappedRange
-// should be unsafe.
-void* BufferBase::GetMappedRange(size_t offset, size_t size, bool writable) {
-    DAWN_ASSERT(size != wgpu::kWholeMapSize);
-    if (!CanGetMappedRange(writable, offset, size)) {
-        return nullptr;
+Span<std::byte> BufferBase::GetMappedRange(size_t offset, size_t size, bool writable) {
+    if (size == wgpu::kWholeMapSize) {
+        size = mSize - offset;
     }
-    return GetCurrentMapping().GetMappedSubspan(offset, size).data();
+    if (!CanGetMappedRange(writable, offset, size)) {
+        return {};
+    }
+    return GetCurrentMapping().GetMappedSubspan(offset, size);
 }
 
 void BufferBase::APIDestroy() {
