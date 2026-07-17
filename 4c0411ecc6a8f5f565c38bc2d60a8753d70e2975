@@ -16,6 +16,24 @@
       "message": "got blocked by a compile error that has been recently fixed in https://dawn-review.git.corp.google.com/c/dawn/+/323595, but now unblocked.",
       "revId": "4c0411ecc6a8f5f565c38bc2d60a8753d70e2975",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "793e36b2_c331946d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-17T08:28:02Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "cd4755a1_4cda0ba2",
+      "revId": "4c0411ecc6a8f5f565c38bc2d60a8753d70e2975",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
