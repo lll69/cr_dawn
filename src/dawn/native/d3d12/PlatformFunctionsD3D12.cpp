@@ -37,6 +37,50 @@
 
 namespace dawn::native::d3d12 {
 
+#ifdef DAWN_USE_AGILITY_SDK
+namespace {
+
+bool IsWindowsDeveloperModeEnabled() {
+    auto ReadDevModeKey = [](const wchar_t* regPath) -> std::optional<bool> {
+        HKEY hKey;
+        if (RegOpenKeyExW(HKEY_LOCAL_MACHINE, regPath, 0, KEY_QUERY_VALUE, &hKey) !=
+            ERROR_SUCCESS) {
+            return std::nullopt;
+        }
+
+        DWORD valueType = 0;
+        DWORD value = 0;
+        DWORD valueSize = sizeof(value);
+        LONG status = RegQueryValueExW(hKey, L"AllowDevelopmentWithoutDevLicense", nullptr,
+                                       &valueType, reinterpret_cast<LPBYTE>(&value), &valueSize);
+        RegCloseKey(hKey);
+
+        if (status == ERROR_SUCCESS && valueType == REG_DWORD) {
+            return value != 0;
+        }
+        return std::nullopt;
+    };
+
+    // Check Group Policy path first as it overrides user settings.
+    constexpr wchar_t kRegKeyPolicyAppModelUnlock[] =
+        L"SOFTWARE\\Policies\\Microsoft\\Windows\\AppModelUnlock";
+    if (auto enabled = ReadDevModeKey(kRegKeyPolicyAppModelUnlock)) {
+        return *enabled;
+    }
+
+    // Fall back to standard settings path.
+    constexpr wchar_t kRegKeyAppModelUnlock[] =
+        L"SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\AppModelUnlock";
+    if (auto enabled = ReadDevModeKey(kRegKeyAppModelUnlock)) {
+        return *enabled;
+    }
+
+    return false;
+}
+
+}  // namespace
+#endif  // DAWN_USE_AGILITY_SDK
+
 PlatformFunctions::PlatformFunctions() = default;
 PlatformFunctions::~PlatformFunctions() = default;
 
@@ -104,10 +148,11 @@ HRESULT PlatformFunctions::CreateDevice(IUnknown* adapter,
                                         REFIID riid,
                                         void** ppDevice) const {
 #ifdef DAWN_USE_AGILITY_SDK
-    return mDeviceFactory->CreateDevice(adapter, featureLevel, riid, ppDevice);
-#else
-    return d3d12CreateDevice(adapter, featureLevel, riid, ppDevice);
+    if (mDeviceFactory) {
+        return mDeviceFactory->CreateDevice(adapter, featureLevel, riid, ppDevice);
+    }
 #endif
+    return d3d12CreateDevice(adapter, featureLevel, riid, ppDevice);
 }
 
 HRESULT PlatformFunctions::SerializeVersionedRootSignature(
@@ -115,10 +160,11 @@ HRESULT PlatformFunctions::SerializeVersionedRootSignature(
     ID3DBlob** ppResult,
     ID3DBlob** ppError) const {
 #ifdef DAWN_USE_AGILITY_SDK
-    return mDeviceConfiguration->SerializeVersionedRootSignature(pDesc, ppResult, ppError);
-#else
-    return d3d12SerializeVersionedRootSignature(pDesc, ppResult, ppError);
+    if (mDeviceConfiguration) {
+        return mDeviceConfiguration->SerializeVersionedRootSignature(pDesc, ppResult, ppError);
+    }
 #endif
+    return d3d12SerializeVersionedRootSignature(pDesc, ppResult, ppError);
 }
 
 HRESULT PlatformFunctions::CreateVersionedRootSignatureDeserializer(const void* pBlob,
@@ -126,17 +172,24 @@ HRESULT PlatformFunctions::CreateVersionedRootSignatureDeserializer(const void* 
                                                                     REFIID riid,
                                                                     void** ppDeserializer) const {
 #ifdef DAWN_USE_AGILITY_SDK
-    return mDeviceConfiguration->CreateVersionedRootSignatureDeserializer(pBlob, size, riid,
-                                                                          ppDeserializer);
-#else
-    return d3d12CreateVersionedRootSignatureDeserializer(pBlob, size, riid, ppDeserializer);
+    if (mDeviceConfiguration) {
+        return mDeviceConfiguration->CreateVersionedRootSignatureDeserializer(pBlob, size, riid,
+                                                                              ppDeserializer);
+    }
 #endif
+    return d3d12CreateVersionedRootSignatureDeserializer(pBlob, size, riid, ppDeserializer);
 }
 
 #ifdef DAWN_USE_AGILITY_SDK
 void PlatformFunctions::EnsureAgilitySDKDeviceFactory() {
     // This helper is invoked exactly once by Initialize().
     DAWN_CHECK(!mDeviceFactory);
+
+    if (!IsWindowsDeveloperModeEnabled()) {
+        dawn::InfoLog() << "[AgilitySDK] Developer Mode is not enabled; skipping Agility SDK "
+                           "device factory creation.";
+        return;
+    }
 
     // d3d12GetInterface must be available when building with Agility SDK.
     // TODO(crbug.com/517940507): Gracefully handle when D3D12GetInterface is not available.
@@ -165,11 +218,11 @@ void PlatformFunctions::EnsureAgilitySDKDeviceFactory() {
         HRESULT hr = mDeviceFactory->EnableExperimentalFeatures(_countof(features), features,
                                                                 nullptr, nullptr);
         if (FAILED(hr)) {
-            dawn::InfoLog()
-                << "D3D12ExperimentalShaderModels, needed for LinAlg, is not supported, either "
-                   "because it's unrecognized, or Developer Mode is not enabled, or some other "
-                   "reason.";
+            dawn::InfoLog() << "[AgilitySDK] D3D12ExperimentalShaderModels, needed for LinAlg, is "
+                               "not supported, either because it's unrecognized, or Developer Mode "
+                               "is not enabled, or some other reason.";
         }
+        return;
     }
 
     dawn::InfoLog() << "[AgilitySDK] active: SDK version = " << D3D12_PREVIEW_SDK_VERSION;
