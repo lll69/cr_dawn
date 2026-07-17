@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea284432_267d7f02",
+        "filename": "src/tint/lang/wgsl/resolver/eval_test.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2026-07-17T02:03:21Z",
+      "side": 1,
+      "message": "Using `double{}` fails tint cmake config",
+      "revId": "c8fea989723c49139e96e0283667a6e218685564",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
