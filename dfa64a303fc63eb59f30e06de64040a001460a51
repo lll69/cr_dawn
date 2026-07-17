@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e6b7044_b41e7926",
+        "filename": "src/dawn/tests/end2end/MultisampledRenderingTests.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1368,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-17T05:34:00Z",
+      "side": 1,
+      "message": "If AMD is spec compliant then our tests should be spec compliant. Can we do this in a way that doesn\u0027t make an exception for AMD?",
+      "range": {
+        "startLine": 1368,
+        "startChar": 33,
+        "endLine": 1368,
+        "endChar": 38
+      },
+      "revId": "dfa64a303fc63eb59f30e06de64040a001460a51",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
