@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "e7b8c566_516080ce",
+        "filename": "src/dawn/native/BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1003516
+      },
+      "writtenOn": "2026-07-17T03:09:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d881b202_e589be62",
+      "revId": "49a9cfbc6fdf3556da623ee4492dc0df5e0bf03a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "c6e5119b_390e7ceb",
         "filename": "src/dawn/native/PoolAllocator.h",
         "patchSetId": 4
@@ -58,6 +76,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3165556d_6047b1ba",
+        "filename": "src/dawn/native/PoolAllocator.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1003516
+      },
+      "writtenOn": "2026-07-17T03:09:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b32297f_0e3a6f22",
+      "range": {
+        "startLine": 54,
+        "startChar": 50,
+        "endLine": 54,
+        "endChar": 60
+      },
+      "revId": "49a9cfbc6fdf3556da623ee4492dc0df5e0bf03a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8201994e_fdf84608",
@@ -71,6 +113,30 @@
       "writtenOn": "2026-07-16T16:46:49Z",
       "side": 1,
       "message": "Neither of these need to be a template parameter instead of members? And IMHO we can hardcode constant until we find the need to configure them. (it also allows moving the implementation in a cpp file, only Allocate is hot, and not even that much compared to the cost of filling the 16k)",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 0
+      },
+      "revId": "49a9cfbc6fdf3556da623ee4492dc0df5e0bf03a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0ad0efb_3bf53521",
+        "filename": "src/dawn/native/PoolAllocator.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1003516
+      },
+      "writtenOn": "2026-07-17T03:09:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8201994e_fdf84608",
       "range": {
         "startLine": 59,
         "startChar": 0,
@@ -104,6 +170,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "55d127fb_c99a8270",
+        "filename": "src/dawn/native/PoolAllocator.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1003516
+      },
+      "writtenOn": "2026-07-17T03:09:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4395eec7_84938cc8",
+      "range": {
+        "startLine": 68,
+        "startChar": 9,
+        "endLine": 68,
+        "endChar": 14
+      },
+      "revId": "49a9cfbc6fdf3556da623ee4492dc0df5e0bf03a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3bf95df1_94f6e9f8",
@@ -121,6 +211,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f0712b3_915fd2b7",
+        "filename": "src/dawn/native/PoolAllocator.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1003516
+      },
+      "writtenOn": "2026-07-17T03:09:13Z",
+      "side": 1,
+      "message": "SerialQueue doesn\u0027t have a Pop method to pop a single element. It only has method to remove all items having the same serial. Adding another method to SerialQueue is a thing I would like to avoid in this CL.\n\nEven though vector should be faster than deque in most cases (with small count), I still think deque is intended class for a fast pop_front. The implementation of most compilers should be fast now.\n\nFurthermore, we might want to use intrusive linked list to store the list of free blocks in future.",
+      "parentUuid": "3bf95df1_94f6e9f8",
+      "revId": "49a9cfbc6fdf3556da623ee4492dc0df5e0bf03a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5c898f74_99800bef",
@@ -134,6 +242,24 @@
       "writtenOn": "2026-07-16T16:46:49Z",
       "side": 1,
       "message": "Let\u0027s use uint64_t or a different TypedInteger because the ExecutionSerial has a very specific meaning, and while the current implementation will happen to match the ExecutionSerial (maybe? Noop Tick might make it not match), it\u0027s conceptually a different type of serial.",
+      "revId": "49a9cfbc6fdf3556da623ee4492dc0df5e0bf03a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29112212_c96205c2",
+        "filename": "src/dawn/native/PoolAllocator.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1003516
+      },
+      "writtenOn": "2026-07-17T03:09:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c898f74_99800bef",
       "revId": "49a9cfbc6fdf3556da623ee4492dc0df5e0bf03a",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -161,6 +287,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0587ace1_2f37ec52",
+        "filename": "src/dawn/native/PoolAllocator.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1003516
+      },
+      "writtenOn": "2026-07-17T03:09:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a98f892_e0e04797",
+      "range": {
+        "startLine": 85,
+        "startChar": 34,
+        "endLine": 85,
+        "endChar": 46
+      },
+      "revId": "49a9cfbc6fdf3556da623ee4492dc0df5e0bf03a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eb1b2d5f_8a022142",
@@ -174,6 +324,24 @@
       "writtenOn": "2026-07-16T16:46:49Z",
       "side": 1,
       "message": "nit: this condition is unnecessary and will be taken only the first few frames. Better to not have a condition IMHO.",
+      "revId": "49a9cfbc6fdf3556da623ee4492dc0df5e0bf03a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9860073_a497f416",
+        "filename": "src/dawn/native/PoolAllocator.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1003516
+      },
+      "writtenOn": "2026-07-17T03:09:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb1b2d5f_8a022142",
       "revId": "49a9cfbc6fdf3556da623ee4492dc0df5e0bf03a",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
