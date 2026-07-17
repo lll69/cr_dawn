@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4fdace53_7a7fa95a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 4303746
+      },
+      "writtenOn": "2026-07-17T11:04:09Z",
+      "side": 1,
+      "message": "I don\u0027t foresee us needing get_at. Feels fine to use the existing work around `\u0026span[3] \u003d\u003d span.get_at(3)`. I say we abandon this one.",
+      "parentUuid": "580bda2a_d0a1b6e6",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 53
+      },
+      "revId": "3be5951a2154d52e6971572b2a80d95bb4641e2c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7b5745bc_22999727",
         "filename": "src/utils/span_tests.cc",
         "patchSetId": 2
