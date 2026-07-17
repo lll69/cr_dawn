@@ -16,6 +16,23 @@
       "message": "Brian, PTAL.",
       "revId": "7d207261078c12ac2071008ff45451f9d9bb7e21",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5cbcc3e3_4e230fa5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000193
+      },
+      "writtenOn": "2026-07-17T19:49:23Z",
+      "side": 1,
+      "message": "Let\u0027s go with your version since it adds the builder view as well.",
+      "revId": "7d207261078c12ac2071008ff45451f9d9bb7e21",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
