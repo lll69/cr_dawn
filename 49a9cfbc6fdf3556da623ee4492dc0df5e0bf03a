@@ -229,6 +229,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dad3d25f_8a26a0b0",
+        "filename": "src/dawn/native/PoolAllocator.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-17T08:59:08Z",
+      "side": 1,
+      "message": "Sounds good.",
+      "parentUuid": "2f0712b3_915fd2b7",
+      "revId": "49a9cfbc6fdf3556da623ee4492dc0df5e0bf03a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5c898f74_99800bef",
