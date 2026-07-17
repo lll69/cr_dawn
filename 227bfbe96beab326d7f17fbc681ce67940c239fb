@@ -35,6 +35,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ad16de1_317553bd",
+        "filename": "src/dawn/native/CommandAllocator.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1003516
+      },
+      "writtenOn": "2026-07-17T03:39:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "791b1b63_ad71dca5",
+      "revId": "227bfbe96beab326d7f17fbc681ce67940c239fb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "939cf5ec_4fa3aa53",
@@ -48,6 +66,24 @@
       "writtenOn": "2026-07-16T16:50:53Z",
       "side": 1,
       "message": "ditto",
+      "revId": "227bfbe96beab326d7f17fbc681ce67940c239fb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e42d23b_ec934518",
+        "filename": "src/dawn/native/CommandAllocator.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1003516
+      },
+      "writtenOn": "2026-07-17T03:39:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "939cf5ec_4fa3aa53",
       "revId": "227bfbe96beab326d7f17fbc681ce67940c239fb",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -69,6 +105,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1afd761d_61308767",
+        "filename": "src/dawn/native/CommandAllocator.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1003516
+      },
+      "writtenOn": "2026-07-17T03:39:46Z",
+      "side": 1,
+      "message": "Done. For some reasons, the LLM told me a move is not guaranteed to clear the vector even though most compiler vendors implement that way.",
+      "parentUuid": "be872017_f9bbe877",
+      "revId": "227bfbe96beab326d7f17fbc681ce67940c239fb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2b870de9_b9a9e46d",
@@ -82,6 +136,24 @@
       "writtenOn": "2026-07-16T16:50:53Z",
       "side": 1,
       "message": "nit: could this be a forward declaration or does something prevent it?",
+      "revId": "227bfbe96beab326d7f17fbc681ce67940c239fb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20e152f5_16027ebe",
+        "filename": "src/dawn/native/CommandAllocator.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1003516
+      },
+      "writtenOn": "2026-07-17T03:39:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b870de9_b9a9e46d",
       "revId": "227bfbe96beab326d7f17fbc681ce67940c239fb",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -103,6 +175,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1c792ef_5563a5be",
+        "filename": "src/dawn/native/Device.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1003516
+      },
+      "writtenOn": "2026-07-17T03:39:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7815bed9_fcf163fd",
+      "revId": "227bfbe96beab326d7f17fbc681ce67940c239fb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2b20973a_0f27067b",
@@ -120,6 +210,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2b4179f_42718c91",
+        "filename": "src/dawn/native/Device.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1003516
+      },
+      "writtenOn": "2026-07-17T03:39:46Z",
+      "side": 1,
+      "message": "Done. Though I\u0027m a bit confused. Do we intend to reuse this pool for other classes not just CommandAllocator? But many different classes might need a different block size.",
+      "parentUuid": "2b20973a_0f27067b",
+      "revId": "227bfbe96beab326d7f17fbc681ce67940c239fb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "41a17ced_d4abcdba",
@@ -133,6 +241,24 @@
       "writtenOn": "2026-07-16T16:50:53Z",
       "side": 1,
       "message": "nit: leftover.",
+      "revId": "227bfbe96beab326d7f17fbc681ce67940c239fb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e342f363_79b6bd2a",
+        "filename": "src/dawn/native/RenderBundle.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1003516
+      },
+      "writtenOn": "2026-07-17T03:39:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "41a17ced_d4abcdba",
       "revId": "227bfbe96beab326d7f17fbc681ce67940c239fb",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
