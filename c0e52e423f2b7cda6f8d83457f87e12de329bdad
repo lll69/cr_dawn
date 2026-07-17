@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "891db8da_14e3c7fb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000277
+      },
+      "writtenOn": "2026-07-17T14:42:42Z",
+      "side": 1,
+      "message": "Antonio, PTAL.\nhttps://autoroll.skia.org/r/chromium-dawn is failing to create CLs for some reason, so I created this one manually.",
+      "revId": "c0e52e423f2b7cda6f8d83457f87e12de329bdad",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
