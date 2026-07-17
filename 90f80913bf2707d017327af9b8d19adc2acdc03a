@@ -24,6 +24,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "993f7399_d4fa8686",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1002831
+      },
+      "writtenOn": "2026-07-17T07:10:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5ff08397_64cde952",
+      "range": {
+        "startLine": 10,
+        "startChar": 2,
+        "endLine": 10,
+        "endChar": 12
+      },
+      "revId": "90f80913bf2707d017327af9b8d19adc2acdc03a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0455d3d2_6fef7c34",
@@ -41,6 +65,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd7fa48d_3ab7aa99",
+        "filename": "src/utils/span.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1002831
+      },
+      "writtenOn": "2026-07-17T07:10:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0455d3d2_6fef7c34",
+      "revId": "90f80913bf2707d017327af9b8d19adc2acdc03a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "07f00e3e_c941aaca",
@@ -54,6 +96,30 @@
       "writtenOn": "2026-07-15T22:12:21Z",
       "side": 1,
       "message": "You might not need DAWN_UNSAFE_BUFFERS inside a DAWN_UNSAFE_BUFFER_USAGE context? I don\u0027t remember for sure",
+      "range": {
+        "startLine": 432,
+        "startChar": 0,
+        "endLine": 433,
+        "endChar": 0
+      },
+      "revId": "90f80913bf2707d017327af9b8d19adc2acdc03a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "970f006f_2f1a26a2",
+        "filename": "src/utils/span.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 1002831
+      },
+      "writtenOn": "2026-07-17T07:10:58Z",
+      "side": 1,
+      "message": "Done! I didn\u0027t know that!",
+      "parentUuid": "07f00e3e_c941aaca",
       "range": {
         "startLine": 432,
         "startChar": 0,
