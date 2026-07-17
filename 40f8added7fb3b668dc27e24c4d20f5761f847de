@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45db516a_2d311d6b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2026-07-17T20:06:33Z",
+      "side": 1,
+      "message": "@kainino@chromium.org you can see that this fails here and there on CI: https://ci.chromium.org/ui/p/dawn/builders/ci/dawn-win-x64-sws-msvc-rel?limit\u003d200",
+      "revId": "40f8added7fb3b668dc27e24c4d20f5761f847de",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
