@@ -33,6 +33,24 @@
       "message": "I had https://dawn-review.git.corp.google.com/c/dawn/+/324775 WIP that\u0027s more complete, sorry.",
       "revId": "e6a268e0069001481e7fcaac2ef77771ae8d20d8",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3729f8a4_2ebddcb7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3758334
+      },
+      "writtenOn": "2026-07-17T02:56:59Z",
+      "side": 1,
+      "message": "Thanks! Let\u0027s abandon this and go to next part.",
+      "parentUuid": "89170851_8146f7a9",
+      "revId": "e6a268e0069001481e7fcaac2ef77771ae8d20d8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
