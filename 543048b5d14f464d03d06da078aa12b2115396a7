@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5731d315_c9898c62",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2026-07-17T02:02:58Z",
+      "side": 1,
+      "message": "In a chromium checkout I fetched agility-sdk manually, set `dawn_agility_sdk_dir \u003d \"//third_party/agility-sdk\"` in `build_overrides/dawn.gni` and `dawn_use_agility_sdk \u003d true` in `args.gn` and get `chrome`, `dawn_end2end_tests` build without error.\n\nAntonio Please take a look to double check if I\u0027m actually building the target and there\u0027s no error",
+      "revId": "543048b5d14f464d03d06da078aa12b2115396a7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
