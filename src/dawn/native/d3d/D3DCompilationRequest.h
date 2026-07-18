@@ -32,6 +32,7 @@
 
 #include <string_view>
 #include <unordered_map>
+#include <vector>
 
 #include "src/dawn/native/Adapter.h"
 #include "src/dawn/native/CacheRequest.h"
@@ -79,7 +80,8 @@ using InterStageShaderVariablesMask = std::bitset<tint::hlsl::writer::kMaxInterS
     X(bool, usesSubgroupMatrix)                                                      \
     X(bool, disableSymbolRenaming)                                                   \
     X(bool, dumpShaders)                                                             \
-    X(bool, dumpShadersOnFailure)
+    X(bool, dumpShadersOnFailure)                                                    \
+    X(std::vector<uint32_t>, snorm10_10_10_2_locations)
 
 #define D3D_BYTECODE_COMPILATION_REQUEST_MEMBERS(X)      \
     X(bool, hasShaderF16Feature)                         \
