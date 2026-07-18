@@ -215,6 +215,7 @@ MaybeError TranslateToHLSL(d3d::HlslCompilationRequest r,
                            UnsafeUnserializedValue<dawn::platform::Platform*> tracePlatform,
                            CompiledShader* compiledShader) {
     r.tintOptions.strip_all_names = !r.disableSymbolRenaming;
+    r.tintOptions.snorm10_10_10_2_locations = r.snorm10_10_10_2_locations;
 
     TRACE_EVENT0(tracePlatform.UnsafeGetValue(), General, "tint::hlsl::writer::Generate");
 

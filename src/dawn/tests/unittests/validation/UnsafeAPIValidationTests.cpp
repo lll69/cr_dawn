@@ -124,5 +124,37 @@ TEST_F(TimestampQueryUnsafeAPIValidationTest, WriteTimestampOnCommandEncoder) {
     ASSERT_DEVICE_ERROR(encoder.Finish());
 }
 
+// Check that Snorm10_10_10_2 is an unsafe API format.
+TEST_F(UnsafeAPIValidationTest, Snorm10_10_10_2) {
+    wgpu::ShaderModule vsModule = utils::CreateShaderModule(device, R"(
+        @vertex fn main() -> @builtin(position) vec4f {
+            return vec4f(0.0, 0.0, 0.0, 1.0);
+        }
+    )");
+
+    utils::ComboRenderPipelineDescriptor pipelineDescriptor;
+    pipelineDescriptor.vertex.module = vsModule;
+    pipelineDescriptor.cFragment.module = utils::CreateShaderModule(device, R"(
+        @fragment fn main() -> @location(0) vec4f {
+            return vec4f(0.0, 0.0, 0.0, 1.0);
+        }
+    )");
+
+    wgpu::VertexAttribute attribute;
+    attribute.format = wgpu::VertexFormat::Snorm10_10_10_2;
+    attribute.offset = 0;
+    attribute.shaderLocation = 0;
+
+    wgpu::VertexBufferLayout layout;
+    layout.arrayStride = 4;
+    layout.attributeCount = 1;
+    layout.attributes = &attribute;
+
+    pipelineDescriptor.vertex.bufferCount = 1;
+    pipelineDescriptor.vertex.buffers = &layout;
+
+    ASSERT_DEVICE_ERROR(device.CreateRenderPipeline(&pipelineDescriptor));
+}
+
 }  // anonymous namespace
 }  // namespace dawn
