@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55c145aa_fe1edbb9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3498813
+      },
+      "writtenOn": "2026-07-19T12:58:59Z",
+      "side": 1,
+      "message": "I can confirm that this fixes our issue in RN WebGPU (Android)",
+      "revId": "f58dfb59bc008d8ae75707b1e76f939455d8ba29",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
