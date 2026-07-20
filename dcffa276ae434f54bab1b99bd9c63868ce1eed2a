@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb1be774_f1a73a1a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2026-07-20T14:11:50Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "dcffa276ae434f54bab1b99bd9c63868ce1eed2a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4370b624_a56d97bf",
+        "filename": "src/dawn/native/RenderPipeline.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2026-07-20T14:11:50Z",
+      "side": 1,
+      "message": "It\u0027s tempting to merge this into ValidateVertexFormat but I see it\u0027s all auto-generated and none of the functions take device pointers so let\u0027s skip it.",
+      "range": {
+        "startLine": 118,
+        "startChar": 13,
+        "endLine": 118,
+        "endChar": 33
+      },
+      "revId": "dcffa276ae434f54bab1b99bd9c63868ce1eed2a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2cd86bc_a2e7ab83",
+        "filename": "src/dawn/native/RenderPipeline.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2026-07-20T14:11:50Z",
+      "side": 1,
+      "message": "I\u0027m not sure if we want a specific toggle for this feature. I\u0027m not familiar enough with the launch process. Hopefully someone else knows.",
+      "range": {
+        "startLine": 120,
+        "startChar": 24,
+        "endLine": 120,
+        "endChar": 73
+      },
+      "revId": "dcffa276ae434f54bab1b99bd9c63868ce1eed2a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75f2bf86_696b044f",
+        "filename": "src/dawn/native/RenderPipeline.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2026-07-20T14:11:50Z",
+      "side": 1,
+      "message": "nit: would just merge it into `DAWN_INVALID_IF(attribute.format \u003d\u003d wgpu::VertexFormat::Snorm10_10_10_2 \u0026\u0026 !toggleCheck, ...)`",
+      "range": {
+        "startLine": 119,
+        "startChar": 4,
+        "endLine": 120,
+        "endChar": 74
+      },
+      "revId": "dcffa276ae434f54bab1b99bd9c63868ce1eed2a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a994030_87d678e0",
+        "filename": "src/dawn/native/d3d11/ShaderModuleD3D11.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2026-07-20T14:11:50Z",
+      "side": 1,
+      "message": "std::move once it\u0027s passed by value.",
+      "range": {
+        "startLine": 89,
+        "startChar": 41,
+        "endLine": 89,
+        "endChar": 66
+      },
+      "revId": "dcffa276ae434f54bab1b99bd9c63868ce1eed2a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "988a3b61_6bdce64f",
+        "filename": "src/dawn/native/d3d11/ShaderModuleD3D11.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2026-07-20T14:11:50Z",
+      "side": 1,
+      "message": "Let\u0027s pass this by value since it\u0027s copied internally. The RenderPipelineD3D11/12 code can std::move it.",
+      "range": {
+        "startLine": 67,
+        "startChar": 8,
+        "endLine": 67,
+        "endChar": 36
+      },
+      "revId": "dcffa276ae434f54bab1b99bd9c63868ce1eed2a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79241f21_119146b8",
+        "filename": "src/dawn/native/d3d12/ShaderModuleD3D12.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2026-07-20T14:11:50Z",
+      "side": 1,
+      "message": "same comment.",
+      "range": {
+        "startLine": 66,
+        "startChar": 8,
+        "endLine": 66,
+        "endChar": 36
+      },
+      "revId": "dcffa276ae434f54bab1b99bd9c63868ce1eed2a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
