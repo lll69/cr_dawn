@@ -33,6 +33,23 @@
       "message": "https://github.com/gpuweb/cts/pull/4685 for the remaining CTS failures.",
       "revId": "d8e3f4768185ed5eb1846028445d2ec5561f8b67",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a531ec8_359cb1da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3758334
+      },
+      "writtenOn": "2026-07-20T15:16:11Z",
+      "side": 1,
+      "message": "We find there might be benefit to support array types for internal immediates. Pls ref to the ongoing CL https://dawn-review.googlesource.com/c/dawn/+/324276/13 and https://dawn-review.googlesource.com/c/dawn/+/324277/18. Is it possible to allow array type for non-customer address space?",
+      "revId": "d8e3f4768185ed5eb1846028445d2ec5561f8b67",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
