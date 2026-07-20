@@ -89,6 +89,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d42d55bb_bbcab7f2",
+        "filename": "src/dawn/native/d3d11/ShaderModuleD3D11.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1002831
+      },
+      "writtenOn": "2026-07-20T18:43:37Z",
+      "side": 1,
+      "message": "Hmm.. this is a bit awkward because in `HlslCompilationRequest` we actually are ending up with 2 copies of this vector IIUC. (One directly, and one embedded in the `tintOptions`. I\u0027m wondering if it would make more sense to pass the `tintOptions` directly into this function, and then apply additional modifications on top of it in here instead of passing only the locations. That way, at least we won\u0027t have 2 copies of those values that need to be the same?",
+      "range": {
+        "startLine": 78,
+        "startChar": 4,
+        "endLine": 78,
+        "endChar": 58
+      },
+      "revId": "dcffa276ae434f54bab1b99bd9c63868ce1eed2a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6a994030_87d678e0",
         "filename": "src/dawn/native/d3d11/ShaderModuleD3D11.cpp",
         "patchSetId": 2
