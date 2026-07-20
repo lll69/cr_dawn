@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44f45455_8e18e99d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-20T06:36:34Z",
+      "side": 1,
+      "message": "LGTM!",
+      "revId": "d55c3dacaed9ff7ce1acc9579179fe6427d12b96",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b2160ef_3df49fe6",
+        "filename": "src/dawn/native/vulkan/SwapChainVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-20T06:36:34Z",
+      "side": 1,
+      "message": "u-nit: comment can be reflowed to 100 chars.",
+      "revId": "d55c3dacaed9ff7ce1acc9579179fe6427d12b96",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67bf570a_b0b1a2c7",
+        "filename": "src/dawn/tests/end2end/SurfaceTests.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 738,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-20T06:36:34Z",
+      "side": 1,
+      "message": "IMHO we could add a failure here to know to explicitly add a case in the future if the test starts failing.",
+      "revId": "d55c3dacaed9ff7ce1acc9579179fe6427d12b96",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ee590ec_fba5c22b",
+        "filename": "src/dawn/tests/end2end/SurfaceTests.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 745,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-20T06:36:34Z",
+      "side": 1,
+      "message": "```suggestion\n    surface.GetCurrentTexture(\u0026surfaceTexture);\n```",
+      "revId": "d55c3dacaed9ff7ce1acc9579179fe6427d12b96",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
