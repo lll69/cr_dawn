@@ -39,6 +39,7 @@ Defer::~Defer() {
 
 void Defer::Append(std::function<void()> f) {
     mFuncs.push_back(std::move(f));
+    
 }
 
 }  // namespace dawn
