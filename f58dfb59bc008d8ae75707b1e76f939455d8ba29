@@ -16,6 +16,199 @@
       "message": "I can confirm that this fixes our issue in RN WebGPU (Android)",
       "revId": "f58dfb59bc008d8ae75707b1e76f939455d8ba29",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b63634bc_7ca63e35",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-20T06:51:58Z",
+      "side": 1,
+      "message": "LGTM overall, many small comments but approach is great!",
+      "revId": "f58dfb59bc008d8ae75707b1e76f939455d8ba29",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56e64d57_be1aa19b",
+        "filename": "src/dawn/native/vulkan/SwapChainVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-20T06:51:58Z",
+      "side": 1,
+      "message": "[3]",
+      "revId": "f58dfb59bc008d8ae75707b1e76f939455d8ba29",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0e709f5_55702c65",
+        "filename": "src/dawn/native/vulkan/SwapChainVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-20T06:51:58Z",
+      "side": 1,
+      "message": "u-nit: can we ASSERT that the extension is supported?",
+      "revId": "f58dfb59bc008d8ae75707b1e76f939455d8ba29",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97cbd112_7ed4dfc0",
+        "filename": "src/dawn/native/vulkan/SwapChainVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-20T06:51:58Z",
+      "side": 1,
+      "message": "u-nit: to avoid all the negations we could instead have `viewFormatsSupported \u003d .. || ..` then do `if (IsSubset() \u0026\u0026 viewFormatsSupported) { not blit case } else {blit case}`.\n\nLikewise the comment could focus on what it takes for viewFormats to be supported.",
+      "range": {
+        "startLine": 291,
+        "startChar": 15,
+        "endLine": 291,
+        "endChar": 37
+      },
+      "revId": "f58dfb59bc008d8ae75707b1e76f939455d8ba29",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6c46693_fbe0bf69",
+        "filename": "src/dawn/native/vulkan/SwapChainVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-20T06:51:58Z",
+      "side": 1,
+      "message": "[1]",
+      "revId": "f58dfb59bc008d8ae75707b1e76f939455d8ba29",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78dcc070_fc41365c",
+        "filename": "src/dawn/native/vulkan/SwapChainVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-20T06:51:58Z",
+      "side": 1,
+      "message": "This could be at [1] since it is where we set up the blit vs. non blit config bits.",
+      "revId": "f58dfb59bc008d8ae75707b1e76f939455d8ba29",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43b8cbca_eef3c434",
+        "filename": "src/dawn/native/vulkan/SwapChainVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-20T06:51:58Z",
+      "side": 1,
+      "message": "[2]",
+      "revId": "f58dfb59bc008d8ae75707b1e76f939455d8ba29",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3cb2d9bd_63000df9",
+        "filename": "src/dawn/native/vulkan/SwapChainVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 579,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-20T06:51:58Z",
+      "side": 1,
+      "message": "Pre-existing: Comment seems to not match the block? It should de `// Wrap the swapchain texture.`",
+      "revId": "f58dfb59bc008d8ae75707b1e76f939455d8ba29",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d15eded1_6e4280db",
+        "filename": "src/dawn/native/vulkan/SwapChainVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 585,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-20T06:51:58Z",
+      "side": 1,
+      "message": "If at [2] we store wgpu formats and convert to VkFormats at [3], then here we can directly do `textureDesc.viewFormats \u003d mConfig.wgpuViewFormats` without a condition.",
+      "revId": "f58dfb59bc008d8ae75707b1e76f939455d8ba29",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bfa3cd64_d1dff3ae",
+        "filename": "src/dawn/native/vulkan/SwapChainVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 601,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-20T06:51:58Z",
+      "side": 1,
+      "message": "This doesn\u0027t contain the viewFormats, but it seems it should since the user requested viewFormats in the configuration? We\u0027ll also need a TODO to refactor the code further to make `GetSwapChainBaseTextureDescriptor()` return with viewFormats as well. (no need to do it in this CL).",
+      "revId": "f58dfb59bc008d8ae75707b1e76f939455d8ba29",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8897fe79_3b694d85",
+        "filename": "src/dawn/tests/end2end/SurfaceTests.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 760,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-20T06:51:58Z",
+      "side": 1,
+      "message": "Could we add CopySrc to the texture and check that the reinterpretation of the values worked correctly with `EXPECT_PIXEL_EQ`? (it will require a clear to a value like `0.5, 0.5, 0.5, 1.0` to see a difference)",
+      "revId": "f58dfb59bc008d8ae75707b1e76f939455d8ba29",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
