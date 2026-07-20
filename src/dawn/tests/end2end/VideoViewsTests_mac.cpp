@@ -121,7 +121,8 @@ class VideoViewsTestBackendIOSurface : public VideoViewsTestBackend {
         beginAccessDesc.initialized = initialized;
         beginAccessDesc.fenceCount = 0;
         beginAccessDesc.signaledValueCount = 0;
-        bool success = sharedTextureMemory.BeginAccess(texture, &beginAccessDesc);
+        bool success =
+            sharedTextureMemory.BeginAccess(texture, &beginAccessDesc) == wgpu::Result::Success;
 
         return success ? std::make_unique<PlatformTextureIOSurface>(std::move(texture),
                                                                     std::move(sharedTextureMemory))
