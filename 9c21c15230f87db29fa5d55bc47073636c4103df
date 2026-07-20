@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d76a5b6c_66cc2ea8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000277
+      },
+      "writtenOn": "2026-07-20T17:27:31Z",
+      "side": 1,
+      "message": "This CL kills Linux Intel machines, e.g. https://chromium-swarm.appspot.com/task?id\u003d798ef3b87d69aa10.\nWe\u0027ve lost 12 machines so far, please make sure this passes locally before trying it on bots again.",
+      "revId": "9c21c15230f87db29fa5d55bc47073636c4103df",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
