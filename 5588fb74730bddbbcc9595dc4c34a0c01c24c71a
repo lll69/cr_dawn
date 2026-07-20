@@ -37,6 +37,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a67a0774_a3713a4d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2026-07-20T17:44:55Z",
+      "side": 1,
+      "message": "I think this will need a Property added. The array isn\u0027t allowed by spec in immediates, and we\u0027re planning on landing a Cl to reject in validation. So, this will need to add a Property which gets enabled by  in the immediate transform and removed in shader io.",
+      "revId": "5588fb74730bddbbcc9595dc4c34a0c01c24c71a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "77bfe788_ce101201",
         "filename": "src/dawn/tests/end2end/ImmediateDataTests.cpp",
         "patchSetId": 13
