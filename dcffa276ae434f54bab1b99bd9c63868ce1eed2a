@@ -87,6 +87,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "13089f39_01b5c4b0",
+        "filename": "src/dawn/native/RenderPipeline.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 4906021
+      },
+      "writtenOn": "2026-07-20T21:38:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "75f2bf86_696b044f",
+      "range": {
+        "startLine": 119,
+        "startChar": 4,
+        "endLine": 120,
+        "endChar": 74
+      },
+      "revId": "dcffa276ae434f54bab1b99bd9c63868ce1eed2a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d42d55bb_bbcab7f2",
@@ -100,6 +124,30 @@
       "writtenOn": "2026-07-20T18:43:37Z",
       "side": 1,
       "message": "Hmm.. this is a bit awkward because in `HlslCompilationRequest` we actually are ending up with 2 copies of this vector IIUC. (One directly, and one embedded in the `tintOptions`. I\u0027m wondering if it would make more sense to pass the `tintOptions` directly into this function, and then apply additional modifications on top of it in here instead of passing only the locations. That way, at least we won\u0027t have 2 copies of those values that need to be the same?",
+      "range": {
+        "startLine": 78,
+        "startChar": 4,
+        "endLine": 78,
+        "endChar": 58
+      },
+      "revId": "dcffa276ae434f54bab1b99bd9c63868ce1eed2a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "922093e4_f869ab22",
+        "filename": "src/dawn/native/d3d11/ShaderModuleD3D11.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 4906021
+      },
+      "writtenOn": "2026-07-20T21:38:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d42d55bb_bbcab7f2",
       "range": {
         "startLine": 78,
         "startChar": 4,
@@ -133,6 +181,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d09d491_720a1e13",
+        "filename": "src/dawn/native/d3d11/ShaderModuleD3D11.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 4906021
+      },
+      "writtenOn": "2026-07-20T21:38:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a994030_87d678e0",
+      "range": {
+        "startLine": 89,
+        "startChar": 41,
+        "endLine": 89,
+        "endChar": 66
+      },
+      "revId": "dcffa276ae434f54bab1b99bd9c63868ce1eed2a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "988a3b61_6bdce64f",
@@ -156,6 +228,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8d47b69_65b836f1",
+        "filename": "src/dawn/native/d3d11/ShaderModuleD3D11.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 4906021
+      },
+      "writtenOn": "2026-07-20T21:38:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "988a3b61_6bdce64f",
+      "range": {
+        "startLine": 67,
+        "startChar": 8,
+        "endLine": 67,
+        "endChar": 36
+      },
+      "revId": "dcffa276ae434f54bab1b99bd9c63868ce1eed2a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "79241f21_119146b8",
@@ -169,6 +265,30 @@
       "writtenOn": "2026-07-20T14:11:50Z",
       "side": 1,
       "message": "same comment.",
+      "range": {
+        "startLine": 66,
+        "startChar": 8,
+        "endLine": 66,
+        "endChar": 36
+      },
+      "revId": "dcffa276ae434f54bab1b99bd9c63868ce1eed2a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25c48424_172d00a0",
+        "filename": "src/dawn/native/d3d12/ShaderModuleD3D12.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 4906021
+      },
+      "writtenOn": "2026-07-20T21:38:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79241f21_119146b8",
       "range": {
         "startLine": 66,
         "startChar": 8,
