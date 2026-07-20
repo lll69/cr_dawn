@@ -35,6 +35,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "861b1c70_68158936",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-20T10:52:14Z",
+      "side": 1,
+      "message": "You can run `git cl format` and `git cl presubmit` to have the formatting and linting, but I\u0027m not sure that `git cl format` is able to reflow comments in all cases.",
+      "parentUuid": "9e446328_c7816236",
+      "revId": "d55c3dacaed9ff7ce1acc9579179fe6427d12b96",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0b2160ef_3df49fe6",
