@@ -33,6 +33,24 @@
       "message": "Why Skip and not Failure?",
       "revId": "86d7f4e6b67648b1e30979e0c187c73193e8afec",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4480c946_b6dd6537",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5005505
+      },
+      "writtenOn": "2026-07-20T16:04:17Z",
+      "side": 1,
+      "message": "The changes in https://crrev.com/c/7965675 cause these tests to pass. These lines will eventually be removed, but the CL needs to land here first.",
+      "parentUuid": "a98f9ca4_0752f9dd",
+      "revId": "86d7f4e6b67648b1e30979e0c187c73193e8afec",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
