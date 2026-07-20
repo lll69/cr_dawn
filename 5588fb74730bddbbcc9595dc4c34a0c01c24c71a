@@ -54,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "48d724ca_4781ecd6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002266
+      },
+      "writtenOn": "2026-07-20T20:33:42Z",
+      "side": 1,
+      "message": "Another alternative could be to define a struct of 3 u32s.",
+      "parentUuid": "a67a0774_a3713a4d",
+      "revId": "5588fb74730bddbbcc9595dc4c34a0c01c24c71a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "77bfe788_ce101201",
         "filename": "src/dawn/tests/end2end/ImmediateDataTests.cpp",
         "patchSetId": 13
