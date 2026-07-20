@@ -50,6 +50,24 @@
       "message": "We find there might be benefit to support array types for internal immediates. Pls ref to the ongoing CL https://dawn-review.googlesource.com/c/dawn/+/324276/13 and https://dawn-review.googlesource.com/c/dawn/+/324277/18. Is it possible to allow array type for non-customer address space?",
       "revId": "d8e3f4768185ed5eb1846028445d2ec5561f8b67",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b021f604_2795c986",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2026-07-20T16:05:39Z",
+      "side": 1,
+      "message": "We could add a property to allow it, but I think that\u0027s orthogonal to this CL. We should fix the issue that we\u0027re allowing out of spec behaviour and then in the other CL you can add a property to allow this extra ability if we want to support it.",
+      "parentUuid": "0a531ec8_359cb1da",
+      "revId": "d8e3f4768185ed5eb1846028445d2ec5561f8b67",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
