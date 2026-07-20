@@ -37,6 +37,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f0fd7ea3_28fd8f9e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002831
+      },
+      "writtenOn": "2026-07-20T18:12:52Z",
+      "side": 1,
+      "message": "LGTM, but did we verify that this does not break any Chromium, Skia, ANGLE, and g3 targets?",
+      "revId": "04537b0db1696bf8476ce80ab0d907db1137ef53",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a97c19e4_4660e8b2",
         "filename": "src/dawn/tests/end2end/VideoViewsTests_mac.cpp",
         "patchSetId": 3
