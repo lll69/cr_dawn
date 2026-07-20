@@ -16,6 +16,57 @@
       "message": "Turns out very simple change. But maybe need to wait for decision from https://dawn-review.googlesource.com/c/dawn/+/325435",
       "revId": "5588fb74730bddbbcc9595dc4c34a0c01c24c71a",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b52dc62d_4ddc82eb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-20T16:35:50Z",
+      "side": 1,
+      "message": "LGTM, +R Dan for Tint.",
+      "revId": "5588fb74730bddbbcc9595dc4c34a0c01c24c71a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77bfe788_ce101201",
+        "filename": "src/dawn/tests/end2end/ImmediateDataTests.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 1019,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-20T16:35:50Z",
+      "side": 1,
+      "message": "nit: the default layout should work here.",
+      "revId": "5588fb74730bddbbcc9595dc4c34a0c01c24c71a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04990551_8c9df296",
+        "filename": "src/dawn/tests/end2end/ImmediateDataTests.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 1054,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-20T16:35:50Z",
+      "side": 1,
+      "message": "Let\u0027s skip this test? It\u0027s already covered by tests in `src/dawn/tests/end2end/ComputeDispatchTests.cpp`",
+      "revId": "5588fb74730bddbbcc9595dc4c34a0c01c24c71a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
