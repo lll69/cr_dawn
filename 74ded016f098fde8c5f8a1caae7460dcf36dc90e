@@ -16,6 +16,24 @@
       "message": "This is all inside an `is_clang` block, does that mean that icecc pretends to be clang?",
       "revId": "74ded016f098fde8c5f8a1caae7460dcf36dc90e",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f2cfd67_1d10ae7c",
+        "filename": "src/utils/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1004091
+      },
+      "writtenOn": "2026-07-21T14:09:31Z",
+      "side": 1,
+      "message": "ICECC can send a Clang toolchain archive, including `warning_suppression_mappings.txt`, to remote nodes. However, files referenced by relative paths are not compatible with being packaged in the archive due to an ICECC limitation. As a result, the remote compiler cannot find `warning_suppression_mappings.txt`, which causes the build to fail. I reported this issue to the Icecream project [1], but it has not been resolved yet.\n\n[1] https://github.com/icecc/icecream/issues/649",
+      "parentUuid": "f17a016a_593b69de",
+      "revId": "74ded016f098fde8c5f8a1caae7460dcf36dc90e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
