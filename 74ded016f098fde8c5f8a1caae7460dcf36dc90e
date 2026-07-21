@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f17a016a_593b69de",
+        "filename": "src/utils/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2026-07-21T13:36:17Z",
+      "side": 1,
+      "message": "This is all inside an `is_clang` block, does that mean that icecc pretends to be clang?",
+      "revId": "74ded016f098fde8c5f8a1caae7460dcf36dc90e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
