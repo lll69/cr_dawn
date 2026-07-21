@@ -465,6 +465,7 @@ FeatureValidationResult PhysicalDevice::ValidateFeatureSupportedWithTogglesImpl(
             case wgpu::FeatureName::SubgroupSizeControl:
             case wgpu::FeatureName::ChromiumExperimentalSamplingResourceTable:
             case wgpu::FeatureName::AtomicVec2uMinMax:
+            case wgpu::FeatureName::PrimitiveIndex:
                 return FeatureValidationResult(
                     absl::StrFormat("Feature %s requires DXC for D3D12.", feature));
             default:
