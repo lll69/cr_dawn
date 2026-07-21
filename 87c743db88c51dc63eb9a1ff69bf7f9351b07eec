@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cdac730a_7b94446f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3460112
+      },
+      "writtenOn": "2026-07-21T13:45:56Z",
+      "side": 1,
+      "message": "Not sure how to repro this to verify since the script succeeds locally, but based on the error message (see bug) it seems like a new transitive dependency that just needs to be added to the venv so hopefully this works?",
+      "revId": "87c743db88c51dc63eb9a1ff69bf7f9351b07eec",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
