@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76f86659_1b73fb21",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000277
+      },
+      "writtenOn": "2026-07-21T14:22:17Z",
+      "side": 1,
+      "message": "Corentin, PTAL.\nCopied from https://source.chromium.org/chromium/chromium/src/+/main:.vpython3;l\u003d525;drc\u003d6b7ca6159eaea5574341e2c6570ec600f9747601",
+      "revId": "801021756db5145c99e5b46a4d6e86db4a3cd53a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
