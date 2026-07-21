@@ -199,6 +199,7 @@ void PhysicalDevice::InitializeSupportedFeaturesImpl() {
     EnableFeature(Feature::StaticSamplers);
 
     // TextureCompressionBC
+    bool supportsBC = false;
     {
         // BC1, BC2 and BC3 are not supported in OpenGL or OpenGL ES core features.
         bool supportsS3TC =
@@ -233,10 +234,11 @@ void PhysicalDevice::InitializeSupportedFeaturesImpl() {
                             mFunctions.IsGLExtensionSupported("GL_ARB_texture_compression_bptc") ||
                             mFunctions.IsGLExtensionSupported("GL_EXT_texture_compression_bptc");
 
-        if (supportsS3TC && (supportsTextureSRGB || supportsS3TCSRGB) && supportsRGTC &&
-            supportsBPTC) {
-            EnableFeature(Feature::TextureCompressionBC);
-        }
+        supportsBC = supportsS3TC && (supportsTextureSRGB || supportsS3TCSRGB) && supportsRGTC &&
+                     supportsBPTC;
+    }
+    if (supportsBC) {
+        EnableFeature(Feature::TextureCompressionASTC);
     }
 
     if (mFunctions.IsGLExtensionSupported("GL_KHR_texture_compression_astc_ldr")) {
@@ -253,6 +255,10 @@ void PhysicalDevice::InitializeSupportedFeaturesImpl() {
     // However, ANGLE on Desktop GL does not support it.
     if (mFunctions.IsAtLeastGLES(3, 0) && !IsANGLEDesktopGL(mName)) {
         EnableFeature(Feature::TextureCompressionETC2);
+    }
+
+    if (!supportsBC) {
+        EnableFeature(Feature::TextureCompressionUnaligned);
     }
 
     if (mDisplay->egl->HasExt(EGLExt::DisplayTextureShareGroup)) {
