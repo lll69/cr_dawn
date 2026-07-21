@@ -171,11 +171,19 @@ config("dawn_warnings") {
 
     ### Now, configure all warning suppressions (regardless of dawn_standalone).
 
-    # Use per-file warning suppressions from warning_suppression_mappings.txt
-    inputs = [ "warning_suppression_mappings.txt" ]
-    cflags +=
-        [ "--warning-suppression-mappings=" +
-          rebase_path("warning_suppression_mappings.txt", root_build_dir) ]
+    # TODO(https://crbug.com/404297941): Disable warning-suppression-mappings
+    # configuration because the ICECC build doesn't distribute the
+    # warning_suppression.txt file to other ICECC nodes. As a result, the nodes
+    # cannot locate the file during target compilation. Therefore, we are
+    # disabling the warning-suppression-mappings configuration for ICECC builds
+    # for now.
+    if (cc_wrapper != "icecc") {
+      # Use per-file warning suppressions from warning_suppression_mappings.txt
+      inputs = [ "warning_suppression_mappings.txt" ]
+      cflags +=
+          [ "--warning-suppression-mappings=" +
+            rebase_path("warning_suppression_mappings.txt", root_build_dir) ]
+    }
 
     if (!clang_use_unsafe_buffers_plugin) {
       # If we don't have Chromium's unsafe buffers plugin (e.g. it was
