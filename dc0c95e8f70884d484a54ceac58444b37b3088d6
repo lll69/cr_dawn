@@ -33,6 +33,42 @@
       "message": "```suggestion\n        set(LLVM_CONFIG_PATH \"${DAWN_THIRD_PARTY_DIR}/llvm-dev/bin/llvm-config\")\n```",
       "revId": "dc0c95e8f70884d484a54ceac58444b37b3088d6",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c16e886a_a464ac42",
+        "filename": "third_party/meson/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2026-07-21T19:37:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e402175a_7c9d1c00",
+      "revId": "dc0c95e8f70884d484a54ceac58444b37b3088d6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4803bc62_4c2d3a1e",
+        "filename": "third_party/meson/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2026-07-21T19:37:48Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "e402175a_7c9d1c00",
+      "revId": "dc0c95e8f70884d484a54ceac58444b37b3088d6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
