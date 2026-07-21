@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ddd2136_d1c7191e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1004091
+      },
+      "writtenOn": "2026-07-21T06:32:35Z",
+      "side": 1,
+      "message": "ICECC builds have been failing since https://crrev.com/c/322955 because ICECC cannot correctly handle external files specified with relative paths. As a result, the warning suppression file is not applied when building with ICECC.\n\nSome third-party contributors, including myself, still rely on ICECC because reclient is not available on macOS or Windows. Given that, I\u0027d appreciate it if you could consider landing this change.",
+      "revId": "1c516351e3e4e6cdf12383086a0a2f5f82ec4d02",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
