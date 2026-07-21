@@ -35,6 +35,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7632a8b_f6e3d2d7",
+        "filename": "src/dawn/tests/white_box/SharedBufferMemoryTests_win.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2026-07-21T08:43:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca618603_9d6c98de",
+      "revId": "4031fcaefab6e966a6fe0dc2ddcb533cfc002f0e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "91a24db4_fd06bc86",
@@ -48,6 +66,24 @@
       "writtenOn": "2026-07-20T11:51:49Z",
       "side": 1,
       "message": "Maybe this should just be in a different test? It\u0027s a bit surprising that we duplicate the handle in every test instead of having a focused one? (like a control case in `MissingReadControlAccess`)",
+      "revId": "4031fcaefab6e966a6fe0dc2ddcb533cfc002f0e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4eba283_57d19c75",
+        "filename": "src/dawn/tests/white_box/SharedBufferMemoryTests_win.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 444,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2026-07-21T08:43:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "91a24db4_fd06bc86",
       "revId": "4031fcaefab6e966a6fe0dc2ddcb533cfc002f0e",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
