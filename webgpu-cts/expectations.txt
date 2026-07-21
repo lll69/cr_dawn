@@ -91,7 +91,7 @@
 # results: [ Failure RetryOnFailure Skip Slow ]
 # END TAG HEADER
 
-# Last rolled: 2026-07-19 01:55:54PM
+# Last rolled: 2026-07-21 05:04:34AM
 
 # conflicts_allowed: true
 # full_wildcard_support: true
@@ -1685,6 +1685,7 @@ crbug.com/487752270 [ linux nvidia ] webgpu:api,validation,createBindGroup:buffe
 # Dawn validation error on all platforms
 crbug.com/487756197 webgpu:api,validation,encoding,encoder_state:pass_end_invalid_order:* [ Failure ]
 crbug.com/526671415 webgpu:api,validation,encoding,cmds,setImmediates:alignment:*;contentByteSize=10 [ Skip ]
+
 # crbug.com/526671415 webgpu:api,validation,encoding,cmds,setImmediates:out_of_bounds:*;dataLengthDelta=-1 [ Skip ]
 # crbug.com/526671415 webgpu:api,validation,encoding,cmds,setImmediates:overflow:*;dataOffset=2147483647;elementCount=4 [ Skip ]
 # crbug.com/526671415 webgpu:api,validation,encoding,cmds,setImmediates:overflow:*;dataOffset=4294967295;elementCount=4 [ Skip ]
