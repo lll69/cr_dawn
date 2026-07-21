@@ -30,12 +30,46 @@
 
 #import <Metal/Metal.h>
 
+#include <mutex>
+#include <vector>
+
+#include "partition_alloc/pointers/raw_ptr.h"
 #include "src/dawn/common/NSRef.h"
 #include "src/dawn/native/QuerySet.h"
 
 namespace dawn::native::metal {
 
 class Device;
+
+// CounterSampleBufferAllocator is designed to work around Apple Metal's strict driver limit of
+// 32 MTLCounterSampleBuffer allocations per process.
+// Instead of creating a new counter sample buffer for every timestamp QuerySet, this allocator
+// pools large, shared MTLCounterSampleBuffer objects (usually sized to 4096 slots) and
+// sub-allocates contiguous slices within them. When all sub-allocated ranges in a pooled buffer are
+// deallocated, the underlying MTLCounterSampleBuffer is released.
+class CounterSampleBufferAllocator {
+  public:
+    struct Allocation {
+        id<MTLCounterSampleBuffer> buffer = nil;
+        uint32_t baseIndex = 0;
+    };
+
+    explicit CounterSampleBufferAllocator(Device* device);
+    ~CounterSampleBufferAllocator();
+
+    ResultOrError<Allocation> Allocate(uint32_t count);
+    void Deallocate(const Allocation& allocation, uint32_t count);
+
+  private:
+    struct PoolBuffer {
+        id<MTLCounterSampleBuffer> buffer = nil;
+        std::vector<bool> occupied;
+    };
+
+    raw_ptr<Device> mDevice;
+    std::vector<PoolBuffer> mPool;
+    std::mutex mMutex;
+};
 
 class QuerySet final : public QuerySetBase {
   public:
@@ -46,6 +80,7 @@ class QuerySet final : public QuerySetBase {
 
     id<MTLBuffer> GetVisibilityBuffer() const;
     id<MTLCounterSampleBuffer> GetCounterSampleBuffer() const;
+    uint32_t GetQueryBufferBaseIndex() const;
 
   private:
     using QuerySetBase::QuerySetBase;
@@ -58,7 +93,7 @@ class QuerySet final : public QuerySetBase {
 
     NSPRef<id<MTLBuffer>> mVisibilityBuffer;
 
-    id<MTLCounterSampleBuffer> mCounterSampleBuffer = nullptr;
+    CounterSampleBufferAllocator::Allocation mCounterSampleBufferAllocation;
 };
 
 }  // namespace dawn::native::metal

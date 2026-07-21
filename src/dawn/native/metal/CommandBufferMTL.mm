@@ -155,17 +155,19 @@ void SetSampleBufferAttachments(PassDescriptor* descriptor, BeginPass* cmd) {
     sampleBufferAttachment.SetSampleBuffer(descriptor,
                                            ToBackend(querySet)->GetCounterSampleBuffer());
 
+    uint32_t baseIndex = ToBackend(querySet)->GetQueryBufferBaseIndex();
+
     QueryIndex beginningOfPassWriteIndex = cmd->timestampWrites.beginningOfPassWriteIndex;
     sampleBufferAttachment.SetStartSampleIndex(
         descriptor, beginningOfPassWriteIndex != kQuerySetIndexUndefinedTyped
-                        ? NSUInteger{beginningOfPassWriteIndex}
+                        ? NSUInteger{static_cast<uint32_t>(beginningOfPassWriteIndex) + baseIndex}
                         : MTLCounterDontSample);
 
     QueryIndex endOfPassWriteIndex = cmd->timestampWrites.endOfPassWriteIndex;
-    sampleBufferAttachment.SetEndSampleIndex(descriptor,
-                                             endOfPassWriteIndex != kQuerySetIndexUndefinedTyped
-                                                 ? NSUInteger{endOfPassWriteIndex}
-                                                 : MTLCounterDontSample);
+    sampleBufferAttachment.SetEndSampleIndex(
+        descriptor, endOfPassWriteIndex != kQuerySetIndexUndefinedTyped
+                        ? NSUInteger{static_cast<uint32_t>(endOfPassWriteIndex) + baseIndex}
+                        : MTLCounterDontSample);
 }
 
 NSRef<MTLComputePassDescriptor> CreateMTLComputePassDescriptor(BeginComputePassCmd* computePass) {
@@ -436,10 +438,11 @@ void EncodeEmptyBlitEncoderForWriteTimestamp(Device* device,
     auto scopedDescriptor = AcquireNSRef([[MTLBlitPassDescriptor alloc] init]);
     MTLBlitPassDescriptor* descriptor = scopedDescriptor.Get();
     if (cmd->querySet.Get() != nullptr) {
-        descriptor.sampleBufferAttachments[0].sampleBuffer =
-            ToBackend(cmd->querySet.Get())->GetCounterSampleBuffer();
+        QuerySet* querySet = ToBackend(cmd->querySet.Get());
+        descriptor.sampleBufferAttachments[0].sampleBuffer = querySet->GetCounterSampleBuffer();
         descriptor.sampleBufferAttachments[0].startOfEncoderSampleIndex = MTLCounterDontSample;
-        descriptor.sampleBufferAttachments[0].endOfEncoderSampleIndex = NSUInteger(cmd->queryIndex);
+        descriptor.sampleBufferAttachments[0].endOfEncoderSampleIndex = NSUInteger(
+            static_cast<uint32_t>(cmd->queryIndex) + querySet->GetQueryBufferBaseIndex());
 
         id<MTLBlitCommandEncoder> blit = commandContext->BeginBlit(descriptor);
         if (device->IsToggleEnabled(Toggle::MetalUseMockBlitEncoderForWriteTimestamp)) {
@@ -1489,7 +1492,8 @@ MaybeError CommandBuffer::FillCommands(CommandRecordingContext* commandContext) 
                     }
                     [commandContext->EnsureBlit()
                           resolveCounters:querySet->GetCounterSampleBuffer()
-                                  inRange:NSMakeRange(uint32_t{cmd->firstQuery},
+                                  inRange:NSMakeRange(static_cast<uint32_t>(cmd->firstQuery) +
+                                                          querySet->GetQueryBufferBaseIndex(),
                                                       uint32_t{cmd->queryCount})
                         destinationBuffer:destination->GetMTLBuffer()
                         destinationOffset:NSUInteger(cmd->destinationOffset)];
@@ -1508,10 +1512,11 @@ MaybeError CommandBuffer::FillCommands(CommandRecordingContext* commandContext) 
 
                 } else {
                     DAWN_ASSERT(ToBackend(GetDevice())->UseCounterSamplingAtCommandBoundary());
+                    QuerySet* querySet = ToBackend(cmd->querySet.Get());
                     [commandContext->EnsureBlit()
-                        sampleCountersInBuffer:ToBackend(cmd->querySet.Get())
-                                                   ->GetCounterSampleBuffer()
-                                 atSampleIndex:NSUInteger(cmd->queryIndex)
+                        sampleCountersInBuffer:querySet->GetCounterSampleBuffer()
+                                 atSampleIndex:NSUInteger(static_cast<uint32_t>(cmd->queryIndex) +
+                                                          querySet->GetQueryBufferBaseIndex())
                                    withBarrier:YES];
                 }
 
@@ -1611,12 +1616,13 @@ MaybeError CommandBuffer::EncodeComputePass(CommandRecordingContext* commandCont
             kQuerySetIndexUndefinedTyped) {
             DAWN_ASSERT(ToBackend(GetDevice())->UseCounterSamplingAtCommandBoundary());
 
-            [encoder
-                sampleCountersInBuffer:ToBackend(computePassCmd->timestampWrites.querySet.Get())
-                                           ->GetCounterSampleBuffer()
-                         atSampleIndex:NSUInteger(computePassCmd->timestampWrites
-                                                      .beginningOfPassWriteIndex)
-                           withBarrier:YES];
+            QuerySet* querySet = ToBackend(computePassCmd->timestampWrites.querySet.Get());
+            [encoder sampleCountersInBuffer:querySet->GetCounterSampleBuffer()
+                              atSampleIndex:NSUInteger(static_cast<uint32_t>(
+                                                           computePassCmd->timestampWrites
+                                                               .beginningOfPassWriteIndex) +
+                                                       querySet->GetQueryBufferBaseIndex())
+                                withBarrier:YES];
         }
     }
     SetDebugName(GetDevice(), encoder, "Dawn_ComputePassEncoder", computePassCmd->label);
@@ -1635,13 +1641,13 @@ MaybeError CommandBuffer::EncodeComputePass(CommandRecordingContext* commandCont
                         kQuerySetIndexUndefinedTyped) {
                     DAWN_ASSERT(!ToBackend(GetDevice())->UseCounterSamplingAtStageBoundary());
 
-                    [encoder
-                        sampleCountersInBuffer:ToBackend(
-                                                   computePassCmd->timestampWrites.querySet.Get())
-                                                   ->GetCounterSampleBuffer()
-                                 atSampleIndex:NSUInteger(computePassCmd->timestampWrites
-                                                              .endOfPassWriteIndex)
-                                   withBarrier:YES];
+                    QuerySet* querySet = ToBackend(computePassCmd->timestampWrites.querySet.Get());
+                    [encoder sampleCountersInBuffer:querySet->GetCounterSampleBuffer()
+                                      atSampleIndex:NSUInteger(static_cast<uint32_t>(
+                                                                   computePassCmd->timestampWrites
+                                                                       .endOfPassWriteIndex) +
+                                                               querySet->GetQueryBufferBaseIndex())
+                                        withBarrier:YES];
                 }
                 UpdateQueryAvailability(computePassCmd->timestampWrites);
 
@@ -1747,7 +1753,8 @@ MaybeError CommandBuffer::EncodeComputePass(CommandRecordingContext* commandCont
                 QuerySet* querySet = ToBackend(cmd->querySet.Get());
 
                 [encoder sampleCountersInBuffer:querySet->GetCounterSampleBuffer()
-                                  atSampleIndex:NSUInteger(cmd->queryIndex)
+                                  atSampleIndex:NSUInteger(static_cast<uint32_t>(cmd->queryIndex) +
+                                                           querySet->GetQueryBufferBaseIndex())
                                     withBarrier:YES];
 
                 UpdateQueryAvailability(cmd);
@@ -1795,12 +1802,13 @@ MaybeError CommandBuffer::EncodeRenderPass(
         renderPassCmd->timestampWrites.beginningOfPassWriteIndex != kQuerySetIndexUndefinedTyped) {
         DAWN_ASSERT(!ToBackend(GetDevice())->UseCounterSamplingAtStageBoundary());
 
-        [encoder
-            sampleCountersInBuffer:ToBackend(renderPassCmd->timestampWrites.querySet.Get())
-                                       ->GetCounterSampleBuffer()
-                     atSampleIndex:NSUInteger(
-                                       renderPassCmd->timestampWrites.beginningOfPassWriteIndex)
-                       withBarrier:YES];
+        QuerySet* querySet = ToBackend(renderPassCmd->timestampWrites.querySet.Get());
+        [encoder sampleCountersInBuffer:querySet->GetCounterSampleBuffer()
+                          atSampleIndex:NSUInteger(
+                                            static_cast<uint32_t>(renderPassCmd->timestampWrites
+                                                                      .beginningOfPassWriteIndex) +
+                                            querySet->GetQueryBufferBaseIndex())
+                            withBarrier:YES];
     }
 
     SetDebugName(GetDevice(), encoder, "Dawn_RenderPassEncoder", renderPassCmd->label);
@@ -2063,13 +2071,13 @@ MaybeError CommandBuffer::EncodeRenderPass(
                         kQuerySetIndexUndefinedTyped) {
                     DAWN_ASSERT(!ToBackend(GetDevice())->UseCounterSamplingAtStageBoundary());
 
-                    [encoder
-                        sampleCountersInBuffer:ToBackend(
-                                                   renderPassCmd->timestampWrites.querySet.Get())
-                                                   ->GetCounterSampleBuffer()
-                                 atSampleIndex:NSUInteger(renderPassCmd->timestampWrites
-                                                              .endOfPassWriteIndex)
-                                   withBarrier:YES];
+                    QuerySet* querySet = ToBackend(renderPassCmd->timestampWrites.querySet.Get());
+                    [encoder sampleCountersInBuffer:querySet->GetCounterSampleBuffer()
+                                      atSampleIndex:NSUInteger(static_cast<uint32_t>(
+                                                                   renderPassCmd->timestampWrites
+                                                                       .endOfPassWriteIndex) +
+                                                               querySet->GetQueryBufferBaseIndex())
+                                        withBarrier:YES];
                 }
 
                 UpdateQueryAvailability(renderPassCmd->timestampWrites);
@@ -2173,7 +2181,8 @@ MaybeError CommandBuffer::EncodeRenderPass(
                 QuerySet* querySet = ToBackend(cmd->querySet.Get());
 
                 [encoder sampleCountersInBuffer:querySet->GetCounterSampleBuffer()
-                                  atSampleIndex:NSUInteger(cmd->queryIndex)
+                                  atSampleIndex:NSUInteger(static_cast<uint32_t>(cmd->queryIndex) +
+                                                           querySet->GetQueryBufferBaseIndex())
                                     withBarrier:YES];
 
                 UpdateQueryAvailability(cmd);

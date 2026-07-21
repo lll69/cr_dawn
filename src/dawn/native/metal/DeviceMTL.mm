@@ -185,6 +185,8 @@ MaybeError Device::Initialize(const UnpackedPtr<DeviceDescriptor>& descriptor) {
         }
     }
 
+    mCounterSampleBufferAllocator = std::make_unique<CounterSampleBufferAllocator>(this);
+
     return DeviceBase::Initialize(descriptor, std::move(queue));
 }
 
@@ -419,6 +421,10 @@ id<MTLBuffer> Device::GetMockBlitMtlBuffer() {
     }
 
     return mMockBlitMtlBuffer.Get();
+}
+
+CounterSampleBufferAllocator* Device::GetCounterSampleBufferAllocator() const {
+    return mCounterSampleBufferAllocator.get();
 }
 
 void Device::StartTrace() {

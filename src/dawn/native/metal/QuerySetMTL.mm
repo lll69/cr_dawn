@@ -75,6 +75,105 @@ ResultOrError<id<MTLCounterSampleBuffer>> CreateCounterSampleBuffer(Device* devi
 }
 }  // namespace
 
+CounterSampleBufferAllocator::CounterSampleBufferAllocator(Device* device) : mDevice(device) {}
+
+CounterSampleBufferAllocator::~CounterSampleBufferAllocator() {
+    std::lock_guard<std::mutex> lock(mMutex);
+    for (auto& poolBuffer : mPool) {
+        [poolBuffer.buffer release];
+    }
+    mPool.clear();
+}
+
+ResultOrError<CounterSampleBufferAllocator::Allocation> CounterSampleBufferAllocator::Allocate(
+    uint32_t count) {
+    std::lock_guard<std::mutex> lock(mMutex);
+
+    // Try to find an existing pool buffer with a contiguous block of 'count' free elements
+    for (auto& poolBuffer : mPool) {
+        uint32_t run = 0;
+        for (uint32_t i = 0; i < poolBuffer.occupied.size(); ++i) {
+            if (!poolBuffer.occupied[i]) {
+                run++;
+                if (run == count) {
+                    uint32_t firstIndex = i - count + 1;
+                    for (uint32_t j = 0; j < count; ++j) {
+                        poolBuffer.occupied[firstIndex + j] = true;
+                    }
+                    return Allocation{poolBuffer.buffer, firstIndex};
+                }
+            } else {
+                run = 0;
+            }
+        }
+    }
+
+    // Allocate a new pool buffer. Max/default size is 4096 (which is max sample count for
+    // MTLCounterSampleBuffer).
+    uint32_t poolBufferSize = std::max(count, 4096u);
+    NSRef<NSString> label =
+        MakeDebugName(mDevice.get(), "Dawn_QuerySet_TimestampCounterSampleBuffer", "Pooled");
+
+    id<MTLCounterSampleBuffer> newBuffer = nil;
+    auto result = CreateCounterSampleBuffer(
+        mDevice.get(), label.Get(), MTLCommonCounterSetTimestamp, QueryIndex(poolBufferSize));
+    if (result.IsError()) {
+        // If 4096 fails, try allocating with the exact requested count as a fallback.
+        if (poolBufferSize > count) {
+            result = CreateCounterSampleBuffer(mDevice.get(), label.Get(),
+                                               MTLCommonCounterSetTimestamp, QueryIndex(count));
+            if (!result.IsError()) {
+                newBuffer = result.AcquireSuccess();
+                poolBufferSize = count;
+            }
+        }
+        if (newBuffer == nil) {
+            return result.AcquireError();
+        }
+    } else {
+        newBuffer = result.AcquireSuccess();
+    }
+
+    // Keep a strong reference in the pool
+    PoolBuffer poolBuffer;
+    poolBuffer.buffer = newBuffer;
+    poolBuffer.occupied.resize(poolBufferSize, false);
+
+    // Allocate from the new buffer
+    for (uint32_t j = 0; j < count; ++j) {
+        poolBuffer.occupied[j] = true;
+    }
+
+    mPool.push_back(std::move(poolBuffer));
+    return Allocation{newBuffer, 0};
+}
+
+void CounterSampleBufferAllocator::Deallocate(const Allocation& allocation, uint32_t count) {
+    std::lock_guard<std::mutex> lock(mMutex);
+
+    for (auto it = mPool.begin(); it != mPool.end(); ++it) {
+        if (it->buffer == allocation.buffer) {
+            for (uint32_t i = 0; i < count; ++i) {
+                it->occupied[allocation.baseIndex + i] = false;
+            }
+
+            // If the buffer is completely unoccupied, release it.
+            bool anyOccupied = false;
+            for (bool b : it->occupied) {
+                if (b) {
+                    anyOccupied = true;
+                    break;
+                }
+            }
+            if (!anyOccupied) {
+                [it->buffer release];
+                mPool.erase(it);
+            }
+            return;
+        }
+    }
+}
+
 // static
 ResultOrError<Ref<QuerySet>> QuerySet::Create(Device* device,
                                               const QuerySetDescriptor* descriptor) {
@@ -104,12 +203,9 @@ MaybeError QuerySet::Initialize() {
             break;
         }
         case wgpu::QueryType::Timestamp: {
-            NSRef<NSString> label = MakeDebugName(
-                GetDevice(), "Dawn_QuerySet_TimestampCounterSampleBuffer", GetLabel());
-            DAWN_TRY_ASSIGN(
-                mCounterSampleBuffer,
-                CreateCounterSampleBuffer(device, label.Get(), MTLCommonCounterSetTimestamp,
-                                          GetQueryCount()));
+            DAWN_TRY_ASSIGN(mCounterSampleBufferAllocation,
+                            device->GetCounterSampleBufferAllocator()->Allocate(
+                                static_cast<uint32_t>(GetQueryCount())));
         } break;
         default:
             DAWN_UNREACHABLE();
@@ -124,7 +220,11 @@ id<MTLBuffer> QuerySet::GetVisibilityBuffer() const {
 }
 
 id<MTLCounterSampleBuffer> QuerySet::GetCounterSampleBuffer() const {
-    return mCounterSampleBuffer;
+    return mCounterSampleBufferAllocation.buffer;
+}
+
+uint32_t QuerySet::GetQueryBufferBaseIndex() const {
+    return mCounterSampleBufferAllocation.baseIndex;
 }
 
 QuerySet::~QuerySet() = default;
@@ -141,8 +241,13 @@ void QuerySet::DestroyImpl(DestroyReason reason) {
 
     mVisibilityBuffer = nullptr;
 
-    [mCounterSampleBuffer release];
-    mCounterSampleBuffer = nullptr;
+    if (mCounterSampleBufferAllocation.buffer != nil) {
+        Device* device = ToBackend(GetDevice());
+        device->GetCounterSampleBufferAllocator()->Deallocate(
+            mCounterSampleBufferAllocation, static_cast<uint32_t>(GetQueryCount()));
+        mCounterSampleBufferAllocation.buffer = nil;
+        mCounterSampleBufferAllocation.baseIndex = 0;
+    }
 }
 
 }  // namespace dawn::native::metal
