@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63ad3000_5d62dca0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3460112
+      },
+      "writtenOn": "2026-07-21T19:02:51Z",
+      "side": 1,
+      "message": "This is a heavily AI-assisted change that I attempted while triaging CTS failures. I reviewed and iterated on it, but this is unfamiliar area for me, so warrants some extra review. If this seems like too risky a change I\u0027m also happy to abandon and just leave the bug for future investigation by someone who knows this area more.",
+      "revId": "f78a0ce8f55bc6820ca2e63bc32ae7d4952f5c69",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
