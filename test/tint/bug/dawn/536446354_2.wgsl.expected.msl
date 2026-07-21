@@ -1,0 +1,48 @@
+#include <metal_stdlib>
+using namespace metal;
+
+template<typename T, size_t N>
+struct tint_array {
+  const constant T& operator[](size_t i) const constant { return elements[i]; }
+  device T& operator[](size_t i) device { return elements[i]; }
+  const device T& operator[](size_t i) const device { return elements[i]; }
+  thread T& operator[](size_t i) thread { return elements[i]; }
+  const thread T& operator[](size_t i) const thread { return elements[i]; }
+  threadgroup T& operator[](size_t i) threadgroup { return elements[i]; }
+  const threadgroup T& operator[](size_t i) const threadgroup { return elements[i]; }
+  T elements[N];
+};
+
+struct S {
+  /* 0x0000 */ float x;
+  /* 0x0004 */ float y;
+  /* 0x0008 */ tint_array<int8_t, 16376> tint_pad;
+};
+
+struct tint_module_vars_struct {
+  threadgroup float* a;
+  threadgroup S* b;
+  threadgroup float* c;
+  const device S* t;
+};
+
+struct tint_symbol_3 {
+  float tint_symbol;
+  S tint_symbol_1;
+  float tint_symbol_2;
+};
+
+void main_inner(uint tint_local_index, tint_module_vars_struct tint_module_vars) {
+  if ((tint_local_index < 1u)) {
+    (*tint_module_vars.a) = 0.0f;
+    (*tint_module_vars.b) = S{};
+    (*tint_module_vars.c) = 0.0f;
+  }
+  (threadgroup_barrier(mem_flags::mem_threadgroup));
+}
+
+[[max_total_threads_per_threadgroup(1)]]
+kernel void v(uint tint_local_index [[thread_index_in_threadgroup]], threadgroup tint_symbol_3* v_1 [[threadgroup(0)]], const device S* t [[buffer(0)]]) {
+  tint_module_vars_struct const tint_module_vars = tint_module_vars_struct{.a=(&(*v_1).tint_symbol), .b=(&(*v_1).tint_symbol_1), .c=(&(*v_1).tint_symbol_2), .t=t};
+  (main_inner(tint_local_index, tint_module_vars));
+}

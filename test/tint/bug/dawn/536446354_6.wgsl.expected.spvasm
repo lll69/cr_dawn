@@ -1,0 +1,67 @@
+; SPIR-V
+; Version: 1.3
+; Generator: Google Tint Compiler; 1
+; Bound: 38
+; Schema: 0
+               OpCapability Shader
+               OpMemoryModel Logical GLSL450
+               OpEntryPoint GLCompute %main "main" %main_local_invocation_index_Input
+               OpExecutionMode %main LocalSize 1 1 1
+               OpName %a "a"
+               OpMemberName %S 0 "x"
+               OpMemberName %S 1 "y"
+               OpName %S "S"
+               OpName %b "b"
+               OpName %c "c"
+               OpName %main_local_invocation_index_Input "main_local_invocation_index_Input"
+               OpName %main_inner "main_inner"
+               OpName %tint_local_index "tint_local_index"
+               OpName %main "main"
+               OpDecorate %main_local_invocation_index_Input BuiltIn LocalInvocationIndex
+      %float = OpTypeFloat 32
+%_ptr_Workgroup_float = OpTypePointer Workgroup %float
+          %a = OpVariable %_ptr_Workgroup_float Workgroup
+          %S = OpTypeStruct %float %float
+%_ptr_Workgroup_S = OpTypePointer Workgroup %S
+          %b = OpVariable %_ptr_Workgroup_S Workgroup
+          %c = OpVariable %_ptr_Workgroup_float Workgroup
+       %uint = OpTypeInt 32 0
+%_ptr_Input_uint = OpTypePointer Input %uint
+%main_local_invocation_index_Input = OpVariable %_ptr_Input_uint Input
+       %void = OpTypeVoid
+         %14 = OpTypeFunction %void %uint
+     %uint_1 = OpConstant %uint 1
+       %bool = OpTypeBool
+     %uint_2 = OpConstant %uint 2
+   %uint_264 = OpConstant %uint 264
+     %uint_0 = OpConstant %uint 0
+    %float_0 = OpConstant %float 0
+         %32 = OpConstantNull %S
+         %34 = OpTypeFunction %void
+ %main_inner = OpFunction %void None %14
+%tint_local_index = OpFunctionParameter %uint
+         %15 = OpLabel
+         %16 = OpULessThan %bool %tint_local_index %uint_1
+               OpSelectionMerge %19 None
+               OpBranchConditional %16 %20 %19
+         %20 = OpLabel
+               OpStore %a %float_0 None
+               OpStore %b %32 None
+               OpStore %c %float_0 None
+               OpBranch %19
+         %19 = OpLabel
+               OpControlBarrier %uint_2 %uint_2 %uint_264
+         %24 = OpLoad %float %a None
+         %25 = OpAccessChain %_ptr_Workgroup_float %b %uint_0
+         %27 = OpLoad %float %25 None
+         %28 = OpFAdd %float %24 %27
+         %29 = OpLoad %float %c None
+         %30 = OpFAdd %float %28 %29
+               OpReturn
+               OpFunctionEnd
+       %main = OpFunction %void None %34
+         %35 = OpLabel
+         %36 = OpLoad %uint %main_local_invocation_index_Input None
+         %37 = OpFunctionCall %void %main_inner %36
+               OpReturn
+               OpFunctionEnd
