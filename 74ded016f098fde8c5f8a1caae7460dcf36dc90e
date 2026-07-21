@@ -34,6 +34,24 @@
       "parentUuid": "f17a016a_593b69de",
       "revId": "74ded016f098fde8c5f8a1caae7460dcf36dc90e",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20e6b943_7811828a",
+        "filename": "src/utils/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1004091
+      },
+      "writtenOn": "2026-07-21T14:12:34Z",
+      "side": 1,
+      "message": "\u003e ICECC can send a Clang toolchain archive, including `warning_suppression_mappings.txt`, to remote nodes.\n\nIn short, ICECC works by sending a Clang toolchain archive to remote nodes. However, the remote nodes cannot find warning_suppression_mappings.txt because it\u0027s referenced by a relative path. I reported the issue to ICECC, but it hasn\u0027t been resolved yet.",
+      "parentUuid": "4f2cfd67_1d10ae7c",
+      "revId": "74ded016f098fde8c5f8a1caae7460dcf36dc90e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
