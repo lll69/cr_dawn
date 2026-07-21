@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73754900_e5166ccd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2026-07-21T14:50:33Z",
+      "side": 1,
+      "message": "```suggestion\n[wgsl] Disallow arrays in immediate variables\n```",
+      "revId": "b390d1192ebbcbf665fc260416a67b20260b767e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
