@@ -66,9 +66,11 @@ Client::Client(CommandSerializer* serializer, MemoryTransferService* memoryTrans
 }
 
 Client::~Client() {
-    // Transition all event managers to ClientDropped state.
-    for (auto& [_, eventManager] : mEventManagers) {
-        eventManager->TransitionTo(EventManager::State::ClientDropped);
+    // Destroy all event managers.
+    for (auto object : mObjects[ObjectType::Instance].GetAllObjects()) {
+        if (object != nullptr) {
+            static_cast<Instance*>(object)->GetEventManager().Destroy();
+        }
     }
 
     UnregisterAllObjects();
@@ -85,8 +87,7 @@ void Client::UnregisterAllObjects() {
 }
 
 ReservedBuffer Client::ReserveBuffer(WGPUDevice device, const WGPUBufferDescriptor* descriptor) {
-    Ref<Buffer> buffer =
-        Make<Buffer>(FromAPI(device)->GetEventManagerHandle(), FromAPI(device), descriptor);
+    Ref<Buffer> buffer = Make<Buffer>(FromAPI(device)->GetInstance(), FromAPI(device), descriptor);
 
     ReservedBuffer result;
     result.handle = buffer->GetWireHandle(this);
@@ -123,27 +124,6 @@ ReservedInstance Client::ReserveInstance(const WGPUInstanceDescriptor* descripto
         return {nullptr, {0, 0}};
     }
 
-    // Check for future related features and limits that are relevant to the EventManager.
-    bool enabledTimedWaitAny = false;
-    size_t timedWaitAnyMaxCount = 0;
-    if (descriptor) {
-        auto instanceFeatures =
-            std::span(descriptor->requiredFeatures, descriptor->requiredFeatureCount);
-        enabledTimedWaitAny =
-            std::find(instanceFeatures.begin(), instanceFeatures.end(),
-                      WGPUInstanceFeatureName_TimedWaitAny) != instanceFeatures.end();
-        if (enabledTimedWaitAny) {
-            if (descriptor->requiredLimits) {
-                timedWaitAnyMaxCount = descriptor->requiredLimits->timedWaitAnyMaxCount;
-            }
-            timedWaitAnyMaxCount = std::max(timedWaitAnyMaxCount, kTimedWaitAnyMaxCountDefault);
-        }
-    }
-
-    // Reserve an EventManager for the given instance and make the association in the map.
-    mEventManagers.emplace(instance->GetWireHandle(this),
-                           std::make_unique<EventManager>(timedWaitAnyMaxCount));
-
     ReservedInstance result;
     result.handle = instance->GetWireHandle(this);
     result.instance = ReturnToAPI(std::move(instance));
@@ -166,19 +146,15 @@ void Client::ReclaimInstanceReservation(const ReservedInstance& reservation) {
     ReclaimReservation(FromAPI(reservation.instance));
 }
 
-EventManager& Client::GetEventManager(const ObjectHandle& instance) {
-    auto it = mEventManagers.find(instance);
-    DAWN_ASSERT(it != mEventManagers.end());
-    return *it->second;
-}
-
 void Client::Disconnect() {
     mDisconnected = true;
     mSerializer.SetCommandSerializerForDisconnect(NoopCommandSerializer::GetInstance());
 
-    // Transition all event managers to ClientDropped state.
-    for (auto& [_, eventManager] : mEventManagers) {
-        eventManager->TransitionTo(EventManager::State::ClientDropped);
+    // Destroy all event managers.
+    for (auto object : mObjects[ObjectType::Instance].GetAllObjects()) {
+        if (object != nullptr) {
+            static_cast<Instance*>(object)->GetEventManager().Destroy();
+        }
     }
 
     for (auto object : mObjects[ObjectType::Device].GetAllObjects()) {
