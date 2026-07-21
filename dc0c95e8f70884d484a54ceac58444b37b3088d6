@@ -16,6 +16,23 @@
       "message": "Not strictly needed, but we want to have features parity between CMake and GN when possible. Also we are moving towards to disabling as many features as possible in Mesa to reduce the depenedency hell on the bots.",
       "revId": "dc0c95e8f70884d484a54ceac58444b37b3088d6",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e402175a_7c9d1c00",
+        "filename": "third_party/meson/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2026-07-21T19:25:09Z",
+      "side": 1,
+      "message": "```suggestion\n        set(LLVM_CONFIG_PATH \"${DAWN_THIRD_PARTY_DIR}/llvm-dev/bin/llvm-config\")\n```",
+      "revId": "dc0c95e8f70884d484a54ceac58444b37b3088d6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
