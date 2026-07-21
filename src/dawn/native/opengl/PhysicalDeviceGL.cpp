@@ -255,6 +255,8 @@ void PhysicalDevice::InitializeSupportedFeaturesImpl() {
         EnableFeature(Feature::TextureCompressionETC2);
     }
 
+    EnableFeature(Feature::TextureCompressionUnaligned);
+
     if (mDisplay->egl->HasExt(EGLExt::DisplayTextureShareGroup)) {
         EnableFeature(dawn::native::Feature::ANGLETextureSharing);
     }
