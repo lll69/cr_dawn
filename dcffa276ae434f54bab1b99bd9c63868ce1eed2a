@@ -111,6 +111,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ac38c59_7a402baa",
+        "filename": "src/dawn/native/RenderPipeline.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 4906021
+      },
+      "writtenOn": "2026-07-21T19:09:50Z",
+      "side": 1,
+      "message": "as discussed in the meeting, added a new toggle \"AllowExperimentalSnorm10_10_10_2\" for this feature.",
+      "parentUuid": "f2cd86bc_a2e7ab83",
+      "range": {
+        "startLine": 120,
+        "startChar": 24,
+        "endLine": 120,
+        "endChar": 73
+      },
+      "revId": "dcffa276ae434f54bab1b99bd9c63868ce1eed2a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d42d55bb_bbcab7f2",
