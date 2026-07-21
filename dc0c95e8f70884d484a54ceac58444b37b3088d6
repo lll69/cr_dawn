@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1df4297a_5b5c4723",
+        "filename": "third_party/mesa/mesa_overrides_with_defaults.gni",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2026-07-21T19:20:17Z",
+      "side": 1,
+      "message": "Not strictly needed, but we want to have features parity between CMake and GN when possible. Also we are moving towards to disabling as many features as possible in Mesa to reduce the depenedency hell on the bots.",
+      "revId": "dc0c95e8f70884d484a54ceac58444b37b3088d6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
