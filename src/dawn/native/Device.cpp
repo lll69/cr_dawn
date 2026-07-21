@@ -43,6 +43,7 @@
 #include "dawn/native/ValidationUtils_autogen.h"
 #include "dawn/platform/DawnPlatform.h"
 #include "partition_alloc/pointers/raw_ptr.h"
+#include "src/dawn/common/GPUInfo.h"
 #include "src/dawn/common/Ref.h"
 #include "src/dawn/common/Sha3.h"
 #include "src/dawn/common/StringViewUtils.h"
@@ -443,6 +444,15 @@ MaybeError DeviceBase::Initialize(const UnpackedPtr<DeviceDescriptor>& descripto
 
         DAWN_TRY_ASSIGN(mInternalPipelineStore->placeholderFragmentShader,
                         CreateShaderModule(&shaderDesc, /* internalExtensions */ {}));
+    }
+
+    if (gpu_info::IsTileBasedRenderer(GetPhysicalDevice()->GetVendorId(),
+                                      GetPhysicalDevice()->GetDeviceId())) {
+        mDefaultLoadOpIfUndefined = wgpu::LoadOp::Clear;
+        mDefaultStoreOpIfUndefined = wgpu::StoreOp::Discard;
+    } else {
+        mDefaultLoadOpIfUndefined = wgpu::LoadOp::Load;
+        mDefaultStoreOpIfUndefined = wgpu::StoreOp::Store;
     }
 
     if (HasFeature(Feature::ImplicitDeviceSynchronization)) {
@@ -2578,6 +2588,28 @@ bool DeviceBase::NeedsStaticSamplerForExternalTexture() const {
 
 bool DeviceBase::NeedsIndirectGPUValidation() const {
     return true;
+}
+
+wgpu::LoadOp DeviceBase::ActualLoadOpIfUndefined(wgpu::TextureUsage usage,
+                                                 wgpu::LoadOp loadOp) const {
+    if (DAWN_LIKELY(loadOp != wgpu::LoadOp::Undefined)) {
+        return loadOp;
+    }
+    if (usage & wgpu::TextureUsage::TransientAttachment) {
+        return wgpu::LoadOp::Clear;
+    }
+    return mDefaultLoadOpIfUndefined;
+}
+
+wgpu::StoreOp DeviceBase::ActualStoreOpIfUndefined(wgpu::TextureUsage usage,
+                                                   wgpu::StoreOp storeOp) const {
+    if (DAWN_LIKELY(storeOp != wgpu::StoreOp::Undefined)) {
+        return storeOp;
+    }
+    if (usage & wgpu::TextureUsage::TransientAttachment) {
+        return wgpu::StoreOp::Discard;
+    }
+    return mDefaultStoreOpIfUndefined;
 }
 
 uint64_t DeviceBase::GetBufferCopyOffsetAlignmentForDepthStencil() const {

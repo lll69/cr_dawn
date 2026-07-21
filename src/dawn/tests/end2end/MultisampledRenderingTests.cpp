@@ -1772,6 +1772,10 @@ class DawnLoadResolveTextureTest : public MultisampledRenderingTest {
 
         // Skip all tests if the DawnLoadResolveTexture feature is not supported.
         DAWN_TEST_UNSUPPORTED_IF(!SupportsFeatures({wgpu::FeatureName::DawnLoadResolveTexture}));
+
+        if (SupportsFeatures({wgpu::FeatureName::DawnAllowUndefinedLoadStoreOp})) {
+            mMsaaDontCareStoreOp = wgpu::StoreOp::Undefined;
+        }
     }
 
     std::vector<wgpu::FeatureName> GetRequiredFeatures() override {
@@ -1782,6 +1786,9 @@ class DawnLoadResolveTextureTest : public MultisampledRenderingTest {
         if (SupportsFeatures({wgpu::FeatureName::DawnPartialLoadResolveTexture})) {
             requiredFeatures.push_back(wgpu::FeatureName::DawnPartialLoadResolveTexture);
         }
+        if (SupportsFeatures({wgpu::FeatureName::DawnAllowUndefinedLoadStoreOp})) {
+            requiredFeatures.push_back(wgpu::FeatureName::DawnAllowUndefinedLoadStoreOp);
+        }
         if (SupportsFeatures({wgpu::FeatureName::TransientAttachments})) {
             requiredFeatures.push_back(wgpu::FeatureName::TransientAttachments);
         }
@@ -1791,6 +1798,8 @@ class DawnLoadResolveTextureTest : public MultisampledRenderingTest {
     bool HasResolveMultipleAttachmentInSeparatePassesToggle() {
         return HasToggleEnabled("resolve_multiple_attachments_in_separate_passes");
     }
+
+    wgpu::StoreOp GetDontCareStoreOp() const { return mMsaaDontCareStoreOp; }
 
     void TestExpandAndResolveWithRect(const wgpu::RenderPassDescriptorResolveRect& rect,
                                       const std::vector<Point>& points) {
@@ -2031,6 +2040,9 @@ class DawnLoadResolveTextureTest : public MultisampledRenderingTest {
         // Test wgpu::LoadOp::Clear or wgpu::LoadOp::Load  with user draw.
         TestLoadOrClearThenPartialResolve(rect, points, loadOp, initialColor, userDrawColor);
     }
+
+  private:
+    wgpu::StoreOp mMsaaDontCareStoreOp = wgpu::StoreOp::Discard;
 };
 
 // Test rendering into a resolve texture then start another render pass with
@@ -2065,7 +2077,7 @@ TEST_P(DawnLoadResolveTextureTest, DrawThenLoad) {
             {multiSampledTextureView}, {singleSampledTextureView}, wgpu::LoadOp::Clear,
             wgpu::LoadOp::Clear,
             /*testDepth=*/false);
-        renderPass.cColorAttachments[0].storeOp = wgpu::StoreOp::Discard;
+        renderPass.cColorAttachments[0].storeOp = GetDontCareStoreOp();
         EncodeRenderPassForTest(commandEncoder, renderPass, pipeline, kGreen);
     }
 
@@ -2075,7 +2087,7 @@ TEST_P(DawnLoadResolveTextureTest, DrawThenLoad) {
             {multiSampledTextureView}, {singleSampledTextureView},
             wgpu::LoadOp::ExpandResolveTexture, wgpu::LoadOp::Load,
             /*testDepth=*/false);
-        renderPass.cColorAttachments[0].storeOp = wgpu::StoreOp::Discard;
+        renderPass.cColorAttachments[0].storeOp = GetDontCareStoreOp();
         wgpu::RenderPassEncoder renderPassEncoder = commandEncoder.BeginRenderPass(&renderPass);
         renderPassEncoder.End();
     }
@@ -2116,7 +2128,7 @@ TEST_P(DawnLoadResolveTextureTest, DrawThenLoadNonZeroIndexedAttachment) {
             {nullptr, multiSampledTextureView}, {nullptr, singleSampledTextureView},
             wgpu::LoadOp::Clear, wgpu::LoadOp::Clear,
             /*testDepth=*/false);
-        renderPass.cColorAttachments[1].storeOp = wgpu::StoreOp::Discard;
+        renderPass.cColorAttachments[1].storeOp = GetDontCareStoreOp();
         EncodeRenderPassForTest(commandEncoder, renderPass, pipeline, kGreen);
     }
 
@@ -2126,7 +2138,7 @@ TEST_P(DawnLoadResolveTextureTest, DrawThenLoadNonZeroIndexedAttachment) {
             {nullptr, multiSampledTextureView}, {nullptr, singleSampledTextureView},
             wgpu::LoadOp::ExpandResolveTexture, wgpu::LoadOp::Load,
             /*testDepth=*/false);
-        renderPass.cColorAttachments[1].storeOp = wgpu::StoreOp::Discard;
+        renderPass.cColorAttachments[1].storeOp = GetDontCareStoreOp();
         wgpu::RenderPassEncoder renderPassEncoder = commandEncoder.BeginRenderPass(&renderPass);
         renderPassEncoder.End();
     }
@@ -2370,9 +2382,9 @@ TEST_P(DawnLoadResolveTextureTest, TwoOutputsDrawThenLoadColor0AndColor1) {
             wgpu::LoadOp::Clear,
             /*testDepth=*/false);
         renderPass.cColorAttachments[0].loadOp = wgpu::LoadOp::ExpandResolveTexture;
-        renderPass.cColorAttachments[0].storeOp = wgpu::StoreOp::Discard;
+        renderPass.cColorAttachments[0].storeOp = GetDontCareStoreOp();
         renderPass.cColorAttachments[1].loadOp = wgpu::LoadOp::ExpandResolveTexture;
-        renderPass.cColorAttachments[1].storeOp = wgpu::StoreOp::Discard;
+        renderPass.cColorAttachments[1].storeOp = GetDontCareStoreOp();
         wgpu::RenderPassEncoder renderPassEncoder = commandEncoder.BeginRenderPass(&renderPass);
         renderPassEncoder.End();
     }
@@ -2519,9 +2531,9 @@ TEST_P(DawnLoadResolveTextureTest, TwoOutputsDrawWithDepthTestColor0AndColor1) {
             wgpu::LoadOp::ExpandResolveTexture, wgpu::LoadOp::Clear,
             /*testDepth=*/true);
         renderPass.cColorAttachments[0].loadOp = wgpu::LoadOp::ExpandResolveTexture;
-        renderPass.cColorAttachments[0].storeOp = wgpu::StoreOp::Discard;
+        renderPass.cColorAttachments[0].storeOp = GetDontCareStoreOp();
         renderPass.cColorAttachments[1].loadOp = wgpu::LoadOp::ExpandResolveTexture;
-        renderPass.cColorAttachments[1].storeOp = wgpu::StoreOp::Discard;
+        renderPass.cColorAttachments[1].storeOp = GetDontCareStoreOp();
 
         std::array<float, 8> kUniformData = {
             static_cast<float>(kRed.r),   static_cast<float>(kRed.g),
@@ -2544,9 +2556,9 @@ TEST_P(DawnLoadResolveTextureTest, TwoOutputsDrawWithDepthTestColor0AndColor1) {
             wgpu::LoadOp::ExpandResolveTexture, wgpu::LoadOp::Load,
             /*testDepth=*/true);
         renderPass.cColorAttachments[0].loadOp = wgpu::LoadOp::ExpandResolveTexture;
-        renderPass.cColorAttachments[0].storeOp = wgpu::StoreOp::Discard;
+        renderPass.cColorAttachments[0].storeOp = GetDontCareStoreOp();
         renderPass.cColorAttachments[1].loadOp = wgpu::LoadOp::ExpandResolveTexture;
-        renderPass.cColorAttachments[1].storeOp = wgpu::StoreOp::Discard;
+        renderPass.cColorAttachments[1].storeOp = GetDontCareStoreOp();
 
         std::array<float, 8> kUniformData = {
             static_cast<float>(kGreen.r), static_cast<float>(kGreen.g),
@@ -2651,7 +2663,7 @@ TEST_P(DawnLoadResolveTextureTest, ClearThenLoadAndDrawWithRect) {
             {multiSampledTextureView}, {singleSampledTextureView}, wgpu::LoadOp::Clear,
             wgpu::LoadOp::Clear,
             /*hasDepthStencilAttachment=*/false);
-        renderPass.cColorAttachments[0].storeOp = wgpu::StoreOp::Discard;
+        renderPass.cColorAttachments[0].storeOp = GetDontCareStoreOp();
 
         wgpu::RenderPassEncoder renderPassEncoder = commandEncoder.BeginRenderPass(&renderPass);
         renderPassEncoder.End();
@@ -2665,7 +2677,7 @@ TEST_P(DawnLoadResolveTextureTest, ClearThenLoadAndDrawWithRect) {
             {multiSampledTextureView}, {singleSampledTextureView},
             wgpu::LoadOp::ExpandResolveTexture, wgpu::LoadOp::Clear,
             /*hasDepthStencilAttachment=*/false);
-        renderPass.cColorAttachments[0].storeOp = wgpu::StoreOp::Store;
+        renderPass.cColorAttachments[0].storeOp = GetDontCareStoreOp();
         wgpu::RenderPassDescriptorResolveRect rect{};
         rect.colorOffsetX = rect.colorOffsetY = 0;
         rect.resolveOffsetX = rect.resolveOffsetY = 0;
