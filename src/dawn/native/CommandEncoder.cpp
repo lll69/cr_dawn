@@ -28,6 +28,7 @@
 #include "src/dawn/native/CommandEncoder.h"
 
 #include <string_view>
+#include <type_traits>
 #include <utility>
 #include <vector>
 
@@ -631,6 +632,33 @@ MaybeError ValidateExpandResolveTextureLoadOp(const DeviceBase* device,
     return {};
 }
 
+// Validates that `op` is a legal enum value and, if it's Undefined, that Undefined is allowed
+// here; resolves Undefined to a concrete op so that callers never have to consider Undefined
+// again.
+template <typename T>
+ResultOrError<T> ValidateAndGetActualLoadOrStoreOp(const DeviceBase* device,
+                                                   wgpu::TextureUsage usage,
+                                                   T op,
+                                                   const char* name) {
+    if constexpr (std::is_same_v<T, wgpu::LoadOp>) {
+        DAWN_TRY(ValidateLoadOp(op));
+    } else {
+        DAWN_TRY(ValidateStoreOp(op));
+    }
+
+    if (op != T::Undefined) {
+        return op;
+    }
+    DAWN_INVALID_IF(!device->HasFeature(Feature::DawnAllowUndefinedLoadStoreOp),
+                    "%s must be set unless the %s feature is enabled.", name,
+                    ToAPI(Feature::DawnAllowUndefinedLoadStoreOp));
+    if constexpr (std::is_same_v<T, wgpu::LoadOp>) {
+        return device->ActualLoadOpIfUndefined(usage, op);
+    } else {
+        return device->ActualStoreOpIfUndefined(usage, op);
+    }
+}
+
 MaybeError ValidateRenderPassColorAttachment(DeviceBase* device,
                                              const RenderPassColorAttachment& colorAttachment,
                                              UsageValidationMode usageValidationMode,
@@ -655,10 +683,14 @@ MaybeError ValidateRenderPassColorAttachment(DeviceBase* device,
         "The color attachment %s format (%s) is not color renderable.", attachment,
         attachment->GetFormat().format);
 
-    DAWN_TRY(ValidateLoadOp(colorAttachment.loadOp));
-    DAWN_TRY(ValidateStoreOp(colorAttachment.storeOp));
-    DAWN_INVALID_IF(colorAttachment.loadOp == wgpu::LoadOp::Undefined, "loadOp must be set.");
-    DAWN_INVALID_IF(colorAttachment.storeOp == wgpu::StoreOp::Undefined, "storeOp must be set.");
+    wgpu::LoadOp actualLoadOp;
+    DAWN_TRY_ASSIGN(actualLoadOp,
+                    ValidateAndGetActualLoadOrStoreOp(device, attachment->GetInternalUsage(),
+                                                      colorAttachment.loadOp, "loadOp"));
+    wgpu::StoreOp actualStoreOp;
+    DAWN_TRY_ASSIGN(actualStoreOp,
+                    ValidateAndGetActualLoadOrStoreOp(device, attachment->GetInternalUsage(),
+                                                      colorAttachment.storeOp, "storeOp"));
 
     // TODO(450506641): Precompute allowed usages of texture views (including swizzle identity
     // check) instead of recomputing.
@@ -666,21 +698,21 @@ MaybeError ValidateRenderPassColorAttachment(DeviceBase* device,
                     "The color attachment swizzle must be identity.");
 
     if (attachment->GetUsage() & wgpu::TextureUsage::TransientAttachment) {
-        DAWN_INVALID_IF(colorAttachment.loadOp != wgpu::LoadOp::Clear &&
-                            colorAttachment.loadOp != wgpu::LoadOp::ExpandResolveTexture,
+        DAWN_INVALID_IF(actualLoadOp != wgpu::LoadOp::Clear &&
+                            actualLoadOp != wgpu::LoadOp::ExpandResolveTexture,
                         "The color attachment %s has the load op set to %s while its usage (%s) "
                         "has the transient attachment bit set.",
-                        attachment, colorAttachment.loadOp, attachment->GetUsage());
-        DAWN_INVALID_IF(colorAttachment.storeOp != wgpu::StoreOp::Discard,
+                        attachment, actualLoadOp, attachment->GetUsage());
+        DAWN_INVALID_IF(actualStoreOp != wgpu::StoreOp::Discard,
                         "The color attachment %s has the store op set to %s while its usage (%s) "
                         "has the transient attachment bit set.",
                         attachment, wgpu::StoreOp::Store, attachment->GetUsage());
     }
 
     const dawn::native::Color& clearValue = colorAttachment.clearValue;
-    if (colorAttachment.loadOp == wgpu::LoadOp::Clear) {
+    if (actualLoadOp == wgpu::LoadOp::Clear) {
         DAWN_TRY(ValidateColor("clearValue", clearValue));
-    } else if (colorAttachment.loadOp == wgpu::LoadOp::ExpandResolveTexture) {
+    } else if (actualLoadOp == wgpu::LoadOp::ExpandResolveTexture) {
         DAWN_INVALID_IF(colorAttachment.resolveTarget == nullptr,
                         "%s is used without resolve target.", wgpu::LoadOp::ExpandResolveTexture);
     }
@@ -693,7 +725,7 @@ MaybeError ValidateRenderPassColorAttachment(DeviceBase* device,
 
     DAWN_TRY(ValidateResolveTarget(device, colorAttachment, usageValidationMode));
 
-    if (colorAttachment.loadOp == wgpu::LoadOp::ExpandResolveTexture) {
+    if (actualLoadOp == wgpu::LoadOp::ExpandResolveTexture) {
         DAWN_TRY(ValidateExpandResolveTextureLoadOp(device, colorAttachment, validationState));
     }
     // Add resolve target after adding color attachment to make sure there is already a color
@@ -738,72 +770,71 @@ MaybeError ValidateRenderPassDepthStencilAttachment(
 
     // Read only, or depth doesn't exist.
     bool hasDepthAspect = IsSubset(Aspect::Depth, attachment->GetAspects());
+    wgpu::LoadOp actualDepthLoadOp = unpacked->depthLoadOp;
+    wgpu::StoreOp actualDepthStoreOp = unpacked->depthStoreOp;
     if (unpacked->depthReadOnly || !hasDepthAspect) {
-        DAWN_INVALID_IF(unpacked->depthLoadOp != wgpu::LoadOp::Undefined ||
-                            unpacked->depthStoreOp != wgpu::StoreOp::Undefined,
+        DAWN_INVALID_IF(actualDepthLoadOp != wgpu::LoadOp::Undefined ||
+                            actualDepthStoreOp != wgpu::StoreOp::Undefined,
                         "Both depthLoadOp (%s) and depthStoreOp (%s) must not be set if the "
                         "attachment (%s) has no depth aspect or depthReadOnly (%u) is true.",
-                        unpacked->depthLoadOp, unpacked->depthStoreOp, attachment,
-                        unpacked->depthReadOnly);
+                        actualDepthLoadOp, actualDepthStoreOp, attachment, unpacked->depthReadOnly);
     } else {
-        DAWN_TRY(ValidateLoadOp(unpacked->depthLoadOp));
-        DAWN_TRY(ValidateStoreOp(unpacked->depthStoreOp));
-        DAWN_INVALID_IF(unpacked->depthLoadOp == wgpu::LoadOp::Undefined ||
-                            unpacked->depthStoreOp == wgpu::StoreOp::Undefined,
-                        "Both depthLoadOp (%s) and depthStoreOp (%s) must be set if the attachment "
-                        "(%s) has a depth aspect or depthReadOnly (%u) is false.",
-                        unpacked->depthLoadOp, unpacked->depthStoreOp, attachment,
-                        unpacked->depthReadOnly);
+        DAWN_TRY_ASSIGN(actualDepthLoadOp,
+                        ValidateAndGetActualLoadOrStoreOp(device, attachment->GetInternalUsage(),
+                                                          actualDepthLoadOp, "depthLoadOp"));
+        DAWN_TRY_ASSIGN(actualDepthStoreOp,
+                        ValidateAndGetActualLoadOrStoreOp(device, attachment->GetInternalUsage(),
+                                                          actualDepthStoreOp, "depthStoreOp"));
     }
 
-    DAWN_INVALID_IF(unpacked->depthLoadOp == wgpu::LoadOp::ExpandResolveTexture ||
+    DAWN_INVALID_IF(actualDepthLoadOp == wgpu::LoadOp::ExpandResolveTexture ||
                         unpacked->stencilLoadOp == wgpu::LoadOp::ExpandResolveTexture,
                     "%s is not supported on depth/stencil attachment",
                     wgpu::LoadOp::ExpandResolveTexture);
 
     // Read only, or stencil doesn't exist.
     bool hasStencilAspect = IsSubset(Aspect::Stencil, attachment->GetAspects());
+    wgpu::LoadOp actualStencilLoadOp = unpacked->stencilLoadOp;
+    wgpu::StoreOp actualStencilStoreOp = unpacked->stencilStoreOp;
     if (unpacked->stencilReadOnly || !hasStencilAspect) {
-        DAWN_INVALID_IF(unpacked->stencilLoadOp != wgpu::LoadOp::Undefined ||
-                            unpacked->stencilStoreOp != wgpu::StoreOp::Undefined,
+        DAWN_INVALID_IF(actualStencilLoadOp != wgpu::LoadOp::Undefined ||
+                            actualStencilStoreOp != wgpu::StoreOp::Undefined,
                         "Both stencilLoadOp (%s) and stencilStoreOp (%s) must not be set if the "
                         "attachment (%s) has no stencil aspect or stencilReadOnly (%u) is true.",
-                        unpacked->stencilLoadOp, unpacked->stencilStoreOp, attachment,
+                        actualStencilLoadOp, actualStencilStoreOp, attachment,
                         unpacked->stencilReadOnly);
     } else {
-        DAWN_TRY(ValidateLoadOp(unpacked->stencilLoadOp));
-        DAWN_TRY(ValidateStoreOp(unpacked->stencilStoreOp));
-        DAWN_INVALID_IF(unpacked->stencilLoadOp == wgpu::LoadOp::Undefined ||
-                            unpacked->stencilStoreOp == wgpu::StoreOp::Undefined,
-                        "Both stencilLoadOp (%s) and stencilStoreOp (%s) must be set if the "
-                        "attachment (%s) has a stencil aspect or stencilReadOnly (%u) is false.",
-                        unpacked->stencilLoadOp, unpacked->stencilStoreOp, attachment,
-                        unpacked->stencilReadOnly);
+        DAWN_TRY_ASSIGN(actualStencilLoadOp,
+                        ValidateAndGetActualLoadOrStoreOp(device, attachment->GetInternalUsage(),
+                                                          actualStencilLoadOp, "stencilLoadOp"));
+        DAWN_TRY_ASSIGN(actualStencilStoreOp,
+                        ValidateAndGetActualLoadOrStoreOp(device, attachment->GetInternalUsage(),
+                                                          actualStencilStoreOp, "stencilStoreOp"));
     }
     if (attachment->GetUsage() & wgpu::TextureUsage::TransientAttachment) {
-        DAWN_INVALID_IF(hasDepthAspect && unpacked->depthLoadOp != wgpu::LoadOp::Clear,
+        DAWN_INVALID_IF(hasDepthAspect && actualDepthLoadOp != wgpu::LoadOp::Clear,
                         "depthLoadOp (%s) is not %s when the attachment (%s) has a depth aspect "
                         "and its usage (%s) contains %s.",
-                        unpacked->depthLoadOp, wgpu::LoadOp::Clear, attachment,
-                        attachment->GetUsage(), wgpu::TextureUsage::TransientAttachment);
-        DAWN_INVALID_IF(hasStencilAspect && unpacked->stencilLoadOp != wgpu::LoadOp::Clear,
+                        actualDepthLoadOp, wgpu::LoadOp::Clear, attachment, attachment->GetUsage(),
+                        wgpu::TextureUsage::TransientAttachment);
+        DAWN_INVALID_IF(hasStencilAspect && actualStencilLoadOp != wgpu::LoadOp::Clear,
                         "stencilLoadOp (%s) is not %s when the attachment (%s) has a stencil "
                         "aspect and its usage (%s) contains %s.",
-                        unpacked->stencilLoadOp, wgpu::LoadOp::Clear, attachment,
+                        actualStencilLoadOp, wgpu::LoadOp::Clear, attachment,
                         attachment->GetUsage(), wgpu::TextureUsage::TransientAttachment);
-        DAWN_INVALID_IF(hasDepthAspect && unpacked->depthStoreOp != wgpu::StoreOp::Discard,
+        DAWN_INVALID_IF(hasDepthAspect && actualDepthStoreOp != wgpu::StoreOp::Discard,
                         "depthStoreOp (%s) is not %s when the attachment (%s) has a depth aspect "
                         "and its usage (%s) contains %s.",
-                        unpacked->depthStoreOp, wgpu::StoreOp::Discard, attachment,
+                        actualDepthStoreOp, wgpu::StoreOp::Discard, attachment,
                         attachment->GetUsage(), wgpu::TextureUsage::TransientAttachment);
-        DAWN_INVALID_IF(hasStencilAspect && unpacked->stencilStoreOp != wgpu::StoreOp::Discard,
+        DAWN_INVALID_IF(hasStencilAspect && actualStencilStoreOp != wgpu::StoreOp::Discard,
                         "stencilStoreOp (%s) is not %s when the attachment (%s) has a stencil "
                         "aspect and its usage (%s) contains %s.",
-                        unpacked->stencilStoreOp, wgpu::StoreOp::Discard, attachment,
+                        actualStencilStoreOp, wgpu::StoreOp::Discard, attachment,
                         attachment->GetUsage(), wgpu::TextureUsage::TransientAttachment);
     }
 
-    if (unpacked->depthLoadOp == wgpu::LoadOp::Clear &&
+    if (actualDepthLoadOp == wgpu::LoadOp::Clear &&
         IsSubset(Aspect::Depth, attachment->GetAspects())) {
         DAWN_INVALID_IF(
             std::isnan(unpacked->depthClearValue),
@@ -1420,8 +1451,10 @@ Ref<RenderPassEncoder> CommandEncoder::BeginRenderPass(const RenderPassDescripto
                     descColorAttachment.depthSlice == wgpu::kDepthSliceUndefined
                         ? 0
                         : descColorAttachment.depthSlice;
-                cmdColorAttachment.loadOp = descColorAttachment.loadOp;
-                cmdColorAttachment.storeOp = descColorAttachment.storeOp;
+                cmdColorAttachment.loadOp = device->ActualLoadOpIfUndefined(
+                    colorTarget->GetInternalUsage(), descColorAttachment.loadOp);
+                cmdColorAttachment.storeOp = device->ActualStoreOpIfUndefined(
+                    colorTarget->GetInternalUsage(), descColorAttachment.storeOp);
 
                 cmdColorAttachment.resolveTarget = resolveTarget;
                 cmdColorAttachment.clearColor = ClampClearColorValueToLegalRange(
@@ -1483,10 +1516,12 @@ Ref<RenderPassEncoder> CommandEncoder::BeginRenderPass(const RenderPassDescripto
                 if (attachment->GetFormat().HasDepth()) {
                     cmd->depthStencilAttachment.depthReadOnly = depthReadOnly;
                     if (!depthReadOnly) {
-                        cmd->depthStencilAttachment.depthLoadOp =
-                            descriptor->depthStencilAttachment->depthLoadOp;
-                        cmd->depthStencilAttachment.depthStoreOp =
-                            descriptor->depthStencilAttachment->depthStoreOp;
+                        cmd->depthStencilAttachment.depthLoadOp = device->ActualLoadOpIfUndefined(
+                            attachment->GetInternalUsage(),
+                            descriptor->depthStencilAttachment->depthLoadOp);
+                        cmd->depthStencilAttachment.depthStoreOp = device->ActualStoreOpIfUndefined(
+                            attachment->GetInternalUsage(),
+                            descriptor->depthStencilAttachment->depthStoreOp);
                     }
 
                     usageRange.aspects = Aspect::Depth;
@@ -1510,10 +1545,13 @@ Ref<RenderPassEncoder> CommandEncoder::BeginRenderPass(const RenderPassDescripto
                 if (attachment->GetFormat().HasStencil()) {
                     cmd->depthStencilAttachment.stencilReadOnly = stencilReadOnly;
                     if (!stencilReadOnly) {
-                        cmd->depthStencilAttachment.stencilLoadOp =
-                            descriptor->depthStencilAttachment->stencilLoadOp;
+                        cmd->depthStencilAttachment.stencilLoadOp = device->ActualLoadOpIfUndefined(
+                            attachment->GetInternalUsage(),
+                            descriptor->depthStencilAttachment->stencilLoadOp);
                         cmd->depthStencilAttachment.stencilStoreOp =
-                            descriptor->depthStencilAttachment->stencilStoreOp;
+                            device->ActualStoreOpIfUndefined(
+                                attachment->GetInternalUsage(),
+                                descriptor->depthStencilAttachment->stencilStoreOp);
                     }
 
                     usageRange.aspects = Aspect::Stencil;
