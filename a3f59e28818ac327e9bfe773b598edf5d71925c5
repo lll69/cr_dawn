@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39ed6f78_820817f3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-21T12:16:02Z",
+      "side": 1,
+      "message": "Do you see performance wins from doing this? It\u0027s more complex so it needs to be worth it.",
+      "revId": "a3f59e28818ac327e9bfe773b598edf5d71925c5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
