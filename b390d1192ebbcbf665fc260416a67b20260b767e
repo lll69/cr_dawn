@@ -16,6 +16,24 @@
       "message": "```suggestion\n[wgsl] Disallow arrays in immediate variables\n```",
       "revId": "b390d1192ebbcbf665fc260416a67b20260b767e",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37414d08_2286eca1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002266
+      },
+      "writtenOn": "2026-07-21T14:57:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "73754900_e5166ccd",
+      "revId": "b390d1192ebbcbf665fc260416a67b20260b767e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
