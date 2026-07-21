@@ -67,6 +67,24 @@
       "message": "u-nit: maybe just store the status and compare to `Success` in the ternary operator?",
       "revId": "04537b0db1696bf8476ce80ab0d907db1137ef53",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c412be49_a640c952",
+        "filename": "src/dawn/tests/end2end/VideoViewsTests_mac.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2026-07-21T08:48:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a97c19e4_4660e8b2",
+      "revId": "04537b0db1696bf8476ce80ab0d907db1137ef53",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
