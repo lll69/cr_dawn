@@ -16,6 +16,24 @@
       "message": "Do you see performance wins from doing this? It\u0027s more complex so it needs to be worth it.",
       "revId": "a3f59e28818ac327e9bfe773b598edf5d71925c5",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf64522f_b1beb9c7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003501
+      },
+      "writtenOn": "2026-07-21T13:44:32Z",
+      "side": 1,
+      "message": "I think these are only 1-2 files\u0027 changes. I don\u0027t have perf numbers. Since the win might be subtle. With the separate deque list, the cache has to fetch 2 distint memory regions (deque and blocks). Whereas the linked list doesn\u0027t. And deque/vector tends to waste space allocating more memory than 1 single block. It might be more noticeable if we used BlockAllocator for small blocks.\n\nThe intrusive linked list is already used in the SlabAllocator, so I think we should make it consistent. Furthermore, if we want to use SlabAllocator on top of the BlockAllocator, we should avoid regressing it. Current SlabAllocator doesn\u0027t use a separate list to store the list of free slabs. It actively avoids indirect indexing to `vector`/`deque`.\n\nAnw, I have a question about custom allocators in general. Currently there is a push to use `HeapArray` for self containing heap ptr. How do we use `HeapArray` in cusom allocators in future like `SlabAllocator`? It only operates on raw ptr. HeapArray only supports one direction converting to raw ptr, but not the reverse direction. We might need a way to reconstruct `HeapArray` from ptr and count in future. Currently that ctor is private. Maybe we should selectively add certain classes (`SlabAllocator`) as HeapArray\u0027s friend? To prevent the abuses. And also avoid having to bookkeep the `HeapArray` in a separate list inside the allocator.",
+      "parentUuid": "39ed6f78_820817f3",
+      "revId": "a3f59e28818ac327e9bfe773b598edf5d71925c5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
