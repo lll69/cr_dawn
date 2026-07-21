@@ -16,6 +16,24 @@
       "message": "Haven\u0027t looked too in depth into the implementation details yet, but from what I can tell, maybe it would make sense to make `[Load|Store]Op::Undefined` equal `DontCare`?\n\nLooking both at `dawn.json` and the JS spec, most of the time, `[Load|Store]Op` either need to be explicitly defined, or, in cases where they are relevant, we don\u0027t really care what they are?\n\nNote this comment is mostly to understand the reasoning behind this change instead of using the toggle to override `Undefined` instead?",
       "revId": "e3604c9ca07929c3690585a23815288481167337",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cee7900d_82b4c764",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003501
+      },
+      "writtenOn": "2026-07-21T13:42:53Z",
+      "side": 1,
+      "message": "Revided this CL. Done changing to `[Load|Store]Op::Undefined` instead of adding `[Load|Store]Op::DontCare`.\n\nThe reason I avoided `Undefined` in the past was because it might have other purposes. i.e. depthReadOnly only accepts `Undefined` load/store.\n\nPTAL.",
+      "parentUuid": "c08727df_a19927fe",
+      "revId": "e3604c9ca07929c3690585a23815288481167337",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
