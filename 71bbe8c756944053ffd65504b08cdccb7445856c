@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b45918a0_a9a3da5e",
+        "filename": "src/utils/span.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1002831
+      },
+      "writtenOn": "2026-07-21T20:10:34Z",
+      "side": 0,
+      "message": "Was it intentional to remove this check? I\u0027m assuming it\u0027s not needed because this ctor is only allowed when `Index \u003d\u003d size_t`?\n\nThat said, though, why this restriction? (Same question below for the `initializer_list` version.)",
+      "range": {
+        "startLine": 149,
+        "startChar": 8,
+        "endLine": 151,
+        "endChar": 9
+      },
+      "revId": "71bbe8c756944053ffd65504b08cdccb7445856c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
