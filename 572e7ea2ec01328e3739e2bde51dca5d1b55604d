@@ -16,6 +16,24 @@
       "message": "The bug was approved for M144 LTS. PTAL.",
       "revId": "572e7ea2ec01328e3739e2bde51dca5d1b55604d",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5e47b42_03117267",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3711353
+      },
+      "writtenOn": "2026-07-21T02:36:47Z",
+      "side": 1,
+      "message": "Verified that the CL was built in M144. Please land it!",
+      "parentUuid": "9b4d0f35_abd7aa53",
+      "revId": "572e7ea2ec01328e3739e2bde51dca5d1b55604d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
