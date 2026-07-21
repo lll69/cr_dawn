@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be3325fb_dc07a9f5",
+        "filename": "src/dawn/native/CommandEncoder.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 643,
+      "author": {
+        "id": 1002831
+      },
+      "writtenOn": "2026-07-21T20:03:37Z",
+      "side": 1,
+      "message": "Thoughts on making this return a `ResultOrError\u003cT\u003e` such that we can use the return value for all further validations instead of needing to add explicit checks for `Undefined` again? i.e. if `DawnAllowUndefinedLoadStoreOp` is enabled, and the value is `Undefined`, we return the default op instead which is guaranteed to not be `Undefined` so that other validation can just check the other types.",
+      "range": {
+        "startLine": 634,
+        "startChar": 0,
+        "endLine": 643,
+        "endChar": 1
+      },
+      "revId": "9d86eeef89c1f773426e4037a1098a0a27927ad6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8e92607_694fe4cf",
+        "filename": "src/dawn/native/CommandEncoder.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 805,
+      "author": {
+        "id": 1002831
+      },
+      "writtenOn": "2026-07-21T20:03:37Z",
+      "side": 1,
+      "message": "Is this a new validation requirement that we are adding here, or was it already checked in some other way? Just making sure this isn\u0027t a breaking new validation.",
+      "range": {
+        "startLine": 793,
+        "startChar": 8,
+        "endLine": 805,
+        "endChar": 65
+      },
+      "revId": "9d86eeef89c1f773426e4037a1098a0a27927ad6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12628fca_61143e62",
+        "filename": "src/dawn/tests/end2end/ArchTierLimitsExhaustive.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 533,
+      "author": {
+        "id": 1002831
+      },
+      "writtenOn": "2026-07-21T20:03:37Z",
+      "side": 1,
+      "message": "nit. Would it make more sense to add `DawnAllowUndefinedLoadStoreOp` here instead since I am assuming the toggle is only meant to be used as a kill-switch in case we break something given it\u0027s already marked as Stable and enabled by default?",
+      "range": {
+        "startLine": 528,
+        "startChar": 4,
+        "endLine": 533,
+        "endChar": 6
+      },
+      "revId": "9d86eeef89c1f773426e4037a1098a0a27927ad6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4dd8e23b_917a663a",
+        "filename": "src/dawn/tests/end2end/MultisampledRenderingTests.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 1778,
+      "author": {
+        "id": 1002831
+      },
+      "writtenOn": "2026-07-21T20:03:37Z",
+      "side": 1,
+      "message": "nit. FWIW, this means we will no longer be testing with the explicitly set value anymore since the toggle seems to be enabled by default. Maybe that\u0027s fine, but it might be better to keep testing both routes since I suspect it will be common for people to have it already set at this point?",
+      "range": {
+        "startLine": 1776,
+        "startChar": 8,
+        "endLine": 1778,
+        "endChar": 9
+      },
+      "revId": "9d86eeef89c1f773426e4037a1098a0a27927ad6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4eed7e5a_5bdcfba6",
+        "filename": "src/dawn/tests/end2end/RenderPassTests.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 582,
+      "author": {
+        "id": 1002831
+      },
+      "writtenOn": "2026-07-21T20:03:37Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by ClangTidy: check: misc-override-with-different-visibility\n\nvisibility of function \u0027SetUp\u0027 i...\n\ncheck: misc-override-with-different-visibility\n\nvisibility of function \u0027SetUp\u0027 is changed from protected in class \u0027RenderPassTest\u0027 to private (https://clang.llvm.org/extra/clang-tidy/checks/misc/override-with-different-visibility.html)\n\n(Note: You can add `Skip-Clang-Tidy-Checks: misc-override-with-different-visibility` footer to the CL description to skip the check)\n\n(Lint observed on `android-clang-tidy-rel`, but not on `linux-clang-tidy-rel`)",
+      "range": {
+        "startLine": 581,
+        "startChar": 0,
+        "endLine": 582,
+        "endChar": 0
+      },
+      "revId": "9d86eeef89c1f773426e4037a1098a0a27927ad6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
