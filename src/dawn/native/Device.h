@@ -435,6 +435,12 @@ class DeviceBase : public ErrorSink,
     // Whether the backend needs to validate the indirect buffer on GPU.
     virtual bool NeedsIndirectGPUValidation() const;
 
+    // Resolve LoadOp::Undefined / StoreOp::Undefined to the real load/store op to use, taking
+    // the attachment's usage into account (e.g. transient attachments always prefer Clear /
+    // Discard regardless of the device's default).
+    wgpu::LoadOp ActualLoadOpIfUndefined(wgpu::TextureUsage usage, wgpu::LoadOp loadOp) const;
+    wgpu::StoreOp ActualStoreOpIfUndefined(wgpu::TextureUsage usage, wgpu::StoreOp storeOp) const;
+
     bool HasFeature(Feature feature) const;
 
     const CombinedLimits& GetLimits() const;
@@ -688,6 +694,11 @@ class DeviceBase : public ErrorSink,
     CacheKey mDeviceCacheKey;
     std::string mIsolatedEntryPointName;
     std::unique_ptr<BlobCache> mBlobCache;
+
+    // The default load/store op used when the attachment's actual op is Undefined (and the
+    // attachment isn't a transient attachment, which always prefers Clear/Discard).
+    wgpu::LoadOp mDefaultLoadOpIfUndefined = wgpu::LoadOp::Clear;
+    wgpu::StoreOp mDefaultStoreOpIfUndefined = wgpu::StoreOp::Discard;
 
     // We cache these toggles so that we can check them without locking the device.
     bool mIsImmediateErrorHandlingEnabled = false;
