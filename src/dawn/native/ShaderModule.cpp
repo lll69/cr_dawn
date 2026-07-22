@@ -1057,8 +1057,10 @@ ResultOrError<std::unique_ptr<EntryPointMetadata>> ReflectEntryPointUsingTint(
             EntryPointMetadata::FragmentRenderAttachmentInfo variable;
             DAWN_TRY_ASSIGN(variable.baseType,
                             TintComponentTypeToTextureComponentType(outputVar.component_type));
-            DAWN_TRY_ASSIGN(variable.componentCount, TintCompositionTypeToInterStageComponentCount(
-                                                         outputVar.composition_type));
+            uint32_t componentCount;
+            DAWN_TRY_ASSIGN(componentCount, TintCompositionTypeToInterStageComponentCount(
+                                                outputVar.composition_type));
+            variable.componentCount = dchecked_cast<uint8_t>(componentCount);
             DAWN_ASSERT(variable.componentCount <= 4);
 
             uint32_t unsanitizedAttachment = outputVar.attributes.location.value();
@@ -1075,7 +1077,7 @@ ResultOrError<std::unique_ptr<EntryPointMetadata>> ReflectEntryPointUsingTint(
             // `metadata->fragmentOutputVariables[0].blendSrc` is always 1.
             bool isBlendSrc0 = false;
             if (outputVar.attributes.blend_src.has_value()) {
-                variable.blendSrc = *outputVar.attributes.blend_src;
+                variable.blendSrc = static_cast<uint8_t>(*outputVar.attributes.blend_src);
                 isBlendSrc0 = variable.blendSrc == 0;
             } else {
                 variable.blendSrc = 0;
@@ -1101,8 +1103,10 @@ ResultOrError<std::unique_ptr<EntryPointMetadata>> ReflectEntryPointUsingTint(
             EntryPointMetadata::FragmentRenderAttachmentInfo variable;
             DAWN_TRY_ASSIGN(variable.baseType,
                             TintComponentTypeToTextureComponentType(inputVar.component_type));
-            DAWN_TRY_ASSIGN(variable.componentCount, TintCompositionTypeToInterStageComponentCount(
-                                                         inputVar.composition_type));
+            uint32_t componentCount;
+            DAWN_TRY_ASSIGN(componentCount, TintCompositionTypeToInterStageComponentCount(
+                                                inputVar.composition_type));
+            variable.componentCount = dchecked_cast<uint8_t>(componentCount);
             DAWN_ASSERT(variable.componentCount <= 4);
 
             uint32_t unsanitizedAttachment = inputVar.attributes.color.value();
