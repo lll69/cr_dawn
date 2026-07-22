@@ -54,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "94a56670_8b480e91",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2026-07-22T06:45:40Z",
+      "side": 1,
+      "message": "I\u0027ve verified this CL won\u0027t break well with Chromium or ANGLE.\n\nFor Skia we need https://skia-review.googlesource.com/c/skia/+/1299296.\n\nHow to verify g3?",
+      "parentUuid": "f0fd7ea3_28fd8f9e",
+      "revId": "04537b0db1696bf8476ce80ab0d907db1137ef53",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a97c19e4_4660e8b2",
         "filename": "src/dawn/tests/end2end/VideoViewsTests_mac.cpp",
         "patchSetId": 3
