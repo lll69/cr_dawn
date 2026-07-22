@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7aad31f_549c08ad",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-22T14:41:18Z",
+      "side": 1,
+      "message": "This part I wasn\u0027t sure about: it\u0027s a bit annoying that a limitation for JS gets put in reentrant uses of dawn::native (and was annoying to debug). Fixing it would require moving part of the validation for the alignment of `size` and `offset` to only happen for the API calls. WDYT?",
+      "revId": "4b58c35525cc901f44fc828b05b1b9232cd4407e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "65a6fd9b_75984b57",
