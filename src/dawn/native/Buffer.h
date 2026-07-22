@@ -52,7 +52,8 @@ class MemoryDump;
 
 ResultOrError<UnpackedPtr<BufferDescriptor>> ValidateBufferDescriptor(
     DeviceBase* device,
-    const BufferDescriptor* descriptor);
+    const BufferDescriptor* descriptor,
+    wgpu::BufferUsage sharedMemoryUsage = wgpu::BufferUsage::None);
 
 inline constexpr wgpu::BufferUsage kReadOnlyBufferUsages =
     wgpu::BufferUsage::MapRead | wgpu::BufferUsage::CopySrc | wgpu::BufferUsage::Index |

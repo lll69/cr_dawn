@@ -350,7 +350,8 @@ class BufferBase::MapAsyncEvent final : public EventManager::TrackedEvent {
 
 ResultOrError<UnpackedPtr<BufferDescriptor>> ValidateBufferDescriptor(
     DeviceBase* device,
-    const BufferDescriptor* descriptor) {
+    const BufferDescriptor* descriptor,
+    wgpu::BufferUsage sharedMemoryUsage) {
     UnpackedPtr<BufferDescriptor> unpacked;
     DAWN_TRY_ASSIGN(unpacked, ValidateAndUnpack(descriptor));
 
@@ -384,7 +385,11 @@ ResultOrError<UnpackedPtr<BufferDescriptor>> ValidateBufferDescriptor(
                         wgpu::WGSLLanguageFeatureName::TexelBuffers);
     }
 
-    if (!device->HasFeature(Feature::BufferMapExtendedUsages)) {
+    if (sharedMemoryUsage != wgpu::BufferUsage::None) {
+        DAWN_INVALID_IF(!IsSubset(usage, sharedMemoryUsage),
+                        "Buffer usages (%s) is not a subset of the SharedBufferMemory usages (%s).",
+                        usage, sharedMemoryUsage);
+    } else if (!device->HasFeature(Feature::BufferMapExtendedUsages)) {
         const wgpu::BufferUsage kMapWriteAllowedUsages =
             wgpu::BufferUsage::MapWrite | wgpu::BufferUsage::CopySrc;
         DAWN_INVALID_IF(

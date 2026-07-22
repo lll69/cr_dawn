@@ -449,8 +449,7 @@ class D3D12SharedMemoryFileHandleBackend : public SharedBufferMemoryTestBackend 
 
     std::vector<wgpu::FeatureName> RequiredFeatures(const wgpu::Adapter& adapter) const override {
         return {wgpu::FeatureName::SharedBufferMemoryFromWindowsHandle,
-                wgpu::FeatureName::SharedFenceDXGISharedHandle,
-                wgpu::FeatureName::BufferMapExtendedUsages, wgpu::FeatureName::HostMappedPointer};
+                wgpu::FeatureName::SharedFenceDXGISharedHandle};
     }
 
     wgpu::SharedBufferMemory CreateSharedBufferMemory(const wgpu::Device& device,
@@ -540,6 +539,54 @@ TEST_P(SharedBufferMemoryD3D12SharedFileHandleTests, UniformUsageValidation) {
     bufferDesc.usage = properties.usage | wgpu::BufferUsage::Uniform;
 
     memory.CreateBuffer(&bufferDesc);
+}
+
+// Tests that creating buffers with Map + other combined usages succeeds when those usages are all
+// supported by the SharedBufferMemory, even without BufferMapExtendedUsages.
+TEST_P(SharedBufferMemoryD3D12SharedFileHandleTests, MapWithOtherUsagesValidation) {
+    constexpr wgpu::BufferUsage kMapWriteUsages =
+        wgpu::BufferUsage::MapWrite | wgpu::BufferUsage::CopySrc;
+    wgpu::SharedBufferMemory memory = GetParam().mBackend->CreateSharedBufferMemory(
+        device, kMapWriteUsages, kD3D12SharedBufferMemoryFileMappingHandleSizeAlignment);
+    wgpu::SharedBufferMemoryProperties properties;
+    memory.GetProperties(&properties);
+
+    wgpu::BufferDescriptor bufferDesc = {};
+    bufferDesc.size = properties.size;
+
+    // Test MapWrite combined with each other supported usage.
+    if (properties.usage & wgpu::BufferUsage::MapWrite) {
+        for (wgpu::BufferUsage usage :
+             {wgpu::BufferUsage::CopySrc, wgpu::BufferUsage::CopyDst, wgpu::BufferUsage::Index,
+              wgpu::BufferUsage::Vertex, wgpu::BufferUsage::Uniform, wgpu::BufferUsage::Storage,
+              wgpu::BufferUsage::Indirect, wgpu::BufferUsage::QueryResolve}) {
+            wgpu::BufferUsage combinedUsage = wgpu::BufferUsage::MapWrite | usage;
+            bufferDesc.usage = combinedUsage;
+            if ((combinedUsage & properties.usage) == combinedUsage) {
+                wgpu::Buffer b = memory.CreateBuffer(&bufferDesc);
+                EXPECT_EQ(b.GetUsage(), combinedUsage);
+            } else {
+                ASSERT_DEVICE_ERROR(memory.CreateBuffer(&bufferDesc));
+            }
+        }
+    }
+
+    // Test MapRead combined with each other supported usage.
+    if (properties.usage & wgpu::BufferUsage::MapRead) {
+        for (wgpu::BufferUsage usage :
+             {wgpu::BufferUsage::CopySrc, wgpu::BufferUsage::CopyDst, wgpu::BufferUsage::Index,
+              wgpu::BufferUsage::Vertex, wgpu::BufferUsage::Uniform, wgpu::BufferUsage::Storage,
+              wgpu::BufferUsage::Indirect, wgpu::BufferUsage::QueryResolve}) {
+            wgpu::BufferUsage combinedUsage = wgpu::BufferUsage::MapRead | usage;
+            bufferDesc.usage = combinedUsage;
+            if ((combinedUsage & properties.usage) == combinedUsage) {
+                wgpu::Buffer b = memory.CreateBuffer(&bufferDesc);
+                EXPECT_EQ(b.GetUsage(), combinedUsage);
+            } else {
+                ASSERT_DEVICE_ERROR(memory.CreateBuffer(&bufferDesc));
+            }
+        }
+    }
 }
 
 DAWN_INSTANTIATE_PREFIXED_TEST_P(D3D12,

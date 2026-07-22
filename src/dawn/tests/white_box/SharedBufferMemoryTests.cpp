@@ -236,6 +236,42 @@ TEST_P(SharedBufferMemoryTests, UsageValidation) {
             ASSERT_DEVICE_ERROR(memory.CreateBuffer(&bufferDesc));
         }
     }
+
+    // Test that combined usages that are subsets of SharedBufferMemory's properties succeed,
+    // even when they include Map + other usages (which would normally require
+    // BufferMapExtendedUsages for regular buffer creation).
+    if (properties.usage & wgpu::BufferUsage::MapWrite) {
+        // Test MapWrite combined with each other supported usage.
+        for (wgpu::BufferUsage usage :
+             {wgpu::BufferUsage::CopySrc, wgpu::BufferUsage::CopyDst, wgpu::BufferUsage::Index,
+              wgpu::BufferUsage::Vertex, wgpu::BufferUsage::Uniform, wgpu::BufferUsage::Storage,
+              wgpu::BufferUsage::Indirect, wgpu::BufferUsage::QueryResolve}) {
+            wgpu::BufferUsage combinedUsage = wgpu::BufferUsage::MapWrite | usage;
+            bufferDesc.usage = combinedUsage;
+            if ((combinedUsage & properties.usage) == combinedUsage) {
+                wgpu::Buffer b = memory.CreateBuffer(&bufferDesc);
+                EXPECT_EQ(b.GetUsage(), combinedUsage);
+            } else {
+                ASSERT_DEVICE_ERROR(memory.CreateBuffer(&bufferDesc));
+            }
+        }
+    }
+    if (properties.usage & wgpu::BufferUsage::MapRead) {
+        // Test MapRead combined with each other supported usage.
+        for (wgpu::BufferUsage usage :
+             {wgpu::BufferUsage::CopySrc, wgpu::BufferUsage::CopyDst, wgpu::BufferUsage::Index,
+              wgpu::BufferUsage::Vertex, wgpu::BufferUsage::Uniform, wgpu::BufferUsage::Storage,
+              wgpu::BufferUsage::Indirect, wgpu::BufferUsage::QueryResolve}) {
+            wgpu::BufferUsage combinedUsage = wgpu::BufferUsage::MapRead | usage;
+            bufferDesc.usage = combinedUsage;
+            if ((combinedUsage & properties.usage) == combinedUsage) {
+                wgpu::Buffer b = memory.CreateBuffer(&bufferDesc);
+                EXPECT_EQ(b.GetUsage(), combinedUsage);
+            } else {
+                ASSERT_DEVICE_ERROR(memory.CreateBuffer(&bufferDesc));
+            }
+        }
+    }
 }
 
 // Test that it is an error to call BeginAccess with fenceCount != signaledValueCount
@@ -924,6 +960,12 @@ TEST_P(SharedBufferMemoryTests, CreateBufferMappedAtCreationOnSharedBufferMemory
         wgpu::SharedBufferMemoryProperties properties;
         memory.GetProperties(&properties);
         if (!(properties.usage & wgpu::BufferUsage::MapWrite)) {
+            // Verify that mappedAtCreation fails when SharedBufferMemory lacks MapWrite.
+            wgpu::BufferDescriptor bufferDesc = {};
+            bufferDesc.size = kTotalBufferSize;
+            bufferDesc.usage = kStorageUsages;
+            bufferDesc.mappedAtCreation = true;
+            ASSERT_DEVICE_ERROR(memory.CreateBuffer(&bufferDesc));
             return;
         }
 

@@ -132,7 +132,8 @@ ResultOrError<Ref<BufferBase>> SharedBufferMemoryBase::CreateBuffer(
     DAWN_TRY(GetDevice()->ValidateObject(this));
     // Validate the buffer descriptor.
     UnpackedPtr<BufferDescriptor> descriptor;
-    DAWN_TRY_ASSIGN(descriptor, ValidateBufferDescriptor(GetDevice(), rawDescriptor));
+    DAWN_TRY_ASSIGN(descriptor,
+                    ValidateBufferDescriptor(GetDevice(), rawDescriptor, mProperties.usage));
 
     // Ensure the buffer descriptor usage is a subset of the shared buffer memory's usage.
     DAWN_INVALID_IF(!IsSubset(descriptor->usage, mProperties.usage),
