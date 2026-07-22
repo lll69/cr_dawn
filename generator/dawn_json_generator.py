@@ -2014,14 +2014,17 @@ class MultiGeneratorFromDawnJSON(Generator):
                     wire_params))
             renders.append(
                 FileRender(
-                    'dawn/wire/client/api_structs.h',
-                    'src/dawn/wire/client/' + metadata.namespace + '_structs_autogen.h',
-                    wire_params))
+                    'dawn/wire/client/api_structs.h', 'src/dawn/wire/client/' +
+                    metadata.namespace + '_structs_autogen.h', wire_params))
             renders.append(
                 FileRender(
                     'dawn/wire/client/api_structs.cpp',
-                    'src/dawn/wire/client/' + metadata.namespace + '_structs_autogen.cpp',
-                    wire_params))
+                    'src/dawn/wire/client/' + metadata.namespace +
+                    '_structs_autogen.cpp', wire_params))
+            renders.append(
+                FileRender('dawn/wire/client/dawn_platform.h',
+                           'src/dawn/wire/client/' + prefix + '_platform.h',
+                           wire_params))
             renders.append(
                 FileRender('dawn/wire/server/ServerBase.h',
                            'src/dawn/wire/server/ServerBase_autogen.h',
