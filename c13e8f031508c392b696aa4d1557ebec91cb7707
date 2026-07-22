@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "528d162f_79bab436",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3460112
+      },
+      "writtenOn": "2026-07-22T12:13:51Z",
+      "side": 1,
+      "message": "Trying some AI-assisted fixes while triaging expectations. Does this seem reasonable?",
+      "revId": "c13e8f031508c392b696aa4d1557ebec91cb7707",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
