@@ -102,6 +102,24 @@
       "message": "Let\u0027s skip this test? It\u0027s already covered by tests in `src/dawn/tests/end2end/ComputeDispatchTests.cpp`",
       "revId": "5588fb74730bddbbcc9595dc4c34a0c01c24c71a",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe732cdc_bf9d2ad5",
+        "filename": "src/dawn/tests/end2end/ImmediateDataTests.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 1054,
+      "author": {
+        "id": 3758334
+      },
+      "writtenOn": "2026-07-22T02:58:10Z",
+      "side": 1,
+      "message": "Ok. Adding this to prevent some combination works but standalone not works(lucky padding makes error -\u003e correct) cases but seems not that possible",
+      "parentUuid": "04990551_8c9df296",
+      "revId": "5588fb74730bddbbcc9595dc4c34a0c01c24c71a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
