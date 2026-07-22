@@ -731,7 +731,7 @@ MaybeError CommandBuffer::ExecuteRenderPass(
 
         d3d11DeviceContext->ClearDepthStencilView(d3d11DepthStencilView, clearFlags,
                                                   attachmentInfo->clearDepth,
-                                                  attachmentInfo->clearStencil);
+                                                  static_cast<UINT8>(attachmentInfo->clearStencil));
     }
 
     d3d11DeviceContext->OMSetRenderTargets(static_cast<uint8_t>(attachmentCount),
