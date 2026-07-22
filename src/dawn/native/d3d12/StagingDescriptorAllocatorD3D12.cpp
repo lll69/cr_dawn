@@ -144,7 +144,7 @@ uint32_t StagingDescriptorAllocator::GetSizeIncrement() const {
 }
 
 StagingDescriptorAllocator::Index StagingDescriptorAllocator::GetFreeBlockIndicesSize() const {
-    return ((mHeapSize * mSizeIncrement) / mBlockSize);
+    return static_cast<Index>((mHeapSize * mSizeIncrement) / mBlockSize);
 }
 
 ResultOrError<CPUDescriptorHeapAllocation>

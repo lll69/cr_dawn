@@ -195,7 +195,7 @@ class SlabAllocator : public SlabAllocatorImpl {
     explicit SlabAllocator(size_t totalObjectBytes,
                            uint32_t objectSize = u32_sizeof<T>,
                            uint32_t objectAlignment = u32_alignof<T>)
-        : SlabAllocatorImpl(std::max(totalObjectBytes / objectSize, size_t{1}),
+        : SlabAllocatorImpl(static_cast<Index>(std::max(totalObjectBytes / objectSize, size_t{1})),
                             objectSize,
                             objectAlignment) {}
 

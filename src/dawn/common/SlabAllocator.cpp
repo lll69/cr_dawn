@@ -231,7 +231,8 @@ void SlabAllocatorImpl::Deallocate(void* ptr) {
     IndexLinkNode* node = NodeFromObject(ptr);
 
     DAWN_ASSERT(node->index < mBlocksPerSlab);
-    void* firstAllocation = ObjectFromNode(OffsetFrom(node, -node->index));
+    void* firstAllocation =
+        ObjectFromNode(OffsetFrom(node, static_cast<std::make_signed_t<Index>>(-node->index)));
     Slab* slab = reinterpret_cast<Slab*>(
         DAWN_UNSAFE_TODO(static_cast<char*>(firstAllocation) - mSlabBlocksOffset));
     DAWN_ASSERT(slab != nullptr);
@@ -269,10 +270,12 @@ void SlabAllocatorImpl::GetNewSlab() {
 
     IndexLinkNode* node = NodeFromObject(dataStart);
     for (uint32_t i = 0; i < mBlocksPerSlab; ++i) {
-        new (OffsetFrom(node, i)) IndexLinkNode(i, i + 1);
+        new (OffsetFrom(node, static_cast<std::make_signed_t<Index>>(i)))
+            IndexLinkNode(static_cast<Index>(i), static_cast<Index>(i + 1));
     }
 
-    IndexLinkNode* lastNode = OffsetFrom(node, mBlocksPerSlab - 1);
+    IndexLinkNode* lastNode =
+        OffsetFrom(node, static_cast<std::make_signed_t<Index>>(mBlocksPerSlab - 1));
     lastNode->nextIndex = kInvalidIndex;
 
     mAvailableSlabs.Prepend(new (alignedPtr) Slab(alignedPtr, node));
