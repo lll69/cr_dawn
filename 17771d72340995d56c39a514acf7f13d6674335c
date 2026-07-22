@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7755ed11_b5d92619",
+        "filename": "src/dawn/native/Buffer.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1002831
+      },
+      "writtenOn": "2026-07-22T21:46:26Z",
+      "side": 0,
+      "message": "Hmm, FWIW, your new implementation is what I imagined when I reviewed Kai\u0027s last change that added this. After talking with him last time, the motivation behind his original change was to limit the \"actually mapped\" region, i.e. the region that we successfully mapped, versus just having a span of the whole \u0027mMappedPointer\u0027 region in case the backend implementations could change the actually \u0027mMappedPointer\u0027 region or if reading areas that are not actually mapped could cause issues, and the `Span` of the whole region would hide that fact.\n\nI don\u0027t want to block landing this too long, but given that Kai\u0027s change also only recently landed, I think it would be best to wait for him to come back and review this change also.",
+      "range": {
+        "startLine": 166,
+        "startChar": 4,
+        "endLine": 174,
+        "endChar": 6
+      },
+      "revId": "17771d72340995d56c39a514acf7f13d6674335c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}

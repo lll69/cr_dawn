@@ -33,6 +33,121 @@
       "message": "PTAL!",
       "revId": "4b58c35525cc901f44fc828b05b1b9232cd4407e",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "575545b3_3eac7b62",
+        "filename": "src/dawn/native/BlitBufferToDepthStencil.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1002831
+      },
+      "writtenOn": "2026-07-22T21:46:26Z",
+      "side": 1,
+      "message": "Oh! I didn\u0027t realize we added this. Independent of this CL, do you think it would make sense to evnetually move this into utils instead?",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 36
+      },
+      "revId": "4b58c35525cc901f44fc828b05b1b9232cd4407e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70b6f122_698be9aa",
+        "filename": "src/dawn/native/BlitTextureToBuffer.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1002831
+      },
+      "writtenOn": "2026-07-22T21:46:26Z",
+      "side": 1,
+      "message": "nit. Does this work if we just do `@size(16) srcOrigin: vec3u`? Same below for `srcExtent`",
+      "range": {
+        "startLine": 218,
+        "startChar": 8,
+        "endLine": 219,
+        "endChar": 19
+      },
+      "revId": "4b58c35525cc901f44fc828b05b1b9232cd4407e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ecf5bef_13827d07",
+        "filename": "src/dawn/native/Buffer.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 811,
+      "author": {
+        "id": 1002831
+      },
+      "writtenOn": "2026-07-22T21:46:26Z",
+      "side": 1,
+      "message": "nit. As per a lot of other changes, maybe it would make sense to do `std::optional\u003cSpan\u003cstd::byte\u003e\u003e` instead of using `data() \u003d\u003d nullptr`?",
+      "range": {
+        "startLine": 811,
+        "startChar": 0,
+        "endLine": 811,
+        "endChar": 15
+      },
+      "revId": "4b58c35525cc901f44fc828b05b1b9232cd4407e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7a9e916_af84c800",
+        "filename": "src/dawn/native/Buffer.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1002831
+      },
+      "writtenOn": "2026-07-22T21:46:26Z",
+      "side": 1,
+      "message": "Could this be `ReinterpretSpan\u003cT\u003e(...).data()`? Or alternatively `GetMappedRangeSpan\u003cT\u003e().data()`?",
+      "range": {
+        "startLine": 178,
+        "startChar": 15,
+        "endLine": 178,
+        "endChar": 72
+      },
+      "revId": "4b58c35525cc901f44fc828b05b1b9232cd4407e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90715d94_4ec81400",
+        "filename": "src/dawn/native/null/DeviceNull.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1002831
+      },
+      "writtenOn": "2026-07-22T21:46:26Z",
+      "side": 1,
+      "message": "nit. Can probably use `CopyFrom` here and remove the TODO?",
+      "range": {
+        "startLine": 393,
+        "startChar": 4,
+        "endLine": 394,
+        "endChar": 75
+      },
+      "revId": "4b58c35525cc901f44fc828b05b1b9232cd4407e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
