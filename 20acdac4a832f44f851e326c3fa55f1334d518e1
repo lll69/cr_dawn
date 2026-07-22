@@ -52,6 +52,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ca6358c_d9295289",
+        "filename": "src/dawn/native/vulkan/BufferVk.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 4981413
+      },
+      "writtenOn": "2026-07-22T19:00:45Z",
+      "side": 1,
+      "message": "I took the liberty to write `DAWN_INTERNAL_ERROR_IF`",
+      "parentUuid": "b08d0f40_b9482d38",
+      "revId": "20acdac4a832f44f851e326c3fa55f1334d518e1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e0b39720_7efe06e9",
@@ -65,6 +83,24 @@
       "writtenOn": "2026-07-22T15:28:38Z",
       "side": 1,
       "message": "The ones for STM would stay as validation errors though.",
+      "revId": "20acdac4a832f44f851e326c3fa55f1334d518e1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3c20808_8449fdb4",
+        "filename": "src/dawn/native/vulkan/external_memory/MemoryServiceImplementationDmaBuf.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 4981413
+      },
+      "writtenOn": "2026-07-22T19:00:45Z",
+      "side": 1,
+      "message": "Done, kept `DAWN_INVALID_IF`:\n```\nsrc/dawn/native/vulkan/external_memory/MemoryServiceImplementationDmaBuf.cpp\nsrc/dawn/native/vulkan/SharedTextureMemoryVk.cpp\n```",
+      "parentUuid": "e0b39720_7efe06e9",
       "revId": "20acdac4a832f44f851e326c3fa55f1334d518e1",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
