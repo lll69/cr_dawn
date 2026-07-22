@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da35cf80_3f008edd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-22T08:20:14Z",
+      "side": 1,
+      "message": "LGTM! Nice cleanup!",
+      "revId": "0db1287b1343c8e6e3022d942fc03729e8132c86",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07792020_9b7d915b",
+        "filename": "src/dawn/wire/client/Adapter.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-22T08:20:14Z",
+      "side": 1,
+      "message": "```suggestion\n    // Unimplementable. Only available in dawn_native.\n```",
+      "revId": "0db1287b1343c8e6e3022d942fc03729e8132c86",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
