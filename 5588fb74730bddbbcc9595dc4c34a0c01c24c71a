@@ -72,6 +72,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "841bb004_f8bda61a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3758334
+      },
+      "writtenOn": "2026-07-22T06:46:08Z",
+      "side": 1,
+      "message": "Thanks Alan. I adopt struct of u32s for this CL.\n\n@Dan https://dawn-review.googlesource.com/c/dawn/+/325435 added validation in resolver level but doesn\u0027t touch PrepareImmediateData transform. All internal immediates are added through that transform.\n\nDo you think we could keep PrepareImmediateData current form which doesn\u0027t validate the array or we should update it to validate immediate type and add property for exception control?",
+      "parentUuid": "48d724ca_4781ecd6",
+      "revId": "5588fb74730bddbbcc9595dc4c34a0c01c24c71a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "77bfe788_ce101201",
         "filename": "src/dawn/tests/end2end/ImmediateDataTests.cpp",
         "patchSetId": 13
