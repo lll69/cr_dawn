@@ -35,6 +35,46 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "40dcba1d_4e87aec1",
+        "filename": "src/dawn/native/metal/CommandBufferMTL.mm",
+        "patchSetId": 4
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-22T16:44:09Z",
+      "side": 1,
+      "message": "nit: could we factor that call to `ToBackend` to make it only once?",
+      "range": {
+        "startLine": 156,
+        "startChar": 43,
+        "endLine": 156,
+        "endChar": 62
+      },
+      "revId": "f78a0ce8f55bc6820ca2e63bc32ae7d4952f5c69",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f88984e3_4a7698ca",
+        "filename": "src/dawn/native/metal/QuerySetMTL.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-22T16:44:09Z",
+      "side": 1,
+      "message": "IIRC the limit of `MTLCounterSampleBuffer` is per `MTLDevice`, per process. The `MTLDevice` is a per-process singleton (one per GPU on dual GPU systems), so ideally to fix this completely we should make multiple `wgpu::Device` collaborate on the suballocations (via a `static`, thread safe variable?). Let\u0027s not fix it now, but at least have a TODO to fix it later. There is a similar issue we\u0027ll need to tackle with the per-device/process limit of `MTLSamplers` as well.",
+      "revId": "f78a0ce8f55bc6820ca2e63bc32ae7d4952f5c69",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "5f4ceb6b_7654c185",
@@ -100,6 +140,63 @@
         "startChar": 4,
         "endLine": 110,
         "endChar": 93
+      },
+      "revId": "f78a0ce8f55bc6820ca2e63bc32ae7d4952f5c69",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "372037a1_660bf573",
+        "filename": "src/dawn/native/metal/QuerySetMTL.mm",
+        "patchSetId": 4
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-22T16:44:09Z",
+      "side": 1,
+      "message": "nit: could we assert that we are a timestamp query?",
+      "revId": "f78a0ce8f55bc6820ca2e63bc32ae7d4952f5c69",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "425495aa_5a412092",
+        "filename": "src/dawn/native/metal/QuerySetMTL.mm",
+        "patchSetId": 4
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-22T16:44:09Z",
+      "side": 1,
+      "message": "When is the allocator nullptr? The `DestroyImpl` of child objects of the device should always be called before the device internals are destroyed.",
+      "revId": "f78a0ce8f55bc6820ca2e63bc32ae7d4952f5c69",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aaff84ee_927293a9",
+        "filename": "src/dawn/native/metal/QuerySetMTL.mm",
+        "patchSetId": 4
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-22T16:44:09Z",
+      "side": 1,
+      "message": "u-nit: this avoids having to care about the internals of the `Allocation` class.\n```suggestion\n        mCounterSampleBufferAllocation \u003d {};\n```",
+      "range": {
+        "startLine": 221,
+        "startChar": 38,
+        "endLine": 222,
+        "endChar": 53
       },
       "revId": "f78a0ce8f55bc6820ca2e63bc32ae7d4952f5c69",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
