@@ -25,6 +25,8 @@
 //* OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 //* OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
+{% set Prefix = metadata.proc_table_prefix %}
+{% set prefix = Prefix.lower() %}
 #include <algorithm>
 #include <cstring>
 #include <string_view>
@@ -32,9 +34,69 @@
 #include <utility>
 #include <vector>
 
+#include "dawn/wire/client/{{prefix}}_platform.h"
 #include "dawn/wire/client/webgpu.h"
 #include "dawn/dawn_version.h"
 #include "src/dawn/wire/client/Client.h"
+#include "src/utils/span.h"
+
+{%- macro convert_arguments_and_call(function, suffix, call_receiver, first_arg = None) -%}
+    {% set cppify = not suffix in function_cpp_blocklist %}
+
+    {% for arg in function.arguments %}
+        {% set varName = as_varName(arg.name) %}
+        {% if cppify and arg.is_length %}
+            //* Skip as it's included in the span just below.
+        {% elif cppify and arg.length and arg.length != "constant" %}
+            // TODO(https://crbug.com/524405497): Support fixed-length spans.
+            {% if arg.type.name.canonical_case() == "void" %}
+                using {{varName}}SpanT = {% if arg.annotation == "const*" %}const {% endif %}std::byte;
+                auto {{varName}}Ptr = reinterpret_cast<{{varName}}SpanT*>({{varName}});
+            {% else %}
+                using {{varName}}SpanT = std::remove_pointer_t<{{decorate(as_wire_clientType(arg.type), arg)}}>;
+                auto {{varName}}Ptr = FromAPI({{varName}});
+            {% endif %}
+            // SAFETY: The webgpu.h user is required to pass valid ranges of objects.
+            auto {{varName}}_ = DAWN_UNSAFE_BUFFERS(dawn::Span<{{varName}}SpanT>({{varName}}Ptr, {{as_varName(arg.length.name)}}));
+        {% elif cppify and arg.type.category == "structure" %}
+            auto {{varName}}_ = FromAPI({{varName}});
+        {% elif cppify and arg.type.category in ["enum", "bitmask"] and arg.annotation == "value" %}
+            auto {{varName}}_ = static_cast<{{as_wire_clientType(arg.type)}}>({{varName}});
+        {% elif cppify and arg.type.category == "object" %}
+            auto {{varName}}_ = FromAPI({{varName}});
+        {% elif cppify and arg.annotation != "value" %}
+            auto {{varName}}_ = reinterpret_cast<{{decorate(as_wire_clientType(arg.type), arg)}}>({{varName}});
+        {% else %}
+            auto {{varName}}_ = {{as_varName(arg.name)}};
+        {% endif %}
+    {%- endfor-%}
+
+    {% if function.returns %}
+        auto result =
+    {%- endif %}
+    {{call_receiver}}(
+        {%- if first_arg -%}
+            {{first_arg}} {%- if len(function.arguments) != 0 %}, {% endif -%}
+        {%- endif -%}
+        {%- for arg in function.arguments if (not cppify or not arg.is_length) -%}
+            {%- if not loop.first %}, {% endif -%}
+            {{as_varName(arg.name)}}_
+        {%- endfor -%}
+    );
+    {% if function.returns %}
+        {% if cppify %}
+            {% if function.returns.type.category in ["object", "enum", "bitmask"] %}
+                return ToAPI(result);
+            {% elif function.returns.type.category in ["structure"] %}
+                return *ToAPI(&result);
+            {% else %}
+                return result;
+            {% endif %}
+        {% else %}
+            return result;
+        {% endif %}
+    {% endif %}
+{%- endmacro %}
 
 namespace dawn::wire::client {
 
@@ -54,109 +116,102 @@ namespace dawn::wire::client {
         }
     }
 
-}  // namespace dawn::wire::client
+    //* Implementation of the client API functions.
+    {% for (type, methods) in c_methods_sorted_by_parent %}
+        {%- set Type = type.name.CamelCase() -%}
+        {%- set cType = as_cType(type.name) -%}
 
-//* Implementation of the client API functions.
-{% for (type, methods) in c_methods_sorted_by_parent %}
-    {%- set Type = "dawn::wire::client::" + type.name.CamelCase() -%}
-    {%- set cType = as_cType(type.name) -%}
+        {% for method in methods %}
+            {% set Suffix = as_MethodSuffix(type.name, method.name) %}
 
-    {% for method in methods %}
-        {% set Suffix = as_MethodSuffix(type.name, method.name) %}
+            DAWN_WIRE_EXPORT {{as_annotated_cType(method.returns)}} {{as_cMethodNamespaced(type.name, method.name, Name('dawn wire client'))}}(
+                {{-cType}} cSelf
+                {%- for arg in method.arguments -%}
+                    , {{as_annotated_cType(arg)}}
+                {%- endfor -%}
+            ) {
+                {% if Suffix not in client_handwritten_commands %}
+                    auto self = FromAPI(cSelf);
+                    dawn::wire::{{Suffix}}Cmd cmd;
 
-        DAWN_WIRE_EXPORT {{as_annotated_cType(method.returns)}} {{as_cMethodNamespaced(type.name, method.name, Name('dawn wire client'))}}(
-            {{-cType}} cSelf
-            {%- for arg in method.arguments -%}
-                , {{as_annotated_cType(arg)}}
-            {%- endfor -%}
-        ) {
-            {% if Suffix not in client_handwritten_commands %}
-                auto self = reinterpret_cast<dawn::wire::client::{{as_wireType(type)}}>(cSelf);
-                dawn::wire::{{Suffix}}Cmd cmd;
+                    //* Create the structure going on the wire on the stack and fill it with the value
+                    //* arguments so it can compute its size.
+                    cmd.self = cSelf;
 
-                //* Create the structure going on the wire on the stack and fill it with the value
-                //* arguments so it can compute its size.
-                cmd.self = cSelf;
+                    //* For object creation, store the object ID the client will use for the result.
+                    {% if method.returns and method.returns.type.category == "object" %}
+                        {% set ReturnObj = method.returns.type.name.CamelCase() %}
+                        {{ReturnObj}}* returnObject = Create<{{as_wireType(type)}}, {{ReturnObj}}>(self
+                            {%- for arg in method.arguments -%}
+                                    , {{as_varName(arg.name)}}
+                            {%- endfor -%}
+                        );
+                        cmd.result = returnObject->GetWireHandle(self->GetClient());
+                    {% endif %}
 
-                //* For object creation, store the object ID the client will use for the result.
-                {% if method.returns and method.returns.type.category == "object" %}
-                    {% set ReturnObj = "dawn::wire::client::" + method.returns.type.name.CamelCase() %}
-                    {{ReturnObj}}* returnObject = dawn::wire::client::Create<dawn::wire::client::{{as_wireType(type)}}, {{ReturnObj}}>(self
-                        {%- for arg in method.arguments -%}
-                                , {{as_varName(arg.name)}}
-                        {%- endfor -%}
-                    );
-                    cmd.result = returnObject->GetWireHandle(self->GetClient());
+                    {% for arg in method.arguments %}
+                        //* Commands with mutable pointers should not be autogenerated.
+                        {{assert(arg.annotation != "*")}}
+                        cmd.{{as_varName(arg.name)}} = {{as_varName(arg.name)}};
+                    {% endfor %}
+
+                    //* Allocate space to send the command and copy the value args over.
+                    self->GetClient()->SerializeCommand(cmd);
+
+                    {% if method.returns and method.returns.type.category == "object" %}
+                        return ToAPI(returnObject);
+                    {% endif %}
+                {% elif type.category == "object" %}
+                    auto self = FromAPI(cSelf);
+                    {{convert_arguments_and_call(method, Suffix, "self->API" + method.name.CamelCase())}}
+                {% elif type.category == "structure" %}
+                    return API{{method.name.CamelCase()}}(cSelf);
                 {% endif %}
+            }
+        {% endfor %}
 
-                {% for arg in method.arguments %}
-                    //* Commands with mutable pointers should not be autogenerated.
-                    {{assert(arg.annotation != "*")}}
-                    cmd.{{as_varName(arg.name)}} = {{as_varName(arg.name)}};
-                {% endfor %}
-
-                //* Allocate space to send the command and copy the value args over.
-                self->GetClient()->SerializeCommand(cmd);
-
-                {% if method.returns and method.returns.type.category == "object" %}
-                    return ToAPI(returnObject);
-                {% endif %}
-            {% elif type.category == "object" %}
-                auto self = reinterpret_cast<dawn::wire::client::{{as_wireType(type)}}>(cSelf);
-                return self->API{{method.name.CamelCase()}}(
-                    {%- for arg in method.arguments -%}
-                        {%if not loop.first %}, {% endif %} {{as_varName(arg.name)}}
-                    {%- endfor -%});
-            {% elif type.category == "structure" %}
-                return dawn::wire::client::API{{method.name.CamelCase()}}(cSelf);
-            {% endif %}
-        }
     {% endfor %}
 
-{% endfor %}
+    namespace {
+        struct ProcEntry {
+            WGPUProc proc;
+            std::string_view name;
+        };
+        static const ProcEntry sProcMap[] = {
+            {% for (type, method) in c_methods_sorted_by_name %}
+                { reinterpret_cast<WGPUProc>({{as_cMethodNamespaced(type.name, method.name, Name('dawn wire client'))}}), "{{as_cMethod(type.name, method.name)}}" },
+            {% endfor %}
+        };
+        static constexpr size_t sProcMapSize = sizeof(sProcMap) / sizeof(sProcMap[0]);
+    }  // anonymous namespace
 
-namespace {
-    struct ProcEntry {
-        WGPUProc proc;
-        std::string_view name;
-    };
-    static const ProcEntry sProcMap[] = {
-        {% for (type, method) in c_methods_sorted_by_name %}
-            { reinterpret_cast<WGPUProc>({{as_cMethodNamespaced(type.name, method.name, Name('dawn wire client'))}}), "{{as_cMethod(type.name, method.name)}}" },
+    DAWN_WIRE_EXPORT WGPUProc {{as_cMethodNamespaced(None, Name('get proc address'), Name('dawn wire client'))}}(WGPUStringView cProcName) {
+        if (cProcName.data == nullptr) {
+            return nullptr;
+        }
+
+        std::string_view procName(cProcName.data, cProcName.length != WGPU_STRLEN ? cProcName.length : strlen(cProcName.data));
+
+        const ProcEntry* entry = std::lower_bound(&sProcMap[0], &sProcMap[sProcMapSize], procName,
+            [](const ProcEntry &a, const std::string_view& b) -> bool {
+                return a.name.compare(b) < 0;
+            }
+        );
+
+        if (entry != &sProcMap[sProcMapSize] && entry->name == procName) {
+            return entry->proc;
+        }
+
+        // Special case the free-standing functions of the API.
+        // TODO(dawn:1238) Checking string one by one is slow, it needs to be optimized.
+        {% for function in by_category["function"] %}
+            if (procName == "{{as_cMethod(None, function.name)}}") {
+                return reinterpret_cast<WGPUProc>({{as_cMethodNamespaced(None, function.name, Name('dawn wire client'))}});
+            }
+
         {% endfor %}
-    };
-    static constexpr size_t sProcMapSize = sizeof(sProcMap) / sizeof(sProcMap[0]);
-}  // anonymous namespace
-
-DAWN_WIRE_EXPORT WGPUProc {{as_cMethodNamespaced(None, Name('get proc address'), Name('dawn wire client'))}}(WGPUStringView cProcName) {
-    if (cProcName.data == nullptr) {
         return nullptr;
     }
-
-    std::string_view procName(cProcName.data, cProcName.length != WGPU_STRLEN ? cProcName.length : strlen(cProcName.data));
-
-    const ProcEntry* entry = std::lower_bound(&sProcMap[0], &sProcMap[sProcMapSize], procName,
-        [](const ProcEntry &a, const std::string_view& b) -> bool {
-            return a.name.compare(b) < 0;
-        }
-    );
-
-    if (entry != &sProcMap[sProcMapSize] && entry->name == procName) {
-        return entry->proc;
-    }
-
-    // Special case the free-standing functions of the API.
-    // TODO(dawn:1238) Checking string one by one is slow, it needs to be optimized.
-    {% for function in by_category["function"] %}
-        if (procName == "{{as_cMethod(None, function.name)}}") {
-            return reinterpret_cast<WGPUProc>({{as_cMethodNamespaced(None, function.name, Name('dawn wire client'))}});
-        }
-
-    {% endfor %}
-    return nullptr;
-}
-
-namespace dawn::wire::client {
 
     std::vector<std::string_view> GetProcMapNamesForTesting() {
         std::vector<std::string_view> result;
