@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3ad13f7_3273e5a1",
+        "filename": "third_party/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2026-07-22T13:40:46Z",
+      "side": 1,
+      "message": "This seems odd to me, this should have appeared right after we did the add subdirectory above no? Since the headers are there, there should be no find package call in the loader?",
+      "revId": "b8ceda4d7b537c436a600b8b5ddd762cc578a27d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
