@@ -16,6 +16,57 @@
       "message": "PTAL",
       "revId": "20acdac4a832f44f851e326c3fa55f1334d518e1",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a17e8917_a53aaf01",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-22T15:28:38Z",
+      "side": 1,
+      "message": "LGTM!",
+      "revId": "20acdac4a832f44f851e326c3fa55f1334d518e1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b08d0f40_b9482d38",
+        "filename": "src/dawn/native/vulkan/BufferVk.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-22T15:28:38Z",
+      "side": 1,
+      "message": "Preexisting: This will cause a validation error which is not fatal but will still leave the object in a partial state. Backend error should be internal errors so this could be:\n\n```\nif (!maybeMemoryTypeIndex) {\n    return DAWN_INTERNAL_ERROR(...);\n}\n```\n\nDitto everywhere else.",
+      "revId": "20acdac4a832f44f851e326c3fa55f1334d518e1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0b39720_7efe06e9",
+        "filename": "src/dawn/native/vulkan/external_memory/MemoryServiceImplementationDmaBuf.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-22T15:28:38Z",
+      "side": 1,
+      "message": "The ones for STM would stay as validation errors though.",
+      "revId": "20acdac4a832f44f851e326c3fa55f1334d518e1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
