@@ -24,6 +24,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5e48220_5ba0e0a4",
+        "filename": "src/dawn/native/CommandEncoder.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 643,
+      "author": {
+        "id": 1003501
+      },
+      "writtenOn": "2026-07-22T08:46:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be3325fb_dc07a9f5",
+      "range": {
+        "startLine": 634,
+        "startChar": 0,
+        "endLine": 643,
+        "endChar": 1
+      },
+      "revId": "9d86eeef89c1f773426e4037a1098a0a27927ad6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c8e92607_694fe4cf",
@@ -37,6 +61,30 @@
       "writtenOn": "2026-07-21T20:03:37Z",
       "side": 1,
       "message": "Is this a new validation requirement that we are adding here, or was it already checked in some other way? Just making sure this isn\u0027t a breaking new validation.",
+      "range": {
+        "startLine": 793,
+        "startChar": 8,
+        "endLine": 805,
+        "endChar": 65
+      },
+      "revId": "9d86eeef89c1f773426e4037a1098a0a27927ad6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3250aaa0_d4828145",
+        "filename": "src/dawn/native/CommandEncoder.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 805,
+      "author": {
+        "id": 1003501
+      },
+      "writtenOn": "2026-07-22T08:46:00Z",
+      "side": 1,
+      "message": "It was added because in the previous PS I added a condition allowing both Clear and Undefined as valid loadOp for transient attachments. However, some CTS tests want to verify that:\n- A transient attachment + depth read only + undefined load op.\n- The test expects the validation to fail.\n\nPreviously, the validation fails as expected without the new check. It\u0027s because Undefined is not allowed for TransientAttachment. The depth read only was not relevant at all. Even if the test doesn\u0027t include depth read only condition, the validation will do the same.\n\nSo the annoying thing here, is that transient attachment and depth read only are incompatible. Transient attachment wanted Clear op but depth read only wants Undefined op.\n\nNevertheless, since I derive the actual loadOp as you suggested. The old check can work. And the new validation can be omitted.",
+      "parentUuid": "c8e92607_694fe4cf",
       "range": {
         "startLine": 793,
         "startChar": 8,
@@ -70,6 +118,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5441249_bc0d3c30",
+        "filename": "src/dawn/tests/end2end/ArchTierLimitsExhaustive.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 533,
+      "author": {
+        "id": 1003501
+      },
+      "writtenOn": "2026-07-22T08:46:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "12628fca_61143e62",
+      "range": {
+        "startLine": 528,
+        "startChar": 4,
+        "endLine": 533,
+        "endChar": 6
+      },
+      "revId": "9d86eeef89c1f773426e4037a1098a0a27927ad6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4dd8e23b_917a663a",
@@ -93,6 +165,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "784403ae_7e27b7d3",
+        "filename": "src/dawn/tests/end2end/MultisampledRenderingTests.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 1778,
+      "author": {
+        "id": 1003501
+      },
+      "writtenOn": "2026-07-22T08:46:00Z",
+      "side": 1,
+      "message": "Done. Added a dedicated test for undefined store op",
+      "parentUuid": "4dd8e23b_917a663a",
+      "range": {
+        "startLine": 1776,
+        "startChar": 8,
+        "endLine": 1778,
+        "endChar": 9
+      },
+      "revId": "9d86eeef89c1f773426e4037a1098a0a27927ad6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4eed7e5a_5bdcfba6",
@@ -106,6 +202,30 @@
       "writtenOn": "2026-07-21T20:03:37Z",
       "side": 1,
       "message": "Please fix this WARNING reported by ClangTidy: check: misc-override-with-different-visibility\n\nvisibility of function \u0027SetUp\u0027 i...\n\ncheck: misc-override-with-different-visibility\n\nvisibility of function \u0027SetUp\u0027 is changed from protected in class \u0027RenderPassTest\u0027 to private (https://clang.llvm.org/extra/clang-tidy/checks/misc/override-with-different-visibility.html)\n\n(Note: You can add `Skip-Clang-Tidy-Checks: misc-override-with-different-visibility` footer to the CL description to skip the check)\n\n(Lint observed on `android-clang-tidy-rel`, but not on `linux-clang-tidy-rel`)",
+      "range": {
+        "startLine": 581,
+        "startChar": 0,
+        "endLine": 582,
+        "endChar": 0
+      },
+      "revId": "9d86eeef89c1f773426e4037a1098a0a27927ad6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "887e5a61_95a556d4",
+        "filename": "src/dawn/tests/end2end/RenderPassTests.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 582,
+      "author": {
+        "id": 1003501
+      },
+      "writtenOn": "2026-07-22T08:46:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4eed7e5a_5bdcfba6",
       "range": {
         "startLine": 581,
         "startChar": 0,
