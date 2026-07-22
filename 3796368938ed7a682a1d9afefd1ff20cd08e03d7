@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8da54c15_09fed409",
+        "filename": "src/dawn/tests/end2end/MultisampledRenderingTests.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 2092,
+      "author": {
+        "id": 1002831
+      },
+      "writtenOn": "2026-07-22T19:07:18Z",
+      "side": 1,
+      "message": "nit. Ah... since this is the same test as above, WDYT about using a for-loop + `SCOPED_TRACE` in the test above and just do the test for the different values of the StoreOp? (skipping the `Undefined` case if `!SupportFeatures()`?\n\nJust feels a bit wrong to have the same code duplicated like this.",
+      "range": {
+        "startLine": 2092,
+        "startChar": 11,
+        "endLine": 2092,
+        "endChar": 23
+      },
+      "revId": "3796368938ed7a682a1d9afefd1ff20cd08e03d7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
