@@ -33,6 +33,24 @@
       "message": "```suggestion\n    // Unimplementable. Only available in dawn_native.\n```",
       "revId": "0db1287b1343c8e6e3022d942fc03729e8132c86",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e792f1b5_7e2979db",
+        "filename": "src/dawn/wire/client/Adapter.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1002831
+      },
+      "writtenOn": "2026-07-22T18:11:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "07792020_9b7d915b",
+      "revId": "0db1287b1343c8e6e3022d942fc03729e8132c86",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
