@@ -22,6 +22,30 @@
       },
       "revId": "71bbe8c756944053ffd65504b08cdccb7445856c",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81e794b5_ec44b418",
+        "filename": "src/utils/span.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-22T07:57:59Z",
+      "side": 0,
+      "message": "It was intentional because it does nothing. That restriction seems somewhat important because if you\u0027re going from a container without a typed index to one with a typed index, it seems that it should be explicit. We can always change it later.",
+      "parentUuid": "b45918a0_a9a3da5e",
+      "range": {
+        "startLine": 149,
+        "startChar": 8,
+        "endLine": 151,
+        "endChar": 9
+      },
+      "revId": "71bbe8c756944053ffd65504b08cdccb7445856c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
