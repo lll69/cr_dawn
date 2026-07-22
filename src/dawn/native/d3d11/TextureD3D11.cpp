@@ -624,7 +624,7 @@ MaybeError Texture::ClearCompressed(const ScopedCommandRecordingContext* command
             default:
                 DAWN_UNREACHABLE();
         }
-        color = valueOnePerByte;
+        color = static_cast<float>(valueOnePerByte);
     }
     float depth = clearValue == ClearValue::Zero ? 0.0f : 1.0f;
     uint8_t stencil = clearValue == ClearValue::Zero ? 0u : 1u;
