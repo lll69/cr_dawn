@@ -726,15 +726,16 @@ MaybeError PhysicalDevice::InitializeSupportedLimitsInternal(wgpu::FeatureLevel 
 
     const VkPhysicalDeviceLimits& vkLimits = mDeviceInfo.properties.limits;
 
-#define CHECK_V1_LIMIT_IMPL(vulkanName, webgpuName, compareOp, msgSegment)           \
-    do {                                                                             \
-        if (vkLimits.vulkanName compareOp baseLimits.v1.webgpuName) {                \
-            return DAWN_INTERNAL_ERROR("Insufficient Vulkan limits for " #webgpuName \
-                                       "."                                           \
-                                       " VkPhysicalDeviceLimits::" #vulkanName       \
-                                       " must be at " msgSegment " " +               \
-                                       std::to_string(baseLimits.v1.webgpuName));    \
-        }                                                                            \
+#define CHECK_V1_LIMIT_IMPL(vulkanName, webgpuName, compareOp, msgSegment)            \
+    do {                                                                              \
+        if (vkLimits.vulkanName compareOp static_cast<decltype(vkLimits.vulkanName)>( \
+                baseLimits.v1.webgpuName)) {                                          \
+            return DAWN_INTERNAL_ERROR("Insufficient Vulkan limits for " #webgpuName  \
+                                       "."                                            \
+                                       " VkPhysicalDeviceLimits::" #vulkanName        \
+                                       " must be at " msgSegment " " +                \
+                                       std::to_string(baseLimits.v1.webgpuName));     \
+        }                                                                             \
     } while (false)
 
 #define CHECK_AND_SET_V1_LIMIT_IMPL(vulkanName, webgpuName, compareOp, msgSegment) \

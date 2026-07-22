@@ -58,3 +58,9 @@ src:*third_party/googletest/{,src/}googletest/include/gtest/gtest.h
 # Happens inside EXPECT_EQ macros and similar in our tests. Should be fixed, but not critical.
 # Path differs currently in Dawn vs Chromium.
 src:*third_party/googletest/{,src/}googletest/include/gtest/gtest.h
+
+[implicit-float-conversion]
+# Implicit float conversions in tests, samples, and external dependencies.
+src:*src/dawn/tests/*
+src:*src/dawn/samples/*
+src:*src/tint/*

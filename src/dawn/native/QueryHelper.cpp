@@ -187,7 +187,7 @@ TimestampParams::TimestampParams(uint32_t count,
     // multiplication by the period will overflow the chunks, but timestamps are mostly
     // informational so that's ok.
     rightShift = 16u - std::min(upperLog2, 16u);
-    multiplier = uint32_t(period * (1 << rightShift));
+    multiplier = uint32_t(period * static_cast<float>(1 << rightShift));
 }
 
 MaybeError EncodeConvertTimestampsToNanoseconds(CommandEncoder* encoder,
