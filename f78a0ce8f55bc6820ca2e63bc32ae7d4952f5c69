@@ -79,6 +79,30 @@
       },
       "revId": "f78a0ce8f55bc6820ca2e63bc32ae7d4952f5c69",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f16819f_89d2337b",
+        "filename": "src/dawn/native/metal/QuerySetMTL.mm",
+        "patchSetId": 4
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 3460112
+      },
+      "writtenOn": "2026-07-22T15:01:47Z",
+      "side": 1,
+      "message": "Good call, I think that makes sense, and seems less likely a user would create \u003e32 named query sets. See newest patchset.",
+      "parentUuid": "b082b7ac_c03bd85f",
+      "range": {
+        "startLine": 109,
+        "startChar": 4,
+        "endLine": 110,
+        "endChar": 93
+      },
+      "revId": "f78a0ce8f55bc6820ca2e63bc32ae7d4952f5c69",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
