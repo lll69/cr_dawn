@@ -374,7 +374,7 @@ MaybeError Texture::CaptureContentIfNeeded(CaptureContext& captureContext,
             auto size = TexelExtent3D(GetMipLevelSubresourcePhysicalSize(mipLevel, aspect));
             auto blockSize = blockInfo.ToBlock(size);
             uint32_t usedBytesPerRow = uint32_t(blockInfo.ToBytes(blockSize.width));
-            uint32_t mappableBytesPerRow = RoundUp(usedBytesPerRow, 4);
+            uint32_t mappableBytesPerRow = static_cast<uint32_t>(RoundUp(usedBytesPerRow, 4));
 
             schema::RootCommandInitTextureCmd cmd{{
                 .data = {{

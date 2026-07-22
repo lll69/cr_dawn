@@ -209,7 +209,7 @@ StaticSamplerSpecialization StaticSamplerSpecialization::From(const TextureView*
         DAWN_ASSERT(stm != nullptr);
 
         spec.vkFormat = static_cast<VkFormat>(stm->GetYCbCrVkDesc().vkFormat);
-        spec.androidExternalFormat = stm->GetYCbCrVkDesc().externalFormat;
+        spec.androidExternalFormat = static_cast<uint32_t>(stm->GetYCbCrVkDesc().externalFormat);
     }
 
     return spec;

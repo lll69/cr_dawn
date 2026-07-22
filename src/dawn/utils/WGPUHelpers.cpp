@@ -65,7 +65,7 @@ wgpu::Buffer CreateBufferFromData(const wgpu::Device& device,
     descriptor.usage = usage | wgpu::BufferUsage::CopyDst;
     wgpu::Buffer buffer = device.CreateBuffer(&descriptor);
 
-    device.GetQueue().WriteBuffer(buffer, 0, data, size);
+    device.GetQueue().WriteBuffer(buffer, 0, data, static_cast<size_t>(size));
     return buffer;
 }
 

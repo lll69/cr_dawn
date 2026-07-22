@@ -480,7 +480,7 @@ struct StorageBufferLengthTracker {
     // TODO(crbug.com/366291600): Remove this logic when merging
     // StorageBufferLengthTracker in ImmediateTracker.
     void OnSetPipeline(RenderPipelineBase* pipeline) {
-        uint32_t immediateCount = pipeline->GetImmediateMask().count();
+        uint32_t immediateCount = static_cast<uint32_t>(pipeline->GetImmediateMask().count());
         if (immediateCount != mLastImmediateCounts) {
             mLastImmediateCounts = immediateCount;
             dirtyStages |= (wgpu::ShaderStage::Vertex | wgpu::ShaderStage::Fragment);
@@ -488,7 +488,7 @@ struct StorageBufferLengthTracker {
     }
 
     void OnSetPipeline(ComputePipelineBase* pipeline) {
-        uint32_t immediateCount = pipeline->GetImmediateMask().count();
+        uint32_t immediateCount = static_cast<uint32_t>(pipeline->GetImmediateMask().count());
         if (immediateCount != mLastImmediateCounts) {
             mLastImmediateCounts = immediateCount;
             dirtyStages |= wgpu::ShaderStage::Compute;
@@ -590,7 +590,8 @@ class ImmediateTracker : public T {
         // Calculate buffer sizes start offset based on ImmediateBlock layouts
         // describes in PipelineLayoutMTL.h
         // - must be 16-byte aligned for UBO requirements
-        uint32_t bufferSizeOffset = RoundUp(pipelineMask.count() * kImmediateElementByteSize, 16);
+        uint32_t bufferSizeOffset =
+            static_cast<uint32_t>(RoundUp(pipelineMask.count() * kImmediateElementByteSize, 16));
 
         // Update storage buffer length data that are needed and changed.
         for (auto stage : IterateStages(lengthTracker->dirtyStages)) {
@@ -802,16 +803,18 @@ class BindGroupTracker : public BindGroupTrackerBase<true> {
                     DAWN_ASSERT(binding.size <= std::numeric_limits<uint32_t>::max());
 
                     if (hasVertStage) {
-                        mLengthTracker->data[SingleShaderStage::Vertex][vertIndex] = binding.size;
+                        mLengthTracker->data[SingleShaderStage::Vertex][vertIndex] =
+                            static_cast<uint32_t>(binding.size);
                         mLengthTracker->dirtyStages |= wgpu::ShaderStage::Vertex;
                     }
                     if (hasFragStage) {
-                        mLengthTracker->data[SingleShaderStage::Fragment][fragIndex] = binding.size;
+                        mLengthTracker->data[SingleShaderStage::Fragment][fragIndex] =
+                            static_cast<uint32_t>(binding.size);
                         mLengthTracker->dirtyStages |= wgpu::ShaderStage::Fragment;
                     }
                     if (hasComputeStage) {
                         mLengthTracker->data[SingleShaderStage::Compute][computeIndex] =
-                            binding.size;
+                            static_cast<uint32_t>(binding.size);
                         mLengthTracker->dirtyStages |= wgpu::ShaderStage::Compute;
                     }
 
@@ -1717,7 +1720,8 @@ MaybeError CommandBuffer::EncodeComputePass(CommandRecordingContext* commandCont
                 DAWN_ASSERT(cmd->size > 0);
                 Span<const uint8_t> data = mCommands.NextData<uint8_t>(cmd->size);
                 // TODO(https://crbug.com/532946455): Spanify ImmediateTracker.
-                immediates.SetImmediates(cmd->offset, data.data(), data.size());
+                immediates.SetImmediates(cmd->offset, data.data(),
+                                         static_cast<uint32_t>(data.size()));
                 break;
             }
 
@@ -2022,7 +2026,8 @@ MaybeError CommandBuffer::EncodeRenderPass(
                 DAWN_ASSERT(cmd->size > 0);
                 Span<const uint8_t> data = iter->NextData<uint8_t>(cmd->size);
                 // TODO(https://crbug.com/532946455): Spanify ImmediateTracker.
-                immediates.SetImmediates(cmd->offset, data.data(), data.size());
+                immediates.SetImmediates(cmd->offset, data.data(),
+                                         static_cast<uint32_t>(data.size()));
                 break;
             }
 
@@ -2031,7 +2036,7 @@ MaybeError CommandBuffer::EncodeRenderPass(
                 auto b = ToBackend(cmd->buffer.Get());
                 b->TrackUsage();
                 indexBuffer = b->GetMTLBuffer();
-                indexBufferBaseOffset = cmd->offset;
+                indexBufferBaseOffset = static_cast<uint32_t>(cmd->offset);
                 indexBufferType = MTLIndexFormat(cmd->format);
                 indexFormatSize = IndexFormatSize(cmd->format);
                 break;

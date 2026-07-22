@@ -296,7 +296,7 @@ ResultOrError<CacheResult<MslCompilation>> TranslateToMSL(
             attachmentState->ComputeStorageAttachmentPackingInColorAttachments();
 
         for (size_t i = 0; i < storageAttachmentSlots.size(); i++) {
-            pixelLocalAttachments[i] = uint8_t(storageAttachmentPacking[i]);
+            pixelLocalAttachments[static_cast<uint32_t>(i)] = uint8_t(storageAttachmentPacking[i]);
         }
     }
 

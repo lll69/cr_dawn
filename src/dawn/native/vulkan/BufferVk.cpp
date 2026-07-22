@@ -197,7 +197,7 @@ VkMappedMemoryRange GetMappedMemoryRange(const ResourceMemoryAllocation& allocat
                                          size_t offset,
                                          size_t size,
                                          size_t nonCoherentAtomSize) {
-    DAWN_CHECK(IsAligned(allocation.GetOffset(), nonCoherentAtomSize));
+    DAWN_CHECK(IsAligned(static_cast<uint32_t>(allocation.GetOffset()), nonCoherentAtomSize));
 
     // `offset` must always be a multiple of nonCoherentAtomSize. `size` must either be a multiple
     // of nonCoherentAtomSize or offset+size must be equal to the size of the allocation.
@@ -205,7 +205,7 @@ VkMappedMemoryRange GetMappedMemoryRange(const ResourceMemoryAllocation& allocat
     size_t alignedOffset = AlignDown(fullOffset, nonCoherentAtomSize);
     size_t alignedSize = Align(size + (fullOffset - alignedOffset), nonCoherentAtomSize);
 
-    size_t allocationSize = allocation.GetInfo().mRequestedSize;
+    size_t allocationSize = static_cast<size_t>(allocation.GetInfo().mRequestedSize);
     if (alignedOffset + alignedSize > allocationSize) {
         alignedSize = allocationSize - alignedOffset;
     }
@@ -320,7 +320,7 @@ MaybeError Buffer::Initialize(bool mappedAtCreation) {
 
     // The buffers with mappedAtCreation == true will be initialized in BufferBase::MapAtCreation().
     if (!mappedAtCreation) {
-        uint32_t paddingClearSize = Align(GetAllocatedSize() - GetSize(), 4);
+        uint32_t paddingClearSize = static_cast<uint32_t>(Align(GetAllocatedSize() - GetSize(), 4));
         uint64_t paddingClearOffset = GetAllocatedSize() - paddingClearSize;
 
         if (mHostVisible && GetSize() > 0) {

@@ -744,8 +744,8 @@ TextureBufferCopySplit ComputeTextureBufferCopySplit(const Texture* texture,
     }
 
     const BlockCount blocksPerImage = blocksPerRow * rowsPerImage;
-    const uint32_t bytesPerRow = blockInfo.ToBytes(blocksPerRow);
-    const uint32_t bytesPerImage = blockInfo.ToBytes(blocksPerImage);
+    const uint32_t bytesPerRow = static_cast<uint32_t>(blockInfo.ToBytes(blocksPerRow));
+    const uint32_t bytesPerImage = static_cast<uint32_t>(blockInfo.ToBytes(blocksPerImage));
 
     // Check whether buffer size is big enough.
     const uint64_t sizeRequiredByValidation =
@@ -800,7 +800,7 @@ TextureBufferCopySplit ComputeTextureBufferCopySplit(const Texture* texture,
 
     // Doing the last row copy with the exact number of bytes in last row.
     // Workaround this issue in a way just like the copy to a 1D texture.
-    const uint32_t lastRowDataSize = blockInfo.ToBytes(copyExtent.width);
+    const uint32_t lastRowDataSize = static_cast<uint32_t>(blockInfo.ToBytes(copyExtent.width));
     const uint32_t lastImageDataSize = 0;  // workaround case 3
     const TexelCount lastRowCopyExtentHeight =
         clampedCopyExtent.height - blockInfo.ToTexelHeight(copyExtent.height - BlockCount(1u));
@@ -991,7 +991,7 @@ id<MTLTexture> CreateTextureMtlForPlane(MTLTextureUsage mtlUsage,
                                         size_t plane,
                                         Device* device,
                                         IOSurfaceRef ioSurface) {
-    Aspect aspect = GetPlaneAspect(format, plane);
+    Aspect aspect = GetPlaneAspect(format, static_cast<uint32_t>(plane));
     const auto& aspectInfo = format.GetAspectInfo(aspect);
 
     // Multiplanar texture is validated to only have single layer, single mipLevel
