@@ -36,6 +36,7 @@
 #include "src/dawn/common/RefCounted.h"
 #include "src/dawn/wire/ObjectHandle.h"
 #include "src/dawn/wire/client/EventManager.h"
+#include "src/dawn/wire/client/dawn_platform.h"
 
 namespace dawn::wire::client {
 
