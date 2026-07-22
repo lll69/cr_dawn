@@ -613,7 +613,7 @@ MaybeError Texture::ClearCompressed(const ScopedCommandRecordingContext* command
     if (clearValue == ClearValue::NonZero) {
         // Ensure value 1 per byte rather than per component. This is required in this test case:
         // https://source.chromium.org/chromium/chromium/src/+/refs/heads/main:third_party/dawn/src/dawn/tests/end2end/NonzeroTextureCreationTests.cpp;drc=7a6604d0564b56cce77b72ae759b3773a756423c;l=244
-        double valueOnePerByte;
+        float valueOnePerByte;
         switch (desc.format) {
             case wgpu::TextureFormat::RGBA16Uint:
                 valueOnePerByte = 0x0101;
