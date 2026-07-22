@@ -1827,7 +1827,7 @@ bool DeviceBase::IsImmediateErrorHandlingEnabled() const {
     return mIsImmediateErrorHandlingEnabled;
 }
 
-size_t DeviceBase::GetLazyClearCountForTesting() {
+uint64_t DeviceBase::GetLazyClearCountForTesting() {
     return mLazyClearCountForTesting;
 }
 

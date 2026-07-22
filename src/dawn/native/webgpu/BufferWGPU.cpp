@@ -44,7 +44,7 @@ namespace dawn::native::webgpu {
 // static
 ResultOrError<Ref<Buffer>> Buffer::Create(Device* device,
                                           const UnpackedPtr<BufferDescriptor>& descriptor) {
-    auto actualUsage = ComputeInternalBufferUsages(device, descriptor->usage, descriptor->size);
+    auto actualUsage = ComputeInternalBufferUsages(device, descriptor->usage, checked_cast<size_t>(descriptor->size));
 
     // Make the inner buffer copyable for readback if possible.
     if (!(actualUsage & wgpu::BufferUsage::MapRead)) {
@@ -100,7 +100,7 @@ bool Buffer::IsCPUWritableAtCreation() const {
 
 MaybeError Buffer::MapAtCreationImpl() {
     // TODO(https://crbug.com/501491697): Spanify along with GetMappedPointerImpl.
-    mMappedData = ToBackend(GetDevice())->wgpu->bufferGetMappedRange(mInnerHandle, 0, GetSize());
+    mMappedData = ToBackend(GetDevice())->wgpu->bufferGetMappedRange(mInnerHandle, 0, checked_cast<size_t>(GetSize()));
     return {};
 }
 
@@ -289,7 +289,7 @@ MaybeError Buffer::AddContentToCapture(CaptureContext& captureContext) {
         // We read this back synchronously. I'm not sure we could do much more.
         WGPUFutureWaitInfo waitInfo = {};
         waitInfo.future =
-            wgpu.bufferMapAsync(copyBuffer, WGPUMapMode_Read, 0, copySize, innerCallbackInfo);
+            wgpu.bufferMapAsync(copyBuffer, WGPUMapMode_Read, 0, checked_cast<size_t>(copySize), innerCallbackInfo);
         wgpu.instanceWaitAny(device->GetInnerInstance(), 1, &waitInfo, UINT64_MAX);
 
         DAWN_ASSERT(mapAsyncResult.status == WGPUMapAsyncStatus_Success);
@@ -298,8 +298,8 @@ MaybeError Buffer::AddContentToCapture(CaptureContext& captureContext) {
             return DAWN_INTERNAL_ERROR(mapAsyncResult.message);
         }
 
-        const void* data = wgpu.bufferGetConstMappedRange(copyBuffer, 0, copySize);
-        writer.WriteContentBytes(data, copySize);
+        const void* data = wgpu.bufferGetConstMappedRange(copyBuffer, 0, checked_cast<size_t>(copySize));
+        writer.WriteContentBytes(data, checked_cast<size_t>(copySize));
         wgpu.bufferUnmap(copyBuffer);
     }
 

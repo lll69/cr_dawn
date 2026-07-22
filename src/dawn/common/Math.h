@@ -81,7 +81,12 @@ inline uint32_t Log2Ceil(uint64_t v) {
 
 uint64_t NextPowerOfTwo(uint64_t n);
 bool IsPtrAligned(const void* ptr, size_t alignment);
-bool IsAligned(uint32_t value, size_t alignment);
+template <typename T>
+constexpr inline bool IsAligned(T value, size_t alignment) {
+    DAWN_RELEASE_ASSUME(IsPowerOfTwo(alignment));
+    DAWN_RELEASE_ASSUME(alignment != 0);
+    return (static_cast<uint64_t>(value) & (alignment - 1)) == 0;
+}
 
 template <typename T>
 T Align(T value, size_t alignment) {

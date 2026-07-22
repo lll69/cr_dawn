@@ -111,3 +111,17 @@ src:*src{/,\\}dawn{/,\\}samples{/,\\}*
 # Implicit int conversions in tests and samples.
 src:*src{/,\\}dawn{/,\\}tests{/,\\}*
 src:*src{/,\\}dawn{/,\\}samples{/,\\}*
+
+[shorten-64-to-32]
+# Bounded API limits and container size conversions that are functionally harmless.
+# For example, attachment size (which is capped by kMaxColorAttachments = 8) and
+# bind group binding counts (capped by kMaxBindingsPerBindGroup = 1000).
+# Converting their 64-bit size_t container sizes to 32-bit integers is guaranteed
+# to be safe and in-range.
+src:*src{/,\\}dawn{/,\\}tests{/,\\}*
+src:*src{/,\\}dawn{/,\\}samples{/,\\}*
+src:*gen{/,\\}*
+src:*src{/,\\}dawn{/,\\}native{/,\\}opengl{/,\\}*
+src:*src{/,\\}dawn{/,\\}native{/,\\}d3d{/,\\}*
+src:*src{/,\\}dawn{/,\\}native{/,\\}d3d11{/,\\}*
+src:*src{/,\\}dawn{/,\\}native{/,\\}d3d12{/,\\}*

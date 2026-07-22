@@ -44,7 +44,7 @@ BuddyMemoryAllocator::BuddyMemoryAllocator(uint64_t maxSystemSize,
     DAWN_ASSERT(IsPowerOfTwo(mMemoryBlockSize));
     DAWN_ASSERT(maxSystemSize % mMemoryBlockSize == 0);
 
-    mTrackedSubAllocations.resize(maxSystemSize / mMemoryBlockSize);
+    mTrackedSubAllocations.resize(static_cast<size_t>(maxSystemSize / mMemoryBlockSize));
 }
 
 BuddyMemoryAllocator::~BuddyMemoryAllocator() = default;
@@ -84,14 +84,15 @@ ResultOrError<ResourceMemoryAllocation> BuddyMemoryAllocator::Allocate(uint64_t 
     }
 
     const uint64_t memoryIndex = GetMemoryIndex(blockOffset);
-    if (mTrackedSubAllocations[memoryIndex].refcount == 0) {
+    const size_t index = static_cast<size_t>(memoryIndex);
+    if (mTrackedSubAllocations[index].refcount == 0) {
         // Transfer ownership to this allocator
         std::unique_ptr<ResourceHeapBase> memory;
         DAWN_TRY_ASSIGN(memory, mHeapAllocator->AllocateResourceHeap(mMemoryBlockSize));
-        mTrackedSubAllocations[memoryIndex] = {/*refcount*/ 0, std::move(memory)};
+        mTrackedSubAllocations[index] = {/*refcount*/ 0, std::move(memory)};
     }
 
-    mTrackedSubAllocations[memoryIndex].refcount++;
+    mTrackedSubAllocations[index].refcount++;
 
     AllocationInfo info;
     info.mBlockOffset = blockOffset;
@@ -103,7 +104,7 @@ ResultOrError<ResourceMemoryAllocation> BuddyMemoryAllocator::Allocate(uint64_t 
     const uint64_t memoryOffset = blockOffset % mMemoryBlockSize;
 
     return ResourceMemoryAllocation{info, memoryOffset,
-                                    mTrackedSubAllocations[memoryIndex].mMemoryAllocation.get()};
+                                    mTrackedSubAllocations[index].mMemoryAllocation.get()};
 }
 
 void BuddyMemoryAllocator::Deallocate(const ResourceMemoryAllocation& allocation) {
@@ -112,13 +113,14 @@ void BuddyMemoryAllocator::Deallocate(const ResourceMemoryAllocation& allocation
     DAWN_ASSERT(info.mMethod == AllocationMethod::kSubAllocated);
 
     const uint64_t memoryIndex = GetMemoryIndex(info.mBlockOffset);
+    const size_t index = static_cast<size_t>(memoryIndex);
 
-    DAWN_ASSERT(mTrackedSubAllocations[memoryIndex].refcount > 0);
-    mTrackedSubAllocations[memoryIndex].refcount--;
+    DAWN_ASSERT(mTrackedSubAllocations[index].refcount > 0);
+    mTrackedSubAllocations[index].refcount--;
 
-    if (mTrackedSubAllocations[memoryIndex].refcount == 0) {
+    if (mTrackedSubAllocations[index].refcount == 0) {
         mHeapAllocator->DeallocateResourceHeap(
-            std::move(mTrackedSubAllocations[memoryIndex].mMemoryAllocation));
+            std::move(mTrackedSubAllocations[index].mMemoryAllocation));
     }
 
     mBuddyBlockAllocator.Deallocate(info.mBlockOffset);

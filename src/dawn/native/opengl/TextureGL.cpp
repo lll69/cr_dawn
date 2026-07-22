@@ -207,7 +207,8 @@ MaybeError AllocateTexture(const OpenGLFunctions& gl,
                     break;
                 case GL_TEXTURE_CUBE_MAP:
                     for (size_t faceIdx = 0; faceIdx < 6; faceIdx++) {
-                        GLenum faceTarget = GL_TEXTURE_CUBE_MAP_POSITIVE_X + faceIdx;
+                        GLenum faceTarget =
+                            GL_TEXTURE_CUBE_MAP_POSITIVE_X + static_cast<GLenum>(faceIdx);
                         DAWN_GL_TRY_ALWAYS_CHECK(
                             gl,
                             TexImage2D(faceTarget, level, format.format, levelSize.width,

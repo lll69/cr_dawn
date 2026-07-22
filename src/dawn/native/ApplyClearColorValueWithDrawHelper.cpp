@@ -138,18 +138,19 @@ std::string ConstructFragmentShader(DeviceBase* device,
     std::ostringstream fragmentShaderStream;
     if (key.hasPLS) {
         std::vector<const char*> plsTypes;
-        const size_t plsSlotCount = key.totalPixelLocalStorageSize / kPLSSlotByteSize;
+        const size_t plsSlotCount = checked_cast<size_t>(key.totalPixelLocalStorageSize / kPLSSlotByteSize);
         plsTypes.resize(plsSlotCount, "u32");
         for (const auto& attachment : key.plsAttachments) {
+            size_t slot = checked_cast<size_t>(attachment.offset / kPLSSlotByteSize);
             switch (attachment.format) {
                 case wgpu::TextureFormat::R32Uint:
-                    plsTypes[attachment.offset / kPLSSlotByteSize] = "u32";
+                    plsTypes[slot] = "u32";
                     break;
                 case wgpu::TextureFormat::R32Sint:
-                    plsTypes[attachment.offset / kPLSSlotByteSize] = "i32";
+                    plsTypes[slot] = "i32";
                     break;
                 case wgpu::TextureFormat::R32Float:
-                    plsTypes[attachment.offset / kPLSSlotByteSize] = "f32";
+                    plsTypes[slot] = "f32";
                     break;
                 default:
                     DAWN_UNREACHABLE();

@@ -205,7 +205,7 @@ void Instance::SetPlatformForTesting(dawn::platform::Platform* platform) {
 }
 
 size_t GetLazyClearCountForTesting(WGPUDevice device) {
-    return FromAPI(device)->GetLazyClearCountForTesting();
+    return static_cast<size_t>(FromAPI(device)->GetLazyClearCountForTesting());
 }
 
 bool IsTextureSubresourceInitialized(WGPUTexture texture,

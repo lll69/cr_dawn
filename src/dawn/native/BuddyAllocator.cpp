@@ -171,13 +171,13 @@ uint64_t BuddyAllocator::Allocate(uint64_t allocationSize, uint64_t alignment) {
     // Split free blocks level-by-level.
     // Terminate when the current block level is equal to the computed level of the requested
     // allocation.
-    BuddyBlock* currBlock = mFreeLists[currBlockLevel].head;
+    BuddyBlock* currBlock = mFreeLists[static_cast<size_t>(currBlockLevel)].head;
 
     for (; currBlockLevel < allocationSizeToLevel; currBlockLevel++) {
         DAWN_CHECK(currBlock->mState == BlockState::Free);
 
         // Remove curr block (about to be split).
-        RemoveFreeBlock(currBlock, currBlockLevel);
+        RemoveFreeBlock(currBlock, static_cast<size_t>(currBlockLevel));
 
         // Create two free child blocks (the buddies).
         const uint64_t nextLevelSize = currBlock->mSize / 2;
@@ -196,8 +196,8 @@ uint64_t BuddyAllocator::Allocate(uint64_t allocationSize, uint64_t alignment) {
         // Insert the children back into the free list into the next level.
         // The free list does not require a specific order. However, an order is specified as
         // it's ideal to allocate lower addresses first by having the leftmost child in HEAD.
-        InsertFreeBlock(rightChildBlock, currBlockLevel + 1);
-        InsertFreeBlock(leftChildBlock, currBlockLevel + 1);
+        InsertFreeBlock(rightChildBlock, static_cast<size_t>(currBlockLevel + 1));
+        InsertFreeBlock(leftChildBlock, static_cast<size_t>(currBlockLevel + 1));
 
         // Curr block is now split.
         currBlock->mState = BlockState::Split;
@@ -208,7 +208,7 @@ uint64_t BuddyAllocator::Allocate(uint64_t allocationSize, uint64_t alignment) {
     }
 
     // Remove curr block from free-list (now allocated).
-    RemoveFreeBlock(currBlock, currBlockLevel);
+    RemoveFreeBlock(currBlock, static_cast<size_t>(currBlockLevel));
     currBlock->mState = BlockState::Allocated;
 
     return currBlock->mOffset;

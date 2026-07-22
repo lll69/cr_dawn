@@ -214,8 +214,8 @@ class BindGroupLayoutInternalBase : public ApiObjectBase,
     SlabAllocator<BindGroup> MakeFrontendBindGroupAllocator(size_t size) {
         return SlabAllocator<BindGroup>(
             size,                                                                        // bytes
-            Align(sizeof(BindGroup), GetBindingDataAlignment()) + GetBindingDataSize(),  // size
-            std::max(alignof(BindGroup), GetBindingDataAlignment())  // alignment
+            static_cast<uint32_t>(Align(sizeof(BindGroup), GetBindingDataAlignment()) + GetBindingDataSize()),  // size
+            static_cast<uint32_t>(std::max(alignof(BindGroup), GetBindingDataAlignment()))  // alignment
         );
     }
 

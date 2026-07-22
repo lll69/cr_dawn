@@ -86,7 +86,7 @@ uint32_t MemoryTypeSelector::FindBestTypeIndex(VkMemoryRequirements requirements
 
         // Found the first candidate memory type
         if (bestType == kInvalidMemoryTypeIndex) {
-            bestType = i;
+            bestType = static_cast<uint32_t>(i);
             continue;
         }
 
@@ -100,7 +100,7 @@ uint32_t MemoryTypeSelector::FindBestTypeIndex(VkMemoryRequirements requirements
         if ((kind == MemoryKind::LazilyAllocated) &&
             (currentLazilyAllocated != bestLazilyAllocated)) {
             if (currentLazilyAllocated) {
-                bestType = i;
+                bestType = static_cast<uint32_t>(i);
             }
             continue;
         }
@@ -113,7 +113,7 @@ uint32_t MemoryTypeSelector::FindBestTypeIndex(VkMemoryRequirements requirements
             (mMemoryTypes[bestType].propertyFlags & VK_MEMORY_PROPERTY_DEVICE_LOCAL_BIT) != 0u;
         if (!mappable && (currentDeviceLocal != bestDeviceLocal)) {
             if (currentDeviceLocal) {
-                bestType = i;
+                bestType = static_cast<uint32_t>(i);
             }
             continue;
         }
@@ -126,7 +126,7 @@ uint32_t MemoryTypeSelector::FindBestTypeIndex(VkMemoryRequirements requirements
             (mMemoryTypes[bestType].propertyFlags & VK_MEMORY_PROPERTY_HOST_CACHED_BIT) != 0u;
         if ((kind & MemoryKind::ReadMappable) && currentHostCached != bestHostCached) {
             if (currentHostCached) {
-                bestType = i;
+                bestType = static_cast<uint32_t>(i);
             }
             continue;
         }
@@ -139,7 +139,7 @@ uint32_t MemoryTypeSelector::FindBestTypeIndex(VkMemoryRequirements requirements
             (mMemoryTypes[bestType].propertyFlags & VK_MEMORY_PROPERTY_HOST_COHERENT_BIT) != 0u;
         if ((kind & MemoryKind::WriteMappable) && currentHostCoherent != bestHostCoherent) {
             if (currentHostCoherent) {
-                bestType = i;
+                bestType = static_cast<uint32_t>(i);
             }
             continue;
         }
@@ -148,7 +148,7 @@ uint32_t MemoryTypeSelector::FindBestTypeIndex(VkMemoryRequirements requirements
         VkDeviceSize bestTypeHeapSize = mMemoryHeaps[mMemoryTypes[bestType].heapIndex].size;
         VkDeviceSize candidateHeapSize = mMemoryHeaps[mMemoryTypes[i].heapIndex].size;
         if (candidateHeapSize > bestTypeHeapSize) {
-            bestType = i;
+            bestType = static_cast<uint32_t>(i);
             continue;
         }
     }

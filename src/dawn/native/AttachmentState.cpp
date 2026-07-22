@@ -163,9 +163,9 @@ AttachmentState::AttachmentState(const UnpackedPtr<RenderPassDescriptor>& descri
     if (auto* pls = descriptor.Get<RenderPassPixelLocalStorage>()) {
         mHasPLS = true;
         mStorageAttachmentSlots = std::vector<wgpu::TextureFormat>(
-            pls->totalPixelLocalStorageSize / kPLSSlotByteSize, wgpu::TextureFormat::Undefined);
+            static_cast<size_t>(pls->totalPixelLocalStorageSize / kPLSSlotByteSize), wgpu::TextureFormat::Undefined);
         for (const RenderPassStorageAttachment& attachment : pls->storageAttachments) {
-            size_t slot = attachment.offset / kPLSSlotByteSize;
+            size_t slot = static_cast<size_t>(attachment.offset / kPLSSlotByteSize);
             const TextureViewBase* storage = attachment.storage;
 
             mStorageAttachmentSlots[slot] = storage->GetFormat().format;

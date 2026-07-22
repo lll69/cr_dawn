@@ -377,7 +377,7 @@ class DeviceBase : public ErrorSink,
     bool IsCompatibilityMode() const;
     bool IsImmediateErrorHandlingEnabled() const;
 
-    size_t GetLazyClearCountForTesting();
+    uint64_t GetLazyClearCountForTesting();
     void IncrementLazyClearCountForTesting();
     void EmitWarningOnce(std::string_view message);
     void EmitCompilationLog(const ShaderModuleBase* module);
@@ -718,7 +718,7 @@ class IgnoreLazyClearCountScope : public NonMovable, public StackAllocated {
 
   private:
     raw_ptr<DeviceBase> mDevice = nullptr;
-    size_t mLazyClearCountForTesting = 0;
+    uint64_t mLazyClearCountForTesting = 0;
 };
 
 }  // namespace dawn::native

@@ -283,13 +283,13 @@ class VertexStateBufferBindingTracker {
                 if (VertexFormatIsInt(attribute.format)) {
                     DAWN_GL_TRY(
                         gl, VertexAttribIPointer(
-                                attribIndex, components, formatType, vertexBuffer.arrayStride,
+                                attribIndex, components, formatType, static_cast<GLsizei>(vertexBuffer.arrayStride),
                                 reinterpret_cast<void*>(offset +
                                                         static_cast<intptr_t>(attribute.offset))));
                 } else {
                     DAWN_GL_TRY(gl, VertexAttribPointer(
                                         attribIndex, components, formatType, normalized,
-                                        vertexBuffer.arrayStride,
+                                        static_cast<GLsizei>(vertexBuffer.arrayStride),
                                         reinterpret_cast<void*>(
                                             offset + static_cast<intptr_t>(attribute.offset))));
                 }
@@ -375,11 +375,11 @@ class BindGroupTracker : public BindGroupTrackerBase<false> {
                     BufferBinding binding = group->GetBindingAsBufferBinding(bindingIndex);
                     GLuint buffer = ToBackend(binding.buffer)->GetHandle();
                     FlatBindingIndex index = indices[bindingIndex];
-                    GLuint offset = binding.offset;
+                    GLuint offset = static_cast<GLuint>(binding.offset);
 
                     if (layout.hasDynamicOffset) {
                         // Dynamic buffers are packed at the front of BindingIndices.
-                        offset += uint64_t(dynamicOffsets[bindingIndex]);
+                        offset += dynamicOffsets[bindingIndex];
                     }
 
                     GLenum target;
@@ -928,7 +928,7 @@ MaybeError CommandBuffer::Execute(const OpenGLFunctions& gl) {
                 const TypedTexelBlockInfo& blockInfo = GetBlockInfo(dst);
                 TexelCopyBufferLayout dataLayout;
                 dataLayout.offset = 0;
-                dataLayout.bytesPerRow = blockInfo.ToBytes(src.blocksPerRow);
+                dataLayout.bytesPerRow = static_cast<uint32_t>(blockInfo.ToBytes(src.blocksPerRow));
                 dataLayout.rowsPerImage = dchecked_cast<uint32_t>(src.rowsPerImage);
 
                 DAWN_TRY(DoTexSubImage(gl, dst, reinterpret_cast<void*>(src.offset), dataLayout,
@@ -1292,7 +1292,7 @@ MaybeError CommandBuffer::ExecuteComputePass(const OpenGLFunctions& gl) {
                 SetImmediatesCmd* cmd = mCommands.NextCommand<SetImmediatesCmd>();
                 Span<const uint8_t> data = mCommands.NextData<uint8_t>(cmd->size);
                 // TODO(https://crbug.com/532946455): Spanify ImmediateTracker.
-                immediates.SetImmediates(cmd->offset, data.data(), data.size());
+                immediates.SetImmediates(cmd->offset, data.data(), static_cast<uint32_t>(data.size()));
                 break;
             }
 
@@ -1572,7 +1572,7 @@ MaybeError CommandBuffer::ExecuteRenderPass(BeginRenderPassCmd* renderPass,
 
                 indexBufferBaseOffset = cmd->offset;
                 indexBufferFormat = IndexFormatType(cmd->format);
-                indexFormatSize = IndexFormatSize(cmd->format);
+                indexFormatSize = static_cast<uint32_t>(IndexFormatSize(cmd->format));
                 vertexStateBufferBindingTracker.OnSetIndexBuffer(cmd->buffer.Get());
                 ToBackend(cmd->buffer)->TrackUsage();
                 break;
@@ -1590,7 +1590,7 @@ MaybeError CommandBuffer::ExecuteRenderPass(BeginRenderPassCmd* renderPass,
                 SetImmediatesCmd* cmd = iter->NextCommand<SetImmediatesCmd>();
                 Span<const uint8_t> data = iter->NextData<uint8_t>(cmd->size);
                 // TODO(https://crbug.com/532946455): Spanify ImmediateTracker.
-                immediates.SetImmediates(cmd->offset, data.data(), data.size());
+                immediates.SetImmediates(cmd->offset, data.data(), static_cast<uint32_t>(data.size()));
                 break;
             }
             default:
@@ -1639,7 +1639,7 @@ MaybeError CommandBuffer::ExecuteRenderPass(BeginRenderPassCmd* renderPass,
                 if (!attachmentsToDiscard.empty()) {
                     DAWN_GL_TRY(gl, BindFramebuffer(GL_DRAW_FRAMEBUFFER, fbo));
                     DAWN_GL_TRY(
-                        gl, InvalidateFramebuffer(GL_DRAW_FRAMEBUFFER, attachmentsToDiscard.size(),
+                        gl, InvalidateFramebuffer(GL_DRAW_FRAMEBUFFER, static_cast<GLsizei>(attachmentsToDiscard.size()),
                                                   attachmentsToDiscard.data()));
                 }
                 DAWN_GL_TRY(gl, DeleteFramebuffers(1, &fbo));
@@ -1788,7 +1788,7 @@ MaybeError DoTexSubImage(const OpenGLFunctions& gl,
                                     target, destination.mipLevel, dchecked_cast<uint32_t>(x),
                                     dchecked_cast<uint32_t>(y), dchecked_cast<uint32_t>(width),
                                     dchecked_cast<uint32_t>(height), format.internalFormat,
-                                    imageSize, data));
+                                    static_cast<GLsizei>(imageSize), data));
             } else if (target == GL_TEXTURE_CUBE_MAP) {
                 DAWN_ASSERT(texture->GetArrayLayers() == 6);
                 const uint8_t* pointer = static_cast<const uint8_t*>(data);
@@ -1800,7 +1800,7 @@ MaybeError DoTexSubImage(const OpenGLFunctions& gl,
                         gl, CompressedTexSubImage2D(
                                 cubeMapTarget, destination.mipLevel, dchecked_cast<uint32_t>(x),
                                 dchecked_cast<uint32_t>(y), dchecked_cast<uint32_t>(width),
-                                dchecked_cast<uint32_t>(height), format.internalFormat, imageSize,
+                                dchecked_cast<uint32_t>(height), format.internalFormat, static_cast<GLsizei>(imageSize),
                                 pointer));
                     DAWN_UNSAFE_TODO(pointer += bytesPerImage);
                 }
@@ -1814,7 +1814,7 @@ MaybeError DoTexSubImage(const OpenGLFunctions& gl,
                                     dchecked_cast<uint32_t>(y), dchecked_cast<uint32_t>(z),
                                     dchecked_cast<uint32_t>(width), dchecked_cast<uint32_t>(height),
                                     dchecked_cast<uint32_t>(copySize.depthOrArrayLayers),
-                                    format.internalFormat, imageSize, data));
+                                    format.internalFormat, static_cast<GLsizei>(imageSize), data));
                 DAWN_GL_TRY(gl, PixelStorei(GL_UNPACK_IMAGE_HEIGHT, 0));
             }
 
@@ -1833,7 +1833,7 @@ MaybeError DoTexSubImage(const OpenGLFunctions& gl,
                                         target, destination.mipLevel, dchecked_cast<uint32_t>(x),
                                         dchecked_cast<uint32_t>(y), dchecked_cast<uint32_t>(width),
                                         dchecked_cast<uint32_t>(height), format.internalFormat,
-                                        rowSize, d));
+                                        static_cast<GLsizei>(rowSize), d));
                     DAWN_UNSAFE_TODO(d += bytesPerRow);
                 }
             } else if (target == GL_TEXTURE_CUBE_MAP) {
@@ -1853,7 +1853,7 @@ MaybeError DoTexSubImage(const OpenGLFunctions& gl,
                                                                 dchecked_cast<uint32_t>(y),
                                                                 dchecked_cast<uint32_t>(width),
                                                                 dchecked_cast<uint32_t>(height),
-                                                                format.internalFormat, rowSize, d));
+                                                                format.internalFormat, static_cast<GLsizei>(rowSize), d));
                         DAWN_UNSAFE_TODO(d += bytesPerRow);
                     }
                 }
@@ -1873,7 +1873,7 @@ MaybeError DoTexSubImage(const OpenGLFunctions& gl,
                                     target, destination.mipLevel, dchecked_cast<uint32_t>(x),
                                     dchecked_cast<uint32_t>(y), dchecked_cast<uint32_t>(z),
                                     dchecked_cast<uint32_t>(width), dchecked_cast<uint32_t>(height),
-                                    1, format.internalFormat, rowSize, d));
+                                    1, format.internalFormat, static_cast<GLsizei>(rowSize), d));
                         DAWN_UNSAFE_TODO(d += bytesPerRow);
                     }
 

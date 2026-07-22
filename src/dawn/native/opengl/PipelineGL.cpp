@@ -155,7 +155,7 @@ MaybeError PipelineGL::InitializeBase(const OpenGLFunctions& gl,
         if (uniformsToSet.size() == 1) {
             DAWN_GL_TRY(gl, Uniform1i(location, uniformsToSet[0]));
         } else {
-            DAWN_GL_TRY(gl, Uniform1iv(location, uniformsToSet.size(), uniformsToSet.data()));
+            DAWN_GL_TRY(gl, Uniform1iv(location, static_cast<GLsizei>(uniformsToSet.size()), uniformsToSet.data()));
         }
     }
 

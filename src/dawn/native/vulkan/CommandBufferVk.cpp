@@ -414,7 +414,8 @@ class ImmediateTracker : public T {
                 GetImmediateIndexInPipeline(static_cast<uint32_t>(offset), pipelineMask) *
                 kImmediateElementByteSize;
             vk.CmdPushConstants(commandBuffer, layout, kImmediateShaderStages,
-                                pushConstantRangeStartOffset, size * kImmediateElementByteSize,
+                                pushConstantRangeStartOffset,
+                                static_cast<uint32_t>(size * kImmediateElementByteSize),
                                 this->mContent.template Get<uint32_t>(immediateContentStartOffset));
         }
 
@@ -526,9 +527,10 @@ MaybeError PrepareResourcesForSyncScope(Device* device,
 
     for (const ImageBarriers& barriers : {vertexImageBarriers, nonVertexImageBarriers}) {
         if (!barriers.imageBarriers.empty()) {
-            device->fn.CmdPipelineBarrier(
-                recordingContext->commandBuffer, barriers.srcStages, barriers.dstStages, 0, 0,
-                nullptr, 0, nullptr, barriers.imageBarriers.size(), barriers.imageBarriers.data());
+            device->fn.CmdPipelineBarrier(recordingContext->commandBuffer, barriers.srcStages,
+                                          barriers.dstStages, 0, 0, nullptr, 0, nullptr,
+                                          static_cast<uint32_t>(barriers.imageBarriers.size()),
+                                          barriers.imageBarriers.data());
         }
     }
     recordingContext->EmitBufferBarrierIfNecessary(device, vertexBufferBarrier);
@@ -966,7 +968,7 @@ MaybeError RecordBeginRenderPass(CommandRecordingContext* recordingContext,
         RenderPassCache::RenderPassInfo renderPassInfo;
         DAWN_TRY_ASSIGN(renderPassInfo, device->GetRenderPassCache()->GetRenderPass(query));
         renderPassVK = renderPassInfo.renderPass;
-        renderPassId = renderPassInfo.uniqueId;
+        renderPassId = dchecked_cast<uint32_t>(renderPassInfo.uniqueId);
     }
 
     // Query a framebuffer from the cache and gather the clear values for the attachments at the
@@ -1706,7 +1708,8 @@ MaybeError CommandBuffer::RecordComputePass(CommandRecordingContext* recordingCo
                 DAWN_ASSERT(cmd->size > 0);
                 Span<const uint8_t> data = mCommands.NextData<uint8_t>(cmd->size);
                 // TODO(https://crbug.com/532946455): Spanify ImmediateTracker.
-                state.immediates.SetImmediates(cmd->offset, data.data(), data.size());
+                state.immediates.SetImmediates(cmd->offset, data.data(),
+                                               static_cast<uint32_t>(data.size()));
                 break;
             }
 
@@ -1998,7 +2001,8 @@ MaybeError CommandBuffer::RecordRenderPass(CommandRecordingContext* recordingCon
                 DAWN_ASSERT(cmd->size > 0);
                 Span<const uint8_t> data = iter->NextData<uint8_t>(cmd->size);
                 // TODO(https://crbug.com/532946455): Spanify ImmediateTracker.
-                state.immediates.SetImmediates(cmd->offset, data.data(), data.size());
+                state.immediates.SetImmediates(cmd->offset, data.data(),
+                                               static_cast<uint32_t>(data.size()));
                 break;
             }
 
