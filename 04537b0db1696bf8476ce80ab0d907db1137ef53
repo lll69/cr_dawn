@@ -70,6 +70,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "685b4797_0067ba1b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002831
+      },
+      "writtenOn": "2026-07-22T18:50:56Z",
+      "side": 1,
+      "message": "g3 is hard... I can handle that for you when I roll it in then! LGTM!",
+      "parentUuid": "94a56670_8b480e91",
+      "revId": "04537b0db1696bf8476ce80ab0d907db1137ef53",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a97c19e4_4660e8b2",
