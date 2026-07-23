@@ -59,6 +59,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5252f110_13518084",
+        "filename": "src/dawn/native/MemoryBlockAllocator.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1003516
+      },
+      "writtenOn": "2026-07-23T06:19:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a483cb0f_24a9480f",
+      "range": {
+        "startLine": 40,
+        "startChar": 15,
+        "endLine": 40,
+        "endChar": 82
+      },
+      "revId": "a3f59e28818ac327e9bfe773b598edf5d71925c5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0d03b830_d45c03ff",
@@ -72,6 +96,30 @@
       "writtenOn": "2026-07-22T14:56:42Z",
       "side": 1,
       "message": "Preexisting but let\u0027s change the default block size to not be a power of two but slightly less than one (20 bytes?). Allocators are likely to use pool allocations with the same size together and use POT to differentiate between sizes, so the allocation of 16k + a bit (the malloc header for some implementation) will round up to the next size. Instead we want to select a size that will likely round to 16k. Let\u0027s have a constant and a small comment about it.",
+      "range": {
+        "startLine": 60,
+        "startChar": 53,
+        "endLine": 60,
+        "endChar": 58
+      },
+      "revId": "a3f59e28818ac327e9bfe773b598edf5d71925c5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6663d152_4136a313",
+        "filename": "src/dawn/native/MemoryBlockAllocator.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1003516
+      },
+      "writtenOn": "2026-07-23T06:19:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d03b830_d45c03ff",
       "range": {
         "startLine": 60,
         "startChar": 53,
@@ -99,6 +147,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d670802d_188e5a17",
+        "filename": "src/dawn/native/MemoryBlockAllocator.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1003516
+      },
+      "writtenOn": "2026-07-23T06:19:34Z",
+      "side": 1,
+      "message": "Done reducing the comment. Sorry for the verbosity. I was worried that some future readers might be confused about why the HeapArray is stored here.\n\nI don\u0027t know if we can move the class to cpp without making the code weird. The best way I know is using unique_ptr mFreeList. However it would make the implementation super awkward, we would have to use double deference `**` in the `MutexProtected`\u0027s Use lambda.",
+      "parentUuid": "6272a1d1_c0f57b76",
+      "revId": "a3f59e28818ac327e9bfe773b598edf5d71925c5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8c3c8417_d6cb96c3",
@@ -112,6 +178,24 @@
       "writtenOn": "2026-07-22T14:56:42Z",
       "side": 1,
       "message": "```suggestion\n        static FreeBlock* FromHeapArray(uint64_t serial, HeapArray\u003cstd::byte\u003e block);\n```",
+      "revId": "a3f59e28818ac327e9bfe773b598edf5d71925c5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b063c34_1ea4f359",
+        "filename": "src/dawn/native/MemoryBlockAllocator.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1003516
+      },
+      "writtenOn": "2026-07-23T06:19:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8c3c8417_d6cb96c3",
       "revId": "a3f59e28818ac327e9bfe773b598edf5d71925c5",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -133,6 +217,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f054cd88_43142a41",
+        "filename": "src/dawn/native/MemoryBlockAllocator.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1003516
+      },
+      "writtenOn": "2026-07-23T06:19:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "70ab8bc3_d2252b42",
+      "revId": "a3f59e28818ac327e9bfe773b598edf5d71925c5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0f066ec2_0ef6b3d6",
@@ -146,6 +248,24 @@
       "writtenOn": "2026-07-22T14:56:42Z",
       "side": 1,
       "message": "That\u0027s a guarantee of the standard ^^ I don\u0027t think we need to assert it.",
+      "revId": "a3f59e28818ac327e9bfe773b598edf5d71925c5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1ce493c_358e21c2",
+        "filename": "src/dawn/native/MemoryBlockAllocator.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1003516
+      },
+      "writtenOn": "2026-07-23T06:19:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0f066ec2_0ef6b3d6",
       "revId": "a3f59e28818ac327e9bfe773b598edf5d71925c5",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
