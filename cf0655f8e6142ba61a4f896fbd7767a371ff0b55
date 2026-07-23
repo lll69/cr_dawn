@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "046ff0ce_6c2c477f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-23T13:08:36Z",
+      "side": 1,
+      "message": "LGTM!",
+      "revId": "cf0655f8e6142ba61a4f896fbd7767a371ff0b55",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a81b75a5_e94ff1ee",
+        "filename": "src/dawn/utils/TerribleCommandBuffer.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-23T13:08:36Z",
+      "side": 1,
+      "message": "This comment doesn\u0027t matter anymore with the `std::optional`.",
+      "revId": "cf0655f8e6142ba61a4f896fbd7767a371ff0b55",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
