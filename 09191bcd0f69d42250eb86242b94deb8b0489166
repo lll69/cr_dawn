@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02bd1797_58f7013a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-23T14:21:52Z",
+      "side": 1,
+      "message": "LGTM!",
+      "revId": "09191bcd0f69d42250eb86242b94deb8b0489166",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1681349d_3d0e0bec",
+        "filename": "src/dawn/native/CommandEncoder.cpp",
+        "patchSetId": 15
+      },
+      "lineNbr": 638,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-23T14:21:52Z",
+      "side": 1,
+      "message": "u-nit: templating seems overkill for a 4 statement function with two variants?",
+      "revId": "09191bcd0f69d42250eb86242b94deb8b0489166",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbba09f7_a190cd24",
+        "filename": "src/dawn/native/Device.cpp",
+        "patchSetId": 15
+      },
+      "lineNbr": 2595,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-23T14:21:52Z",
+      "side": 1,
+      "message": "We no longer uses these macros (I thought we had removed them) but even then `[[un/likely]]` can pessimize terribly so unless we\u0027re fine with code being a LOT slower (like in error cases), we should just let the branch predictor do its job.\n\nAlso it would be nice to not have the device care about load/store ops. Can we have a `bool IsTileBasedRenderer()` and do move the logic to `CommandEncoder.cpp`?",
+      "revId": "09191bcd0f69d42250eb86242b94deb8b0489166",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a645fb4_e1d98f76",
+        "filename": "src/dawn/tests/unittests/validation/RenderPassDescriptorValidationTests.cpp",
+        "patchSetId": 15
+      },
+      "lineNbr": 2950,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-23T14:21:52Z",
+      "side": 1,
+      "message": "Could we have an end2end test with transient attachments as well to make sure that we correctly use Clear/Discard?",
+      "revId": "09191bcd0f69d42250eb86242b94deb8b0489166",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
