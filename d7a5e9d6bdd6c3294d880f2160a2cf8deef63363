@@ -20,6 +20,103 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b526d4c7_efedee5b",
+        "filename": "src/dawn/native/metal/CommandBufferMTL.mm",
+        "patchSetId": 25
+      },
+      "lineNbr": 471,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-23T13:47:37Z",
+      "side": 1,
+      "message": "Why is this still needed? I see [2] as well but don\u0027t understand what requires it.",
+      "range": {
+        "startLine": 471,
+        "startChar": 7,
+        "endLine": 471,
+        "endChar": 82
+      },
+      "revId": "d7a5e9d6bdd6c3294d880f2160a2cf8deef63363",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f673fd86_37328062",
+        "filename": "src/dawn/native/metal/CommandBufferMTL.mm",
+        "patchSetId": 25
+      },
+      "lineNbr": 587,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-23T13:47:37Z",
+      "side": 1,
+      "message": "Can we just factor the code in PipelineLayoutMTL.h and avoid make here and [1] reference each other, or even explain exactly what they compute? The layout decides (or the pipeline, either way).",
+      "revId": "d7a5e9d6bdd6c3294d880f2160a2cf8deef63363",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f916d0c6_3854b8e6",
+        "filename": "src/dawn/native/metal/CommandBufferMTL.mm",
+        "patchSetId": 25
+      },
+      "lineNbr": 603,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-23T13:47:37Z",
+      "side": 1,
+      "message": "[2]",
+      "revId": "d7a5e9d6bdd6c3294d880f2160a2cf8deef63363",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a524a304_028e745b",
+        "filename": "src/dawn/native/metal/CommandBufferMTL.mm",
+        "patchSetId": 25
+      },
+      "lineNbr": 624,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-23T13:47:37Z",
+      "side": 1,
+      "message": "Again whyyyyyyyyyy????",
+      "revId": "d7a5e9d6bdd6c3294d880f2160a2cf8deef63363",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cac45ac7_69be171d",
+        "filename": "src/dawn/native/metal/CommandBufferMTL.mm",
+        "patchSetId": 25
+      },
+      "lineNbr": 630,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-23T13:47:37Z",
+      "side": 1,
+      "message": "WriteImmediates does uses a 4 byte granularity so I don\u0027t quite get this.",
+      "range": {
+        "startLine": 630,
+        "startChar": 0,
+        "endLine": 630,
+        "endChar": 4
+      },
+      "revId": "d7a5e9d6bdd6c3294d880f2160a2cf8deef63363",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "146175b5_8a04657d",
         "filename": "src/dawn/native/metal/CommandBufferMTL.mm",
         "patchSetId": 25
@@ -31,6 +128,23 @@
       "writtenOn": "2026-07-23T08:51:11Z",
       "side": 1,
       "message": "TBH, for security issue https://issues.chromium.org/u/1/issues/536438952, in this CL we pack elements tightly and eliminate the base that offset calculation is RoundUp but the maxImmediateBlockSize is not. But still do round up here to prevent it.",
+      "revId": "d7a5e9d6bdd6c3294d880f2160a2cf8deef63363",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8517a59b_55b7d9d4",
+        "filename": "src/dawn/native/metal/ShaderModuleMTL.mm",
+        "patchSetId": 25
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-23T13:47:37Z",
+      "side": 1,
+      "message": "[1]",
       "revId": "d7a5e9d6bdd6c3294d880f2160a2cf8deef63363",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
