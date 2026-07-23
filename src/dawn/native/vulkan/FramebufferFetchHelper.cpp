@@ -29,6 +29,7 @@
 
 #include <utility>
 
+#include "dawn/common/GPUInfo_autogen.h"
 #include "src/dawn/native/Error.h"
 #include "src/dawn/native/vulkan/DeviceVk.h"
 #include "src/dawn/native/vulkan/ShaderModuleVk.h"
@@ -67,6 +68,10 @@ ResultOrError<VkDescriptorSetLayout> MakeFramebufferFetchLayout(Device* device,
 }
 
 }  // namespace
+
+bool FramebufferFetchHelper::VendorSupportsCoherentRasterization(PCIVendorID vendorId) {
+    return gpu_info::IsARM(vendorId);
+}
 
 FramebufferFetchHelper::FramebufferFetchHelper(Device* device) : mDevice(device) {
     DAWN_ASSERT(mDevice);
