@@ -22,6 +22,30 @@
       },
       "revId": "b5b21178089bb112e26c9c941cf9f0a23a3c77b6",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a1e1583_8ffec64e",
+        "filename": "src/dawn/native/ResourceTable.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-23T16:06:47Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "0af24eec_608f3042",
+      "range": {
+        "startLine": 114,
+        "startChar": 1,
+        "endLine": 116,
+        "endChar": 1
+      },
+      "revId": "b5b21178089bb112e26c9c941cf9f0a23a3c77b6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
