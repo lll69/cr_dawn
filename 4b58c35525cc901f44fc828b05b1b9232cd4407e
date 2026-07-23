@@ -36,6 +36,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5522100_ae027bed",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1002831
+      },
+      "writtenOn": "2026-07-23T21:06:11Z",
+      "side": 1,
+      "message": "The downside of this is just that we align to 8 instead of 4 for the allocation right? I feel like its fine for now?",
+      "parentUuid": "8a21e953_5a2cf6a7",
+      "revId": "4b58c35525cc901f44fc828b05b1b9232cd4407e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "65a6fd9b_75984b57",
@@ -184,6 +202,30 @@
       "side": 1,
       "message": "We could, but we shouldn\u0027t ever produce a validation error in reentrant use so it seems unnecessary, and instead fine to crash when we do something wrong? It could use a `GetMappedRangeInternal` that\u0027s the one returning an `std::optional` which would also be used for `APIGetMappedRange`?",
       "parentUuid": "9ecf5bef_13827d07",
+      "range": {
+        "startLine": 811,
+        "startChar": 0,
+        "endLine": 811,
+        "endChar": 15
+      },
+      "revId": "4b58c35525cc901f44fc828b05b1b9232cd4407e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3cb2a050_5761c35b",
+        "filename": "src/dawn/native/Buffer.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 811,
+      "author": {
+        "id": 1002831
+      },
+      "writtenOn": "2026-07-23T21:06:11Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "15f2fa70_bd78c7fb",
       "range": {
         "startLine": 811,
         "startChar": 0,
