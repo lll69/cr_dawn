@@ -81,6 +81,24 @@
       "parentUuid": "1249a834_fd988ec2",
       "revId": "8f54d958fd279f2de07f81744838b279a643efb4",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef70d443_103475cb",
+        "filename": "src/tint/lang/msl/writer/writer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2026-07-23T18:19:27Z",
+      "side": 1,
+      "message": "Ah, i wrote a poor error message, heh. It kinda makes sense in context of the transform it\u0027s in but it isn\u0027t great.\n\nMaybe change this to something like `dynamic offset supplied for a non-buffer type inside an argument buffer` to make it clearer?",
+      "parentUuid": "c7d8531f_996ae878",
+      "revId": "8f54d958fd279f2de07f81744838b279a643efb4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
