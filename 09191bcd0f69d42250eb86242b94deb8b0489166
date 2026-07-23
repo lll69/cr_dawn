@@ -35,6 +35,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8231cb50_594c5143",
+        "filename": "src/dawn/native/CommandEncoder.cpp",
+        "patchSetId": 15
+      },
+      "lineNbr": 638,
+      "author": {
+        "id": 1003501
+      },
+      "writtenOn": "2026-07-23T15:35:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1681349d_3d0e0bec",
+      "revId": "09191bcd0f69d42250eb86242b94deb8b0489166",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fbba09f7_a190cd24",
@@ -52,6 +70,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fafbe611_0e718bf1",
+        "filename": "src/dawn/native/Device.cpp",
+        "patchSetId": 15
+      },
+      "lineNbr": 2595,
+      "author": {
+        "id": 1003501
+      },
+      "writtenOn": "2026-07-23T15:35:50Z",
+      "side": 1,
+      "message": "Done removing DAWN_LIKELY.\n\nBut I would prefer keeping the load/store ops in the Device for now. In future, the backend might want to override the default load/store ops.",
+      "parentUuid": "fbba09f7_a190cd24",
+      "revId": "09191bcd0f69d42250eb86242b94deb8b0489166",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6a645fb4_e1d98f76",
@@ -65,6 +101,24 @@
       "writtenOn": "2026-07-23T14:21:52Z",
       "side": 1,
       "message": "Could we have an end2end test with transient attachments as well to make sure that we correctly use Clear/Discard?",
+      "revId": "09191bcd0f69d42250eb86242b94deb8b0489166",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6917bdc_60fd6bb8",
+        "filename": "src/dawn/tests/unittests/validation/RenderPassDescriptorValidationTests.cpp",
+        "patchSetId": 15
+      },
+      "lineNbr": 2950,
+      "author": {
+        "id": 1003501
+      },
+      "writtenOn": "2026-07-23T15:35:50Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "6a645fb4_e1d98f76",
       "revId": "09191bcd0f69d42250eb86242b94deb8b0489166",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }

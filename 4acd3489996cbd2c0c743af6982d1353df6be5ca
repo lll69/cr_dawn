@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f5802dd_55343366",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003501
+      },
+      "writtenOn": "2026-07-23T15:35:50Z",
+      "side": 1,
+      "message": "Please re-stamp. This CL was uploaded by my chromium.org account so the +1 won\u0027t be sticky. Thanks",
+      "revId": "4acd3489996cbd2c0c743af6982d1353df6be5ca",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
