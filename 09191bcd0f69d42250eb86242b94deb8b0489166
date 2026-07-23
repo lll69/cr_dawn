@@ -90,6 +90,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4cf53c3d_9ed7e2b2",
+        "filename": "src/dawn/native/Device.cpp",
+        "patchSetId": 15
+      },
+      "lineNbr": 2595,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-23T15:41:27Z",
+      "side": 1,
+      "message": "Uuuuh do you see an actual use case? I feel like even if there is (and not just deciding on tiler vs. not) we can then change the backend interface to say whether it should prefer load or clear, but expose that on the device and move most of the code in `CommandEncoder.cpp`",
+      "parentUuid": "fafbe611_0e718bf1",
+      "revId": "09191bcd0f69d42250eb86242b94deb8b0489166",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6a645fb4_e1d98f76",
         "filename": "src/dawn/tests/unittests/validation/RenderPassDescriptorValidationTests.cpp",
         "patchSetId": 15
