@@ -99,6 +99,24 @@
       "parentUuid": "c7d8531f_996ae878",
       "revId": "8f54d958fd279f2de07f81744838b279a643efb4",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed987c98_1070c6ca",
+        "filename": "src/tint/lang/msl/writer/writer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2026-07-23T20:21:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ef70d443_103475cb",
+      "revId": "8f54d958fd279f2de07f81744838b279a643efb4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
