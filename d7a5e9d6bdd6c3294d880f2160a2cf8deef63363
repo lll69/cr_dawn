@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e852d3c_9ffb8cc3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 25
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3758334
+      },
+      "writtenOn": "2026-07-23T08:51:11Z",
+      "side": 1,
+      "message": "PTAL this CL. It changes both API side and tint side.\n\nCopy the question from last CL:\n@Dan https://dawn-review.googlesource.com/c/dawn/+/325435 added validation in resolver level but doesn\u0027t touch PrepareImmediateData transform. All internal immediates are added through that transform.\n\nDo you think we could keep PrepareImmediateData current form which doesn\u0027t validate the array or we should update it to validate immediate type and add property for exception control?",
+      "revId": "d7a5e9d6bdd6c3294d880f2160a2cf8deef63363",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "146175b5_8a04657d",
+        "filename": "src/dawn/native/metal/CommandBufferMTL.mm",
+        "patchSetId": 25
+      },
+      "lineNbr": 635,
+      "author": {
+        "id": 3758334
+      },
+      "writtenOn": "2026-07-23T08:51:11Z",
+      "side": 1,
+      "message": "TBH, for security issue https://issues.chromium.org/u/1/issues/536438952, in this CL we pack elements tightly and eliminate the base that offset calculation is RoundUp but the maxImmediateBlockSize is not. But still do round up here to prevent it.",
+      "revId": "d7a5e9d6bdd6c3294d880f2160a2cf8deef63363",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
