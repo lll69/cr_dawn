@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fd75c35_a0ff22de",
+        "filename": "src/tint/lang/msl/writer/writer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2026-07-23T16:40:04Z",
+      "side": 1,
+      "message": "Could probably be an ASSERT I think?",
+      "range": {
+        "startLine": 203,
+        "startChar": 0,
+        "endLine": 205,
+        "endChar": 13
+      },
+      "revId": "8f54d958fd279f2de07f81744838b279a643efb4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1249a834_fd988ec2",
+        "filename": "src/tint/lang/msl/writer/writer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2026-07-23T16:40:04Z",
+      "side": 1,
+      "message": "What does `non_buffer type` mean here? It seems like it\u0027s a non-uniform or storage buffer which is being accessed through an argument buffer?",
+      "revId": "8f54d958fd279f2de07f81744838b279a643efb4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
