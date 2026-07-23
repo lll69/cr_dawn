@@ -1660,7 +1660,14 @@ var LibraryWebGPU = {
     var desc = WebGPU.makeComputePipelineDesc(descriptor);
     var device = WebGPU.getJsObject(devicePtr);
     {{{ runtimeKeepalivePush() }}} // createComputePipelineAsync
-    WebGPU.Internals.futureInsert(futureId, device.createComputePipelineAsync(desc).then((pipeline) => {
+    var promise = Promise.race([
+      device.createComputePipelineAsync(desc),
+      device.lost.then((info) => Promise.reject({
+        message: info.message || 'Device lost during compute pipeline creation.',
+        reason: 'internal',
+      })),
+    ]);
+    WebGPU.Internals.futureInsert(futureId, promise.then((pipeline) => {
       {{{ runtimeKeepalivePop() }}} // createComputePipelineAsync fulfilled
       callUserCallback(() => {
         WebGPU.Internals.jsObjectInsert(pipelinePtr, pipeline);
@@ -1774,7 +1781,14 @@ var LibraryWebGPU = {
     var desc = WebGPU.makeRenderPipelineDesc(descriptor);
     var device = WebGPU.getJsObject(devicePtr);
     {{{ runtimeKeepalivePush() }}} // createRenderPipelineAsync
-    WebGPU.Internals.futureInsert(futureId, device.createRenderPipelineAsync(desc).then((pipeline) => {
+    var promise = Promise.race([
+      device.createRenderPipelineAsync(desc),
+      device.lost.then((info) => Promise.reject({
+        message: info.message || 'Device lost during render pipeline creation.',
+        reason: 'internal',
+      })),
+    ]);
+    WebGPU.Internals.futureInsert(futureId, promise.then((pipeline) => {
       {{{ runtimeKeepalivePop() }}} // createRenderPipelineAsync fulfilled
       callUserCallback(() => {
         WebGPU.Internals.jsObjectInsert(pipelinePtr, pipeline);
