@@ -51,6 +51,24 @@
       "message": "LGTM! Jiawei FYI",
       "revId": "6d5f1781ec1bf99e5039bb32a9eccf3cbd3a11ab",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da27e689_b7848fe8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3460112
+      },
+      "writtenOn": "2026-07-23T15:04:31Z",
+      "side": 1,
+      "message": "The HLSL generated is pretty straightforward, and the same for FXC and DXC (`@builtin(primitive_index)` becomes `SV_PrimitiveId`). Likely a driver bug since it\u0027s Intel-specific and the CTS tests are passing on Intel Windows bots when DXC is enabled, then failing on the same machines when DXC is disabled.\n\n@Jiawei what would be the best place to file a bug for the DXBC driver?",
+      "parentUuid": "dfdaa87e_786faff2",
+      "revId": "6d5f1781ec1bf99e5039bb32a9eccf3cbd3a11ab",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
