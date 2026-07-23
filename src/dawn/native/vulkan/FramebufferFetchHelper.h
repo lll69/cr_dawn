@@ -28,6 +28,7 @@
 #ifndef SRC_DAWN_NATIVE_VULKAN_FRAMEBUFFER_FETCH_H_
 #define SRC_DAWN_NATIVE_VULKAN_FRAMEBUFFER_FETCH_H_
 
+#include "src/dawn/common/GPUInfo_autogen.h"
 #include "src/dawn/common/MutexProtected.h"
 #include "src/dawn/common/Ref.h"
 #include "src/dawn/common/vulkan_platform.h"
@@ -42,6 +43,8 @@ namespace dawn::native::vulkan {
 // to implement FramebufferFetch.
 class FramebufferFetchHelper {
   public:
+    static bool VendorSupportsCoherentRasterization(PCIVendorID vendorId);
+
     explicit FramebufferFetchHelper(Device* device);
     ~FramebufferFetchHelper();
 
