@@ -436,7 +436,7 @@ MaybeError ValidateStaticSamplersWithSampledTextures(
         APIBindingIndex apiIndex = layout->GetBindingMap().at(BindingNumber(entry.binding));
         const auto& bindingInfo = layout->GetAPIBindingInfo(apiIndex);
         if (std::holds_alternative<TextureBindingInfo>(bindingInfo.bindingLayout)) {
-            textureIndexToEntryIndex[layout->AsBindingIndex(apiIndex)] = i;
+            textureIndexToEntryIndex[layout->AsBindingIndex(apiIndex)] = static_cast<uint32_t>(i);
         }
     }
 
@@ -491,7 +491,7 @@ MaybeError ValidateStaticSamplersWithSampledTextures(
             layout->GetAPIBindingInfo(bindingMap.at(BindingNumber(entry.binding)));
         if (std::holds_alternative<TextureBindingInfo>(bindingInfo.bindingLayout) &&
             entry.textureView && entry.textureView->IsYCbCr()) {
-            DAWN_INVALID_IF(!sampledYcbcrTextures.test(i),
+            DAWN_INVALID_IF(!sampledYcbcrTextures.test(static_cast<uint32_t>(i)),
                             "YCbCr texture at binding (%u) is not sampled by a static sampler.",
                             entry.binding);
         }
