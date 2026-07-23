@@ -88,6 +88,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4cd60b7_f24e18e6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3758334
+      },
+      "writtenOn": "2026-07-23T03:23:06Z",
+      "side": 1,
+      "message": "Mark this as resolved and bring this question to next CL.",
+      "parentUuid": "841bb004_f8bda61a",
+      "revId": "5588fb74730bddbbcc9595dc4c34a0c01c24c71a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "77bfe788_ce101201",
