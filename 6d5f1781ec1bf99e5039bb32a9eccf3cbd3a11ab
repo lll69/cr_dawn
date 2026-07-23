@@ -16,6 +16,41 @@
       "message": "@Corentin for review in case you have any background on why this feature shouldn\u0027t be disabled on this subset.",
       "revId": "6d5f1781ec1bf99e5039bb32a9eccf3cbd3a11ab",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfdaa87e_786faff2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-23T13:39:44Z",
+      "side": 1,
+      "message": "We can disable it, though it would be nice to root cause why it is failing: just a driver bug, or something about the HLSL that Tint produces?",
+      "parentUuid": "00cf2312_6c2736d2",
+      "revId": "6d5f1781ec1bf99e5039bb32a9eccf3cbd3a11ab",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c67b76e_50bc534a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-23T13:39:44Z",
+      "side": 1,
+      "message": "LGTM! Jiawei FYI",
+      "revId": "6d5f1781ec1bf99e5039bb32a9eccf3cbd3a11ab",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
