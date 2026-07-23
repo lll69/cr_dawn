@@ -18,6 +18,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a21e953_5a2cf6a7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-23T19:36:38Z",
+      "side": 1,
+      "message": "Loko, any opinion about this?",
+      "parentUuid": "e7aad31f_549c08ad",
+      "revId": "4b58c35525cc901f44fc828b05b1b9232cd4407e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "65a6fd9b_75984b57",
@@ -58,6 +76,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "34f9c58d_6a72fa4e",
+        "filename": "src/dawn/native/BlitBufferToDepthStencil.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-23T19:36:38Z",
+      "side": 1,
+      "message": "We didn\u0027t have a use for it yet but yeah it could be in utils (it didn\u0027t exist at the time).",
+      "parentUuid": "575545b3_3eac7b62",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 36
+      },
+      "revId": "4b58c35525cc901f44fc828b05b1b9232cd4407e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "70b6f122_698be9aa",
@@ -71,6 +113,30 @@
       "writtenOn": "2026-07-22T21:46:26Z",
       "side": 1,
       "message": "nit. Does this work if we just do `@size(16) srcOrigin: vec3u`? Same below for `srcExtent`",
+      "range": {
+        "startLine": 218,
+        "startChar": 8,
+        "endLine": 219,
+        "endChar": 19
+      },
+      "revId": "4b58c35525cc901f44fc828b05b1b9232cd4407e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23f517b3_58d64032",
+        "filename": "src/dawn/native/BlitTextureToBuffer.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-23T19:36:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "70b6f122_698be9aa",
       "range": {
         "startLine": 218,
         "startChar": 8,
@@ -106,6 +172,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "15f2fa70_bd78c7fb",
+        "filename": "src/dawn/native/Buffer.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 811,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-23T19:36:38Z",
+      "side": 1,
+      "message": "We could, but we shouldn\u0027t ever produce a validation error in reentrant use so it seems unnecessary, and instead fine to crash when we do something wrong? It could use a `GetMappedRangeInternal` that\u0027s the one returning an `std::optional` which would also be used for `APIGetMappedRange`?",
+      "parentUuid": "9ecf5bef_13827d07",
+      "range": {
+        "startLine": 811,
+        "startChar": 0,
+        "endLine": 811,
+        "endChar": 15
+      },
+      "revId": "4b58c35525cc901f44fc828b05b1b9232cd4407e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d7a9e916_af84c800",
         "filename": "src/dawn/native/Buffer.h",
         "patchSetId": 9
@@ -117,6 +207,30 @@
       "writtenOn": "2026-07-22T21:46:26Z",
       "side": 1,
       "message": "Could this be `ReinterpretSpan\u003cT\u003e(...).data()`? Or alternatively `GetMappedRangeSpan\u003cT\u003e().data()`?",
+      "range": {
+        "startLine": 178,
+        "startChar": 15,
+        "endLine": 178,
+        "endChar": 72
+      },
+      "revId": "4b58c35525cc901f44fc828b05b1b9232cd4407e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a88ab33_515dc40f",
+        "filename": "src/dawn/native/Buffer.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-23T19:36:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d7a9e916_af84c800",
       "range": {
         "startLine": 178,
         "startChar": 15,
@@ -140,6 +254,30 @@
       "writtenOn": "2026-07-22T21:46:26Z",
       "side": 1,
       "message": "nit. Can probably use `CopyFrom` here and remove the TODO?",
+      "range": {
+        "startLine": 393,
+        "startChar": 4,
+        "endLine": 394,
+        "endChar": 75
+      },
+      "revId": "4b58c35525cc901f44fc828b05b1b9232cd4407e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09927412_eaaf7b82",
+        "filename": "src/dawn/native/null/DeviceNull.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-23T19:36:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "90715d94_4ec81400",
       "range": {
         "startLine": 393,
         "startChar": 4,

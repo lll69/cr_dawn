@@ -22,6 +22,30 @@
       },
       "revId": "17771d72340995d56c39a514acf7f13d6674335c",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89025920_64fd124c",
+        "filename": "src/dawn/native/Buffer.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-23T19:36:38Z",
+      "side": 0,
+      "message": "We should wait for Kai to come back for sure. The version of `GetMappedRange` in this CL could change to query the backend to return a span for the currently mapped range only and use that. By changing the backend interface (which we need to do to spanify anyway) I believe that we could solve Kai\u0027s concerns without introducing heavier machinery with `CurrentMapping`.",
+      "parentUuid": "7755ed11_b5d92619",
+      "range": {
+        "startLine": 166,
+        "startChar": 4,
+        "endLine": 174,
+        "endChar": 6
+      },
+      "revId": "17771d72340995d56c39a514acf7f13d6674335c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
