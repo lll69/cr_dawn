@@ -68,7 +68,9 @@ void GPUResourceTable::update(Napi::Env env,
         return;
     }
 
-    table_.Update(slot, &binding);
+    if (table_.Update(slot, &binding) != wgpu::Status::Success) {
+        Errors::OperationError(env).ThrowAsJavaScriptException();
+    }
 }
 
 interop::GPUIndex32 GPUResourceTable::insertBinding(Napi::Env env,
@@ -89,7 +91,9 @@ interop::GPUIndex32 GPUResourceTable::insertBinding(Napi::Env env,
 }
 
 void GPUResourceTable::removeBinding(Napi::Env, interop::GPUIndex32 slot) {
-    table_.RemoveBinding(slot);
+    if (table_.RemoveBinding(slot) != wgpu::Status::Success) {
+        Errors::OperationError(env).ThrowAsJavaScriptException();
+    }
 }
 
 }  // namespace wgpu::binding
