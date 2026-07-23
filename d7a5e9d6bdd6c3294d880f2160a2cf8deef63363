@@ -43,6 +43,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "712298e5_ebf3831e",
+        "filename": "src/dawn/native/metal/CommandBufferMTL.mm",
+        "patchSetId": 25
+      },
+      "lineNbr": 471,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2026-07-23T13:48:33Z",
+      "side": 1,
+      "message": "I don\u0027t understand this comment, the rounding up my not add any entries, it just makes it a multiple of 4, so it may not have provided capacity for the length?",
+      "revId": "d7a5e9d6bdd6c3294d880f2160a2cf8deef63363",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f673fd86_37328062",
         "filename": "src/dawn/native/metal/CommandBufferMTL.mm",
         "patchSetId": 25
@@ -54,6 +71,23 @@
       "writtenOn": "2026-07-23T13:47:37Z",
       "side": 1,
       "message": "Can we just factor the code in PipelineLayoutMTL.h and avoid make here and [1] reference each other, or even explain exactly what they compute? The layout decides (or the pipeline, either way).",
+      "revId": "d7a5e9d6bdd6c3294d880f2160a2cf8deef63363",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2873e6d4_60cc7628",
+        "filename": "src/dawn/native/metal/CommandBufferMTL.mm",
+        "patchSetId": 25
+      },
+      "lineNbr": 588,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2026-07-23T13:48:33Z",
+      "side": 1,
+      "message": "```suggestion\n        // described in PipelineLayoutMTL.h. The sizes are a tightly packed array\u003cu32\u003e placed\n```",
       "revId": "d7a5e9d6bdd6c3294d880f2160a2cf8deef63363",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -88,6 +122,23 @@
       "writtenOn": "2026-07-23T13:47:37Z",
       "side": 1,
       "message": "Again whyyyyyyyyyy????",
+      "revId": "d7a5e9d6bdd6c3294d880f2160a2cf8deef63363",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9f05e2e_1c03cd83",
+        "filename": "src/dawn/native/metal/CommandBufferMTL.mm",
+        "patchSetId": 25
+      },
+      "lineNbr": 624,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2026-07-23T13:48:33Z",
+      "side": 1,
+      "message": "Same comment as above, i don\u0027t understand the capacity headroom comment.",
       "revId": "d7a5e9d6bdd6c3294d880f2160a2cf8deef63363",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },

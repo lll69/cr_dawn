@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93dfc4f6_9f28b2d3",
+        "filename": "src/dawn/native/metal/CommandBufferMTL.mm",
+        "patchSetId": 25
+      },
+      "lineNbr": 509,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2026-07-23T13:48:33Z",
+      "side": 0,
+      "message": "So, the assumption in here is that the buffer will already be aligned at 4 bytes due to the requirements of immediate data?",
+      "revId": "c72302551e7d74394bfaaad32d3053a646a3cc58",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
