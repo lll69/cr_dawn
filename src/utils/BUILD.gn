@@ -188,10 +188,11 @@ config("dawn_warnings") {
     # TODO(https://crbug.com/523358231): Enable more warnings.
 
     # P0. Most likely to help with hardening.
-    cflags += [
-      # Arithmetic
-      "-Wno-shorten-64-to-32",
-    ]
+    # Enable shorten-64-to-32 only on 64-bit to cleanup progressively.
+    if (current_cpu != "x64" && current_cpu != "arm64" &&
+        current_cpu != "riscv64") {
+      cflags += [ "-Wno-shorten-64-to-32" ]
+    }
 
     # P1. Likely to help with hardening.
     cflags += [
