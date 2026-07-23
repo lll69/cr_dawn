@@ -16,6 +16,23 @@
       "message": "PTAL, thanks!",
       "revId": "ae1d3b23c55061edd6b7923212bac0264d44d88e",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e59a890e_3848a0e8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-23T06:30:09Z",
+      "side": 1,
+      "message": "Can you detail what the build issue was? LGTM to land anyway.",
+      "revId": "ae1d3b23c55061edd6b7923212bac0264d44d88e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
