@@ -65,7 +65,7 @@ const uint16_t& DriverVersion::operator[](size_t i) const {
 }
 
 uint32_t DriverVersion::size() const {
-    return mDriverVersion.size();
+    return static_cast<uint32_t>(mDriverVersion.size());
 }
 
 std::string DriverVersion::ToString() const {
