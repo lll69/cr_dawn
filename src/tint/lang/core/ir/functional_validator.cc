@@ -48,6 +48,7 @@
 #include "src/tint/lang/core/type/memory_view.h"
 #include "src/tint/lang/core/type/pointer.h"
 #include "src/tint/lang/core/type/reference.h"
+#include "src/tint/lang/core/type/swizzle_view.h"
 #include "src/tint/lang/core/type/u32.h"
 #include "src/tint/lang/core/type/u64.h"
 #include "src/tint/lang/core/type/u8.h"
@@ -991,6 +992,12 @@ void Functional::CheckLoad(const Load* l) {
         return;
     }
 
+    if (mv->Is<core::type::SwizzleView>() &&
+        !ir_.properties.Contains(Property::kAllowSwizzleView)) {
+        AddError(l, Load::kFromOperandOffset) << "swizzle view load is not allowed in this module";
+        return;
+    }
+
     if (mv->Access() != core::Access::kRead && mv->Access() != core::Access::kReadWrite) {
         AddError(l, Load::kFromOperandOffset)
             << "load source operand has a non-readable access type, "
@@ -1021,6 +1028,12 @@ void Functional::CheckStore(const Store* s) {
     if (!mv) {
         AddError(s, Store::kToOperandOffset)
             << "store target operand " << NameOf(to->Type()) << " is not a memory view";
+        return;
+    }
+
+    if (mv->Is<core::type::SwizzleView>() &&
+        !ir_.properties.Contains(Property::kAllowSwizzleView)) {
+        AddError(s, Store::kToOperandOffset) << "swizzle view store is not allowed in this module";
         return;
     }
 
@@ -1269,6 +1282,13 @@ void Functional::CheckSwizzle(const Swizzle* s) {
     auto* elem_ty = src_vec->Elements().type;
     auto* expected_ty = type_mgr_.MatchWidth(elem_ty, indices.Length());
     auto* result_ty = s->Result()->Type();
+
+    if (result_ty->Is<core::type::SwizzleView>() &&
+        !ir_.properties.Contains(Property::kAllowSwizzleView)) {
+        AddError(s) << "swizzle views are not allowed in this module";
+        return;
+    }
+
     if (result_ty != expected_ty) {
         AddError(s) << "result type " << NameOf(result_ty) << " does not match expected type, "
                     << NameOf(expected_ty);

@@ -102,6 +102,8 @@ enum class Property : uint8_t {
     kAllowUnannotatedModuleIOVariables,
     /// Allows access instructions to create pointers to vector elements.
     kAllowVectorElementPointer,
+    /// Allows SwizzleView memory view to be used for swizzles, loads and stores.
+    kAllowSwizzleView,
 
     /// Disallow use of the min/max/clamp builtins with vector types.
     kDisallowVectorMinMaxClamp,
@@ -142,6 +144,7 @@ auto& operator<<(STREAM& out, Property p) {
         CASE(AllowStructMatrixDecorations);
         CASE(AllowUnannotatedModuleIOVariables);
         CASE(AllowVectorElementPointer);
+        CASE(AllowSwizzleView);
         CASE(AllowBufferTypes);
         CASE(Allow16BitFloats);
         CASE(DisallowVectorMinMaxClamp);
