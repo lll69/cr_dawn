@@ -3351,15 +3351,33 @@ bool Validator::Assignment(const ast::Statement* a, const core::type::Type* rhs_
     auto const* lhs_sem = sem_.GetVal(lhs);
     auto const* lhs_ty = lhs_sem->Type();
 
+    // An assignment target must be a reference or a swizzle view.
     const core::type::MemoryView* lhs_ref = lhs_ty->As<core::type::Reference>();
-
-    // Allow lhs_ref to be a swizzle view if the swizzle assignment language feature is enabled.
-    if (!lhs_ref &&
-        allowed_features_.features.contains(wgsl::LanguageFeature::kSwizzleAssignment)) {
+    if (!lhs_ref) {
         lhs_ref = lhs_ty->As<core::type::SwizzleView>();
+    }
 
-        if (!SwizzleAssignment(lhs_sem->As<sem::Swizzle>(), lhs->source)) {
-            return false;
+    if (lhs_ref) {
+        if (allowed_features_.features.contains(wgsl::LanguageFeature::kSwizzleAssignment)) {
+            // Validate swizzle assignments if language feature is enabled.
+            auto* swizzle = lhs_sem->As<sem::Swizzle>();
+            if (swizzle && !SwizzleAssignment(swizzle, lhs->source)) {
+                return false;
+            }
+        } else {
+            // SwizzleViews are not permitted anywhere on the LHS when the swizzle assignment
+            // language feature is disabled. For example:
+            //   v.x = 1.0 is a sem::Swizzle, but does not have type SwizzleView. VALID.
+            //   v.xyx.x = 1.0 is a sem::Swizzle, and does have a nested type SwizzleView. INVALID.
+            auto* current = lhs_sem;
+            while (current) {
+                if (current->Type()->Is<core::type::SwizzleView>()) {
+                    lhs_ref = nullptr;  // Disallow assignment.
+                    break;
+                }
+                auto* acc = current->As<sem::AccessorExpression>();
+                current = acc && acc->Object() ? acc->Object()->UnwrapLoad() : nullptr;
+            }
         }
     }
 
