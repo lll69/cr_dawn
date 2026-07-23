@@ -33,6 +33,24 @@
       "message": "Can you detail what the build issue was? LGTM to land anyway.",
       "revId": "ae1d3b23c55061edd6b7923212bac0264d44d88e",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bae0470e_7c3b3991",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2026-07-23T06:45:20Z",
+      "side": 1,
+      "message": "Without this patch, the `d3d12.h` file included in `D3D12Backend.h`will also refer to the one in Agility SDK, but there is nosuppression of Clang warnings around like those in `d3d12_platform.h`, causing build failures as the warnings are treated as errors.",
+      "parentUuid": "e59a890e_3848a0e8",
+      "revId": "ae1d3b23c55061edd6b7923212bac0264d44d88e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
