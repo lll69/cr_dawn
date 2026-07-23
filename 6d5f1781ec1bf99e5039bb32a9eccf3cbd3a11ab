@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00cf2312_6c2736d2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3460112
+      },
+      "writtenOn": "2026-07-23T13:17:08Z",
+      "side": 1,
+      "message": "@Corentin for review in case you have any background on why this feature shouldn\u0027t be disabled on this subset.",
+      "revId": "6d5f1781ec1bf99e5039bb32a9eccf3cbd3a11ab",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
