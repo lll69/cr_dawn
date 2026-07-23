@@ -106,6 +106,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "297752cc_97836445",
+        "filename": "src/dawn/native/Device.cpp",
+        "patchSetId": 15
+      },
+      "lineNbr": 2595,
+      "author": {
+        "id": 1003501
+      },
+      "writtenOn": "2026-07-23T16:03:15Z",
+      "side": 1,
+      "message": "Done removing the cached default ops in the Device. Please review again. Thanks\n\n\u003e Uuuuh do you see an actual use case?\n\nOn certain desktop devices such as AMD clear is very cheap and `DiscardView` might have better perf. I would like to experiment that at some points. `DiscardView` doesn\u0027t have noticeable effect on NV and Intel (it even regressed NV).\n\nFor Vk, we might want to use `VK_ATTACHMENT_STORE_OP_NONE_QCOM` at some point.",
+      "parentUuid": "4cf53c3d_9ed7e2b2",
+      "revId": "09191bcd0f69d42250eb86242b94deb8b0489166",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6a645fb4_e1d98f76",
