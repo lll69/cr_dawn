@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dce94397_5cfe53b1",
+        "filename": "third_party/emdawnwebgpu/pkg/webgpu/src/library_webgpu.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 1668,
+      "author": {
+        "id": 1002831
+      },
+      "writtenOn": "2026-07-23T20:46:39Z",
+      "side": 1,
+      "message": "I think the correct thing to do is actually resolve with `pipeline` instead of rejecting. The general approach for the async pipeline creations is that they should resolve successfully if the device is lost.",
+      "range": {
+        "startLine": 1665,
+        "startChar": 33,
+        "endLine": 1668,
+        "endChar": 10
+      },
+      "revId": "73eb367322cc3365095e4e2c3705982e2e196494",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
