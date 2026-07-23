@@ -70,6 +70,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d989d09f_afba7a16",
+        "filename": "src/dawn/native/vulkan/BufferVk.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-23T06:31:48Z",
+      "side": 1,
+      "message": "I forgot we had that, nice!",
+      "parentUuid": "4ca6358c_d9295289",
+      "revId": "20acdac4a832f44f851e326c3fa55f1334d518e1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e0b39720_7efe06e9",
