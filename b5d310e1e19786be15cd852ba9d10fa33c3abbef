@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c2d85d7_d17e86db",
+        "filename": "src/dawn/tests/WtlTestListener.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 3348568
+      },
+      "writtenOn": "2026-07-24T17:47:22Z",
+      "side": 1,
+      "message": "Can we use [dawn::UTF8ToWstr](https://source.chromium.org/chromium/chromium/src/+/main:third_party/dawn/src/dawn/common/WindowsUtils.cpp;drc\u003d33e6d48cf7572f1696185356a428c78769d6657a;l\u003d50)?",
+      "revId": "b5d310e1e19786be15cd852ba9d10fa33c3abbef",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
