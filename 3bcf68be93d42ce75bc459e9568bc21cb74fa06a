@@ -103,6 +103,24 @@
       "parentUuid": "1be6829d_3e1a2c8e",
       "revId": "3bcf68be93d42ce75bc459e9568bc21cb74fa06a",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00dd910e_7e7c6acd",
+        "filename": "src/dawn/native/d3d11/TextureD3D11.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 616,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2026-07-24T22:12:51Z",
+      "side": 1,
+      "message": "dang... didn\u0027t locally built for win target. revert",
+      "parentUuid": "fd20e3fe_0b0b4eab",
+      "revId": "3bcf68be93d42ce75bc459e9568bc21cb74fa06a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
