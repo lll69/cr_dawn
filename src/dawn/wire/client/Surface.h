@@ -48,7 +48,7 @@ class Surface final : public ObjectBase {
     ObjectType GetObjectType() const override;
 
     // WebGPU API
-    void APIConfigure(const WGPUSurfaceConfiguration* config);
+    void APIConfigure(const SurfaceConfiguration* config);
     wgpu::Status APIPresent();
     void APIUnconfigure();
     WGPUTextureFormat APIGetPreferredFormat(WGPUAdapter adapter) const;
@@ -62,7 +62,7 @@ class Surface final : public ObjectBase {
     std::vector<WGPUCompositeAlphaMode> mSupportedAlphaModes;
 
     Ref<Device> mConfiguredDevice;
-    WGPUTextureDescriptor mTextureDescriptor;
+    TextureDescriptor mTextureDescriptor = {};
 };
 
 }  // namespace dawn::wire::client

@@ -96,7 +96,8 @@ void Client::UnregisterAllObjects() {
 }
 
 ReservedBuffer Client::ReserveBuffer(WGPUDevice device, const WGPUBufferDescriptor* descriptor) {
-    Ref<Buffer> buffer = Make<Buffer>(FromAPI(device)->GetInstance(), FromAPI(device), descriptor);
+    Ref<Buffer> buffer =
+        Make<Buffer>(FromAPI(device)->GetInstance(), FromAPI(device), FromAPI(descriptor));
 
     ReservedBuffer result;
     result.handle = buffer->GetWireHandle(this);
@@ -106,7 +107,7 @@ ReservedBuffer Client::ReserveBuffer(WGPUDevice device, const WGPUBufferDescript
 }
 
 ReservedTexture Client::ReserveTexture(WGPUDevice device, const WGPUTextureDescriptor* descriptor) {
-    Ref<Texture> texture = Make<Texture>(FromAPI(device), descriptor);
+    Ref<Texture> texture = Make<Texture>(FromAPI(device), FromAPI(descriptor));
 
     ReservedTexture result;
     result.handle = texture->GetWireHandle(this);

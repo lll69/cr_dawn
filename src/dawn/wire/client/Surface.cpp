@@ -63,20 +63,20 @@ ObjectType Surface::GetObjectType() const {
     return ObjectType::Surface;
 }
 
-void Surface::APIConfigure(const WGPUSurfaceConfiguration* config) {
-    mConfiguredDevice = FromAPI(config->device);
+void Surface::APIConfigure(const SurfaceConfiguration* config) {
+    mConfiguredDevice = config->device;
 
     mTextureDescriptor = {};
     mTextureDescriptor.size = {config->width, config->height, 1};
     mTextureDescriptor.format = config->format;
     mTextureDescriptor.usage = config->usage;
-    mTextureDescriptor.dimension = WGPUTextureDimension_2D;
+    mTextureDescriptor.dimension = wgpu::TextureDimension::e2D;
     mTextureDescriptor.mipLevelCount = 1;
     mTextureDescriptor.sampleCount = 1;
 
     SurfaceConfigureCmd cmd;
     cmd.self = ToAPI(this);
-    cmd.config = config;
+    cmd.config = ToAPI(config);
     GetClient()->SerializeCommand(cmd);
 }
 
