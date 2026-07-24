@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "16c7222c_409e4629",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-24T09:50:09Z",
+      "side": 1,
+      "message": "Why is this needed? If the feature is not enabled, it\u0027s not clear that other parts of Dawn will handle the usage combinations correctly.",
+      "revId": "5ef56afafc69d6e812bf2acf6f9cf3b459f5b494",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "1088ada1_28e94f38",
