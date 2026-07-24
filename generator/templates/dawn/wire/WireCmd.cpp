@@ -230,7 +230,7 @@
                 {
                     {% do assert(member.annotation != "const*const*", "const*const* not valid here") %}
                     auto memberLength = {{member_length(member, "record.")}};
-                    auto size = WireAlignSizeofN<{{member_transfer_type(member.type)}}>(memberLength);
+                    auto size = WireAlignSizeofN<{{member_transfer_type(member.type)}}>(checked_cast<size_t>(memberLength));
                     DAWN_ASSERT(size);
                     result += *size;
                     //* Structures might contain more pointers so we need to add their extra size as well.
@@ -332,7 +332,7 @@
                 auto memberLength = {{member_length(member, "record.")}};
 
                 Span<volatile {{member_transfer_type(member.type)}}> memberBuffer;
-                WIRE_TRY(buffer->NextN(memberLength, &memberBuffer));
+                WIRE_TRY(buffer->NextN(checked_cast<size_t>(memberLength), &memberBuffer));
 
                 {% if member.type.is_wire_transparent %}
                     if (memberLength != 0) {
@@ -340,7 +340,7 @@
                         std::ranges::copy(
                             // TODO(https://crbug.com/530019520): Use deduction guides to avoid explicit templating.
                             // TODO(https://crbug.com/528027992): Spanify the record members.
-                            SpanAsBytes(DAWN_UNSAFE_TODO(Span<const {{as_cType(member.type.name)}}>(record.{{memberName}}, memberLength))),
+                            SpanAsBytes(DAWN_UNSAFE_TODO(Span<const {{as_cType(member.type.name)}}>(record.{{memberName}}, checked_cast<size_t>(memberLength)))),
                             SpanAsWritableBytes(memberBuffer).begin()
                         );
                     }
@@ -452,7 +452,7 @@
                 {
             {% endif %}
                 Span<const volatile {{member_transfer_type(member.type)}}> memberBuffer;
-                WIRE_TRY(deserializeBuffer->ReadN({{member_length(member, "record->")}}, &memberBuffer));
+                WIRE_TRY(deserializeBuffer->ReadN(checked_cast<size_t>({{member_length(member, "record->")}}), &memberBuffer));
 
                 //* For data-only members (e.g. "data" in WriteBuffer and WriteTexture), they are
                 //* not security sensitive so we can directly refer the data inside the transfer
@@ -692,7 +692,7 @@ WireResult WGPUStringViewSerialize(
     }
     if (length > 0) {
         Span<volatile char> memberBuffer;
-        WIRE_TRY(buffer->NextN(length, &memberBuffer));
+        WIRE_TRY(buffer->NextN(checked_cast<size_t>(length), &memberBuffer));
         // TODO(https://crbug.com/524406299): Use Span::CopyFrom.
         // TODO(https://crbug.com/528027992): Spanify the record members.
         std::ranges::copy(record.data, record.data + length, memberBuffer.begin());
