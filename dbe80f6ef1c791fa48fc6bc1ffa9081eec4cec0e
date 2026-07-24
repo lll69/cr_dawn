@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "018fdb17_bf2c905d",
+        "filename": "src/dawn/common/SlabAllocator.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2026-07-24T21:56:28Z",
+      "side": 1,
+      "message": "I did fix this to use Index to use sign_cast\u003cIndex\u003e.",
+      "revId": "dbe80f6ef1c791fa48fc6bc1ffa9081eec4cec0e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}

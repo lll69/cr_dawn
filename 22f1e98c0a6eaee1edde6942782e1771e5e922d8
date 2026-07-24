@@ -35,6 +35,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8a077d6_089efd50",
+        "filename": "src/dawn/common/SlabAllocator.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2026-07-24T21:56:28Z",
+      "side": 1,
+      "message": "Well turns out no...\n`sign_cast\u003cIndex\u003e(-node-\u003eindex) / -sign_cast\u003cIndex\u003e(node-\u003eindex)` vs `checked_cast\u003cstd::make_signed_t\u003cIndex\u003e\u003e(-node-\u003eindex)`\n\nBecause any negation or arithmatic turns int16 (Index) to int, and sign_cast has Dst \u003d Src \u003d int16, while the \"expanded version\" has Src implicitly set to int.\n\nUsed the `checked_cast\u003cstd::make_signed_t\u003cIndex\u003e\u003e(-node-\u003eindex)`",
+      "parentUuid": "3af669e2_d87dd238",
+      "revId": "22f1e98c0a6eaee1edde6942782e1771e5e922d8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "543bd64e_137030f7",
@@ -48,6 +66,24 @@
       "writtenOn": "2026-07-24T19:12:36Z",
       "side": 1,
       "message": "Ditto for these.",
+      "revId": "22f1e98c0a6eaee1edde6942782e1771e5e922d8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39a7091e_7c419f13",
+        "filename": "src/dawn/common/SlabAllocator.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2026-07-24T21:56:28Z",
+      "side": 1,
+      "message": "ditto",
+      "parentUuid": "543bd64e_137030f7",
       "revId": "22f1e98c0a6eaee1edde6942782e1771e5e922d8",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -69,6 +105,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0b79752_bba66843",
+        "filename": "src/dawn/native/ShaderModule.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1063,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2026-07-24T21:56:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79b3309f_c8675d6a",
+      "revId": "22f1e98c0a6eaee1edde6942782e1771e5e922d8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "28777a7f_2d0ddb08",
@@ -82,6 +136,24 @@
       "writtenOn": "2026-07-24T19:12:36Z",
       "side": 1,
       "message": "Same here.",
+      "revId": "22f1e98c0a6eaee1edde6942782e1771e5e922d8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8ee9836_d82101be",
+        "filename": "src/dawn/native/ShaderModule.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1109,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2026-07-24T21:56:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "28777a7f_2d0ddb08",
       "revId": "22f1e98c0a6eaee1edde6942782e1771e5e922d8",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
