@@ -37,6 +37,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "77d6da4a_9721a5ce",
+        "filename": "src/dawn/native/RenderPassEncoder.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2026-07-24T21:56:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc78120d_a7136c5c",
+      "revId": "3bcf68be93d42ce75bc459e9568bc21cb74fa06a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "6f9678e6_420d7cfe",
         "filename": "src/dawn/native/RenderPassEncoder.cpp",
         "patchSetId": 8
@@ -65,6 +83,24 @@
       "writtenOn": "2026-07-24T18:55:26Z",
       "side": 1,
       "message": "Why is this a `double` to begin with if we\u0027re just going to cast the value to a `float` immediately?",
+      "revId": "3bcf68be93d42ce75bc459e9568bc21cb74fa06a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd20e3fe_0b0b4eab",
+        "filename": "src/dawn/native/d3d11/TextureD3D11.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 616,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2026-07-24T21:56:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1be6829d_3e1a2c8e",
       "revId": "3bcf68be93d42ce75bc459e9568bc21cb74fa06a",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
