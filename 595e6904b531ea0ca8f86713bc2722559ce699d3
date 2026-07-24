@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3960b938_4b8b64a4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-24T08:36:26Z",
+      "side": 1,
+      "message": "I look at the diff with `dawn::native`\u0027s versions and they look good. We need to merge them at some point but let\u0027s see about it later.",
+      "revId": "595e6904b531ea0ca8f86713bc2722559ce699d3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ed3c96c_5910a349",
+        "filename": "generator/templates/dawn/wire/client/api_structs.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-24T08:36:26Z",
+      "side": 1,
+      "message": "Yeah we should really do this, and also the same for ProcTable at some point.",
+      "revId": "595e6904b531ea0ca8f86713bc2722559ce699d3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
