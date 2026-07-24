@@ -35,6 +35,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "85d17d42_92fc6d63",
+        "filename": "src/dawn/tests/end2end/SubgroupMatrixTests.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1578,
+      "author": {
+        "id": 4024649
+      },
+      "writtenOn": "2026-07-24T02:48:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f5a1f42c_7c07f3a6",
+      "revId": "cfa17714324ce9f68bdaa7719c30c69c94a69c66",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3f3f17d4_f9478f1f",
@@ -52,6 +70,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "75985911_f63d61ea",
+        "filename": "src/dawn/tests/end2end/SubgroupMatrixTests.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1580,
+      "author": {
+        "id": 4024649
+      },
+      "writtenOn": "2026-07-24T02:48:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f3f17d4_f9478f1f",
+      "revId": "cfa17714324ce9f68bdaa7719c30c69c94a69c66",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1a15855b_86a724ca",
@@ -65,6 +101,24 @@
       "writtenOn": "2026-07-23T15:20:35Z",
       "side": 1,
       "message": "Can we skip this based on availability?",
+      "revId": "cfa17714324ce9f68bdaa7719c30c69c94a69c66",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c5352a0_97311403",
+        "filename": "src/dawn/tests/end2end/SubgroupMatrixTests.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1597,
+      "author": {
+        "id": 4024649
+      },
+      "writtenOn": "2026-07-24T02:48:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a15855b_86a724ca",
       "revId": "cfa17714324ce9f68bdaa7719c30c69c94a69c66",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
