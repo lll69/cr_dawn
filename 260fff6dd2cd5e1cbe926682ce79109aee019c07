@@ -51,6 +51,24 @@
       "parentUuid": "c0f0d29b_f518524e",
       "revId": "260fff6dd2cd5e1cbe926682ce79109aee019c07",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d656d495_3289cb2f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001591
+      },
+      "writtenOn": "2026-07-24T17:53:44Z",
+      "side": 1,
+      "message": "So after some research I don\u0027t think I can produce a test for this? The issue is that the \"bad\" behavior can only trigger when switching from a pipeline with no stencil enabled to using a pipeline with default stencil args for either back or front face and not the other. Stencil not enabled vs. default stencil args, however, isn\u0027t really something that can be tested via readback, because they functionally produce the same outputs.\n\nSo you have to rely on Vulkan Validation Layers to flag this, and as the Fortify bug notes: \"With --enable-dawn-backend-validation, the current Khronos validation layer does not flag this specific sequence: it tracks CB_DYNAMIC_STATE_STENCIL_OP as a single set-bit (state_tracker.cpp:PostCallRecordCmdSetStencilOp), so the FRONT-face emit satisfies its check even though BACK was never set. This confirms the report\u0027s \"unconfirmed\" assumption re: per-face VVL tracking. The command stream is nonetheless Vulkan-spec-invalid — the driver receives a draw with the back-face dynamic stencil-op uninitialised.\"\n\nI do wonder about its assertion here, though, since the [actual VVL text](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdDraw.html#VUID-vkCmdDraw-None-07848) says only that CmdSetStencilOp needs to have been called at least once before the draw.\n\nIn any case, I can\u0027t get a test to fail on the bad behavior. We know it\u0027s technically not correct and might cause issues on some drivers, but it\u0027s not actually doing so in a way that we can observe via Vulkan output. 🤷",
+      "parentUuid": "40360a59_c19a4e6e",
+      "revId": "260fff6dd2cd5e1cbe926682ce79109aee019c07",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ],
   "submitRequirementResults": [
