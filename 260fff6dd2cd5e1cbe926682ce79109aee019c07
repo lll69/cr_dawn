@@ -33,6 +33,24 @@
       "message": "LGTM but any hope for a test?",
       "revId": "260fff6dd2cd5e1cbe926682ce79109aee019c07",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40360a59_c19a4e6e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001591
+      },
+      "writtenOn": "2026-07-24T16:11:44Z",
+      "side": 1,
+      "message": "I was thinking of how to build a reasonable test for this earlier, and it\u0027s a bit tricky but should be doable. Want to land this now and if I can construct a test I\u0027ll put that CL later today.",
+      "parentUuid": "c0f0d29b_f518524e",
+      "revId": "260fff6dd2cd5e1cbe926682ce79109aee019c07",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
