@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de7ee4a9_cfd1293d",
+        "filename": "generator/templates/dawn/wire/client/ApiProcs.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-24T09:00:19Z",
+      "side": 1,
+      "message": "Diff with the native version LGTM",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 100,
+        "endChar": 15
+      },
+      "revId": "2f5948628f63b975073b1625ea1dd6be872c4399",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1897d062_8296ba87",
+        "filename": "generator/templates/dawn/wire/client/dawn_platform.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-24T09:00:19Z",
+      "side": 1,
+      "message": "It might be worth making all of them classes in the future, even with only public members.",
+      "revId": "2f5948628f63b975073b1625ea1dd6be872c4399",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
