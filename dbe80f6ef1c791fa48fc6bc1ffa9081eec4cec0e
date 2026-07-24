@@ -20,6 +20,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "d10e7a85_ebe4249e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2026-07-24T22:02:11Z",
+      "side": 1,
+      "message": "Rubberstamping for OWNERS.",
+      "revId": "dbe80f6ef1c791fa48fc6bc1ffa9081eec4cec0e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "018fdb17_bf2c905d",
         "filename": "src/dawn/common/SlabAllocator.cpp",
         "patchSetId": 4
