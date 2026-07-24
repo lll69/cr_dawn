@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa67cecf_7360b68a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001591
+      },
+      "writtenOn": "2026-07-24T18:55:26Z",
+      "side": 1,
+      "message": "LGTM!",
+      "revId": "3bcf68be93d42ce75bc459e9568bc21cb74fa06a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc78120d_a7136c5c",
+        "filename": "src/dawn/native/RenderPassEncoder.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1001591
+      },
+      "writtenOn": "2026-07-24T18:55:26Z",
+      "side": 1,
+      "message": "Optional nit: It would result in less casts overall if this was cast to a float here instead of repeatedly below.",
+      "revId": "3bcf68be93d42ce75bc459e9568bc21cb74fa06a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f9678e6_420d7cfe",
+        "filename": "src/dawn/native/RenderPassEncoder.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1001591
+      },
+      "writtenOn": "2026-07-24T18:55:26Z",
+      "side": 1,
+      "message": "If you want there are a few of places like this that could use `double{width}` syntax as a way of reducing the verbosity of some of the casts.\n\nBut a lot of places it won\u0027t work due to narrowing rules, so it\u0027s fine to leave everything as `static_cast` for consistency.",
+      "revId": "3bcf68be93d42ce75bc459e9568bc21cb74fa06a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1be6829d_3e1a2c8e",
+        "filename": "src/dawn/native/d3d11/TextureD3D11.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 616,
+      "author": {
+        "id": 1001591
+      },
+      "writtenOn": "2026-07-24T18:55:26Z",
+      "side": 1,
+      "message": "Why is this a `double` to begin with if we\u0027re just going to cast the value to a `float` immediately?",
+      "revId": "3bcf68be93d42ce75bc459e9568bc21cb74fa06a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
