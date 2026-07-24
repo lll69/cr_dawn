@@ -74,6 +74,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "4c844900_f1a3970c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-24T18:46:02Z",
+      "side": 1,
+      "message": "In compute there is one usage scope per dispatch that\u0027s created using the current state on the encoder. Since only one resource table can be set on the compute encoder at a time, only one resource table will be capture in the usage scope for the dispatch.",
+      "parentUuid": "7fca6ac9_828f7d07",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 49
+      },
+      "revId": "bf0efdad90ad2f11e74c3d6a7237eea3790fe55c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "2f5ab788_30d8de2a",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
