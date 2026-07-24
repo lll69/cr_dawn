@@ -3,6 +3,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "d897374a_d1eea4b8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001591
+      },
+      "writtenOn": "2026-07-24T21:59:41Z",
+      "side": 1,
+      "message": "Thanks! Still LGTM! There\u0027s a few files here that I\u0027m apparently not an owner of, though. You\u0027ll need to pull in someone like Corentin or David.",
+      "revId": "dbe80f6ef1c791fa48fc6bc1ffa9081eec4cec0e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "018fdb17_bf2c905d",
         "filename": "src/dawn/common/SlabAllocator.cpp",
         "patchSetId": 4
