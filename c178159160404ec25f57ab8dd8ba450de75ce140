@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f112775_db6a4b1b",
+        "filename": "src/tint/lang/msl/writer/raise/switch_return.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2026-07-24T22:22:17Z",
+      "side": 1,
+      "message": "Just FYI you could also just move the original instruction instead of recreating it and then destroying it:\n```\nret-\u003eRemove();\ncond-\u003eTrue()-\u003eAppend(ret);\n```",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 19
+      },
+      "revId": "c178159160404ec25f57ab8dd8ba450de75ce140",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
