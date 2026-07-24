@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "174d2e62_f57c3c47",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-24T08:45:36Z",
+      "side": 1,
+      "message": "LGTM!",
+      "revId": "91305b51dfcd6082ce0fcd5b2d9fc5b1352f848f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7055323_7a0b1469",
+        "filename": "src/dawn/wire/client/Buffer.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-24T08:45:36Z",
+      "side": 1,
+      "message": "Is the plan to C++ify `WireCmd` as well?",
+      "revId": "91305b51dfcd6082ce0fcd5b2d9fc5b1352f848f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
