@@ -25,12 +25,19 @@
 // OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 // OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
+#include <string>
+
 #include "src/dawn/tests/DawnTest.h"
+#include "src/dawn/tests/WtlTestListener.h"
 #include "src/utils/chromium_test_compat/chromium_test_compat.h"
 
 int main(int argc, char** argv) {
     dawn::SubstituteChromiumArgs(argc, argv);
     InitDawnEnd2EndTestEnvironment(argc, argv);
+    // Strip "--gtest_output=wtl:<path>" before InitGoogleTest so GoogleTest does
+    // not treat it as an unknown output format.
+    std::string wtlPath = dawn::wtl::ExtractWtlOutputPath(&argc, argv);
     testing::InitGoogleTest(&argc, argv);
+    dawn::wtl::MaybeRegisterWtlListener(wtlPath);
     return RUN_ALL_TESTS();
 }
