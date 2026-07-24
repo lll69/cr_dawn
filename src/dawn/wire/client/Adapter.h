@@ -60,8 +60,8 @@ class Adapter final : public ObjectWithEventsBase {
     bool APIHasFeature(WGPUFeatureName feature) const;
     WGPUStatus APIGetInfo(WGPUAdapterInfo* info) const;
     void APIGetFeatures(WGPUSupportedFeatures* features) const;
-    WGPUFuture APIRequestDevice(const WGPUDeviceDescriptor* descriptor,
-                                const WGPURequestDeviceCallbackInfo& callbackInfo);
+    Future APIRequestDevice(const DeviceDescriptor* descriptor,
+                            const WGPURequestDeviceCallbackInfo& callbackInfo);
 
     // Unimplementable. Only available in dawn_native.
     Device* APICreateDevice(const DeviceDescriptor*);

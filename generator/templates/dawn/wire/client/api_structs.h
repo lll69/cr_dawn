@@ -37,7 +37,7 @@
 #include "absl/strings/string_view.h"
 {% set api = metadata.api.lower() %}
 {% set CAPI = metadata.c_prefix %}
-#include "dawn/{{api}}_cpp.h"
+#include "dawn/wire/client/{{api}}_cpp.h"
 #include "src/utils/span.h"
 
 #include <cmath>

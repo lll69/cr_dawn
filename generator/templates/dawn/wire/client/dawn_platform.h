@@ -33,7 +33,7 @@
 #define DAWNWIRE_CLIENT_{{PREFIX}}_PLATFORM_AUTOGEN_H_
 
 {% set api = metadata.api.lower() %}
-#include "dawn/{{api}}_cpp.h"
+#include "dawn/wire/client/{{api}}_cpp.h"
 
 {% set namespace = metadata.namespace %}
 #include "dawn/wire/client/{{namespace}}_structs_autogen.h"

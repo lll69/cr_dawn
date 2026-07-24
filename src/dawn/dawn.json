@@ -322,7 +322,7 @@
       ]
     },
     "dawn WGSL blocklist": {
-        "tags": ["dawn", "native"],
+        "tags": ["dawn"],
         "category": "structure",
         "chained": "in",
         "chain roots": ["instance descriptor"],

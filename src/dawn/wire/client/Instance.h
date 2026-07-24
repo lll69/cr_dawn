@@ -51,7 +51,7 @@ class Instance final : public ObjectBase {
 
     // Validate and initialize the client side state. Note the *actual* native
     // instance is not created via the wire, but gets injected separately.
-    WireResult Initialize(const WGPUInstanceDescriptor* descriptor);
+    WireResult Initialize(const InstanceDescriptor* descriptor);
 
     Future APIRequestAdapter(const RequestAdapterOptions* options,
                              const WGPURequestAdapterCallbackInfo& callbackInfo);
