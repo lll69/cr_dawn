@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "e230b7b5_2496f13d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-24T09:02:54Z",
+      "side": 1,
+      "message": "We decided that there can only be a single resource table per usage scope because 99.9% of use cases shouldn\u0027t need more, and because with automatic visibility it\u0027s impossible to decide of what to do when two resource tables have conflicting resources (and computing the conflicts would be super expensive anyway).",
+      "parentUuid": "20150b16_24b7862e",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 49
+      },
+      "revId": "bf0efdad90ad2f11e74c3d6a7237eea3790fe55c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "2f5ab788_30d8de2a",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
@@ -37,6 +61,23 @@
       "writtenOn": "2026-07-23T19:37:20Z",
       "side": 1,
       "message": "PTAL!",
+      "revId": "bf0efdad90ad2f11e74c3d6a7237eea3790fe55c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8249bc7_71cbfb39",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-07-24T09:02:54Z",
+      "side": 1,
+      "message": "Thanks!",
       "revId": "bf0efdad90ad2f11e74c3d6a7237eea3790fe55c",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
