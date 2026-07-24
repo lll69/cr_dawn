@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3cd30122_57d14614",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001591
+      },
+      "writtenOn": "2026-07-24T19:12:36Z",
+      "side": 1,
+      "message": "Looks good overall! A couple of nits.",
+      "revId": "22f1e98c0a6eaee1edde6942782e1771e5e922d8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3af669e2_d87dd238",
+        "filename": "src/dawn/common/SlabAllocator.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1001591
+      },
+      "writtenOn": "2026-07-24T19:12:36Z",
+      "side": 1,
+      "message": "Can you use the `sign_cast()` method I added for this? It\u0027s in `src/utils/numeric.h`",
+      "revId": "22f1e98c0a6eaee1edde6942782e1771e5e922d8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "543bd64e_137030f7",
+        "filename": "src/dawn/common/SlabAllocator.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1001591
+      },
+      "writtenOn": "2026-07-24T19:12:36Z",
+      "side": 1,
+      "message": "Ditto for these.",
+      "revId": "22f1e98c0a6eaee1edde6942782e1771e5e922d8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79b3309f_c8675d6a",
+        "filename": "src/dawn/native/ShaderModule.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1063,
+      "author": {
+        "id": 1001591
+      },
+      "writtenOn": "2026-07-24T19:12:36Z",
+      "side": 1,
+      "message": "Seems like this would be better off as at least a `dchecked_cast`? Logic being that if Tint spit out an unexpectedly large number (1025?) then the truncation done by the `static_cast` would remove the high bits and leave a value that satisfies the `ASSERT` below.",
+      "revId": "22f1e98c0a6eaee1edde6942782e1771e5e922d8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28777a7f_2d0ddb08",
+        "filename": "src/dawn/native/ShaderModule.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1109,
+      "author": {
+        "id": 1001591
+      },
+      "writtenOn": "2026-07-24T19:12:36Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "22f1e98c0a6eaee1edde6942782e1771e5e922d8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
