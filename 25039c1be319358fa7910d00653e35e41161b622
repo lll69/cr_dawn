@@ -1,0 +1,475 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd2496f7_6a3e872a",
+        "filename": "src/dawn/common/SlabAllocator.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-25T03:17:23Z",
+      "side": 1,
+      "message": "sign_cast?",
+      "range": {
+        "startLine": 235,
+        "startChar": 40,
+        "endLine": 235,
+        "endChar": 79
+      },
+      "revId": "25039c1be319358fa7910d00653e35e41161b622",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "285bc8e4_bfe27dfa",
+        "filename": "src/dawn/common/SlabAllocator.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-25T03:17:23Z",
+      "side": 1,
+      "message": "`sign_cast` type is always meant to be implicit\n```suggestion\n        new (OffsetFrom(node, sign_cast(i))) IndexLinkNode(i, i + 1);\n```",
+      "revId": "25039c1be319358fa7910d00653e35e41161b622",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b6f6154_6581f586",
+        "filename": "src/dawn/common/SlabAllocator.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-25T03:17:23Z",
+      "side": 1,
+      "message": "sign_cast?",
+      "range": {
+        "startLine": 277,
+        "startChar": 25,
+        "endLine": 277,
+        "endChar": 64
+      },
+      "revId": "25039c1be319358fa7910d00653e35e41161b622",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64c7e22f_03726769",
+        "filename": "src/dawn/common/SlabAllocator.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-25T03:17:23Z",
+      "side": 1,
+      "message": "SlabAllocator might be security sensitive and this is just a constructor, no reason not to use `checked_cast`\n```suggestion\n              checked_cast\u003cIndex\u003e(std::max(totalObjectBytes / objectSize, size_t{1})),\n```",
+      "range": {
+        "startLine": 200,
+        "startChar": 14,
+        "endLine": 200,
+        "endChar": 27
+      },
+      "revId": "25039c1be319358fa7910d00653e35e41161b622",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76bce4fc_edb0d022",
+        "filename": "src/dawn/native/Format.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-25T03:17:23Z",
+      "side": 1,
+      "message": "could we just change this to `uint8_t`? then instead of `dchecked_cast\u003cuint8_t\u003e(x)` use `uint8_t{x}`",
+      "range": {
+        "startLine": 434,
+        "startChar": 64,
+        "endLine": 434,
+        "endChar": 72
+      },
+      "revId": "25039c1be319358fa7910d00653e35e41161b622",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "255dd181_ad7ee666",
+        "filename": "src/dawn/native/ShaderModule.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 1061,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-25T03:17:23Z",
+      "side": 1,
+      "message": "This should return uint8_t",
+      "range": {
+        "startLine": 1061,
+        "startChar": 44,
+        "endLine": 1061,
+        "endChar": 89
+      },
+      "revId": "25039c1be319358fa7910d00653e35e41161b622",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ef560e1_d922420d",
+        "filename": "src/dawn/native/ShaderModule.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 1080,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-25T03:17:23Z",
+      "side": 1,
+      "message": "```suggestion\n                variable.blendSrc \u003d checked_cast\u003cuint8_t\u003e(*outputVar.attributes.blend_src);\n```",
+      "range": {
+        "startLine": 1080,
+        "startChar": 36,
+        "endLine": 1080,
+        "endChar": 47
+      },
+      "revId": "25039c1be319358fa7910d00653e35e41161b622",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f593e3c2_70fe2c14",
+        "filename": "src/dawn/native/ShaderModule.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 1107,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-25T03:17:23Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 1107,
+        "startChar": 44,
+        "endLine": 1107,
+        "endChar": 89
+      },
+      "revId": "25039c1be319358fa7910d00653e35e41161b622",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e5c6a66_4635891e",
+        "filename": "src/dawn/native/SubresourceStorage.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-25T03:17:23Z",
+      "side": 1,
+      "message": "```suggestion\n      mMipLevelCount(checked_cast\u003cuint8_t\u003e(mipLevelCount)),\n      mArrayLayerCount(checked_cast\u003cuint16_t\u003e(arrayLayerCount)) {\n```",
+      "range": {
+        "startLine": 258,
+        "startChar": 21,
+        "endLine": 259,
+        "endChar": 36
+      },
+      "revId": "25039c1be319358fa7910d00653e35e41161b622",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25d150a9_d2bbb160",
+        "filename": "src/dawn/native/d3d11/CommandBufferD3D11.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 734,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-25T03:17:23Z",
+      "side": 1,
+      "message": "```suggestion\n                                                  dchecked_cast\u003cUINT8\u003e(attachmentInfo-\u003eclearStencil));\n```",
+      "range": {
+        "startLine": 734,
+        "startChar": 50,
+        "endLine": 734,
+        "endChar": 61
+      },
+      "revId": "25039c1be319358fa7910d00653e35e41161b622",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6bb0587d_e00ce7d5",
+        "filename": "src/dawn/native/d3d11/RenderPipelineD3D11.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-25T03:17:23Z",
+      "side": 1,
+      "message": "```suggestion\n            dchecked_cast\u003cUINT8\u003e(D3DColorWriteMask(descriptor-\u003ewriteMask));\n```",
+      "range": {
+        "startLine": 404,
+        "startChar": 12,
+        "endLine": 404,
+        "endChar": 23
+      },
+      "revId": "25039c1be319358fa7910d00653e35e41161b622",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b99afcd_1384b75d",
+        "filename": "src/dawn/native/d3d12/CommandBufferD3D12.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 1698,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-25T03:17:23Z",
+      "side": 1,
+      "message": "```suggestion\n                dchecked_cast\u003cuint8_t\u003e(attachmentInfo.clearStencil), view-\u003eGetD3D12Format());\n```",
+      "range": {
+        "startLine": 1698,
+        "startChar": 16,
+        "endLine": 1698,
+        "endChar": 27
+      },
+      "revId": "25039c1be319358fa7910d00653e35e41161b622",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2cac7d2_ed443933",
+        "filename": "src/dawn/native/d3d12/CommandBufferD3D12.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 1741,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-25T03:17:23Z",
+      "side": 1,
+      "message": "```suggestion\n                stencilClear \u003d dchecked_cast\u003cuint8_t\u003e(\n```",
+      "range": {
+        "startLine": 1741,
+        "startChar": 31,
+        "endLine": 1741,
+        "endChar": 42
+      },
+      "revId": "25039c1be319358fa7910d00653e35e41161b622",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a8e1515_b4d7ffdf",
+        "filename": "src/dawn/native/d3d12/ResourceAllocatorManagerD3D12.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-25T03:17:23Z",
+      "side": 1,
+      "message": "any kind of array or memory sizes or indices could be security sensitive, use `checked_cast`\n```suggestion\n        revisedDescriptor.DepthOrArraySize \u003d checked_cast\u003cUINT16\u003e(depthOrArraySize);\n```",
+      "range": {
+        "startLine": 380,
+        "startChar": 45,
+        "endLine": 380,
+        "endChar": 56
+      },
+      "revId": "25039c1be319358fa7910d00653e35e41161b622",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab0e3f2a_02e4f4e0",
+        "filename": "src/dawn/native/d3d12/StagingDescriptorAllocatorD3D12.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-25T03:17:23Z",
+      "side": 1,
+      "message": "same\n```suggestion\n    return checked_cast\u003cIndex\u003e((mHeapSize * mSizeIncrement) / mBlockSize);\n```",
+      "range": {
+        "startLine": 148,
+        "startChar": 11,
+        "endLine": 148,
+        "endChar": 24
+      },
+      "revId": "25039c1be319358fa7910d00653e35e41161b622",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e760df07_6eba034c",
+        "filename": "src/dawn/native/d3d12/TextureD3D12.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-25T03:17:23Z",
+      "side": 1,
+      "message": "```suggestion\n    resourceDescriptor.DepthOrArraySize \u003d checked_cast\u003cUINT16\u003e(size.depthOrArrayLayers);\n```",
+      "range": {
+        "startLine": 254,
+        "startChar": 42,
+        "endLine": 254,
+        "endChar": 53
+      },
+      "revId": "25039c1be319358fa7910d00653e35e41161b622",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa3922f1_d88a53ac",
+        "filename": "src/dawn/native/opengl/SamplerGL.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-25T03:17:23Z",
+      "side": 1,
+      "message": "this should now be unnecessary",
+      "range": {
+        "startLine": 150,
+        "startChar": 41,
+        "endLine": 150,
+        "endChar": 51
+      },
+      "revId": "25039c1be319358fa7910d00653e35e41161b622",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a13eb8a6_d48e717b",
+        "filename": "src/dawn/native/opengl/SamplerGL.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-25T03:17:23Z",
+      "side": 1,
+      "message": "this function should be returning a `uint16_t` because that\u0027s the type we use for maxAnisotropy throughout Dawn. Add a TODO or fix in a followup",
+      "range": {
+        "startLine": 152,
+        "startChar": 68,
+        "endLine": 152,
+        "endChar": 94
+      },
+      "revId": "25039c1be319358fa7910d00653e35e41161b622",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c8bc0cc_2779e361",
+        "filename": "src/dawn/native/vulkan/DescriptorSetAllocator.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-25T03:17:23Z",
+      "side": 1,
+      "message": "```suggestion\n    mMaxSets \u003d checked_cast\u003cSetIndex\u003e(std::max(kMaxDescriptorsPerPool / totalDescriptorCount, 1u));\n```",
+      "range": {
+        "startLine": 71,
+        "startChar": 15,
+        "endLine": 71,
+        "endChar": 28
+      },
+      "revId": "25039c1be319358fa7910d00653e35e41161b622",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1835355b_e0089b9b",
+        "filename": "src/dawn/native/vulkan/RenderPipelineVk.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-25T03:17:23Z",
+      "side": 1,
+      "message": "```suggestion\n        (enabled ? 0x8000u : 0u));  // Set high bit if stencil is enabled.\n```\n\n(If you have clangd set up, you should be able to see the warning in your editor and make sure this fixes it.)",
+      "revId": "25039c1be319358fa7910d00653e35e41161b622",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9bb752bc_1b415440",
+        "filename": "src/dawn/node/interop/Core.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-25T03:17:23Z",
+      "side": 1,
+      "message": "`dchecked_cast` all of these",
+      "range": {
+        "startLine": 61,
+        "startChar": 14,
+        "endLine": 61,
+        "endChar": 25
+      },
+      "revId": "25039c1be319358fa7910d00653e35e41161b622",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
