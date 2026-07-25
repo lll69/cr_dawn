@@ -18,6 +18,46 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f47fdd41_2f623aa6",
+        "filename": "third_party/emdawnwebgpu/pkg/webgpu/src/library_webgpu.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 1666,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-25T04:14:32Z",
+      "side": 1,
+      "message": "No need to use the device.lost message for this, the fixed string is clearer.",
+      "range": {
+        "startLine": 1666,
+        "startChar": 17,
+        "endLine": 1666,
+        "endChar": 29
+      },
+      "revId": "73eb367322cc3365095e4e2c3705982e2e196494",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac62250e_da36c654",
+        "filename": "third_party/emdawnwebgpu/pkg/webgpu/src/library_webgpu.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 1667,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-25T04:14:32Z",
+      "side": 1,
+      "message": "The appropriate status would be `CallbackCancelled`. There is no JS equivalent of this. We could make up a string and translate it below, but in my suggested code I just shifted the JS-\u003eC translation earlier.",
+      "revId": "73eb367322cc3365095e4e2c3705982e2e196494",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dce94397_5cfe53b1",
@@ -36,6 +76,76 @@
         "startChar": 33,
         "endLine": 1668,
         "endChar": 10
+      },
+      "revId": "73eb367322cc3365095e4e2c3705982e2e196494",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23ad7c06_7fec7c9f",
+        "filename": "third_party/emdawnwebgpu/pkg/webgpu/src/library_webgpu.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 1668,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-25T04:14:32Z",
+      "side": 1,
+      "message": "There\u0027s no `pipeline` to resolve with though. We could return `pipelinePtr` without inserting a corresponding JS object, but then it would cause a crash later.\n\nThis isn\u0027t supposed to be necessary. The browser is supposed to be responsible for resolving the promise with pipeline object when the device is lost.\n\nI remember having some discussion about leaving the promise hanging in that case, but the spec doesn\u0027t seem to indicate that should happen.\n\nUntil that\u0027s resolved though, I think this change overall makes sense.",
+      "parentUuid": "dce94397_5cfe53b1",
+      "range": {
+        "startLine": 1665,
+        "startChar": 33,
+        "endLine": 1668,
+        "endChar": 10
+      },
+      "revId": "73eb367322cc3365095e4e2c3705982e2e196494",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "084a6931_c370b97f",
+        "filename": "third_party/emdawnwebgpu/pkg/webgpu/src/library_webgpu.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 1688,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-25T04:14:32Z",
+      "side": 1,
+      "message": "unrelated, but I noticed this is wrong - it should be `{{{ gpu.NULLPTR }}}` because it\u0027s an error case.",
+      "range": {
+        "startLine": 1688,
+        "startChar": 10,
+        "endLine": 1688,
+        "endChar": 50
+      },
+      "revId": "73eb367322cc3365095e4e2c3705982e2e196494",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0f83039_1f360159",
+        "filename": "third_party/emdawnwebgpu/pkg/webgpu/src/library_webgpu.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 1691,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-25T04:14:32Z",
+      "side": 1,
+      "message": "Changes explained in other comments, plus added some comments.\n\nWould you be able to try this out (and apply it to render pipeline as well), then update this CL?\n\n```suggestion\n    // Wait for a result, and translate any error into a C status.\n    var pipelineOrCStatusAndMessage \u003d Promise.race([\n      device.createComputePipelineAsync(desc).catch((pipelineError) \u003d\u003e {\n        var cStatus \u003d\n          pipelineError.reason \u003d\u003d\u003d \u0027validation\u0027 ? {{{ gpu.CreatePipelineAsyncStatus.ValidationError }}} :\n          pipelineError.reason \u003d\u003d\u003d \u0027internal\u0027 ? {{{ gpu.CreatePipelineAsyncStatus.InternalError }}} :\n          0;\n        {{{ gpu.makeCheck(\u0027cStatus\u0027) }}}\n        return Promise.reject([cStatus, pipelineError.message]);\n      }),\n\n      // If the device is lost first, inject a CallbackCancelled and ignore\n      // any actual result from the browser.\n      device.lost.then((info) \u003d\u003e {\n        var cStatus \u003d {{{ gpu.CreatePipelineAsyncStatus.CallbackCancelled }}};\n        return Promise.reject([cStatus, \u0027Device lost during compute pipeline creation.\u0027]);\n      }),\n    ]);\n\n    WebGPU.Internals.futureInsert(futureId, pipelineOrCStatusAndMessage.then((pipeline) \u003d\u003e {\n      {{{ runtimeKeepalivePop() }}} // createComputePipelineAsync fulfilled\n      callUserCallback(() \u003d\u003e {\n        WebGPU.Internals.jsObjectInsert(pipelinePtr, pipeline);\n        _emwgpuOnCreateComputePipelineCompleted(futureId, {{{ gpu.CreatePipelineAsyncStatus.Success }}},\n          {{{ gpu.passAsPointer(\u0027pipelinePtr\u0027) }}}, {{{ gpu.NULLPTR }}});\n      });\n    }, ([cStatus, message]) \u003d\u003e {\n      {{{ runtimeKeepalivePop() }}} // createComputePipelineAsync rejected, or we\u0027re ignoring it\n      callUserCallback(() \u003d\u003e {\n        var sp \u003d stackSave();\n        var messagePtr \u003d stringToUTF8OnStack(message);\n        _emwgpuOnCreateComputePipelineCompleted(futureId, cStatus,\n          {{{ gpu.NULLPTR }}}, {{{ gpu.passAsPointer(\u0027messagePtr\u0027) }}});\n        stackRestore(sp);\n      });\n    }));\n```",
+      "range": {
+        "startLine": 1663,
+        "startChar": 0,
+        "endLine": 1691,
+        "endChar": 8
       },
       "revId": "73eb367322cc3365095e4e2c3705982e2e196494",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
