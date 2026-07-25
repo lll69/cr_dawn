@@ -52,6 +52,24 @@
       "parentUuid": "4f2cfd67_1d10ae7c",
       "revId": "74ded016f098fde8c5f8a1caae7460dcf36dc90e",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6724ec39_0d5ad0a1",
+        "filename": "src/utils/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-25T04:21:22Z",
+      "side": 1,
+      "message": "The warning suppression mappings are required for the build to pass. Otherwise the build should fail due to the unsuppressed warnings.\n\nBut I assume this worked for you without the suppressions. Do you know why?\n\nI would have thought the best you can do is change `if (is_clang)` above to `if (is_clang \u0026\u0026 cc_wrapper !\u003d \"icecc\")`",
+      "parentUuid": "20e6b943_7811828a",
+      "revId": "74ded016f098fde8c5f8a1caae7460dcf36dc90e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
