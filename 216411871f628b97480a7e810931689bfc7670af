@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de601671_24a4a539",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2026-07-27T15:50:59Z",
+      "side": 1,
+      "message": "PTAL\n\n(I have also filed crbug.com/539219242 about the fact that this got through the CQ)",
+      "revId": "216411871f628b97480a7e810931689bfc7670af",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
