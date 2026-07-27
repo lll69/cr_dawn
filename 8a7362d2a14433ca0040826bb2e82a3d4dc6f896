@@ -24,6 +24,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8b2b1ba_e66a75a4",
+        "filename": "src/dawn/native/d3d11/TextureD3D11.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 622,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2026-07-27T23:38:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f1375b3_40e6375f",
+      "range": {
+        "startLine": 622,
+        "startChar": 34,
+        "endLine": 622,
+        "endChar": 64
+      },
+      "revId": "8a7362d2a14433ca0040826bb2e82a3d4dc6f896",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "887a29c9_5ae1d5bd",
@@ -37,6 +61,24 @@
       "writtenOn": "2026-07-27T20:57:15Z",
       "side": 1,
       "message": "This will be used if one argument is integral and the other is not, which is not safe.\n\nWould this work:\n\n```\n// Overload where both arguments are integers.\ntemplate \u003cstd::integral T\u003e\nconstexpr bool SafeLessThan(T a, T b) { return std::cmp_less(a, b); }\n\n// Overload where both arguments fit in double. (Warnings ensure any implicit cast to double is lossless.)\nconstexpr bool SafeLessThan(double a, double b) { return a \u003c b; }\n```",
+      "revId": "8a7362d2a14433ca0040826bb2e82a3d4dc6f896",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2804f23c_c5ab8ccf",
+        "filename": "src/dawn/native/vulkan/PhysicalDeviceVk.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2026-07-27T23:38:05Z",
+      "side": 1,
+      "message": "Nop\n\nOur problemetic ones:\n\n1. `vkLimits.viewportBoundsRange[1]` (float) vs `dawnLimits.maxTextureDimension2D` (uint32_t)\n2. `vkLimts.maxStorageBufferRange` (uint32_t) vs `maxStorageBufferBindingSize` (uint64_t)\n\n1 triggers `-Wdouble-promotion`, 2 triggers `-Wimplicit-int-float-conversion`  (`constexpr bool SafeLessThan(double a, double b)`)\n\n\nI decide to make a specialized (float a, T b) just for 1\nand `template \u003cstd::integral T, std::integral U\u003e\nconstexpr bool SafeLessThan(T a, U b) { return std::cmp_less(a, b); }` for 2.\n\nIf any new limits (unlikely), it will fail compile and warn developer. And not making it overcomplicated to cast to double to compare for any type.",
+      "parentUuid": "887a29c9_5ae1d5bd",
       "revId": "8a7362d2a14433ca0040826bb2e82a3d4dc6f896",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
