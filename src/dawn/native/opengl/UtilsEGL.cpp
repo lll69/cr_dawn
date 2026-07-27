@@ -34,17 +34,18 @@
 #include "src/dawn/native/opengl/EGLFunctions.h"
 #include "src/dawn/native/opengl/PhysicalDeviceGL.h"
 #include "src/utils/compiler.h"
+#include "src/utils/span.h"
 
 namespace dawn::native::opengl {
 
 namespace {
-std::vector<EGLAttrib> ConvertEGLIntParameterListToEGLAttrib(const EGLint* intAttribs) {
+std::vector<EGLAttrib> ConvertEGLIntParameterListToEGLAttrib(dawn::Span<const EGLint> intAttribs) {
     std::vector<EGLAttrib> attribs;
-    if (intAttribs) {
-        for (const EGLint* curAttrib = intAttribs; *curAttrib != EGL_NONE;
-             DAWN_UNSAFE_TODO(curAttrib++)) {
-            attribs.push_back(static_cast<EGLAttrib>(*curAttrib));
+    for (EGLint attrib : intAttribs) {
+        if (attrib == EGL_NONE) {
+            break;
         }
+        attribs.push_back(static_cast<EGLAttrib>(attrib));
     }
     attribs.push_back(EGL_NONE);
     return attribs;
@@ -106,7 +107,7 @@ MaybeError CheckEGL(const EGLFunctions& egl, EGLBoolean result, const char* cont
 ResultOrError<Ref<WrappedEGLSync>> WrappedEGLSync::Create(DisplayEGL* display,
                                                           const OpenGLFunctions&,
                                                           EGLenum type,
-                                                          const EGLint* attribs) {
+                                                          dawn::Span<const EGLint> attribs) {
     const EGLFunctions& egl = display->egl.get();
 
     EGLSyncKHR sync = EGL_NO_SYNC;
@@ -114,7 +115,7 @@ ResultOrError<Ref<WrappedEGLSync>> WrappedEGLSync::Create(DisplayEGL* display,
     // so a OpenGLFunctions parameter restricts the caller to call this inside Device's
     // EnqueueGL/ExecuteGL.
     if (egl.HasExt(EGLExt::FenceSync)) {
-        sync = egl.CreateSyncKHR(display->GetDisplay(), type, attribs);
+        sync = egl.CreateSyncKHR(display->GetDisplay(), type, attribs.data());
     } else {
         DAWN_ASSERT(egl.IsAtLeastVersion(1, 5));
         std::vector<EGLAttrib> convertedAttribs = ConvertEGLIntParameterListToEGLAttrib(attribs);
