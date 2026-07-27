@@ -31,12 +31,14 @@
 #include <string>
 #include <vector>
 
+#include "src/utils/span.h"
+
 class ToggleParser {
   public:
     ToggleParser();
     ~ToggleParser();
 
-    bool ParseEnabledToggles(char* arg);
+    bool ParseEnabledToggles(dawn::Span<char> arg);
     bool ParseDisabledToggles(char* arg);
 
     const std::vector<std::string>& GetEnabledToggles() const;

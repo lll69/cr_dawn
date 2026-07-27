@@ -31,16 +31,17 @@
 #include <sstream>
 
 #include "src/utils/compiler.h"
+#include "src/utils/span.h"
 
 ToggleParser::ToggleParser() = default;
 ToggleParser::~ToggleParser() = default;
 
-bool ToggleParser::ParseEnabledToggles(char* arg) {
+bool ToggleParser::ParseEnabledToggles(dawn::Span<char> arg) {
     constexpr const char kEnableTogglesSwitch[] = "--enable-toggles=";
     size_t argLen = sizeof(kEnableTogglesSwitch) - 1;
-    if (DAWN_UNSAFE_TODO(strncmp(arg, kEnableTogglesSwitch, argLen)) == 0) {
+    if (DAWN_UNSAFE_TODO(strncmp(arg.data(), kEnableTogglesSwitch, argLen)) == 0) {
         std::string toggle;
-        std::stringstream toggles(DAWN_UNSAFE_TODO(arg + argLen));
+        std::stringstream toggles(DAWN_UNSAFE_TODO(DAWN_UNSAFE_TODO(arg.data() + argLen)));
         while (getline(toggles, toggle, ',')) {
             mEnabledToggles.push_back(toggle);
         }
