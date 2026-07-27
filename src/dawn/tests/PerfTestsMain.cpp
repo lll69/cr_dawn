@@ -27,10 +27,12 @@
 
 #include "src/dawn/tests/perf_tests/DawnPerfTest.h"
 #include "src/utils/chromium_test_compat/chromium_test_compat.h"
+#include "src/utils/span.h"
 
 int main(int argc, char** argv) {
-    dawn::SubstituteChromiumArgs(argc, argv);
-    InitDawnPerfTestEnvironment(argc, argv);
+    dawn::Span<char*> args = DAWN_UNSAFE_TODO(dawn::Span<char*>(argv, static_cast<size_t>(argc)));
+    dawn::SubstituteChromiumArgs(argc, args);
+    InitDawnPerfTestEnvironment(argc, args);
     testing::InitGoogleTest(&argc, argv);
     return RUN_ALL_TESTS();
 }

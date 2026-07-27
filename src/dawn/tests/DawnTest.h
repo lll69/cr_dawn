@@ -58,6 +58,7 @@
 #include "src/dawn/utils/Timer.h"
 #include "src/utils/log.h"
 #include "src/utils/platform.h"
+#include "src/utils/span.h"
 
 // Getting data back from Dawn is done in an async manners so all expectations are "deferred"
 // until the end of the test. Also expectations use a copy to a MapRead buffer to get the data
@@ -174,7 +175,7 @@ MATCHER_P(CHandleIs, cType, "") {
 
 struct GLFWwindow;
 
-void InitDawnEnd2EndTestEnvironment(int argc, char** argv);
+void InitDawnEnd2EndTestEnvironment(int argc, dawn::Span<char*> argv);
 
 namespace dawn {
 struct GLFWindowDestroyer {
@@ -215,7 +216,7 @@ class Recorder;
 
 class DawnTestEnvironment : public testing::Environment {
   public:
-    DawnTestEnvironment(int argc, char** argv);
+    DawnTestEnvironment(int argc, dawn::Span<char*> argv);
     ~DawnTestEnvironment() override;
 
     static void SetEnvironment(DawnTestEnvironment* env);
@@ -253,7 +254,7 @@ class DawnTestEnvironment : public testing::Environment {
     std::unique_ptr<native::Instance> mInstance;
 
   private:
-    void ParseArgs(int argc, char** argv);
+    void ParseArgs(int argc, dawn::Span<char*> argv);
     void SelectPreferredAdapterProperties(const native::Instance* instance);
     void PrintTestConfigurationAndAdapterInfo(native::Instance* instance) const;
 

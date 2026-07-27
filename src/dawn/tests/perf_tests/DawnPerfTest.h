@@ -36,8 +36,9 @@
 #include "partition_alloc/pointers/raw_ptr.h"
 #include "src/dawn/tests/DawnTest.h"
 #include "src/utils/compiler.h"
+#include "src/utils/span.h"
 
-void InitDawnPerfTestEnvironment(int argc, char** argv);
+void InitDawnPerfTestEnvironment(int argc, dawn::Span<char*> argv);
 
 namespace dawn {
 namespace utils {
@@ -48,7 +49,7 @@ class DawnPerfTestPlatform;
 
 class DawnPerfTestEnvironment : public DawnTestEnvironment {
   public:
-    DawnPerfTestEnvironment(int argc, char** argv);
+    DawnPerfTestEnvironment(int argc, dawn::Span<char*> argv);
     ~DawnPerfTestEnvironment() override;
 
     void SetUp() override;

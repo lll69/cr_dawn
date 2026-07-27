@@ -34,13 +34,14 @@
 #include <string_view>
 
 #include "src/utils/compiler.h"
+#include "src/utils/span.h"
 
 namespace dawn {
-void SubstituteChromiumArgs(int argc, char** argv) {
+void SubstituteChromiumArgs(int argc, dawn::Span<char*> argv) {
     std::string testSummaryOutputArg("--test-launcher-summary-output=");
 
-    for (int i = 0; i < argc; i++) {
-        std::string_view argument(DAWN_UNSAFE_TODO(argv[i]));
+    for (size_t i = 0; i < argv.size(); i++) {
+        std::string_view argument(argv[i]);
 
         // Look to replace "--test-launcher-summary-output=" with "--gtest_output=json:". The former
         // is a Chromium-specific flag for where to output results in a Chromium-specific format,
@@ -55,7 +56,7 @@ void SubstituteChromiumArgs(int argc, char** argv) {
             replacementArg += argValue;
             std::cout << "Replacing " << argument << " with " << replacementArg << "\n";
             size_t bufferSize = replacementArg.length() + 1;
-            DAWN_UNSAFE_TODO(argv[i]) = new char[bufferSize];
+            argv[i] = new char[bufferSize];
             int charsWritten =
                 DAWN_UNSAFE_TODO(std::snprintf(argv[i], bufferSize, "%s", replacementArg.c_str()));
 

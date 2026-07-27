@@ -29,11 +29,13 @@
 #include "src/tint/api/tint.h"
 #include "src/utils/chromium_test_compat/chromium_test_compat.h"
 #include "src/utils/crash_handler.h"
+#include "src/utils/span.h"
 
 // Entry point for tint unit tests
 int main(int argc, char** argv) {
     dawn::InstallCrashHandler(argv[0]);
-    dawn::SubstituteChromiumArgs(argc, argv);
+    dawn::SubstituteChromiumArgs(
+        argc, DAWN_UNSAFE_TODO(dawn::Span<char*>(argv, static_cast<size_t>(argc))));
     testing::InitGoogleMock(&argc, argv);
 
     tint::Initialize();

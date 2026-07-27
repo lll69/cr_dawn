@@ -37,6 +37,7 @@
 #include "src/utils/assert.h"
 #include "src/utils/compiler.h"
 #include "src/utils/log.h"
+#include "src/utils/span.h"
 
 namespace dawn {
 namespace {
@@ -81,7 +82,7 @@ void DumpTraceEventsToJSONFile(
 }  // namespace
 }  // namespace dawn
 
-void InitDawnPerfTestEnvironment(int argc, char** argv) {
+void InitDawnPerfTestEnvironment(int argc, dawn::Span<char*> argv) {
     dawn::gTestEnv = new dawn::DawnPerfTestEnvironment(argc, argv);
     dawn::DawnTestEnvironment::SetEnvironment(dawn::gTestEnv);
     testing::AddGlobalTestEnvironment(dawn::gTestEnv);
@@ -89,7 +90,7 @@ void InitDawnPerfTestEnvironment(int argc, char** argv) {
 
 namespace dawn {
 
-DawnPerfTestEnvironment::DawnPerfTestEnvironment(int argc, char** argv)
+DawnPerfTestEnvironment::DawnPerfTestEnvironment(int argc, dawn::Span<char*> argv)
     : DawnTestEnvironment(argc, argv) {
     size_t argLen = 0;  // Set when parsing --arg=X arguments
     for (int i = 1; i < argc; ++i) {

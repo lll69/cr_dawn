@@ -28,11 +28,13 @@
 #ifndef SRC_UTILS_CHROMIUM_TEST_COMPAT_CHROMIUM_TEST_COMPAT_H_
 #define SRC_UTILS_CHROMIUM_TEST_COMPAT_CHROMIUM_TEST_COMPAT_H_
 
+#include "src/utils/span.h"
+
 namespace dawn {
 
 // Substitutes any Chromium-specific arguments for rough equivalents that are
 // compatible with standalone Dawn checkouts.
-void SubstituteChromiumArgs(int argc, char** argv);
+void SubstituteChromiumArgs(int argc, dawn::Span<char*> argv);
 
 }  // namespace dawn
 

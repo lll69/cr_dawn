@@ -27,10 +27,12 @@
 
 #include "gtest/gtest.h"
 #include "src/utils/chromium_test_compat/chromium_test_compat.h"
+#include "src/utils/span.h"
 #include "unittests/validation/ValidationTest.h"
 
 int main(int argc, char** argv) {
-    dawn::SubstituteChromiumArgs(argc, argv);
+    dawn::SubstituteChromiumArgs(
+        argc, DAWN_UNSAFE_TODO(dawn::Span<char*>(argv, static_cast<size_t>(argc))));
     InitDawnValidationTestEnvironment(argc, argv);
     testing::InitGoogleTest(&argc, argv);
     return RUN_ALL_TESTS();

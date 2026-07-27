@@ -25,6 +25,8 @@
 // OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 // OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
+#include "src/utils/span.h"
+
 #ifdef UNSAFE_BUFFERS_BUILD
 // TODO(crbug.com/40285824): Remove this and convert code to safer constructs.
 #pragma allow_unsafe_buffers
@@ -337,7 +339,7 @@ std::string DawnTestBase::PrintToStringParamName::SanitizeParamName(
 
 }  // namespace dawn
 
-void InitDawnEnd2EndTestEnvironment(int argc, char** argv) {
+void InitDawnEnd2EndTestEnvironment(int argc, dawn::Span<char*> argv) {
     dawn::gTestEnv = new dawn::DawnTestEnvironment(argc, argv);
     testing::AddGlobalTestEnvironment(dawn::gTestEnv);
 }
@@ -356,7 +358,7 @@ DawnTestEnvironment* DawnTestEnvironment::GetEnvironment() {
     return gTestEnv;
 }
 
-DawnTestEnvironment::DawnTestEnvironment(int argc, char** argv) {
+DawnTestEnvironment::DawnTestEnvironment(int argc, dawn::Span<char*> argv) {
     InstallCrashHandler(argv[0]);
     InitializePartitionAllocForTesting();
     InitializeDanglingPointerDetectorForTesting();
@@ -387,7 +389,7 @@ DawnTestEnvironment::DawnTestEnvironment(int argc, char** argv) {
 
 DawnTestEnvironment::~DawnTestEnvironment() = default;
 
-void DawnTestEnvironment::ParseArgs(int argc, char** argv) {
+void DawnTestEnvironment::ParseArgs(int argc, dawn::Span<char*> argv) {
     size_t argLen = 0;  // Set when parsing --arg=X arguments
     for (int i = 1; i < argc; ++i) {
         if (strcmp("-w", argv[i]) == 0 || strcmp("--use-wire", argv[i]) == 0) {
