@@ -36,6 +36,7 @@
 
 #include "dawn/dawn_proc_table.h"
 #include "dawn/native/dawn_native_export.h"
+#include "src/utils/span.h"
 
 namespace dawn::platform {
 class Platform;
@@ -116,7 +117,7 @@ enum BackendValidationLevel { Full, Partial, Disabled };
 struct DAWN_NATIVE_EXPORT DawnInstanceDescriptor : wgpu::ChainedStruct {
     DawnInstanceDescriptor();
     uint32_t additionalRuntimeSearchPathsCount = 0;
-    const char* const* additionalRuntimeSearchPaths = nullptr;
+    dawn::Span<const char* const> additionalRuntimeSearchPaths = {};
     dawn::platform::Platform* platform = nullptr;
 
     BackendValidationLevel backendValidationLevel = BackendValidationLevel::Disabled;

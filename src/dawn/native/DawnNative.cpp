@@ -131,10 +131,11 @@ DawnInstanceDescriptor::DawnInstanceDescriptor() {
 
 bool DawnInstanceDescriptor::operator==(const DawnInstanceDescriptor& rhs) const {
     return (nextInChain == rhs.nextInChain) &&
-           std::tie(additionalRuntimeSearchPathsCount, additionalRuntimeSearchPaths, platform,
-                    backendValidationLevel, beginCaptureOnStartup) ==
-               std::tie(rhs.additionalRuntimeSearchPathsCount, rhs.additionalRuntimeSearchPaths,
-                        rhs.platform, rhs.backendValidationLevel, rhs.beginCaptureOnStartup);
+           (additionalRuntimeSearchPathsCount == rhs.additionalRuntimeSearchPathsCount) &&
+           (additionalRuntimeSearchPaths.data() == rhs.additionalRuntimeSearchPaths.data()) &&
+           (additionalRuntimeSearchPaths.size() == rhs.additionalRuntimeSearchPaths.size()) &&
+           std::tie(platform, backendValidationLevel, beginCaptureOnStartup) ==
+               std::tie(rhs.platform, rhs.backendValidationLevel, rhs.beginCaptureOnStartup);
 }
 
 // Instance
