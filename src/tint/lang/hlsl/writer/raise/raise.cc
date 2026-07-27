@@ -77,6 +77,7 @@
 #include "src/tint/lang/hlsl/writer/raise/replace_subgroup_matrix_init.h"
 #include "src/tint/lang/hlsl/writer/raise/resource_table_helper.h"
 #include "src/tint/lang/hlsl/writer/raise/shader_io.h"
+#include "src/tint/lang/hlsl/writer/raise/split_workgroup_atomics.h"
 
 namespace tint::hlsl::writer {
 
@@ -275,6 +276,12 @@ Result<SuccessType> Raise(core::ir::Module& module, const Options& options) {
             BindingPoint{array_length_from_uniform_options.ubo_binding.group,
                          array_length_from_uniform_options.ubo_binding.binding},
             array_length_from_uniform_options.bindpoint_to_size_index));
+    }
+
+    // Split workgroup variables that contain atomics into separate data and atomic variables.
+    // Must run before ZeroInitWorkgroupMemory and DecomposeAccess.
+    if (options.workarounds.d3d12_decompose_workgroup_access) {
+        TINT_CHECK_RESULT(raise::SplitWorkgroupAtomics(module));
     }
 
     if (!options.disable_workgroup_init) {
