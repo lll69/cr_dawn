@@ -25,16 +25,12 @@
 // OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 // OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
-#ifdef UNSAFE_BUFFERS_BUILD
-// TODO(crbug.com/40285824): Remove this and convert code to safer constructs.
-#pragma allow_unsafe_buffers
-#endif
-
 #include "src/dawn/tests/unittests/validation/ValidationTest.h"
 
 #include <webgpu/webgpu.h>
 
 #include <algorithm>
+#include <string_view>
 #include <unordered_set>
 #include <utility>
 #include <vector>
@@ -50,6 +46,7 @@
 #include "src/dawn/utils/WireHelper.h"
 #include "src/utils/assert.h"
 #include "src/utils/crash_handler.h"
+#include "src/utils/span.h"
 
 namespace {
 
@@ -62,22 +59,28 @@ static ValidationTest* gCurrentTest = nullptr;
 }  // namespace
 
 void InitDawnValidationTestEnvironment(int argc, char** argv) {
+    // SAFETY: argv points to an array of argc strings provided by main().
+    InitDawnValidationTestEnvironment(
+        argc, DAWN_UNSAFE_BUFFERS(dawn::Span<char*>(argv, dawn::checked_cast<size_t>(argc))));
+}
+
+void InitDawnValidationTestEnvironment(int argc, dawn::Span<char*> argv) {
     dawn::InstallCrashHandler(argv[0]);
     dawn::InitializePartitionAllocForTesting();
     dawn::InitializeDanglingPointerDetectorForTesting();
 
     gToggleParser = std::make_unique<ToggleParser>();
 
-    for (int i = 1; i < argc; ++i) {
-        if (strcmp("-w", argv[i]) == 0 || strcmp("--use-wire", argv[i]) == 0) {
+    for (size_t i = 1; i < argv.size(); ++i) {
+        std::string_view arg = argv[i];
+        if (arg == "-w" || arg == "--use-wire") {
             gUseWire = true;
             continue;
         }
 
-        constexpr const char kWireTraceDirArg[] = "--wire-trace-dir=";
-        size_t argLen = sizeof(kWireTraceDirArg) - 1;
-        if (strncmp(argv[i], kWireTraceDirArg, argLen) == 0) {
-            gWireTraceDir = argv[i] + argLen;
+        constexpr std::string_view kWireTraceDirArg = "--wire-trace-dir=";
+        if (arg.starts_with(kWireTraceDirArg)) {
+            gWireTraceDir = arg.substr(kWireTraceDirArg.size());
             continue;
         }
 
@@ -89,7 +92,7 @@ void InitDawnValidationTestEnvironment(int argc, char** argv) {
             continue;
         }
 
-        if (strcmp("-h", argv[i]) == 0 || strcmp("--help", argv[i]) == 0) {
+        if (arg == "-h" || arg == "--help") {
             dawn::InfoLog()
                 << "\n\nUsage: " << argv[0]
                 << " [GTEST_FLAGS...] [-w]\n"
@@ -102,8 +105,8 @@ void InitDawnValidationTestEnvironment(int argc, char** argv) {
         }
 
         // Skip over args that look like they're for Googletest.
-        constexpr const char kGtestArgPrefix[] = "--gtest_";
-        if (strncmp(kGtestArgPrefix, argv[i], sizeof(kGtestArgPrefix) - 1) == 0) {
+        constexpr std::string_view kGtestArgPrefix = "--gtest_";
+        if (arg.starts_with(kGtestArgPrefix)) {
             continue;
         }
 
@@ -305,9 +308,9 @@ const dawn::native::ToggleInfo* ValidationTest::GetToggleInfo(const char* name) 
 
 bool ValidationTest::HasToggleEnabled(const char* toggle) const {
     auto toggles = dawn::native::GetTogglesUsed(backendDevice);
-    return std::find_if(toggles.begin(), toggles.end(), [toggle](const char* name) {
-               return strcmp(toggle, name) == 0;
-           }) != toggles.end();
+    std::string_view toggleView = toggle;
+    return std::ranges::any_of(toggles,
+                               [toggleView](const char* name) { return toggleView == name; });
 }
 
 const dawn::utils::ComboLimits& ValidationTest::GetSupportedLimits() const {

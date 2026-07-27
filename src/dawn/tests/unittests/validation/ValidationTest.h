@@ -41,6 +41,7 @@
 #include "dawn/utils/ComboLimits.h"
 #include "src/dawn/native/BindGroupLayout.h"
 #include "src/utils/log.h"
+#include "src/utils/span.h"
 
 // Argument helpers to allow macro overriding.
 #define UNIMPLEMENTED_MACRO(...) DAWN_UNREACHABLE()
@@ -146,6 +147,7 @@ class WireHelper;
 }  // namespace dawn::utils
 
 void InitDawnValidationTestEnvironment(int argc, char** argv);
+void InitDawnValidationTestEnvironment(int argc, dawn::Span<char*> argv);
 
 class ValidationTest : public testing::Test {
   public:
