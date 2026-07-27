@@ -208,7 +208,9 @@ MaybeError Device::Initialize(const UnpackedPtr<DeviceDescriptor>& descriptor) {
     Ref<Queue> queue;
     DAWN_TRY_ASSIGN(queue, Queue::Create(this, &descriptor->defaultQueue));
     if (HasAnisotropicFiltering(gl)) {
-        DAWN_GL_TRY(gl, GetIntegerv(GL_MAX_TEXTURE_MAX_ANISOTROPY, &mMaxTextureMaxAnisotropy));
+        GLint maxTextureMaxAnisotropy = 0;
+        DAWN_GL_TRY(gl, GetIntegerv(GL_MAX_TEXTURE_MAX_ANISOTROPY, &maxTextureMaxAnisotropy));
+        mMaxTextureMaxAnisotropy = static_cast<uint16_t>(maxTextureMaxAnisotropy);
     }
 
     DAWN_TRY(DeviceBase::Initialize(descriptor, std::move(queue)));
@@ -580,7 +582,7 @@ const OpenGLFunctions& Device::GetGL(bool makeCurrent) const {
     return mGL;
 }
 
-int Device::GetMaxTextureMaxAnisotropy() const {
+uint16_t Device::GetMaxTextureMaxAnisotropy() const {
     return mMaxTextureMaxAnisotropy;
 }
 
