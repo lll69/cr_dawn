@@ -16,6 +16,24 @@
       "message": "This conflates general support for 8-bit integers with the subgroup matrix component type, which is concerning to me. Some backends and transforms do not support 8-bit types in general, despite support 8-bit subgroup matrices, which is why I made the validation special case.\n\nThis fuzzers will likely discover this since now they can create a module that uses 8-bit integers for all sorts of things as long as they also create a subgroup matrix.",
       "revId": "c7f29df46c46cd45280a9d63a6904e8fd4951c28",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6429c99a_f31e295a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2026-07-27T14:06:20Z",
+      "side": 1,
+      "message": "If it\u0027s subgroup specific then we should add a Allow8bitSubgroupMatrices instead which would still be better then depending on the parent caller.",
+      "parentUuid": "4194d128_8b51e742",
+      "revId": "c7f29df46c46cd45280a9d63a6904e8fd4951c28",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
