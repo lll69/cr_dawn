@@ -80,9 +80,6 @@ TEST_P(AllocatorMemoryInstrumentationTest, GetAllocatorMemoryInfo) {
         instance.WaitAny(1, &waitInfo, /*timeoutNS=*/std::numeric_limits<uint64_t>::max());
     ASSERT_EQ(status, wgpu::WaitStatus::Success);
 
-    // TODO(chromium:404568017): This submit should not really be needed to free the memory but is
-    // needed for now. Investigate this.
-    device.GetQueue().Submit(0, nullptr);
     // Tick needed in order to call ResourceMemoryAllocator::Tick.
     device.Tick();
 

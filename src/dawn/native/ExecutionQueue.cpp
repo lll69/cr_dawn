@@ -266,6 +266,27 @@ void ExecutionQueueBase::UpdateCompletedSerialToInternal(QueuePriority priority,
     QueuePriorityArray<std::vector<Ref<SerialProcessor>>>* processors = nullptr;
     std::vector<Task> tasks;
 
+    // Some wait paths (e.g. the non-thread-safe WaitForQueueSerial used by D3D12) preemptively bump
+    // |mCompletedSerial| before calling here, which makes CheckAndUpdateCompletedSerials return 0
+    // and thus passes |newCompletedSerial| == 0 even though the queue has genuinely made progress.
+    // Use the true completed serial (the max of the two) to notify serial processors and to detect
+    // idle, otherwise deferred work would be notified with a stale/zero serial and never drained.
+    ExecutionSerial effectiveCompletedSerial =
+        std::max(newCompletedSerial, GetCompletedCommandSerial());
+
+    // If this update brings the queue to idle (the completed serial has caught up to the last
+    // submitted serial), there will be no subsequent DeviceBase::Tick to drain lower-priority (e.g.
+    // BestEffort) serial processors, since Tick early-returns when the queue has no scheduled
+    // commands. To avoid stranding deferred best-effort work (such as allocator memory reclamation)
+    // until the next submit, drain the processors down to Lowest in that case. This is safe and
+    // cheap: processors only ever act on serials up to |effectiveCompletedSerial|, and while the
+    // GPU is still behind (active rendering) this branch does not trigger, preserving the
+    // best-effort amortization.
+    QueuePriority processorPriority = priority;
+    if (effectiveCompletedSerial >= GetLastSubmittedCommandSerial()) {
+        processorPriority = QueuePriority::Lowest;
+    }
+
     // Note that we need to determine whether we are waiting for idle before updating the completed
     // serial because some backends WaitForIdleForDestructionImpl may be implemented via a call to
     // WaitForQueueSerial which (by default without overrides), waits on the completed serial value.
@@ -309,9 +330,9 @@ void ExecutionQueueBase::UpdateCompletedSerialToInternal(QueuePriority priority,
 
     // Always call the processors before processing individual tasks.
     if (processors) {
-        for (QueuePriority p = QueuePriority::Highest; p >= priority; p -= 1) {
+        for (QueuePriority p = QueuePriority::Highest; p >= processorPriority; p -= 1) {
             for (auto& processor : (*processors)[p]) {
-                processor->UpdateCompletedSerialTo(newCompletedSerial);
+                processor->UpdateCompletedSerialTo(effectiveCompletedSerial);
             }
         }
     }
