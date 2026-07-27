@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "8702ecf6_de8a9454",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2026-07-27T04:10:54Z",
+      "side": 1,
+      "message": "Ack\n\nI\u0027ve rolled this change back to Patch Set 1. PTAL, thanks!",
+      "parentUuid": "16c7222c_409e4629",
+      "revId": "5ef56afafc69d6e812bf2acf6f9cf3b459f5b494",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "1088ada1_28e94f38",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
