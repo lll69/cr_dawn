@@ -31,6 +31,7 @@
 #include <sstream>
 
 #include "src/utils/compiler.h"
+#include "src/utils/span.h"
 
 ToggleParser::ToggleParser() = default;
 ToggleParser::~ToggleParser() = default;
@@ -49,12 +50,12 @@ bool ToggleParser::ParseEnabledToggles(char* arg) {
     return false;
 }
 
-bool ToggleParser::ParseDisabledToggles(char* arg) {
+bool ToggleParser::ParseDisabledToggles(dawn::Span<char> arg) {
     constexpr const char kDisableTogglesSwitch[] = "--disable-toggles=";
     size_t argLDis = sizeof(kDisableTogglesSwitch) - 1;
-    if (DAWN_UNSAFE_TODO(strncmp(arg, kDisableTogglesSwitch, argLDis)) == 0) {
+    if (DAWN_UNSAFE_TODO(strncmp(arg.data(), kDisableTogglesSwitch, argLDis)) == 0) {
         std::string toggle;
-        std::stringstream toggles(DAWN_UNSAFE_TODO(arg + argLDis));
+        std::stringstream toggles(DAWN_UNSAFE_TODO(DAWN_UNSAFE_TODO(arg.data() + argLDis)));
         while (getline(toggles, toggle, ',')) {
             mDisabledToggles.push_back(toggle);
         }
