@@ -25,6 +25,8 @@
 // OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 // OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
+#include "src/utils/span.h"
+
 #ifdef UNSAFE_BUFFERS_BUILD
 // TODO(crbug.com/40285824): Remove this and convert code to safer constructs.
 #pragma allow_unsafe_buffers
@@ -301,7 +303,7 @@ struct DataSpec {
     uint32_t rowsPerImage;
 };
 
-void PackTextureData(const uint8_t* srcData,
+void PackTextureData(dawn::Span<const uint8_t> srcData,
                      uint32_t width,
                      uint32_t height,
                      uint32_t srcBytesPerRow,
@@ -403,9 +405,9 @@ class QueueWriteTextureTests : public DawnTestWithParams<WriteTextureFormatParam
             // Pack the data in the specified copy region to have the same
             // format as the expected texture data.
             std::vector<uint8_t> expected(byteSizeLastLayer, 0);
-            PackTextureData(data.data() + dataOffset, copySize.width, copySize.height,
-                            dataSpec.bytesPerRow, expected.data(), copySize.width * bytesPerTexel,
-                            bytesPerTexel);
+            PackTextureData(dawn::Span<const uint8_t>(data).subspan(dataOffset), copySize.width,
+                            copySize.height, dataSpec.bytesPerRow, expected.data(),
+                            copySize.width * bytesPerTexel, bytesPerTexel);
 
             EXPECT_TEXTURE_EQ(expected.data(), texture,
                               {textureSpec.copyOrigin.x, textureSpec.copyOrigin.y, slice},
