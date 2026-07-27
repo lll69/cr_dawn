@@ -37,6 +37,7 @@
 #include "partition_alloc/pointers/raw_ptr.h"
 #include "src/dawn/common/Numeric.h"
 #include "src/dawn/common/PlacementAllocated.h"
+#include "src/utils/span.h"
 
 namespace dawn {
 
@@ -106,14 +107,14 @@ class SlabAllocatorImpl {
         // | ---------- allocation --------- |
         // | pad | Slab | data ------------> |
         Slab();
-        Slab(char allocation[], IndexLinkNode* head);
+        Slab(char allocation[], dawn::Span<IndexLinkNode> head);
         Slab(Slab&& rhs);
 
         // Extract the Slab from the linked list.
         void Splice();
 
         raw_ptr<char> allocation = nullptr;
-        raw_ptr<IndexLinkNode> freeList = nullptr;
+        dawn::Span<IndexLinkNode> freeList = nullptr;
 
         raw_ptr<Slab> prev = nullptr;
         raw_ptr<Slab> next = nullptr;
@@ -131,10 +132,11 @@ class SlabAllocatorImpl {
 
   private:
     // Get the IndexLinkNode |offset| slots away.
-    IndexLinkNode* OffsetFrom(IndexLinkNode* node, std::make_signed_t<Index> offset) const;
+    dawn::Span<IndexLinkNode> OffsetFrom(dawn::Span<IndexLinkNode> node,
+                                         std::make_signed_t<Index> offset) const;
 
     // Compute the pointer to the IndexLinkNode from an allocated object.
-    IndexLinkNode* NodeFromObject(void* object) const;
+    dawn::Span<IndexLinkNode> NodeFromObject(void* object) const;
 
     // Compute the pointer to the object from an IndexLinkNode.
     void* ObjectFromNode(IndexLinkNode* node) const;
@@ -143,7 +145,7 @@ class SlabAllocatorImpl {
 
     // The Slab stores a linked-list of free allocations.
     // PushFront/PopFront adds/removes an allocation from the free list.
-    void PushFront(Slab* slab, IndexLinkNode* node) const;
+    void PushFront(Slab* slab, dawn::Span<IndexLinkNode> node) const;
     IndexLinkNode* PopFront(Slab* slab) const;
 
     // Replace the current slab with a new one, and chain the old one off of it.

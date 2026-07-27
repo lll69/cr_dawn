@@ -27,11 +27,13 @@
 
 #include "src/tint/utils/command/args.h"
 
+#include "src/utils/span.h"
+
 namespace tint::args {
 
 // Working with argv is known to always cause this warning to fire
 TINT_BEGIN_DISABLE_WARNING(UNSAFE_BUFFER_USAGE);
-tint::Vector<std::string_view, 8> Vectorize(int argc, const char** argv) {
+tint::Vector<std::string_view, 8> Vectorize(int argc, dawn::Span<const char*> argv) {
     tint::Vector<std::string_view, 8> arguments;
     for (int i = 1; i < argc; i++) {
         std::string_view arg(argv[i]);

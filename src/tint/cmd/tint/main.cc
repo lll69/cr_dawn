@@ -33,6 +33,8 @@
 #include <unordered_map>
 #include <vector>
 
+#include "src/utils/span.h"
+
 #if TINT_BUILD_SPV_READER || TINT_BUILD_SPV_WRITER
 #include "spirv-tools/libspirv.hpp"
 #endif  // TINT_BUILD_SPV_READER || TINT_BUILD_SPV_WRITER
@@ -1722,8 +1724,8 @@ int RunServer() {
             return ret;
         }
 
-        // Delimit stdout and stderr with \0 and flush them.
-        std::cout << '\0' << std::flush;
+        // Delimit stdout and stderr with \0 and flush tdawn::Span<const char *> std::cout << '\0'
+        // << std::flush;
         std::cerr << '\0' << std::flush;
     }
     return 0;
