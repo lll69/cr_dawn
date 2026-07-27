@@ -44,6 +44,7 @@
 #include "src/utils/assert.h"
 #include "src/utils/log.h"
 #include "src/utils/platform.h"
+#include "src/utils/span.h"
 
 #if !DAWN_PLATFORM_IS(EMSCRIPTEN)
 #include "dawn/dawn_proc.h"  // nogncheck
@@ -73,7 +74,7 @@ void InsertExtensionStruct(T* base, wgpu::ChainedStruct* toInsert) {
     base->nextInChain = toInsert;
 }
 
-bool InitSample(int argc, const char** argv) {
+bool InitSample(int argc, dawn::Span<const char*> argv) {
     dawn::utils::CommandLineParser opts;
     auto& helpOpt = opts.AddHelp();
     auto& enableTogglesOpt = opts.AddStringList("enable-toggles", "Toggles to enable in Dawn")

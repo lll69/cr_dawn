@@ -98,6 +98,7 @@
 #include "src/utils/assert.h"
 #include "src/utils/compiler.h"
 #include "src/utils/log.h"
+#include "src/utils/span.h"
 #include "webgpu/webgpu_glfw.h"
 
 template <typename T>
@@ -351,6 +352,8 @@ void OnKeyPress(GLFWwindow* window, int key, int, int action, int) {
 }
 
 int main(int argc, const char* argv[]) {
+    dawn::Span<const char*> args =
+        DAWN_UNSAFE_TODO(dawn::Span<const char*>(argv, static_cast<size_t>(argc)));
     // Parse command line options.
     dawn::utils::CommandLineParser parser;
     auto& helpOpt = parser.AddHelp();
@@ -373,14 +376,14 @@ int main(int argc, const char* argv[]) {
             .ShortName('b')
             .Default(wgpu::BackendType::Undefined);
 
-    auto parserResult = parser.Parse(argc, argv);
+    auto parserResult = parser.Parse(argc, args);
     if (!parserResult.success) {
         std::cerr << parserResult.errorMessage << "\n";
         return 1;
     }
 
     if (helpOpt.GetValue()) {
-        std::cout << "Usage: " << argv[0] << " <options>\n\noptions\n";
+        std::cout << "Usage: " << args[0] << " <options>\n\noptions\n";
         parser.PrintHelp(std::cout);
         return 0;
     }
