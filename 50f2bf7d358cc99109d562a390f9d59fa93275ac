@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "253c5309_f213a355",
+        "filename": "src/tint/lang/core/ir/transform/decompose_access.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1002266
+      },
+      "writtenOn": "2026-07-27T20:31:43Z",
+      "side": 1,
+      "message": "Yes, fair.",
+      "parentUuid": "270cc888_38b0b140",
+      "revId": "50f2bf7d358cc99109d562a390f9d59fa93275ac",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2d8f7a41_bc5cb83e",
         "filename": "src/tint/lang/core/ir/transform/decompose_access.cc",
         "patchSetId": 2
@@ -31,6 +49,24 @@
       "writtenOn": "2026-07-27T19:58:25Z",
       "side": 1,
       "message": "Does this not pessimize all unsized buffers that happen to be used with `bufferLength` calls?\n\ne.g.\n```\nlet len \u003d bufferLength(\u0026my_buffer);\nlet p   \u003d bufferView\u003cvec4u\u003e(\u0026my_buffer, 0);\n// p is now decomposed into array\u003cu32\u003e instead of array\u003cvec4u\u003e\n```\n\nI\u0027m not sure how to cleanly avoid this other than special-casing the \"only used for bufferLength\" scenario.",
+      "revId": "50f2bf7d358cc99109d562a390f9d59fa93275ac",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06d5fb50_e1566a74",
+        "filename": "src/tint/lang/core/ir/transform/decompose_access.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1002266
+      },
+      "writtenOn": "2026-07-27T20:31:43Z",
+      "side": 1,
+      "message": "Yes it does. I struggled with that, but I believe WebGPU allows says a buffer of size 36 to be bound to variable of `array\u003cvec4u\u003e`. So the array length would be rounded down, but the buffer length is 36. I considered trying to down this only as a fallback, but it doesn\u0027t solve that problem.",
+      "parentUuid": "2d8f7a41_bc5cb83e",
       "revId": "50f2bf7d358cc99109d562a390f9d59fa93275ac",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
