@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a85da7c2_82e8f92d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2026-07-27T20:20:55Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by Spellchecker: \"matchs\" is a possible misspelling of \"matches\".\n\nTo bypass Spellchecker, add a ...\n\n\"matchs\" is a possible misspelling of \"matches\".\n\nTo bypass Spellchecker, add a footer with DISABLE_SPELLCHECKER",
+      "range": {
+        "startLine": 10,
+        "startChar": 46,
+        "endLine": 10,
+        "endChar": 52
+      },
+      "revId": "d7063499e727ee4a270b5d10e05ca40f116bb623",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
