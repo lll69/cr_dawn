@@ -34,6 +34,24 @@
       "parentUuid": "4194d128_8b51e742",
       "revId": "c7f29df46c46cd45280a9d63a6904e8fd4951c28",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4fa1fb04_23d973b1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2026-07-27T14:07:56Z",
+      "side": 1,
+      "message": "I appreciate the annoyance of the special case. One way to make this cleaner would be to change our internal representation of the subgroup matrix component type to be an enum instead of a `core::Type*`. This is maybe nicer for adding future component types that do not exist in WGSL (e.g. fp8, bfloat16, ...), and maybe we should even consider changing the WGSL spec for subgroup matrix to use an enum for the component type too.",
+      "parentUuid": "4194d128_8b51e742",
+      "revId": "c7f29df46c46cd45280a9d63a6904e8fd4951c28",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
