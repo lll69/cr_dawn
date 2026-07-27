@@ -72,6 +72,7 @@
 #include "src/tint/lang/wgsl/sem/for_loop_statement.h"
 #include "src/tint/lang/wgsl/sem/function.h"
 #include "src/tint/lang/wgsl/sem/if_statement.h"
+#include "src/tint/lang/wgsl/sem/index_accessor_expression.h"
 #include "src/tint/lang/wgsl/sem/loop_statement.h"
 #include "src/tint/lang/wgsl/sem/member_accessor_expression.h"
 #include "src/tint/lang/wgsl/sem/statement.h"
@@ -3358,7 +3359,7 @@ bool Validator::Assignment(const ast::Statement* a, const core::type::Type* rhs_
         allowed_features_.features.contains(wgsl::LanguageFeature::kSwizzleAssignment)) {
         lhs_ref = lhs_ty->As<core::type::SwizzleView>();
 
-        if (!SwizzleAssignment(lhs_sem->As<sem::Swizzle>(), lhs->source)) {
+        if (!SwizzleAssignment(lhs_sem, lhs->source)) {
             return false;
         }
     }
@@ -3770,11 +3771,17 @@ bool Validator::CheckSubgroupMatrixOpOffset(const sem::BuiltinFn* fn,
     return true;
 }
 
-bool Validator::SwizzleAssignment(const sem::Swizzle* lhs, const Source& source) const {
+bool Validator::SwizzleAssignment(const sem::ValueExpression* lhs, const Source& source) const {
+    // Unwrap index accessor if applicable.
+    if (auto* index_access = lhs->As<sem::IndexAccessorExpression>()) {
+        lhs = index_access->Object();
+    }
+
     // Check whether swizzle components are duplicated.
-    while (lhs) {
+    auto* swizzle = lhs->As<sem::Swizzle>();
+    while (swizzle) {
         tint::Hashset<uint32_t, 4> seen_indices;
-        for (auto index : lhs->Indices()) {
+        for (auto index : swizzle->Indices()) {
             if (!seen_indices.Add(index)) {
                 AddError(source) << "cannot assign to vector swizzle with "
                                     "duplicate target components";
@@ -3782,7 +3789,7 @@ bool Validator::SwizzleAssignment(const sem::Swizzle* lhs, const Source& source)
             }
         }
         // Swizzle views may be chained, so validate inner object too, if applicable.
-        lhs = lhs->Object()->As<sem::Swizzle>();
+        swizzle = swizzle->Object()->As<sem::Swizzle>();
     }
 
     return true;

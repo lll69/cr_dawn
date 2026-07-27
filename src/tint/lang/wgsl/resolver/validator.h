@@ -602,10 +602,10 @@ class Validator {
                             Source source) const;
 
     /// Validates a swizzle assignment
-    /// @param lhs the lhs swizzle to validate
+    /// @param lhs the lhs expression to validate (a swizzle or index accessor of a swizzle)
     /// @param source the source of the swizzle
     /// @returns true on success, false otherwise.
-    bool SwizzleAssignment(const sem::Swizzle* lhs, const Source& source) const;
+    bool SwizzleAssignment(const sem::ValueExpression* lhs, const Source& source) const;
 
   private:
     /// @param ty the type to check
