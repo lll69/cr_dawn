@@ -25,6 +25,8 @@
 // OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 // OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
+#include "src/utils/span.h"
+
 #ifdef UNSAFE_BUFFERS_BUILD
 // TODO(crbug.com/40285824): Remove this and convert code to safer constructs.
 #pragma allow_unsafe_buffers
@@ -2465,9 +2467,8 @@ ExpectEq<T, U>::ExpectEq(T singleValue, T tolerance) : mTolerance(tolerance) {
 }
 
 template <typename T, typename U>
-ExpectEq<T, U>::ExpectEq(const T* values, const unsigned int count, T tolerance)
-    : mTolerance(tolerance) {
-    mExpected.assign(values, values + count);
+ExpectEq<T, U>::ExpectEq(dawn::Span<const T> values, T tolerance) : mTolerance(tolerance) {
+    mExpected.assign(values.begin(), values.end());
 }
 
 namespace {

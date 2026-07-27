@@ -58,6 +58,7 @@
 #include "src/dawn/utils/Timer.h"
 #include "src/utils/log.h"
 #include "src/utils/platform.h"
+#include "src/utils/span.h"
 
 // Getting data back from Dawn is done in an async manners so all expectations are "deferred"
 // until the end of the test. Also expectations use a copy to a MapRead buffer to get the data
@@ -74,24 +75,27 @@
     EXPECT_BUFFER(buffer, offset, sizeof(uint8_t), new ::dawn::detail::ExpectEq<uint8_t>(expected))
 
 #define EXPECT_BUFFER_U8_RANGE_EQ(expected, buffer, offset, count) \
-    EXPECT_BUFFER(buffer, offset, sizeof(uint8_t) * (count),       \
-                  new ::dawn::detail::ExpectEq<uint8_t>(expected, count))
+    EXPECT_BUFFER(                                                 \
+        buffer, offset, sizeof(uint8_t) * (count),                 \
+        new ::dawn::detail::ExpectEq<uint8_t>(dawn::Span<const uint8_t>(expected, count)))
 
 #define EXPECT_BUFFER_U16_EQ(expected, buffer, offset) \
     EXPECT_BUFFER(buffer, offset, sizeof(uint16_t),    \
                   new ::dawn::detail::ExpectEq<uint16_t>(expected))
 
 #define EXPECT_BUFFER_U16_RANGE_EQ(expected, buffer, offset, count) \
-    EXPECT_BUFFER(buffer, offset, sizeof(uint16_t) * (count),       \
-                  new ::dawn::detail::ExpectEq<uint16_t>(expected, count))
+    EXPECT_BUFFER(                                                  \
+        buffer, offset, sizeof(uint16_t) * (count),                 \
+        new ::dawn::detail::ExpectEq<uint16_t>(dawn::Span<const uint16_t>(expected, count)))
 
 #define EXPECT_BUFFER_U32_EQ(expected, buffer, offset) \
     EXPECT_BUFFER(buffer, offset, sizeof(uint32_t),    \
                   new ::dawn::detail::ExpectEq<uint32_t>(expected))
 
 #define EXPECT_BUFFER_U32_RANGE_EQ(expected, buffer, offset, count) \
-    EXPECT_BUFFER(buffer, offset, sizeof(uint32_t) * (count),       \
-                  new ::dawn::detail::ExpectEq<uint32_t>(expected, count))
+    EXPECT_BUFFER(                                                  \
+        buffer, offset, sizeof(uint32_t) * (count),                 \
+        new ::dawn::detail::ExpectEq<uint32_t>(dawn::Span<const uint32_t>(expected, count)))
 
 #define EXPECT_BUFFER_RGBA8_EQ(expected, buffer, offset) \
     EXPECT_BUFFER(buffer, offset, sizeof(utils::RGBA8),  \
@@ -99,26 +103,29 @@
 
 #define EXPECT_BUFFER_RGBA8_RANGE_EQ(expected, buffer, offset, count) \
     EXPECT_BUFFER(buffer, offset, sizeof(utils::RGBA8) * (count),     \
-                  new ::dawn::detail::ExpectEq<utils::RGBA8>(expected, count))
+                  new ::dawn::detail::ExpectEq<utils::RGBA8>(         \
+                      dawn::Span<const utils::RGBA8>(expected, count)))
 
 #define EXPECT_BUFFER_U64_EQ(expected, buffer, offset) \
     EXPECT_BUFFER(buffer, offset, sizeof(uint64_t),    \
                   new ::dawn::detail::ExpectEq<uint64_t>(expected))
 
 #define EXPECT_BUFFER_U64_RANGE_EQ(expected, buffer, offset, count) \
-    EXPECT_BUFFER(buffer, offset, sizeof(uint64_t) * (count),       \
-                  new ::dawn::detail::ExpectEq<uint64_t>(expected, count))
+    EXPECT_BUFFER(                                                  \
+        buffer, offset, sizeof(uint64_t) * (count),                 \
+        new ::dawn::detail::ExpectEq<uint64_t>(dawn::Span<const uint64_t>(expected, count)))
 
 #define EXPECT_BUFFER_FLOAT_EQ(expected, buffer, offset) \
     EXPECT_BUFFER(buffer, offset, sizeof(float), new ::dawn::detail::ExpectEq<float>(expected))
 
 #define EXPECT_BUFFER_FLOAT_RANGE_EQ(expected, buffer, offset, count) \
     EXPECT_BUFFER(buffer, offset, sizeof(float) * (count),            \
-                  new ::dawn::detail::ExpectEq<float>(expected, count))
+                  new ::dawn::detail::ExpectEq<float>(dawn::Span<const float>(expected, count)))
 
 #define EXPECT_BUFFER_FLOAT_RANGE_TOLERANCE_EQ(expected, buffer, offset, count, tolerance) \
-    EXPECT_BUFFER(buffer, offset, sizeof(float) * (count),                                 \
-                  new ::dawn::detail::ExpectEq<float>(expected, count, tolerance))
+    EXPECT_BUFFER(                                                                         \
+        buffer, offset, sizeof(float) * (count),                                           \
+        new ::dawn::detail::ExpectEq<float>(dawn::Span<const float>(expected, count), tolerance))
 
 // Test a pixel of the mip level 0 of a 2D texture.
 #define EXPECT_PIXEL_RGBA8_EQ(expected, texture, x, y) \
@@ -477,8 +484,8 @@ class DawnTestBase {
         return AddTextureExpectationImpl(
             file, line, std::move(targetDevice),
             new detail::ExpectEq<T, U>(
-                expectedData,
-                texelComponentCount * extent.width * extent.height * extent.depthOrArrayLayers,
+                dawn::Span<const T>(expectedData, texelComponentCount * extent.width *
+                                                      extent.height * extent.depthOrArrayLayers),
                 tolerance),
             texture, origin, extent, level, aspect, texelBlockSize, bytesPerRow);
     }
@@ -514,7 +521,9 @@ class DawnTestBase {
         return AddTextureExpectationImpl(
             file, line, std::move(targetDevice),
             new detail::ExpectEq<T, U>(
-                expectedData, extent.width * extent.height * extent.depthOrArrayLayers, tolerance),
+                dawn::Span<const T>(expectedData,
+                                    extent.width * extent.height * extent.depthOrArrayLayers),
+                tolerance),
             texture, origin, extent, level, aspect, sizeof(U), bytesPerRow);
     }
 
@@ -1011,7 +1020,9 @@ template <typename T, typename U>
 class ExpectEq : public Expectation {
   public:
     explicit ExpectEq(T singleValue, T tolerance = {});
-    ExpectEq(const T* values, const unsigned int count, T tolerance = {});
+    ExpectEq(dawn::Span<const T> values, T tolerance = {});
+    ExpectEq(const T* values, const unsigned int count, T tolerance = {})
+        : ExpectEq(dawn::Span<const T>(values, count), tolerance) {}
 
     testing::AssertionResult Check(const void* data, size_t size) override;
 
