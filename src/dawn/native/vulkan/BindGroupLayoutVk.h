@@ -79,6 +79,12 @@ class BindGroupLayout : public BindGroupLayoutInternalBase {
         }
         bool operator==(const Specialization& other) const = default;
     };
+    struct SpecializedHandleAndAllocator {
+        VkDescriptorSetLayout layout = VK_NULL_HANDLE;
+        Ref<DescriptorSetAllocator> allocator;
+    };
+    ResultOrError<SpecializedHandleAndAllocator> GetOrCreateSpecializedHandleAndAllocator(
+        const Specialization& specialization);
     ResultOrError<VkDescriptorSetLayout> GetOrCreateSpecializedHandle(
         const Specialization& specialization);
 
@@ -117,7 +123,8 @@ class BindGroupLayout : public BindGroupLayoutInternalBase {
     // Caches VkDescriptorSetLayouts for specializations so that the lifetime guarantees are the
     // same as for mHandle. Note that the noop specialization has mHandle cached directly, but
     // mHandle is also kept separate for efficiency when creating BindGroups.
-    MutexProtected<absl::flat_hash_map<Specialization, VkDescriptorSetLayout>> mSpecializations;
+    MutexProtected<absl::flat_hash_map<Specialization, SpecializedHandleAndAllocator>>
+        mSpecializations;
 
     // Maps from indices of texture entries that are paired with static samplers
     // to indices of the entries of their respective samplers.
@@ -131,14 +138,14 @@ class BindGroupLayout : public BindGroupLayoutInternalBase {
 class OwnedDescriptorSet : public NonCopyable {
   public:
     OwnedDescriptorSet() = default;
-    OwnedDescriptorSet(BindGroupLayout* bgl, DescriptorSetAllocation allocation);
+    OwnedDescriptorSet(DescriptorSetAllocator* allocator, DescriptorSetAllocation allocation);
     ~OwnedDescriptorSet();
 
     VkDescriptorSet GetHandle() const;
 
   private:
     DescriptorSetAllocation mAllocation;
-    Ref<BindGroupLayout> mBindGroupLayout = nullptr;
+    Ref<DescriptorSetAllocator> mAllocator = nullptr;
 };
 
 }  // namespace dawn::native::vulkan

@@ -251,17 +251,19 @@ MaybeError BindGroupLayout::Initialize() {
     DAWN_TRY(CheckVkSuccess(device->fn.CreateDescriptorSetLayout(device->GetVkDevice(), &createInfo,
                                                                  nullptr, &*mHandle),
                             "CreateDescriptorSetLayout"));
-    mSpecializations->insert({{}, mHandle});
+    mSpecializations->insert(
+        {{},
+         SpecializedHandleAndAllocator{.layout = mHandle, .allocator = mDescriptorSetAllocator}});
 
     SetLabelImpl();
 
     return {};
 }
 
-ResultOrError<VkDescriptorSetLayout> BindGroupLayout::GetOrCreateSpecializedHandle(
-    const Specialization& specialization) {
+ResultOrError<BindGroupLayout::SpecializedHandleAndAllocator>
+BindGroupLayout::GetOrCreateSpecializedHandleAndAllocator(const Specialization& specialization) {
     if (auto specialized = mSpecializations.ConstUse(
-            [&](auto specializations) -> std::optional<VkDescriptorSetLayout> {
+            [&](auto specializations) -> std::optional<SpecializedHandleAndAllocator> {
                 if (auto it = specializations->find(specialization); it != specializations->end()) {
                     return it->second;
                 }
@@ -289,14 +291,27 @@ ResultOrError<VkDescriptorSetLayout> BindGroupLayout::GetOrCreateSpecializedHand
                                                                  nullptr, &*specialized),
                             "CreateDescriptorSetLayout"));
 
-    return mSpecializations.Use([&](auto specializations) -> ResultOrError<VkDescriptorSetLayout> {
-        auto [it, inserted] = specializations->insert({specialization, specialized});
-        if (!inserted) {
-            device->fn.DestroyDescriptorSetLayout(device->GetVkDevice(), specialized, nullptr);
-            return it->second;
-        }
-        return specialized;
-    });
+    Ref<DescriptorSetAllocator> allocator =
+        DescriptorSetAllocator::Create(device, std::move(bindings.descriptorCountPerType));
+
+    return mSpecializations.Use(
+        [&](auto specializations) -> ResultOrError<SpecializedHandleAndAllocator> {
+            SpecializedHandleAndAllocator result{.layout = specialized,
+                                                 .allocator = std::move(allocator)};
+            auto [it, inserted] = specializations->insert({specialization, result});
+            if (!inserted) {
+                device->fn.DestroyDescriptorSetLayout(device->GetVkDevice(), specialized, nullptr);
+                return it->second;
+            }
+            return result;
+        });
+}
+
+ResultOrError<VkDescriptorSetLayout> BindGroupLayout::GetOrCreateSpecializedHandle(
+    const Specialization& specialization) {
+    SpecializedHandleAndAllocator specialized;
+    DAWN_TRY_ASSIGN(specialized, GetOrCreateSpecializedHandleAndAllocator(specialization));
+    return specialized.layout;
 }
 
 void BindGroupLayout::DestroyImpl(DestroyReason reason) {
@@ -307,8 +322,9 @@ void BindGroupLayout::DestroyImpl(DestroyReason reason) {
     // DescriptorSetLayout aren't used by execution on the GPU and can be deleted at any time,
     // so we can destroy mHandle immediately instead of using the FencedDeleter.
     mSpecializations.Use([&](auto specializations) {
-        for (auto& [_, handle] : *specializations) {
-            device->fn.DestroyDescriptorSetLayout(device->GetVkDevice(), handle, nullptr);
+        for (auto& [_, specialized] : *specializations) {
+            device->fn.DestroyDescriptorSetLayout(device->GetVkDevice(), specialized.layout,
+                                                  nullptr);
         }
         specializations->clear();
     });
@@ -349,14 +365,14 @@ ResultOrError<std::unique_ptr<OwnedDescriptorSet>> BindGroupLayout::GetSpecializ
     const Specialization& specialization) {
     DAWN_ASSERT(bg->GetLayout() == this);
 
-    VkDescriptorSetLayout dsLayout;
-    DAWN_TRY_ASSIGN(dsLayout, GetOrCreateSpecializedHandle(specialization));
+    SpecializedHandleAndAllocator specialized;
+    DAWN_TRY_ASSIGN(specialized, GetOrCreateSpecializedHandleAndAllocator(specialization));
 
     DescriptorSetAllocation dsAllocation;
-    DAWN_TRY_ASSIGN(dsAllocation, mDescriptorSetAllocator->Allocate(dsLayout));
+    DAWN_TRY_ASSIGN(dsAllocation, specialized.allocator->Allocate(specialized.layout));
 
     bg->WriteDescriptorSet(dsAllocation.set, mTextureToStaticSampler);
-    return std::make_unique<OwnedDescriptorSet>(this, dsAllocation);
+    return std::make_unique<OwnedDescriptorSet>(specialized.allocator.Get(), dsAllocation);
 }
 
 const TextureToStaticSamplerMap& BindGroupLayout::GetTextureToStaticSamplerMap() const {
@@ -369,12 +385,15 @@ void BindGroupLayout::SetLabelImpl() {
 
 // OwnedDescriptorSet
 
-OwnedDescriptorSet::OwnedDescriptorSet(BindGroupLayout* bgl, DescriptorSetAllocation allocation)
-    : mAllocation(allocation), mBindGroupLayout(bgl) {}
+OwnedDescriptorSet::OwnedDescriptorSet(DescriptorSetAllocator* allocator,
+                                       DescriptorSetAllocation allocation)
+    : mAllocation(allocation), mAllocator(allocator) {}
 
 OwnedDescriptorSet::~OwnedDescriptorSet() {
-    mBindGroupLayout->DeallocateDescriptorSet(&mAllocation);
-    mBindGroupLayout = nullptr;
+    if (mAllocator != nullptr) {
+        mAllocator->Deallocate(&mAllocation);
+        mAllocator = nullptr;
+    }
 }
 
 VkDescriptorSet OwnedDescriptorSet::GetHandle() const {
