@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f1375b3_40e6375f",
+        "filename": "src/dawn/native/d3d11/TextureD3D11.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 622,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-27T20:57:15Z",
+      "side": 1,
+      "message": "Oh, there is actually a bug here - this number is too big for float so it will end up truncating to `0x01010100`.\n\nThere is no way in D3D11 (or 12) to clear an integer texture to a value that doesn\u0027t fit in a float. You can only render a fullscreen quad to that color. We don\u0027t need to [do that](https://crbug.com/42241781#comment10) here because this is only used with `NonzeroClearResourcesOnCreationForTesting`.\n\nEvidently, the test referenced by the comment doesn\u0027t care. I don\u0027t know why. I guess it doesn\u0027t matter. But we should not use a cast to hide the fact that the code does something different from what it looks like.\n\n```suggestion\n                // We can\u0027t represent 0x01010101 in a D3D clear.\n                // The test apparently doesn\u0027t care, so this is fine.\n                valueOnePerByte \u003d 0x01010100;\n```",
+      "range": {
+        "startLine": 622,
+        "startChar": 34,
+        "endLine": 622,
+        "endChar": 64
+      },
+      "revId": "8a7362d2a14433ca0040826bb2e82a3d4dc6f896",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "887a29c9_5ae1d5bd",
+        "filename": "src/dawn/native/vulkan/PhysicalDeviceVk.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-27T20:57:15Z",
+      "side": 1,
+      "message": "This will be used if one argument is integral and the other is not, which is not safe.\n\nWould this work:\n\n```\n// Overload where both arguments are integers.\ntemplate \u003cstd::integral T\u003e\nconstexpr bool SafeLessThan(T a, T b) { return std::cmp_less(a, b); }\n\n// Overload where both arguments fit in double. (Warnings ensure any implicit cast to double is lossless.)\nconstexpr bool SafeLessThan(double a, double b) { return a \u003c b; }\n```",
+      "revId": "8a7362d2a14433ca0040826bb2e82a3d4dc6f896",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
