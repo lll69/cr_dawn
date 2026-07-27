@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a463924d_2ca43612",
+        "filename": "src/tint/lang/hlsl/writer/printer/printer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2026-07-27T14:02:19Z",
+      "side": 0,
+      "message": "This is a good example of why this should be a separate property. HLSL does not have an 8-bit integer type, so the backend should not support the general 8-bit integers property.",
+      "revId": "a7f696b69f89bdf55bfe3af7be10f7a61e4cc329",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
