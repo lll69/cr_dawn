@@ -116,9 +116,15 @@ bool CanUseCopyResource(const TextureCopy& src,
 }
 
 bool CanUseCopyResource(CopyBufferToBufferCmd* copy) {
+    // CopyResource requires both D3D12 resources to have the same actual size. For buffers
+    // backed by shared memory, GetAllocatedSize() reflects the wgpu buffer size, which can
+    // differ from the underlying D3D12 resource width (e.g. a 4-byte wgpu buffer may sit on a
+    // 65536-byte shared heap resource). Compare resource widths directly instead.
+    Buffer* src = ToBackend(copy->source.Get());
+    Buffer* dst = ToBackend(copy->destination.Get());
     return copy->sourceOffset == 0 && copy->destinationOffset == 0 &&
-           copy->size == copy->source->GetSize() && copy->size == copy->destination->GetSize() &&
-           copy->source->GetAllocatedSize() == copy->destination->GetAllocatedSize();
+           copy->size == src->GetSize() && copy->size == dst->GetSize() &&
+           src->GetD3D12Resource()->GetDesc().Width == dst->GetD3D12Resource()->GetDesc().Width;
 }
 
 void RecordWriteTimestampCmd(ID3D12GraphicsCommandList* commandList,
