@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "270cc888_38b0b140",
+        "filename": "src/tint/lang/core/ir/transform/decompose_access.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2026-07-27T19:58:25Z",
+      "side": 1,
+      "message": "Nit: Is this `if` necessary? Isn\u0027t it always a buffer?",
+      "revId": "50f2bf7d358cc99109d562a390f9d59fa93275ac",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d8f7a41_bc5cb83e",
+        "filename": "src/tint/lang/core/ir/transform/decompose_access.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2026-07-27T19:58:25Z",
+      "side": 1,
+      "message": "Does this not pessimize all unsized buffers that happen to be used with `bufferLength` calls?\n\ne.g.\n```\nlet len \u003d bufferLength(\u0026my_buffer);\nlet p   \u003d bufferView\u003cvec4u\u003e(\u0026my_buffer, 0);\n// p is now decomposed into array\u003cu32\u003e instead of array\u003cvec4u\u003e\n```\n\nI\u0027m not sure how to cleanly avoid this other than special-casing the \"only used for bufferLength\" scenario.",
+      "revId": "50f2bf7d358cc99109d562a390f9d59fa93275ac",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
