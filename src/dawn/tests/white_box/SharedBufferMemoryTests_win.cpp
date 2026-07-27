@@ -35,6 +35,7 @@
 #include "src/dawn/tests/DawnTest.h"
 #include "src/dawn/tests/white_box/SharedBufferMemoryTests.h"
 #include "src/dawn/utils/ComboRenderPipelineDescriptor.h"
+#include "src/dawn/utils/SystemHandle.h"
 #include "src/dawn/utils/WGPUHelpers.h"
 #include "src/utils/compiler.h"
 
@@ -384,23 +385,22 @@ TEST_P(SharedBufferMemoryExistingD3D12ResourceTests, DuplicateWithReadControlAcc
 
     LARGE_INTEGER largeSize = {};
     largeSize.QuadPart = kD3D12SharedBufferMemoryFileMappingHandleSizeAlignment;
-    HANDLE handle = CreateFileMapping(INVALID_HANDLE_VALUE, nullptr, PAGE_READWRITE,
-                                      largeSize.HighPart, largeSize.LowPart, nullptr);
-    EXPECT_NE(handle, nullptr);
+    utils::SystemHandle handle = utils::SystemHandle::Acquire(
+        CreateFileMapping(INVALID_HANDLE_VALUE, nullptr, PAGE_READWRITE, largeSize.HighPart,
+                          largeSize.LowPart, nullptr));
+    EXPECT_TRUE(handle.IsValid());
 
-    HANDLE duplicatedHandle = nullptr;
+    utils::SystemHandle duplicatedHandle;
     HANDLE process = GetCurrentProcess();
     constexpr DWORD kValidAccess = FILE_MAP_READ | FILE_MAP_WRITE | SECTION_QUERY | READ_CONTROL;
-    EXPECT_TRUE(
-        DuplicateHandle(process, handle, process, &duplicatedHandle, kValidAccess, FALSE, 0));
+    EXPECT_TRUE(DuplicateHandle(process, handle.Get(), process, duplicatedHandle.GetMut(),
+                                kValidAccess, FALSE, 0));
 
     // With READ_CONTROL present, OpenExistingHeapFromFileMapping should succeed.
     ComPtr<ID3D12Heap> d3d12Heap;
-    hr = d3d12Device3->OpenExistingHeapFromFileMapping(duplicatedHandle, IID_PPV_ARGS(&d3d12Heap));
+    hr = d3d12Device3->OpenExistingHeapFromFileMapping(duplicatedHandle.Get(),
+                                                       IID_PPV_ARGS(&d3d12Heap));
     EXPECT_EQ(S_OK, hr);
-
-    CloseHandle(duplicatedHandle);
-    CloseHandle(handle);
 }
 
 // Verify missing READ_CONTROL access in DuplicateHandle will cause failure in
@@ -415,43 +415,30 @@ TEST_P(SharedBufferMemoryExistingD3D12ResourceTests, MissingReadControlAccessCau
 
     LARGE_INTEGER largeSize = {};
     largeSize.QuadPart = kD3D12SharedBufferMemoryFileMappingHandleSizeAlignment;
-    HANDLE handle = CreateFileMapping(INVALID_HANDLE_VALUE, nullptr, PAGE_READWRITE,
-                                      largeSize.HighPart, largeSize.LowPart, nullptr);
-    EXPECT_NE(handle, nullptr);
+    utils::SystemHandle handle = utils::SystemHandle::Acquire(
+        CreateFileMapping(INVALID_HANDLE_VALUE, nullptr, PAGE_READWRITE, largeSize.HighPart,
+                          largeSize.LowPart, nullptr));
+    EXPECT_TRUE(handle.IsValid());
 
     // Import the duplicated handle to align with the behavior in Chromium.
-    HANDLE duplicatedHandle = nullptr;
+    utils::SystemHandle duplicatedHandle;
     HANDLE process = GetCurrentProcess();
     constexpr DWORD kInvalidAccess = FILE_MAP_READ | FILE_MAP_WRITE | SECTION_QUERY;
-    EXPECT_TRUE(
-        DuplicateHandle(process, handle, process, &duplicatedHandle, kInvalidAccess, FALSE, 0));
+    EXPECT_TRUE(DuplicateHandle(process, handle.Get(), process, duplicatedHandle.GetMut(),
+                                kInvalidAccess, FALSE, 0));
 
     // Missing read control will cause an error when calling `OpenExistingHeapFromFileMapping`.
     ComPtr<ID3D12Heap> d3d12Heap;
-    HRESULT error_hr =
-        d3d12Device3->OpenExistingHeapFromFileMapping(duplicatedHandle, IID_PPV_ARGS(&d3d12Heap));
+    HRESULT error_hr = d3d12Device3->OpenExistingHeapFromFileMapping(duplicatedHandle.Get(),
+                                                                     IID_PPV_ARGS(&d3d12Heap));
     EXPECT_NE(S_OK, error_hr);
 }
 
-class D3D12SharedMemoryFileHandleBackend : public SharedBufferMemoryTestBackend {
+// Base backend for SharedBufferMemory backed by a Windows file mapping handle. Subclasses only
+// need to override RequiredFeatures() to declare the features they require.
+class D3D12SharedMemoryFileHandleBackendBase : public SharedBufferMemoryTestBackend {
   public:
-    static Backend GetInstance() {
-        static D3D12SharedMemoryFileHandleBackend b;
-        return &b;
-    }
-
-    void TearDown() override {
-        if (mSharedMemoryHandle != nullptr) {
-            CloseHandle(mSharedMemoryHandle);
-            mSharedMemoryHandle = nullptr;
-        }
-    }
-
-    std::vector<wgpu::FeatureName> RequiredFeatures(const wgpu::Adapter& adapter) const override {
-        return {wgpu::FeatureName::SharedBufferMemoryFromWindowsHandle,
-                wgpu::FeatureName::SharedFenceDXGISharedHandle,
-                wgpu::FeatureName::BufferMapExtendedUsages, wgpu::FeatureName::HostMappedPointer};
-    }
+    void TearDown() override { mSharedMemoryHandle.Close(); }
 
     wgpu::SharedBufferMemory CreateSharedBufferMemory(const wgpu::Device& device,
                                                       wgpu::BufferUsage usages,
@@ -464,13 +451,14 @@ class D3D12SharedMemoryFileHandleBackend : public SharedBufferMemoryTestBackend 
         largeSize.QuadPart = alignedHeapSize;
         // Create a named shared memory object by using INVALID_HANDLE_VALUE as input file handle.
         // See https://learn.microsoft.com/en-us/windows/win32/memory/creating-named-shared-memory.
-        mSharedMemoryHandle = CreateFileMapping(INVALID_HANDLE_VALUE, nullptr, PAGE_READWRITE,
-                                                largeSize.HighPart, largeSize.LowPart, nullptr);
-        EXPECT_NE(mSharedMemoryHandle, nullptr);
+        mSharedMemoryHandle = utils::SystemHandle::Acquire(
+            CreateFileMapping(INVALID_HANDLE_VALUE, nullptr, PAGE_READWRITE, largeSize.HighPart,
+                              largeSize.LowPart, nullptr));
+        EXPECT_TRUE(mSharedMemoryHandle.IsValid());
 
         if (initializationData) {
             // Get mapped pointer to the file mapping object for test
-            void* ptr = MapViewOfFile(mSharedMemoryHandle, FILE_MAP_ALL_ACCESS, 0, 0, 0);
+            void* ptr = MapViewOfFile(mSharedMemoryHandle.Get(), FILE_MAP_ALL_ACCESS, 0, 0, 0);
             EXPECT_NE(ptr, nullptr);
 
             DAWN_UNSAFE_TODO(memcpy(ptr, &initializationData, sizeof(initializationData)));
@@ -480,17 +468,35 @@ class D3D12SharedMemoryFileHandleBackend : public SharedBufferMemoryTestBackend 
 
         wgpu::SharedBufferMemoryDescriptor desc;
         wgpu::SharedBufferMemoryFromWindowsHandleDescriptor sharedFileHandleDesc;
-        sharedFileHandleDesc.handle = mSharedMemoryHandle;
+        sharedFileHandleDesc.handle = mSharedMemoryHandle.Get();
         sharedFileHandleDesc.size = alignedHeapSize;
         desc.nextInChain = &sharedFileHandleDesc;
 
         return device.ImportSharedBufferMemory(&desc);
     }
 
+  protected:
+    D3D12SharedMemoryFileHandleBackendBase() {}
+
+  private:
+    utils::SystemHandle mSharedMemoryHandle;
+};
+
+class D3D12SharedMemoryFileHandleBackend : public D3D12SharedMemoryFileHandleBackendBase {
+  public:
+    static Backend GetInstance() {
+        static D3D12SharedMemoryFileHandleBackend b;
+        return &b;
+    }
+
+    std::vector<wgpu::FeatureName> RequiredFeatures(const wgpu::Adapter& adapter) const override {
+        return {wgpu::FeatureName::SharedBufferMemoryFromWindowsHandle,
+                wgpu::FeatureName::SharedFenceDXGISharedHandle,
+                wgpu::FeatureName::BufferMapExtendedUsages, wgpu::FeatureName::HostMappedPointer};
+    }
+
   private:
     D3D12SharedMemoryFileHandleBackend() {}
-
-    HANDLE mSharedMemoryHandle = nullptr;
 };
 
 class SharedBufferMemoryD3D12SharedFileHandleTests : public SharedBufferMemoryTests {};
@@ -514,9 +520,10 @@ TEST_P(SharedBufferMemoryD3D12SharedFileHandleTests, MemorySizeNotAlignFailure) 
     largeSize.QuadPart = kUnAlignedSize;
     // Create a named shared memory object by using INVALID_HANDLE_VALUE as input file handle.
     // See https://learn.microsoft.com/en-us/windows/win32/memory/creating-named-shared-memory.
-    HANDLE sharedMemoryHandle = CreateFileMapping(INVALID_HANDLE_VALUE, nullptr, PAGE_READWRITE,
-                                                  largeSize.HighPart, largeSize.LowPart, nullptr);
-    EXPECT_NE(sharedMemoryHandle, nullptr);
+    utils::SystemHandle sharedMemoryHandle = utils::SystemHandle::Acquire(
+        CreateFileMapping(INVALID_HANDLE_VALUE, nullptr, PAGE_READWRITE, largeSize.HighPart,
+                          largeSize.LowPart, nullptr));
+    EXPECT_TRUE(sharedMemoryHandle.IsValid());
 
     wgpu::SharedBufferMemoryFromWindowsHandleDescriptor sharedFileHandleDesc;
     sharedFileHandleDesc.handle = nullptr;
@@ -561,6 +568,197 @@ DAWN_INSTANTIATE_PREFIXED_TEST_P(D3D12,
                                  SharedBufferMemoryD3D12SharedFileHandleTests,
                                  {D3D12Backend()},
                                  {D3D12SharedMemoryFileHandleBackend::GetInstance()});
+
+// Backend for platforms that support SharedBufferMemoryFromWindowsHandle and
+// SharedFenceDXGISharedHandle but don't support BufferMapExtendedUsages.
+class D3D12SharedMemoryFileHandleNoExtendedUsagesBackend
+    : public D3D12SharedMemoryFileHandleBackendBase {
+  public:
+    static Backend GetInstance() {
+        static D3D12SharedMemoryFileHandleNoExtendedUsagesBackend b;
+        return &b;
+    }
+
+    std::vector<wgpu::FeatureName> RequiredFeatures(const wgpu::Adapter& adapter) const override {
+        return {wgpu::FeatureName::SharedBufferMemoryFromWindowsHandle,
+                wgpu::FeatureName::SharedFenceDXGISharedHandle};
+    }
+
+  private:
+    D3D12SharedMemoryFileHandleNoExtendedUsagesBackend() {}
+};
+
+class SharedBufferMemoryD3D12SharedFileHandleNoExtendedUsagesTests
+    : public SharedBufferMemoryTests {};
+
+// Tests that a buffer with MapWrite|CopySrc usages can be created from shared buffer memory,
+// written via mappedAtCreation, copied to a destination buffer, and the destination contains
+// the expected data.
+TEST_P(SharedBufferMemoryD3D12SharedFileHandleNoExtendedUsagesTests, MapWriteCopySrcUsageSucceeds) {
+    wgpu::SharedBufferMemory memory = GetParam().mBackend->CreateSharedBufferMemory(
+        device, wgpu::BufferUsage::None, kD3D12SharedBufferMemoryFileMappingHandleSizeAlignment);
+    wgpu::SharedBufferMemoryProperties properties;
+    memory.GetProperties(&properties);
+
+    DAWN_TEST_UNSUPPORTED_IF(!(properties.usage & wgpu::BufferUsage::MapWrite));
+
+    constexpr uint32_t kTestData = 0x12345678;
+    constexpr uint64_t kTestDataSize = sizeof(kTestData);
+
+    // Create the source buffer from shared memory with mappedAtCreation=true so that it is
+    // immediately writable without a MapAsync call.
+    // Use properties.size (the full shared heap allocation) rather than kTestDataSize so that
+    // the wgpu buffer size matches the underlying D3D12 resource size. If the sizes matched the
+    // copy size Dawn would invoke CopyResource (which requires equal-sized D3D12 resources)
+    // instead of CopyBufferRegion, causing a D3D12 validation error.
+    wgpu::BufferDescriptor srcDesc = {};
+    srcDesc.size = properties.size;
+    srcDesc.usage = wgpu::BufferUsage::MapWrite | wgpu::BufferUsage::CopySrc;
+    srcDesc.mappedAtCreation = true;
+    wgpu::Buffer srcBuffer = memory.CreateBuffer(&srcDesc);
+    ASSERT_TRUE(srcBuffer.Get());
+
+    // BeginAccess is required before any CPU or GPU use of a shared buffer memory buffer.
+    wgpu::SharedBufferMemoryBeginAccessDescriptor beginDesc = {};
+    beginDesc.initialized = false;
+    ASSERT_EQ(wgpu::Status::Success, memory.BeginAccess(srcBuffer, &beginDesc));
+
+    // Write the test data through the mapped range and then unmap.
+    uint32_t* mappedData = static_cast<uint32_t*>(srcBuffer.GetMappedRange(0, kTestDataSize));
+    ASSERT_NE(nullptr, mappedData);
+    *mappedData = kTestData;
+    srcBuffer.Unmap();
+
+    // Copy the source buffer to a regular device destination buffer. The destination needs
+    // CopySrc as well so that EXPECT_BUFFER_U32_EQ can read it back internally.
+    wgpu::BufferDescriptor dstDesc = {};
+    dstDesc.size = kTestDataSize;
+    dstDesc.usage = wgpu::BufferUsage::CopyDst | wgpu::BufferUsage::CopySrc;
+    wgpu::Buffer dstBuffer = device.CreateBuffer(&dstDesc);
+
+    wgpu::CommandEncoder encoder = device.CreateCommandEncoder();
+    encoder.CopyBufferToBuffer(srcBuffer, 0, dstBuffer, 0, kTestDataSize);
+    wgpu::CommandBuffer commandBuffer = encoder.Finish();
+    queue.Submit(1, &commandBuffer);
+
+    wgpu::SharedBufferMemoryEndAccessState endState = {};
+    ASSERT_EQ(wgpu::Status::Success, memory.EndAccess(srcBuffer, &endState));
+
+    // Verify the destination buffer contains the data that was written to the source.
+    EXPECT_BUFFER_U32_EQ(kTestData, dstBuffer, 0);
+}
+
+// Tests that a buffer with MapRead|CopyDst usages can be created from shared buffer memory,
+// receive a copy from a source buffer, and the mapped contents match the source data.
+TEST_P(SharedBufferMemoryD3D12SharedFileHandleNoExtendedUsagesTests, MapReadCopyDstUsageSucceeds) {
+    wgpu::SharedBufferMemory memory = GetParam().mBackend->CreateSharedBufferMemory(
+        device, wgpu::BufferUsage::None, kD3D12SharedBufferMemoryFileMappingHandleSizeAlignment);
+    wgpu::SharedBufferMemoryProperties properties;
+    memory.GetProperties(&properties);
+
+    DAWN_TEST_UNSUPPORTED_IF(!(properties.usage & wgpu::BufferUsage::MapRead));
+
+    constexpr uint32_t kTestData = 0x87654321;
+    constexpr uint64_t kTestDataSize = sizeof(kTestData);
+
+    // Create the destination buffer from shared memory with MapRead|CopyDst.
+    // Use properties.size (the full shared heap allocation) rather than kTestDataSize so that
+    // the wgpu buffer size matches the underlying D3D12 resource size. If the sizes matched the
+    // copy size Dawn would invoke CopyResource (which requires equal-sized D3D12 resources)
+    // instead of CopyBufferRegion, causing a D3D12 validation error.
+    wgpu::BufferDescriptor dstDesc = {};
+    dstDesc.size = properties.size;
+    dstDesc.usage = wgpu::BufferUsage::MapRead | wgpu::BufferUsage::CopyDst;
+    wgpu::Buffer dstBuffer = memory.CreateBuffer(&dstDesc);
+    ASSERT_TRUE(dstBuffer.Get());
+
+    // Create a device-owned source buffer pre-filled with the test data.
+    wgpu::Buffer srcBuffer =
+        utils::CreateBufferFromData(device, &kTestData, kTestDataSize, wgpu::BufferUsage::CopySrc);
+
+    // BeginAccess is required before any GPU use of the shared buffer memory buffer.
+    wgpu::SharedBufferMemoryBeginAccessDescriptor beginDesc = {};
+    beginDesc.initialized = false;
+    ASSERT_EQ(wgpu::Status::Success, memory.BeginAccess(dstBuffer, &beginDesc));
+
+    // Copy the source data into the destination shared buffer and then map it to verify.
+    wgpu::CommandEncoder encoder = device.CreateCommandEncoder();
+    encoder.CopyBufferToBuffer(srcBuffer, 0, dstBuffer, 0, kTestDataSize);
+    wgpu::CommandBuffer commandBuffer = encoder.Finish();
+    queue.Submit(1, &commandBuffer);
+
+    MapAsyncAndWait(dstBuffer, wgpu::MapMode::Read, 0, kTestDataSize);
+    const uint32_t* mappedData =
+        static_cast<const uint32_t*>(dstBuffer.GetConstMappedRange(0, kTestDataSize));
+    ASSERT_NE(nullptr, mappedData);
+    EXPECT_EQ(kTestData, *mappedData);
+    dstBuffer.Unmap();
+
+    wgpu::SharedBufferMemoryEndAccessState endState = {};
+    ASSERT_EQ(wgpu::Status::Success, memory.EndAccess(dstBuffer, &endState));
+}
+
+// A regression test against `CanUseCopyResource()` with the the buffers created from shared buffer
+// memory. `CanUseCopyResource()` must compare actual D3D12 resource widths instead of
+// `GetAllocatedSize()` because for an external buffer, GetAllocatedSize() equals the WebGPU buffer
+// size, which may be smaller than the D3D12 resource backing it (65536-byte aligned heap here).
+TEST_P(SharedBufferMemoryD3D12SharedFileHandleNoExtendedUsagesTests,
+       CopyFromSubsizedExternalBufferDoesNotUseCopyResource) {
+    // The SharedBufferMemory is backed by a 65536-byte D3D12 resource (heap alignment requirement).
+    // A 4-byte WebGPU buffer created from it has GetAllocatedSize() = 4, D3D12 width = 65536.
+    wgpu::SharedBufferMemory memory = GetParam().mBackend->CreateSharedBufferMemory(
+        device, wgpu::BufferUsage::None, kD3D12SharedBufferMemoryFileMappingHandleSizeAlignment);
+    wgpu::SharedBufferMemoryProperties properties;
+    memory.GetProperties(&properties);
+    DAWN_TEST_UNSUPPORTED_IF(!(properties.usage & wgpu::BufferUsage::MapWrite));
+
+    constexpr uint32_t kTestData = 0xDEADBEEF;
+    constexpr uint64_t kTestDataSize = sizeof(kTestData);
+
+    wgpu::BufferDescriptor srcDesc = {};
+    srcDesc.size = kTestDataSize;
+    srcDesc.usage = wgpu::BufferUsage::MapWrite | wgpu::BufferUsage::CopySrc;
+    srcDesc.mappedAtCreation = true;
+    wgpu::Buffer srcBuffer = memory.CreateBuffer(&srcDesc);
+    ASSERT_TRUE(srcBuffer.Get());
+
+    wgpu::SharedBufferMemoryBeginAccessDescriptor beginDesc = {};
+    beginDesc.initialized = false;
+    ASSERT_EQ(wgpu::Status::Success, memory.BeginAccess(srcBuffer, &beginDesc));
+
+    uint32_t* mapped = static_cast<uint32_t*>(srcBuffer.GetMappedRange(0, kTestDataSize));
+    ASSERT_NE(nullptr, mapped);
+    *mapped = kTestData;
+    srcBuffer.Unmap();
+
+    // Regular Dawn CopyDst buffer: D3D12 resource width = kTestDataSize.
+    // Old bug: GetAllocatedSize() both = 4 → CanUseCopyResource = true
+    //          → CopyResource(4-byte D3D12, 65536-byte D3D12) → D3D12 validation error.
+    // Fixed:   D3D12 widths 4 ≠ 65536 → CanUseCopyResource = false → CopyBufferRegion.
+    wgpu::BufferDescriptor dstDesc = {};
+    dstDesc.size = kTestDataSize;
+    dstDesc.usage = wgpu::BufferUsage::CopyDst | wgpu::BufferUsage::CopySrc;
+    wgpu::Buffer dstBuffer = device.CreateBuffer(&dstDesc);
+
+    wgpu::CommandEncoder encoder = device.CreateCommandEncoder();
+    encoder.CopyBufferToBuffer(srcBuffer, 0, dstBuffer, 0, kTestDataSize);
+    wgpu::CommandBuffer commandBuffer = encoder.Finish();
+    queue.Submit(1, &commandBuffer);
+
+    wgpu::SharedBufferMemoryEndAccessState endState = {};
+    ASSERT_EQ(wgpu::Status::Success, memory.EndAccess(srcBuffer, &endState));
+
+    EXPECT_BUFFER_U32_EQ(kTestData, dstBuffer, 0);
+}
+
+// As D3D12 backend is filtered out on Windows x86, we need below to allow uninstantiated gtests.
+GTEST_ALLOW_UNINSTANTIATED_PARAMETERIZED_TEST(
+    SharedBufferMemoryD3D12SharedFileHandleNoExtendedUsagesTests);
+DAWN_INSTANTIATE_PREFIXED_TEST_P(
+    D3D12,
+    SharedBufferMemoryD3D12SharedFileHandleNoExtendedUsagesTests,
+    {D3D12Backend()},
+    {D3D12SharedMemoryFileHandleNoExtendedUsagesBackend::GetInstance()});
 
 }  // anonymous namespace
 }  // namespace dawn
