@@ -62,7 +62,7 @@ ResultOrError<UploadReservation> DynamicUploader::Reserve(uint64_t allocationSiz
         DAWN_TRY_ASSIGN(stagingBuffer, mDevice->CreateBuffer(&bufferDesc));
 
         UploadReservation reservation;
-        reservation.mappedPointer = stagingBuffer->GetCurrentMapping().mappedSpan.data();
+        reservation.mappedPointer = stagingBuffer->GetCurrentMapping().mappedSpan;
         reservation.offsetInBuffer = 0;
         reservation.buffer = std::move(stagingBuffer);
         return reservation;
@@ -123,9 +123,8 @@ ResultOrError<UploadReservation> DynamicUploader::Reserve(uint64_t allocationSiz
 
     UploadReservation reservation;
     reservation.buffer = targetRingBuffer->mStagingBuffer;
-    reservation.mappedPointer = reservation.buffer->GetCurrentMapping()
-                                    .GetMappedSubspan(startOffset, allocationSize)
-                                    .data();
+    reservation.mappedPointer =
+        reservation.buffer->GetCurrentMapping().GetMappedSubspan(startOffset, allocationSize);
     reservation.offsetInBuffer = startOffset;
 
     return reservation;

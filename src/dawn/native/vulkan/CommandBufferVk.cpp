@@ -69,6 +69,7 @@
 #include "src/dawn/native/vulkan/VulkanError.h"
 #include "src/utils/compiler.h"
 #include "src/utils/numeric.h"
+#include "src/utils/span.h"
 
 namespace dawn::native::vulkan {
 
@@ -1520,11 +1521,10 @@ MaybeError CommandBuffer::RecordCommands(CommandRecordingContext* recordingConte
 
                 Buffer* dstBuffer = ToBackend(write->buffer.Get());
 
-                // TODO(https://crbug.com/534203108): Spanify WithUploadReservation.
-                DAWN_UNSAFE_TODO(DAWN_TRY(device->GetDynamicUploader()->WithUploadReservation(
+                DAWN_TRY(device->GetDynamicUploader()->WithUploadReservation(
                     data.size(), kCopyBufferToBufferOffsetAlignment,
                     [&](UploadReservation reservation) -> MaybeError {
-                        memcpy(reservation.mappedPointer, data.data(), data.size());
+                        reservation.mappedPointer.CopyFrom(SpanAsBytes(data));
 
                         dstBuffer->EnsureDataInitializedAsDestination(recordingContext, offset,
                                                                       data.size());
@@ -1539,7 +1539,7 @@ MaybeError CommandBuffer::RecordCommands(CommandRecordingContext* recordingConte
                                                  ToBackend(reservation.buffer)->GetHandle(),
                                                  dstBuffer->GetHandle(), 1, &copy);
                         return {};
-                    })));
+                    }));
                 break;
             }
 
