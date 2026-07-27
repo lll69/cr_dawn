@@ -36,6 +36,7 @@
 #include <vector>
 
 #include "partition_alloc/pointers/raw_ptr.h"
+#include "src/utils/span.h"
 
 namespace dawn::native {
 
@@ -78,8 +79,8 @@ class Blob {
     Blob& operator=(Blob&&);
 
     bool Empty() const;
-    std::span<const std::byte> Data() const;
-    std::span<std::byte> Data();
+    dawn::Span<const std::byte> Data() const;
+    dawn::Span<std::byte> Data();
     const std::byte* DataPtr() const;
     std::byte* DataPtr();
     size_t Size() const;
@@ -89,9 +90,9 @@ class Blob {
   private:
     // The constructor should be responsible to take ownership of |data| and releases ownership by
     // calling |deleter|. The deleter function is called at ~Blob() and during std::move.
-    Blob(std::span<std::byte> data, std::function<void()> deleter);
+    Blob(dawn::Span<std::byte> data, std::function<void()> deleter);
 
-    std::span<std::byte> mData;
+    dawn::Span<std::byte> mData;
     std::function<void()> mDeleter;
 };
 

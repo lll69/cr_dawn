@@ -42,7 +42,7 @@ namespace {
 TEST(BlobTests, DefaultEmpty) {
     Blob b;
     EXPECT_TRUE(b.Empty());
-    EXPECT_EQ(b.DataPtr(), nullptr);
+    EXPECT_EQ(b.DataPtr().data(), nullptr);
     EXPECT_EQ(b.Size(), 0u);
 }
 
@@ -51,20 +51,20 @@ TEST(BlobTests, SizedCreation) {
     Blob b = Blob::Create(10);
     EXPECT_FALSE(b.Empty());
     EXPECT_EQ(b.Size(), 10u);
-    ASSERT_NE(b.DataPtr(), nullptr);
+    ASSERT_NE(b.DataPtr().data(), nullptr);
     // We should be able to copy 10 bytes into the blob.
     char data[10] = {'1', '2', '3', '4', '5', '6', '7', '8', '9', '0'};
     std::ranges::copy(std::as_bytes(std::span(data)), b.Data().begin());
 
     // And retrieve the exact contents back.
-    DAWN_UNSAFE_TODO(EXPECT_EQ(memcmp(b.DataPtr(), data, sizeof(data)), 0));
+    DAWN_UNSAFE_TODO(EXPECT_EQ(memcmp(b.DataPtr().data(), data, sizeof(data)), 0));
 }
 
 // Test that you can create a zero-sized blob.
 TEST(BlobTests, EmptySizedCreation) {
     Blob b = Blob::Create(0);
     EXPECT_TRUE(b.Empty());
-    EXPECT_EQ(b.DataPtr(), nullptr);
+    EXPECT_EQ(b.DataPtr().data(), nullptr);
     EXPECT_EQ(b.Size(), 0u);
 }
 
@@ -79,8 +79,8 @@ TEST(BlobTests, UnsafeCreateWithDeleter) {
         // Check the contents.
         EXPECT_FALSE(b.Empty());
         EXPECT_EQ(b.Size(), sizeof(data));
-        ASSERT_EQ(b.DataPtr(), reinterpret_cast<std::byte*>(data));
-        DAWN_UNSAFE_TODO(EXPECT_EQ(memcmp(b.DataPtr(), data, sizeof(data)), 0));
+        ASSERT_EQ(b.DataPtr().data(), reinterpret_cast<std::byte*>(data));
+        DAWN_UNSAFE_TODO(EXPECT_EQ(memcmp(b.DataPtr().data(), data, sizeof(data)), 0));
 
         // |b| is deleted when this scope exits.
         EXPECT_CALL(mockDeleter, Call());
@@ -99,7 +99,7 @@ TEST(BlobTests, UnsafeCreateWithDeleterZeroSize) {
         EXPECT_TRUE(b.Empty());
         EXPECT_EQ(b.Size(), 0u);
         // Data still points to the data.
-        EXPECT_EQ(b.DataPtr(), reinterpret_cast<std::byte*>(data));
+        EXPECT_EQ(b.DataPtr().data(), reinterpret_cast<std::byte*>(data));
 
         // |b| is deleted when this scope exits.
         EXPECT_CALL(mockDeleter, Call());
@@ -116,7 +116,7 @@ TEST(BlobTests, UnsafeCreateWithDeleterEmpty) {
         // Check the contents.
         EXPECT_TRUE(b.Empty());
         EXPECT_EQ(b.Size(), 0u);
-        EXPECT_EQ(b.DataPtr(), nullptr);
+        EXPECT_EQ(b.DataPtr().data(), nullptr);
 
         // |b| is deleted when this scope exits.
         EXPECT_CALL(mockDeleter, Call());
@@ -136,8 +136,8 @@ TEST(BlobTests, MoveConstruct) {
     // Data should be moved.
     EXPECT_FALSE(b2.Empty());
     EXPECT_EQ(b2.Size(), 10u);
-    ASSERT_NE(b2.DataPtr(), nullptr);
-    DAWN_UNSAFE_TODO(EXPECT_EQ(memcmp(b2.DataPtr(), data, sizeof(data)), 0));
+    ASSERT_NE(b2.DataPtr().data(), nullptr);
+    DAWN_UNSAFE_TODO(EXPECT_EQ(memcmp(b2.DataPtr().data(), data, sizeof(data)), 0));
 }
 
 // Test that move assignment moves the data from one blob into another.
@@ -154,8 +154,8 @@ TEST(BlobTests, MoveAssign) {
     // Data should be moved.
     EXPECT_FALSE(b2.Empty());
     EXPECT_EQ(b2.Size(), 10u);
-    ASSERT_NE(b2.DataPtr(), nullptr);
-    DAWN_UNSAFE_TODO(EXPECT_EQ(memcmp(b2.DataPtr(), data, sizeof(data)), 0));
+    ASSERT_NE(b2.DataPtr().data(), nullptr);
+    DAWN_UNSAFE_TODO(EXPECT_EQ(memcmp(b2.DataPtr().data(), data, sizeof(data)), 0));
 }
 
 // Test that move assignment can replace the contents of the moved-to blob.
@@ -176,8 +176,8 @@ TEST(BlobTests, MoveAssignOver) {
     // Data should be moved.
     EXPECT_FALSE(b2.Empty());
     EXPECT_EQ(b2.Size(), 10u);
-    ASSERT_NE(b2.DataPtr(), nullptr);
-    DAWN_UNSAFE_TODO(EXPECT_EQ(memcmp(b2.DataPtr(), data, sizeof(data)), 0));
+    ASSERT_NE(b2.DataPtr().data(), nullptr);
+    DAWN_UNSAFE_TODO(EXPECT_EQ(memcmp(b2.DataPtr().data(), data, sizeof(data)), 0));
 }
 
 // Test that the offset factory still calls the deleter, with an offsetted view of the data.
@@ -190,7 +190,7 @@ TEST(BlobTests, OffsetMoveConstructor) {
     Blob b1 = Blob::UnsafeCreateWithDeleter(data, sizeof(data), [&] { mockDeleter.Call(); });
     EXPECT_FALSE(b1.Empty());
     EXPECT_EQ(b1.Size(), 13u);
-    EXPECT_EQ(b1.DataPtr(), reinterpret_cast<std::byte*>(data));
+    EXPECT_EQ(b1.DataPtr().data(), reinterpret_cast<std::byte*>(data));
 
     {
         // Move b1 with an offset into b2, check the contents, and verify that the deleter is
@@ -198,7 +198,8 @@ TEST(BlobTests, OffsetMoveConstructor) {
         Blob b2 = Blob::Create(std::move(b1), kOffset);
         EXPECT_EQ(b2.Size(), 13u - kOffset);
         // Data still points to the data.
-        DAWN_UNSAFE_TODO(EXPECT_EQ(b2.DataPtr(), reinterpret_cast<std::byte*>(data) + kOffset));
+        DAWN_UNSAFE_TODO(
+            EXPECT_EQ(b2.DataPtr().data(), reinterpret_cast<std::byte*>(data) + kOffset));
 
         // |b| is deleted when this scope exits.
         EXPECT_CALL(mockDeleter, Call());

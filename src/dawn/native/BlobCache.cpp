@@ -71,7 +71,7 @@ ResultOrError<Blob> CheckAndUnpackHashPrefixedPayload(Blob&& blobWithHash) {
                            sizeWithHash, kHashByteSize);
 
     // Read the expected hash before we hide the hash from the blob.
-    Hash* expectedHash = reinterpret_cast<Hash*>(blobWithHash.DataPtr());
+    Hash* expectedHash = reinterpret_cast<Hash*>(blobWithHash.DataPtr().data());
 
     // Create a blob that appears without the hash, but still owns the entire piece of memory.
     Blob blob = Blob::Create(std::move(blobWithHash), /*offset=*/kHashByteSize);

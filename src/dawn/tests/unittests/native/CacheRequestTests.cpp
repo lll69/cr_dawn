@@ -259,7 +259,7 @@ TEST_P(CacheRequestTests, CacheHit) {
     EXPECT_CALL(mMockCache, FindKey(_)).WillOnce(Return(actualStoredData.Size()));
     EXPECT_CALL(mMockCache, LoadData(_, _))
         .WillOnce(WithArg<1>([&actualStoredData](std::span<std::byte> dest) {
-            memcpy(dest.data(), actualStoredData.DataPtr(), actualStoredData.Size());
+            memcpy(dest.data(), actualStoredData.DataPtr().data(), actualStoredData.Size());
             return actualStoredData.Size();
         }));
 
@@ -268,7 +268,7 @@ TEST_P(CacheRequestTests, CacheHit) {
     EXPECT_CALL(cacheHitFn, Call(_)).WillOnce(WithArg<0>([=](Blob blob) {
         // Expect the cached blob contents to match the cached data.
         EXPECT_EQ(blob.Size(), sizeof(kCachedData));
-        EXPECT_EQ(memcmp(blob.DataPtr(), kCachedData, sizeof(kCachedData)), 0);
+        EXPECT_EQ(memcmp(blob.DataPtr().data(), kCachedData, sizeof(kCachedData)), 0);
 
         return rv;
     }));
@@ -309,7 +309,7 @@ TEST_P(CacheRequestTests, CacheHitError) {
     EXPECT_CALL(mMockCache, FindKey(_)).WillOnce(Return(actualStoredData.Size()));
     EXPECT_CALL(mMockCache, LoadData(_, _))
         .WillOnce(WithArg<1>([&actualStoredData](std::span<std::byte> dest) {
-            memcpy(dest.data(), actualStoredData.DataPtr(), actualStoredData.Size());
+            memcpy(dest.data(), actualStoredData.DataPtr().data(), actualStoredData.Size());
             return actualStoredData.Size();
         }));
 
@@ -317,7 +317,7 @@ TEST_P(CacheRequestTests, CacheHitError) {
     EXPECT_CALL(cacheHitFn, Call(_)).WillOnce(WithArg<0>([=](Blob blob) {
         // Expect the cached blob contents to match the cached data.
         EXPECT_EQ(blob.Size(), sizeof(kCachedData));
-        EXPECT_EQ(memcmp(blob.DataPtr(), kCachedData, sizeof(kCachedData)), 0);
+        EXPECT_EQ(memcmp(blob.DataPtr().data(), kCachedData, sizeof(kCachedData)), 0);
 
         // Return an error.
         return DAWN_VALIDATION_ERROR("fake test error");
@@ -449,7 +449,7 @@ TEST_P(CacheRequestTests, CacheHitHashValidationFailed) {
             EXPECT_CALL(*cacheHitFn, Call(_)).WillOnce(WithArg<0>([=](Blob blob) {
                 // Expect the loaded blob contents to match the cached data.
                 EXPECT_EQ(blob.Size(), sizeof(kCachedData));
-                EXPECT_EQ(memcmp(blob.DataPtr(), kCachedData, sizeof(kCachedData)), 0);
+                EXPECT_EQ(memcmp(blob.DataPtr().data(), kCachedData, sizeof(kCachedData)), 0);
 
                 return rvCacheHit;
             }));
@@ -507,7 +507,8 @@ TEST_P(CacheRequestTests, CacheHitHashValidationFailed) {
     // Hash validation failure case 2: loaded blob hash mismatched.
     {
         Blob modifiedStoredData = Blob::Create(sizeWithHash);
-        memcpy(modifiedStoredData.DataPtr(), actualStoredData.DataPtr(), sizeWithHash);
+        memcpy(modifiedStoredData.DataPtr().data(), actualStoredData.DataPtr().data(),
+               sizeWithHash);
         // Modify the last byte to make the hash mismatch.
         modifiedStoredData.DataPtr()[sizeWithHash - 1] =
             ~modifiedStoredData.DataPtr()[sizeWithHash - 1];

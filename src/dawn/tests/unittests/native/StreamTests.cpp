@@ -536,7 +536,8 @@ TEST(StreamTests, SerializeDeserializeBlobs) {
         auto err = StreamOut(&src, &out);
         EXPECT_FALSE(err.IsError());
         EXPECT_EQ(blob.Size(), out.Size());
-        DAWN_UNSAFE_TODO(EXPECT_EQ(memcmp(blob.DataPtr(), out.DataPtr(), blob.Size()), 0));
+        DAWN_UNSAFE_TODO(
+            EXPECT_EQ(memcmp(blob.DataPtr().data(), out.DataPtr().data(), blob.Size()), 0));
     }
 
     // Test a blob with some data
@@ -551,7 +552,8 @@ TEST(StreamTests, SerializeDeserializeBlobs) {
         auto err = StreamOut(&src, &out);
         EXPECT_FALSE(err.IsError());
         EXPECT_EQ(blob.Size(), out.Size());
-        DAWN_UNSAFE_TODO(EXPECT_EQ(memcmp(blob.DataPtr(), out.DataPtr(), blob.Size()), 0));
+        DAWN_UNSAFE_TODO(
+            EXPECT_EQ(memcmp(blob.DataPtr().data(), out.DataPtr().data(), blob.Size()), 0));
     }
 }
 
