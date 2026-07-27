@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4bd461a4_85f19633",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2026-07-27T22:10:55Z",
+      "side": 1,
+      "message": "LGTM overall but I think the validation logic for duplicate components needs to change slightly.",
+      "revId": "fff1c56ebc6e0445b2989c518c457da908e7af4d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e4097e6_193dc6b2",
+        "filename": "src/tint/lang/wgsl/reader/program_to_ir/program_to_ir.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 665,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2026-07-27T22:10:55Z",
+      "side": 1,
+      "message": "Nit: Since the array is a constant you can create it as a constant via `b.Composite()` instead of using an instruction to create it. It probably doesn\u0027t make a material difference to the performance but it may slightly improve expression inlining and deduplication of the index arrays.\n\n```suggestion\n        tint::Vector\u003cconst core::constant::Value*, 4\u003e indices;\n        for (auto idx : swizzle.indices) {\n            indices.Push(b.ConstantValue(u32(idx)));\n        }\n        auto* arr_ty \u003d\n            b.ir.Types().array(b.ir.Types().u32(), static_cast\u003cuint32_t\u003e(swizzle.indices.Length()));\n        auto* arr \u003d b.Composite(arr_ty, std::move(indices));\n```",
+      "range": {
+        "startLine": 659,
+        "startChar": 0,
+        "endLine": 665,
+        "endChar": 60
+      },
+      "revId": "fff1c56ebc6e0445b2989c518c457da908e7af4d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "412f8ecd_dbeaf792",
+        "filename": "src/tint/lang/wgsl/resolver/validator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3776,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2026-07-27T22:10:55Z",
+      "side": 1,
+      "message": "See discussion in Tint chat - I think we can just skip this validation when the final expression is an `IndexAccessor` since the final SwizzleView will not have any duplicates.",
+      "revId": "fff1c56ebc6e0445b2989c518c457da908e7af4d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
