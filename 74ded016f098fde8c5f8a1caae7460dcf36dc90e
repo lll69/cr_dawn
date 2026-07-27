@@ -70,6 +70,24 @@
       "parentUuid": "20e6b943_7811828a",
       "revId": "74ded016f098fde8c5f8a1caae7460dcf36dc90e",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d5dacf6_1df170b5",
+        "filename": "src/utils/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1004091
+      },
+      "writtenOn": "2026-07-27T08:42:20Z",
+      "side": 1,
+      "message": "\u003e But I assume this worked for you without the suppressions. Do you know why?\n\nBecause I set the build warning to not an error when building a target using icecc(e.g. `treat_warnings_as_errors\u003dfalse` in GN configuration).\n\n\u003e I would have thought the best you can do is change if (is_clang) above to if (is_clang \u0026\u0026 cc_wrapper !\u003d \"icecc\")\n\nI was not sure if it could work because icecc also used clang. But, it worked when I checked it locally. So I applied the change to the patchset. Thanks.",
+      "parentUuid": "6724ec39_0d5ad0a1",
+      "revId": "74ded016f098fde8c5f8a1caae7460dcf36dc90e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
