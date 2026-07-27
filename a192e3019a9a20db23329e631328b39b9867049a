@@ -16,6 +16,24 @@
       "message": "While the string comparisons did feel a little icky, this approach seems a lot more error prone.\nWhat about subclasses of these core types? e.g. `ExplicitLayoutArray`, `ByteAddressBuffer`, and `RasterizerOrderedTexture2D`. With this CL I think they are now incorrectly flagged as core types, and it\u0027d be easy to forget to override the core type flag when adding new backend-specific types.\n\nMaybe it\u0027s fine and we just fix these sorts of bugs as and when we find them. Or maybe we just remove the property+check altogether since it now only really exists to make sure the SPIR-V reader transforms have removed all SPIR-V types.",
       "revId": "a192e3019a9a20db23329e631328b39b9867049a",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04560cd4_ea6aa231",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2026-07-27T13:27:38Z",
+      "side": 1,
+      "message": "I think we can fix the subclasses as needed. The usage of this is moved to the functional validator which we want to run all the time. So, I don\u0027t think we want to be using string comparisons in that case.",
+      "parentUuid": "c5396698_89e5d84e",
+      "revId": "a192e3019a9a20db23329e631328b39b9867049a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
