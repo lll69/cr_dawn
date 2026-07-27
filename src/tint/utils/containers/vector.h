@@ -34,6 +34,7 @@
 #include <algorithm>
 #include <array>
 #include <atomic>
+#include <cstdint>
 #include <iterator>
 #include <new>
 #include <span>
@@ -47,6 +48,8 @@
 #include "src/tint/utils/memory/bitcast.h"
 #include "src/tint/utils/rtti/castable.h"
 #include "src/tint/utils/rtti/traits.h"
+#include "src/utils/numeric.h"
+#include "src/utils/span.h"
 
 // This file implements a custom STL style container & iterator in a performant manner, using
 // C-style data access. It is not unexpected that -Wunsafe-buffer-usage (UBU triggers in this code,
@@ -199,9 +202,10 @@ class VectorIterator {
 
 #if TINT_VECTOR_MUTATION_CHECKS_ENABLED
     /// Constructor
-    /// @param p the pointer to the vector element
+    /// @param p the span of vector elements
     /// @param it_cnt a pointer to an iterator count
-    VectorIterator(T* p, std::atomic<uint32_t>* it_cnt) : ptr_(p), iterator_count_(it_cnt) {
+    VectorIterator(dawn::Span<T> p, std::atomic<uint32_t>* it_cnt)
+        : ptr_(p), iterator_count_(it_cnt) {
         (*iterator_count_)++;
     }
 
@@ -218,13 +222,13 @@ class VectorIterator {
     /// @param other the VectorIterator to move
     VectorIterator(VectorIterator&& other)
         : ptr_(other.ptr_), iterator_count_(other.iterator_count_) {
-        other.ptr_ = nullptr;
+        other.ptr_ = {};
         other.iterator_count_ = nullptr;
     }
 #else
     /// Constructor
-    /// @param p the pointer to the vector element
-    explicit VectorIterator(T* p) : ptr_(p) {}
+    /// @param p the span of vector elements
+    explicit VectorIterator(dawn::Span<T> p) : ptr_(p) {}
 
     /// Copy constructor
     /// @param other the VectorIterator to copy
@@ -232,7 +236,7 @@ class VectorIterator {
 
     /// Move constructor
     /// @param other the VectorIterator to move
-    VectorIterator(VectorIterator&& other) : ptr_(other.ptr_) { other.ptr_ = nullptr; }
+    VectorIterator(VectorIterator&& other) : ptr_(other.ptr_) { other.ptr_ = {}; }
 #endif
 
     /// Assignment operator
@@ -259,7 +263,7 @@ class VectorIterator {
     /// @return this VectorIterator
     VectorIterator& operator=(VectorIterator&& other) {
         ptr_ = other.ptr_;
-        other.ptr_ = nullptr;
+        other.ptr_ = {};
 #if TINT_VECTOR_MUTATION_CHECKS_ENABLED
         if (iterator_count_) {
             (*iterator_count_)--;
@@ -272,23 +276,23 @@ class VectorIterator {
 
     /// @return the element this iterator currently points at
     // NOLINTNEXTLINE(google-explicit-constructor)
-    operator T*() const { return ptr_; }
+    operator T*() const { return ptr_.data(); }
 
     /// @return the element this iterator currently points at
-    T& operator*() const { return *ptr_; }
+    T& operator*() const { return ptr_[0]; }
 
     /// @return the element this iterator currently points at
-    T* operator->() const { return ptr_; }
+    T* operator->() const { return ptr_.data(); }
 
     /// Equality operator
     /// @param other the other VectorIterator
     /// @return true if this iterator is equal to @p other
-    bool operator==(const VectorIterator& other) const { return ptr_ == other.ptr_; }
+    bool operator==(const VectorIterator& other) const { return ptr_.data() == other.ptr_.data(); }
 
     /// Inequality operator
     /// @param other the other VectorIterator
     /// @return true if this iterator is not equal to @p other
-    bool operator!=(const VectorIterator& other) const { return ptr_ != other.ptr_; }
+    bool operator!=(const VectorIterator& other) const { return ptr_.data() != other.ptr_.data(); }
 
     /// Less-than operator
     /// @param other the other iterator
@@ -308,14 +312,14 @@ class VectorIterator {
     /// Increments the iterator (prefix)
     /// @returns this VectorIterator
     VectorIterator& operator++() {
-        this->ptr_ = FORWARD ? this->ptr_ + 1 : this->ptr_ - 1;
+        ptr_ = Offset(FORWARD ? 1 : -1);
         return *this;
     }
 
     /// Decrements the iterator (prefix)
     /// @returns this VectorIterator
     VectorIterator& operator--() {
-        this->ptr_ = FORWARD ? this->ptr_ - 1 : this->ptr_ + 1;
+        ptr_ = Offset(FORWARD ? -1 : 1);
         return *this;
     }
 
@@ -323,7 +327,7 @@ class VectorIterator {
     /// @returns a VectorIterator that points to the element before the increment
     VectorIterator operator++(int) {
         VectorIterator res = *this;
-        this->ptr_ = FORWARD ? this->ptr_ + 1 : this->ptr_ - 1;
+        ptr_ = Offset(FORWARD ? 1 : -1);
         return res;
     }
 
@@ -331,23 +335,23 @@ class VectorIterator {
     /// @returns a VectorIterator that points to the element before the decrement
     VectorIterator operator--(int) {
         VectorIterator res = *this;
-        this->ptr_ = FORWARD ? this->ptr_ - 1 : this->ptr_ + 1;
+        ptr_ = Offset(FORWARD ? -1 : 1);
         return res;
     }
 
     /// Moves the iterator forward by @p n elements
     /// @param n the number of elements
     /// @returns this VectorIterator
-    VectorIterator operator+=(std::ptrdiff_t n) {
-        this->ptr_ = FORWARD ? this->ptr_ + n : this->ptr_ - n;
+    VectorIterator& operator+=(std::ptrdiff_t n) {
+        ptr_ = Offset(FORWARD ? n : -n);
         return *this;
     }
 
     /// Moves the iterator backwards by @p n elements
     /// @param n the number of elements
     /// @returns this VectorIterator
-    VectorIterator operator-=(std::ptrdiff_t n) {
-        this->ptr_ = FORWARD ? this->ptr_ - n : this->ptr_ + n;
+    VectorIterator& operator-=(std::ptrdiff_t n) {
+        ptr_ = Offset(FORWARD ? -n : n);
         return *this;
     }
 
@@ -355,9 +359,9 @@ class VectorIterator {
     /// @returns a new VectorIterator progressed by @p n elements
     VectorIterator operator+(std::ptrdiff_t n) const {
 #if TINT_VECTOR_MUTATION_CHECKS_ENABLED
-        return VectorIterator{FORWARD ? ptr_ + n : ptr_ - n, iterator_count_};
+        return VectorIterator{Offset(FORWARD ? n : -n), iterator_count_};
 #else
-        return VectorIterator{FORWARD ? ptr_ + n : ptr_ - n};
+        return VectorIterator{Offset(FORWARD ? n : -n)};
 #endif
     }
 
@@ -365,20 +369,27 @@ class VectorIterator {
     /// @returns a new VectorIterator regressed by @p n elements
     VectorIterator operator-(std::ptrdiff_t n) const {
 #if TINT_VECTOR_MUTATION_CHECKS_ENABLED
-        return VectorIterator{FORWARD ? ptr_ - n : ptr_ + n, iterator_count_};
+        return VectorIterator{Offset(FORWARD ? -n : n), iterator_count_};
 #else
-        return VectorIterator{FORWARD ? ptr_ - n : ptr_ + n};
+        return VectorIterator{Offset(FORWARD ? -n : n)};
 #endif
     }
 
     /// @param other the other iterator
     /// @returns the number of elements between this iterator and @p other
     std::ptrdiff_t operator-(const VectorIterator& other) const {
-        return FORWARD ? ptr_ - other.ptr_ : other.ptr_ - ptr_;
+        return FORWARD ? ptr_.data() - other.ptr_.data() : other.ptr_.data() - ptr_.data();
     }
 
   private:
-    T* ptr_ = nullptr;
+    dawn::Span<T> Offset(std::ptrdiff_t delta) const {
+        if (delta >= 0) {
+            return ptr_.subspan(dawn::checked_cast<size_t>(delta));
+        }
+        return dawn::Span<T>{ptr_.data() + delta, ptr_.size() + dawn::checked_cast<size_t>(-delta)};
+    }
+
+    dawn::Span<T> ptr_ = {};
 #if TINT_VECTOR_MUTATION_CHECKS_ENABLED
     std::atomic<uint32_t>* iterator_count_ = nullptr;
 #endif
@@ -833,33 +844,36 @@ class Vector {
 
 #if TINT_VECTOR_MUTATION_CHECKS_ENABLED
     /// @returns a forward iterator to the first element of the vector
-    iterator begin() { return iterator{impl_.slice.buffer.data(), &iterator_count_}; }
+    iterator begin() {
+        return iterator{impl_.slice.buffer.subspan(0, impl_.slice.len), &iterator_count_};
+    }
 
     /// @returns a forward iterator to the first element of the vector
     const const_iterator begin() const {
-        return const_iterator{impl_.slice.buffer.data(), &iterator_count_};
+        return const_iterator{impl_.slice.buffer.subspan(0, impl_.slice.len), &iterator_count_};
     }
 
     // STL end()/rbegin() is beyond the end of the span, so requires unsafe pointer math
     TINT_BEGIN_DISABLE_WARNING(UNSAFE_BUFFER_USAGE);
     /// @returns a forward iterator to one-pass the last element of the vector
     iterator end() {
-        return iterator{impl_.slice.buffer.data() + impl_.slice.len, &iterator_count_};
+        return iterator{impl_.slice.buffer.subspan(impl_.slice.len, 0), &iterator_count_};
     }
 
     /// @returns a forward iterator to one-pass the last element of the vector
     const const_iterator end() const {
-        return const_iterator{impl_.slice.buffer.data() + impl_.slice.len, &iterator_count_};
+        return const_iterator{impl_.slice.buffer.subspan(impl_.slice.len, 0), &iterator_count_};
     }
 
     /// @returns a reverse iterator to the last element of the vector
     reverse_iterator rbegin() {
-        return reverse_iterator{impl_.slice.buffer.data() + impl_.slice.len, &iterator_count_} + 1;
+        return reverse_iterator{impl_.slice.buffer.subspan(impl_.slice.len, 0), &iterator_count_} +
+               1;
     }
 
     /// @returns a reverse iterator to the last element of the vector
     const const_reverse_iterator rbegin() const {
-        return const_reverse_iterator{impl_.slice.buffer.data() + impl_.slice.len,
+        return const_reverse_iterator{impl_.slice.buffer.subspan(impl_.slice.len, 0),
                                       &iterator_count_} +
                1;
     }
@@ -867,47 +881,54 @@ class Vector {
 
     /// @returns a reverse iterator to one element before the first element of the vector
     reverse_iterator rend() {
-        return reverse_iterator{impl_.slice.buffer.data(), &iterator_count_} + 1;
+        return reverse_iterator{impl_.slice.buffer.subspan(0, impl_.slice.len), &iterator_count_} +
+               1;
     }
 
     /// @returns a reverse iterator to one element before the first element of the vector
     const const_reverse_iterator rend() const {
-        return const_reverse_iterator{impl_.slice.buffer.data(), &iterator_count_} + 1;
+        return const_reverse_iterator{impl_.slice.buffer.subspan(0, impl_.slice.len),
+                                      &iterator_count_} +
+               1;
     }
 #else
     /// @returns a forward iterator to the first element of the vector
-    iterator begin() { return iterator{impl_.slice.buffer.data()}; }
+    iterator begin() { return iterator{impl_.slice.buffer.subspan(0, impl_.slice.len)}; }
 
     /// @returns a forward iterator to the first element of the vector
-    const const_iterator begin() const { return const_iterator{impl_.slice.buffer.data()}; }
+    const const_iterator begin() const {
+        return const_iterator{impl_.slice.buffer.subspan(0, impl_.slice.len)};
+    }
 
     // STL end()/rbegin() is beyond the end of the span, so requires unsafe pointer math
     TINT_BEGIN_DISABLE_WARNING(UNSAFE_BUFFER_USAGE);
     /// @returns a forward iterator to one-pass the last element of the vector
-    iterator end() { return iterator{impl_.slice.buffer.data() + impl_.slice.len}; }
+    iterator end() { return iterator{impl_.slice.buffer.subspan(impl_.slice.len, 0)}; }
 
     /// @returns a forward iterator to one-pass the last element of the vector
     const const_iterator end() const {
-        return const_iterator{impl_.slice.buffer.data() + impl_.slice.len};
+        return const_iterator{impl_.slice.buffer.subspan(impl_.slice.len, 0)};
     }
 
     /// @returns a reverse iterator to the last element of the vector
     reverse_iterator rbegin() {
-        return reverse_iterator{impl_.slice.buffer.data() + impl_.slice.len} + 1;
+        return reverse_iterator{impl_.slice.buffer.subspan(impl_.slice.len, 0)} + 1;
     }
 
     /// @returns a reverse iterator to the last element of the vector
     const const_reverse_iterator rbegin() const {
-        return const_reverse_iterator{impl_.slice.buffer.data() + impl_.slice.len} + 1;
+        return const_reverse_iterator{impl_.slice.buffer.subspan(impl_.slice.len, 0)} + 1;
     }
     TINT_END_DISABLE_WARNING(UNSAFE_BUFFER_USAGE);
 
     /// @returns a reverse iterator to one element before the first element of the vector
-    reverse_iterator rend() { return reverse_iterator{impl_.slice.buffer.data()} + 1; }
+    reverse_iterator rend() {
+        return reverse_iterator{impl_.slice.buffer.subspan(0, impl_.slice.len)} + 1;
+    }
 
     /// @returns a reverse iterator to one element before the first element of the vector
     const const_reverse_iterator rend() const {
-        return const_reverse_iterator{impl_.slice.buffer.data()} + 1;
+        return const_reverse_iterator{impl_.slice.buffer.subspan(0, impl_.slice.len)} + 1;
     }
 #endif
 
