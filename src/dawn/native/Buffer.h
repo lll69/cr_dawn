@@ -44,6 +44,7 @@
 #include "src/dawn/native/UsageValidationMode.h"
 #include "src/dawn/native/dawn_platform.h"
 #include "src/utils/non_copyable.h"
+#include "src/utils/span.h"
 
 namespace dawn::native {
 
@@ -174,7 +175,7 @@ class BufferBase : public SharedResource, public WeakRefSupport<BufferBase> {
     };
     CurrentMapping GetCurrentMapping();
 
-    void* GetMappedRange(size_t offset, size_t size, bool writable = true);
+    Span<std::byte> GetMappedRange(size_t offset, size_t size, bool writable = true);
 
     // Internal non-reentrant version of Unmap. This is used in workarounds or additional copies.
     // Note that this will fail if the map event is pending since that should never happen

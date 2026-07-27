@@ -49,6 +49,7 @@
 #include "src/dawn/native/utils/WGPUHelpers.h"
 #include "src/utils/assert.h"
 #include "src/utils/compiler.h"
+#include "src/utils/span.h"
 
 namespace dawn::native {
 
@@ -1250,44 +1251,42 @@ MaybeError BlitTextureToBuffer(DeviceBase* device,
             DAWN_TRY_ASSIGN(uniformBuffer, device->CreateBuffer(&bufferDesc));
         }
 
-        uint32_t* params =
-            static_cast<uint32_t*>(uniformBuffer->GetMappedRange(0, bufferDesc.size));
+        dawn::Span<uint32_t> params =
+            ReinterpretSpan<uint32_t>(uniformBuffer->GetMappedRange(0, bufferDesc.size));
         // srcOrigin: vec3u
         params[0] = dchecked_cast<uint32_t>(src.origin.x);
-        DAWN_UNSAFE_TODO(params[1]) = dchecked_cast<uint32_t>(src.origin.y);
-        DAWN_UNSAFE_TODO(params[2]) = dchecked_cast<uint32_t>(src.origin.z);
+        params[1] = dchecked_cast<uint32_t>(src.origin.y);
+        params[2] = dchecked_cast<uint32_t>(src.origin.z);
 
         // packTexelCount: number of texel values (1, 2, or 4) one thread packs into the dst
         // buffer
-        DAWN_UNSAFE_TODO(params[3]) = std::max(1u, 4 / bytesPerTexel);
+        params[3] = std::max(1u, 4 / bytesPerTexel);
         // srcExtent: vec3u
-        DAWN_UNSAFE_TODO(params[4]) = dchecked_cast<uint32_t>(copyExtent.width);
-        DAWN_UNSAFE_TODO(params[5]) = dchecked_cast<uint32_t>(copyExtent.height);
-        DAWN_UNSAFE_TODO(params[6]) = dchecked_cast<uint32_t>(copyExtent.depthOrArrayLayers);
+        params[4] = dchecked_cast<uint32_t>(copyExtent.width);
+        params[5] = dchecked_cast<uint32_t>(copyExtent.height);
+        params[6] = dchecked_cast<uint32_t>(copyExtent.depthOrArrayLayers);
 
-        DAWN_UNSAFE_TODO(params[7]) = src.mipLevel;
+        params[7] = src.mipLevel;
 
-        DAWN_UNSAFE_TODO(params[8]) = static_cast<uint32_t>(blockInfo.ToBytes(dst.blocksPerRow));
-        DAWN_UNSAFE_TODO(params[9]) = dchecked_cast<uint32_t>(dst.rowsPerImage);
-        DAWN_UNSAFE_TODO(params[10]) = static_cast<uint32_t>(shaderStartOffset);
+        params[8] = static_cast<uint32_t>(blockInfo.ToBytes(dst.blocksPerRow));
+        params[9] = dchecked_cast<uint32_t>(dst.rowsPerImage);
+        params[10] = static_cast<uint32_t>(shaderStartOffset);
 
         // These params are only used for formats smaller than 4 bytes
-        DAWN_UNSAFE_TODO(params[11]) =
-            (static_cast<uint32_t>(shaderStartOffset) % 4) / bytesPerTexel;  // shift
+        params[11] = (static_cast<uint32_t>(shaderStartOffset) % 4) / bytesPerTexel;  // shift
 
-        DAWN_UNSAFE_TODO(params[16]) = bytesPerTexel;
-        DAWN_UNSAFE_TODO(params[17]) = numU32PerRowNeedsWriting;
-        DAWN_UNSAFE_TODO(params[18]) = readPreviousRow ? 1 : 0;
-        DAWN_UNSAFE_TODO(params[19]) =
-            dst.rowsPerImage == copyExtent.height ? 1 : 0;  // isCompactImage
+        params[16] = bytesPerTexel;
+        params[17] = numU32PerRowNeedsWriting;
+        params[18] = readPreviousRow ? 1 : 0;
+        params[19] = dst.rowsPerImage == copyExtent.height ? 1 : 0;  // isCompactImage
 
         if (textureViewDimension == wgpu::TextureViewDimension::Cube) {
             // cube need texture size to convert texel coord to sample location
             auto levelSize =
                 src.texture->GetMipLevelSingleSubresourceVirtualSize(src.mipLevel, Aspect::Color);
-            DAWN_UNSAFE_TODO(params[12]) = levelSize.width;
-            DAWN_UNSAFE_TODO(params[13]) = levelSize.height;
-            DAWN_UNSAFE_TODO(params[14]) = levelSize.depthOrArrayLayers;
+            params[12] = levelSize.width;
+            params[13] = levelSize.height;
+            params[14] = levelSize.depthOrArrayLayers;
         }
 
         DAWN_TRY(uniformBuffer->Unmap());

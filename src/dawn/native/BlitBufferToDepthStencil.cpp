@@ -42,6 +42,7 @@
 #include "src/dawn/native/RenderPipeline.h"
 #include "src/utils/assert.h"
 #include "src/utils/compiler.h"
+#include "src/utils/span.h"
 
 namespace dawn::native {
 
@@ -307,10 +308,10 @@ MaybeError BlitRG8ToDepth16Unorm(DeviceBase* device,
             bufferDesc.mappedAtCreation = true;
             DAWN_TRY_ASSIGN(paramsBuffer, device->CreateBuffer(&bufferDesc));
 
-            uint32_t* params =
-                static_cast<uint32_t*>(paramsBuffer->GetMappedRange(0, bufferDesc.size));
+            dawn::Span<uint32_t> params =
+                ReinterpretSpan<uint32_t>(paramsBuffer->GetMappedRange(0, bufferDesc.size));
             params[0] = dchecked_cast<uint32_t>(dst.origin.x);
-            DAWN_UNSAFE_TODO(params[1]) = dchecked_cast<uint32_t>(dst.origin.y);
+            params[1] = dchecked_cast<uint32_t>(dst.origin.y);
             DAWN_TRY(paramsBuffer->Unmap());
         }
 
@@ -411,10 +412,11 @@ MaybeError BlitR8ToStencil(DeviceBase* device,
         bufferDesc.mappedAtCreation = true;
         DAWN_TRY_ASSIGN(paramsBuffer, device->CreateBuffer(&bufferDesc));
 
-        uint32_t* params = static_cast<uint32_t*>(paramsBuffer->GetMappedRange(0, bufferDesc.size));
+        dawn::Span<uint32_t> params =
+            ReinterpretSpan<uint32_t>(paramsBuffer->GetMappedRange(0, bufferDesc.size));
         params[0] = dchecked_cast<uint32_t>(dst.origin.x);
-        DAWN_UNSAFE_TODO(params[1]) = dchecked_cast<uint32_t>(dst.origin.y);
-        DAWN_UNSAFE_TODO(params[2]) = 0;
+        params[1] = dchecked_cast<uint32_t>(dst.origin.y);
+        params[2] = 0;
         DAWN_TRY(paramsBuffer->Unmap());
     }
 
