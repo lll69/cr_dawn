@@ -24,6 +24,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "22121848_1d3c8cc1",
+        "filename": "src/dawn/native/d3d11/TextureD3D11.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 616,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2026-07-27T18:45:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1f7a12b7_2652fde6",
+      "range": {
+        "startLine": 616,
+        "startChar": 8,
+        "endLine": 616,
+        "endChar": 14
+      },
+      "revId": "b729883bda47286d43d89bdf3e949f1f64b513cf",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "90768be8_0f8ca2a7",
@@ -37,6 +61,30 @@
       "writtenOn": "2026-07-25T01:58:01Z",
       "side": 1,
       "message": "A `static_cast` here is too unsafe because it\u0027s really hard to tell contextually whether it\u0027s going to be an in-range cast. I assume the cast causing this issue is `viewportBoundsRange[1], maxTextureDimension2D`.\n\nCan we move the cast to the location where we can tell it\u0027s valid, like:\n```\n    CHECK_V1_MAX_LIMIT(viewportBoundsRange[1], static_cast\u003cdouble\u003e(maxTextureDimension2D));\n```\n\nIt\u0027ll make the error string a bit weird, but I think it\u0027s fine.",
+      "range": {
+        "startLine": 732,
+        "startChar": 42,
+        "endLine": 732,
+        "endChar": 53
+      },
+      "revId": "b729883bda47286d43d89bdf3e949f1f64b513cf",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c579c79d_90d4d7ae",
+        "filename": "src/dawn/native/vulkan/PhysicalDeviceVk.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 732,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2026-07-27T18:45:28Z",
+      "side": 1,
+      "message": "`static_cast\u003cdouble\u003e(maxTextureDimension2D)` is just a string name.\n\ngemini suggested a fix introducing compare function using `std::cmp_less` and `std::cmp_greater` and fallbacks to `static_cast\u003cdouble\u003e` if not integral. looks good to me.",
+      "parentUuid": "90768be8_0f8ca2a7",
       "range": {
         "startLine": 732,
         "startChar": 42,
