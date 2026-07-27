@@ -25,6 +25,8 @@
 // OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 // OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
+#include "src/utils/span.h"
+
 #ifdef UNSAFE_BUFFERS_BUILD
 // TODO(crbug.com/40285824): Remove this and convert code to safer constructs.
 #pragma allow_unsafe_buffers
@@ -233,9 +235,22 @@ class CopyTests {
         const utils::TextureDataCopyLayout& layout) {
         // These are some known 16 bit float values that always unpack and pack to the same bytes.
         // Pick test data from these values to provide some level of test coverage for *16Float.
-        constexpr uint8_t goodBytes[] = {
-            0x30, 0x00, 0x49, 0x00, 0x56, 0x40, 0x20, 0x00, 0x37, 0x4C, 0x42, 0x00, 0x3F, 0x6C,
-        };
+        constexpr auto goodBytes = std::to_array<uint8_t>({
+            0x30,
+            0x00,
+            0x49,
+            0x00,
+            0x56,
+            0x40,
+            0x20,
+            0x00,
+            0x37,
+            0x4C,
+            0x42,
+            0x00,
+            0x3F,
+            0x6C,
+        });
         constexpr uint32_t formatByteSize = 2;
         constexpr uint32_t numGoodValues = sizeof(goodBytes) / sizeof(uint8_t) / formatByteSize;
 
