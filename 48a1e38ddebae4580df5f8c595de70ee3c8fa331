@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c222348c_45fc30af",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2026-07-28T20:04:09Z",
+      "side": 1,
+      "message": "PTAL, this doesn\u0027t fix the issue from the fuzzer, but fixes an oversight in the IR validator",
+      "revId": "48a1e38ddebae4580df5f8c595de70ee3c8fa331",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
