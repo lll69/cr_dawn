@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64629ff2_02b003dc",
+        "filename": "src/dawn/native/Buffer.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-28T18:20:31Z",
+      "side": 1,
+      "message": "Could this be a `Result` to force handling?",
+      "range": {
+        "startLine": 166,
+        "startChar": 27,
+        "endLine": 166,
+        "endChar": 52
+      },
+      "revId": "ff2aee8b705246348accc57c5d2ace83e686c594",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d26cbd26_a2a51111",
+        "filename": "src/dawn/native/Buffer.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-28T18:20:31Z",
+      "side": 1,
+      "message": "Should `writable` control whether the returned span is `const`? Or do we rely on it always returning a non-const span",
+      "range": {
+        "startLine": 169,
+        "startChar": 40,
+        "endLine": 169,
+        "endChar": 48
+      },
+      "revId": "ff2aee8b705246348accc57c5d2ace83e686c594",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}

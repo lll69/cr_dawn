@@ -46,6 +46,30 @@
       },
       "revId": "17771d72340995d56c39a514acf7f13d6674335c",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6de6240_bb9b3e8e",
+        "filename": "src/dawn/native/Buffer.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-28T18:20:31Z",
+      "side": 0,
+      "message": "Right. The thing is, I don\u0027t want to ever create a span that contains memory that doesn\u0027t exist - then we\u0027re just using span illegitimately to bypass memory safety checks (hiding the unsafe inside `GetFullMappedAllocatedRange`). It doesn\u0027t seem to me that `GetFullMappedAllocatedRange` should exist at all.\n\nI think you could move the unsafety inside of `GetMappedRange`, and then all other `GetFullMappedAllocatedRange` calls could just be `GetMappedRange()` which asserts the whole range is mapped and thus valid?",
+      "parentUuid": "89025920_64fd124c",
+      "range": {
+        "startLine": 166,
+        "startChar": 4,
+        "endLine": 174,
+        "endChar": 6
+      },
+      "revId": "17771d72340995d56c39a514acf7f13d6674335c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
