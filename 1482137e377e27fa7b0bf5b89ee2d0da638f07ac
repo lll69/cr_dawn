@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbd77557_bb8e31bb",
+        "filename": "scripts/tint_overrides_with_defaults.gni",
+        "patchSetId": 5
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2026-07-28T14:25:36Z",
+      "side": 1,
+      "message": "Thanks for cueing this off of use_libfuzzer",
+      "revId": "1482137e377e27fa7b0bf5b89ee2d0da638f07ac",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
