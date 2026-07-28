@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b99c790b_bf070d37",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4889860
+      },
+      "writtenOn": "2026-07-28T17:58:46Z",
+      "side": 1,
+      "message": "is this needed? this CL is changing the signature BindGroupBase to receive a span, but internally it is using it as a pointer, it seems useless",
+      "revId": "129031b49e4b985c4657fd7649c00a0ffcb3562e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
