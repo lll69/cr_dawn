@@ -16,6 +16,23 @@
       "message": "PTAL.",
       "revId": "22f6c3b67c0801c145b8545a64a98bc6436eba9d",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8be1afe_fbd8939e",
+        "filename": "src/tint/utils/rtti/switch_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 674,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2026-07-28T20:07:51Z",
+      "side": 1,
+      "message": "It occurred to me that we could also just add a `kNone` to the dialect enum and use that for anything that doesn\u0027t match, instead of putting everything else into `core`.\n\nThis is fine though as is though, so no change needed aside from fixing the test failures.",
+      "revId": "22f6c3b67c0801c145b8545a64a98bc6436eba9d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
