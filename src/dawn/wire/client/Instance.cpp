@@ -42,7 +42,9 @@
 #include "src/dawn/wire/client/Client.h"
 #include "src/dawn/wire/client/EventManager.h"
 #include "src/utils/compiler.h"
+#include "src/utils/heap_array.h"
 #include "src/utils/log.h"
+#include "src/utils/span.h"
 #include "tint/tint.h"
 
 namespace dawn::wire::client {
@@ -317,16 +319,10 @@ bool Instance::APIHasWGSLLanguageFeature(WGPUWGSLLanguageFeatureName feature) co
 
 void Instance::APIGetWGSLLanguageFeatures(WGPUSupportedWGSLLanguageFeatures* features) const {
     DAWN_ASSERT(features != nullptr);
-    size_t featureCount = mWGSLFeatures.size();
-    WGPUWGSLLanguageFeatureName* wgslFeatures = new WGPUWGSLLanguageFeatureName[featureCount];
-    uint32_t index = 0;
-    for (WGPUWGSLLanguageFeatureName feature : mWGSLFeatures) {
-        DAWN_UNSAFE_TODO(wgslFeatures[index++]) = feature;
-    }
-    DAWN_ASSERT(index == featureCount);
 
-    features->featureCount = featureCount;
-    features->features = wgslFeatures;
+    // This will be freed by wgpuSupportedWGSLLanguageFeaturesFreeMembers.
+    std::tie(features->featureCount, features->features) =
+        HeapArrayFrom(mWGSLFeatures).MoveToRawPointer();
 }
 
 Surface* Instance::APICreateSurface(const SurfaceDescriptor* desc) const {
