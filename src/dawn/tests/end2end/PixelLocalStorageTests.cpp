@@ -44,13 +44,19 @@ class PixelLocalStorageTests : public DawnTest {
 
     void SetUp() override {
         DawnTest::SetUp();
+        // DawnTest::SetUp() may leave `device` null when device creation fails. When it
+        // succeeds, the device has every feature in GetRequiredFeatures(), which requests each
+        // PixelLocalStorage* feature only when SupportsFeatures() reports it. SupportsFeatures()
+        // queries the adapter, never the device, so checking it here matches device.HasFeature()
+        // without dereferencing the possibly-null `device`. GetSupportedLimits() reads cached
+        // limits, so it is null-safe as well.
         DAWN_TEST_UNSUPPORTED_IF(
-            !device.HasFeature(wgpu::FeatureName::PixelLocalStorageCoherent) &&
-            !device.HasFeature(wgpu::FeatureName::PixelLocalStorageNonCoherent));
+            !SupportsFeatures({wgpu::FeatureName::PixelLocalStorageCoherent}) &&
+            !SupportsFeatures({wgpu::FeatureName::PixelLocalStorageNonCoherent}));
 
         DAWN_TEST_UNSUPPORTED_IF(GetSupportedLimits().maxStorageBuffersInFragmentStage < 1);
 
-        supportsCoherent = device.HasFeature(wgpu::FeatureName::PixelLocalStorageCoherent);
+        supportsCoherent = SupportsFeatures({wgpu::FeatureName::PixelLocalStorageCoherent});
     }
 
     std::vector<wgpu::FeatureName> GetRequiredFeatures() override {

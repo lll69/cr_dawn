@@ -394,8 +394,14 @@ class CopyTests_WithFormatParam : public CopyTests,
             case wgpu::TextureFormat::R16Unorm:
             case wgpu::TextureFormat::RG16Unorm:
             case wgpu::TextureFormat::RGBA16Unorm:
+                // DawnTestWithParams::SetUp() may leave `device` null when device creation
+                // fails. When it succeeds, the device has every feature in
+                // GetRequiredFeatures(), which requests the feature checked below only when
+                // SupportsFeatures() reports it. SupportsFeatures() queries the adapter, never
+                // the device, so checking it here matches device.HasFeature() without
+                // dereferencing the possibly-null `device`.
                 DAWN_TEST_UNSUPPORTED_IF(
-                    !device.HasFeature(wgpu::FeatureName::Unorm16TextureFormats));
+                    !SupportsFeatures({wgpu::FeatureName::Unorm16TextureFormats}));
                 break;
             default:
                 break;

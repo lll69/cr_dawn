@@ -1566,8 +1566,19 @@ class VideoViewsRenderTargetTests : public VideoViewsValidationTests {
 
         DAWN_TEST_UNSUPPORTED_IF(!IsMultiPlanarFormatsSupported());
 
-        DAWN_TEST_UNSUPPORTED_IF(!device.HasFeature(wgpu::FeatureName::MultiPlanarRenderTargets));
+        // VideoViewsValidationTests::SetUp() may leave `device` null when device creation fails.
+        // When it succeeds, the device has every feature in GetRequiredFeatures(), which
+        // requests the feature checked below only when SupportsFeatures() reports it.
+        // SupportsFeatures() queries the adapter, never the device, so checking it here matches
+        // device.HasFeature() without dereferencing the possibly-null `device`.
+        DAWN_TEST_UNSUPPORTED_IF(!SupportsFeatures({wgpu::FeatureName::MultiPlanarRenderTargets}));
 
+        // Even when the adapter supports the feature, device creation can still fail for other
+        // reasons, leaving `device` null; the base SetUp() then marks this test skipped or
+        // failed. Return now instead of dereferencing a null `device` in the checks below.
+        if (!device) {
+            return;
+        }
         DAWN_TEST_UNSUPPORTED_IF(!utils::IsRenderableFormat(device, GetPlaneFormat(0)));
         DAWN_TEST_UNSUPPORTED_IF(!utils::IsRenderableFormat(device, GetPlaneFormat(1)));
     }
@@ -2220,8 +2231,13 @@ class VideoViewsExtendedUsagesTests : public VideoViewsTestsBase {
         DAWN_TEST_UNSUPPORTED_IF(!IsMultiPlanarFormatsSupported());
         DAWN_TEST_UNSUPPORTED_IF(!IsFormatSupported());
 
+        // VideoViewsTestsBase::SetUp() may leave `device` null when device creation fails.
+        // When it succeeds, the device has every feature in GetRequiredFeatures(), which
+        // requests the feature checked below only when SupportsFeatures() reports it.
+        // SupportsFeatures() queries the adapter, never the device, so checking it here matches
+        // device.HasFeature() without dereferencing the possibly-null `device`.
         DAWN_TEST_UNSUPPORTED_IF(
-            !device.HasFeature(wgpu::FeatureName::MultiPlanarFormatExtendedUsages));
+            !SupportsFeatures({wgpu::FeatureName::MultiPlanarFormatExtendedUsages}));
     }
 
     std::vector<wgpu::FeatureName> GetRequiredFeatures() override {

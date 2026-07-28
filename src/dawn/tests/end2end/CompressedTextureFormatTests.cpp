@@ -1493,8 +1493,13 @@ DAWN_INSTANTIATE_TEST_P(CompressedTextureWriteTextureTest,
 class UnalignedCompressedTextureFormatTest : public CompressedTextureFormatTest {
     void SetUp() override {
         CompressedTextureFormatTest::SetUp();
+        // CompressedTextureFormatTest::SetUp() may leave `device` null when device creation fails.
+        // When it succeeds, the device has every feature in GetRequiredFeatures(), which
+        // requests the feature checked below only when SupportsFeatures() reports it.
+        // SupportsFeatures() queries the adapter, never the device, so checking it here matches
+        // device.HasFeature() without dereferencing the possibly-null `device`.
         DAWN_TEST_UNSUPPORTED_IF(
-            !device.HasFeature(wgpu::FeatureName::TextureCompressionUnaligned));
+            !SupportsFeatures({wgpu::FeatureName::TextureCompressionUnaligned}));
     }
 
     std::vector<wgpu::FeatureName> GetRequiredFeatures() override {
