@@ -245,6 +245,27 @@
         ]
     },
     "special items": {
+        "_cmd_spanification_blocklist_comment": "// TODO(https://crbug.com/526537254): Drive this list down.",
+        "cmd_spanification_blocklist": [
+            "BufferUpdateMappedData",
+            "CommandEncoderWriteBuffer",
+            "ComputePassEncoderSetBindGroup",
+            "ComputePassEncoderSetImmediates",
+            "DeviceCreateBuffer",
+            "QueueSubmit",
+            "QueueWriteBuffer",
+            "QueueWriteBufferXl",
+            "QueueWriteTexture",
+            "QueueWriteTextureXl",
+            "RenderBundleEncoderSetBindGroup",
+            "RenderBundleEncoderSetImmediates",
+            "RenderPassEncoderExecuteBundles",
+            "RenderPassEncoderSetBindGroup",
+            "RenderPassEncoderSetImmediates",
+            "ReturnAdapterRequestDeviceCallback",
+            "ReturnBufferMapAsyncCallback",
+            "ReturnInstanceRequestAdapterCallback"
+        ],
         "_function_cpp_blocklist_comment": "// TODO(https://crbug.com/526537254): Drive this list down.",
         "function_cpp_blocklist": [
             "BufferReadMappedRange",
