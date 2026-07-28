@@ -1,0 +1,130 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3d4b17e_1f469888",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-28T19:00:20Z",
+      "side": 1,
+      "message": "The [GL extension spec](https://registry.khronos.org/OpenGL/extensions/EXT/EXT_texture_filter_anisotropic.txt#:~:text\u003dNew%20State%0A%0A(table,degree%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20of%20anisotropy) actually defines the native type of this property as `float`. So now I\u0027m realizing (sorry) that we should get and store it as a `float`, and then do a _float_ `min` in `SamplerGL`.",
+      "revId": "75257647dbe043ad3fd737d3dcc3e451009b2801",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b51c2cd_cdf38537",
+        "filename": "src/dawn/native/opengl/DeviceGL.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-28T19:00:20Z",
+      "side": 1,
+      "message": "```suggestion\n        DAWN_GL_TRY(gl, GetFloatv(GL_MAX_TEXTURE_MAX_ANISOTROPY, \u0026mMaxTextureMaxAnisotropy));\n```",
+      "range": {
+        "startLine": 211,
+        "startChar": 0,
+        "endLine": 213,
+        "endChar": 82
+      },
+      "revId": "75257647dbe043ad3fd737d3dcc3e451009b2801",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a809790e_74fca8c7",
+        "filename": "src/dawn/native/opengl/DeviceGL.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 585,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-28T19:00:20Z",
+      "side": 1,
+      "message": "```suggestion\nfloat Device::GetMaxTextureMaxAnisotropy() const {\n```",
+      "range": {
+        "startLine": 585,
+        "startChar": 0,
+        "endLine": 585,
+        "endChar": 8
+      },
+      "revId": "75257647dbe043ad3fd737d3dcc3e451009b2801",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f092431b_7aa2cf0d",
+        "filename": "src/dawn/native/opengl/DeviceGL.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-28T19:00:20Z",
+      "side": 1,
+      "message": "```suggestion\n    float GetMaxTextureMaxAnisotropy() const;\n```",
+      "range": {
+        "startLine": 209,
+        "startChar": 4,
+        "endLine": 209,
+        "endChar": 12
+      },
+      "revId": "75257647dbe043ad3fd737d3dcc3e451009b2801",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13529477_6c15ba75",
+        "filename": "src/dawn/native/opengl/DeviceGL.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-28T19:00:20Z",
+      "side": 1,
+      "message": "```suggestion\n    float mMaxTextureMaxAnisotropy \u003d 0;\n```",
+      "revId": "75257647dbe043ad3fd737d3dcc3e451009b2801",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5641d9af_0653372b",
+        "filename": "src/dawn/native/opengl/SamplerGL.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-28T19:00:20Z",
+      "side": 1,
+      "message": "```suggestion\n            float maxAnisotropy \u003d\n                std::min(static_cast\u003cfloat\u003e(self-\u003eGetMaxAnisotropy()),\n                         ToBackend(self-\u003eGetDevice())-\u003eGetMaxTextureMaxAnisotropy());\n\n            DAWN_GL_TRY(gl, SamplerParameterf(handle, GL_TEXTURE_MAX_ANISOTROPY, maxAnisotropy));\n```",
+      "range": {
+        "startLine": 150,
+        "startChar": 0,
+        "endLine": 154,
+        "endChar": 97
+      },
+      "revId": "75257647dbe043ad3fd737d3dcc3e451009b2801",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
