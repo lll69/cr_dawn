@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fdbfcd5a_02589df2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3984013
+      },
+      "writtenOn": "2026-07-28T22:20:20Z",
+      "side": 1,
+      "message": "This seems to be causing some Chromium failures for rolling in [this bot](https://ci.chromium.org/ui/p/chromium/builders/ci/linux-x64-centipede-asan-rel-tests).\n\n```\nERROR Unresolved dependencies.\n//testing/libfuzzer/fuzzers:chrome_tint_wgsl_fuzzer(//build/toolchain/linux:clang_x64)\n  needs //third_party/dawn/src/tint/cmd/fuzz/wgsl:fuzz(//build/toolchain/linux:clang_x64)\n```\n\n@rharrison@chromium.org how can this be fixed?",
+      "revId": "b2ae89290a5fecd292c29a39da6dbc4cdbd46d04",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
