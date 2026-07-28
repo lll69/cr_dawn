@@ -30,6 +30,7 @@
 #include "src/tint/cmd/bench/bench.h"
 #include "src/tint/utils/text/string.h"
 #include "src/utils/compiler.h"
+#include "src/utils/span.h"
 
 namespace {
 
@@ -86,8 +87,8 @@ class ChromePerfReporter final : public benchmark::BenchmarkReporter {
     void Finalize() override {}
 };
 
-bool ParseExtraCommandLineArgs(int argc, char** argv) {
-    for (int i = 1; i < argc; i++) {
+bool ParseExtraCommandLineArgs(dawn::Span<char*> argv) {
+    for (size_t i = 1; i < argv.size(); i++) {
         if (DAWN_UNSAFE_TODO(strcmp(argv[i], "--use-chrome-perf-format")) == 0) {
             use_chrome_perf_format = true;
         } else {
@@ -97,8 +98,7 @@ bool ParseExtraCommandLineArgs(int argc, char** argv) {
                 DAWN_UNSAFE_TODO(strcmp(argv[i], "--test-launcher-print-test-stdio=always")) != 0 &&
                 DAWN_UNSAFE_TODO(strcmp(argv[i], "--test-launcher-total-shards=1")) != 0 &&
                 DAWN_UNSAFE_TODO(strcmp(argv[i], "--test-launcher-shard-index=0")) != 0) {
-                std::cerr << "Unrecognized command-line argument: " << DAWN_UNSAFE_TODO(argv[i])
-                          << "\n";
+                std::cerr << "Unrecognized command-line argument: " << argv[i] << "\n";
                 return false;
             }
         }
@@ -110,7 +110,8 @@ bool ParseExtraCommandLineArgs(int argc, char** argv) {
 
 int main(int argc, char** argv) {
     benchmark::Initialize(&argc, argv);
-    if (!ParseExtraCommandLineArgs(argc, argv)) {
+    if (!ParseExtraCommandLineArgs(
+            DAWN_UNSAFE_TODO(dawn::Span<char*>(argv, static_cast<size_t>(argc))))) {
         return 1;
     }
     if (use_chrome_perf_format) {
