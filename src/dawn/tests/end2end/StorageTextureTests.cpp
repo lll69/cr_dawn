@@ -25,6 +25,8 @@
 // OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 // OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
+#include "src/utils/span.h"
+
 #ifdef UNSAFE_BUFFERS_BUILD
 // TODO(crbug.com/40285824): Remove this and convert code to safer constructs.
 #pragma allow_unsafe_buffers
@@ -645,7 +647,7 @@ fn IsEqualTo(pixel : vec4f, expected : vec4f) -> bool {
     }
 
     wgpu::Texture CreateTextureWithTestData(
-        const uint8_t* initialTextureData,
+        dawn::Span<const uint8_t> initialTextureData,
         size_t initialTextureDataSize,
         wgpu::TextureFormat format,
         wgpu::TextureViewDimension dimension = wgpu::TextureViewDimension::e2D) {
@@ -1291,7 +1293,7 @@ class ReadWriteStorageTextureTests : public StorageTextureTests {
         const std::vector<uint8_t> initialTextureData = GetExpectedData(format);
 
         wgpu::Texture readWriteStorageTexture =
-            CreateTextureWithTestData(initialTextureData.data(), initialTextureData.size(), format);
+            CreateTextureWithTestData(initialTextureData, initialTextureData.size(), format);
 
         bool isNormalized = utils::IsNormalizedUncompressedColorTextureFormat(format);
 
@@ -1374,8 +1376,9 @@ TEST_P(ReadWriteStorageTextureTests, ReadWriteStorageTextureInFragmentShader) {
     }
 
     wgpu::Texture readWriteStorageTexture = CreateTextureWithTestData(
-        reinterpret_cast<const uint8_t*>(inputData.data()), inputData.size() * sizeof(uint32_t),
-        wgpu::TextureFormat::R32Uint);
+        dawn::ReinterpretSpan<const uint8_t>(
+            dawn::SpanAsBytes(dawn::Span<const uint32_t>(inputData))),
+        inputData.size() * sizeof(uint32_t), wgpu::TextureFormat::R32Uint);
 
     wgpu::TextureDescriptor colorTextureDescriptor;
     colorTextureDescriptor.format = wgpu::TextureFormat::RGBA8Unorm;
@@ -1437,7 +1440,7 @@ TEST_P(ReadWriteStorageTextureTests, ReadOnlyStorageTextureInComputeShader) {
     constexpr wgpu::TextureFormat kStorageTextureFormat = wgpu::TextureFormat::R32Uint;
     const std::vector<uint8_t> kInitialTextureData = GetExpectedData(kStorageTextureFormat);
     wgpu::Texture readonlyStorageTexture = CreateTextureWithTestData(
-        kInitialTextureData.data(), kInitialTextureData.size(), kStorageTextureFormat);
+        kInitialTextureData, kInitialTextureData.size(), kStorageTextureFormat);
 
     std::ostringstream sstream;
     sstream << R"(
@@ -1493,7 +1496,7 @@ TEST_P(ReadWriteStorageTextureTests, ReadOnlyStorageTextureInVertexShader) {
     constexpr wgpu::TextureFormat kStorageTextureFormat = wgpu::TextureFormat::R32Uint;
     const std::vector<uint8_t> kInitialTextureData = GetExpectedData(kStorageTextureFormat);
     wgpu::Texture readonlyStorageTexture = CreateTextureWithTestData(
-        kInitialTextureData.data(), kInitialTextureData.size(), kStorageTextureFormat);
+        kInitialTextureData, kInitialTextureData.size(), kStorageTextureFormat);
 
     std::ostringstream vsstream;
     vsstream << R"(
@@ -1543,7 +1546,7 @@ TEST_P(ReadWriteStorageTextureTests, ReadOnlyStorageTextureInFragmentShader) {
     constexpr wgpu::TextureFormat kStorageTextureFormat = wgpu::TextureFormat::R32Uint;
     const std::vector<uint8_t> kInitialTextureData = GetExpectedData(kStorageTextureFormat);
     wgpu::Texture readonlyStorageTexture = CreateTextureWithTestData(
-        kInitialTextureData.data(), kInitialTextureData.size(), kStorageTextureFormat);
+        kInitialTextureData, kInitialTextureData.size(), kStorageTextureFormat);
 
     std::ostringstream fsstream;
     fsstream << R"(
@@ -2178,7 +2181,7 @@ TEST_P(Tier1StorageValidationTests, ReadOnlyStorageTextureInFragmentShader) {
         wgpu::TextureFormat kStorageTextureFormat = format;
         const std::vector<uint8_t> kInitialTextureData = GetExpectedData(kStorageTextureFormat);
         wgpu::Texture readonlyStorageTexture = CreateTextureWithTestData(
-            kInitialTextureData.data(), kInitialTextureData.size(), kStorageTextureFormat);
+            kInitialTextureData, kInitialTextureData.size(), kStorageTextureFormat);
 
         const std::string fragmentShader = CommonReadOnlyTestCode("fragment", format);
 
