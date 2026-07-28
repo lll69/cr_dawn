@@ -16,6 +16,57 @@
       "message": "PTAL, this doesn\u0027t fix the issue from the fuzzer, but fixes an oversight in the IR validator",
       "revId": "48a1e38ddebae4580df5f8c595de70ee3c8fa331",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cae1a299_0323c4a3",
+        "filename": "src/tint/lang/core/ir/structural_validator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 736,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2026-07-28T20:50:46Z",
+      "side": 1,
+      "message": "This removes the guard against checking the same type multiple times does it not? The `seen` check would only return `true` from `Add` if it wasn\u0027t in seen, so we\u0027d guard against checking a type mutiple times.",
+      "revId": "48a1e38ddebae4580df5f8c595de70ee3c8fa331",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64b14b4b_baf19ba8",
+        "filename": "src/tint/lang/core/ir/structural_validator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 750,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2026-07-28T20:50:46Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "48a1e38ddebae4580df5f8c595de70ee3c8fa331",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b169a8dd_abfa41cf",
+        "filename": "src/tint/lang/core/ir/structural_validator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 758,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2026-07-28T20:50:46Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "48a1e38ddebae4580df5f8c595de70ee3c8fa331",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
