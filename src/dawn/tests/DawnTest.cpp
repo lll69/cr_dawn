@@ -25,6 +25,8 @@
 // OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 // OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
+#include "src/utils/span.h"
+
 #ifdef UNSAFE_BUFFERS_BUILD
 // TODO(crbug.com/40285824): Remove this and convert code to safer constructs.
 #pragma allow_unsafe_buffers
@@ -117,14 +119,14 @@ DawnTestEnvironment* gTestEnv = nullptr;
 DawnTestBase* gCurrentTest = nullptr;
 
 template <typename T>
-void printBuffer(testing::AssertionResult& result, const T* buffer, const size_t count) {
+void printBuffer(testing::AssertionResult& result, dawn::Span<const T> buffer) {
     static constexpr unsigned int kBytes = sizeof(T);
 
-    for (size_t index = 0; index < count; ++index) {
-        auto byteView = reinterpret_cast<const uint8_t*>(buffer + index);
+    for (size_t index = 0; index < buffer.size(); ++index) {
+        dawn::Span<const std::byte> byteView = dawn::SpanAsBytes(buffer.subspan(index));
         for (unsigned int b = 0; b < kBytes; ++b) {
             char buf[4];
-            snprintf(buf, sizeof(buf), "%02X ", byteView[b]);
+            snprintf(buf, sizeof(buf), "%02X ", static_cast<uint8_t>(byteView[b]));
             result << buf;
         }
     }
@@ -2386,8 +2388,13 @@ void DawnTestBase::CheckReplayedReadbackBuffers(std::span<ReadbackSlot> existing
 
         // Compare the raw bytes of originalData and replayData to see if they are an exact match.
         // We use direct for loop here.
-        auto originalData = static_cast<const uint8_t*>(readback.mappedData);
-        auto replayData = static_cast<const uint8_t*>(replayedBuffer.GetConstMappedRange());
+        // SAFETY: readback.mappedData and replayedBuffer.GetConstMappedRange() point to at least
+        // readback.bufferSize bytes.
+        dawn::Span<const uint8_t> originalData = DAWN_UNSAFE_BUFFERS(dawn::Span<const uint8_t>(
+            static_cast<const uint8_t*>(readback.mappedData), readback.bufferSize));
+        dawn::Span<const uint8_t> replayData = DAWN_UNSAFE_BUFFERS(dawn::Span<const uint8_t>(
+            static_cast<const uint8_t*>(replayedBuffer.GetConstMappedRange()),
+            readback.bufferSize));
         for (size_t i = 0; i < readback.bufferSize; ++i) {
             if (originalData[i] != replayData[i]) {
                 testing::AssertionResult result = testing::AssertionFailure()
@@ -2396,10 +2403,10 @@ void DawnTestBase::CheckReplayedReadbackBuffers(std::span<ReadbackSlot> existing
                                                   << replayData[i] << "\n";
                 if (readback.bufferSize <= 1024) {
                     result << "Original:\n";
-                    printBuffer(result, originalData, readback.bufferSize);
+                    printBuffer(result, originalData);
 
                     result << "Replayed:\n";
-                    printBuffer(result, replayData, readback.bufferSize);
+                    printBuffer(result, replayData);
                 }
                 EXPECT_TRUE(result) << " Failure at Capture Replay Check";
                 break;
@@ -2548,9 +2555,12 @@ uint32_t ExpectConstant<T>::DataSize() {
 template <typename T>
 testing::AssertionResult ExpectConstant<T>::Check(const void* data, size_t size) {
     DAWN_ASSERT(size % DataSize() == 0 && size > 0);
-    const T* actual = static_cast<const T*>(data);
+    // SAFETY: DAWN_ASSERT checked size > 0 and a multiple of DataSize() (which is sizeof(T)), so
+    // data points to size / sizeof(T) elements of type T.
+    dawn::Span<const T> actual =
+        DAWN_UNSAFE_BUFFERS(dawn::Span<const T>(static_cast<const T*>(data), size / sizeof(T)));
 
-    for (size_t i = 0; i < size / DataSize(); ++i) {
+    for (size_t i = 0; i < actual.size(); ++i) {
         if (actual[i] != mConstant) {
             return testing::AssertionFailure()
                    << "Expected data[" << i << "] to match constant value " << mConstant
@@ -2566,7 +2576,10 @@ template class ExpectConstant<float>;
 template <typename T, typename U>
 testing::AssertionResult ExpectEq<T, U>::Check(const void* data, size_t size) {
     DAWN_ASSERT(size == sizeof(U) * mExpected.size());
-    const U* actual = static_cast<const U*>(data);
+    // SAFETY: DAWN_ASSERT checked that size == sizeof(U) * mExpected.size(), so data points to
+    // mExpected.size() elements of type U.
+    dawn::Span<const U> actual =
+        DAWN_UNSAFE_BUFFERS(dawn::Span<const U>(static_cast<const U*>(data), mExpected.size()));
 
     for (size_t i = 0; i < mExpected.size(); ++i) {
         testing::AssertionResult check = CheckImpl(mExpected[i], actual[i], mTolerance);
@@ -2577,10 +2590,10 @@ testing::AssertionResult ExpectEq<T, U>::Check(const void* data, size_t size) {
 
             if (mExpected.size() <= 1024) {
                 result << "Expected:\n";
-                printBuffer(result, mExpected.data(), mExpected.size());
+                printBuffer(result, dawn::Span<const T>(mExpected));
 
                 result << "Actual:\n";
-                printBuffer(result, actual, mExpected.size());
+                printBuffer(result, actual);
             }
 
             return result;
@@ -2625,7 +2638,10 @@ testing::AssertionResult ExpectBetweenColors<T>::Check(const void* data, size_t 
     DAWN_ASSERT(mValues0.size() == mValues1.size());
     DAWN_ASSERT(mValues0.size() == mLowerColorChannels.size());
 
-    const T* actual = static_cast<const T*>(data);
+    // SAFETY: DAWN_ASSERT checked that size == sizeof(T) * mLowerColorChannels.size(), so data
+    // points to mLowerColorChannels.size() elements of type T.
+    dawn::Span<const T> actual = DAWN_UNSAFE_BUFFERS(
+        dawn::Span<const T>(static_cast<const T*>(data), mLowerColorChannels.size()));
 
     for (size_t i = 0; i < mLowerColorChannels.size(); ++i) {
         if (!(actual[i] >= mLowerColorChannels[i] && actual[i] <= mHigherColorChannels[i])) {
@@ -2636,12 +2652,12 @@ testing::AssertionResult ExpectBetweenColors<T>::Check(const void* data, size_t 
 
             if (mLowerColorChannels.size() <= 1024) {
                 result << "Expected between:\n";
-                printBuffer(result, mValues0.data(), mLowerColorChannels.size());
+                printBuffer(result, dawn::Span<const T>(mValues0));
                 result << "and\n";
-                printBuffer(result, mValues1.data(), mLowerColorChannels.size());
+                printBuffer(result, dawn::Span<const T>(mValues1));
 
                 result << "Actual:\n";
-                printBuffer(result, actual, mLowerColorChannels.size());
+                printBuffer(result, actual);
             }
 
             return result;
@@ -2658,7 +2674,10 @@ testing::AssertionResult ExpectBetweenSnormTextureBounds<T>::Check(const void* d
     DAWN_ASSERT(size == sizeof(T) * expectedLower.size());
     DAWN_ASSERT(expectedLower.size() == expectedUpper.size());
 
-    const T* actual = static_cast<const T*>(data);
+    // SAFETY: DAWN_ASSERT checked that size == sizeof(T) * expectedLower.size(), so data points to
+    // expectedLower.size() elements of type T.
+    dawn::Span<const T> actual =
+        DAWN_UNSAFE_BUFFERS(dawn::Span<const T>(static_cast<const T*>(data), expectedLower.size()));
 
     for (size_t i = 0; i < expectedLower.size(); ++i) {
         if (!(actual[i] >= expectedLower[i] && actual[i] <= expectedUpper[i])) {
