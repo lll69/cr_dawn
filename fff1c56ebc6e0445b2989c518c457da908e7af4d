@@ -18,6 +18,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe5294c2_405d91eb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3460112
+      },
+      "writtenOn": "2026-07-28T13:18:12Z",
+      "side": 1,
+      "message": "Thanks!",
+      "parentUuid": "4bd461a4_85f19633",
+      "revId": "fff1c56ebc6e0445b2989c518c457da908e7af4d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5e4097e6_193dc6b2",
@@ -41,6 +59,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9dfe3232_e19cee54",
+        "filename": "src/tint/lang/wgsl/reader/program_to_ir/program_to_ir.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 665,
+      "author": {
+        "id": 3460112
+      },
+      "writtenOn": "2026-07-28T13:18:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e4097e6_193dc6b2",
+      "range": {
+        "startLine": 659,
+        "startChar": 0,
+        "endLine": 665,
+        "endChar": 60
+      },
+      "revId": "fff1c56ebc6e0445b2989c518c457da908e7af4d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "412f8ecd_dbeaf792",
@@ -54,6 +96,24 @@
       "writtenOn": "2026-07-27T22:10:55Z",
       "side": 1,
       "message": "See discussion in Tint chat - I think we can just skip this validation when the final expression is an `IndexAccessor` since the final SwizzleView will not have any duplicates.",
+      "revId": "fff1c56ebc6e0445b2989c518c457da908e7af4d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8536fe82_bfa6e6de",
+        "filename": "src/tint/lang/wgsl/resolver/validator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3776,
+      "author": {
+        "id": 3460112
+      },
+      "writtenOn": "2026-07-28T13:18:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "412f8ecd_dbeaf792",
       "revId": "fff1c56ebc6e0445b2989c518c457da908e7af4d",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
