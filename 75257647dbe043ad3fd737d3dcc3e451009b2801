@@ -18,6 +18,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "97808a5e_b295b1cf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2026-07-28T21:28:43Z",
+      "side": 1,
+      "message": "Ah sorry I didn\u0027t double verify.",
+      "parentUuid": "c3d4b17e_1f469888",
+      "revId": "75257647dbe043ad3fd737d3dcc3e451009b2801",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2b51c2cd_cdf38537",
@@ -31,6 +49,30 @@
       "writtenOn": "2026-07-28T19:00:20Z",
       "side": 1,
       "message": "```suggestion\n        DAWN_GL_TRY(gl, GetFloatv(GL_MAX_TEXTURE_MAX_ANISOTROPY, \u0026mMaxTextureMaxAnisotropy));\n```",
+      "range": {
+        "startLine": 211,
+        "startChar": 0,
+        "endLine": 213,
+        "endChar": 82
+      },
+      "revId": "75257647dbe043ad3fd737d3dcc3e451009b2801",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5aad87f7_63066da5",
+        "filename": "src/dawn/native/opengl/DeviceGL.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2026-07-28T21:28:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b51c2cd_cdf38537",
       "range": {
         "startLine": 211,
         "startChar": 0,
@@ -64,6 +106,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "45c45be3_9ab74fc8",
+        "filename": "src/dawn/native/opengl/DeviceGL.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 585,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2026-07-28T21:28:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a809790e_74fca8c7",
+      "range": {
+        "startLine": 585,
+        "startChar": 0,
+        "endLine": 585,
+        "endChar": 8
+      },
+      "revId": "75257647dbe043ad3fd737d3dcc3e451009b2801",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f092431b_7aa2cf0d",
@@ -77,6 +143,30 @@
       "writtenOn": "2026-07-28T19:00:20Z",
       "side": 1,
       "message": "```suggestion\n    float GetMaxTextureMaxAnisotropy() const;\n```",
+      "range": {
+        "startLine": 209,
+        "startChar": 4,
+        "endLine": 209,
+        "endChar": 12
+      },
+      "revId": "75257647dbe043ad3fd737d3dcc3e451009b2801",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c199d07c_aa241598",
+        "filename": "src/dawn/native/opengl/DeviceGL.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2026-07-28T21:28:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f092431b_7aa2cf0d",
       "range": {
         "startLine": 209,
         "startChar": 4,
@@ -104,6 +194,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa0cd16b_ffa273d4",
+        "filename": "src/dawn/native/opengl/DeviceGL.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2026-07-28T21:28:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "13529477_6c15ba75",
+      "revId": "75257647dbe043ad3fd737d3dcc3e451009b2801",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5641d9af_0653372b",
@@ -117,6 +225,30 @@
       "writtenOn": "2026-07-28T19:00:20Z",
       "side": 1,
       "message": "```suggestion\n            float maxAnisotropy \u003d\n                std::min(static_cast\u003cfloat\u003e(self-\u003eGetMaxAnisotropy()),\n                         ToBackend(self-\u003eGetDevice())-\u003eGetMaxTextureMaxAnisotropy());\n\n            DAWN_GL_TRY(gl, SamplerParameterf(handle, GL_TEXTURE_MAX_ANISOTROPY, maxAnisotropy));\n```",
+      "range": {
+        "startLine": 150,
+        "startChar": 0,
+        "endLine": 154,
+        "endChar": 97
+      },
+      "revId": "75257647dbe043ad3fd737d3dcc3e451009b2801",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "464fe154_3fe76896",
+        "filename": "src/dawn/native/opengl/SamplerGL.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2026-07-28T21:28:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5641d9af_0653372b",
       "range": {
         "startLine": 150,
         "startChar": 0,
