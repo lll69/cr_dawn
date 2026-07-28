@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a5b0310_6f96bf8c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2026-07-28T06:17:16Z",
+      "side": 1,
+      "message": "Hi all,\n\nI\u0027ve recovered the CL to patch set 1 which has got your +2 and added two more tests.\n\nPTAL, thanks!",
+      "revId": "365ed0984c6a3d959073bf99a5b08fac709d54d6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
