@@ -58,6 +58,7 @@
 #include "src/dawn/utils/Timer.h"
 #include "src/utils/log.h"
 #include "src/utils/platform.h"
+#include "src/utils/span.h"
 
 // Getting data back from Dawn is done in an async manners so all expectations are "deferred"
 // until the end of the test. Also expectations use a copy to a MapRead buffer to get the data
@@ -820,7 +821,7 @@ class DawnTestBase {
         wgpu::Buffer buffer;
         uint64_t bufferSize;
         std::string label;
-        raw_ptr<const void> mappedData = nullptr;
+        dawn::Span<const uint8_t> mappedData = {};
     };
     std::vector<ReadbackSlot> mReadbackSlots;
 

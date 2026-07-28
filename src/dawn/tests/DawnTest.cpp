@@ -25,6 +25,8 @@
 // OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 // OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
+#include "src/utils/span.h"
+
 #ifdef UNSAFE_BUFFERS_BUILD
 // TODO(crbug.com/40285824): Remove this and convert code to safer constructs.
 #pragma allow_unsafe_buffers
@@ -2263,10 +2265,13 @@ void DawnTestBase::MapSlotsSynchronously(std::span<ReadbackSlot> readbacks) {
                              [&slot, &pendingMaps](wgpu::MapAsyncStatus status, wgpu::StringView) {
                                  DAWN_ASSERT(status == wgpu::MapAsyncStatus::Success);
                                  if (status == wgpu::MapAsyncStatus::Success) {
-                                     slot.mappedData = slot.buffer.GetConstMappedRange();
-                                     DAWN_ASSERT(slot.mappedData != nullptr);
+                                     const uint8_t* ptr = static_cast<const uint8_t*>(
+                                         slot.buffer.GetConstMappedRange());
+                                     slot.mappedData = DAWN_UNSAFE_TODO(dawn::Span<const uint8_t>(
+                                         ptr, static_cast<size_t>(slot.bufferSize)));
+                                     DAWN_ASSERT(slot.mappedData.data() != nullptr);
                                  } else {
-                                     slot.mappedData = nullptr;
+                                     slot.mappedData = {};
                                  }
 
                                  pendingMaps.fetch_sub(1, std::memory_order_release);
@@ -2281,11 +2286,11 @@ void DawnTestBase::MapSlotsSynchronously(std::span<ReadbackSlot> readbacks) {
 
 void DawnTestBase::ResolveExpectations() {
     for (const auto& expectation : mDeferredExpectations) {
-        EXPECT_TRUE(mReadbackSlots[expectation.readbackSlot].mappedData != nullptr);
+        EXPECT_TRUE(mReadbackSlots[expectation.readbackSlot].mappedData.data() != nullptr);
 
         // Get a pointer to the mapped copy of the data for the expectation.
         const auto& slot = mReadbackSlots[expectation.readbackSlot];
-        const char* data = static_cast<const char*>(slot.mappedData);
+        const char* data = reinterpret_cast<const char*>(slot.mappedData.data());
 
         // Handle the case where the device was lost so the expected data couldn't be read back.
         if (data == nullptr) {
@@ -2386,8 +2391,10 @@ void DawnTestBase::CheckReplayedReadbackBuffers(std::span<ReadbackSlot> existing
 
         // Compare the raw bytes of originalData and replayData to see if they are an exact match.
         // We use direct for loop here.
-        auto originalData = static_cast<const uint8_t*>(readback.mappedData);
-        auto replayData = static_cast<const uint8_t*>(replayedBuffer.GetConstMappedRange());
+        dawn::Span<const uint8_t> originalData = readback.mappedData;
+        dawn::Span<const uint8_t> replayData = DAWN_UNSAFE_TODO(dawn::Span<const uint8_t>(
+            static_cast<const uint8_t*>(replayedBuffer.GetConstMappedRange()),
+            static_cast<size_t>(readback.bufferSize)));
         for (size_t i = 0; i < readback.bufferSize; ++i) {
             if (originalData[i] != replayData[i]) {
                 testing::AssertionResult result = testing::AssertionFailure()
@@ -2396,10 +2403,10 @@ void DawnTestBase::CheckReplayedReadbackBuffers(std::span<ReadbackSlot> existing
                                                   << replayData[i] << "\n";
                 if (readback.bufferSize <= 1024) {
                     result << "Original:\n";
-                    printBuffer(result, originalData, readback.bufferSize);
+                    printBuffer(result, originalData.data(), readback.bufferSize);
 
                     result << "Replayed:\n";
-                    printBuffer(result, replayData, readback.bufferSize);
+                    printBuffer(result, replayData.data(), readback.bufferSize);
                 }
                 EXPECT_TRUE(result) << " Failure at Capture Replay Check";
                 break;
