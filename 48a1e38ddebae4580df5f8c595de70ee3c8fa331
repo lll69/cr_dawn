@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2acd887e_2a4a53be",
+        "filename": "src/tint/lang/core/ir/structural_validator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 736,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2026-07-28T21:02:35Z",
+      "side": 1,
+      "message": "It will queue it again for checking, but because it already has a max_depth value, the non-depth checks will not be run again, but it will still have its depth checked again if needed. Specifically this covers the corner case where a composite type shows up multiple times, and for example the first usage is only depth 4, but the second usage is depth \u003d\u003d limit, so if it has children they should trigger the check.",
+      "parentUuid": "cae1a299_0323c4a3",
+      "revId": "48a1e38ddebae4580df5f8c595de70ee3c8fa331",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "64b14b4b_baf19ba8",
         "filename": "src/tint/lang/core/ir/structural_validator.cc",
         "patchSetId": 2
