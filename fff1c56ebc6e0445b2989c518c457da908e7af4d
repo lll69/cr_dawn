@@ -100,6 +100,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b719257a_60b512a4",
+        "filename": "src/tint/lang/wgsl/resolver/swizzle_assignment_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 3460112
+      },
+      "writtenOn": "2026-07-28T15:20:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bfa2ad31_eadd2c9b",
+      "revId": "fff1c56ebc6e0445b2989c518c457da908e7af4d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "412f8ecd_dbeaf792",
