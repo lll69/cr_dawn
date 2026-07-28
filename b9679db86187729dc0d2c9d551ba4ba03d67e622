@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99a0738f_b5a34329",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001591
+      },
+      "writtenOn": "2026-07-28T18:17:49Z",
+      "side": 1,
+      "message": "Please expand this comment a bit to help explain the motivation for the change. Also add a link to a bug if at all possible.",
+      "revId": "b9679db86187729dc0d2c9d551ba4ba03d67e622",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
