@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a13ec925_63d5b26a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000193
+      },
+      "writtenOn": "2026-07-28T20:49:57Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "a3fe529a0d64cc77fecf2626fc0338cbefc87131",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf8fd13e_54226bac",
+        "filename": "src/dawn/native/opengl/DisplayEGL.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1000193
+      },
+      "writtenOn": "2026-07-28T20:49:57Z",
+      "side": 1,
+      "message": "This does result in logs such as\n\n```\nWarning: EGL display does not support requested client API \u0027OpenGL\u0027 (supported: OpenGL_ES).\n - While trying to discover a BackendType::OpenGL adapter.\n```\n\nbut that seems preferable to\n\n```\n[35362:35362:0727/121059.742879:ERROR:ui/gl/egl_util.cc:92] EGL Driver message (Error) eglBindAPI: Invalid API enum\nWarning: eglBindAPI failed with EGL_BAD_PARAMETER\n - While trying to discover a BackendType::OpenGL adapter.\n    at CheckEGL (../../third_party/dawn/src/dawn/native/opengl/UtilsEGL.cpp:102)\n    at Initialize (../../third_party/dawn/src/dawn/native/opengl/ContextEGL.cpp:142)\n    at Create (../../third_party/dawn/src/dawn/native/opengl/ContextEGL.cpp:97)\n    at Create (../../third_party/dawn/src/dawn/native/opengl/PhysicalDeviceGL.cpp:121)\n    at operator() (../../third_party/dawn/src/dawn/native/opengl/BackendGL.cpp:106)\n```",
+      "range": {
+        "startLine": 126,
+        "startChar": 25,
+        "endLine": 126,
+        "endChar": 96
+      },
+      "revId": "a3fe529a0d64cc77fecf2626fc0338cbefc87131",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
