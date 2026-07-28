@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "55f7ac82_50be9879",
+        "filename": "src/dawn/native/metal/ShaderModuleMTL.mm",
+        "patchSetId": 1
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-28T23:14:42Z",
+      "side": 1,
+      "message": "In Dawn, an `internal` error ~anywhere other than pipeline creation will cause a device loss (not sure if there are other exceptions). This function runs during pipeline creation, so it should not lose the device. I think an internal error makes sense here.\n\n---\n\nGetting in the weeds on the actual change:\n\nJust to make sure I understand, this is caused entirely by alignment padding? (Not by including any workgroup variables that aren\u0027t used by the entry point, that would be a problem.)\n\nThis actually seems like something the spec should account for. Fundamentally there has to be some layout in workgroup memory - it kind of makes me think we should have only allowed one workgroup space variable, but since we didn\u0027t, this seems like the right interpretation.\n\nIDK if the spec expects implementations or drivers to optimize the layout somehow, not just lay variables out in declaration order, but users should be given control over workgroup memory layout so they can optimize for bank conflicts and stuff.\n\nMaybe we could ignore alignment at the level of the combined workgroup struct, making sure that the user\u0027s individual variables are laid out as expected but not that they follow the absolute alignment? Maybe we could ignore custom alignment/size in workgroup storage entirely, as I think it\u0027s unobservable other than performance?\n\nHowever this works, it feels like it should be at least non-normatively in the spec....",
+      "parentUuid": "0e6e5d55_92a4b405",
+      "revId": "3f91caae60677f05c5eb613c57b706d011757319",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "919d37b0_e0afa99b",
         "filename": "src/dawn/native/metal/ShaderModuleMTL.mm",
         "patchSetId": 1
