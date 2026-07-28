@@ -66,6 +66,7 @@
 #include "src/tint/utils/containers/reverse.h"
 #include "src/tint/utils/containers/transform.h"
 #include "src/tint/utils/ice/ice.h"
+#include "src/tint/utils/internal_limits.h"
 #include "src/tint/utils/macros/defer.h"
 #include "src/tint/utils/math/math.h"
 #include "src/tint/utils/result.h"
@@ -78,6 +79,7 @@ namespace {
 struct Pending {
     const core::type::Type* type = nullptr;
     const core::type::Type* parent = nullptr;
+    size_t depth = 0;
 
     bool operator==(const Pending& other) const {
         return type == other.type && parent == other.parent;
@@ -666,10 +668,10 @@ void Structural::CheckType(const core::type::Type* root, std::function<diag::Dia
         addrspace = mv->AddressSpace();
     }
 
-    Vector<Pending, 8> stack{Pending{root, nullptr}};
-    Hashset<Pending, 8, Pending::Hasher> seen{};
+    Vector<Pending, 8> stack{Pending{root, nullptr, 0}};
+    Hashmap<Pending, size_t, 8, Pending::Hasher> max_depth{};
     while (!stack.IsEmpty()) {
-        auto [ty, parent] = stack.Pop();
+        auto [ty, parent, depth] = stack.Pop();
         if (!ty) {
             continue;
         }
@@ -678,66 +680,82 @@ void Structural::CheckType(const core::type::Type* root, std::function<diag::Dia
             return;
         }
 
-        bool chk = tint::Switch(
-            ty,  //
-            [&](const core::type::Struct* str) { return CheckStruct(str, diag); },
-            [&](const core::type::Reference* ref) { return CheckRef(ref, diag, root); },
-            [&](const core::type::Pointer* ptr) { return CheckPtr(ptr, diag); },
-            [&](const core::type::I8*) { return Check8BitInteger(diag, parent); },
-            [&](const core::type::U8*) { return Check8BitInteger(diag, parent); },
-            [&](const core::type::U16*) { return Check16BitInteger(diag); },
-            [&](const core::type::U64*) { return Check64BitInteger(diag); },
-            [&](const core::type::F16*) { return Check16BitFloat(diag); },
-            [&](const core::type::Array* arr) { return CheckArray(arr, diag); },
-            [&](const core::type::Vector* v) { return CheckVector(v, diag); },
-            [&](const core::type::Matrix* m) { return CheckMatrix(m, diag); },
-            [&](const core::type::Atomic* a) { return CheckAtomic(a, diag); },
-            [&](const core::type::SampledTexture* s) { return CheckSampledTexture(s, diag); },
-            [&](const core::type::MultisampledTexture* ms) {
-                return CheckMultisampledTexture(ms, diag);
-            },
-            [&](const core::type::StorageTexture* s) { return CheckStorageTexture(s, diag); },
-            [&](const core::type::InputAttachment* i) { return CheckInputAttachment(i, diag); },
-            [&](const core::type::SubgroupMatrix* m) {
-                return CheckSubgroupMatrix(m, diag, addrspace);
-            },
-            [&](const core::type::BindingArray* t) {
-                return CheckBindingArray(t, diag, addrspace);
-            },
-            [&](const core::type::Buffer* buf) { return CheckBuffer(buf, diag); },
-            [](Default) { return true; });
-        if (!chk) {
+        Pending key{ty, parent, 0};
+        auto prev_depth = max_depth.Get(key);
+        if (!prev_depth) {
+            // First time seeing this {type, parent} edge, so running non-depth-related validation
+            // checks.
+            bool chk = tint::Switch(
+                ty,  //
+                [&](const core::type::Struct* str) { return CheckStruct(str, diag); },
+                [&](const core::type::Reference* ref) { return CheckRef(ref, diag, root); },
+                [&](const core::type::Pointer* ptr) { return CheckPtr(ptr, diag); },
+                [&](const core::type::I8*) { return Check8BitInteger(diag, parent); },
+                [&](const core::type::U8*) { return Check8BitInteger(diag, parent); },
+                [&](const core::type::U16*) { return Check16BitInteger(diag); },
+                [&](const core::type::U64*) { return Check64BitInteger(diag); },
+                [&](const core::type::F16*) { return Check16BitFloat(diag); },
+                [&](const core::type::Array* arr) { return CheckArray(arr, diag); },
+                [&](const core::type::Vector* v) { return CheckVector(v, diag); },
+                [&](const core::type::Matrix* m) { return CheckMatrix(m, diag); },
+                [&](const core::type::Atomic* a) { return CheckAtomic(a, diag); },
+                [&](const core::type::SampledTexture* s) { return CheckSampledTexture(s, diag); },
+                [&](const core::type::MultisampledTexture* ms) {
+                    return CheckMultisampledTexture(ms, diag);
+                },
+                [&](const core::type::StorageTexture* s) { return CheckStorageTexture(s, diag); },
+                [&](const core::type::InputAttachment* i) { return CheckInputAttachment(i, diag); },
+                [&](const core::type::SubgroupMatrix* m) {
+                    return CheckSubgroupMatrix(m, diag, addrspace);
+                },
+                [&](const core::type::BindingArray* t) {
+                    return CheckBindingArray(t, diag, addrspace);
+                },
+                [&](const core::type::Buffer* buf) { return CheckBuffer(buf, diag); },
+                [](Default) { return true; });
+            if (!chk) {
+                return;
+            }
+            max_depth.Add(key, depth);
+        } else {
+            // Have seen this edge before, only proceed if reaching it via a deeper path, i.e it or
+            // its children might fail the max nest depth check.
+            if (depth <= *prev_depth) {
+                continue;
+            }
+            max_depth.Replace(key, depth);
+        }
+
+        if (depth > internal_limits::kMaxNestDepthOfCompositeType) {
+            diag() << "type has a nesting depth that exceeds the maximum of "
+                   << internal_limits::kMaxNestDepthOfCompositeType;
             return;
         }
 
         if (auto* view = ty->As<core::type::MemoryView>()) {
-            Pending next{view->StoreType(), ty};
-            if (seen.Add(next)) {
-                stack.Push(next);
-            }
+            stack.Push(Pending{view->StoreType(), ty, depth});
             continue;
         }
 
         // Visit the elements of a composite type.
         auto type_count = ty->Elements();
+        size_t next_depth = depth;
+        if (type_count.count > 0) {
+            next_depth++;
+        }
+
         if (type_count.type) {
             // Every element has the same type (e.g. array, vector, matrix, ...), so validate that
-            // type once if it has not been seen before.
-            Pending next{type_count.type, ty};
-            if (seen.Add(next)) {
-                stack.Push(next);
-            }
+            // type once.
+            stack.Push(Pending{type_count.type, ty, next_depth});
             continue;
         }
 
-        // Different elements have different types (e.g. a struct), so we need to validate each
-        // of them if they have not been seen before.
+        // Different elements have different types (e.g. a struct), so need to validate each
+        // of them.
         for (uint32_t i = 0; i < type_count.count; i++) {
             if (auto* subtype = ty->Element(i)) {
-                Pending next{subtype, ty};
-                if (seen.Add(next)) {
-                    stack.Push(next);
-                }
+                stack.Push(Pending{subtype, ty, next_depth});
             }
         }
     }
