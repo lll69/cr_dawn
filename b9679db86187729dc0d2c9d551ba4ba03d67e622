@@ -16,6 +16,29 @@
       "message": "Please expand this comment a bit to help explain the motivation for the change. Also add a link to a bug if at all possible.",
       "revId": "b9679db86187729dc0d2c9d551ba4ba03d67e622",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c8363d8_b86dab6d",
+        "filename": "src/dawn/native/vulkan/BindGroupLayoutVk.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1002831
+      },
+      "writtenOn": "2026-07-28T18:42:03Z",
+      "side": 1,
+      "message": "Given that the allocators are \"key\"-ed effectively on the map of `VkDescriptorType` to count, instead of mapping `Specialization` to both the handle and the allocator, it might make more sense to have two separate maps, such that we could potentially reuse the allocator for similar specializations that result in the same map of `VkDescriptorType` to count. The two maps could be protected by the same mutex if needed, but that might lend towards creating less allocators and re-using them more often?\n\nThis approach would also align better with our current TODOs (https://source.chromium.org/chromium/chromium/src/+/main:third_party/dawn/src/dawn/native/vulkan/DescriptorSetAllocator.h;l\u003d58) and existing bug https://crbug.com/439522242 to reuse the allocators a bit more efficiently.",
+      "range": {
+        "startLine": 126,
+        "startChar": 4,
+        "endLine": 127,
+        "endChar": 25
+      },
+      "revId": "b9679db86187729dc0d2c9d551ba4ba03d67e622",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
