@@ -46,7 +46,19 @@ class DualSourceBlendTests : public DawnTest {
   protected:
     void SetUp() override {
         DawnTest::SetUp();
-        DAWN_TEST_UNSUPPORTED_IF(!device.HasFeature(wgpu::FeatureName::DualSourceBlending));
+        // DawnTest::SetUp() may leave `device` null when device creation fails.
+        // When it succeeds, the device has every feature in GetRequiredFeatures(), which
+        // requests the feature checked below only when SupportsFeatures() reports it.
+        // SupportsFeatures() queries the adapter, never the device, so checking it here matches
+        // device.HasFeature() without dereferencing the possibly-null `device`.
+        DAWN_TEST_UNSUPPORTED_IF(!SupportsFeatures({wgpu::FeatureName::DualSourceBlending}));
+
+        // Even when the adapter supports the feature, device creation can still fail for other
+        // reasons, leaving `device` null; the base SetUp() then marks this test skipped or
+        // failed. Return now instead of dereferencing a null `device` in the setup below.
+        if (!device) {
+            return;
+        }
 
         // TODO(crbug.com/522872458): Produces incorrect result on Pixel 10.
         DAWN_SUPPRESS_TEST_IF(IsAndroid() && IsImgTec() && IsVulkan());

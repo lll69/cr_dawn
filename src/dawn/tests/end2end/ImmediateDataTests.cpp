@@ -1066,12 +1066,14 @@ class ImmediateDataF16Tests : public DawnTest {
 
     void SetUp() override {
         DawnTest::SetUp();
-        // GetRequiredFeatures only requests shader-f16 when the adapter advertises it, but the
-        // device can still be created without it: on D3D12 the adapter reports support even when
-        // the pipeline uses FXC, while enabling the feature requires DXC, so device creation drops
-        // it. Skip when the feature did not make it onto the device. This runs per test because
-        // DawnTest recreates the device for each test case.
-        DAWN_TEST_UNSUPPORTED_IF(!device.HasFeature(wgpu::FeatureName::ShaderF16));
+        // DawnTest::SetUp() may leave `device` null when device creation fails: on D3D12 the
+        // adapter advertises shader-f16 even under FXC, but enabling it needs DXC, so device
+        // creation fails when DXC is unavailable. When creation succeeds the device has every
+        // feature in GetRequiredFeatures(), which requests ShaderF16 only when
+        // SupportsFeatures({ShaderF16}) reports it. SupportsFeatures() queries the adapter, never
+        // the device, so checking it here matches device.HasFeature() without dereferencing
+        // the possibly-null `device`.
+        DAWN_TEST_UNSUPPORTED_IF(!SupportsFeatures({wgpu::FeatureName::ShaderF16}));
     }
 };
 

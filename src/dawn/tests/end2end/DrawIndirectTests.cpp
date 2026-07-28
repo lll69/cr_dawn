@@ -305,7 +305,19 @@ class DrawIndirectUsingInstanceIndexTest : public DrawIndirectUsingFirstVertexTe
 
     void SetUp() override {
         DawnTest::SetUp();
-        DAWN_TEST_UNSUPPORTED_IF(!device.HasFeature(wgpu::FeatureName::IndirectFirstInstance));
+        // DawnTest::SetUp() may leave `device` null when device creation fails.
+        // When it succeeds, the device has every feature in GetRequiredFeatures(), which
+        // requests the feature checked below only when SupportsFeatures() reports it.
+        // SupportsFeatures() queries the adapter, never the device, so checking it here matches
+        // device.HasFeature() without dereferencing the possibly-null `device`.
+        DAWN_TEST_UNSUPPORTED_IF(!SupportsFeatures({wgpu::FeatureName::IndirectFirstInstance}));
+
+        // Even when the adapter supports the feature, device creation can still fail for other
+        // reasons, leaving `device` null; the base SetUp() then marks this test skipped or
+        // failed. Return now instead of dereferencing a null `device` in GeneralSetup() below.
+        if (!device) {
+            return;
+        }
         GeneralSetup();
     }
 };
