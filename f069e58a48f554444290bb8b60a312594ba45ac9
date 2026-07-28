@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6be16ba5_d255a1e1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2026-07-28T14:22:43Z",
+      "side": 1,
+      "message": "LGTM, confirmed all the fuzzers build after removing this.",
+      "revId": "f069e58a48f554444290bb8b60a312594ba45ac9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
