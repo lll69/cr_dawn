@@ -50,6 +50,24 @@
       "message": "Can we add them in [src/dawn/tests/white_box/SharedTextureMemoryTests_apple.mm](https://source.chromium.org/chromium/chromium/src/+/main:third_party/dawn/src/dawn/tests/white_box/SharedTextureMemoryTests_apple.mm;drc\u003dba3121cc5421b6c7816ac9d5359f259fea7b7b67;l\u003d163) as well?",
       "revId": "23846bb5a6fec8dac1747e785b832976521c0197",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5119a1d_f5e7cdcc",
+        "filename": "src/dawn/native/metal/SharedTextureMemoryMTL.mm",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1003066
+      },
+      "writtenOn": "2026-07-29T21:47:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "483e1b3c_043ea578",
+      "revId": "23846bb5a6fec8dac1747e785b832976521c0197",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
