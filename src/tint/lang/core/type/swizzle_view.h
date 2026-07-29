@@ -31,6 +31,7 @@
 #include <string>
 
 #include "src/tint/lang/core/type/memory_view.h"
+#include "src/tint/utils/containers/vector.h"
 
 namespace tint::core::type {
 
@@ -38,25 +39,27 @@ namespace tint::core::type {
 class SwizzleView final : public Castable<SwizzleView, MemoryView> {
   public:
     /// Constructor
-    /// @param address_space the address space of the object reference
     /// @param store_type the swizzle's result type
-    /// @param access the resolved access control of the object reference
-    /// @param from the size of the object vector
-    /// @param to the size of the resulting vector produced by the swizzle operation
-    SwizzleView(core::AddressSpace address_space,
-                const Type* store_type,
-                core::Access access,
-                uint32_t from,
-                uint32_t to);
+    /// @param object the innermost vector memory view
+    /// @param indices the collapsed swizzle indices relative to the innermost vector
+    SwizzleView(const Type* store_type,
+                const core::type::MemoryView* object,
+                tint::Vector<uint32_t, 4> indices);
 
     /// Destructor
     ~SwizzleView() override;
 
+    /// @returns the innermost vector memory view
+    const core::type::MemoryView* Object() const { return object_; }
+
+    /// @returns the collapsed swizzle indices relative to the innermost vector
+    const tint::Vector<uint32_t, 4>& Indices() const { return indices_; }
+
     /// @returns the number of elements in the object vector
-    uint32_t FromSize() const { return from_; }
+    uint32_t FromSize() const;
 
     /// @returns the number of elements in the swizzle result
-    uint32_t ToSize() const { return to_; }
+    uint32_t ToSize() const;
 
     /// @param other the other node to compare against
     /// @returns true if the this type is equal to @p other
@@ -71,8 +74,8 @@ class SwizzleView final : public Castable<SwizzleView, MemoryView> {
     SwizzleView* Clone(CloneContext& ctx) const override;
 
   private:
-    const uint32_t from_;
-    const uint32_t to_;
+    const core::type::MemoryView* const object_;
+    const tint::Vector<uint32_t, 4> indices_;
 };
 
 }  // namespace tint::core::type

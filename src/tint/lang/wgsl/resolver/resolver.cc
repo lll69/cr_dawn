@@ -3569,9 +3569,20 @@ sem::ValueExpression* Resolver::MemberAccessor(const ast::MemberAccessorExpressi
                 if (memory_view) {
                     auto* vec_ty =
                         b.create<core::type::Vector>(vec->Type(), static_cast<uint32_t>(size));
-                    ty = b.create<core::type::SwizzleView>(memory_view->AddressSpace(), vec_ty,
-                                                           memory_view->Access(), vec->Width(),
-                                                           static_cast<uint32_t>(size));
+
+                    const core::type::MemoryView* obg = memory_view;
+                    tint::Vector<uint32_t, 4> collapsed_indices;
+                    if (auto* inner_swizzle = memory_view->As<core::type::SwizzleView>()) {
+                        obg = inner_swizzle->Object();
+                        for (uint32_t idx : swizzle) {
+                            collapsed_indices.Push(inner_swizzle->Indices()[idx]);
+                        }
+                    } else {
+                        collapsed_indices = swizzle;
+                    }
+
+                    ty = b.create<core::type::SwizzleView>(vec_ty, obg,
+                                                           std::move(collapsed_indices));
                     // The object being swizzled will be loaded during IR generation, so we register
                     // the load ahead of time here for the purpose of alias analysis.
                     RegisterLoad(object);

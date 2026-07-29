@@ -27,6 +27,8 @@
 
 #include "src/tint/lang/core/type/swizzle_view.h"
 
+#include <utility>
+
 #include "src/tint/lang/core/type/manager.h"
 #include "src/tint/lang/core/type/vector.h"
 #include "src/tint/utils/math/hash.h"
@@ -36,24 +38,33 @@ TINT_INSTANTIATE_TYPEINFO(tint::core::type::SwizzleView);
 
 namespace tint::core::type {
 
-SwizzleView::SwizzleView(core::AddressSpace address_space,
-                         const type::Type* store_type,
-                         core::Access access,
-                         uint32_t from,
-                         uint32_t to)
-    : Base(Hash(tint::TypeCode::Of<SwizzleView>().bits), address_space, store_type, access),
-      from_(from),
-      to_(to) {
-    TINT_ASSERT(1 < from_ && from_ < 5);
-    TINT_ASSERT(1 < to_ && to_ < 5);
+SwizzleView::SwizzleView(const type::Type* store_type,
+                         const core::type::MemoryView* object,
+                         tint::Vector<uint32_t, 4> indices)
+    : Base(Hash(tint::TypeCode::Of<SwizzleView>().bits, object, indices),
+           object->AddressSpace(),
+           store_type,
+           object->Access()),
+      object_(object),
+      indices_(std::move(indices)) {
+    TINT_ASSERT(object_ != nullptr);
+    TINT_ASSERT(object_->StoreType()->Is<core::type::Vector>());
+    TINT_ASSERT(2 <= indices_.Length() && indices_.Length() <= 4);
 }
 
 bool SwizzleView::Equals(const UniqueNode& other) const {
     if (auto* o = other.As<SwizzleView>()) {
-        return o->AddressSpace() == AddressSpace() && o->StoreType() == StoreType() &&
-               o->Access() == Access() && o->FromSize() == FromSize() && o->ToSize() == ToSize();
+        return o->Object() == Object() && o->Indices() == Indices();
     }
     return false;
+}
+
+uint32_t SwizzleView::FromSize() const {
+    return object_->StoreType()->As<core::type::Vector>()->Width();
+}
+
+uint32_t SwizzleView::ToSize() const {
+    return static_cast<uint32_t>(indices_.Length());
 }
 
 std::string SwizzleView::FriendlyName() const {
@@ -63,8 +74,8 @@ std::string SwizzleView::FriendlyName() const {
         out << AddressSpace() << ", ";
     }
     out << StoreType()->FriendlyName() << ", " << Access();
-    out << ", " << from_;
-    out << ", " << to_;
+    out << ", " << FromSize();
+    out << ", " << ToSize();
     out << ">";
     return out.str();
 }
@@ -73,7 +84,8 @@ SwizzleView::~SwizzleView() = default;
 
 SwizzleView* SwizzleView::Clone(CloneContext& ctx) const {
     auto* ty = StoreType()->Clone(ctx);
-    return ctx.dst.mgr->Get<SwizzleView>(AddressSpace(), ty, Access(), from_, to_);
+    auto* obj = object_->Clone(ctx)->As<core::type::MemoryView>();
+    return ctx.dst.mgr->Get<SwizzleView>(ty, obj, indices_);
 }
 
 }  // namespace tint::core::type

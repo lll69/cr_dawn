@@ -32,6 +32,7 @@
 
 #include "src/tint/lang/core/enums.h"
 #include "src/tint/lang/core/type/reference.h"
+#include "src/tint/lang/core/type/swizzle_view.h"
 #include "src/tint/lang/core/type/vector.h"
 #include "src/tint/lang/wgsl/program/program_builder.h"
 #include "src/tint/lang/wgsl/resolver/dependency_graph.h"
@@ -1675,17 +1676,8 @@ class UniformityGraph {
                 // An assignment to a full swizzle view (which updates all components of the object
                 // vector) is a full assignment.
                 bool is_full_swizzle = false;
-                if (auto* swizzle = sem_.Get<sem::Swizzle>(m)) {
-                    // Collapse chained swizzles if necessary.
-                    sem::CollapsedSwizzle collapsed = sem::CollapseLhsSwizzle(swizzle);
-                    auto* vec_type =
-                        collapsed.vector->Type()->UnwrapPtrOrRef()->As<core::type::Vector>();
-                    TINT_ASSERT(vec_type);
-
-                    // Duplicated elements are not permitted on the LHS of a swizzle assignment, so
-                    // comparing lengths is sufficient to determine whether it is a full/partial
-                    // swizzle.
-                    if (collapsed.indices.Length() == vec_type->Width()) {
+                if (auto* swizzle_view = sem_.Get(m)->Type()->As<core::type::SwizzleView>()) {
+                    if (swizzle_view->ToSize() == swizzle_view->FromSize()) {
                         is_full_swizzle = true;
                     }
                 }

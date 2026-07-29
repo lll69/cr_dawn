@@ -3777,10 +3777,15 @@ bool Validator::CheckSubgroupMatrixOpOffset(const sem::BuiltinFn* fn,
 }
 
 bool Validator::SwizzleAssignment(const sem::Swizzle* lhs, const Source& source) const {
+    auto* swizzle_view = lhs->Type()->As<core::type::SwizzleView>();
+    if (!swizzle_view) {
+        // Single-element swizzles can never have duplicate components.
+        return true;
+    }
+
     // Check whether the final collapsed swizzle has duplicated components.
-    auto collapsed = sem::CollapseLhsSwizzle(lhs);
     tint::Hashset<uint32_t, 4> seen_indices;
-    for (auto index : collapsed.indices) {
+    for (auto index : swizzle_view->Indices()) {
         if (!seen_indices.Add(index)) {
             AddError(source) << "cannot assign to vector swizzle with "
                                 "duplicate target components";
