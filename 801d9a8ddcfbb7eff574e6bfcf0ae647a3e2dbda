@@ -1,0 +1,187 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1fe0880b_96f64766",
+        "filename": "src/dawn/common/GPUInfo.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-29T00:39:30Z",
+      "side": 1,
+      "message": "This seems like it should just be `size_t`. The only usage I see immediately casts it back to `size_t`.",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 8
+      },
+      "revId": "801d9a8ddcfbb7eff574e6bfcf0ae647a3e2dbda",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc0330dd_b50c7cba",
+        "filename": "src/dawn/common/Math.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-29T00:39:30Z",
+      "side": 1,
+      "message": "`unsigned_integral`?",
+      "range": {
+        "startLine": 85,
+        "startChar": 15,
+        "endLine": 85,
+        "endChar": 23
+      },
+      "revId": "801d9a8ddcfbb7eff574e6bfcf0ae647a3e2dbda",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3dba267f_98c96fc8",
+        "filename": "src/dawn/common/Math.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-29T00:39:30Z",
+      "side": 1,
+      "message": "nit: should also be constexpr",
+      "revId": "801d9a8ddcfbb7eff574e6bfcf0ae647a3e2dbda",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b4f1bb0_08a41cd1",
+        "filename": "src/dawn/common/Math.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-29T00:39:30Z",
+      "side": 1,
+      "message": "nit: Seems like this computation can stay in `T` rather than upgrading to `uint64_t`.\n\nOne way would be to cast `alignment` to `T` like in the old code.\nBut I think a better way would be to just define `alignment` to also be of type `T`?\nI _think_ the compiler will just pick the larger of the two input types, like it would for a binary operator.\n\nBTW when looking at usages, I noticed [this line](https://source.chromium.org/chromium/chromium/src/+/main:third_party/dawn/src/dawn/native/Buffer.cpp;l\u003d365;drc\u003d853aabf2c9c58f9e0389c13ed41d843806dca3b9) and [this line](https://source.chromium.org/chromium/chromium/src/+/main:third_party/dawn/src/dawn/native/BindGroup.cpp;l\u003d130;drc\u003d0ad72f040be7015ab58c4b238405669553741da8). They should no longer need the `static_cast`. (There\u0027s no bug there; truncating to uint32_t doesn\u0027t break anything.)",
+      "revId": "801d9a8ddcfbb7eff574e6bfcf0ae647a3e2dbda",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be4ae660_1afde08e",
+        "filename": "src/dawn/native/BindGroup.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-29T00:39:30Z",
+      "side": 1,
+      "message": "I\u0027m not sure the size of this array can be trusted to fit. I\u0027m pretty sure it\u0027s fine because the wire wouldn\u0027t pass through anything that large, but just to be safe, can we just change the types of `textureIndexToEntryIndex` and `sampledYcbcrTextures` and `textureEntryIndex` to use `size_t`?",
+      "range": {
+        "startLine": 439,
+        "startChar": 73,
+        "endLine": 439,
+        "endChar": 84
+      },
+      "revId": "801d9a8ddcfbb7eff574e6bfcf0ae647a3e2dbda",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6df092d_2e5b86f9",
+        "filename": "src/dawn/native/BindGroupLayoutInternal.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-29T00:39:30Z",
+      "side": 1,
+      "message": "nit: I _think_ if you make `Align` constexpr, then both of these new casts could be `uint32_t{...}`.",
+      "range": {
+        "startLine": 217,
+        "startChar": 12,
+        "endLine": 217,
+        "endChar": 33
+      },
+      "revId": "801d9a8ddcfbb7eff574e6bfcf0ae647a3e2dbda",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4c610dd_c22f22b8",
+        "filename": "src/dawn/native/WaitAnySystemEvent.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-29T00:39:30Z",
+      "side": 1,
+      "message": "nit: almost certainly fine but I don\u0027t think having a check here is a problem\n\n```suggestion\n        status \u003d poll(pollfds.data(), checked_cast\u003cnfds_t\u003e(pollfds.size()), ToMilliseconds(timeout));\n```",
+      "revId": "801d9a8ddcfbb7eff574e6bfcf0ae647a3e2dbda",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3893673_82f556bb",
+        "filename": "src/dawn/utils/WGPUHelpers.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-29T00:39:30Z",
+      "side": 1,
+      "message": "At least theoretically we support \u003e4GB. This is just a helper so it\u0027s not a big deal, but shouldn\u0027t this just be `size_t` since it\u0027s the size of the CPU array `data`?",
+      "revId": "801d9a8ddcfbb7eff574e6bfcf0ae647a3e2dbda",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68e83a47_e78bb8aa",
+        "filename": "src/utils/BUILD.gn",
+        "patchSetId": 6
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-29T00:39:30Z",
+      "side": 1,
+      "message": "```suggestion\n    if (string_replace(current_cpu, \"64\", \"XX\") !\u003d current_cpu) {\n```",
+      "range": {
+        "startLine": 198,
+        "startChar": 0,
+        "endLine": 199,
+        "endChar": 35
+      },
+      "revId": "801d9a8ddcfbb7eff574e6bfcf0ae647a3e2dbda",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
