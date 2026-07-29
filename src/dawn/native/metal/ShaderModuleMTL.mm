@@ -295,7 +295,7 @@ ResultOrError<CacheResult<MslCompilation>> TranslateToMSL(
         std::vector<ColorAttachmentIndex> storageAttachmentPacking =
             attachmentState->ComputeStorageAttachmentPackingInColorAttachments();
 
-        for (size_t i = 0; i < storageAttachmentSlots.size(); i++) {
+        for (uint32_t i = 0; i < storageAttachmentSlots.size(); i++) {
             pixelLocalAttachments[i] = uint8_t(storageAttachmentPacking[i]);
         }
     }

@@ -480,7 +480,7 @@ struct StorageBufferLengthTracker {
     // TODO(crbug.com/366291600): Remove this logic when merging
     // StorageBufferLengthTracker in ImmediateTracker.
     void OnSetPipeline(RenderPipelineBase* pipeline) {
-        uint32_t immediateCount = pipeline->GetImmediateMask().count();
+        size_t immediateCount = pipeline->GetImmediateMask().count();
         if (immediateCount != mLastImmediateCounts) {
             mLastImmediateCounts = immediateCount;
             dirtyStages |= (wgpu::ShaderStage::Vertex | wgpu::ShaderStage::Fragment);
@@ -488,7 +488,7 @@ struct StorageBufferLengthTracker {
     }
 
     void OnSetPipeline(ComputePipelineBase* pipeline) {
-        uint32_t immediateCount = pipeline->GetImmediateMask().count();
+        size_t immediateCount = pipeline->GetImmediateMask().count();
         if (immediateCount != mLastImmediateCounts) {
             mLastImmediateCounts = immediateCount;
             dirtyStages |= wgpu::ShaderStage::Compute;
@@ -533,7 +533,7 @@ struct StorageBufferLengthTracker {
         dataSize[SingleShaderStage::Compute] = sizeof(uint32_t) * bufferCount;
     }
 
-    uint32_t mLastImmediateCounts;
+    size_t mLastImmediateCounts = 0;
 };
 
 class RenderImmediatesTracker
@@ -590,15 +590,17 @@ class ImmediateTracker : public T {
         // Calculate buffer sizes start offset based on ImmediateBlock layouts
         // describes in PipelineLayoutMTL.h
         // - must be 16-byte aligned for UBO requirements
-        uint32_t bufferSizeOffset = RoundUp(pipelineMask.count() * kImmediateElementByteSize, 16);
+        size_t bufferSizeOffset = RoundUp(pipelineMask.count() * kImmediateElementByteSize, 16);
 
         // Update storage buffer length data that are needed and changed.
         for (auto stage : IterateStages(lengthTracker->dirtyStages)) {
             // Sizes must be > 0, otherwise we'll do min(index, bufferSize - 1) and underflow.
             // TODO(crbug.com/488400770): Should be able to assert that, but Graphite violates it.
 
-            WriteImmediateBlocks(StageBit(stage), bufferSizeOffset / kImmediateElementByteSize,
-                                 lengthTracker->data[stage].data(), lengthTracker->dataSize[stage]);
+            WriteImmediateBlocks(
+                StageBit(stage),
+                checked_cast<uint32_t>(bufferSizeOffset / kImmediateElementByteSize),
+                lengthTracker->data[stage].data(), lengthTracker->dataSize[stage]);
         }
 
         // Update per stage dirty size. lengthTracker always keeps last valid length of buffer
@@ -802,16 +804,18 @@ class BindGroupTracker : public BindGroupTrackerBase<true> {
                     DAWN_ASSERT(binding.size <= std::numeric_limits<uint32_t>::max());
 
                     if (hasVertStage) {
-                        mLengthTracker->data[SingleShaderStage::Vertex][vertIndex] = binding.size;
+                        mLengthTracker->data[SingleShaderStage::Vertex][vertIndex] =
+                            checked_cast<uint32_t>(binding.size);
                         mLengthTracker->dirtyStages |= wgpu::ShaderStage::Vertex;
                     }
                     if (hasFragStage) {
-                        mLengthTracker->data[SingleShaderStage::Fragment][fragIndex] = binding.size;
+                        mLengthTracker->data[SingleShaderStage::Fragment][fragIndex] =
+                            checked_cast<uint32_t>(binding.size);
                         mLengthTracker->dirtyStages |= wgpu::ShaderStage::Fragment;
                     }
                     if (hasComputeStage) {
                         mLengthTracker->data[SingleShaderStage::Compute][computeIndex] =
-                            binding.size;
+                            checked_cast<uint32_t>(binding.size);
                         mLengthTracker->dirtyStages |= wgpu::ShaderStage::Compute;
                     }
 
@@ -1775,7 +1779,7 @@ MaybeError CommandBuffer::EncodeRenderPass(
     bool enableVertexPulling = GetDevice()->IsToggleEnabled(Toggle::MetalEnableVertexPulling);
     RenderPipeline* lastPipeline = nullptr;
     id<MTLBuffer> indexBuffer = nullptr;
-    uint32_t indexBufferBaseOffset = 0;
+    size_t indexBufferBaseOffset = 0;
     MTLIndexType indexBufferType;
     uint64_t indexFormatSize = 0;
     uint32_t multiDrawIndex = 0;

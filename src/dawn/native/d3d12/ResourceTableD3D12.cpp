@@ -43,6 +43,7 @@
 #include "src/dawn/native/d3d12/StagingDescriptorAllocatorD3D12.h"
 #include "src/dawn/native/d3d12/TextureD3D12.h"
 #include "src/utils/compiler.h"
+#include "src/utils/numeric.h"
 
 namespace dawn::native::d3d12 {
 
@@ -254,7 +255,7 @@ MaybeError ResourceTable::Initialize() {
     desc.ViewDimension = D3D12_SRV_DIMENSION_BUFFER;
     desc.Shader4ComponentMapping = D3D12_DEFAULT_SHADER_4_COMPONENT_MAPPING;
     desc.Buffer.FirstElement = 0;
-    desc.Buffer.NumElements = metadataBuffer->GetSize() / 4;
+    desc.Buffer.NumElements = checked_cast<UINT>(metadataBuffer->GetSize() / 4);
     desc.Buffer.StructureByteStride = 0;
     desc.Buffer.Flags = D3D12_BUFFER_SRV_FLAG_RAW;
 
