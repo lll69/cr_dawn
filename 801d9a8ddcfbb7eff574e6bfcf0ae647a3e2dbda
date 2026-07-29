@@ -24,6 +24,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "58c893e6_ffcf0116",
+        "filename": "src/dawn/common/GPUInfo.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2026-07-29T23:18:12Z",
+      "side": 1,
+      "message": "Done (change `kMaxVersionFields` to size_t as well)",
+      "parentUuid": "1fe0880b_96f64766",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 8
+      },
+      "revId": "801d9a8ddcfbb7eff574e6bfcf0ae647a3e2dbda",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bc0330dd_b50c7cba",
@@ -37,6 +61,30 @@
       "writtenOn": "2026-07-29T00:39:30Z",
       "side": 1,
       "message": "`unsigned_integral`?",
+      "range": {
+        "startLine": 85,
+        "startChar": 15,
+        "endLine": 85,
+        "endChar": 23
+      },
+      "revId": "801d9a8ddcfbb7eff574e6bfcf0ae647a3e2dbda",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e25db37d_d80db8e7",
+        "filename": "src/dawn/common/Math.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2026-07-29T23:18:12Z",
+      "side": 1,
+      "message": "This function works for negative value, and I see there\u0027s signed integer cases for AlignDown ([src](https://source.chromium.org/chromium/chromium/src/+/main:third_party/dawn/src/dawn/native/vulkan/CommandBufferVk.cpp;l\u003d211;drc\u003de63d61db193654afab2232719b72272960e05cb5))\nSo keep std::integral? (Changed the `Align` and `AlignDown` to use std::integral as typename as well)",
+      "parentUuid": "bc0330dd_b50c7cba",
       "range": {
         "startLine": 85,
         "startChar": 15,
@@ -64,6 +112,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6075cc5_2d1592f9",
+        "filename": "src/dawn/common/Math.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2026-07-29T23:18:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3dba267f_98c96fc8",
+      "revId": "801d9a8ddcfbb7eff574e6bfcf0ae647a3e2dbda",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1b4f1bb0_08a41cd1",
@@ -81,6 +147,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "24e26f02_97113e0f",
+        "filename": "src/dawn/common/Math.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2026-07-29T23:18:12Z",
+      "side": 1,
+      "message": "No `T value, T alignment` doesn\u0027t seem to work ([godbolt](https://godbolt.org/z/a94chWzoo))\n\nI look down at Align and use `T alignmentT \u003d static_cast\u003cT\u003e(alignment);` which seems simple and enough",
+      "parentUuid": "1b4f1bb0_08a41cd1",
+      "revId": "801d9a8ddcfbb7eff574e6bfcf0ae647a3e2dbda",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "be4ae660_1afde08e",
@@ -94,6 +178,30 @@
       "writtenOn": "2026-07-29T00:39:30Z",
       "side": 1,
       "message": "I\u0027m not sure the size of this array can be trusted to fit. I\u0027m pretty sure it\u0027s fine because the wire wouldn\u0027t pass through anything that large, but just to be safe, can we just change the types of `textureIndexToEntryIndex` and `sampledYcbcrTextures` and `textureEntryIndex` to use `size_t`?",
+      "range": {
+        "startLine": 439,
+        "startChar": 73,
+        "endLine": 439,
+        "endChar": 84
+      },
+      "revId": "801d9a8ddcfbb7eff574e6bfcf0ae647a3e2dbda",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9e20ca6_7023245a",
+        "filename": "src/dawn/native/BindGroup.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2026-07-29T23:18:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be4ae660_1afde08e",
       "range": {
         "startLine": 439,
         "startChar": 73,
@@ -127,6 +235,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee4b0cfa_246a99dc",
+        "filename": "src/dawn/native/BindGroupLayoutInternal.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2026-07-29T23:18:12Z",
+      "side": 1,
+      "message": "Done (only applies to the second one, for the first `GetBindingDataSize()` isn\u0027t constexpr)",
+      "parentUuid": "f6df092d_2e5b86f9",
+      "range": {
+        "startLine": 217,
+        "startChar": 12,
+        "endLine": 217,
+        "endChar": 33
+      },
+      "revId": "801d9a8ddcfbb7eff574e6bfcf0ae647a3e2dbda",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c4c610dd_c22f22b8",
@@ -140,6 +272,24 @@
       "writtenOn": "2026-07-29T00:39:30Z",
       "side": 1,
       "message": "nit: almost certainly fine but I don\u0027t think having a check here is a problem\n\n```suggestion\n        status \u003d poll(pollfds.data(), checked_cast\u003cnfds_t\u003e(pollfds.size()), ToMilliseconds(timeout));\n```",
+      "revId": "801d9a8ddcfbb7eff574e6bfcf0ae647a3e2dbda",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d980de4f_b1cc10c9",
+        "filename": "src/dawn/native/WaitAnySystemEvent.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2026-07-29T23:18:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4c610dd_c22f22b8",
       "revId": "801d9a8ddcfbb7eff574e6bfcf0ae647a3e2dbda",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -161,6 +311,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5970abd4_0227c3dd",
+        "filename": "src/dawn/utils/WGPUHelpers.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2026-07-29T23:18:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d3893673_82f556bb",
+      "revId": "801d9a8ddcfbb7eff574e6bfcf0ae647a3e2dbda",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "68e83a47_e78bb8aa",
@@ -174,6 +342,30 @@
       "writtenOn": "2026-07-29T00:39:30Z",
       "side": 1,
       "message": "```suggestion\n    if (string_replace(current_cpu, \"64\", \"XX\") !\u003d current_cpu) {\n```",
+      "range": {
+        "startLine": 198,
+        "startChar": 0,
+        "endLine": 199,
+        "endChar": 35
+      },
+      "revId": "801d9a8ddcfbb7eff574e6bfcf0ae647a3e2dbda",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c79d8bca_033cbb81",
+        "filename": "src/utils/BUILD.gn",
+        "patchSetId": 6
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2026-07-29T23:18:12Z",
+      "side": 1,
+      "message": "Done (change to `\u003d\u003d` means it\u0027s not 64 bit platform so adding the suppression flag)",
+      "parentUuid": "68e83a47_e78bb8aa",
       "range": {
         "startLine": 198,
         "startChar": 0,
