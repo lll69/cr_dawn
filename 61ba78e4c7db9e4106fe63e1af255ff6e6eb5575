@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9efeace_9da6acc8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2026-07-29T19:31:55Z",
+      "side": 1,
+      "message": "The manual changes here are in the .go files at the bottom, as well as a minor tweak to tint.{cc,h}. Everything else is auto-generated.",
+      "revId": "61ba78e4c7db9e4106fe63e1af255ff6e6eb5575",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
