@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "468f28d8_4afc47a8",
+        "filename": "src/dawn/native/metal/ShaderModuleMTL.mm",
+        "patchSetId": 1
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2026-07-29T13:17:42Z",
+      "side": 1,
+      "message": "So the user provided values are checked by the `workgroup_info.storage_size` value in `ValidateComputeStageWorkgroupSize` above. The `workgroup_allocations` size is a side effect of how our MSL backend works. The `storage_size` is the sum of the sizes of the types used in `var\u003cworkgroup\u003e` variables.\n\nIn MSL, we take all of those `var\u003cworkgroup\u003e` variables and combine them into a single `struct`,  effectively giving us a single workgroup type. We do this for 2 reasons, there is (or was in the past) a 10 buffer binding limit for workgroup memory, so we can have at most 10 allocations. We do the allocations instead of static threadgroup memory in the shader because, at one MSL compiler version that I don\u0027t know at the moment, there were no constructors for Matrix types inside workgroup memory when using the static threadgroups.\n\nSo, because of the later, we combine all the `var\u003cworkgroup\u003e` items into a single struct (arguably, we could relax this and _only_ combine if there is a matrix in the struct, but we went the simple route to start) and because we have a limit to how many of these we can do, we combine them into a single allocation.\n\nNow, the issue here is that the size of that allocation can be bigger then the storage_size for the individual vars. So, we\u0027ve left the original `storage_size` check which is done above such that the user will get notified if they\u0027re just over in general. Then, for MSL, we do this second check to validate that the actual allocation buffer we\u0027ve created will fit in workgroup memory.\n\nI\u0027d be very surprised if this came up in general, it\u0027s basically a side effect of putting in alignment/size information on a struct which is used in both workgroup and storage vars in the same entry point and then having that combined with other workgroup variables when combined into the struct.\n\nWe\u0027ve discussed what to do with the alignment/size of workgroup structs a bunch on the Tint team, and we can discuss it with the wider team meeting if desired. But there are a few things to keep in mind.\n\n1. a struct used in just workgroup memory will have the align/size dropped currently in Tint.\n2. if the struct is used by both workgroup and storage we keep the align/size as it\u0027s required for storage (we could fork the structs and create a new one for workgroup only)\n3. if a `bufferView` is created on workgroup memory from a struct then we _must_ keep the align/size values on the struct otherwise the bufferView offset maybe incorrect.",
+      "parentUuid": "55f7ac82_50be9879",
+      "revId": "3f91caae60677f05c5eb613c57b706d011757319",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "919d37b0_e0afa99b",
         "filename": "src/dawn/native/metal/ShaderModuleMTL.mm",
         "patchSetId": 1
