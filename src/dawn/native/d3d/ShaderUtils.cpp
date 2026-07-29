@@ -40,6 +40,7 @@
 #include "src/dawn/native/d3d/PlatformFunctions.h"
 #include "src/dawn/native/d3d/UtilsD3D.h"
 #include "src/dawn/platform/tracing/TraceEvent.h"
+#include "src/utils/numeric.h"
 #include "tint/tint.h"
 
 namespace dawn::native::d3d {
@@ -158,10 +159,10 @@ ResultOrError<ComPtr<IDxcBlob>> CompileShaderDXC(const d3d::D3DBytecodeCompilati
     // pointers in this vector don't have static lifetime.
     std::vector<const wchar_t*> arguments = GetDXCArguments(entryPointW, r, hlslVersion);
     ComPtr<IDxcResult> result;
-    DAWN_TRY(CheckHRESULT(
-        r.dxcCompiler.UnsafeGetValue()->Compile(&dxcBuffer, arguments.data(), arguments.size(),
-                                                nullptr, IID_PPV_ARGS(&result)),
-        "DXC compile"));
+    DAWN_TRY(CheckHRESULT(r.dxcCompiler.UnsafeGetValue()->Compile(
+                              &dxcBuffer, arguments.data(), checked_cast<UINT32>(arguments.size()),
+                              nullptr, IID_PPV_ARGS(&result)),
+                          "DXC compile"));
 
     HRESULT hr;
     DAWN_TRY(CheckHRESULT(result->GetStatus(&hr), "DXC get status"));

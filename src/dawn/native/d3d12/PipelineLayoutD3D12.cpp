@@ -39,6 +39,7 @@
 #include "src/dawn/native/d3d12/UtilsD3D12.h"
 #include "src/utils/assert.h"
 #include "src/utils/compiler.h"
+#include "src/utils/numeric.h"
 
 using Microsoft::WRL::ComPtr;
 
@@ -132,7 +133,7 @@ HRESULT SerializeRootParameter1_0(Device* device,
                                          rootParameter1_1.DescriptorTable.NumDescriptorRanges});
 
                 rootParameters1_0[i].DescriptorTable.NumDescriptorRanges =
-                    descriptorRanges1_1.size();
+                    checked_cast<UINT>(descriptorRanges1_1.size());
                 if (rootParameters1_0[i].DescriptorTable.NumDescriptorRanges > 0) {
                     std::vector<D3D12_DESCRIPTOR_RANGE> descriptorRanges1_0(
                         rootParameters1_0[i].DescriptorTable.NumDescriptorRanges);
@@ -360,7 +361,8 @@ MaybeError PipelineLayout::BuildBaseRootParameters() {
             // Set visibilities according to bind group layout descriptor.
             rootParameter.ShaderVisibility = ShaderVisibilityType(bindingInfo.visibility);
 
-            mDynamicUniformRootParameterIndices[group][dynamicBindingIndex] = rootParameters.size();
+            mDynamicUniformRootParameterIndices[group][dynamicBindingIndex] =
+                checked_cast<uint32_t>(rootParameters.size());
             rootParameters.emplace_back(rootParameter);
         }
     }
@@ -452,7 +454,7 @@ ResultOrError<Ref<PipelineLayoutHandle>> PipelineLayout::CreatePipelineLayoutHan
         D3D12_ROOT_PARAMETER1 immediates{};
         immediates.ShaderVisibility = D3D12_SHADER_VISIBILITY_ALL;
         immediates.ParameterType = D3D12_ROOT_PARAMETER_TYPE_32BIT_CONSTANTS;
-        immediates.Constants.Num32BitValues = pipelineImmediateMask.count();
+        immediates.Constants.Num32BitValues = checked_cast<UINT>(pipelineImmediateMask.count());
         immediates.Constants.RegisterSpace = kImmediatesRegisterSpace;
         immediates.Constants.ShaderRegister = kImmediatesBaseRegister;
         immediatesParameterIndex = static_cast<uint32_t>(rootParameters.size());

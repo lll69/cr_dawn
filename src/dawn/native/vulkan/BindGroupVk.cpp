@@ -105,7 +105,7 @@ void BindGroup::WriteDescriptorSet(VkDescriptorSet dsSet,
             return;
         }
 
-        size_t writeIndex = numWrites;
+        uint32_t writeIndex = numWrites;
         numWrites++;
 
         auto& write = writes[writeIndex];
@@ -144,7 +144,7 @@ void BindGroup::WriteDescriptorSet(VkDescriptorSet dsSet,
             binding.size = Align(binding.size, 16u);
         }
 
-        AddWrite(i, [&](size_t writeIndex, VkWriteDescriptorSet* write) {
+        AddWrite(i, [&](uint32_t writeIndex, VkWriteDescriptorSet* write) {
             writeBufferInfo[writeIndex].buffer = handle;
             writeBufferInfo[writeIndex].offset = binding.offset;
             writeBufferInfo[writeIndex].range = binding.size;
@@ -155,7 +155,7 @@ void BindGroup::WriteDescriptorSet(VkDescriptorSet dsSet,
     for (BindingIndex i : layout->GetNonStaticSamplerIndices()) {
         Sampler* sampler = ToBackend(GetBindingAsSampler(i));
 
-        AddWrite(i, [&](size_t writeIndex, VkWriteDescriptorSet* write) {
+        AddWrite(i, [&](uint32_t writeIndex, VkWriteDescriptorSet* write) {
             writeImageInfo[writeIndex].sampler = sampler->GetHandle();
             write->pImageInfo = &writeImageInfo[writeIndex];
         });
@@ -169,7 +169,7 @@ void BindGroup::WriteDescriptorSet(VkDescriptorSet dsSet,
             continue;
         }
 
-        AddWrite(i, [&](size_t writeIndex, VkWriteDescriptorSet* write) {
+        AddWrite(i, [&](uint32_t writeIndex, VkWriteDescriptorSet* write) {
             // TODO(crbug.com/41488897): Add GetVkDescriptorSet{Index, Type}(BindingIndex) functions
             // to BindGroupLayoutVk that access vectors holding entries for all BGL entries and
             // eliminate this special-case code in favor of calling those functions to assign
@@ -203,7 +203,7 @@ void BindGroup::WriteDescriptorSet(VkDescriptorSet dsSet,
             continue;
         }
 
-        AddWrite(i, [&](size_t writeIndex, VkWriteDescriptorSet* write) {
+        AddWrite(i, [&](uint32_t writeIndex, VkWriteDescriptorSet* write) {
             writeImageInfo[writeIndex].imageView = handle;
             writeImageInfo[writeIndex].imageLayout = VK_IMAGE_LAYOUT_GENERAL;
             write->pImageInfo = &writeImageInfo[writeIndex];
@@ -217,7 +217,7 @@ void BindGroup::WriteDescriptorSet(VkDescriptorSet dsSet,
             continue;
         }
 
-        AddWrite(i, [&](size_t writeIndex, VkWriteDescriptorSet* write) {
+        AddWrite(i, [&](uint32_t writeIndex, VkWriteDescriptorSet* write) {
             writeTexelBufferViews[writeIndex] = handle;
             write->pTexelBufferView = AsVkArray(&writeTexelBufferViews[writeIndex]);
         });
@@ -231,7 +231,7 @@ void BindGroup::WriteDescriptorSet(VkDescriptorSet dsSet,
             continue;
         }
 
-        AddWrite(i, [&](size_t writeIndex, VkWriteDescriptorSet* write) {
+        AddWrite(i, [&](uint32_t writeIndex, VkWriteDescriptorSet* write) {
             writeImageInfo[writeIndex].imageView = handle;
             writeImageInfo[writeIndex].imageLayout = VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL;
             write->pImageInfo = &writeImageInfo[writeIndex];

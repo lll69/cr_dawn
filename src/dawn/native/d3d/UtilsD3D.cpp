@@ -35,7 +35,7 @@
 namespace dawn::native::d3d {
 
 ResultOrError<std::wstring> ConvertStringToWstring(std::string_view s) {
-    auto len = sign_cast(s.length());
+    int len = checked_cast<int>(s.length());
     if (len == 0) {
         return std::wstring();
     }
@@ -44,7 +44,7 @@ ResultOrError<std::wstring> ConvertStringToWstring(std::string_view s) {
         return DAWN_INTERNAL_ERROR("Failed to convert string to wide string");
     }
     std::wstring result;
-    result.resize(sign_cast(numChars));
+    result.resize(static_cast<size_t>(numChars));
     int numConvertedChars =
         MultiByteToWideChar(CP_UTF8, MB_ERR_INVALID_CHARS, s.data(), len, &result[0], numChars);
     if (numConvertedChars != numChars) {
