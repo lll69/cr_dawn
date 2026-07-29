@@ -79,9 +79,7 @@ class GPUHardwareBufferTest {
         val adapter = instance.requestAdapter()
         val hasRequiredFeatures = with(adapter) {
             hasFeature(FeatureName.SharedTextureMemoryAHardwareBuffer) &&
-                    hasFeature(FeatureName.SharedFenceSyncFD) &&
-                    hasFeature(FeatureName.YCbCrVulkanSamplers) &&
-                    hasFeature(FeatureName.OpaqueYCbCrAndroidForExternalTexture)
+                    hasFeature(FeatureName.SharedFenceSyncFD)
         }
         adapter.close()
         instance.close()
@@ -105,9 +103,7 @@ class GPUHardwareBufferTest {
                 ),
                 requiredFeatures = intArrayOf(
                     FeatureName.SharedTextureMemoryAHardwareBuffer,
-                    FeatureName.SharedFenceSyncFD,
-                    FeatureName.YCbCrVulkanSamplers,
-                    FeatureName.OpaqueYCbCrAndroidForExternalTexture
+                    FeatureName.SharedFenceSyncFD
                 )
             )
         )
