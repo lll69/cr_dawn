@@ -106,7 +106,7 @@ class ResourceMemoryAllocator::SingleTypeAllocator : public ResourceHeapAllocato
         allocateInfo.sType = VK_STRUCTURE_TYPE_MEMORY_ALLOCATE_INFO;
         allocateInfo.pNext = nullptr;
         allocateInfo.allocationSize = size;
-        allocateInfo.memoryTypeIndex = mMemoryTypeIndex;
+        allocateInfo.memoryTypeIndex = checked_cast<uint32_t>(mMemoryTypeIndex);
 
         VkDeviceMemory allocatedMemory = VK_NULL_HANDLE;
 
@@ -353,8 +353,8 @@ void ResourceMemoryAllocator::Tick(ExecutionSerial completedSerial) {
 std::optional<uint32_t> ResourceMemoryAllocator::FindBestTypeIndex(
     VkMemoryRequirements requirements,
     MemoryKind kind) {
-    uint32_t index = mMemoryTypeSelector.FindBestTypeIndex(requirements, kind);
-    if (index == kInvalidMemoryTypeIndex) {
+    size_t index = mMemoryTypeSelector.FindBestTypeIndex(requirements, kind);
+    if (index == size_t{kInvalidMemoryTypeIndex}) {
         return std::nullopt;
     }
     return index;

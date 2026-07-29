@@ -61,7 +61,7 @@ class MemoryTypeSelector {
     MemoryTypeSelector(std::vector<VkMemoryType> memoryTypes,
                        std::vector<VkMemoryHeap> memoryHeaps);
 
-    uint32_t FindBestTypeIndex(VkMemoryRequirements requirements, MemoryKind kind);
+    size_t FindBestTypeIndex(VkMemoryRequirements requirements, MemoryKind kind);
 
   private:
     VkMemoryPropertyFlags GetRequiredMemoryPropertyFlags(MemoryKind memoryKind) const;

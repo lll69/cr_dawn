@@ -67,12 +67,12 @@ MemoryTypeSelector::MemoryTypeSelector(std::vector<VkMemoryType> memoryTypes,
                                        std::vector<VkMemoryHeap> memoryHeaps)
     : mMemoryTypes(std::move(memoryTypes)), mMemoryHeaps(std::move(memoryHeaps)) {}
 
-uint32_t MemoryTypeSelector::FindBestTypeIndex(VkMemoryRequirements requirements, MemoryKind kind) {
+size_t MemoryTypeSelector::FindBestTypeIndex(VkMemoryRequirements requirements, MemoryKind kind) {
     bool mappable = IsMemoryKindMappable(kind);
     VkMemoryPropertyFlags vkRequiredFlags = GetRequiredMemoryPropertyFlags(kind);
 
     // Find a suitable memory type for this allocation
-    uint32_t bestType = kInvalidMemoryTypeIndex;
+    size_t bestType = size_t{kInvalidMemoryTypeIndex};
     for (size_t i = 0; i < mMemoryTypes.size(); ++i) {
         // Resource must support this memory type
         if ((requirements.memoryTypeBits & (1 << i)) == 0) {
