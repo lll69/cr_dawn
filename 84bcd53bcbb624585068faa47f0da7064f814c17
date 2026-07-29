@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "84bcd53bcbb624585068faa47f0da7064f814c17",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "731e4300_5d5a989f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2026-07-29T14:41:49Z",
+      "side": 1,
+      "message": "This is an extension, not a language feature. It already appears in the `Extension` enum (though it\u0027s hard to spot since it\u0027s mixed in with the Chromium experimental extensions).",
+      "revId": "84bcd53bcbb624585068faa47f0da7064f814c17",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
