@@ -124,6 +124,7 @@ enum language_feature {
   swizzle_assignment
   linear_indexing
   texture_formats_tier1
+  subgroup_size_control
 
   // Non-standard language features for Chromium developers.
   chromium_print

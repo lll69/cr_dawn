@@ -1895,6 +1895,9 @@ bool Converter::Convert(wgpu::WGSLLanguageFeatureName& out, interop::WGSLLanguag
         case interop::WGSLLanguageFeatureName::kTextureFormatsTier1:
             out = wgpu::WGSLLanguageFeatureName::TextureFormatsTier1;
             return true;
+        case interop::WGSLLanguageFeatureName::kSubgroupSizeControl:
+            out = wgpu::WGSLLanguageFeatureName::SubgroupSizeControl;
+            return true;
     }
     return false;
 }
@@ -1951,6 +1954,9 @@ bool Converter::Convert(interop::WGSLLanguageFeatureName& out, wgpu::WGSLLanguag
             return true;
         case wgpu::WGSLLanguageFeatureName::TextureFormatsTier1:
             out = interop::WGSLLanguageFeatureName::kTextureFormatsTier1;
+            return true;
+        case wgpu::WGSLLanguageFeatureName::SubgroupSizeControl:
+            out = interop::WGSLLanguageFeatureName::kSubgroupSizeControl;
             return true;
 
         case wgpu::WGSLLanguageFeatureName::ChromiumTestingUnimplemented:
