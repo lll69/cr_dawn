@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "273423ca_82519438",
+        "filename": "third_party/meson/meson_target.gni",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2026-07-29T19:25:20Z",
+      "side": 0,
+      "message": "Support for windows builds was dropped previously, so just removing unneeded code.",
+      "revId": "80a418413aa65086152ca9e758bbe1b40db95529",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
