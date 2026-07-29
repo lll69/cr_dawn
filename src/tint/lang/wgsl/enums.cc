@@ -225,6 +225,9 @@ LanguageFeature ParseLanguageFeature(std::string_view str) {
     if (str == "subgroup_id") {
         return LanguageFeature::kSubgroupId;
     }
+    if (str == "subgroup_size_control") {
+        return LanguageFeature::kSubgroupSizeControl;
+    }
     if (str == "subgroup_uniformity") {
         return LanguageFeature::kSubgroupUniformity;
     }
@@ -282,6 +285,8 @@ std::string_view ToString(LanguageFeature value) {
             return "sized_binding_array";
         case LanguageFeature::kSubgroupId:
             return "subgroup_id";
+        case LanguageFeature::kSubgroupSizeControl:
+            return "subgroup_size_control";
         case LanguageFeature::kSubgroupUniformity:
             return "subgroup_uniformity";
         case LanguageFeature::kSwizzleAssignment:

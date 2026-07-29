@@ -59,6 +59,7 @@ FeatureStatus GetLanguageFeatureStatus(LanguageFeature f) {
         case LanguageFeature::kTextureFormatsTier1:
         case LanguageFeature::kLinearIndexing:
         case LanguageFeature::kImmediateAddressSpace:
+        case LanguageFeature::kSubgroupSizeControl:
             return FeatureStatus::kShippedWithKillswitch;
 
             ////////////////////////////////////////////////////////////////////
