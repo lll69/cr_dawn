@@ -18,6 +18,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "396aac37_14614d49",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002266
+      },
+      "writtenOn": "2026-07-29T21:12:20Z",
+      "side": 1,
+      "message": "Added some E2E tests. Sadly this is unlikely to be validated since it\u0027s a runtime condition in vulkan.",
+      "parentUuid": "ea4ad959_aba930ee",
+      "revId": "917328a2b434bab4645bb3a49f2842d7946bb5dd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9b38b1dd_9ea82f06",
@@ -35,6 +53,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "503921f9_22e9c861",
+        "filename": "src/tint/lang/core/ir/transform/decompose_access.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 521,
+      "author": {
+        "id": 1002266
+      },
+      "writtenOn": "2026-07-29T21:12:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9b38b1dd_9ea82f06",
+      "revId": "917328a2b434bab4645bb3a49f2842d7946bb5dd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "681a3622_754292df",
@@ -48,6 +84,24 @@
       "writtenOn": "2026-07-29T20:49:34Z",
       "side": 1,
       "message": "Nit: `!non_const_indices.IsEmpty()` is maybe a little easier to follow.",
+      "revId": "917328a2b434bab4645bb3a49f2842d7946bb5dd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26bcc85a_a981089f",
+        "filename": "src/tint/lang/core/ir/transform/decompose_access.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 540,
+      "author": {
+        "id": 1002266
+      },
+      "writtenOn": "2026-07-29T21:12:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "681a3622_754292df",
       "revId": "917328a2b434bab4645bb3a49f2842d7946bb5dd",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
