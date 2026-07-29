@@ -39,6 +39,30 @@
       },
       "revId": "0ccd9083dad8bbb727fc159ee606a8fd772b1eeb",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb457caa_7441d2c2",
+        "filename": "src/dawn/native/AHBFunctions.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1001591
+      },
+      "writtenOn": "2026-07-29T16:38:58Z",
+      "side": 1,
+      "message": "I\u0027d be inclined to say it\u0027s not necessary. Besides, there\u0027s an awful lot of usages that we don\u0027t pay attention to but are otherwise benign, including potential opaque vendor usages. https://developer.android.com/ndk/reference/group/a-hardware-buffer#group___a_hardware_buffer_1ga47c480435db00c8e88023eea28ccce90 \n\nProtected content is the only usage that jumps out at me as potentially problematic, because by it\u0027s nature it must be given special treatment.",
+      "parentUuid": "37b3d6e2_b20e5852",
+      "range": {
+        "startLine": 143,
+        "startChar": 8,
+        "endLine": 143,
+        "endChar": 33
+      },
+      "revId": "0ccd9083dad8bbb727fc159ee606a8fd772b1eeb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
