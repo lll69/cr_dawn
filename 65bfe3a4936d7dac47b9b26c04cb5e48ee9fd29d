@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe9316f6_04c7ef07",
+        "filename": "src/tint/lang/core/intrinsic/table_data.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 642,
+      "author": {
+        "id": 4889860
+      },
+      "writtenOn": "2026-07-29T23:42:31Z",
+      "side": 1,
+      "message": "This calculation assumes that `matcher_indices` is a pointer within the `d.matcher_indices` buffer. While this is the current usage, it might be worth adding a comment or using `std::distance` for clarity.\n\nAlso, once `TableData::operator[]` is updated to return a span instead of a pointer, this whole constructor can likely be removed.",
+      "range": {
+        "startLine": 642,
+        "startChar": 0,
+        "endLine": 642,
+        "endChar": 0
+      },
+      "revId": "65bfe3a4936d7dac47b9b26c04cb5e48ee9fd29d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1131a64_6c9c634f",
+        "filename": "src/tint/lang/core/intrinsic/table_data.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 647,
+      "author": {
+        "id": 4889860
+      },
+      "writtenOn": "2026-07-29T23:42:31Z",
+      "side": 1,
+      "message": "This pattern is repeated in Type(), Num(), PrintType(), and PrintNum(). Consider adding a small private helper method like `NextIndex()` to encapsulate this and make the code more readable:\n\n```cpp\nMatcherIndex MatchState::NextIndex() {\n    return matcher_indices_.TakeFirst(1)[0];\n}\n```",
+      "range": {
+        "startLine": 647,
+        "startChar": 0,
+        "endLine": 647,
+        "endChar": 0
+      },
+      "revId": "65bfe3a4936d7dac47b9b26c04cb5e48ee9fd29d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
