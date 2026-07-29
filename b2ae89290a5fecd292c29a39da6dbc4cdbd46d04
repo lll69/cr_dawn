@@ -16,6 +16,24 @@
       "message": "This seems to be causing some Chromium failures for rolling in [this bot](https://ci.chromium.org/ui/p/chromium/builders/ci/linux-x64-centipede-asan-rel-tests).\n\n```\nERROR Unresolved dependencies.\n//testing/libfuzzer/fuzzers:chrome_tint_wgsl_fuzzer(//build/toolchain/linux:clang_x64)\n  needs //third_party/dawn/src/tint/cmd/fuzz/wgsl:fuzz(//build/toolchain/linux:clang_x64)\n```\n\n@rharrison@chromium.org how can this be fixed?",
       "revId": "b2ae89290a5fecd292c29a39da6dbc4cdbd46d04",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad7d79b0_f6d4ec09",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2026-07-29T14:49:43Z",
+      "side": 1,
+      "message": "Talked with James, it looks like we need to change the logic in the .gni to be looking for use_fuzzing_engine, so he is going to write up a fix for that.",
+      "parentUuid": "fdbfcd5a_02589df2",
+      "revId": "b2ae89290a5fecd292c29a39da6dbc4cdbd46d04",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
