@@ -33,6 +33,24 @@
       "message": "@bajones@chromium.org just double-checking this is the right guard for Xclipse?",
       "revId": "ce506c80121aabe6f76001f609054e1bc351a944",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20209d5d_a6809abd",
+        "filename": "src/dawn/native/vulkan/PhysicalDeviceVk.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1138,
+      "author": {
+        "id": 1001591
+      },
+      "writtenOn": "2026-07-29T21:05:30Z",
+      "side": 1,
+      "message": "Yes, this is the right guard.",
+      "parentUuid": "3292bc4c_7e5970c6",
+      "revId": "ce506c80121aabe6f76001f609054e1bc351a944",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
