@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4317cadb_be4de9e7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2026-07-29T18:51:30Z",
+      "side": 1,
+      "message": "PTAL!\n\nI did not go as far as doing a full Chrome build to verify the CTS failures are gone, but the E2E tests I added here are a pretty close port of the CTS tests that were failing.",
+      "revId": "ce506c80121aabe6f76001f609054e1bc351a944",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3292bc4c_7e5970c6",
+        "filename": "src/dawn/native/vulkan/PhysicalDeviceVk.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1138,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2026-07-29T18:51:30Z",
+      "side": 1,
+      "message": "@bajones@chromium.org just double-checking this is the right guard for Xclipse?",
+      "revId": "ce506c80121aabe6f76001f609054e1bc351a944",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
