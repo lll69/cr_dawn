@@ -42,6 +42,7 @@
 #include "src/dawn/wire/client/EventManager.h"
 #include "src/utils/compiler.h"
 #include "src/utils/log.h"
+#include "src/utils/span.h"
 #include "tint/tint.h"
 
 namespace dawn::wire::client {
@@ -288,8 +289,9 @@ void Instance::GatherWGSLFeatures(const WGPUDawnWireWGSLControl* wgslControl,
 
     // Remove blocklisted features.
     if (wgslBlocklist != nullptr) {
-        for (size_t i = 0; i < wgslBlocklist->blocklistedFeatureCount; i++) {
-            const char* name = DAWN_UNSAFE_TODO(wgslBlocklist->blocklistedFeatures[i]);
+        auto blocklistedFeatures = DAWN_UNSAFE_TODO(
+            dawn::Span(wgslBlocklist->blocklistedFeatures, wgslBlocklist->blocklistedFeatureCount));
+        for (const char* name : blocklistedFeatures) {
             tint::wgsl::LanguageFeature tintFeature = tint::wgsl::ParseLanguageFeature(name);
             if (tintFeature == tint::wgsl::LanguageFeature::kUndefined) {
                 // Ignore unknown features in the blocklist.
@@ -308,9 +310,11 @@ void Instance::APIGetWGSLLanguageFeatures(WGPUSupportedWGSLLanguageFeatures* fea
     DAWN_ASSERT(features != nullptr);
     size_t featureCount = mWGSLFeatures.size();
     WGPUWGSLLanguageFeatureName* wgslFeatures = new WGPUWGSLLanguageFeatureName[featureCount];
+    dawn::Span<WGPUWGSLLanguageFeatureName> DAWN_UNSAFE_TODO(
+        wgslFeaturesSpan(wgslFeatures, featureCount));
     uint32_t index = 0;
     for (WGPUWGSLLanguageFeatureName feature : mWGSLFeatures) {
-        DAWN_UNSAFE_TODO(wgslFeatures[index++]) = feature;
+        wgslFeaturesSpan[index++] = feature;
     }
     DAWN_ASSERT(index == featureCount);
 
