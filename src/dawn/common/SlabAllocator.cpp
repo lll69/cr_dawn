@@ -35,6 +35,7 @@
 #include "src/dawn/common/Math.h"
 #include "src/utils/assert.h"
 #include "src/utils/compiler.h"
+#include "src/utils/span.h"
 
 namespace dawn {
 
@@ -264,9 +265,10 @@ void SlabAllocatorImpl::GetNewSlab() {
         return;
     }
 
-    char* alignedPtr = static_cast<char*>(AlignedAlloc(mTotalAllocationSize, mAllocationAlignment));
+    dawn::Span<char> alignedPtr =
+        ReinterpretSpan<char>(AlignedAlloc(mTotalAllocationSize, mAllocationAlignment));
 
-    char* dataStart = DAWN_UNSAFE_TODO(alignedPtr + mSlabBlocksOffset);
+    char* dataStart = alignedPtr.subspan(mSlabBlocksOffset).data();
 
     IndexLinkNode* node = NodeFromObject(dataStart);
     for (Index i = 0; i < mBlocksPerSlab; ++i) {
@@ -277,7 +279,7 @@ void SlabAllocatorImpl::GetNewSlab() {
         OffsetFrom(node, checked_cast<std::make_signed_t<Index>>(mBlocksPerSlab - 1));
     lastNode->nextIndex = kInvalidIndex;
 
-    mAvailableSlabs.Prepend(new (alignedPtr) Slab(alignedPtr, node));
+    mAvailableSlabs.Prepend(new (alignedPtr.data()) Slab(alignedPtr.data(), node));
 }
 
 }  // namespace dawn
