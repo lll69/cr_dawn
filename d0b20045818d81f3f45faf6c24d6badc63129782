@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efee90b5_6b286304",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2026-07-29T15:07:49Z",
+      "side": 1,
+      "message": "This contains a lot of background description that makes it harder to understand the CL.\n\nI think it can be rephrased as:\n\n```\nRefactor D3D11 stencil SRV creation and management to allow the SRV\nto be cached in TextureView::mD3d11SharedResourceView instead\nof re-creating it each time it is needed.\n```\n\nThe code explains itself from there.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 62
+      },
+      "revId": "d0b20045818d81f3f45faf6c24d6badc63129782",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
