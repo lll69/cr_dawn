@@ -70,6 +70,30 @@
       },
       "revId": "3e7eee8dcbe7c077781fc2477a83ef22581b0b1e",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfa9ce88_c5f3afc0",
+        "filename": "src/dawn/tests/end2end/ShaderValidationTests.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 457,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2026-07-29T20:17:23Z",
+      "side": 1,
+      "message": "Updated the comment to be correct.",
+      "parentUuid": "49157ec0_319a411b",
+      "range": {
+        "startLine": 457,
+        "startChar": 19,
+        "endLine": 457,
+        "endChar": 29
+      },
+      "revId": "3e7eee8dcbe7c077781fc2477a83ef22581b0b1e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
