@@ -81,6 +81,30 @@
       },
       "revId": "b9679db86187729dc0d2c9d551ba4ba03d67e622",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40150f79_bf724fb4",
+        "filename": "src/dawn/native/vulkan/BindGroupLayoutVk.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1002831
+      },
+      "writtenOn": "2026-07-29T18:11:38Z",
+      "side": 1,
+      "message": "Ah, I see, I didn\u0027t realize that the `Allocate` call was the one that actually initialized the memory. I thought that the constructor would do that. In that case, do you think you could add a TODO somewhere that links to that bug also so that we know this is another area that we would want to consider de-dup-ing allocators?",
+      "parentUuid": "e4278f07_18a8308d",
+      "range": {
+        "startLine": 126,
+        "startChar": 4,
+        "endLine": 127,
+        "endChar": 25
+      },
+      "revId": "b9679db86187729dc0d2c9d551ba4ba03d67e622",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
