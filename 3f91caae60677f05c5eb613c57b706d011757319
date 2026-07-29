@@ -91,6 +91,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b0e83dc6_d27f210c",
+        "filename": "src/dawn/native/metal/ShaderModuleMTL.mm",
+        "patchSetId": 1
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2026-07-29T13:54:03Z",
+      "side": 1,
+      "message": "Switched to an internal error.",
+      "parentUuid": "468f28d8_4afc47a8",
+      "revId": "3f91caae60677f05c5eb613c57b706d011757319",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "919d37b0_e0afa99b",
         "filename": "src/dawn/native/metal/ShaderModuleMTL.mm",
         "patchSetId": 1
