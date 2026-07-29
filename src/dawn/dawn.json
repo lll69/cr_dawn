@@ -4642,6 +4642,7 @@
             {"value": 9, "name": "texture formats tier1", "jsrepr": "'texture_formats_tier1'"},
             {"value": 10, "name": "linear indexing", "jsrepr": "'linear_indexing'"},
             {"value": 11, "name": "immediate address space", "jsrepr": "'immediate_address_space'"},
+            {"value": 12, "name": "subgroup size control", "jsrepr": "'subgroup_size_control'"},
 
             {"value": 0, "name": "chromium testing unimplemented", "jsrepr": "'chromium_testing_unimplemented'", "tags": ["dawn"]},
             {"value": 1, "name": "chromium testing unsafe experimental", "jsrepr": "'chromium_testing_unsafe_experimental'", "tags": ["dawn"]},

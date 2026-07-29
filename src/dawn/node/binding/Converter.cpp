@@ -1895,6 +1895,9 @@ bool Converter::Convert(wgpu::WGSLLanguageFeatureName& out, interop::WGSLLanguag
         case interop::WGSLLanguageFeatureName::kTextureFormatsTier1:
             out = wgpu::WGSLLanguageFeatureName::TextureFormatsTier1;
             return true;
+        case interop::WGSLLanguageFeatureName::kSubgroupSizeControl:
+            out = wgpu::WGSLLanguageFeatureName::SubgroupSizeControl;
+            return true;
     }
     return false;
 }
