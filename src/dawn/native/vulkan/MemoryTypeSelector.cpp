@@ -29,6 +29,8 @@
 
 #include <utility>
 
+#include "src/utils/numeric.h"
+
 namespace dawn::native::vulkan {
 namespace {
 
@@ -74,19 +76,20 @@ uint32_t MemoryTypeSelector::FindBestTypeIndex(VkMemoryRequirements requirements
     // Find a suitable memory type for this allocation
     uint32_t bestType = kInvalidMemoryTypeIndex;
     for (size_t i = 0; i < mMemoryTypes.size(); ++i) {
+        uint32_t iu32 = checked_cast<uint32_t>(i);
         // Resource must support this memory type
-        if ((requirements.memoryTypeBits & (1 << i)) == 0) {
+        if ((requirements.memoryTypeBits & (1 << iu32)) == 0) {
             continue;
         }
 
         // Memory type must have all the required memory properties.
-        if ((mMemoryTypes[i].propertyFlags & vkRequiredFlags) != vkRequiredFlags) {
+        if ((mMemoryTypes[iu32].propertyFlags & vkRequiredFlags) != vkRequiredFlags) {
             continue;
         }
 
         // Found the first candidate memory type
         if (bestType == kInvalidMemoryTypeIndex) {
-            bestType = i;
+            bestType = iu32;
             continue;
         }
 
@@ -94,13 +97,13 @@ uint32_t MemoryTypeSelector::FindBestTypeIndex(VkMemoryRequirements requirements
         // allocation (note: this is a more important property than that of
         // device local memory and hence is checked first).
         bool currentLazilyAllocated =
-            (mMemoryTypes[i].propertyFlags & VK_MEMORY_PROPERTY_LAZILY_ALLOCATED_BIT) != 0u;
+            (mMemoryTypes[iu32].propertyFlags & VK_MEMORY_PROPERTY_LAZILY_ALLOCATED_BIT) != 0u;
         bool bestLazilyAllocated =
             (mMemoryTypes[bestType].propertyFlags & VK_MEMORY_PROPERTY_LAZILY_ALLOCATED_BIT) != 0u;
         if ((kind == MemoryKind::LazilyAllocated) &&
             (currentLazilyAllocated != bestLazilyAllocated)) {
             if (currentLazilyAllocated) {
-                bestType = i;
+                bestType = iu32;
             }
             continue;
         }
@@ -108,12 +111,12 @@ uint32_t MemoryTypeSelector::FindBestTypeIndex(VkMemoryRequirements requirements
         // For non-mappable, non-lazily-allocated resources, favor device local
         // memory.
         bool currentDeviceLocal =
-            (mMemoryTypes[i].propertyFlags & VK_MEMORY_PROPERTY_DEVICE_LOCAL_BIT) != 0u;
+            (mMemoryTypes[iu32].propertyFlags & VK_MEMORY_PROPERTY_DEVICE_LOCAL_BIT) != 0u;
         bool bestDeviceLocal =
             (mMemoryTypes[bestType].propertyFlags & VK_MEMORY_PROPERTY_DEVICE_LOCAL_BIT) != 0u;
         if (!mappable && (currentDeviceLocal != bestDeviceLocal)) {
             if (currentDeviceLocal) {
-                bestType = i;
+                bestType = iu32;
             }
             continue;
         }
@@ -121,12 +124,12 @@ uint32_t MemoryTypeSelector::FindBestTypeIndex(VkMemoryRequirements requirements
         // Cached memory is optimal for read access from CPU as host memory reads to uncached memory
         // are slower than to cached memory.
         bool currentHostCached =
-            (mMemoryTypes[i].propertyFlags & VK_MEMORY_PROPERTY_HOST_CACHED_BIT) != 0u;
+            (mMemoryTypes[iu32].propertyFlags & VK_MEMORY_PROPERTY_HOST_CACHED_BIT) != 0u;
         bool bestHostCached =
             (mMemoryTypes[bestType].propertyFlags & VK_MEMORY_PROPERTY_HOST_CACHED_BIT) != 0u;
         if ((kind & MemoryKind::ReadMappable) && currentHostCached != bestHostCached) {
             if (currentHostCached) {
-                bestType = i;
+                bestType = iu32;
             }
             continue;
         }
@@ -134,21 +137,21 @@ uint32_t MemoryTypeSelector::FindBestTypeIndex(VkMemoryRequirements requirements
         // Coherent memory is optimal for write access from CPU as host memory writes to uncoherent
         // memory must be explicitly flushed. This is less important than HOST_CACHED above.
         bool currentHostCoherent =
-            (mMemoryTypes[i].propertyFlags & VK_MEMORY_PROPERTY_HOST_COHERENT_BIT) != 0u;
+            (mMemoryTypes[iu32].propertyFlags & VK_MEMORY_PROPERTY_HOST_COHERENT_BIT) != 0u;
         bool bestHostCoherent =
             (mMemoryTypes[bestType].propertyFlags & VK_MEMORY_PROPERTY_HOST_COHERENT_BIT) != 0u;
         if ((kind & MemoryKind::WriteMappable) && currentHostCoherent != bestHostCoherent) {
             if (currentHostCoherent) {
-                bestType = i;
+                bestType = iu32;
             }
             continue;
         }
 
         // All things equal favor the memory in the biggest heap
         VkDeviceSize bestTypeHeapSize = mMemoryHeaps[mMemoryTypes[bestType].heapIndex].size;
-        VkDeviceSize candidateHeapSize = mMemoryHeaps[mMemoryTypes[i].heapIndex].size;
+        VkDeviceSize candidateHeapSize = mMemoryHeaps[mMemoryTypes[iu32].heapIndex].size;
         if (candidateHeapSize > bestTypeHeapSize) {
-            bestType = i;
+            bestType = iu32;
             continue;
         }
     }
