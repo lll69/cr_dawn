@@ -127,6 +127,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7406afd1_d5d07e7e",
+        "filename": "src/dawn/native/metal/ShaderModuleMTL.mm",
+        "patchSetId": 1
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2026-07-29T20:19:37Z",
+      "side": 1,
+      "message": "Yea, there are things we could do to make the sizing smaller, they just take work. This fixes a potential issue we have now, so would be nice to get this landed and then we can decide what we want to say/do after?",
+      "parentUuid": "5fd12cfd_ab2463bf",
+      "revId": "3f91caae60677f05c5eb613c57b706d011757319",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "919d37b0_e0afa99b",
         "filename": "src/dawn/native/metal/ShaderModuleMTL.mm",
         "patchSetId": 1
@@ -162,6 +180,30 @@
       "side": 1,
       "message": "No, but increasing the limit would fix the issue as then it\u0027s higher.",
       "parentUuid": "919d37b0_e0afa99b",
+      "range": {
+        "startLine": 436,
+        "startChar": 0,
+        "endLine": 437,
+        "endChar": 91
+      },
+      "revId": "3f91caae60677f05c5eb613c57b706d011757319",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a596a1bc_8d3a97c4",
+        "filename": "src/dawn/native/metal/ShaderModuleMTL.mm",
+        "patchSetId": 1
+      },
+      "lineNbr": 437,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2026-07-29T20:19:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d5ed7a4b_0aa2d399",
       "range": {
         "startLine": 436,
         "startChar": 0,
