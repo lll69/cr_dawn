@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea4ad959_aba930ee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2026-07-29T20:49:34Z",
+      "side": 1,
+      "message": "LGTM with a couple of very minor nits that I think would make it slightly easier to follow.\n\nAlso arguably could use one or two Tint E2E tests so that we actually see the SPIR-V and get `spirv-val` checking our codegen when it eventually gets updated for this?",
+      "revId": "917328a2b434bab4645bb3a49f2842d7946bb5dd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b38b1dd_9ea82f06",
+        "filename": "src/tint/lang/core/ir/transform/decompose_access.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 521,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2026-07-29T20:49:34Z",
+      "side": 1,
+      "message": "Nit: I think this can be folded into the `else` above, since it only triggers when we are still adding constant indices? Minor change but I think makes the logic slightly easier to follow.",
+      "revId": "917328a2b434bab4645bb3a49f2842d7946bb5dd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "681a3622_754292df",
+        "filename": "src/tint/lang/core/ir/transform/decompose_access.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 540,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2026-07-29T20:49:34Z",
+      "side": 1,
+      "message": "Nit: `!non_const_indices.IsEmpty()` is maybe a little easier to follow.",
+      "revId": "917328a2b434bab4645bb3a49f2842d7946bb5dd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
