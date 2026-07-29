@@ -46,6 +46,30 @@
       },
       "revId": "3e7eee8dcbe7c077781fc2477a83ef22581b0b1e",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49157ec0_319a411b",
+        "filename": "src/dawn/tests/end2end/ShaderValidationTests.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 457,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2026-07-29T20:15:08Z",
+      "side": 1,
+      "message": "Oh, that\u0027s what I did, I suppressed it `DAWN_SUPPRESS_TEST_IF(!IsMetal());` that\u0027s why it only runs on metal and gets skipped on other backends.",
+      "parentUuid": "d2cf5f2f_3c9a10dd",
+      "range": {
+        "startLine": 457,
+        "startChar": 19,
+        "endLine": 457,
+        "endChar": 29
+      },
+      "revId": "3e7eee8dcbe7c077781fc2477a83ef22581b0b1e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
