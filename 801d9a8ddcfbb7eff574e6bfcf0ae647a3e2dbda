@@ -97,6 +97,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6f6c6d18_a09a2b80",
+        "filename": "src/dawn/common/Math.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-29T23:45:37Z",
+      "side": 1,
+      "message": "Ah. Well, if we\u0027re going to allow signed inputs in `IsAligned`, we should add tests for it. And since we allow signed in `Align` and `AlignDown` we should test them too even though those were already there....\n\nThat said, I\u0027m surprised they\u0027re actually used. Maybe we can remove places where it\u0027s used as signed?\n\nFor example at the linked point wouldn\u0027t it make more sense to change it like so:\n```diff\n-        renderArea.offset.x \u003d AlignDown(sign_cast(renderPassCmd-\u003erenderArea.x), granularity.width);\n+        renderArea.offset.x \u003d sign_cast(AlignDown(renderPassCmd-\u003erenderArea.x, granularity.width));\n```",
+      "parentUuid": "e25db37d_d80db8e7",
+      "range": {
+        "startLine": 85,
+        "startChar": 15,
+        "endLine": 85,
+        "endChar": 23
+      },
+      "revId": "801d9a8ddcfbb7eff574e6bfcf0ae647a3e2dbda",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3dba267f_98c96fc8",
         "filename": "src/dawn/common/Math.h",
         "patchSetId": 6
@@ -249,6 +273,30 @@
       "side": 1,
       "message": "Done (only applies to the second one, for the first `GetBindingDataSize()` isn\u0027t constexpr)",
       "parentUuid": "f6df092d_2e5b86f9",
+      "range": {
+        "startLine": 217,
+        "startChar": 12,
+        "endLine": 217,
+        "endChar": 33
+      },
+      "revId": "801d9a8ddcfbb7eff574e6bfcf0ae647a3e2dbda",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7ded294_c3d380b1",
+        "filename": "src/dawn/native/BindGroupLayoutInternal.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-29T23:45:37Z",
+      "side": 1,
+      "message": "Oh, I misread and thought GetBindingDataSize() was outside the cast. How about the suggestion below?",
+      "parentUuid": "ee4b0cfa_246a99dc",
       "range": {
         "startLine": 217,
         "startChar": 12,

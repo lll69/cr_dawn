@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "712cd9d1_1da6001b",
+        "filename": "src/dawn/native/BindGroupLayoutInternal.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-29T23:45:37Z",
+      "side": 1,
+      "message": "```suggestion\n            uint32_t{Align(sizeof(BindGroup), GetBindingDataAlignment())} +\n                checked_cast\u003cuint32_t\u003e(GetBindingDataSize()),                  // size\n```",
+      "range": {
+        "startLine": 217,
+        "startChar": 0,
+        "endLine": 218,
+        "endChar": 86
+      },
+      "revId": "91bd3123aa5a3308581a934bedac726a92ddf260",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
