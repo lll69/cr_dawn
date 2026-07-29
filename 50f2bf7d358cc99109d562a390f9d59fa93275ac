@@ -36,6 +36,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "065f42bd_8bda557e",
+        "filename": "src/tint/lang/core/ir/transform/decompose_access.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1002266
+      },
+      "writtenOn": "2026-07-29T22:34:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "253c5309_f213a355",
+      "revId": "50f2bf7d358cc99109d562a390f9d59fa93275ac",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2d8f7a41_bc5cb83e",
@@ -85,6 +103,24 @@
       "side": 1,
       "message": "Oh, so the problem is that we are using `OpArrayLength` to figure out the byte size, so that\u0027s why it needs to be a multiple of the element size? I didn\u0027t understand that initially but that makes sense now.\n\nMaybe we should consider getting the buffer size from an immediate for these cases to avoid this pessimization, but I\u0027m OK with leaving that for later.",
       "parentUuid": "06d5fb50_e1566a74",
+      "revId": "50f2bf7d358cc99109d562a390f9d59fa93275ac",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3a8ac09_8efd6d01",
+        "filename": "src/tint/lang/core/ir/transform/decompose_access.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1002266
+      },
+      "writtenOn": "2026-07-29T22:34:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9fbab5f6_fbc7b390",
       "revId": "50f2bf7d358cc99109d562a390f9d59fa93275ac",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
