@@ -143,6 +143,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b76e3b7_a6719887",
+        "filename": "src/dawn/native/metal/ShaderModuleMTL.mm",
+        "patchSetId": 1
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-29T20:33:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7406afd1_d5d07e7e",
+      "revId": "3f91caae60677f05c5eb613c57b706d011757319",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "919d37b0_e0afa99b",
