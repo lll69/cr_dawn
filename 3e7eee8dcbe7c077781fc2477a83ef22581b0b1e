@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7a9059c_82de9b47",
+        "filename": "src/dawn/tests/end2end/ShaderValidationTests.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 457,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-29T19:45:14Z",
+      "side": 1,
+      "message": "nit: clarify what \"validation\" means now\n\nAlso do all backends have equivalent checks? Should it be done in the frontend?",
+      "range": {
+        "startLine": 457,
+        "startChar": 19,
+        "endLine": 457,
+        "endChar": 29
+      },
+      "revId": "3e7eee8dcbe7c077781fc2477a83ef22581b0b1e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
