@@ -39,6 +39,30 @@
       },
       "revId": "b9679db86187729dc0d2c9d551ba4ba03d67e622",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4278f07_18a8308d",
+        "filename": "src/dawn/native/vulkan/BindGroupLayoutVk.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 5010196
+      },
+      "writtenOn": "2026-07-29T06:54:06Z",
+      "side": 1,
+      "message": "Thanks for the suggestion! While sharing allocators based on descriptor counts would be an optimization, we can\u0027t safely decouple the allocator from the specialized VkDescriptorSetLayout with the current allocator implementation.\n\nDescriptorSetAllocator::AllocateDescriptorPool pre-allocates all descriptor sets in a pool using the first VkDescriptorSetLayout it receives. Subsequent calls to Allocate() simply return pre-allocated sets from that pool without checking the layout.\n\nSpecialization case uses immutable samplers. Because immutable samplers are baked directly into the layout, if two different specializations share an allocator, the second specialization will receive a VkDescriptorSet pre-allocated with the first specialization\u0027s layout which triggers a VVL error.",
+      "parentUuid": "7c8363d8_b86dab6d",
+      "range": {
+        "startLine": 126,
+        "startChar": 4,
+        "endLine": 127,
+        "endChar": 25
+      },
+      "revId": "b9679db86187729dc0d2c9d551ba4ba03d67e622",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
