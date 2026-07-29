@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b6d44bd2_319c6025",
+        "filename": "src/tint/lang/core/ir/structural_validator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 736,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2026-07-29T13:38:52Z",
+      "side": 1,
+      "message": "I know we saw massive performance issues with this specific CheckType method due to walking and checking all the types, so I\u0027m hesitant to add the full type walk again even if it is just checking some depth information.\n\nThis gets called on _every_ type see in the program, which is why there is a lot of duplication. Would it be better to put in a specific pass over all types to check their maximum depth and remove it from the generic CheckType?",
+      "parentUuid": "2acd887e_2a4a53be",
+      "revId": "48a1e38ddebae4580df5f8c595de70ee3c8fa331",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "64b14b4b_baf19ba8",
         "filename": "src/tint/lang/core/ir/structural_validator.cc",
         "patchSetId": 2
