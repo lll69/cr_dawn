@@ -1862,28 +1862,29 @@ const core::type::Type* Resolver::ConcreteType(const core::type::Type* ty,
 const sem::ValueExpression* Resolver::Load(const sem::ValueExpression* expr) {
     // Allow for Load(ValueExpression(blah)), where failures pass through Load()
     TINT_RET_IF(DAWN_UNLIKELY(!expr));
+    bool is_swizzle_view = expr->Type()->Is<core::type::SwizzleView>();
+
+    if (!expr->Type()->Is<core::type::Reference>() && !is_swizzle_view) {
+        // Expression is not a loadable type. Just return expr.
+        return expr;
+    }
 
     // When requested, wrap a swizzle view in an ephemeral Load in order to correctly resolve types
     // for validation. Because this sem::Load will not become a true load during lowering to IR,
     // they are not registered.
-    if (auto* swizzle_view = expr->Type()->As<core::type::SwizzleView>()) {
-        auto* load =
-            b.create<sem::Load>(expr, swizzle_view->StoreType(), current_statement_, expr->Stage());
-        b.Sem().Replace(expr->Declaration(), load);
+    bool is_ephemeral = sem::ContainsSwizzleView(expr);
 
-        return load;
-    }
+    const core::type::Type* type = is_swizzle_view
+                                       ? expr->Type()->As<core::type::SwizzleView>()->StoreType()
+                                       : expr->Type()->UnwrapPtrOrRef();
 
-    if (!expr->Type()->Is<core::type::Reference>()) {
-        // Expression is not a reference type, so cannot be loaded. Just return expr.
-        return expr;
-    }
-
-    auto* load = b.create<sem::Load>(expr, current_statement_, expr->Stage());
+    auto* load = b.create<sem::Load>(expr, type, current_statement_, expr->Stage(), is_ephemeral);
     b.Sem().Replace(expr->Declaration(), load);
 
-    // Register the load for the alias analysis.
-    RegisterLoad(expr);
+    if (!is_ephemeral) {
+        // Register the load for the alias analysis.
+        RegisterLoad(expr);
+    }
 
     return load;
 }
@@ -2023,17 +2024,10 @@ sem::ValueExpression* Resolver::IndexAccessor(const ast::IndexAccessorExpression
         return nullptr;
     }
 
-    // If we're extracting from a memory view, we return a reference (which will need to be loaded)
-    // or a swizzle view (which acts as a virtualized assignment target).
+    // If we're extracting from a memory view, we return a reference.
     if (memory_view) {
-        if (memory_view->Is<core::type::SwizzleView>()) {
-            ty = b.create<core::type::SwizzleView>(
-                memory_view->AddressSpace(), ty, memory_view->Access(),
-                storage_ty->As<core::type::Vector>()->Width(), 1u);
-        } else {
-            ty = b.create<core::type::Reference>(memory_view->AddressSpace(), ty,
-                                                 memory_view->Access());
-        }
+        ty =
+            b.create<core::type::Reference>(memory_view->AddressSpace(), ty, memory_view->Access());
     }
 
     const core::constant::Value* val = nullptr;
@@ -3567,17 +3561,9 @@ sem::ValueExpression* Resolver::MemberAccessor(const ast::MemberAccessorExpressi
 
                 // If we're extracting from a memory view that will need to be loaded, we return a
                 // reference.
-                if (memory_view && !memory_view->Is<core::type::SwizzleView>()) {
+                if (memory_view) {
                     ty = b.create<core::type::Reference>(memory_view->AddressSpace(), ty,
                                                          memory_view->Access());
-                } else if (memory_view && memory_view->Is<core::type::SwizzleView>() &&
-                           allowed_features_.features.contains(
-                               wgsl::LanguageFeature::kSwizzleAssignment)) {
-                    // If the swizzle assignment language feature is enabled, a single element
-                    // swizzle into a swizzle view must also be a swizzle view.
-                    ty = b.create<core::type::SwizzleView>(memory_view->AddressSpace(), ty,
-                                                           memory_view->Access(), vec->Width(),
-                                                           static_cast<uint32_t>(size));
                 }
             } else {
                 if (memory_view) {

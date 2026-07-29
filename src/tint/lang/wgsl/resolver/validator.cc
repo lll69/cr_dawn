@@ -72,6 +72,7 @@
 #include "src/tint/lang/wgsl/sem/for_loop_statement.h"
 #include "src/tint/lang/wgsl/sem/function.h"
 #include "src/tint/lang/wgsl/sem/if_statement.h"
+#include "src/tint/lang/wgsl/sem/index_accessor_expression.h"
 #include "src/tint/lang/wgsl/sem/loop_statement.h"
 #include "src/tint/lang/wgsl/sem/member_accessor_expression.h"
 #include "src/tint/lang/wgsl/sem/statement.h"
@@ -3354,13 +3355,17 @@ bool Validator::Assignment(const ast::Statement* a, const core::type::Type* rhs_
     const core::type::MemoryView* lhs_ref = lhs_ty->As<core::type::Reference>();
 
     // Allow lhs_ref to be a swizzle view if the swizzle assignment language feature is enabled.
-    if (!lhs_ref &&
-        allowed_features_.features.contains(wgsl::LanguageFeature::kSwizzleAssignment)) {
-        lhs_ref = lhs_ty->As<core::type::SwizzleView>();
-        auto const* sem_swizzle = lhs_sem->As<sem::Swizzle>();
-
-        if (sem_swizzle && !SwizzleAssignment(sem_swizzle, lhs->source)) {
-            return false;
+    if (sem::ContainsSwizzleView(lhs_sem)) {
+        if (!allowed_features_.features.contains(wgsl::LanguageFeature::kSwizzleAssignment)) {
+            lhs_ref = nullptr;
+        } else {
+            auto const* sem_swizzle = lhs_sem->As<sem::Swizzle>();
+            if (sem_swizzle && !SwizzleAssignment(sem_swizzle, lhs->source)) {
+                return false;
+            }
+            if (!lhs_ref) {
+                lhs_ref = lhs_ty->As<core::type::SwizzleView>();
+            }
         }
     }
 

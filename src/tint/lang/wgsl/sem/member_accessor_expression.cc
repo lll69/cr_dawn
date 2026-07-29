@@ -29,6 +29,8 @@
 
 #include <utility>
 
+#include "src/tint/lang/core/type/swizzle_view.h"
+#include "src/tint/lang/wgsl/sem/index_accessor_expression.h"
 #include "src/tint/lang/wgsl/sem/member_accessor_expression.h"
 
 TINT_INSTANTIATE_TYPEINFO(tint::sem::StructMemberAccess);
@@ -78,6 +80,31 @@ CollapsedSwizzle CollapseLhsSwizzle(const Swizzle* swizzle) {
         res.vector = inner_swizzle->Object();
     }
     return res;
+}
+
+bool ContainsSwizzleView(const ValueExpression* sem_expr) {
+    // Check if the current node is itself a multi-element SwizzleView (i.e. `v.xy`).
+    if (sem_expr->Type()->Is<core::type::SwizzleView>()) {
+        return true;
+    }
+
+    // Check if the current node is a single-element swizzle accessing a SwizzleView (i.e.
+    // `v.xy.y`).
+    if (auto* swizzle = sem_expr->As<Swizzle>()) {
+        if (swizzle->Object()->Type()->Is<core::type::SwizzleView>()) {
+            return true;
+        }
+    }
+
+    // Check if the current node is an index accessor indexing into a SwizzleView (i.e. `v.xy[0]`).
+    if (auto* index = sem_expr->As<IndexAccessorExpression>()) {
+        if (index->Object()->Type()->Is<core::type::SwizzleView>()) {
+            return true;
+        }
+    }
+
+    // No other sem nodes can contain SwizzleViews as ancestors.
+    return false;
 }
 
 }  // namespace tint::sem

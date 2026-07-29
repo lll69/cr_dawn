@@ -249,7 +249,21 @@ TEST_F(ResolverSwizzleAssignmentTest, SwizzleAssignment_Indexed_FeatureDisabled)
     Resolver resolver{this, allowed_features};
     EXPECT_FALSE(resolver.Resolve());
     EXPECT_EQ(resolver.error(),
-              R"(error: cannot assign to value of type 'swizzle<private, f32, read_write, 3, 1>')");
+              R"(error: cannot assign to value of type 'ref<private, f32, read_write>')");
+}
+
+TEST_F(ResolverSwizzleAssignmentTest, SwizzleAssignment_ChainedSingle_FeatureDisabled) {
+    // var v : vec4f;
+    // v.xy.y = 1.0;
+    GlobalVar("v", ty.vec4<f32>(), core::AddressSpace::kPrivate);
+    WrapInFunction(Assign(MemberAccessor(Source{{1, 2}}, MemberAccessor("v", "xy"), "y"), 1_f));
+
+    wgsl::AllowedFeatures allowed_features{};
+
+    Resolver resolver{this, allowed_features};
+    EXPECT_FALSE(resolver.Resolve());
+    EXPECT_EQ(resolver.error(),
+              R"(1:2 error: cannot assign to value of type 'ref<private, f32, read_write>')");
 }
 
 }  // namespace

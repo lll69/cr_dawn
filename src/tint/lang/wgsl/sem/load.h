@@ -41,17 +41,23 @@ class Load final : public Castable<Load, ValueExpression> {
     /// @param source the source expression being loaded from
     /// @param statement the statement that owns this expression
     /// @param stage the earliest evaluation stage for the expression
-    Load(const ValueExpression* source, const Statement* statement, core::EvaluationStage stage);
+    /// @param is_ephemeral true if the load is ephemeral and should not be lowered to an IR load
+    Load(const ValueExpression* source,
+         const Statement* statement,
+         core::EvaluationStage stage,
+         bool is_ephemeral = false);
 
     /// Constructor
     /// @param source the source expression being loaded from
     /// @param type the resolved type of the load
     /// @param statement the statement that owns this expression
     /// @param stage the earliest evaluation stage for the expression
+    /// @param is_ephemeral true if the load is ephemeral and should not be lowered to an IR load
     Load(const ValueExpression* source,
          const core::type::Type* type,
          const Statement* statement,
-         core::EvaluationStage stage);
+         core::EvaluationStage stage,
+         bool is_ephemeral = false);
 
     /// Destructor
     ~Load() override;
@@ -59,8 +65,12 @@ class Load final : public Castable<Load, ValueExpression> {
     /// @return the source object being loaded
     const ValueExpression* Source() const { return source_; }
 
+    /// @return true if the load is ephemeral and should not be lowered to an IR load
+    bool IsEphemeral() const { return is_ephemeral_; }
+
   private:
     ValueExpression const* const source_;
+    const bool is_ephemeral_;
 };
 
 }  // namespace tint::sem

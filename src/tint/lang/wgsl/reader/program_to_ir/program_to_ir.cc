@@ -966,9 +966,9 @@ class Impl {
             void Bind(const ast::Expression* expr, core::ir::Value* value) {
                 auto* sem = impl.program_.Sem().Get<sem::Load>(expr);
                 // If this expression maps to sem::Load, insert a load instruction to get the
-                // result, unless the source is a swizzle view. The swizzle view's Load sem node is
+                // result, unless the load is ephemeral. The ephemeral Load sem node is
                 // just a temporary wrapper to satisfy early type checking and can now be ignored.
-                if (sem && !sem->Source()->Type()->Is<core::type::SwizzleView>()) {
+                if (sem && !sem->IsEphemeral()) {
                     auto* load = impl.builder_.Load(value);
                     impl.current_block_->Append(load);
                     value = load->Result();

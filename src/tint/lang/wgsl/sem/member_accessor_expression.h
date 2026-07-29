@@ -121,6 +121,12 @@ struct CollapsedSwizzle {
 /// @returns the collapsed swizzle
 CollapsedSwizzle CollapseLhsSwizzle(const Swizzle* swizzle);
 
+/// Checks if the sem node contains a SwizzleView.
+///
+/// @param sem_expr the semantic expression to check
+/// @returns true if @p sem_expr contains any swizzle views
+bool ContainsSwizzleView(const ValueExpression* sem_expr);
+
 }  // namespace tint::sem
 
 #endif  // SRC_TINT_LANG_WGSL_SEM_MEMBER_ACCESSOR_EXPRESSION_H_
