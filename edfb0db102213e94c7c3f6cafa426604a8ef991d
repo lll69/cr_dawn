@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3555511f_ea6860e5",
+        "filename": "src/dawn/native/d3d11/BindGroupTrackerD3D11.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1003501
+      },
+      "writtenOn": "2026-07-29T19:07:42Z",
+      "side": 1,
+      "message": "\u003e Do you have any stack traces or flame graphs that show what\u0027s costly about ComPtr in particular?\n\nHere is a profiling of running Skia\u0027s benchmarks. AddRef and Release are top 2 functions inside `BindGroupTracker::Apply`:\nhttps://share.firefox.dev/44Qqpr4\n\nThe thing is that they are mostly useless function calls since `BindGroupTracker` is only transient inside command buffer\u0027s submission. And the D3D11 API calls (`VSSetShaderResources`, etc) are already holding the refs.",
+      "parentUuid": "b63d3e9b_19659bb4",
+      "range": {
+        "startLine": 104,
+        "startChar": 63,
+        "endLine": 105,
+        "endChar": 65
+      },
+      "revId": "edfb0db102213e94c7c3f6cafa426604a8ef991d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d55299ef_37c879d5",
         "filename": "src/dawn/native/d3d11/BufferD3D11.h",
         "patchSetId": 3
@@ -37,6 +61,30 @@
       "writtenOn": "2026-07-29T18:41:27Z",
       "side": 1,
       "message": "If this is ever implemented, we will likely get UAFs now that raw pointers to the cached objects are given out.",
+      "range": {
+        "startLine": 364,
+        "startChar": 0,
+        "endLine": 364,
+        "endChar": 71
+      },
+      "revId": "edfb0db102213e94c7c3f6cafa426604a8ef991d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24f2a89e_642b655a",
+        "filename": "src/dawn/native/d3d11/BufferD3D11.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1003501
+      },
+      "writtenOn": "2026-07-29T19:07:42Z",
+      "side": 1,
+      "message": "The resource slots tracked inside `BindGroupTracker`, their corresponding APIs like `*SetShaderResources`, `CSSetUnorderedAccessView`, etc, are already holding the ref implicitly. Thus holding another ref in the respective `BindGroupTracker`\u0027s cache slots is a waste IMO.\n\n`BindGroupTracker`\u0027s `BindingSlot` cache works like this:\n```\n  if (slot[idx] !\u003d res) {\n     `SetShaderResources(res)` -\u003e this already holds the ref\n     slot[idx] \u003d res; --\u003e another AddRef\n  }\n```\n\nIf you\u0027re worried the Buffer\u0027s returned view ptrs might be misused in another class, maybe we can make it a bit safer like:\n```\nvoid Buffer::UseAsSRV([](ID3D11ShaderResourceView* view){ ... })\n```",
+      "parentUuid": "d55299ef_37c879d5",
       "range": {
         "startLine": 364,
         "startChar": 0,
