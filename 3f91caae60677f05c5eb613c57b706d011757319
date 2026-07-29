@@ -109,6 +109,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5fd12cfd_ab2463bf",
+        "filename": "src/dawn/native/metal/ShaderModuleMTL.mm",
+        "patchSetId": 1
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-29T19:43:44Z",
+      "side": 1,
+      "message": "\u003e In MSL, we take all of those var\u003cworkgroup\u003e variables and combine them into a single struct \n\nSurely Metal would have to internally do the same thing - pack all of the workgroup memory allocations into the actual workgroup memory space. Since we do it ourselves we don\u0027t run into that, but seems like it would be a problem anyway? Hence seems like the spec should care about it. It\u0027s essentially the compute equivalent of [\"color attachment bytes per sample\"](https://gpuweb.github.io/gpuweb/#abstract-opdef-calculating-color-attachment-bytes-per-sample).\n\n\u003e We\u0027ve discussed what to do with the alignment/size of workgroup structs a bunch on the Tint team\n\nIt makes sense to keep the declared layout inside the struct, and certainly if `bufferView` is allowed on workgroup memory (definitely useful). But still seems like we could \"ignore\" the top-level alignments of the workgroup variables\u0027 types when laying out the combined struct - not trivially, but seems possible.",
+      "parentUuid": "b0e83dc6_d27f210c",
+      "revId": "3f91caae60677f05c5eb613c57b706d011757319",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "919d37b0_e0afa99b",
         "filename": "src/dawn/native/metal/ShaderModuleMTL.mm",
         "patchSetId": 1
