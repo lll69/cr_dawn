@@ -912,6 +912,13 @@ static constexpr ToggleEnumAndInfoList kToggleNameAndInfoList = {{
       "Backend will automatically map the buffer when it's not in use by GPU, to allow "
       "front-end's MapAsync and Unmap calls to become cheap without acquiring any lock internally.",
       "https://crbug.com/dawn/481158754", ToggleStage::Device}},
+    {Toggle::UseTransferBufferFromWire,
+     {"use_transfer_buffer_from_wire",
+      "Allow importing a transfer buffer from wire as a Dawn buffer. On Windows it means we can "
+      "transfer buffer mapped data with shared memory file mapping handle in dawn_wire and import "
+      "the file mapping handle into Dawn native as an object of shared buffer memory. This is "
+      "experimental and only intended for testing.",
+      "https://crbug.com/dawn/386255678", ToggleStage::Device}},
 
     // Comment to separate the }} so it is clearer what to copy-paste to add a toggle.
 }};

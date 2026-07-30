@@ -315,6 +315,16 @@ void Device::SetFeatures(Span<const wgpu::FeatureName> features) {
     mLimitsAndFeatures.SetFeatures(features);
 }
 
+bool Device::UseTransferBufferFromWire() const {
+    return mUseTransferBufferFromWire;
+}
+
+void Device::SetUseTransferBufferFromWire(bool hasTransferBufferFromWireToggle) {
+    mUseTransferBufferFromWire =
+        hasTransferBufferFromWireToggle &&
+        mLimitsAndFeatures.HasFeature(wgpu::FeatureName::SharedBufferMemoryFromWindowsHandle);
+}
+
 void Device::HandleError(WGPUErrorType errorType, WGPUStringView message) {
     const auto device = ToAPI(this);
     mCallbackInfos.CallErrorCallback(&device, errorType, message);
