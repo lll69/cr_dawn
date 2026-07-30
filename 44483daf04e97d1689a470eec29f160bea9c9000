@@ -52,6 +52,24 @@
       "parentUuid": "105f68a3_b2ea8e49",
       "revId": "44483daf04e97d1689a470eec29f160bea9c9000",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65e251d2_09ee296d",
+        "filename": "src/tint/lang/wgsl/resolver/attribute_validation_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1711,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2026-07-30T18:12:52Z",
+      "side": 0,
+      "message": "I see the next CL now. I guess this doesn\u0027t parse, so no need to test here.",
+      "parentUuid": "367b72a2_3114ba5c",
+      "revId": "44483daf04e97d1689a470eec29f160bea9c9000",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
