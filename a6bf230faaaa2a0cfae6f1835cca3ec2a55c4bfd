@@ -18,6 +18,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c88e00fd_69b0e21a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 4889860
+      },
+      "writtenOn": "2026-07-30T18:31:03Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "636885f2_5e125e15",
+      "revId": "a6bf230faaaa2a0cfae6f1835cca3ec2a55c4bfd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e5fd12e7_c267b9fa",
@@ -76,6 +94,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "39d40bd4_89b017a3",
+        "filename": "src/dawn/common/AlignedAlloc.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 4889860
+      },
+      "writtenOn": "2026-07-30T18:31:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a3879866_8250f2ee",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 0
+      },
+      "revId": "a6bf230faaaa2a0cfae6f1835cca3ec2a55c4bfd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ce3d85c4_140d05f6",
@@ -89,6 +131,30 @@
       "writtenOn": "2026-07-30T12:08:15Z",
       "side": 1,
       "message": "Without refactoring `Slab` to accept spans, converting `AlignedAlloc` to return a span only to immediately call `.data()` negates the benefits of this patch. Creating temporary spans using `DAWN_UNSAFE_TODO` that immediately decay back to raw pointers adds boilerplate without improving memory safety.",
+      "range": {
+        "startLine": 282,
+        "startChar": 67,
+        "endLine": 282,
+        "endChar": 74
+      },
+      "revId": "a6bf230faaaa2a0cfae6f1835cca3ec2a55c4bfd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3dff7f6d_e5505751",
+        "filename": "src/dawn/common/SlabAllocator.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 4889860
+      },
+      "writtenOn": "2026-07-30T18:31:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ce3d85c4_140d05f6",
       "range": {
         "startLine": 282,
         "startChar": 67,
