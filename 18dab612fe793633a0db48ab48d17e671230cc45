@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b00e9531_b14a05bc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001591
+      },
+      "writtenOn": "2026-07-30T21:18:20Z",
+      "side": 1,
+      "message": "LGTM. This is really unfortunate, but as was discussed offline hopefully this is a relatively rare case to run up against. I would expect most NPOT Depth/Stencil textures would be used to match the canvas size for a typical forward or gbuffer pass, and those would almost never use mip levels. Mip level usage may be more common for shadow maps, but those are much more likely to be POT sizes and often use atlases rather than mip levels.",
+      "revId": "18dab612fe793633a0db48ab48d17e671230cc45",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
