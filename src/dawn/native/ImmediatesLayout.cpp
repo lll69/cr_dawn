@@ -28,8 +28,8 @@
 #include "src/dawn/native/ImmediatesLayout.h"
 
 namespace dawn::native {
-uint32_t GetImmediateIndexInPipeline(const uint32_t layoutOffset,
-                                     const ImmediateMask& pipelineImmediateMask) {
-    return uint32_t((((1u << layoutOffset) - 1u) & pipelineImmediateMask).count());
+size_t GetImmediateIndexInPipeline(uint32_t layoutOffset,
+                                   const ImmediateMask& pipelineImmediateMask) {
+    return (((1u << layoutOffset) - 1u) & pipelineImmediateMask).count();
 }
 }  // namespace dawn::native
