@@ -113,6 +113,30 @@
       },
       "revId": "cb79084357547760839758b316d0ef7640729e56",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a49eb183_6bf8fcc1",
+        "filename": "src/tint/lang/hlsl/writer/raise/split_workgroup_atomics.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1002266
+      },
+      "writtenOn": "2026-07-30T20:31:28Z",
+      "side": 1,
+      "message": "Haven\u0027t reviewed yet, but this came up as ambiguous in SPIR-V, so we should decide if want this or not and make sure it\u0027s validated.",
+      "parentUuid": "d730137e_b732da1b",
+      "range": {
+        "startLine": 421,
+        "startChar": 0,
+        "endLine": 423,
+        "endChar": 9
+      },
+      "revId": "cb79084357547760839758b316d0ef7640729e56",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
