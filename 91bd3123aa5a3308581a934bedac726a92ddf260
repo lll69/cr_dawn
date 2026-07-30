@@ -70,6 +70,30 @@
       },
       "revId": "91bd3123aa5a3308581a934bedac726a92ddf260",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb83b891_54f77cd4",
+        "filename": "src/dawn/native/BindGroupLayoutInternal.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-30T17:28:09Z",
+      "side": 1,
+      "message": "weird, I guess it\u0027s not guaranteed that that expression will execute in constexpr. I thought it would at least be consistent though.",
+      "parentUuid": "921e237f_c54b09f1",
+      "range": {
+        "startLine": 217,
+        "startChar": 0,
+        "endLine": 218,
+        "endChar": 86
+      },
+      "revId": "91bd3123aa5a3308581a934bedac726a92ddf260",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
