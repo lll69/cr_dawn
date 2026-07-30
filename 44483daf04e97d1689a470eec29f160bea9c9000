@@ -16,6 +16,24 @@
       "message": "Why remove this test?",
       "revId": "44483daf04e97d1689a470eec29f160bea9c9000",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "105f68a3_b2ea8e49",
+        "filename": "src/tint/lang/wgsl/resolver/attribute_validation_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1711,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2026-07-30T18:11:11Z",
+      "side": 0,
+      "message": "See next CL.",
+      "parentUuid": "367b72a2_3114ba5c",
+      "revId": "44483daf04e97d1689a470eec29f160bea9c9000",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
