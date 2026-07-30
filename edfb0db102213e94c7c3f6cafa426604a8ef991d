@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "05cde266_61fce011",
+        "filename": "src/dawn/native/d3d11/BindGroupTrackerD3D11.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1003501
+      },
+      "writtenOn": "2026-07-30T09:11:50Z",
+      "side": 1,
+      "message": "On some of my other PCs, AddRef/Release consume significantly `Queue::Submit`\u0027s time (17%) https://share.firefox.dev/4h0wwQM\n\nNote: This excludes `ID3D11Fence::Signal`\u0027s time in `Queue::Submit`. Unlike skia\u0027s nanobench. `ID3D11Fence` is not used in chrome.\n\nThere are some other options I can think of if we don\u0027t want raw ptrs:\n- use non-atomic ref count wrapper for the COM ptr.\n- use unique token (integer) for each view. This can be used to avoid redundant bindings instead of checking raw ptrs\u0027 values.",
+      "parentUuid": "3555511f_ea6860e5",
+      "range": {
+        "startLine": 104,
+        "startChar": 63,
+        "endLine": 105,
+        "endChar": 65
+      },
+      "revId": "edfb0db102213e94c7c3f6cafa426604a8ef991d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d55299ef_37c879d5",
         "filename": "src/dawn/native/d3d11/BufferD3D11.h",
         "patchSetId": 3
