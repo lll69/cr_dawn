@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2d83d82_3beb8dce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2026-07-30T19:38:47Z",
+      "side": 1,
+      "message": "LGTM.\n\nI can imagine the fuzzer finding some other ways to use a constant directly that would bypass the var/let/construct cases you\u0027ve covered here (e.g. passing a large array constant to a function parameter), but we can deal with them as/when they come up.",
+      "revId": "092858b212dc62b2412f75c33ef8dbe3c86db55b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b9aa6402_fbcb12e1",
