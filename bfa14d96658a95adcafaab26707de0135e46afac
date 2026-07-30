@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f6a2454_a016b183",
+        "filename": "src/tint/lang/core/intrinsic/table_data.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 617,
+      "author": {
+        "id": 3470507
+      },
+      "writtenOn": "2026-07-30T11:33:30Z",
+      "side": 0,
+      "message": "I think the performance issue would block this.\n\nSince this patch is adding one \"UNSAFE_TODO\", we can achieve something similar by restoring the original patch, but:\n- Without the TINT_BEGIN_DISABLE_WARNING\n- Folding the pointer arithmetic into:\n```\n    template \u003ctypename IndexType\u003e\n    DAWN_ALWAYS_INLINE auto\u0026 NextMatcher() {\n        // Incrementing matcher_indices_ triggers unsafe buffer warnings.\n        // Pointer arithmetic is retained here because this section is performance-critical.\n        IndexType matcher_index{DAWN_UNSAFE_TODO(*matcher_indices_++).value};\n        return data[matcher_index];\n    }\n```\n- Using it:\n```\ninline const core::type::Type* MatchState::Type(const core::type::Type* ty) {\n    return NextMatcher\u003cTypeMatcherIndex\u003e().match(*this, ty);\n}\n\ninline Number MatchState::Num(Number number) {\n    return NextMatcher\u003cNumberMatcherIndex\u003e().match(*this, number);\n}\n\ninline void MatchState::PrintType(StyledText\u0026 out) {\n    NextMatcher\u003cTypeMatcherIndex\u003e().print(this, out);\n}\n\ninline void MatchState::PrintNum(StyledText\u0026 out) {\n    NextMatcher\u003cNumberMatcherIndex\u003e().print(this, out);\n}\n```\n\n\nWhat do you think?",
+      "range": {
+        "startLine": 617,
+        "startChar": 0,
+        "endLine": 617,
+        "endChar": 90
+      },
+      "revId": "bfa14d96658a95adcafaab26707de0135e46afac",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
