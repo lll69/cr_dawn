@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0902f40_24800fc3",
+        "filename": "src/dawn/wire/client/Instance.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 4303746
+      },
+      "writtenOn": "2026-07-30T02:14:23Z",
+      "side": 0,
+      "message": "This was already returning this as a span, why the change to a raw pointer?",
+      "range": {
+        "startLine": 319,
+        "startChar": 54,
+        "endLine": 319,
+        "endChar": 64
+      },
+      "revId": "aa4568ebc454ae6d5660b8a05871e81690c3c60f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
