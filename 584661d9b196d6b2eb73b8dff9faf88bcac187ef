@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b92f2cf6_ae2f2fa0",
+        "filename": "src/dawn/native/ImmediatesLayout.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2026-07-30T23:52:36Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by ClangTidy: check: readability-avoid-const-params-in-decls\n\nparameter \u0027layoutOffset\u0027 is cons...\n\ncheck: readability-avoid-const-params-in-decls\n\nparameter \u0027layoutOffset\u0027 is const-qualified in the function declaration; const-qualification of parameters only has an effect in function definitions (https://clang.llvm.org/extra/clang-tidy/checks/readability/avoid-const-params-in-decls.html)\n\n(Note: You can add `Skip-Clang-Tidy-Checks: readability-avoid-const-params-in-decls` footer to the CL description to skip the check)\n\n(Lint observed on `linux-clang-tidy-rel`, but not on `android-clang-tidy-rel`)",
+      "range": {
+        "startLine": 108,
+        "startChar": 0,
+        "endLine": 109,
+        "endChar": 0
+      },
+      "revId": "584661d9b196d6b2eb73b8dff9faf88bcac187ef",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
