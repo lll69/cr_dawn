@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7626e3c1_dfedb50a",
+        "filename": "src/dawn/tests/unittests/replay/CaptureWalkerTests.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1002831
+      },
+      "writtenOn": "2026-07-30T18:13:02Z",
+      "side": 1,
+      "message": "I think this needs to be `Span\u003cconst uint8\u003e`. I also think the `dawn` namespace could potentially be removed.",
+      "range": {
+        "startLine": 181,
+        "startChar": 14,
+        "endLine": 181,
+        "endChar": 33
+      },
+      "revId": "4176b893f37f689bef9900e809fa116b372e3e66",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
