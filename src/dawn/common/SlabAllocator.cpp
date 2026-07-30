@@ -35,6 +35,7 @@
 #include "src/dawn/common/Math.h"
 #include "src/utils/assert.h"
 #include "src/utils/compiler.h"
+#include "src/utils/span.h"
 
 namespace dawn {
 
@@ -46,7 +47,7 @@ SlabAllocatorImpl::IndexLinkNode::IndexLinkNode(Index index, Index nextIndex)
 // Slab
 
 SlabAllocatorImpl::Slab::Slab() = default;
-SlabAllocatorImpl::Slab::Slab(char allocation[], IndexLinkNode* head)
+SlabAllocatorImpl::Slab::Slab(dawn::Span<std::byte> allocation, IndexLinkNode* head)
     : allocation(allocation), freeList(head) {}
 
 SlabAllocatorImpl::Slab::Slab(Slab&& rhs) = default;
@@ -62,7 +63,7 @@ SlabAllocatorImpl::SentinelSlab::~SentinelSlab() {
         Slab* slab = next;
         slab->Splice();
         DAWN_ASSERT(slab->blocksInUse == 0);
-        char* allocation = slab->allocation;
+        dawn::Span<std::byte> allocation = slab->allocation;
         slab->~Slab();  // Placement delete.
         AlignedFree(allocation);
     }
@@ -182,7 +183,7 @@ void SlabAllocatorImpl::DeleteEmptySlabs() {
 
                 // Remove from list and then delete to avoid dangling pointers.
                 current->Splice();
-                char* allocation = current->allocation;
+                dawn::Span<std::byte> allocation = current->allocation;
                 current->~Slab();
                 AlignedFree(allocation);
 
@@ -264,9 +265,8 @@ void SlabAllocatorImpl::GetNewSlab() {
         return;
     }
 
-    char* alignedPtr = static_cast<char*>(AlignedAlloc(mTotalAllocationSize, mAllocationAlignment));
-
-    char* dataStart = DAWN_UNSAFE_TODO(alignedPtr + mSlabBlocksOffset);
+    dawn::Span<std::byte> alignedSpan = AlignedAlloc(mTotalAllocationSize, mAllocationAlignment);
+    char* dataStart = ReinterpretSpan<char>(alignedSpan).subspan(mSlabBlocksOffset).data();
 
     IndexLinkNode* node = NodeFromObject(dataStart);
     for (Index i = 0; i < mBlocksPerSlab; ++i) {
@@ -277,7 +277,7 @@ void SlabAllocatorImpl::GetNewSlab() {
         OffsetFrom(node, checked_cast<std::make_signed_t<Index>>(mBlocksPerSlab - 1));
     lastNode->nextIndex = kInvalidIndex;
 
-    mAvailableSlabs.Prepend(new (alignedPtr) Slab(alignedPtr, node));
+    mAvailableSlabs.Prepend(new (alignedSpan.data()) Slab(alignedSpan, node));
 }
 
 }  // namespace dawn

@@ -27,40 +27,48 @@
 
 #include "src/dawn/common/AlignedAlloc.h"
 
+#include <cstddef>
 #include <cstdlib>
 
 #include "src/dawn/common/Math.h"
 #include "src/utils/assert.h"
+#include "src/utils/compiler.h"
 #include "src/utils/platform.h"
+#include "src/utils/span.h"
 
 namespace dawn {
 
-void* AlignedAlloc(size_t size, size_t alignment) {
+dawn::Span<std::byte> AlignedAlloc(size_t size, size_t alignment) {
     DAWN_CHECK(size > 0);
     DAWN_CHECK(IsPowerOfTwo(alignment));
     DAWN_CHECK(size % alignment == 0);
 
 #if DAWN_PLATFORM_IS(WINDOWS)
-    return _aligned_malloc(size, alignment);
+    void* ptr = _aligned_malloc(size, alignment);
 
 #elif DAWN_PLATFORM_IS(ANDROID)
     // Currently std::aligned_alloc() is not supported on the Android build of Chromium. Luckily,
     // memalign() on Android returns pointers which can safely be used with free(), so we can use it
     // instead.
-    return memalign(alignment, size);
+    void* ptr = memalign(alignment, size);
 
 #else
-    return aligned_alloc(alignment, size);
+    void* ptr = aligned_alloc(alignment, size);
 
 #endif
+    if (ptr == nullptr) {
+        return dawn::Span<std::byte>();
+    }
+    // SAFETY: The system allocator allocates at least `size` bytes of memory for `ptr`.
+    return DAWN_UNSAFE_BUFFERS(dawn::Span<std::byte>(static_cast<std::byte*>(ptr), size));
 }
 
-void AlignedFree(void* alignedPtr) {
+void AlignedFree(dawn::Span<std::byte> alignedSpan) {
 #if DAWN_PLATFORM_IS(WINDOWS)
-    _aligned_free(alignedPtr);
+    _aligned_free(alignedSpan.data());
 
 #else
-    free(alignedPtr);
+    free(alignedSpan.data());
 
 #endif
 }

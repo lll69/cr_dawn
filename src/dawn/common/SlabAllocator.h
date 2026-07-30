@@ -38,6 +38,7 @@
 #include "src/dawn/common/Numeric.h"
 #include "src/dawn/common/PlacementAllocated.h"
 #include "src/utils/numeric.h"
+#include "src/utils/span.h"
 
 namespace dawn {
 
@@ -107,13 +108,13 @@ class SlabAllocatorImpl {
         // | ---------- allocation --------- |
         // | pad | Slab | data ------------> |
         Slab();
-        Slab(char allocation[], IndexLinkNode* head);
+        Slab(dawn::Span<std::byte> allocation, IndexLinkNode* head);
         Slab(Slab&& rhs);
 
         // Extract the Slab from the linked list.
         void Splice();
 
-        raw_ptr<char> allocation = nullptr;
+        dawn::Span<std::byte> allocation = {};
         raw_ptr<IndexLinkNode> freeList = nullptr;
 
         raw_ptr<Slab> prev = nullptr;

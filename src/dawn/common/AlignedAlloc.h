@@ -28,7 +28,10 @@
 #ifndef SRC_DAWN_COMMON_ALIGNED_ALLOC_H_
 #define SRC_DAWN_COMMON_ALIGNED_ALLOC_H_
 
+#include <cstddef>
 #include <cstdlib>
+
+#include "src/utils/span.h"
 
 namespace dawn {
 
@@ -54,15 +57,15 @@ namespace dawn {
 // The `size` parameter must be an integral multiple of `alignment`.
 // Note that the memory allocated by `dawn::AlignedAlloc()` can only be deallocated by
 // `dawn::AlignedFree()` otherwise on Windows the aligned memory may not be reclaimed correctly.
-void* AlignedAlloc(size_t size, size_t alignment);
+dawn::Span<std::byte> AlignedAlloc(size_t size, size_t alignment);
 
 // Deallocate memory allocated by `AlignedAlloc`.
-void AlignedFree(void* alignedPtr);
+void AlignedFree(dawn::Span<std::byte> alignedSpan);
 
 // Deleter for use with unique_ptr. E.g., use as
 //   std::unique_ptr<Foo, dawn::AlignedFreeDeleter> foo;
 struct AlignedFreeDeleter {
-    inline void operator()(void* ptr) const { AlignedFree(ptr); }
+    inline void operator()(dawn::Span<std::byte> alignedSpan) const { AlignedFree(alignedSpan); }
 };
 
 }  // namespace dawn
