@@ -29,15 +29,16 @@
 
 #include <memory>
 #include <string>
+#include <string_view>
 #include <utility>
 
-#include "absl/types/span.h"  // TODO(343500108): Use std::span when we have C++20.
 #include "dawn/wire/client/webgpu.h"
 #include "partition_alloc/pointers/raw_ptr.h"
 #include "src/dawn/common/StringViewUtils.h"
 #include "src/dawn/wire/client/Client.h"
 #include "src/utils/compiler.h"
 #include "src/utils/log.h"
+#include "src/utils/span.h"
 
 namespace dawn::wire::client {
 namespace {
@@ -46,12 +47,15 @@ class RequestDeviceEvent : public TrackedEvent {
   public:
     static constexpr EventType kType = EventType::RequestDevice;
 
-    RequestDeviceEvent(const WGPURequestDeviceCallbackInfo& callbackInfo, Ref<Device> device)
+    RequestDeviceEvent(const WGPURequestDeviceCallbackInfo& callbackInfo,
+                       Ref<Device> device,
+                       bool hasTransferBufferFromWireToggle)
         : TrackedEvent(callbackInfo.mode),
           mCallback(callbackInfo.callback),
           mUserdata1(callbackInfo.userdata1),
           mUserdata2(callbackInfo.userdata2),
-          mDevice(std::move(device)) {}
+          mDevice(std::move(device)),
+          mHasTransferBufferFromWireToggle(hasTransferBufferFromWireToggle) {}
 
     EventType GetType() override { return kType; }
 
@@ -69,6 +73,7 @@ class RequestDeviceEvent : public TrackedEvent {
             // TODO(https://crbug.com/526537254): Spanify/Cppify the wire commands API.
             mDevice->SetFeatures(DAWN_UNSAFE_TODO(Span<const wgpu::FeatureName>(
                 reinterpret_cast<const wgpu::FeatureName*>(features), featuresCount)));
+            mDevice->SetUseTransferBufferFromWire(mHasTransferBufferFromWireToggle);
         }
         return WireResult::Success;
     }
@@ -119,7 +124,32 @@ class RequestDeviceEvent : public TrackedEvent {
     // ownership of it until either an error occurs at which point the Event cleans it up, or it
     // returns the device to the user who then takes ownership as the Event goes away.
     Ref<Device> mDevice;
+    bool mHasTransferBufferFromWireToggle = false;
 };
+
+bool HasUseTransferBufferFromWireToggle(const DeviceDescriptor* descriptor) {
+    if (descriptor == nullptr) {
+        return false;
+    }
+
+    for (const auto* chain = descriptor->nextInChain; chain != nullptr;
+         chain = chain->nextInChain) {
+        if (chain->sType == wgpu::SType::DawnTogglesDescriptor) {
+            const auto* togglesDesc = reinterpret_cast<const wgpu::DawnTogglesDescriptor*>(chain);
+            // SAFETY: Below is safe as `enabledToggleCount` is the number of elements in
+            // `enabledToggles`.
+            for (const auto* toggle : DAWN_UNSAFE_BUFFERS(Span<const char* const>(
+                     togglesDesc->enabledToggles, togglesDesc->enabledToggleCount))) {
+                if (std::string_view(toggle) == "use_transfer_buffer_from_wire") {
+                    return true;
+                }
+            }
+            break;
+        }
+    }
+
+    return false;
+}
 
 }  // anonymous namespace
 
@@ -280,8 +310,10 @@ Future Adapter::APIRequestDevice(const DeviceDescriptor* descriptor,
                                  const WGPURequestDeviceCallbackInfo& callbackInfo) {
     Client* client = GetClient();
     Ref<Device> device = client->Make<Device>(GetInstance(), this, descriptor);
-    auto [futureIDInternal, tracked] =
-        GetEventManager().TrackEvent(AcquireRef(new RequestDeviceEvent(callbackInfo, device)));
+
+    const bool hasTransferBufferFromWireToggle = HasUseTransferBufferFromWireToggle(descriptor);
+    auto [futureIDInternal, tracked] = GetEventManager().TrackEvent(
+        AcquireRef(new RequestDeviceEvent(callbackInfo, device, hasTransferBufferFromWireToggle)));
     if (!tracked) {
         return {futureIDInternal};
     }
@@ -293,6 +325,14 @@ Future Adapter::APIRequestDevice(const DeviceDescriptor* descriptor,
         wireDescriptor = *descriptor;
         wireDescriptor.deviceLostCallbackInfo = {};
         wireDescriptor.uncapturedErrorCallbackInfo = {};
+
+        // The DawnTogglesDescriptor is consumed by the wire client (see
+        // HasUseTransferBufferFromWireToggle) and is not part of the wire protocol, so unlink it
+        // from the chain to avoid serializing an unknown sType to the server.
+        while (wireDescriptor.nextInChain != nullptr &&
+               wireDescriptor.nextInChain->sType == wgpu::SType::DawnTogglesDescriptor) {
+            wireDescriptor.nextInChain = wireDescriptor.nextInChain->nextInChain;
+        }
     }
 
     AdapterRequestDeviceCmd cmd;

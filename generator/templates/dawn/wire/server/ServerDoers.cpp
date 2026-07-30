@@ -108,6 +108,17 @@ namespace dawn::wire::server {
                             mProcs->deviceDestroy(data.handle);
                         {% endif %}
                         Release(data.handle);
+                        {% if type.name.get() == "buffer" %}
+                            //* Release the SharedBufferMemory created for the transfer-buffer path,
+                            //* if any. It is otherwise only released on the explicit buffer.Destroy()
+                            //* path (see Server::PreHandleBufferDestroy), so drop it here as well to
+                            //* avoid leaking native objects when the buffer is freed by dropping its
+                            //* last client reference.
+                            if (data.sharedBufferMemoryForTransferBuffer != nullptr) {
+                                mProcs->sharedBufferMemoryRelease(
+                                    data.sharedBufferMemoryForTransferBuffer);
+                            }
+                        {% endif %}
                     }
                     return WireResult::Success;
                 }

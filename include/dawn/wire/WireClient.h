@@ -135,6 +135,11 @@ class DAWN_WIRE_EXPORT MemoryTransferService {
         // wgpu::Buffer::GetMappedRange().
         virtual std::span<std::byte> GetData() const = 0;
 
+        // Returns true if GetData() aliases memory that is directly shared with the server (e.g. a
+        // shared transfer buffer). Such memory must not be overwritten on free because the server
+        // may still read it.
+        virtual bool IsDataSharedWithServer() const;
+
         // Get the required serialization size for SerializeDataUpdate for the range [offset, offset
         // + size)
         virtual size_t GetSerializeDataUpdateSize(size_t offset, size_t size) const = 0;
@@ -166,6 +171,24 @@ class DAWN_WIRE_EXPORT MemoryTransferService {
         MemoryHandle(const MemoryHandle&) = delete;
         MemoryHandle& operator=(const MemoryHandle&) = delete;
     };
+
+    class DAWN_WIRE_EXPORT TransferBuffer {
+      public:
+        virtual ~TransferBuffer();
+        virtual void Release();
+
+        virtual size_t SerializeCreateSize() const;
+        virtual void SerializeCreate(std::span<volatile std::byte> ptr) const;
+
+        virtual bool IsEmpty() const;
+        virtual std::span<std::byte> GetData() const;
+    };
+
+    virtual std::unique_ptr<TransferBuffer> CreateTransferBuffer(size_t size);
+    virtual std::unique_ptr<MemoryHandle> CreateMemoryHandleFromTransferBuffer(
+        TransferBuffer* transferBuffer);
+    virtual std::unique_ptr<MemoryTransferService::MemoryHandle>
+    CreateMemoryHandleWithTransferBuffer(TransferBuffer* transferBufferInfo);
 
   private:
     MemoryTransferService(const MemoryTransferService&) = delete;

@@ -50,6 +50,7 @@
             { "name": "device id", "type": "ObjectId", "id_type": "device" },
             { "name": "descriptor", "type": "buffer descriptor", "annotation": "const*" },
             { "name": "result", "type": "ObjectHandle", "handle_type": "buffer" },
+            { "name": "from transfer buffer", "type": "bool", "default": "false" },
             { "name": "memory handle create info length", "type": "size_t" },
             { "name": "memory handle create info", "type": "std::byte", "annotation": "const*", "length": "memory handle create info length", "skip_serialize": true}
         ],
