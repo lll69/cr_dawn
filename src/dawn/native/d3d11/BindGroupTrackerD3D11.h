@@ -130,7 +130,7 @@ class BindGroupTracker : public BindGroupTrackerBase</*CanInheritBindGroups=*/tr
         template <typename Fn>
         void Bind(uint32_t idx, T binding, Fn&& bindFunc);
 
-        uint32_t MaxBoundSlots() const { return static_cast<uint32_t>(mBoundSlots.size()); }
+        size_t MaxBoundSlots() const { return mBoundSlots.size(); }
 
       private:
         absl::InlinedVector<T, InitialCapacity> mBoundSlots;
