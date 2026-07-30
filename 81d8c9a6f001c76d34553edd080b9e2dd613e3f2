@@ -46,6 +46,30 @@
       },
       "revId": "81d8c9a6f001c76d34553edd080b9e2dd613e3f2",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9579a49b_6162e1ec",
+        "filename": "src/dawn/tests/unittests/replay/CaptureWalkerTests.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 4889860
+      },
+      "writtenOn": "2026-07-30T21:23:37Z",
+      "side": 1,
+      "message": "in fact, is a dawn::Span\u003cstd::bytes\u003e so it needs to reinterpret to a span of const uint8_t. Just removed dawn namespace.",
+      "parentUuid": "64ec99a6_c75b38b0",
+      "range": {
+        "startLine": 181,
+        "startChar": 0,
+        "endLine": 182,
+        "endChar": 75
+      },
+      "revId": "81d8c9a6f001c76d34553edd080b9e2dd613e3f2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }

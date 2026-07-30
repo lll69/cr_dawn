@@ -22,6 +22,30 @@
       },
       "revId": "4176b893f37f689bef9900e809fa116b372e3e66",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04c5de17_3bae11c6",
+        "filename": "src/dawn/tests/unittests/replay/CaptureWalkerTests.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 4889860
+      },
+      "writtenOn": "2026-07-30T21:23:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7626e3c1_dfedb50a",
+      "range": {
+        "startLine": 181,
+        "startChar": 14,
+        "endLine": 181,
+        "endChar": 33
+      },
+      "revId": "4176b893f37f689bef9900e809fa116b372e3e66",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
