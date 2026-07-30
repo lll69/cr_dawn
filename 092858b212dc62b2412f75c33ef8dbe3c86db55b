@@ -18,6 +18,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b18bf17c_7aa5851d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2026-07-30T19:51:50Z",
+      "side": 1,
+      "message": "I agree, this is only catches the more egregious/explicit cases, i.e. what is in the report, so the fuzzer will probably find workarounds, but that is what it is for 😊",
+      "parentUuid": "a2d83d82_3beb8dce",
+      "revId": "092858b212dc62b2412f75c33ef8dbe3c86db55b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b9aa6402_fbcb12e1",
@@ -35,6 +53,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "39c7f951_8431f154",
+        "filename": "src/tint/lang/core/ir/functional_validator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2026-07-30T19:51:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b9aa6402_fbcb12e1",
+      "revId": "092858b212dc62b2412f75c33ef8dbe3c86db55b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6a32a186_7c6ba20e",
@@ -48,6 +84,30 @@
       "writtenOn": "2026-07-30T19:37:36Z",
       "side": 1,
       "message": "```suggestion\n    ///\n    /// Calculates the total number elements contained in a type, i.e. the number of values required\n    /// for an initializer.\n    /// @param ty the type to calculate elements for\n    /// @returns the count of elements in the type and all of its children\n```",
+      "range": {
+        "startLine": 106,
+        "startChar": 0,
+        "endLine": 111,
+        "endChar": 7
+      },
+      "revId": "092858b212dc62b2412f75c33ef8dbe3c86db55b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca32e0fa_122e43d3",
+        "filename": "src/tint/lang/core/ir/functional_validator.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2026-07-30T19:51:50Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "6a32a186_7c6ba20e",
       "range": {
         "startLine": 106,
         "startChar": 0,
