@@ -35,6 +35,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f0e4e1a_a1d34906",
+        "filename": "src/dawn/common/AlignedAlloc.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 4889860
+      },
+      "writtenOn": "2026-07-30T17:08:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e5fd12e7_c267b9fa",
+      "revId": "a6bf230faaaa2a0cfae6f1835cca3ec2a55c4bfd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a3879866_8250f2ee",
