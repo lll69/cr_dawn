@@ -1,0 +1,85 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61a0c8c0_d0f63e11",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3470507
+      },
+      "writtenOn": "2026-07-30T11:55:21Z",
+      "side": 1,
+      "message": "Thanks!\n\nWhat do you think @kainino@chromium.org ?",
+      "revId": "372309399b8ee6df0a6df4df62f53a346e7487bc",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b75e8a51_b1b2ea64",
+        "filename": "src/dawn/native/opengl/SharedFenceEGL.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 3470507
+      },
+      "writtenOn": "2026-07-30T11:55:21Z",
+      "side": 1,
+      "message": "@cwallez@chromium.org / @kainino@chromium.org\n\nIMO. It would have been nice to have an implicit span constructor. Was this an explicit decision from your side?",
+      "range": {
+        "startLine": 65,
+        "startChar": 57,
+        "endLine": 65,
+        "endChar": 91
+      },
+      "revId": "372309399b8ee6df0a6df4df62f53a346e7487bc",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0026af2_97719b1c",
+        "filename": "src/dawn/native/opengl/UtilsEGL.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 3470507
+      },
+      "writtenOn": "2026-07-30T11:55:21Z",
+      "side": 1,
+      "message": "To be perfectly correct, we can have an ampty subspan of a non-empty span. In this case the size() is zero while data() isn\u0027t zero.\n\n\nThis doesn\u0027t happen in practise for this code, but to be perfectly robust, this might require this ternary.",
+      "range": {
+        "startLine": 118,
+        "startChar": 62,
+        "endLine": 118,
+        "endChar": 76
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "57d04e2c_a5dabfa7",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/dawn/native/opengl/UtilsEGL.cpp",
+              "range": {
+                "startLine": 118,
+                "startChar": 0,
+                "endLine": 119,
+                "endChar": 0
+              },
+              "replacement": "        sync \u003d egl.CreateSyncKHR(display-\u003eGetDisplay(), type,\n                                 attribs.empty() ? nullptr : attribs.data());\n"
+            }
+          ]
+        }
+      ],
+      "revId": "372309399b8ee6df0a6df4df62f53a346e7487bc",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
