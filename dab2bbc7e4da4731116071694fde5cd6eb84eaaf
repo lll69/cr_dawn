@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e02cbee3_c8f66fe2",
+        "filename": "src/dawn/tests/unittests/native/BlobTests.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 4303746
+      },
+      "writtenOn": "2026-07-30T02:11:09Z",
+      "side": 1,
+      "message": "nit: `\u0026dawn::ReinterpretSpan\u003cstd::byte\u003e(data)[offset]`",
+      "range": {
+        "startLine": 203,
+        "startChar": 31,
+        "endLine": 204,
+        "endChar": 91
+      },
+      "revId": "dab2bbc7e4da4731116071694fde5cd6eb84eaaf",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
