@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9aa6402_fbcb12e1",
+        "filename": "src/tint/lang/core/ir/functional_validator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2026-07-30T19:37:36Z",
+      "side": 1,
+      "message": "Should this just be an ASSERT?",
+      "revId": "092858b212dc62b2412f75c33ef8dbe3c86db55b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a32a186_7c6ba20e",
+        "filename": "src/tint/lang/core/ir/functional_validator.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2026-07-30T19:37:36Z",
+      "side": 1,
+      "message": "```suggestion\n    ///\n    /// Calculates the total number elements contained in a type, i.e. the number of values required\n    /// for an initializer.\n    /// @param ty the type to calculate elements for\n    /// @returns the count of elements in the type and all of its children\n```",
+      "range": {
+        "startLine": 106,
+        "startChar": 0,
+        "endLine": 111,
+        "endChar": 7
+      },
+      "revId": "092858b212dc62b2412f75c33ef8dbe3c86db55b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
