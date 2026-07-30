@@ -46,6 +46,30 @@
       },
       "revId": "91bd3123aa5a3308581a934bedac726a92ddf260",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "921e237f_c54b09f1",
+        "filename": "src/dawn/native/BindGroupLayoutInternal.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2026-07-30T17:22:10Z",
+      "side": 1,
+      "message": "Wonder why this didn\u0027t trigger build error on my cloudtop. sizeof(BindGroup) is size_t. But constexpr didn\u0027t truncate it?\nhttps://ci.chromium.org/ui/p/chromium/builders/try/linux-dawn-rel/59451/overview",
+      "parentUuid": "92bd699e_3cf073ef",
+      "range": {
+        "startLine": 217,
+        "startChar": 0,
+        "endLine": 218,
+        "endChar": 86
+      },
+      "revId": "91bd3123aa5a3308581a934bedac726a92ddf260",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
