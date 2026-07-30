@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "636885f2_5e125e15",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 3470507
+      },
+      "writtenOn": "2026-07-30T12:08:15Z",
+      "side": 1,
+      "message": "Thanks!I think this patch should be merged:\n\nSee the next 3 comments about asymetrical API, allocation failure bug, and the immediate decay of the span negating the positive impact the patch could have had.",
+      "revId": "a6bf230faaaa2a0cfae6f1835cca3ec2a55c4bfd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5fd12e7_c267b9fa",
+        "filename": "src/dawn/common/AlignedAlloc.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 3470507
+      },
+      "writtenOn": "2026-07-30T12:08:15Z",
+      "side": 1,
+      "message": "On allocation failure, `AlignedAlloc` constructs a `Span(nullptr, size)`. This violates span invariants (`.empty()` evaluates to false) and causes undefined behavior.",
+      "revId": "a6bf230faaaa2a0cfae6f1835cca3ec2a55c4bfd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3879866_8250f2ee",
+        "filename": "src/dawn/common/AlignedAlloc.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 3470507
+      },
+      "writtenOn": "2026-07-30T12:08:15Z",
+      "side": 1,
+      "message": "The API is now asymetrical. `AlignedAlloc` returns a span, but `AlignedFree` still expects `void*`, forcing manual `.data()` calls across call sites. That\u0027s not great.",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 0
+      },
+      "revId": "a6bf230faaaa2a0cfae6f1835cca3ec2a55c4bfd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce3d85c4_140d05f6",
+        "filename": "src/dawn/common/SlabAllocator.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 3470507
+      },
+      "writtenOn": "2026-07-30T12:08:15Z",
+      "side": 1,
+      "message": "Without refactoring `Slab` to accept spans, converting `AlignedAlloc` to return a span only to immediately call `.data()` negates the benefits of this patch. Creating temporary spans using `DAWN_UNSAFE_TODO` that immediately decay back to raw pointers adds boilerplate without improving memory safety.",
+      "range": {
+        "startLine": 282,
+        "startChar": 67,
+        "endLine": 282,
+        "endChar": 74
+      },
+      "revId": "a6bf230faaaa2a0cfae6f1835cca3ec2a55c4bfd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
