@@ -410,9 +410,9 @@ class ImmediateTracker : public T {
         for (auto&& [offset, size] : IterateRanges(this->mDirty & pipelineMask)) {
             uint32_t immediateContentStartOffset =
                 static_cast<uint32_t>(offset) * kImmediateElementByteSize;
-            uint32_t pushConstantRangeStartOffset =
+            uint32_t pushConstantRangeStartOffset = checked_cast<uint32_t>(
                 GetImmediateIndexInPipeline(static_cast<uint32_t>(offset), pipelineMask) *
-                kImmediateElementByteSize;
+                kImmediateElementByteSize);
             vk.CmdPushConstants(commandBuffer, layout, kImmediateShaderStages,
                                 pushConstantRangeStartOffset,
                                 checked_cast<uint32_t>(size * kImmediateElementByteSize),

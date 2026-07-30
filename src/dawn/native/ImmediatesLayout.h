@@ -105,8 +105,8 @@ std::optional<uint32_t> GetImmediateByteOffsetInPipelineIfAny(
     return GetImmediateByteOffsetInPipeline(ptr, pipelineImmediateMask);
 }
 
-uint32_t GetImmediateIndexInPipeline(const uint32_t layoutOffset,
-                                     const ImmediateMask& pipelineImmediateMask);
+size_t GetImmediateIndexInPipeline(const uint32_t layoutOffset,
+                                   const ImmediateMask& pipelineImmediateMask);
 
 }  // namespace dawn::native
 
