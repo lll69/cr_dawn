@@ -791,8 +791,8 @@ class ImmediateTracker : public T {
         for (auto&& [offset, size] : IterateRanges(uploadBits)) {
             uint32_t immediateContentStartOffset =
                 static_cast<uint32_t>(offset) * kImmediateElementByteSize;
-            auto location =
-                GetImmediateIndexInPipeline(static_cast<uint32_t>(offset), pipelineMask);
+            auto location = checked_cast<GLint>(
+                GetImmediateIndexInPipeline(static_cast<uint32_t>(offset), pipelineMask));
             auto count = static_cast<uint32_t>(size);
             auto value = this->mContent.template Get<uint32_t>(immediateContentStartOffset);
             DAWN_GL_TRY(gl, Uniform1uiv(location, count, value));

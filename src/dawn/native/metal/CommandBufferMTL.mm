@@ -475,7 +475,7 @@ struct StorageBufferLengthTracker {
     // This is calculated as sizeof(uint32_t) * aligned_buffer_count and represents the
     // number of bytes that need to be uploaded to the GPU buffer containing buffer lengths.
     // This size accounts for the 4-element (16-byte) alignment requirement for UBOs.
-    PerStage<uint32_t> dataSize;
+    PerStage<size_t> dataSize;
 
     // TODO(crbug.com/366291600): Remove this logic when merging
     // StorageBufferLengthTracker in ImmediateTracker.
@@ -499,11 +499,11 @@ struct StorageBufferLengthTracker {
     // to avoid uploading unused data.
     void Apply(RenderPipeline* pipeline, bool enableVertexPulling) {
         if (dirtyStages & wgpu::ShaderStage::Vertex) {
-            uint32_t bufferCount =
+            size_t bufferCount =
                 ToBackend(pipeline->GetLayout())->GetBufferBindingCount(SingleShaderStage::Vertex);
 
             if (enableVertexPulling) {
-                bufferCount += uint32_t{pipeline->GetVertexBufferCount()};
+                bufferCount += size_t{pipeline->GetVertexBufferCount()};
             }
 
             bufferCount = Align(bufferCount, 4);
@@ -512,9 +512,10 @@ struct StorageBufferLengthTracker {
         }
 
         if (dirtyStages & wgpu::ShaderStage::Fragment) {
-            uint32_t bufferCount = Align(ToBackend(pipeline->GetLayout())
-                                             ->GetBufferBindingCount(SingleShaderStage::Fragment),
-                                         4);
+            size_t bufferCount =
+                Align(size_t{ToBackend(pipeline->GetLayout())
+                                 ->GetBufferBindingCount(SingleShaderStage::Fragment)},
+                      4);
             DAWN_ASSERT(bufferCount <= data[SingleShaderStage::Fragment].size());
             dataSize[SingleShaderStage::Fragment] = sizeof(uint32_t) * bufferCount;
         }
@@ -527,8 +528,9 @@ struct StorageBufferLengthTracker {
             return;
         }
 
-        uint32_t bufferCount = Align(
-            ToBackend(pipeline->GetLayout())->GetBufferBindingCount(SingleShaderStage::Compute), 4);
+        size_t bufferCount = Align(size_t{ToBackend(pipeline->GetLayout())
+                                              ->GetBufferBindingCount(SingleShaderStage::Compute)},
+                                   4);
         DAWN_ASSERT(bufferCount <= data[SingleShaderStage::Compute].size());
         dataSize[SingleShaderStage::Compute] = sizeof(uint32_t) * bufferCount;
     }
@@ -580,7 +582,7 @@ class ImmediateTracker : public T {
         for (auto [offset, size] : IterateRanges(uploadBits)) {
             uint32_t immediateContentStartOffset =
                 static_cast<uint32_t>(offset) * kImmediateElementByteSize;
-            uint32_t immediateRangeStartOffset =
+            size_t immediateRangeStartOffset =
                 GetImmediateIndexInPipeline(static_cast<uint32_t>(offset), pipelineMask);
             WriteImmediateBlocks(stages, immediateRangeStartOffset,
                                  this->mContent.template Get<uint32_t>(immediateContentStartOffset),
@@ -597,10 +599,8 @@ class ImmediateTracker : public T {
             // Sizes must be > 0, otherwise we'll do min(index, bufferSize - 1) and underflow.
             // TODO(crbug.com/488400770): Should be able to assert that, but Graphite violates it.
 
-            WriteImmediateBlocks(
-                StageBit(stage),
-                checked_cast<uint32_t>(bufferSizeOffset / kImmediateElementByteSize),
-                lengthTracker->data[stage].data(), lengthTracker->dataSize[stage]);
+            WriteImmediateBlocks(StageBit(stage), bufferSizeOffset / kImmediateElementByteSize,
+                                 lengthTracker->data[stage].data(), lengthTracker->dataSize[stage]);
         }
 
         // Update per stage dirty size. lengthTracker always keeps last valid length of buffer
@@ -633,7 +633,7 @@ class ImmediateTracker : public T {
     // Writes data to the immediate block content for the specified shader stages.
     // This is used for both immediates and storage buffer length data.
     void WriteImmediateBlocks(wgpu::ShaderStage stages,
-                              uint32_t offset,
+                              size_t offset,
                               const void* data,
                               size_t size) {
         DAWN_ASSERT(offset < kMaxImmediateBlockSize);

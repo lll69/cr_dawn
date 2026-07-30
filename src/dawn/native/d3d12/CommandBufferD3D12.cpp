@@ -414,8 +414,8 @@ class ImmediateTracker : public T {
         for (auto&& [offset, size] : IterateRanges(uploadBits)) {
             uint32_t immediateContentStartOffset =
                 static_cast<uint32_t>(offset) * kImmediateElementByteSize;
-            uint32_t immediateRangeStartOffset =
-                GetImmediateIndexInPipeline(static_cast<uint32_t>(offset), pipelineMask);
+            uint32_t immediateRangeStartOffset = checked_cast<uint32_t>(
+                GetImmediateIndexInPipeline(static_cast<uint32_t>(offset), pipelineMask));
             SetRootConstant(
                 commandContext->GetCommandList(),
                 ToBackend(lastPipeline)->GetPipelineLayoutHandle()->GetImmediatesParameterIndex(),
