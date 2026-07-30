@@ -16,6 +16,103 @@
       "message": "PTAL, thanks!",
       "revId": "cb79084357547760839758b316d0ef7640729e56",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "badd3ac9_af8a27b4",
+        "filename": "src/tint/lang/hlsl/writer/raise/split_workgroup_atomics.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2026-07-30T19:07:59Z",
+      "side": 1,
+      "message": "I think you can just use `b.InsertBefore(var)` instead of `b.Append(ir.root_block)` above, and then you don\u0027t need to move them here.\n\n(also I don\u0027t know why you would need to move them anyway?)",
+      "revId": "cb79084357547760839758b316d0ef7640729e56",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c588c8d_141822a9",
+        "filename": "src/tint/lang/hlsl/writer/raise/split_workgroup_atomics.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2026-07-30T19:07:59Z",
+      "side": 1,
+      "message": "This is copying every instruction in the entire module to a local vector and then iterating over that again, which seems very inefficient. Can we just walk the usages of the `var-\u003eResult()` instead? Then you don\u0027t need the `IsDerivedFrom()` helper either.",
+      "range": {
+        "startLine": 330,
+        "startChar": 0,
+        "endLine": 333,
+        "endChar": 13
+      },
+      "revId": "cb79084357547760839758b316d0ef7640729e56",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "395143fd_481c65e0",
+        "filename": "src/tint/lang/hlsl/writer/raise/split_workgroup_atomics.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2026-07-30T19:07:59Z",
+      "side": 1,
+      "message": "Hasn\u0027t the `NormalizeAccessChains` method already folded away the `let` instructions? Why do we need to do this again here?",
+      "revId": "cb79084357547760839758b316d0ef7640729e56",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fcd63c19_cf14cee1",
+        "filename": "src/tint/lang/hlsl/writer/raise/split_workgroup_atomics.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2026-07-30T19:07:59Z",
+      "side": 1,
+      "message": "What about function calls? This transform is run before DirectVariableAccess, which means it needs to handle the case where a pointer to a variable containing and atomic is passed as a function parameter.\n\nThis probably causes problems for NormalizeAccessChain too, since part of the chain might be split across the function call boundary.\n\nWould it be possible to run this after `DirectVariableAccess` instead? I see the comment in `raise.cc` about this needing to run before `ZeroInitializeWorkgroupMemory`, but it\u0027s not clear why we need to do that. In fact running it *after* `ZeroInitializeWorkgroupMemory` would avoid us zero-initializing the extra unused members in the data variables that this transform creates.",
+      "revId": "cb79084357547760839758b316d0ef7640729e56",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d730137e_b732da1b",
+        "filename": "src/tint/lang/hlsl/writer/raise/split_workgroup_atomics.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2026-07-30T19:07:59Z",
+      "side": 1,
+      "message": "Does this ever happen? I don\u0027t think we allow `access` instructions with no indices.",
+      "range": {
+        "startLine": 421,
+        "startChar": 0,
+        "endLine": 423,
+        "endChar": 9
+      },
+      "revId": "cb79084357547760839758b316d0ef7640729e56",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
