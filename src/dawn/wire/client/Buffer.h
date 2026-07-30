@@ -111,6 +111,7 @@ class Buffer final : public RefCountedWithExternalCount<ObjectWithEventsBase> {
         size_t mappedSize = 0;
 
         std::shared_ptr<MemoryTransferService::MemoryHandle> memoryHandle = nullptr;
+        std::unique_ptr<MemoryTransferService::TransferBuffer> transferBuffer = nullptr;
     };
     using GuardedState = MutexRecursiveProtected<State>::Usage;
 

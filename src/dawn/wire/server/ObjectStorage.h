@@ -35,12 +35,56 @@
 #include <vector>
 
 #include "absl/container/flat_hash_set.h"
+#include "dawn/dawn_proc_table.h"
 #include "dawn/wire/WireCmd_autogen.h"
 #include "dawn/wire/WireServer.h"
 #include "partition_alloc/pointers/raw_ptr.h"
 #include "src/dawn/common/MutexProtected.h"
 
 namespace dawn::wire::server {
+
+// Move-only owner of a WGPUSharedBufferMemory that releases the handle via the proc table on
+// destruction, so it is freed on every ObjectData<WGPUBuffer> teardown path.
+class SharedBufferMemoryHandle {
+  public:
+    SharedBufferMemoryHandle() = default;
+    SharedBufferMemoryHandle(std::shared_ptr<const DawnProcTable> procs,
+                             WGPUSharedBufferMemory handle)
+        : mProcs(std::move(procs)), mHandle(handle) {}
+
+    SharedBufferMemoryHandle(SharedBufferMemoryHandle&& other) noexcept
+        : mProcs(std::move(other.mProcs)), mHandle(other.mHandle) {
+        other.mHandle = nullptr;
+    }
+    SharedBufferMemoryHandle& operator=(SharedBufferMemoryHandle&& other) noexcept {
+        if (this != &other) {
+            Reset();
+            mProcs = std::move(other.mProcs);
+            mHandle = other.mHandle;
+            other.mHandle = nullptr;
+        }
+        return *this;
+    }
+    SharedBufferMemoryHandle(const SharedBufferMemoryHandle&) = delete;
+    SharedBufferMemoryHandle& operator=(const SharedBufferMemoryHandle&) = delete;
+
+    ~SharedBufferMemoryHandle() { Reset(); }
+
+    WGPUSharedBufferMemory Get() const { return mHandle; }
+    explicit operator bool() const { return mHandle != nullptr; }
+
+    void Reset() {
+        if (mHandle != nullptr) {
+            mProcs->sharedBufferMemoryRelease(mHandle);
+            mHandle = nullptr;
+        }
+        mProcs = nullptr;
+    }
+
+  private:
+    std::shared_ptr<const DawnProcTable> mProcs;
+    WGPUSharedBufferMemory mHandle = nullptr;
+};
 
 // Whether this object has been allocated, or reserved for async object creation.
 // Used by the KnownObjects queries
@@ -74,6 +118,8 @@ struct ObjectData<WGPUBuffer> : public ObjectDataBase<WGPUBuffer> {
     WGPUBufferUsage usage = WGPUBufferUsage_None;
     // Indicate if memoryHandle needs to be destroyed on unmap
     bool mappedAtCreation = false;
+    SharedBufferMemoryHandle sharedBufferMemoryForTransferBuffer;
+    std::unique_ptr<MemoryTransferService::TransferBuffer> transferBuffer = nullptr;
 };
 
 struct DeviceInfo {

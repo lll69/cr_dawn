@@ -163,7 +163,9 @@ ResultOrError<Ref<Buffer>> Buffer::CreateFromSharedBufferMemory(
 
 MaybeError Buffer::InitializeAsExternalBuffer(ComPtr<ID3D12Resource> d3d12Buffer,
                                               const UnpackedPtr<BufferDescriptor>& descriptor) {
-    mAllocatedSize = descriptor->size;
+    // Use the actual D3D12 resource width; it may exceed descriptor->size (e.g. 64 KB heap
+    // alignment via SharedBufferMemory), and CanUseCopyResource relies on this value.
+    mAllocatedSize = d3d12Buffer->GetDesc().Width;
     AllocationInfo info;
     info.mMethod = AllocationMethod::kExternal;
     info.mRequestedSize = mAllocatedSize.value();
