@@ -34,6 +34,24 @@
       "parentUuid": "367b72a2_3114ba5c",
       "revId": "44483daf04e97d1689a470eec29f160bea9c9000",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5beb1552_24ead574",
+        "filename": "src/tint/lang/wgsl/resolver/attribute_validation_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1711,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2026-07-30T18:11:52Z",
+      "side": 0,
+      "message": "Marked as resolved.",
+      "parentUuid": "105f68a3_b2ea8e49",
+      "revId": "44483daf04e97d1689a470eec29f160bea9c9000",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
