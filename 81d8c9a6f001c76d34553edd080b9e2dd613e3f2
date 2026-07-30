@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d1df635_eeeb66b0",
+        "filename": "src/dawn/tests/unittests/replay/CaptureWalkerTests.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 4303746
+      },
+      "writtenOn": "2026-07-30T02:09:35Z",
+      "side": 1,
+      "message": "A `ByteSpanFromRef` is already a dawn::Span\u003cuint8_t\u003e, so why not just put it in a `const dawn::Span\u003cuint8_t\u003e` instead of reinterpreting it?",
+      "range": {
+        "startLine": 181,
+        "startChar": 0,
+        "endLine": 182,
+        "endChar": 75
+      },
+      "revId": "81d8c9a6f001c76d34553edd080b9e2dd613e3f2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
