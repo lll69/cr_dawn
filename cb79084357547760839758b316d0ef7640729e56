@@ -215,6 +215,30 @@
       },
       "revId": "cb79084357547760839758b316d0ef7640729e56",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b715670_635c313c",
+        "filename": "src/tint/lang/hlsl/writer/raise/split_workgroup_atomics.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2026-07-31T22:22:18Z",
+      "side": 1,
+      "message": "Yeah we made this decision a while back and the IR validator enforces it.",
+      "parentUuid": "a49eb183_6bf8fcc1",
+      "range": {
+        "startLine": 421,
+        "startChar": 0,
+        "endLine": 423,
+        "endChar": 9
+      },
+      "revId": "cb79084357547760839758b316d0ef7640729e56",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
