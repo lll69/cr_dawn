@@ -35,6 +35,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "580a4a7f_58f6544c",
+        "filename": "src/tint/lang/hlsl/writer/raise/split_workgroup_atomics.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 4024649
+      },
+      "writtenOn": "2026-07-31T08:23:56Z",
+      "side": 1,
+      "message": "Done. I changed this to use b.InsertBefore(var) and removed the manual Remove() / InsertBefore() calls. The move was intended to preserve the original variable’s declaration position, but doing it after appending was unnecessary.",
+      "parentUuid": "badd3ac9_af8a27b4",
+      "revId": "cb79084357547760839758b316d0ef7640729e56",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5c588c8d_141822a9",
@@ -48,6 +66,30 @@
       "writtenOn": "2026-07-30T19:07:59Z",
       "side": 1,
       "message": "This is copying every instruction in the entire module to a local vector and then iterating over that again, which seems very inefficient. Can we just walk the usages of the `var-\u003eResult()` instead? Then you don\u0027t need the `IsDerivedFrom()` helper either.",
+      "range": {
+        "startLine": 330,
+        "startChar": 0,
+        "endLine": 333,
+        "endChar": 13
+      },
+      "revId": "cb79084357547760839758b316d0ef7640729e56",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e54aaed_a860b2af",
+        "filename": "src/tint/lang/hlsl/writer/raise/split_workgroup_atomics.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 4024649
+      },
+      "writtenOn": "2026-07-31T08:23:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c588c8d_141822a9",
       "range": {
         "startLine": 330,
         "startChar": 0,
@@ -75,6 +117,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b41c85e0_f1279293",
+        "filename": "src/tint/lang/hlsl/writer/raise/split_workgroup_atomics.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 4024649
+      },
+      "writtenOn": "2026-07-31T08:23:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "395143fd_481c65e0",
+      "revId": "cb79084357547760839758b316d0ef7640729e56",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fcd63c19_cf14cee1",
@@ -88,6 +148,24 @@
       "writtenOn": "2026-07-30T19:07:59Z",
       "side": 1,
       "message": "What about function calls? This transform is run before DirectVariableAccess, which means it needs to handle the case where a pointer to a variable containing and atomic is passed as a function parameter.\n\nThis probably causes problems for NormalizeAccessChain too, since part of the chain might be split across the function call boundary.\n\nWould it be possible to run this after `DirectVariableAccess` instead? I see the comment in `raise.cc` about this needing to run before `ZeroInitializeWorkgroupMemory`, but it\u0027s not clear why we need to do that. In fact running it *after* `ZeroInitializeWorkgroupMemory` would avoid us zero-initializing the extra unused members in the data variables that this transform creates.",
+      "revId": "cb79084357547760839758b316d0ef7640729e56",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fbcbda6_339d72b6",
+        "filename": "src/tint/lang/hlsl/writer/raise/split_workgroup_atomics.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 4024649
+      },
+      "writtenOn": "2026-07-31T08:23:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fcd63c19_cf14cee1",
       "revId": "cb79084357547760839758b316d0ef7640729e56",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
