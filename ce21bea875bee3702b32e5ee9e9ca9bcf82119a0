@@ -22,6 +22,30 @@
       },
       "revId": "ce21bea875bee3702b32e5ee9e9ca9bcf82119a0",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98b413ae_0db0d833",
+        "filename": "src/dawn/tests/unittests/native/BlobTests.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 4889860
+      },
+      "writtenOn": "2026-07-31T15:35:44Z",
+      "side": 1,
+      "message": "ReinterpretSpan is complaining not having overload for std::byte",
+      "parentUuid": "06257f10_9cbba91b",
+      "range": {
+        "startLine": 203,
+        "startChar": 66,
+        "endLine": 203,
+        "endChar": 81
+      },
+      "revId": "ce21bea875bee3702b32e5ee9e9ca9bcf82119a0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
