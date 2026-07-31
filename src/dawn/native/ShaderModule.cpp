@@ -640,6 +640,16 @@ MaybeError ValidateCompatibilityOfSingleBindingWithLayout(const DeviceBase* devi
 
             wgpu::TextureSampleType shaderSampleType = shaderBindingInfo.sampleType;
 
+            // kUnknownFilterableFloatSampleType has no named enum value; describe it as both
+            // possible public types since it is compatible with either Float or UnfilterableFloat.
+            std::string shaderSampleTypeStr;
+            if (shaderSampleType == kUnknownFilterableFloatSampleType) {
+                shaderSampleTypeStr =
+                    "TextureSampleType::Float or TextureSampleType::UnfilterableFloat";
+            } else {
+                shaderSampleTypeStr = absl::StrFormat("%s", shaderSampleType);
+            }
+
             bool isSameSampleType = shaderSampleType == bglSampleType;
             bool unknownFloatSampleTypeInShader =
                 shaderSampleType == kUnknownFilterableFloatSampleType &&
@@ -656,7 +666,7 @@ MaybeError ValidateCompatibilityOfSingleBindingWithLayout(const DeviceBase* devi
                             "The shader's texture sample type (%s) isn't compatible with the "
                             "layout's texture sample type (%s) (it is only compatible with %s for "
                             "the shader texture sample type).",
-                            shaderSampleType, bindingLayout.sampleType, bglSampleType);
+                            shaderSampleTypeStr, bindingLayout.sampleType, bglSampleType);
 
             DAWN_INVALID_IF(
                 bindingLayout.viewDimension != shaderBindingInfo.viewDimension,
