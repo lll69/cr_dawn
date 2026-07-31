@@ -70,6 +70,30 @@
       },
       "revId": "ce21bea875bee3702b32e5ee9e9ca9bcf82119a0",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80c7cffc_536f2d10",
+        "filename": "src/dawn/tests/unittests/native/BlobTests.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1002831
+      },
+      "writtenOn": "2026-07-31T17:01:17Z",
+      "side": 1,
+      "message": "+1 to Stephen\u0027s comment, Why do we need the `ReinterpretSpan` at all given that `ByteSpanFromRef` already returns a `Span\u003cstd::byte\u003e`?",
+      "parentUuid": "a89aadce_57e72c28",
+      "range": {
+        "startLine": 203,
+        "startChar": 66,
+        "endLine": 203,
+        "endChar": 81
+      },
+      "revId": "ce21bea875bee3702b32e5ee9e9ca9bcf82119a0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
