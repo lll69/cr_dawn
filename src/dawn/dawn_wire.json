@@ -222,7 +222,7 @@
         "chunked command": [
             {"name": "id", "type": "uint64_t"},
             {"name": "size", "type": "size_t"},
-            {"name": "chunk data", "type": "void", "annotation": "const*", "length": "chunk size"},
+            {"name": "chunk data", "type": "std::byte", "annotation": "const*", "length": "chunk size"},
             {"name": "chunk size", "type": "size_t"}
         ]
     },

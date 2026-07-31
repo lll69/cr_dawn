@@ -1983,7 +1983,8 @@ class MultiGeneratorFromDawnJSON(Generator):
                     'as_annotated_wire_clientType': \
                         lambda arg: annotate(as_wire_clientType(metadata, arg.type), arg),
                     'is_wire_data_only': \
-                        lambda member : member.name.get() == 'void' and not member.skip_serialize,
+                        lambda member: member.type.name.get() in ['void', 'std::byte'] and \
+                                       not member.skip_serialize,
                 }, additional_params
             ]
             renders.append(
