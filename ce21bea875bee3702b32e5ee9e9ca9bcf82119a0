@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06257f10_9cbba91b",
+        "filename": "src/dawn/tests/unittests/native/BlobTests.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 4303746
+      },
+      "writtenOn": "2026-07-31T02:11:49Z",
+      "side": 1,
+      "message": "ByteSpanFromRef is already std::byte? https://source.chromium.org/chromium/chromium/src/+/main:third_party/dawn/src/utils/span.h;l\u003d481;drc\u003d10934785b43bf8cb1a8079c5cc117c0a991dd430\n\nWhat is up with the ReinterpretSpan?",
+      "range": {
+        "startLine": 203,
+        "startChar": 66,
+        "endLine": 203,
+        "endChar": 81
+      },
+      "revId": "ce21bea875bee3702b32e5ee9e9ca9bcf82119a0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
