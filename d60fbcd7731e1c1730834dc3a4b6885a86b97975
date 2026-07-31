@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b755980_df3fbc8c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1004831
+      },
+      "writtenOn": "2026-07-31T18:48:56Z",
+      "side": 1,
+      "message": "I\u0027m going to be OOO next week so no rush on reviewing.",
+      "revId": "d60fbcd7731e1c1730834dc3a4b6885a86b97975",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
