@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "778847ae_770642e5",
+        "filename": "src/dawn/native/opengl/SharedFenceEGL.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-31T02:36:42Z",
+      "side": 1,
+      "message": "It was intended to [use CTAD](https://dawn-review.googlesource.com/c/dawn/+/320995) so we can write `Span(attribs)` instead of `Span\u003cconst EGLint\u003e(attribs)`, but we got [blocked by MSVC support](https://crbug.com/534305839).\n\nI think implicit construction would be OK and maybe that will reduce the pressure to upgrade MSVC.\n\nBTW you shouldn\u0027t need the `dawn::` here because the scope is `dawn::native::opengl`.",
+      "parentUuid": "b75e8a51_b1b2ea64",
+      "range": {
+        "startLine": 65,
+        "startChar": 57,
+        "endLine": 65,
+        "endChar": 91
+      },
+      "revId": "372309399b8ee6df0a6df4df62f53a346e7487bc",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c0026af2_97719b1c",
         "filename": "src/dawn/native/opengl/UtilsEGL.cpp",
         "patchSetId": 1
@@ -78,6 +102,47 @@
           ]
         }
       ],
+      "revId": "372309399b8ee6df0a6df4df62f53a346e7487bc",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "575c872a_4136be77",
+        "filename": "src/dawn/native/opengl/UtilsEGL.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-31T02:36:42Z",
+      "side": 1,
+      "message": "A subspan can\u0027t really be used here usefully because eglCreateSyncKHR expects its data to be either nullptr or an array terminated by an `EGL_NONE` value. IMO we can just enforce the caller follows that rule, like so:\n\n```suggestion\n        DAWN_CHECK(attribs.data() \u003d\u003d nullptr || attribs.back() \u003d\u003d EGL_NONE);\n        sync \u003d egl.CreateSyncKHR(display-\u003eGetDisplay(), type, attribs.data());\n```",
+      "parentUuid": "c0026af2_97719b1c",
+      "range": {
+        "startLine": 118,
+        "startChar": 62,
+        "endLine": 118,
+        "endChar": 76
+      },
+      "revId": "372309399b8ee6df0a6df4df62f53a346e7487bc",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9ea021a_2ac59be0",
+        "filename": "src/dawn/native/opengl/UtilsEGL.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-31T02:36:42Z",
+      "side": 1,
+      "message": "A similar check would be needed here. I also think `ConvertEGLIntParameterListToEGLAttrib` should be deleted and a simplified version inlined here:\n```suggestion\n        std::vector\u003cEGLAttrib\u003e convertedAttribs;\n        for (EGLint attrib : attribs) {\n            convertedAttribs.push_back(static_cast\u003cEGLAttrib\u003e(attrib));\n        }\n        DAWN_CHECK(attribs.data() \u003d\u003d nullptr || attribs.back() \u003d\u003d nullptr);\n```",
       "revId": "372309399b8ee6df0a6df4df62f53a346e7487bc",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
