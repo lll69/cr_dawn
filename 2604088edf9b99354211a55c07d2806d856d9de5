@@ -22,6 +22,30 @@
       },
       "revId": "2604088edf9b99354211a55c07d2806d856d9de5",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62584bde_a415047e",
+        "filename": "src/dawn/native/ImmediatesLayout.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2026-07-31T17:31:39Z",
+      "side": 1,
+      "message": "Yeah the reason is `bitset::count()` returns size_t.\nand yeah I think you are right and no need to change this bitmask index to use `size_t`\n\nAbandoning this CL.",
+      "parentUuid": "32a69da8_cccb8227",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 6
+      },
+      "revId": "2604088edf9b99354211a55c07d2806d856d9de5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
