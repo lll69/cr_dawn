@@ -46,6 +46,30 @@
       },
       "revId": "ce21bea875bee3702b32e5ee9e9ca9bcf82119a0",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a89aadce_57e72c28",
+        "filename": "src/dawn/tests/unittests/native/BlobTests.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 4889860
+      },
+      "writtenOn": "2026-07-31T16:20:10Z",
+      "side": 1,
+      "message": "the actual error was: no matching function for call to \u0027ReinterpretSpan\u0027, adding the ByteSpanFromRef fixed it. I guess that ByteType excludes std::byte? https://source.chromium.org/chromium/chromium/src/+/main:third_party/dawn/src/utils/span.h;drc\u003db9bfec471c5fa8f69710c1466bfc45c38499e88c;l\u003d450",
+      "parentUuid": "98b413ae_0db0d833",
+      "range": {
+        "startLine": 203,
+        "startChar": 66,
+        "endLine": 203,
+        "endChar": 81
+      },
+      "revId": "ce21bea875bee3702b32e5ee9e9ca9bcf82119a0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
