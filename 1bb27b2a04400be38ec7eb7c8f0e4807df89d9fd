@@ -22,6 +22,30 @@
       },
       "revId": "1bb27b2a04400be38ec7eb7c8f0e4807df89d9fd",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cf7b947_3d3a7c36",
+        "filename": "src/dawn/tests/unittests/replay/CaptureWalkerTests.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1002831
+      },
+      "writtenOn": "2026-07-31T17:09:17Z",
+      "side": 1,
+      "message": "I think the correct thing to do is actually update the capture walker stuff to use `std::byte` instead, then `commands` could just be `std::vector\u003cstd::byte\u003e` and we can avoid the reinterprets. That said, this is a test file so we could do that in the future.",
+      "parentUuid": "dda1d31a_346ea4bc",
+      "range": {
+        "startLine": 181,
+        "startChar": 63,
+        "endLine": 181,
+        "endChar": 78
+      },
+      "revId": "1bb27b2a04400be38ec7eb7c8f0e4807df89d9fd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
