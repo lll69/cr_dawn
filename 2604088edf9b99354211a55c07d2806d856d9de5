@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32a69da8_cccb8227",
+        "filename": "src/dawn/native/ImmediatesLayout.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-31T02:10:28Z",
+      "side": 1,
+      "message": "Apologies if this came up before and I forgot - why does this need to be `size_t`? `ImmediateMask` is a bitset with 64 bits, so `count()` (\"the number of bits that are set to true\") can\u0027t be more than 64. It seems to make sense to cast to `uint32_t` before returning.\n\n(`static_cast` is fine. I\u0027ve already taken a note about how annoying it is that `bitset::count()` and `bitset::size()` return `size_t` and I might do something about that eventually.)",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 6
+      },
+      "revId": "2604088edf9b99354211a55c07d2806d856d9de5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
