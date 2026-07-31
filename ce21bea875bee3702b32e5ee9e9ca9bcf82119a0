@@ -94,6 +94,30 @@
       },
       "revId": "ce21bea875bee3702b32e5ee9e9ca9bcf82119a0",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2a6e6bf_c9fbfeda",
+        "filename": "src/dawn/tests/unittests/native/BlobTests.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 4889860
+      },
+      "writtenOn": "2026-07-31T18:08:16Z",
+      "side": 1,
+      "message": "I see, removed ReinterpretSpan.",
+      "parentUuid": "80c7cffc_536f2d10",
+      "range": {
+        "startLine": 203,
+        "startChar": 66,
+        "endLine": 203,
+        "endChar": 81
+      },
+      "revId": "ce21bea875bee3702b32e5ee9e9ca9bcf82119a0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
