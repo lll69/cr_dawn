@@ -37,6 +37,7 @@
 #include "src/dawn/utils/WGPUHelpers.h"
 #include "src/utils/assert.h"
 #include "src/utils/compiler.h"
+#include "src/utils/span.h"
 
 namespace dawn {
 namespace {
@@ -2742,8 +2743,7 @@ class SetBindGroupValidationTest : public ValidationTest {
     }
 
     void TestRenderPassBindGroup(wgpu::BindGroup bindGroup,
-                                 uint32_t* offsets,
-                                 uint32_t count,
+                                 dawn::Span<const uint32_t> offsets,
                                  bool expectation) {
         wgpu::RenderPipeline renderPipeline = CreateRenderPipeline();
         PlaceholderRenderPass renderPass(device);
@@ -2752,7 +2752,7 @@ class SetBindGroupValidationTest : public ValidationTest {
         wgpu::RenderPassEncoder renderPassEncoder = commandEncoder.BeginRenderPass(&renderPass);
         renderPassEncoder.SetPipeline(renderPipeline);
         if (bindGroup != nullptr) {
-            renderPassEncoder.SetBindGroup(0, bindGroup, count, offsets);
+            renderPassEncoder.SetBindGroup(0, bindGroup, offsets.size(), offsets.data());
         }
         renderPassEncoder.Draw(3);
         renderPassEncoder.End();
@@ -2796,9 +2796,9 @@ TEST_F(SetBindGroupValidationTest, Basic) {
 
     std::array<uint32_t, 3> offsets = {512, 256, 0};
 
-    TestRenderPassBindGroup(bindGroup, offsets.data(), 3, true);
+    TestRenderPassBindGroup(bindGroup, offsets, true);
 
-    TestComputePassBindGroup(bindGroup, offsets.data(), 3, true);
+    TestComputePassBindGroup(bindGroup, offsets, true);
 }
 
 // Draw/dispatch with a bind group missing is invalid
@@ -3865,15 +3865,14 @@ class BindingsValidationTest : public BindGroupLayoutCompatibilityTest {
         mBufferSize = 3 * GetSupportedLimits().minUniformBufferOffsetAlignment + 8;
     }
 
-    void TestRenderPassBindings(const wgpu::BindGroup* bg,
-                                uint32_t count,
+    void TestRenderPassBindings(dawn::Span<const wgpu::BindGroup> bg,
                                 wgpu::RenderPipeline pipeline,
                                 bool expectation) {
         wgpu::CommandEncoder encoder = device.CreateCommandEncoder();
         PlaceholderRenderPass PlaceholderRenderPass(device);
         wgpu::RenderPassEncoder rp = encoder.BeginRenderPass(&PlaceholderRenderPass);
-        for (uint32_t i = 0; i < count; ++i) {
-            rp.SetBindGroup(i, DAWN_UNSAFE_TODO(bg[i]));
+        for (uint32_t i = 0; i < bg.size(); ++i) {
+            rp.SetBindGroup(i, bg[i]);
         }
         rp.SetPipeline(pipeline);
         rp.Draw(3);
@@ -3885,14 +3884,13 @@ class BindingsValidationTest : public BindGroupLayoutCompatibilityTest {
         }
     }
 
-    void TestComputePassBindings(const wgpu::BindGroup* bg,
-                                 uint32_t count,
+    void TestComputePassBindings(dawn::Span<const wgpu::BindGroup> bg,
                                  wgpu::ComputePipeline pipeline,
                                  bool expectation) {
         wgpu::CommandEncoder encoder = device.CreateCommandEncoder();
         wgpu::ComputePassEncoder cp = encoder.BeginComputePass();
         for (uint32_t i = 0; i < count; ++i) {
-            cp.SetBindGroup(i, DAWN_UNSAFE_TODO(bg[i]));
+            cp.SetBindGroup(i, bg[i]);
         }
         cp.SetPipeline(pipeline);
         cp.DispatchWorkgroups(1);
@@ -3987,9 +3985,8 @@ TEST_F(BindingsValidationTest, BindGroupsWithMoreBindingsThanPipelineLayout) {
     wgpu::ComputePipeline computePipeline = CreateComputePipeline({bgl[0], bgl[1], bgl[2]});
 
     // Comprared to pipeline layout, there is an extra bind group (bg[3])
-    TestRenderPassBindings(bg.data(), kBindingNum + 1, renderPipeline, true);
-
-    TestComputePassBindings(bg.data(), kBindingNum + 1, computePipeline, true);
+    TestRenderPassBindings(bg, renderPipeline, true);
+    TestComputePassBindings(bg, computePipeline, true);
 
     // If a bind group has entry (like bgl1_1 below) unused by the pipeline layout, it is invalid.
     // Bind groups associated layout should exactly match bind group layout if that layout is
@@ -4002,9 +3999,9 @@ TEST_F(BindingsValidationTest, BindGroupsWithMoreBindingsThanPipelineLayout) {
     buffer[1] = CreateBuffer(mBufferSize, wgpu::BufferUsage::Storage | wgpu::BufferUsage::Uniform);
     bg[1] = utils::MakeBindGroup(device, bgl[1], {{0, buffer[1]}, {1, buffer[1]}});
 
-    TestRenderPassBindings(bg.data(), kBindingNum, renderPipeline, false);
+    TestRenderPassBindings(dawn::Span(bg).first(kBindingNum), renderPipeline, false);
 
-    TestComputePassBindings(bg.data(), kBindingNum, computePipeline, false);
+    TestComputePassBindings(dawn::Span(bg).first(kBindingNum), computePipeline, false);
 }
 
 // Test that it is invalid to set bind groups that don't have all necessary bindings required
@@ -4028,7 +4025,8 @@ TEST_F(BindingsValidationTest, BindGroupsWithFewerBindingsThanPipelineLayout) {
     wgpu::ComputePipeline computePipeline = CreateComputePipeline({bgl[0], bgl[1], bgl[2]});
 
     // Compared to pipeline layout, a binding set (bgl2) related bind group is missing
-    TestRenderPassBindings(bg.data(), kBindingNum - 1, renderPipeline, false);
+    TestRenderPassBindings(dawn::Span<const wgpu::BindGroup>(bg).first(kBindingNum - 1),
+                           renderPipeline, false);
 
     TestComputePassBindings(bg.data(), kBindingNum - 1, computePipeline, false);
 
@@ -4036,7 +4034,8 @@ TEST_F(BindingsValidationTest, BindGroupsWithFewerBindingsThanPipelineLayout) {
     bgl[2] = utils::MakeBindGroupLayout(device, {});
     bg[2] = utils::MakeBindGroup(device, bgl[2], {});
 
-    TestRenderPassBindings(bg.data(), kBindingNum, renderPipeline, false);
+    TestRenderPassBindings(dawn::Span<const wgpu::BindGroup>(bg).first(kBindingNum), renderPipeline,
+                           false);
 
     TestComputePassBindings(bg.data(), kBindingNum, computePipeline, false);
 
@@ -4048,7 +4047,8 @@ TEST_F(BindingsValidationTest, BindGroupsWithFewerBindingsThanPipelineLayout) {
     buffer[2] = CreateBuffer(mBufferSize, wgpu::BufferUsage::Uniform);
     bg[2] = utils::MakeBindGroup(device, bgl[2], {{1, buffer[2]}});
 
-    TestRenderPassBindings(bg.data(), kBindingNum, renderPipeline, false);
+    TestRenderPassBindings(dawn::Span<const wgpu::BindGroup>(bg).first(kBindingNum), renderPipeline,
+                           false);
 
     TestComputePassBindings(bg.data(), kBindingNum, computePipeline, false);
 }
