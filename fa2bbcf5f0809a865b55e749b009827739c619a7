@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36b4dafb_6efecfe2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4889860
+      },
+      "writtenOn": "2026-07-31T19:50:17Z",
+      "side": 1,
+      "message": "@nuskos@google.com Iterator is created from pointer+size, adding the span version doesn\u0027t looks like add any safety because the creation of the spans in the callsites would require a UNSAFE macro, a quick check shows that this pointer+size come from  VkDescriptorSetLayoutBindingFlagsCreateInfo struct, there are multiple sites for this struct (see link) do you think is worth it to try to spanify manually the fields bindingCount and pBindingFlags from the struct? I have concerns about performance and final size of the CL\n\nhttps://source.chromium.org/chromium/chromium/src/+/main:third_party/vulkan-headers/src/include/vulkan/vulkan_core.h;drc\u003db9bfec471c5fa8f69710c1466bfc45c38499e88c;bpv\u003d1;bpt\u003d1;l\u003d6762?gsn\u003dbindingCount\u0026gs\u003dKYTHE%3A%2F%2Fkythe%3A%2F%2Fchromium.googlesource.com%2Fcodesearch%2Fchromium%2Fsrc%2F%2Fmain%3Flang%3Dc%252B%252B%3Fpath%3Dthird_party%2Fvulkan-headers%2Fsrc%2Finclude%2Fvulkan%2Fvulkan_core.h%23BmafKjLTtdrMwtOLeUqREQQ2TjQYH5IcaLNEFvj5Exc",
+      "revId": "fa2bbcf5f0809a865b55e749b009827739c619a7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
