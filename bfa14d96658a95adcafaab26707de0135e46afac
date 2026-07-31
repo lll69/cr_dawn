@@ -22,6 +22,30 @@
       },
       "revId": "bfa14d96658a95adcafaab26707de0135e46afac",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26175c76_7655569d",
+        "filename": "src/tint/lang/core/intrinsic/table_data.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 617,
+      "author": {
+        "id": 4889860
+      },
+      "writtenOn": "2026-07-31T19:00:23Z",
+      "side": 0,
+      "message": "sounds good having the pointer arithmetic encapsulated.",
+      "parentUuid": "7f6a2454_a016b183",
+      "range": {
+        "startLine": 617,
+        "startChar": 0,
+        "endLine": 617,
+        "endChar": 90
+      },
+      "revId": "bfa14d96658a95adcafaab26707de0135e46afac",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
