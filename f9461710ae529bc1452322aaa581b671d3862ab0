@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b22e4eef_99a48756",
+        "filename": "src/dawn/native/metal/CommandBufferMTL.mm",
+        "patchSetId": 5
+      },
+      "lineNbr": 609,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-31T02:02:04Z",
+      "side": 1,
+      "message": "nit: No checked_cast needed:\n\n```suggestion\n        static_assert(16 % kImmediateElementByteSize \u003d\u003d 0);\n        size_t bufferSizeOffsetElements \u003d RoundUp(pipelineMask.count(), 16 / kImmediateElementByteSize);\n\n        // Update storage buffer length data that are needed and changed.\n        for (auto stage : IterateStages(lengthTracker-\u003edirtyStages)) {\n            // Sizes must be \u003e 0, otherwise we\u0027ll do min(index, bufferSize - 1) and underflow.\n            // TODO(crbug.com/488400770): Should be able to assert that, but Graphite violates it.\n\n            WriteImmediateBlocks(\n                StageBit(stage),\n                bufferSizeOffsetElements,\n                lengthTracker-\u003edata[stage].data(), lengthTracker-\u003edataSize[stage]);\n        }\n\n        // Update per stage dirty size. lengthTracker always keeps last valid length of buffer\n        // sizes.\n        for (auto stage : IterateStages(stages)) {\n            dirtySize[stage] \u003d bufferSizeOffsetElements * kImmediateElementByteSize + lengthTracker-\u003edataSize[stage];\n```",
+      "range": {
+        "startLine": 593,
+        "startChar": 0,
+        "endLine": 609,
+        "endChar": 81
+      },
+      "revId": "f9461710ae529bc1452322aaa581b671d3862ab0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5bfb96bf_697c14fd",
+        "filename": "src/dawn/native/metal/CommandBufferMTL.mm",
+        "patchSetId": 5
+      },
+      "lineNbr": 804,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-31T02:02:04Z",
+      "side": 1,
+      "message": "This TODO and assert are no longer needed :)",
+      "range": {
+        "startLine": 802,
+        "startChar": 20,
+        "endLine": 804,
+        "endChar": 86
+      },
+      "revId": "f9461710ae529bc1452322aaa581b671d3862ab0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9da8be4_fc9dabcf",
+        "filename": "src/dawn/native/vulkan/MemoryTypeSelector.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-07-31T02:02:04Z",
+      "side": 1,
+      "message": "To avoid creating a new variable could we instead do something like:\n\n\n```suggestion\n    for (uint32_t i \u003d 0; i \u003c checked_cast\u003cuint32_t\u003e(mMemoryTypes.size()); ++i) {\n```\n\nso the check happens just once instead of every iteration (even though it probably will get optimized out)",
+      "range": {
+        "startLine": 78,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 50
+      },
+      "revId": "f9461710ae529bc1452322aaa581b671d3862ab0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
