@@ -24,6 +24,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c1b2d2c_71feed4c",
+        "filename": "src/dawn/native/metal/CommandBufferMTL.mm",
+        "patchSetId": 5
+      },
+      "lineNbr": 609,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2026-07-31T17:31:27Z",
+      "side": 1,
+      "message": "Done (change `WriteImmediateBlocks` 2nd arg `offset` to be `size_t`)",
+      "parentUuid": "b22e4eef_99a48756",
+      "range": {
+        "startLine": 593,
+        "startChar": 0,
+        "endLine": 609,
+        "endChar": 81
+      },
+      "revId": "f9461710ae529bc1452322aaa581b671d3862ab0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5bfb96bf_697c14fd",
@@ -47,6 +71,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd4721c4_86d9561e",
+        "filename": "src/dawn/native/metal/CommandBufferMTL.mm",
+        "patchSetId": 5
+      },
+      "lineNbr": 804,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2026-07-31T17:31:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5bfb96bf_697c14fd",
+      "range": {
+        "startLine": 802,
+        "startChar": 20,
+        "endLine": 804,
+        "endChar": 86
+      },
+      "revId": "f9461710ae529bc1452322aaa581b671d3862ab0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a9da8be4_fc9dabcf",
@@ -60,6 +108,30 @@
       "writtenOn": "2026-07-31T02:02:04Z",
       "side": 1,
       "message": "To avoid creating a new variable could we instead do something like:\n\n\n```suggestion\n    for (uint32_t i \u003d 0; i \u003c checked_cast\u003cuint32_t\u003e(mMemoryTypes.size()); ++i) {\n```\n\nso the check happens just once instead of every iteration (even though it probably will get optimized out)",
+      "range": {
+        "startLine": 78,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 50
+      },
+      "revId": "f9461710ae529bc1452322aaa581b671d3862ab0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65357f10_1bc0bd9c",
+        "filename": "src/dawn/native/vulkan/MemoryTypeSelector.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2026-07-31T17:31:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a9da8be4_fc9dabcf",
       "range": {
         "startLine": 78,
         "startChar": 0,
