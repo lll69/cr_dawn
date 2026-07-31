@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dda1d31a_346ea4bc",
+        "filename": "src/dawn/tests/unittests/replay/CaptureWalkerTests.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 4303746
+      },
+      "writtenOn": "2026-07-31T02:13:44Z",
+      "side": 1,
+      "message": "I wonder if there should be a ByteSpanFromRef that returns uint8_t. but this reinterpret seems fine, but if you see it really frequently might be worth it.",
+      "range": {
+        "startLine": 181,
+        "startChar": 63,
+        "endLine": 181,
+        "endChar": 78
+      },
+      "revId": "1bb27b2a04400be38ec7eb7c8f0e4807df89d9fd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
