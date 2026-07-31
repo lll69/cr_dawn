@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d99b1958_ea2304a0",
+        "filename": "src/dawn/native/d3d11/BindGroupTrackerD3D11.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2026-07-31T17:18:57Z",
+      "side": 1,
+      "message": "Yep, its clearly the Com AddRef and Release calls.\n\nI think the best thing here is to use a ref count wrapper around the com objects. Could be as simple as inheriting from `RefCounted`.\n\nThis way we can have no worries about lifetimes and the code won\u0027t be fragile.",
+      "parentUuid": "05cde266_61fce011",
+      "range": {
+        "startLine": 104,
+        "startChar": 63,
+        "endLine": 105,
+        "endChar": 65
+      },
+      "revId": "edfb0db102213e94c7c3f6cafa426604a8ef991d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d55299ef_37c879d5",
         "filename": "src/dawn/native/d3d11/BufferD3D11.h",
         "patchSetId": 3
@@ -109,6 +133,30 @@
       "side": 1,
       "message": "The resource slots tracked inside `BindGroupTracker`, their corresponding APIs like `*SetShaderResources`, `CSSetUnorderedAccessView`, etc, are already holding the ref implicitly. Thus holding another ref in the respective `BindGroupTracker`\u0027s cache slots is a waste IMO.\n\n`BindGroupTracker`\u0027s `BindingSlot` cache works like this:\n```\n  if (slot[idx] !\u003d res) {\n     `SetShaderResources(res)` -\u003e this already holds the ref\n     slot[idx] \u003d res; --\u003e another AddRef\n  }\n```\n\nIf you\u0027re worried the Buffer\u0027s returned view ptrs might be misused in another class, maybe we can make it a bit safer like:\n```\nvoid Buffer::UseAsSRV([](ID3D11ShaderResourceView* view){ ... })\n```",
       "parentUuid": "d55299ef_37c879d5",
+      "range": {
+        "startLine": 364,
+        "startChar": 0,
+        "endLine": 364,
+        "endChar": 71
+      },
+      "revId": "edfb0db102213e94c7c3f6cafa426604a8ef991d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b12a48c_3204845d",
+        "filename": "src/dawn/native/d3d11/BufferD3D11.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2026-07-31T17:18:57Z",
+      "side": 1,
+      "message": "Hopefully this becomes a non-issue with a cheaper wrapper. I mostly want to avoid creating pitfalls for ourselves in the future (refactors, new edge cases, etc).",
+      "parentUuid": "24f2a89e_642b655a",
       "range": {
         "startLine": 364,
         "startChar": 0,
