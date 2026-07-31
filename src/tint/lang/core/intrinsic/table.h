@@ -44,6 +44,7 @@
 #include "src/tint/utils/text/string.h"
 #include "src/tint/utils/text/string_stream.h"
 #include "src/tint/utils/text/styled_text.h"
+#include "src/utils/span.h"
 
 namespace tint::core::intrinsic {
 
@@ -115,6 +116,13 @@ struct Context {
     /// @param templates the template state used for matcher evaluation
     /// @param overload the overload being evaluated
     /// @param matcher_indices pointer to a list of matcher indices
+    MatchState Match(TemplateState& templates,
+                     const OverloadInfo& overload,
+                     dawn::Span<const MatcherIndex> matcher_indices,
+                     EvaluationStage earliest_eval_stage) {
+        return MatchState(types, symbols, templates, data, overload, matcher_indices,
+                          earliest_eval_stage);
+    }
     MatchState Match(TemplateState& templates,
                      const OverloadInfo& overload,
                      const MatcherIndex* matcher_indices,
