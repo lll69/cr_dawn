@@ -24,6 +24,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5275a4a8_f489f56d",
+        "filename": "src/dawn/wire/client/Buffer.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1002831
+      },
+      "writtenOn": "2026-07-31T22:26:13Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "f26f059a_9ebecff8",
+      "range": {
+        "startLine": 239,
+        "startChar": 57,
+        "endLine": 239,
+        "endChar": 71
+      },
+      "revId": "9f745fddba7f7553839df7fc18761eebe7cab7e4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e167cd9f_7d40faf3",
@@ -37,6 +61,30 @@
       "writtenOn": "2026-07-31T19:36:58Z",
       "side": 0,
       "message": "same",
+      "range": {
+        "startLine": 505,
+        "startChar": 53,
+        "endLine": 505,
+        "endChar": 67
+      },
+      "revId": "9f745fddba7f7553839df7fc18761eebe7cab7e4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67ed73ea_8d64e713",
+        "filename": "src/dawn/wire/client/Buffer.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 505,
+      "author": {
+        "id": 1002831
+      },
+      "writtenOn": "2026-07-31T22:26:13Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "e167cd9f_7d40faf3",
       "range": {
         "startLine": 505,
         "startChar": 53,
