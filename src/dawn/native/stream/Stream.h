@@ -48,6 +48,7 @@
 #include "src/dawn/native/stream/Source.h"
 #include "src/utils/compiler.h"
 #include "src/utils/platform.h"
+#include "src/utils/span.h"
 #include "src/utils/typed_integer.h"
 
 namespace dawn::ityp {
@@ -675,11 +676,23 @@ struct Iterable {
 };
 }  // namespace detail
 
+// Helper for making detail::Iterable from a Span.
+template <typename T>
+auto Iterable(dawn::Span<const T> span) {
+    using Iterator = const T*;
+    return detail::Iterable<Iterator>{span.begin(), span.end()};
+}
+
+// Helper for making detail::Iterable from a Span and count.
+template <typename T>
+auto Iterable(dawn::Span<const T> span, size_t count) {
+    return Iterable(span.first(count));
+}
+
 // Helper for making detail::Iterable from a pointer and count.
 template <typename T>
 auto Iterable(const T* ptr, size_t count) {
-    using Iterator = const T*;
-    return detail::Iterable<Iterator>{ptr, DAWN_UNSAFE_TODO(ptr + count)};
+    return Iterable(DAWN_UNSAFE_TODO(dawn::Span<const T>(ptr, count)));
 }
 
 // Stream specialization for detail::Iterable which writes the number of elements,
