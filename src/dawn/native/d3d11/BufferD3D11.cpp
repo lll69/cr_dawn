@@ -1352,7 +1352,7 @@ ID3D11Buffer* GPUUsableBuffer::GetD3D11NonConstantBufferForTesting() {
     return buffer;
 }
 
-ResultOrError<ComPtr<ID3D11ShaderResourceView>>
+ResultOrError<Ref<LiteComPtr<ID3D11ShaderResourceView>>>
 GPUUsableBuffer::CreateD3D11ShaderResourceViewFromD3DBuffer(ID3D11Buffer* d3d11Buffer,
                                                             uint64_t offset,
                                                             uint64_t originalSize) {
@@ -1374,10 +1374,10 @@ GPUUsableBuffer::CreateD3D11ShaderResourceViewFromD3DBuffer(ID3D11Buffer* d3d11B
                               ->CreateShaderResourceView(d3d11Buffer, &desc, &srv),
                           "ShaderResourceView creation"));
 
-    return std::move(srv);
+    return LiteComPtr<ID3D11ShaderResourceView>::Create(std::move(srv));
 }
 
-ResultOrError<ComPtr<ID3D11UnorderedAccessView1>>
+ResultOrError<Ref<LiteComPtr<ID3D11UnorderedAccessView>>>
 GPUUsableBuffer::CreateD3D11UnorderedAccessViewFromD3DBuffer(ID3D11Buffer* d3d11Buffer,
                                                              uint64_t offset,
                                                              uint64_t originalSize) {
@@ -1388,23 +1388,23 @@ GPUUsableBuffer::CreateD3D11UnorderedAccessViewFromD3DBuffer(ID3D11Buffer* d3d11
     UINT firstElement = static_cast<UINT>(offset / 4);
     UINT numElements = static_cast<UINT>(size / 4);
 
-    D3D11_UNORDERED_ACCESS_VIEW_DESC1 desc;
+    D3D11_UNORDERED_ACCESS_VIEW_DESC desc;
     desc.Format = DXGI_FORMAT_R32_TYPELESS;
     desc.ViewDimension = D3D11_UAV_DIMENSION_BUFFER;
     desc.Buffer.FirstElement = firstElement;
     desc.Buffer.NumElements = numElements;
     desc.Buffer.Flags = D3D11_BUFFER_UAV_FLAG_RAW;
 
-    ComPtr<ID3D11UnorderedAccessView1> uav;
+    ComPtr<ID3D11UnorderedAccessView> uav;
     DAWN_TRY(CheckHRESULT(ToBackend(GetDevice())
-                              ->GetD3D11Device3()
-                              ->CreateUnorderedAccessView1(d3d11Buffer, &desc, &uav),
+                              ->GetD3D11Device()
+                              ->CreateUnorderedAccessView(d3d11Buffer, &desc, &uav),
                           "UnorderedAccessView creation"));
 
-    return std::move(uav);
+    return LiteComPtr<ID3D11UnorderedAccessView>::Create(std::move(uav));
 }
 
-ResultOrError<ComPtr<ID3D11ShaderResourceView>> GPUUsableBuffer::UseAsSRV(
+ResultOrError<Ref<LiteComPtr<ID3D11ShaderResourceView>>> GPUUsableBuffer::UseAsSRV(
     const ScopedCommandRecordingContext* commandContext,
     uint64_t offset,
     uint64_t size) {
@@ -1418,15 +1418,15 @@ ResultOrError<ComPtr<ID3D11ShaderResourceView>> GPUUsableBuffer::UseAsSRV(
         return ite->second;
     }
 
-    ComPtr<ID3D11ShaderResourceView> srv;
+    Ref<LiteComPtr<ID3D11ShaderResourceView>> srv;
     DAWN_TRY_ASSIGN(srv, CreateD3D11ShaderResourceViewFromD3DBuffer(d3dBuffer, offset, size));
 
     mSRVCache[key] = srv;
 
-    return std::move(srv);
+    return srv;
 }
 
-ResultOrError<ComPtr<ID3D11UnorderedAccessView>> GPUUsableBuffer::UseAsUAV(
+ResultOrError<Ref<LiteComPtr<ID3D11UnorderedAccessView>>> GPUUsableBuffer::UseAsUAV(
     const ScopedCommandRecordingContext* commandContext,
     uint64_t offset,
     uint64_t size) {
@@ -1434,7 +1434,7 @@ ResultOrError<ComPtr<ID3D11UnorderedAccessView>> GPUUsableBuffer::UseAsUAV(
     DAWN_TRY_ASSIGN(storage, GetOrCreateStorage(StorageType::GPUWritableNonConstantBuffer));
     DAWN_TRY(SyncStorage(commandContext, storage));
 
-    ComPtr<ID3D11UnorderedAccessView1> uav;
+    Ref<LiteComPtr<ID3D11UnorderedAccessView>> uav;
     {
         auto key = std::make_tuple(storage->GetD3D11Buffer(), offset, size);
         auto ite = mUAVCache.find(key);
@@ -1450,7 +1450,7 @@ ResultOrError<ComPtr<ID3D11UnorderedAccessView>> GPUUsableBuffer::UseAsUAV(
     // Since UAV will modify the storage's content, increment its revision.
     IncrStorageRevAndMakeLatest(commandContext, storage);
 
-    return ComPtr<ID3D11UnorderedAccessView>(std::move(uav));
+    return uav;
 }
 
 MaybeError GPUUsableBuffer::UpdateD3D11ConstantBuffer(

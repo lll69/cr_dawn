@@ -26,6 +26,7 @@
 // OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 #include <thread>
+#include <type_traits>
 #include <utility>
 
 #include "gtest/gtest.h"
@@ -36,11 +37,12 @@
 namespace dawn {
 namespace {
 
-class RCTest : public RefCounted {
+template <typename Traits>
+class RCTest : public RefCountedT<Traits> {
   public:
-    RCTest() : RefCounted() {}
+    RCTest() : RefCountedT<Traits>() {}
 
-    explicit RCTest(uint64_t payload) : RefCounted(payload) {}
+    explicit RCTest(uint64_t payload) : RefCountedT<Traits>(payload) {}
 
     explicit RCTest(bool* deleted) : mDeleted(deleted) {}
 
@@ -56,12 +58,20 @@ class RCTest : public RefCounted {
     raw_ptr<bool> mDeleted = nullptr;
 };
 
-struct RCTestDerived : public RCTest {
-    using RCTest::RCTest;
+template <typename Traits>
+struct RCTestDerived : public RCTest<Traits> {
+    using RCTest<Traits>::RCTest;
 };
 
-TEST(RefCount, Increment) {
-    RefCount refCount0(/*initCount=*/0, /*payload=*/0);
+using RefCountTraitsTypes =
+    ::testing::Types<detail::AtomicRefCountTraits, detail::NonAtomicRefCountTraits>;
+
+template <typename Traits>
+class RefCount : public ::testing::Test {};
+TYPED_TEST_SUITE(RefCount, RefCountTraitsTypes);
+
+TYPED_TEST(RefCount, Increment) {
+    RefCountT<TypeParam> refCount0(/*initCount=*/0, /*payload=*/0);
     // Previous count is 0
     EXPECT_TRUE(refCount0.Increment());
     // Previous count is 1
@@ -70,7 +80,7 @@ TEST(RefCount, Increment) {
     EXPECT_FALSE(refCount0.Decrement());
     EXPECT_TRUE(refCount0.Decrement());
 
-    RefCount refCount1(/*initCount=*/1, /*payload=*/0);
+    RefCountT<TypeParam> refCount1(/*initCount=*/1, /*payload=*/0);
     // Previous count is 1
     EXPECT_FALSE(refCount1.Increment());
 
@@ -78,19 +88,23 @@ TEST(RefCount, Increment) {
     EXPECT_TRUE(refCount1.Decrement());
 }
 
+template <typename Traits>
+class RefCounted : public ::testing::Test {};
+TYPED_TEST_SUITE(RefCounted, RefCountTraitsTypes);
+
 // Test that RCs start with one ref, and removing it destroys the object.
-TEST(RefCounted, StartsWithOneRef) {
+TYPED_TEST(RefCounted, StartsWithOneRef) {
     bool deleted = false;
-    auto* test = new RCTest(&deleted);
+    auto* test = new RCTest<TypeParam>(&deleted);
 
     test->Release();
     EXPECT_TRUE(deleted);
 }
 
 // Test adding refs keep the RC alive.
-TEST(RefCounted, AddingRefKeepsAlive) {
+TYPED_TEST(RefCounted, AddingRefKeepsAlive) {
     bool deleted = false;
-    auto* test = new RCTest(&deleted);
+    auto* test = new RCTest<TypeParam>(&deleted);
 
     test->AddRef();
     test->Release();
@@ -100,10 +114,15 @@ TEST(RefCounted, AddingRefKeepsAlive) {
     EXPECT_TRUE(deleted);
 }
 
-// Test that AddRef and Release atomically change the refcount.
-TEST(RefCounted, RaceOnAddRefRelease) {
+// Test that AddRef and Release atomically change the refcount. Only meaningful for the atomic
+// traits; non-atomic refcounts aren't safe to touch from multiple threads.
+TYPED_TEST(RefCounted, RaceOnAddRefRelease) {
+    if constexpr (!std::is_same_v<TypeParam, detail::AtomicRefCountTraits>) {
+        GTEST_SKIP();
+    }
+
     bool deleted = false;
-    auto* test = new RCTest(&deleted);
+    auto* test = new RCTest<TypeParam>(&deleted);
 
     auto referenceManyTimes = [test] {
         for (uint32_t i = 0; i < 100000; ++i) {
@@ -133,20 +152,24 @@ TEST(RefCounted, RaceOnAddRefRelease) {
     EXPECT_TRUE(deleted);
 }
 
+template <typename Traits>
+class RefTest : public ::testing::Test {};
+TYPED_TEST_SUITE(RefTest, RefCountTraitsTypes);
+
 // Test Ref remove reference when going out of scope
-TEST(Ref, EndOfScopeRemovesRef) {
+TYPED_TEST(RefTest, EndOfScopeRemovesRef) {
     bool deleted = false;
     {
-        Ref<RCTest> test(new RCTest(&deleted));
+        Ref<RCTest<TypeParam>> test(new RCTest<TypeParam>(&deleted));
         test->Release();
     }
     EXPECT_TRUE(deleted);
 }
 
 // Test getting pointer out of the Ref
-TEST(Ref, Gets) {
-    RCTest* original = new RCTest;
-    Ref<RCTest> test(original);
+TYPED_TEST(RefTest, Gets) {
+    RCTest<TypeParam>* original = new RCTest<TypeParam>;
+    Ref<RCTest<TypeParam>> test(original);
     test->Release();
 
     EXPECT_EQ(test.Get(), original);
@@ -154,22 +177,22 @@ TEST(Ref, Gets) {
 }
 
 // Test Refs default to null
-TEST(Ref, DefaultsToNull) {
-    Ref<RCTest> test;
+TYPED_TEST(RefTest, DefaultsToNull) {
+    Ref<RCTest<TypeParam>> test;
 
     EXPECT_EQ(test.Get(), nullptr);
     // Can't check GetThis() returns nullptr, as it would be undefined behavior.
 }
 
 // Test Ref's copy constructor
-TEST(Ref, CopyConstructor) {
+TYPED_TEST(RefTest, CopyConstructor) {
     bool deleted = false;
-    RCTest* original = new RCTest(&deleted);
+    RCTest<TypeParam>* original = new RCTest<TypeParam>(&deleted);
 
-    Ref<RCTest> source(original);
+    Ref<RCTest<TypeParam>> source(original);
     EXPECT_EQ(original->GetRefCountForTesting(), 2u);
 
-    Ref<RCTest> destination(source);
+    Ref<RCTest<TypeParam>> destination(source);
     EXPECT_EQ(original->GetRefCountForTesting(), 3u);
 
     original->Release();
@@ -187,14 +210,14 @@ TEST(Ref, CopyConstructor) {
 }
 
 // Test Ref's copy assignment
-TEST(Ref, CopyAssignment) {
+TYPED_TEST(RefTest, CopyAssignment) {
     bool deleted = false;
-    RCTest* original = new RCTest(&deleted);
+    RCTest<TypeParam>* original = new RCTest<TypeParam>(&deleted);
 
-    Ref<RCTest> source(original);
+    Ref<RCTest<TypeParam>> source(original);
     original->Release();
 
-    Ref<RCTest> destination;
+    Ref<RCTest<TypeParam>> destination;
     destination = source;
 
     EXPECT_EQ(source.Get(), original);
@@ -209,14 +232,14 @@ TEST(Ref, CopyAssignment) {
 }
 
 // Test Ref's move constructor
-TEST(Ref, MoveConstructor) {
+TYPED_TEST(RefTest, MoveConstructor) {
     bool deleted = false;
-    RCTest* original = new RCTest(&deleted);
+    RCTest<TypeParam>* original = new RCTest<TypeParam>(&deleted);
 
-    Ref<RCTest> source(original);
+    Ref<RCTest<TypeParam>> source(original);
     EXPECT_EQ(original->GetRefCountForTesting(), 2u);
 
-    Ref<RCTest> destination(std::move(source));
+    Ref<RCTest<TypeParam>> destination(std::move(source));
     EXPECT_EQ(original->GetRefCountForTesting(), 2u);
 
     original->Release();
@@ -230,17 +253,17 @@ TEST(Ref, MoveConstructor) {
 }
 
 // Test Ref's move assignment
-TEST(Ref, MoveAssignment) {
+TYPED_TEST(RefTest, MoveAssignment) {
     bool deleted = false;
-    RCTest* original = new RCTest(&deleted);
+    RCTest<TypeParam>* original = new RCTest<TypeParam>(&deleted);
 
-    Ref<RCTest> source(original);
+    Ref<RCTest<TypeParam>> source(original);
     EXPECT_EQ(original->GetRefCountForTesting(), 2u);
 
     original->Release();
     EXPECT_EQ(original->GetRefCountForTesting(), 1u);
 
-    Ref<RCTest> destination;
+    Ref<RCTest<TypeParam>> destination;
     destination = std::move(source);
     EXPECT_EQ(original->GetRefCountForTesting(), 1u);
 
@@ -253,17 +276,17 @@ TEST(Ref, MoveAssignment) {
 
 // Test move assigment where the destination and source
 // point to the same underlying object.
-TEST(Ref, MoveAssignmentSameObject) {
+TYPED_TEST(RefTest, MoveAssignmentSameObject) {
     bool deleted = false;
-    RCTest* original = new RCTest(&deleted);
+    RCTest<TypeParam>* original = new RCTest<TypeParam>(&deleted);
 
-    Ref<RCTest> source(original);
+    Ref<RCTest<TypeParam>> source(original);
     EXPECT_EQ(original->GetRefCountForTesting(), 2u);
 
     original->Release();
     EXPECT_EQ(original->GetRefCountForTesting(), 1u);
 
-    Ref<RCTest>& referenceToSource = source;
+    Ref<RCTest<TypeParam>>& referenceToSource = source;
     EXPECT_EQ(original->GetRefCountForTesting(), 1u);
 
     referenceToSource = std::move(source);
@@ -276,24 +299,24 @@ TEST(Ref, MoveAssignmentSameObject) {
 }
 
 // Test the payload initial value is set correctly
-TEST(Ref, InitialPayloadValue) {
-    RCTest* testDefaultConstructor = new RCTest();
+TYPED_TEST(RefTest, InitialPayloadValue) {
+    RCTest<TypeParam>* testDefaultConstructor = new RCTest<TypeParam>();
     EXPECT_EQ(testDefaultConstructor->GetRefCountPayload(), 0u);
     testDefaultConstructor->Release();
 
-    RCTest* testZero = new RCTest(uint64_t(0ull));
+    RCTest<TypeParam>* testZero = new RCTest<TypeParam>(uint64_t(0ull));
     EXPECT_EQ(testZero->GetRefCountPayload(), 0u);
     testZero->Release();
 
-    RCTest* testOne = new RCTest(1ull);
+    RCTest<TypeParam>* testOne = new RCTest<TypeParam>(1ull);
     EXPECT_EQ(testOne->GetRefCountPayload(), 1u);
     testOne->Release();
 }
 
 // Test that the payload can be modified with the FetchAnd and FetchOr functions
 // Depends on the payload being >= 2 bits.
-TEST(Ref, PayloadModifications) {
-    RCTest* rc = new RCTest(0b10);
+TYPED_TEST(RefTest, PayloadModifications) {
+    RCTest<TypeParam>* rc = new RCTest<TypeParam>(0b10);
     EXPECT_EQ(rc->GetRefCountPayload(), uint64_t(0b10));
 
     rc->RefCountPayloadFetchOr(0b01);
@@ -306,8 +329,8 @@ TEST(Ref, PayloadModifications) {
 }
 
 // Test that the payload survives ref and release operations
-TEST(Ref, PayloadUnchangedByRefCounting) {
-    RCTest* test = new RCTest(1ull);
+TYPED_TEST(RefTest, PayloadUnchangedByRefCounting) {
+    RCTest<TypeParam>* test = new RCTest<TypeParam>(1ull);
     EXPECT_EQ(test->GetRefCountPayload(), 1u);
 
     test->AddRef();
@@ -319,14 +342,14 @@ TEST(Ref, PayloadUnchangedByRefCounting) {
 }
 
 // Test that Detach pulls out the pointer and stops tracking it.
-TEST(Ref, Detach) {
+TYPED_TEST(RefTest, Detach) {
     bool deleted = false;
-    RCTest* original = new RCTest(&deleted);
+    RCTest<TypeParam>* original = new RCTest<TypeParam>(&deleted);
 
-    Ref<RCTest> test(original);
+    Ref<RCTest<TypeParam>> test(original);
     original->Release();
 
-    RCTest* detached = test.Detach();
+    RCTest<TypeParam>* detached = test.Detach();
     EXPECT_EQ(detached, original);
     EXPECT_EQ(detached->GetRefCountForTesting(), 1u);
     EXPECT_EQ(test.Get(), nullptr);
@@ -336,23 +359,23 @@ TEST(Ref, Detach) {
 }
 
 // Test constructor passed a derived pointer
-TEST(Ref, DerivedPointerConstructor) {
+TYPED_TEST(RefTest, DerivedPointerConstructor) {
     bool deleted = false;
     {
-        Ref<RCTest> test(new RCTestDerived(&deleted));
+        Ref<RCTest<TypeParam>> test(new RCTestDerived<TypeParam>(&deleted));
         test->Release();
     }
     EXPECT_TRUE(deleted);
 }
 
 // Test copy constructor of derived class
-TEST(Ref, DerivedCopyConstructor) {
+TYPED_TEST(RefTest, DerivedCopyConstructor) {
     bool deleted = false;
-    Ref<RCTestDerived> testDerived(new RCTestDerived(&deleted));
+    Ref<RCTestDerived<TypeParam>> testDerived(new RCTestDerived<TypeParam>(&deleted));
     testDerived->Release();
 
     {
-        Ref<RCTest> testBase(testDerived);
+        Ref<RCTest<TypeParam>> testBase(testDerived);
         EXPECT_EQ(testBase->GetRefCountForTesting(), 2u);
         EXPECT_EQ(testDerived->GetRefCountForTesting(), 2u);
     }
@@ -361,21 +384,21 @@ TEST(Ref, DerivedCopyConstructor) {
 }
 
 // Test Ref constructed with nullptr
-TEST(Ref, ConstructedWithNullptr) {
-    Ref<RCTest> test(nullptr);
+TYPED_TEST(RefTest, ConstructedWithNullptr) {
+    Ref<RCTest<TypeParam>> test(nullptr);
     EXPECT_EQ(test.Get(), nullptr);
 }
 
 // Test Ref's copy assignment with derived class
-TEST(Ref, CopyAssignmentDerived) {
+TYPED_TEST(RefTest, CopyAssignmentDerived) {
     bool deleted = false;
 
-    RCTestDerived* original = new RCTestDerived(&deleted);
-    Ref<RCTestDerived> source(original);
+    RCTestDerived<TypeParam>* original = new RCTestDerived<TypeParam>(&deleted);
+    Ref<RCTestDerived<TypeParam>> source(original);
     original->Release();
     EXPECT_EQ(original->GetRefCountForTesting(), 1u);
 
-    Ref<RCTest> destination;
+    Ref<RCTest<TypeParam>> destination;
     destination = source;
     EXPECT_EQ(original->GetRefCountForTesting(), 2u);
 
@@ -391,14 +414,14 @@ TEST(Ref, CopyAssignmentDerived) {
 }
 
 // Test Ref's move constructor with derived class
-TEST(Ref, MoveConstructorDerived) {
+TYPED_TEST(RefTest, MoveConstructorDerived) {
     bool deleted = false;
-    RCTestDerived* original = new RCTestDerived(&deleted);
+    RCTestDerived<TypeParam>* original = new RCTestDerived<TypeParam>(&deleted);
 
-    Ref<RCTestDerived> source(original);
+    Ref<RCTestDerived<TypeParam>> source(original);
     EXPECT_EQ(original->GetRefCountForTesting(), 2u);
 
-    Ref<RCTest> destination(std::move(source));
+    Ref<RCTest<TypeParam>> destination(std::move(source));
     EXPECT_EQ(original->GetRefCountForTesting(), 2u);
 
     original->Release();
@@ -412,17 +435,17 @@ TEST(Ref, MoveConstructorDerived) {
 }
 
 // Test Ref's move assignment with derived class
-TEST(Ref, MoveAssignmentDerived) {
+TYPED_TEST(RefTest, MoveAssignmentDerived) {
     bool deleted = false;
-    RCTestDerived* original = new RCTestDerived(&deleted);
+    RCTestDerived<TypeParam>* original = new RCTestDerived<TypeParam>(&deleted);
 
-    Ref<RCTestDerived> source(original);
+    Ref<RCTestDerived<TypeParam>> source(original);
     EXPECT_EQ(original->GetRefCountForTesting(), 2u);
 
     original->Release();
     EXPECT_EQ(original->GetRefCountForTesting(), 1u);
 
-    Ref<RCTest> destination;
+    Ref<RCTest<TypeParam>> destination;
     destination = std::move(source);
 
     EXPECT_EQ(original->GetRefCountForTesting(), 1u);
@@ -435,12 +458,12 @@ TEST(Ref, MoveAssignmentDerived) {
 }
 
 // Test Ref's InitializeInto.
-TEST(Ref, InitializeInto) {
+TYPED_TEST(RefTest, InitializeInto) {
     bool deleted = false;
-    RCTest* original = new RCTest(&deleted);
+    RCTest<TypeParam>* original = new RCTest<TypeParam>(&deleted);
 
     // InitializeInto acquires the ref.
-    Ref<RCTest> ref;
+    Ref<RCTest<TypeParam>> ref;
     *ref.InitializeInto() = original;
     EXPECT_EQ(original->GetRefCountForTesting(), 1u);
 

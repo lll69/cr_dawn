@@ -35,14 +35,84 @@ namespace dawn {
 
 namespace detail {
 class WeakRefData;
+
+// Only these two traits are ever instantiated (see the explicit instantiations at the bottom of
+// RefCounted.cpp), so the RefCount/RefCounted implementation lives in the .cpp despite being
+// templates.
+struct AtomicRefCountTraits {
+    using CountType = std::atomic<uint64_t>;
+
+    static uint64_t Load(const CountType& count, std::memory_order order) {
+        return count.load(order);
+    }
+    static uint64_t FetchAnd(CountType& count, uint64_t arg, std::memory_order order) {
+        return count.fetch_and(arg, order);
+    }
+    static uint64_t FetchOr(CountType& count, uint64_t arg, std::memory_order order) {
+        return count.fetch_or(arg, order);
+    }
+    static uint64_t FetchAdd(CountType& count, uint64_t arg, std::memory_order order) {
+        return count.fetch_add(arg, order);
+    }
+    static uint64_t FetchSub(CountType& count, uint64_t arg, std::memory_order order) {
+        return count.fetch_sub(arg, order);
+    }
+    static bool CompareExchangeWeak(CountType& count,
+                                    uint64_t& expected,
+                                    uint64_t desired,
+                                    std::memory_order order) {
+        return count.compare_exchange_weak(expected, desired, order);
+    }
+    static void ThreadFenceAcquire(CountType& count);
+};
+
+struct NonAtomicRefCountTraits {
+    using CountType = uint64_t;
+
+    static uint64_t Load(const CountType& count, std::memory_order) { return count; }
+    static uint64_t FetchAnd(CountType& count, uint64_t arg, std::memory_order) {
+        uint64_t previous = count;
+        count &= arg;
+        return previous;
+    }
+    static uint64_t FetchOr(CountType& count, uint64_t arg, std::memory_order) {
+        uint64_t previous = count;
+        count |= arg;
+        return previous;
+    }
+    static uint64_t FetchAdd(CountType& count, uint64_t arg, std::memory_order) {
+        uint64_t previous = count;
+        count += arg;
+        return previous;
+    }
+    static uint64_t FetchSub(CountType& count, uint64_t arg, std::memory_order) {
+        uint64_t previous = count;
+        count -= arg;
+        return previous;
+    }
+    static bool CompareExchangeWeak(CountType& count,
+                                    uint64_t& expected,
+                                    uint64_t desired,
+                                    std::memory_order) {
+        if (count != expected) {
+            expected = count;
+            return false;
+        }
+        count = desired;
+        return true;
+    }
+    static void ThreadFenceAcquire(CountType&) {}
+};
+
 }  // namespace detail
 
-class RefCount {
+template <typename Traits>
+class RefCountT {
   public:
-    RefCount(uint64_t initCount, uint64_t payload);
+    RefCountT(uint64_t initCount, uint64_t payload);
 
     // Create a refcount with a payload. The refcount starts initially at one.
-    explicit RefCount(uint64_t payload = 0);
+    explicit RefCountT(uint64_t payload = 0);
 
     uint64_t GetValueForTesting() const;
     uint64_t GetPayload() const;
@@ -63,14 +133,17 @@ class RefCount {
     bool Decrement();
 
   private:
-    std::atomic<uint64_t> mRefCount;
+    typename Traits::CountType mRefCount;
 };
 
-class RefCounted {
+// Use NonAtomicRefCounted only for objects whose AddRef/Release calls are all externally
+// synchronized.
+template <typename Traits>
+class RefCountedT {
   public:
     static constexpr bool HasExternalRefCount = false;
 
-    explicit RefCounted(uint64_t payload = 0);
+    explicit RefCountedT(uint64_t payload = 0);
 
     uint64_t GetRefCountForTesting() const;
     uint64_t GetRefCountPayload() const;
@@ -90,7 +163,7 @@ class RefCounted {
     void APIRelease() { Release(); }
 
   protected:
-    virtual ~RefCounted();
+    virtual ~RefCountedT();
 
     void ReleaseAndLockBeforeDestroy();
 
@@ -99,8 +172,12 @@ class RefCounted {
     // This calls DeleteThis() by default.
     virtual void LockAndDeleteThis();
 
-    RefCount mRefCount;
+    RefCountT<Traits> mRefCount;
 };
+
+using RefCount = RefCountT<detail::AtomicRefCountTraits>;
+using RefCounted = RefCountedT<detail::AtomicRefCountTraits>;
+using NonAtomicRefCounted = RefCountedT<detail::NonAtomicRefCountTraits>;
 
 }  // namespace dawn
 
