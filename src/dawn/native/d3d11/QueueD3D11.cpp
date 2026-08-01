@@ -228,19 +228,6 @@ MaybeError Queue::InitializePendingContext() {
     mPendingCommands.Use(
         [&](auto pendingCommandContext) { *pendingCommandContext = std::move(commandContext); });
 
-    // Configure the command context's uniform buffer. This is used to emulate builtins.
-    // Creating the buffer is done outside of Initialize because it requires mPendingCommands
-    // to already be initialized.
-    Ref<BufferBase> uniformBuffer;
-    DAWN_TRY_ASSIGN(uniformBuffer,
-                    CommandRecordingContext::CreateInternalUniformBuffer(GetDevice()));
-
-    {
-        auto persistentCommandContext =
-            GetScopedSwapStatePendingCommandContext(SubmitMode::Passive);
-        DAWN_TRY(persistentCommandContext.SetInternalUniformBuffer(std::move(uniformBuffer)));
-    }
-
     return {};
 }
 

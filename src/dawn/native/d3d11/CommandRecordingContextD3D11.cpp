@@ -27,21 +27,137 @@
 
 #include "src/dawn/native/d3d11/CommandRecordingContextD3D11.h"
 
+#include <algorithm>
+#include <cstddef>
 #include <string>
 #include <utility>
 
 #include "dawn/native/D3DBackend.h"
 #include "dawn/platform/DawnPlatform.h"
+#include "src/dawn/common/Math.h"
 #include "src/dawn/native/d3d/D3DError.h"
 #include "src/dawn/native/d3d11/BufferD3D11.h"
 #include "src/dawn/native/d3d11/DeviceD3D11.h"
 #include "src/dawn/native/d3d11/Forward.h"
+#include "src/dawn/native/d3d11/ImmediatesLayoutD3D11.h"
 #include "src/dawn/native/d3d11/PhysicalDeviceD3D11.h"
 #include "src/dawn/native/d3d11/PipelineLayoutD3D11.h"
+#include "src/dawn/native/d3d11/UtilsD3D11.h"
 #include "src/dawn/platform/tracing/TraceEvent.h"
 #include "src/utils/compiler.h"
+#include "src/utils/span.h"
 
 namespace dawn::native::d3d11 {
+
+namespace {
+// XSSetConstantBuffers1()'s FirstConstant/NumConstants are counted in units of one "constant",
+// i.e. 16 bytes (a float4).
+constexpr uint32_t kConstantSizeBytes = 16;
+// The FirstConstant/NumConstants values themselves must be multiples of 16 constants, i.e. the
+// byte range must be 256-byte aligned.
+constexpr uint32_t kConstantBufferOffsetAlignment = 16 * kConstantSizeBytes;
+}  // namespace
+
+MaybeError InternalUniformBufferTracker::Initialize(Device* device) {
+    constexpr uint32_t kMaxImmediateSizeD3D11 =
+        std::max(sizeof(RenderImmediates), sizeof(ComputeImmediates));
+    mChunkSize = Align(kMaxImmediateSizeD3D11, kConstantBufferOffsetAlignment);
+    mData.resize(mChunkSize);
+
+    if (!device->GetDeviceInfo().supportsMapNoOverwriteDynamicBuffers) {
+        mChunkCount = 1;
+    }
+
+    D3D11_BUFFER_DESC desc = {};
+    desc.ByteWidth = mChunkSize * mChunkCount;
+    desc.Usage = D3D11_USAGE_DYNAMIC;
+    desc.BindFlags = D3D11_BIND_CONSTANT_BUFFER;
+    desc.CPUAccessFlags = D3D11_CPU_ACCESS_WRITE;
+    DAWN_TRY(CheckHRESULT(device->GetD3D11Device()->CreateBuffer(&desc, nullptr, &mBuffer),
+                          "D3D11 create internal uniform buffer"));
+    SetDebugName(device, mBuffer.Get(), "Dawn_InternalUniformBuffer", "");
+    return {};
+}
+
+void InternalUniformBufferTracker::Destroy(ID3D11DeviceContext3* context) {
+    if (context) {
+        ID3D11Buffer* nullBuffer = nullptr;
+        context->VSSetConstantBuffers(PipelineLayout::kReservedConstantBufferSlot, 1, &nullBuffer);
+        context->PSSetConstantBuffers(PipelineLayout::kReservedConstantBufferSlot, 1, &nullBuffer);
+        context->CSSetConstantBuffers(PipelineLayout::kReservedConstantBufferSlot, 1, &nullBuffer);
+    }
+    mBuffer = nullptr;
+    mBoundChunkOffset = PerStage<uint32_t>{kNotBound};
+    mNeedsDiscard = true;
+    mDirty = true;
+    mNextChunkOffset = 0;
+    mCurrentChunkOffset = 0;
+}
+
+void InternalUniformBufferTracker::WriteRange(uint32_t offset, Span<const std::byte> data) {
+    Span<std::byte>(mData).subspan(offset, data.size()).CopyFrom(data);
+    mDirty = true;
+}
+
+MaybeError InternalUniformBufferTracker::Flush(
+    const ScopedSwapStateCommandRecordingContext* commandContext,
+    wgpu::ShaderStage stages) {
+    if (mDirty) {
+        // MAP_WRITE_DISCARD renames the whole buffer, so a wrap is the only point at which chunks
+        // that might still be referenced by in-flight GPU commands get reused.
+        const bool discard =
+            mNeedsDiscard || mNextChunkOffset + mChunkSize > mChunkSize * mChunkCount;
+        if (discard) {
+            mNextChunkOffset = 0;
+        }
+
+        D3D11_MAPPED_SUBRESOURCE mapped;
+        DAWN_TRY(CheckHRESULT(
+            commandContext->Map(mBuffer.Get(), 0,
+                                discard ? D3D11_MAP_WRITE_DISCARD : D3D11_MAP_WRITE_NO_OVERWRITE, 0,
+                                &mapped),
+            "D3D11 map internal uniform buffer"));
+
+        // SAFETY: the mapped subresource is mChunkSize * mChunkCount bytes (see Initialize()),
+        // and mNextChunkOffset + mChunkSize <= mChunkSize * mChunkCount is ensured above.
+        Span<std::byte> dst = DAWN_UNSAFE_BUFFERS(
+            Span<std::byte>{static_cast<std::byte*>(mapped.pData) + mNextChunkOffset, mChunkSize});
+        dst.CopyFrom(Span<const std::byte>(mData));
+        commandContext->Unmap(mBuffer.Get(), 0);
+
+        mNeedsDiscard = false;
+        mCurrentChunkOffset = mNextChunkOffset;
+        mNextChunkOffset += mChunkSize;
+        mDirty = false;
+    }
+    Bind(commandContext->GetD3D11DeviceContext3(), stages);
+    return {};
+}
+
+void InternalUniformBufferTracker::Bind(ID3D11DeviceContext3* context, wgpu::ShaderStage stages) {
+    const UINT firstConstant = mCurrentChunkOffset / kConstantSizeBytes;
+    const UINT numConstants = mChunkSize / kConstantSizeBytes;
+    constexpr UINT slot = PipelineLayout::kReservedConstantBufferSlot;
+    ID3D11Buffer* buffer = mBuffer.Get();
+
+    for (SingleShaderStage stage : IterateStages(stages)) {
+        if (mBoundChunkOffset[stage] == mCurrentChunkOffset) {
+            continue;
+        }
+        mBoundChunkOffset[stage] = mCurrentChunkOffset;
+        switch (stage) {
+            case SingleShaderStage::Vertex:
+                context->VSSetConstantBuffers1(slot, 1, &buffer, &firstConstant, &numConstants);
+                break;
+            case SingleShaderStage::Fragment:
+                context->PSSetConstantBuffers1(slot, 1, &buffer, &firstConstant, &numConstants);
+                break;
+            case SingleShaderStage::Compute:
+                context->CSSetConstantBuffers1(slot, 1, &buffer, &firstConstant, &numConstants);
+                break;
+        }
+    }
+}
 
 ScopedCommandRecordingContext::ScopedCommandRecordingContext(CommandRecordingContext::Guard&& guard,
                                                              bool lockD3D11Scope)
@@ -57,9 +173,7 @@ ScopedCommandRecordingContext::ScopedCommandRecordingContext(CommandRecordingCon
 }
 
 ScopedCommandRecordingContext::ScopedCommandRecordingContext(ScopedCommandRecordingContext&& other)
-    : mGuard(std::move(other.mGuard)),
-      mLockD3D11Scope(other.mLockD3D11Scope),
-      mUniformBufferInUse(std::move(other.mUniformBufferInUse)) {
+    : mGuard(std::move(other.mGuard)), mLockD3D11Scope(other.mLockD3D11Scope) {
     other.mLockD3D11Scope = false;
 }
 
@@ -76,7 +190,6 @@ ScopedCommandRecordingContext& ScopedCommandRecordingContext::operator=(
         // Move the guard and lock state
         mGuard = std::move(other.mGuard);
         mLockD3D11Scope = other.mLockD3D11Scope;
-        mUniformBufferInUse = std::move(other.mUniformBufferInUse);
         other.mLockD3D11Scope = false;
     }
     return *this;
@@ -178,25 +291,8 @@ void ScopedCommandRecordingContext::Flush1(D3D11_CONTEXT_TYPE ContextType, HANDL
 }
 
 void ScopedCommandRecordingContext::WriteUniformBufferRange(uint32_t offset,
-                                                            const void* data,
-                                                            size_t size) const {
-    DAWN_ASSERT(offset < CommandRecordingContext::kMaxImmediateSizeD3D11);
-    DAWN_ASSERT(size <=
-                sizeof(uint32_t) * (CommandRecordingContext::kMaxImmediateSizeD3D11 - offset));
-    DAWN_UNSAFE_TODO(std::memcpy(&Get()->mUniformBufferData[offset], data, size));
-    Get()->mUniformBufferDirty = true;
-}
-
-MaybeError ScopedCommandRecordingContext::FlushUniformBuffer() const {
-    if (Get()->mUniformBufferDirty) {
-        if (!mUniformBufferInUse) {
-            mUniformBufferInUse = Get()->mUniformBuffer->UseInternal();
-        }
-        DAWN_TRY(Get()->mUniformBuffer->Write(this, 0, Get()->mUniformBufferData.data(),
-                                              Get()->mUniformBufferData.size() * sizeof(uint32_t)));
-        Get()->mUniformBufferDirty = false;
-    }
-    return {};
+                                                            Span<const std::byte> data) const {
+    Get()->mUniformTracker.WriteRange(offset, data);
 }
 
 MaybeError ScopedCommandRecordingContext::AcquireKeyedMutex(Ref<d3d::KeyedMutex> keyedMutex) const {
@@ -273,26 +369,9 @@ ID3DUserDefinedAnnotation* ScopedSwapStateCommandRecordingContext::GetD3DUserDef
     return Get()->mD3DUserDefinedAnnotation.Get();
 }
 
-Buffer* ScopedSwapStateCommandRecordingContext::GetInternalUniformBuffer() const {
-    return Get()->mUniformBuffer.Get();
-}
-
-MaybeError ScopedSwapStateCommandRecordingContext::SetInternalUniformBuffer(
-    Ref<BufferBase> uniformBuffer) {
-    Get()->mUniformBuffer = ToGPUUsableBuffer(std::move(uniformBuffer));
-
-    // Always bind the uniform buffer to the reserved slot for all pipelines.
-    // This buffer will be updated with the correct values before each draw or dispatch call.
-    ID3D11Buffer* bufferPtr;
-    DAWN_TRY_ASSIGN(bufferPtr, Get()->mUniformBuffer->GetD3D11ConstantBuffer(nullptr));
-    Get()->mD3D11DeviceContext3->VSSetConstantBuffers(PipelineLayout::kReservedConstantBufferSlot,
-                                                      1, &bufferPtr);
-    Get()->mD3D11DeviceContext3->CSSetConstantBuffers(PipelineLayout::kReservedConstantBufferSlot,
-                                                      1, &bufferPtr);
-    Get()->mD3D11DeviceContext3->PSSetConstantBuffers(PipelineLayout::kReservedConstantBufferSlot,
-                                                      1, &bufferPtr);
-
-    return {};
+MaybeError ScopedSwapStateCommandRecordingContext::FlushUniformBuffer(
+    wgpu::ShaderStage stages) const {
+    return Get()->mUniformTracker.Flush(this, stages);
 }
 
 MaybeError CommandRecordingContext::Initialize(Device* device) {
@@ -343,6 +422,8 @@ MaybeError CommandRecordingContext::Initialize(Device* device) {
         mD3D11Multithread->SetMultithreadProtected(TRUE);
     }
 
+    DAWN_TRY(mUniformTracker.Initialize(device));
+
     mD3D11Device = d3d11Device;
     mD3D11DeviceContext3 = std::move(d3d11DeviceContext3);
     mD3D11DeviceContext4 = std::move(d3d11DeviceContext4);
@@ -359,16 +440,8 @@ void CommandRecordingContext::Destroy() {
     DAWN_ASSERT(!mDevice || mDevice->IsLockedByCurrentThreadIfNeeded());
 
     mIsOpen = false;
-    mUniformBuffer = nullptr;
+    mUniformTracker.Destroy(mD3D11DeviceContext3.Get());
     mDevice = nullptr;
-
-    if (mD3D11DeviceContext3) {
-        ID3D11Buffer* nullBuffer = nullptr;
-        mD3D11DeviceContext3->VSSetConstantBuffers(PipelineLayout::kReservedConstantBufferSlot, 1,
-                                                   &nullBuffer);
-        mD3D11DeviceContext3->CSSetConstantBuffers(PipelineLayout::kReservedConstantBufferSlot, 1,
-                                                   &nullBuffer);
-    }
 
     ReleaseKeyedMutexes();
 
@@ -376,22 +449,6 @@ void CommandRecordingContext::Destroy() {
     mD3D11DeviceContext3 = nullptr;
     mD3D11DeviceContext4 = nullptr;
     mD3D11Device = nullptr;
-}
-
-// static
-ResultOrError<Ref<BufferBase>> CommandRecordingContext::CreateInternalUniformBuffer(
-    DeviceBase* device) {
-    // Create a uniform buffer for user and internal Immediates.
-    BufferDescriptor descriptor;
-    descriptor.size = sizeof(uint32_t) * kMaxImmediateSizeD3D11;
-    descriptor.usage = wgpu::BufferUsage::Uniform | wgpu::BufferUsage::CopyDst;
-    descriptor.mappedAtCreation = false;
-    descriptor.label = "ImmediatesInternalBuffer";
-
-    Ref<BufferBase> uniformBuffer;
-    // Lock the device to protect the clearing of the built-in uniform buffer.
-    auto deviceGuard = device->GetGuard();
-    return device->CreateBuffer(&descriptor);
 }
 
 void CommandRecordingContext::ReleaseKeyedMutexes() {

@@ -61,6 +61,7 @@
 #include "src/dawn/native/d3d11/UtilsD3D11.h"
 #include "src/utils/compiler.h"
 #include "src/utils/numeric.h"
+#include "src/utils/span.h"
 
 namespace dawn::native::d3d11 {
 namespace {
@@ -232,6 +233,10 @@ class RenderImmediatesTracker
         UpdateImmediates(offsetof(RenderImmediates, firstVertex), firstVertex);
         UpdateImmediates(offsetof(RenderImmediates, firstInstance), firstInstance);
     }
+
+  protected:
+    static constexpr wgpu::ShaderStage kStages =
+        wgpu::ShaderStage::Vertex | wgpu::ShaderStage::Fragment;
 };
 
 class ComputeImmediatesTracker
@@ -247,6 +252,9 @@ class ComputeImmediatesTracker
 
         UpdateImmediates(offsetof(ComputeImmediates, numWorkgroups), numWorkgroupsDimensions);
     }
+
+  protected:
+    static constexpr wgpu::ShaderStage kStages = wgpu::ShaderStage::Compute;
 };
 
 template <typename T>
@@ -254,7 +262,9 @@ class ImmediateTracker : public T {
   public:
     ImmediateTracker() = default;
 
-    MaybeError Apply(const ScopedSwapStateCommandRecordingContext* commandContext) {
+    // If `flush` is false, the caller must call Flush() afterwards.
+    MaybeError Apply(const ScopedSwapStateCommandRecordingContext* commandContext,
+                     bool flush = true) {
         DAWN_ASSERT(this->mLastPipeline != nullptr);
 
         ImmediateMask pipelineMask = this->mLastPipeline->GetImmediateMask();
@@ -263,17 +273,25 @@ class ImmediateTracker : public T {
             uint32_t immediateContentStartOffset =
                 static_cast<uint32_t>(offset) * kImmediateElementByteSize;
             uint32_t immediateRangeStartOffset =
-                GetImmediateIndexInPipeline(static_cast<uint32_t>(offset), pipelineMask);
+                GetImmediateIndexInPipeline(static_cast<uint32_t>(offset), pipelineMask) *
+                kImmediateElementByteSize;
             commandContext->WriteUniformBufferRange(
                 immediateRangeStartOffset,
-                this->mContent.template Get<uint32_t>(immediateContentStartOffset),
-                size * kImmediateElementByteSize);
+                SpanAsBytes(this->mContent.Get(immediateContentStartOffset,
+                                               size * kImmediateElementByteSize)));
         }
 
         // Reset all dirty bits after uploading.
         this->mDirty.reset();
 
-        return commandContext->FlushUniformBuffer();
+        if (flush) {
+            return Flush(commandContext);
+        }
+        return {};
+    }
+
+    MaybeError Flush(const ScopedSwapStateCommandRecordingContext* commandContext) {
+        return commandContext->FlushUniformBuffer(T::kStages);
     }
 
     uint32_t GetFirstIndexContentStartOffset() {
@@ -282,6 +300,42 @@ class ImmediateTracker : public T {
         return (prefixBits & this->mDirty).count() * kImmediateElementByteSize;
     }
 };
+
+// Reads `size` bytes at `offset` out of `indirectBuffer` into the internal uniform buffer's
+// shadow copy at byte offset `immediatesOffset`. The internal uniform buffer is CPU-write-only,
+// so builtins sourced from indirect arguments have to make a round trip through the CPU instead
+// of a direct GPU-to-GPU copy.
+MaybeError CopyIndirectArgsToImmediates(
+    const ScopedSwapStateCommandRecordingContext* commandContext,
+    GPUUsableBuffer* indirectBuffer,
+    uint64_t indirectOffset,
+    uint32_t size,
+    uint32_t immediatesOffset) {
+    BufferDescriptor desc;
+    desc.size = size;
+    desc.usage = wgpu::BufferUsage::CopyDst | wgpu::BufferUsage::MapRead;
+    desc.label = "IndirectArgsReadback";
+
+    Ref<Buffer> readback;
+    DAWN_TRY_ASSIGN(readback,
+                    Buffer::Create(commandContext->GetDevice(), Unpack(&desc), commandContext));
+    auto scopedUse = readback->UseInternal();
+    DAWN_TRY(Buffer::Copy(commandContext, indirectBuffer, indirectOffset, size, readback.Get(), 0));
+
+    // Map(D3D11_MAP_READ) flushes and waits, so the copy above is complete by the time this
+    // returns.
+    Buffer::ScopedMap scopedMap;
+    DAWN_TRY_ASSIGN(scopedMap,
+                    Buffer::ScopedMap::Create(commandContext, readback.Get(), wgpu::MapMode::Read));
+    DAWN_ASSERT(scopedMap.GetMappedData());
+
+    // SAFETY: readback was created with exactly `size` bytes, and ScopedMap guarantees the
+    // mapped pointer is valid for that many bytes.
+    Span<const uint8_t> mapped =
+        DAWN_UNSAFE_BUFFERS(Span<const uint8_t>{scopedMap.GetMappedData(), size});
+    commandContext->WriteUniformBufferRange(immediatesOffset, SpanAsBytes(mapped));
+    return {};
+}
 
 }  // namespace
 
@@ -593,13 +647,16 @@ MaybeError CommandBuffer::ExecuteComputePass(
 
                 DAWN_TRY(bindGroupTracker.Apply());
                 auto* indirectBuffer = ToGPUUsableBuffer(dispatch->indirectBuffer.Get());
-                DAWN_TRY(immediates.Apply(commandContext));
 
                 if (lastPipeline->UsesNumWorkgroups()) {
-                    // Copy indirect args into the uniform buffer for built-in workgroup variables.
-                    DAWN_TRY(Buffer::Copy(commandContext, indirectBuffer, dispatch->indirectOffset,
-                                          sizeof(uint32_t) * 3,
-                                          commandContext->GetInternalUniformBuffer(), 0));
+                    DAWN_TRY(immediates.Apply(commandContext, /*flush=*/false));
+                    // Fold indirect args into the uniform buffer for built-in workgroup variables.
+                    DAWN_TRY(CopyIndirectArgsToImmediates(
+                        commandContext, indirectBuffer, dispatch->indirectOffset,
+                        sizeof(uint32_t) * 3, /*immediatesOffset=*/0));
+                    DAWN_TRY(immediates.Flush(commandContext));
+                } else {
+                    DAWN_TRY(immediates.Apply(commandContext));
                 }
 
                 ID3D11Buffer* d3dBuffer;
@@ -810,18 +867,20 @@ MaybeError CommandBuffer::ExecuteRenderPass(
 
                 DAWN_TRY(bindGroupTracker.Apply());
                 vertexBufferTracker.Apply(lastPipeline);
-                DAWN_TRY(immediates.Apply(commandContext));
 
                 if (lastPipeline->UsesVertexIndex() || lastPipeline->UsesInstanceIndex()) {
-                    // Copy StartVertexLocation and StartInstanceLocation into the uniform buffer
+                    DAWN_TRY(immediates.Apply(commandContext, /*flush=*/false));
+                    // Fold StartVertexLocation and StartInstanceLocation into the uniform buffer
                     // for built-in variables.
                     uint64_t offset =
                         validatedDraw.indirectOffset +
                         offsetof(D3D11_DRAW_INSTANCED_INDIRECT_ARGS, StartVertexLocation);
-                    DAWN_TRY(Buffer::Copy(commandContext, indirectBuffer, offset,
-                                          sizeof(uint32_t) * 2,
-                                          commandContext->GetInternalUniformBuffer(),
-                                          immediates.GetFirstIndexContentStartOffset()));
+                    DAWN_TRY(CopyIndirectArgsToImmediates(
+                        commandContext, indirectBuffer, offset, sizeof(uint32_t) * 2,
+                        immediates.GetFirstIndexContentStartOffset()));
+                    DAWN_TRY(immediates.Flush(commandContext));
+                } else {
+                    DAWN_TRY(immediates.Apply(commandContext));
                 }
 
                 ID3D11Buffer* d3dBuffer;
@@ -844,18 +903,20 @@ MaybeError CommandBuffer::ExecuteRenderPass(
 
                 DAWN_TRY(bindGroupTracker.Apply());
                 vertexBufferTracker.Apply(lastPipeline);
-                DAWN_TRY(immediates.Apply(commandContext));
 
                 if (lastPipeline->UsesVertexIndex() || lastPipeline->UsesInstanceIndex()) {
-                    // Copy StartVertexLocation and StartInstanceLocation into the uniform buffer
+                    DAWN_TRY(immediates.Apply(commandContext, /*flush=*/false));
+                    // Fold StartVertexLocation and StartInstanceLocation into the uniform buffer
                     // for built-in variables.
                     uint64_t offset =
                         validatedDraw.indirectOffset +
                         offsetof(D3D11_DRAW_INDEXED_INSTANCED_INDIRECT_ARGS, BaseVertexLocation);
-                    DAWN_TRY(Buffer::Copy(commandContext, indirectBuffer, offset,
-                                          sizeof(uint32_t) * 2,
-                                          commandContext->GetInternalUniformBuffer(),
-                                          immediates.GetFirstIndexContentStartOffset()));
+                    DAWN_TRY(CopyIndirectArgsToImmediates(
+                        commandContext, indirectBuffer, offset, sizeof(uint32_t) * 2,
+                        immediates.GetFirstIndexContentStartOffset()));
+                    DAWN_TRY(immediates.Flush(commandContext));
+                } else {
+                    DAWN_TRY(immediates.Apply(commandContext));
                 }
 
                 ID3D11Buffer* d3dBuffer;

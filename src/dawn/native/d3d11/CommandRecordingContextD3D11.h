@@ -28,9 +28,10 @@
 #ifndef SRC_DAWN_NATIVE_D3D11_COMMANDRECORDINGCONTEXT_D3D11_H_
 #define SRC_DAWN_NATIVE_D3D11_COMMANDRECORDINGCONTEXT_D3D11_H_
 
-#include <algorithm>
+#include <cstddef>
 #include <optional>
 #include <utility>
+#include <vector>
 
 #include "absl/container/flat_hash_set.h"
 #include "absl/container/inlined_vector.h"
@@ -40,10 +41,11 @@
 #include "src/dawn/common/StackAllocated.h"
 #include "src/dawn/native/Buffer.h"
 #include "src/dawn/native/Error.h"
+#include "src/dawn/native/PerStage.h"
 #include "src/dawn/native/d3d/KeyedMutex.h"
 #include "src/dawn/native/d3d/d3d_platform.h"
-#include "src/dawn/native/d3d11/ImmediatesLayoutD3D11.h"
 #include "src/utils/non_copyable.h"
+#include "src/utils/span.h"
 
 namespace dawn::native::d3d11 {
 
@@ -53,6 +55,47 @@ class GPUUsableBuffer;
 class Device;
 
 class CommandRecordingContext;
+class ScopedSwapStateCommandRecordingContext;
+
+// Owns the internal constant buffer that feeds immediates (user immediate data plus emulated
+// builtins) to shaders through PipelineLayout::kReservedConstantBufferSlot.
+//
+// The buffer is a ring of fixed-size chunks inside a single D3D11_USAGE_DYNAMIC buffer. Each
+// flush writes one chunk with MAP_WRITE_NO_OVERWRITE and binds it with XSSetConstantBuffers1().
+// When the ring is full, MAP_WRITE_DISCARD renames the whole buffer and the ring restarts.
+class InternalUniformBufferTracker : NonCopyable {
+  public:
+    static constexpr uint32_t kChunkCount = 256;
+
+    MaybeError Initialize(Device* device);
+    void Destroy(ID3D11DeviceContext3* context);
+
+    // Patches the CPU shadow copy at byte offset `offset`.
+    void WriteRange(uint32_t offset, Span<const std::byte> data);
+
+    // Uploads the shadow copy into a fresh chunk if it changed, then makes sure `stages` have
+    // that chunk bound to the reserved constant buffer slot.
+    MaybeError Flush(const ScopedSwapStateCommandRecordingContext* commandContext,
+                     wgpu::ShaderStage stages);
+
+  private:
+    void Bind(ID3D11DeviceContext3* context, wgpu::ShaderStage stages);
+
+    static constexpr uint32_t kNotBound = ~0u;
+
+    ComPtr<ID3D11Buffer> mBuffer;
+    uint32_t mChunkSize = 0;
+    uint32_t mChunkCount = kChunkCount;
+    uint32_t mNextChunkOffset = 0;     // Byte offset of the next free chunk.
+    uint32_t mCurrentChunkOffset = 0;  // Byte offset of the chunk holding the current data.
+    bool mNeedsDiscard = true;         // The first map of a generation must be DISCARD.
+
+    std::vector<std::byte> mData;
+    bool mDirty = true;
+
+    // What is currently bound to the reserved slot, per stage, so redundant binds are skipped.
+    PerStage<uint32_t> mBoundChunkOffset{kNotBound};
+};
 
 template <typename Ctx, typename Traits>
 class CommandRecordingContextGuard;
@@ -91,10 +134,6 @@ class CommandRecordingContext {
 
     bool IsValid() const;
 
-    static ResultOrError<Ref<BufferBase>> CreateInternalUniformBuffer(DeviceBase* device);
-    static constexpr uint32_t kMaxImmediateSizeD3D11 =
-        std::max(sizeof(RenderImmediates), sizeof(ComputeImmediates));
-
     void ReleaseKeyedMutexes();
 
     bool AcquireNeedsFence();
@@ -114,10 +153,8 @@ class CommandRecordingContext {
     ComPtr<ID3D11Multithread> mD3D11Multithread;
     ComPtr<ID3DUserDefinedAnnotation> mD3DUserDefinedAnnotation;
 
-    // The uniform buffer for built-in variables.
-    Ref<GPUUsableBuffer> mUniformBuffer;
-    std::array<uint32_t, kMaxImmediateSizeD3D11> mUniformBufferData{};
-    bool mUniformBufferDirty = true;
+    // The internal uniform buffer used to emulate built-in immediates.
+    InternalUniformBufferTracker mUniformTracker;
 
     absl::flat_hash_set<Ref<d3d::KeyedMutex>> mAcquiredKeyedMutexes;
 
@@ -181,9 +218,8 @@ class ScopedCommandRecordingContext : NonCopyable {
     void Flush() const;
     void Flush1(D3D11_CONTEXT_TYPE ContextType, HANDLE hEvent) const;
 
-    // Write immediate data to the uniform buffer.
-    void WriteUniformBufferRange(uint32_t offset, const void* data, size_t size) const;
-    MaybeError FlushUniformBuffer() const;
+    // Write immediate data to the uniform buffer at byte offset `offset`.
+    void WriteUniformBufferRange(uint32_t offset, Span<const std::byte> data) const;
 
     MaybeError AcquireKeyedMutex(Ref<d3d::KeyedMutex> keyedMutex) const;
 
@@ -207,9 +243,6 @@ class ScopedCommandRecordingContext : NonCopyable {
     STACK_ALLOCATED_IGNORE("TODO: avoid heap allocated class containing StackAllocated members")
     CommandRecordingContext::Guard mGuard;
     bool mLockD3D11Scope = false;
-    // The scoped use of the uniform buffer to keep it in the InUse state for the lifetime of the
-    // scoped command context. This is lazily initialized.
-    mutable std::optional<BufferBase::ScopedUseBuffer> mUniformBufferInUse;
 };
 
 // For using ID3D11DeviceContext directly. It swaps and resets ID3DDeviceContextState of
@@ -226,8 +259,10 @@ class ScopedSwapStateCommandRecordingContext : public ScopedCommandRecordingCont
     ID3D11Device* GetD3D11Device() const;
     ID3D11DeviceContext3* GetD3D11DeviceContext3() const;
     ID3DUserDefinedAnnotation* GetD3DUserDefinedAnnotation() const;
-    Buffer* GetInternalUniformBuffer() const;
-    MaybeError SetInternalUniformBuffer(Ref<BufferBase> uniformBuffer);
+
+    // Uploads any pending immediates and (re)binds the internal uniform buffer for `stages` if
+    // needed.
+    MaybeError FlushUniformBuffer(wgpu::ShaderStage stages) const;
 
   private:
     ComPtr<ID3DDeviceContextState> mPreviousState;

@@ -66,6 +66,11 @@ struct ImmediateDataContent {
         return reinterpret_cast<Out*>(&DAWN_UNSAFE_TODO(mData[offset]));
     }
 
+    // Returns a bounds-checked view of `size` bytes starting at `offset`.
+    Span<const unsigned char> Get(uint32_t offset, uint32_t size) const {
+        return Span<const unsigned char>(mData).subspan(offset, size);
+    }
+
   private:
     std::array<unsigned char, sizeof(T)> mData = {0};
 };
