@@ -219,18 +219,23 @@ BindGroupTracker::~BindGroupTracker() {
     DAWN_ASSERT(CheckAllSlotsAreEmpty(mCommandContext));
 }
 
-template <SingleShaderStage Stage>
+template <SingleShaderStage Stage, typename RefOrNull>
 void BindGroupTracker::SetConstantBuffer(uint32_t idx,
-                                         ID3D11Buffer* d3d11Buffer,
+                                         const RefOrNull& d3d11Buffer,
                                          uint32_t firstConstant,
                                          uint32_t numConstants) {
-    mConstantBufferSlots[Stage].Bind(idx, {d3d11Buffer, firstConstant, numConstants},
-                                     [this](size_t idx, const ConstantBufferBinding& binding) {
-                                         SetConstantBuffersImpl<Stage>(
-                                             mCommandContext->GetD3D11DeviceContext3(), idx, 1u,
-                                             binding.buffer.GetAddressOf(), &binding.firstConstant,
-                                             &binding.numConstants);
-                                     });
+    mConstantBufferSlots[Stage].Bind(
+        idx, ConstantBufferBinding{d3d11Buffer, firstConstant, numConstants},
+        [this](size_t idx, const ConstantBufferBinding& binding) {
+            ID3D11Buffer* raw;
+            if constexpr (std::is_same_v<RefOrNull, std::nullptr_t>) {
+                raw = nullptr;
+            } else {
+                raw = binding.buffer->Get();
+            }
+            SetConstantBuffersImpl<Stage>(mCommandContext->GetD3D11DeviceContext3(), idx, 1u, &raw,
+                                          &binding.firstConstant, &binding.numConstants);
+        });
 }
 
 template <SingleShaderStage Stage>
@@ -247,12 +252,17 @@ void BindGroupTracker::UnbindConstantBuffers() {
                                   kNullBuffers, nullptr, nullptr);
 }
 
-template <SingleShaderStage Stage>
-void BindGroupTracker::SetShaderResource(uint32_t idx, ID3D11ShaderResourceView* srv) {
+template <SingleShaderStage Stage, typename RefOrNull>
+void BindGroupTracker::SetShaderResource(uint32_t idx, const RefOrNull& srv) {
     mSRVSlots[Stage].Bind(
-        idx, std::move(srv), [this](size_t idx, const ComPtr<ID3D11ShaderResourceView>& binding) {
-            SetShaderResourcesImpl<Stage>(mCommandContext->GetD3D11DeviceContext3(), idx, 1u,
-                                          binding.GetAddressOf());
+        idx, srv, [this](size_t idx, const Ref<LiteComPtr<ID3D11ShaderResourceView>>& binding) {
+            ID3D11ShaderResourceView* raw;
+            if constexpr (std::is_same_v<RefOrNull, std::nullptr_t>) {
+                raw = nullptr;
+            } else {
+                raw = binding->Get();
+            }
+            SetShaderResourcesImpl<Stage>(mCommandContext->GetD3D11DeviceContext3(), idx, 1u, &raw);
         });
 }
 
@@ -269,13 +279,18 @@ void BindGroupTracker::UnbindShaderResources() {
     SetShaderResourcesImpl<Stage>(mCommandContext->GetD3D11DeviceContext3(), 0u, slots, kNullSRVs);
 }
 
-template <SingleShaderStage Stage>
-void BindGroupTracker::SetSampler(uint32_t idx, ID3D11SamplerState* sampler) {
-    mSamplerSlots[Stage].Bind(idx, sampler,
-                              [this](size_t idx, const ComPtr<ID3D11SamplerState>& binding) {
-                                  SetSamplersImpl<Stage>(mCommandContext->GetD3D11DeviceContext3(),
-                                                         idx, 1u, binding.GetAddressOf());
-                              });
+template <SingleShaderStage Stage, typename RefOrNull>
+void BindGroupTracker::SetSampler(uint32_t idx, const RefOrNull& sampler) {
+    mSamplerSlots[Stage].Bind(
+        idx, sampler, [this](size_t idx, const Ref<LiteComPtr<ID3D11SamplerState>>& binding) {
+            ID3D11SamplerState* raw;
+            if constexpr (std::is_same_v<RefOrNull, std::nullptr_t>) {
+                raw = nullptr;
+            } else {
+                raw = binding->Get();
+            }
+            SetSamplersImpl<Stage>(mCommandContext->GetD3D11DeviceContext3(), idx, 1u, &raw);
+        });
 }
 
 template <SingleShaderStage Stage>
@@ -290,14 +305,21 @@ void BindGroupTracker::UnbindSamplers() {
     SetSamplersImpl<Stage>(mCommandContext->GetD3D11DeviceContext3(), 0u, slots, kNullSamplers);
 }
 
-void BindGroupTracker::CSSetUnorderedAccessView(uint32_t idx, ID3D11UnorderedAccessView* uav) {
+template <typename RefOrNull>
+void BindGroupTracker::CSSetUnorderedAccessView(uint32_t idx, const RefOrNull& uav) {
     mMinUAVSlots[kCompute] = std::min(mMinUAVSlots[kCompute], idx);
 
-    mCSUAVSlots.Bind(
-        idx, std::move(uav), [this](size_t idx, const ComPtr<ID3D11UnorderedAccessView>& binding) {
-            SetUnorderedAccessViewsImpl<kCompute>(mCommandContext->GetD3D11DeviceContext3(), idx,
-                                                  1u, binding.GetAddressOf());
-        });
+    mCSUAVSlots.Bind(idx, uav,
+                     [this](size_t idx, const Ref<LiteComPtr<ID3D11UnorderedAccessView>>& binding) {
+                         ID3D11UnorderedAccessView* raw;
+                         if constexpr (std::is_same_v<RefOrNull, std::nullptr_t>) {
+                             raw = nullptr;
+                         } else {
+                             raw = binding->Get();
+                         }
+                         SetUnorderedAccessViewsImpl<kCompute>(
+                             mCommandContext->GetD3D11DeviceContext3(), idx, 1u, &raw);
+                     });
 }
 
 void BindGroupTracker::OMSetUnorderedAccessViews(uint32_t idx,
@@ -346,7 +368,7 @@ ResultOrError<BindGroupTracker::ConstantBufferBinding> BindGroupTracker::GetCons
 
     DAWN_ASSERT(layout.type == wgpu::BufferBindingType::Uniform);
 
-    ID3D11Buffer* d3d11Buffer;
+    Ref<LiteComPtr<ID3D11Buffer>> d3d11Buffer;
     DAWN_TRY_ASSIGN(d3d11Buffer,
                     ToGPUUsableBuffer(binding.buffer)->GetD3D11ConstantBuffer(mCommandContext));
     // https://learn.microsoft.com/en-us/windows/win32/api/d3d11_1/nf-d3d11_1-id3d11devicecontext1-vssetconstantbuffers1
@@ -364,7 +386,7 @@ ResultOrError<BindGroupTracker::ConstantBufferBinding> BindGroupTracker::GetCons
 }
 
 template <typename T>
-ResultOrError<ComPtr<T>> BindGroupTracker::GetBufferD3DView(
+ResultOrError<Ref<LiteComPtr<T>>> BindGroupTracker::GetBufferD3DView(
     BindGroupBase* group,
     BindingIndex bindingIndex,
     const BufferBindingInfo& layout,
@@ -386,13 +408,12 @@ ResultOrError<ComPtr<T>> BindGroupTracker::GetBufferD3DView(
             ->UseAsUAV(mCommandContext, binding.offset, binding.size);
     } else {
         DAWN_UNREACHABLE();
-        return ComPtr<T>();
+        return Ref<LiteComPtr<T>>();
     }
 }
 
-ResultOrError<ComPtr<ID3D11ShaderResourceView>> BindGroupTracker::GetTextureShaderResourceView(
-    BindGroupBase* group,
-    BindingIndex bindingIndex) {
+ResultOrError<Ref<LiteComPtr<ID3D11ShaderResourceView>>>
+BindGroupTracker::GetTextureShaderResourceView(BindGroupBase* group, BindingIndex bindingIndex) {
     const BindingInfo& bindingInfo = group->GetLayout()->GetBindingInfo(bindingIndex);
 
     DAWN_ASSERT(std::holds_alternative<TextureBindingInfo>(bindingInfo.bindingLayout) ||
@@ -404,16 +425,11 @@ ResultOrError<ComPtr<ID3D11ShaderResourceView>> BindGroupTracker::GetTextureShad
     }
 
     TextureView* view = ToBackend(group->GetBindingAsTextureView(bindingIndex));
-    ComPtr<ID3D11ShaderResourceView> srv;
-
-    DAWN_TRY_ASSIGN(srv, view->GetOrCreateD3D11ShaderResourceView(mCommandContext));
-
-    return srv;
+    return view->GetOrCreateD3D11ShaderResourceView(mCommandContext);
 }
 
-ResultOrError<ComPtr<ID3D11UnorderedAccessView>> BindGroupTracker::GetTextureUnorderedAccessView(
-    BindGroupBase* group,
-    BindingIndex bindingIndex) {
+ResultOrError<Ref<LiteComPtr<ID3D11UnorderedAccessView>>>
+BindGroupTracker::GetTextureUnorderedAccessView(BindGroupBase* group, BindingIndex bindingIndex) {
     const BindingInfo& bindingInfo = group->GetLayout()->GetBindingInfo(bindingIndex);
 
     DAWN_ASSERT(std::holds_alternative<StorageTextureBindingInfo>(bindingInfo.bindingLayout));
@@ -425,16 +441,12 @@ ResultOrError<ComPtr<ID3D11UnorderedAccessView>> BindGroupTracker::GetTextureUno
                 layout.access == wgpu::StorageTextureAccess::WriteOnly);
 
     TextureView* view = ToBackend(group->GetBindingAsTextureView(bindingIndex));
-    ComPtr<ID3D11UnorderedAccessView> uav;
-
-    DAWN_TRY_ASSIGN(uav, view->GetOrCreateD3D11UnorderedAccessView());
-
-    return uav;
+    return view->GetOrCreateD3D11UnorderedAccessView();
 }
 
 template <typename T>
-ResultOrError<ComPtr<T>> BindGroupTracker::GetTextureD3DView(BindGroupBase* group,
-                                                             BindingIndex bindingIndex) {
+ResultOrError<Ref<LiteComPtr<T>>> BindGroupTracker::GetTextureD3DView(BindGroupBase* group,
+                                                                      BindingIndex bindingIndex) {
     if constexpr (std::is_same_v<T, ID3D11ShaderResourceView>) {
         return GetTextureShaderResourceView(group, bindingIndex);
     } else if constexpr (std::is_same_v<T, ID3D11UnorderedAccessView>) {
@@ -442,11 +454,11 @@ ResultOrError<ComPtr<T>> BindGroupTracker::GetTextureD3DView(BindGroupBase* grou
     }
 
     DAWN_UNREACHABLE();
-    return ComPtr<T>();
+    return Ref<LiteComPtr<T>>();
 }
 
-ID3D11SamplerState* BindGroupTracker::GetSamplerState(BindGroupBase* group,
-                                                      BindingIndex bindingIndex) {
+Ref<LiteComPtr<ID3D11SamplerState>> BindGroupTracker::GetSamplerState(BindGroupBase* group,
+                                                                      BindingIndex bindingIndex) {
     const BindingInfo& bindingInfo = group->GetLayout()->GetBindingInfo(bindingIndex);
     DAWN_ASSERT(std::holds_alternative<SamplerBindingInfo>(bindingInfo.bindingLayout));
 
@@ -491,19 +503,18 @@ MaybeError BindGroupTracker::ApplyBindGroup(BindGroupIndex index) {
                                         this->GetConstantBufferBinding(group, bindingIndex, layout,
                                                                        dynamicOffsets));
 
-                        auto d3d11Buffer = bufferBinding.buffer.Get();
                         if (bindingVisibility & kVisibleVertex) {
-                            this->SetConstantBuffer<kVertex>(bindingSlotVS, d3d11Buffer,
+                            this->SetConstantBuffer<kVertex>(bindingSlotVS, bufferBinding.buffer,
                                                              bufferBinding.firstConstant,
                                                              bufferBinding.numConstants);
                         }
                         if (bindingVisibility & kVisibleFragment) {
-                            this->SetConstantBuffer<kFragment>(bindingSlotPS, d3d11Buffer,
+                            this->SetConstantBuffer<kFragment>(bindingSlotPS, bufferBinding.buffer,
                                                                bufferBinding.firstConstant,
                                                                bufferBinding.numConstants);
                         }
                         if (bindingVisibility & kVisibleCompute) {
-                            this->SetConstantBuffer<kCompute>(bindingSlotCS, d3d11Buffer,
+                            this->SetConstantBuffer<kCompute>(bindingSlotCS, bufferBinding.buffer,
                                                               bufferBinding.firstConstant,
                                                               bufferBinding.numConstants);
                         }
@@ -515,27 +526,27 @@ MaybeError BindGroupTracker::ApplyBindGroup(BindGroupIndex index) {
                         // OMSetRenderTargetsAndUnorderedAccessViews call to set all UAVs.
                         // Delegate to RenderPassBindGroupTracker::Apply.
                         if (bindingVisibility & wgpu::ShaderStage::Compute) {
-                            ComPtr<ID3D11UnorderedAccessView> d3d11UAV;
+                            Ref<LiteComPtr<ID3D11UnorderedAccessView>> d3d11UAV;
                             DAWN_TRY_ASSIGN(d3d11UAV,
                                             GetBufferD3DView<ID3D11UnorderedAccessView>(
                                                 group, bindingIndex, layout, dynamicOffsets));
-                            this->CSSetUnorderedAccessView(bindingSlotCS, d3d11UAV.Get());
+                            this->CSSetUnorderedAccessView(bindingSlotCS, d3d11UAV);
                         }
                         break;
                     }
                     case wgpu::BufferBindingType::ReadOnlyStorage:
                     case kInternalReadOnlyStorageBufferBinding: {
-                        ComPtr<ID3D11ShaderResourceView> d3d11SRV;
+                        Ref<LiteComPtr<ID3D11ShaderResourceView>> d3d11SRV;
                         DAWN_TRY_ASSIGN(d3d11SRV, GetBufferD3DView<ID3D11ShaderResourceView>(
                                                       group, bindingIndex, layout, dynamicOffsets));
                         if (bindingVisibility & kVisibleVertex) {
-                            this->SetShaderResource<kVertex>(bindingSlotVS, d3d11SRV.Get());
+                            this->SetShaderResource<kVertex>(bindingSlotVS, d3d11SRV);
                         }
                         if (bindingVisibility & kVisibleFragment) {
-                            this->SetShaderResource<kFragment>(bindingSlotPS, d3d11SRV.Get());
+                            this->SetShaderResource<kFragment>(bindingSlotPS, d3d11SRV);
                         }
                         if (bindingVisibility & kVisibleCompute) {
-                            this->SetShaderResource<kCompute>(bindingSlotCS, d3d11SRV.Get());
+                            this->SetShaderResource<kCompute>(bindingSlotCS, d3d11SRV);
                         }
                         break;
                     }
@@ -552,7 +563,8 @@ MaybeError BindGroupTracker::ApplyBindGroup(BindGroupIndex index) {
                 return {};
             },
             [&](const SamplerBindingInfo&) -> MaybeError {
-                ID3D11SamplerState* d3d11SamplerState = GetSamplerState(group, bindingIndex);
+                Ref<LiteComPtr<ID3D11SamplerState>> d3d11SamplerState =
+                    GetSamplerState(group, bindingIndex);
                 if (bindingVisibility & kVisibleVertex) {
                     this->SetSampler<kVertex>(bindingSlotVS, d3d11SamplerState);
                 }
@@ -565,18 +577,18 @@ MaybeError BindGroupTracker::ApplyBindGroup(BindGroupIndex index) {
                 return {};
             },
             [&](const TextureBindingInfo&) -> MaybeError {
-                ComPtr<ID3D11ShaderResourceView> srv;
+                Ref<LiteComPtr<ID3D11ShaderResourceView>> srv;
                 DAWN_TRY_ASSIGN(srv,
                                 GetTextureD3DView<ID3D11ShaderResourceView>(group, bindingIndex));
 
                 if (bindingVisibility & kVisibleVertex) {
-                    this->SetShaderResource<kVertex>(bindingSlotVS, srv.Get());
+                    this->SetShaderResource<kVertex>(bindingSlotVS, srv);
                 }
                 if (bindingVisibility & kVisibleFragment) {
-                    this->SetShaderResource<kFragment>(bindingSlotPS, srv.Get());
+                    this->SetShaderResource<kFragment>(bindingSlotPS, srv);
                 }
                 if (bindingVisibility & kVisibleCompute) {
-                    this->SetShaderResource<kCompute>(bindingSlotCS, srv.Get());
+                    this->SetShaderResource<kCompute>(bindingSlotCS, srv);
                 }
                 return {};
             },
@@ -588,25 +600,25 @@ MaybeError BindGroupTracker::ApplyBindGroup(BindGroupIndex index) {
                         // OMSetRenderTargetsAndUnorderedAccessViews call to set all UAVs.
                         // Delegate to RenderPassBindGroupTracker::Apply.
                         if (bindingVisibility & kVisibleCompute) {
-                            ComPtr<ID3D11UnorderedAccessView> d3d11UAV = nullptr;
+                            Ref<LiteComPtr<ID3D11UnorderedAccessView>> d3d11UAV;
                             DAWN_TRY_ASSIGN(d3d11UAV, GetTextureD3DView<ID3D11UnorderedAccessView>(
                                                           group, bindingIndex));
-                            this->CSSetUnorderedAccessView(bindingSlotCS, d3d11UAV.Get());
+                            this->CSSetUnorderedAccessView(bindingSlotCS, d3d11UAV);
                         }
                         break;
                     }
                     case wgpu::StorageTextureAccess::ReadOnly: {
-                        ComPtr<ID3D11ShaderResourceView> d3d11SRV = nullptr;
+                        Ref<LiteComPtr<ID3D11ShaderResourceView>> d3d11SRV;
                         DAWN_TRY_ASSIGN(d3d11SRV, GetTextureD3DView<ID3D11ShaderResourceView>(
                                                       group, bindingIndex));
                         if (bindingVisibility & kVisibleVertex) {
-                            this->SetShaderResource<kVertex>(bindingSlotVS, d3d11SRV.Get());
+                            this->SetShaderResource<kVertex>(bindingSlotVS, d3d11SRV);
                         }
                         if (bindingVisibility & kVisibleFragment) {
-                            this->SetShaderResource<kFragment>(bindingSlotPS, d3d11SRV.Get());
+                            this->SetShaderResource<kFragment>(bindingSlotPS, d3d11SRV);
                         }
                         if (bindingVisibility & kVisibleCompute) {
-                            this->SetShaderResource<kCompute>(bindingSlotCS, d3d11SRV.Get());
+                            this->SetShaderResource<kCompute>(bindingSlotCS, d3d11SRV);
                         }
                         break;
                     }
@@ -733,7 +745,7 @@ MaybeError ComputePassBindGroupTracker::Apply() {
 
 RenderPassBindGroupTracker::RenderPassBindGroupTracker(
     const ScopedSwapStateCommandRecordingContext* commandContext,
-    std::vector<ComPtr<ID3D11UnorderedAccessView>> pixelLocalStorageUAVs)
+    std::vector<Ref<LiteComPtr<ID3D11UnorderedAccessView>>> pixelLocalStorageUAVs)
     : BindGroupTracker(commandContext), mPixelLocalStorageUAVs(std::move(pixelLocalStorageUAVs)) {}
 
 RenderPassBindGroupTracker::~RenderPassBindGroupTracker() = default;
@@ -759,7 +771,8 @@ MaybeError RenderPassBindGroupTracker::Apply() {
     DAWN_ASSERT(uavCount >= plsSlotCount);
     const uint32_t usedUavCount = uavCount - plsSlotCount;
 
-    absl::InlinedVector<ComPtr<ID3D11UnorderedAccessView>, 1> uavsInBindGroup(usedUavCount);
+    absl::InlinedVector<Ref<LiteComPtr<ID3D11UnorderedAccessView>>, 1> uavsInBindGroup(
+        usedUavCount);
 
     for (BindGroupIndex index : uavBindGroups) {
         BindGroupBase* group = mBindGroups[index];
@@ -782,7 +795,7 @@ MaybeError RenderPassBindGroupTracker::Apply() {
                     switch (layout.type) {
                         case wgpu::BufferBindingType::Storage:
                         case kInternalStorageBufferBinding: {
-                            ComPtr<ID3D11UnorderedAccessView> d3d11UAV;
+                            Ref<LiteComPtr<ID3D11UnorderedAccessView>> d3d11UAV;
                             DAWN_TRY_ASSIGN(d3d11UAV,
                                             GetBufferD3DView<ID3D11UnorderedAccessView>(
                                                 group, bindingIndex, layout, dynamicOffsets));
@@ -804,7 +817,7 @@ MaybeError RenderPassBindGroupTracker::Apply() {
                     switch (layout.access) {
                         case wgpu::StorageTextureAccess::WriteOnly:
                         case wgpu::StorageTextureAccess::ReadWrite: {
-                            ComPtr<ID3D11UnorderedAccessView> d3d11UAV;
+                            Ref<LiteComPtr<ID3D11UnorderedAccessView>> d3d11UAV;
                             DAWN_TRY_ASSIGN(d3d11UAV, GetTextureD3DView<ID3D11UnorderedAccessView>(
                                                           group, bindingIndex));
                             uavsInBindGroup[pos] = std::move(d3d11UAV);
@@ -843,11 +856,11 @@ MaybeError RenderPassBindGroupTracker::Apply() {
     plsAndUavs.reserve(plsAndUavCount);
 
     for (auto& uav : uavsInBindGroup) {
-        plsAndUavs.push_back(uav.Get());
+        plsAndUavs.push_back(uav->Get());
     }
 
     for (auto& uav : mPixelLocalStorageUAVs) {
-        plsAndUavs.push_back(uav.Get());
+        plsAndUavs.push_back(uav->Get());
     }
 
     if (!plsAndUavs.empty()) {
