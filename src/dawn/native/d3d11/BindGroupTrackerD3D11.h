@@ -34,6 +34,7 @@
 #include "partition_alloc/pointers/raw_ptr.h"
 #include "src/dawn/native/BindGroupTracker.h"
 #include "src/dawn/native/d3d/d3d_platform.h"
+#include "src/dawn/native/d3d11/ComUtils.h"
 
 namespace dawn::native::d3d11 {
 
@@ -60,19 +61,23 @@ class BindGroupTracker : public BindGroupTrackerBase</*CanInheritBindGroups=*/tr
     template <wgpu::ShaderStage kVisibleStage>
     MaybeError ApplyBindGroup(BindGroupIndex index);
 
-    template <SingleShaderStage Stage>
+    // RefOrNull is either Ref<LiteComPtr<ID3D11Buffer>> (bind) or std::nullptr_t (unbind).
+    template <SingleShaderStage Stage, typename RefOrNull>
     void SetConstantBuffer(uint32_t idx,
-                           ID3D11Buffer* d3d11Buffer,
+                           const RefOrNull& d3d11Buffer,
                            uint32_t firstConstant,
                            uint32_t numConstants);
 
-    template <SingleShaderStage Stage>
-    void SetShaderResource(uint32_t idx, ID3D11ShaderResourceView* srv);
+    // RefOrNull is either Ref<LiteComPtr<ID3D11ShaderResourceView>> (bind) or std::nullptr_t
+    // (unbind) — deduced from the call site so unbinding doesn't need a real LiteComPtr.
+    template <SingleShaderStage Stage, typename RefOrNull>
+    void SetShaderResource(uint32_t idx, const RefOrNull& srv);
 
-    template <SingleShaderStage Stage>
-    void SetSampler(uint32_t idx, ID3D11SamplerState* sampler);
+    template <SingleShaderStage Stage, typename RefOrNull>
+    void SetSampler(uint32_t idx, const RefOrNull& sampler);
 
-    void CSSetUnorderedAccessView(uint32_t idx, ID3D11UnorderedAccessView* uav);
+    template <typename RefOrNull>
+    void CSSetUnorderedAccessView(uint32_t idx, const RefOrNull& uav);
 
     void OMSetUnorderedAccessViews(uint32_t idx,
                                    uint32_t count,
@@ -88,20 +93,21 @@ class BindGroupTracker : public BindGroupTrackerBase</*CanInheritBindGroups=*/tr
     void UnbindUnorderedAccessViews();
 
     template <typename T>
-    ResultOrError<ComPtr<T>> GetBufferD3DView(
+    ResultOrError<Ref<LiteComPtr<T>>> GetBufferD3DView(
         BindGroupBase* group,
         BindingIndex bindingIndex,
         const BufferBindingInfo& layout,
         const ityp::span<BindingIndex, uint32_t>& dynamicOffsets);
 
     template <typename T>
-    ResultOrError<ComPtr<T>> GetTextureD3DView(BindGroupBase* group, BindingIndex bindingIndex);
+    ResultOrError<Ref<LiteComPtr<T>>> GetTextureD3DView(BindGroupBase* group,
+                                                        BindingIndex bindingIndex);
 
   private:
     struct ConstantBufferBinding {
         bool operator==(const ConstantBufferBinding& rhs) const = default;
 
-        ComPtr<ID3D11Buffer> buffer;
+        Ref<LiteComPtr<ID3D11Buffer>> buffer;
         UINT firstConstant = 0;
         UINT numConstants = 0;
     };
@@ -112,14 +118,15 @@ class BindGroupTracker : public BindGroupTrackerBase</*CanInheritBindGroups=*/tr
         const BufferBindingInfo& layout,
         const ityp::span<BindingIndex, uint32_t>& dynamicOffsets);
 
-    ResultOrError<ComPtr<ID3D11ShaderResourceView>> GetTextureShaderResourceView(
+    ResultOrError<Ref<LiteComPtr<ID3D11ShaderResourceView>>> GetTextureShaderResourceView(
         BindGroupBase* group,
         BindingIndex bindingIndex);
-    ResultOrError<ComPtr<ID3D11UnorderedAccessView>> GetTextureUnorderedAccessView(
+    ResultOrError<Ref<LiteComPtr<ID3D11UnorderedAccessView>>> GetTextureUnorderedAccessView(
         BindGroupBase* group,
         BindingIndex bindingIndex);
 
-    ID3D11SamplerState* GetSamplerState(BindGroupBase* group, BindingIndex bindingIndex);
+    Ref<LiteComPtr<ID3D11SamplerState>> GetSamplerState(BindGroupBase* group,
+                                                        BindingIndex bindingIndex);
 
     raw_ptr<const ScopedSwapStateCommandRecordingContext> mCommandContext;
 
@@ -138,12 +145,12 @@ class BindGroupTracker : public BindGroupTrackerBase</*CanInheritBindGroups=*/tr
 
     PerStage<BindingSlot<ConstantBufferBinding, 4>> mConstantBufferSlots;
 
-    PerStage<BindingSlot<ComPtr<ID3D11ShaderResourceView>, 4>> mSRVSlots;
+    PerStage<BindingSlot<Ref<LiteComPtr<ID3D11ShaderResourceView>>, 4>> mSRVSlots;
 
-    PerStage<BindingSlot<ComPtr<ID3D11SamplerState>, 4>> mSamplerSlots;
+    PerStage<BindingSlot<Ref<LiteComPtr<ID3D11SamplerState>>, 4>> mSamplerSlots;
 
     // We only track individual UAV slot in CS because UAV slots in PS must be bound all as one.
-    BindingSlot<ComPtr<ID3D11UnorderedAccessView>, 4> mCSUAVSlots;
+    BindingSlot<Ref<LiteComPtr<ID3D11UnorderedAccessView>>, 4> mCSUAVSlots;
 
     PerStage<uint32_t> mMinUAVSlots = PerStage<uint32_t>(D3D11_1_UAV_SLOT_COUNT);
     uint32_t mPSMaxUAVSlot = 0;
@@ -165,14 +172,14 @@ class RenderPassBindGroupTracker final : public BindGroupTracker {
   public:
     explicit RenderPassBindGroupTracker(
         const ScopedSwapStateCommandRecordingContext* commandContext,
-        std::vector<ComPtr<ID3D11UnorderedAccessView>> pixelLocalStorageUAVs = {});
+        std::vector<Ref<LiteComPtr<ID3D11UnorderedAccessView>>> pixelLocalStorageUAVs = {});
     ~RenderPassBindGroupTracker() override;
 
     MaybeError Apply();
 
   private:
     // All the pixel local storage UAVs
-    const std::vector<ComPtr<ID3D11UnorderedAccessView>> mPixelLocalStorageUAVs;
+    const std::vector<Ref<LiteComPtr<ID3D11UnorderedAccessView>>> mPixelLocalStorageUAVs;
 };
 
 }  // namespace dawn::native::d3d11

@@ -38,6 +38,7 @@
 #include "src/dawn/native/PassResourceUsage.h"
 #include "src/dawn/native/Texture.h"
 #include "src/dawn/native/d3d/d3d_platform.h"
+#include "src/dawn/native/d3d11/ComUtils.h"
 
 namespace dawn::native {
 struct CopyTextureToTextureCmd;
@@ -209,13 +210,13 @@ class TextureView final : public TextureViewBase {
     static Ref<TextureView> Create(TextureBase* texture,
                                    const UnpackedPtr<TextureViewDescriptor>& descriptor);
 
-    ResultOrError<ID3D11ShaderResourceView*> GetOrCreateD3D11ShaderResourceView(
+    ResultOrError<Ref<LiteComPtr<ID3D11ShaderResourceView>>> GetOrCreateD3D11ShaderResourceView(
         const ScopedCommandRecordingContext* commandContext);
     ResultOrError<ID3D11RenderTargetView*> GetOrCreateD3D11RenderTargetView(
         uint32_t depthSlice = 0u);
     ResultOrError<ID3D11DepthStencilView*> GetOrCreateD3D11DepthStencilView(bool depthReadOnly,
                                                                             bool stencilReadOnly);
-    ResultOrError<ID3D11UnorderedAccessView*> GetOrCreateD3D11UnorderedAccessView();
+    ResultOrError<Ref<LiteComPtr<ID3D11UnorderedAccessView>>> GetOrCreateD3D11UnorderedAccessView();
 
   private:
     using TextureViewBase::TextureViewBase;
@@ -223,7 +224,10 @@ class TextureView final : public TextureViewBase {
     ~TextureView() override;
     void DestroyImpl(DestroyReason reason) override;
 
-    ComPtr<ID3D11ShaderResourceView> mD3d11SharedResourceView;
+    // Pre-created empty (allocated alongside this TextureView, instead of later on first use) so
+    // that the LiteComPtr allocation has a good chance of landing near this object in the heap.
+    Ref<LiteComPtr<ID3D11ShaderResourceView>> mD3d11SharedResourceView =
+        LiteComPtr<ID3D11ShaderResourceView>::Create();
 
     std::vector<ComPtr<ID3D11RenderTargetView>> mD3d11RenderTargetViews;
 
@@ -231,7 +235,8 @@ class TextureView final : public TextureViewBase {
     bool mD3d11DepthStencilViewStencilReadOnly = false;
     ComPtr<ID3D11DepthStencilView> mD3d11DepthStencilView;
 
-    ComPtr<ID3D11UnorderedAccessView> mD3d11UnorderedAccessView;
+    Ref<LiteComPtr<ID3D11UnorderedAccessView>> mD3d11UnorderedAccessView =
+        LiteComPtr<ID3D11UnorderedAccessView>::Create();
 };
 
 }  // namespace dawn::native::d3d11

@@ -374,6 +374,7 @@ if (DAWN_ENABLE_D3D11)
         "d3d11/BindGroupLayoutD3D11.h"
         "d3d11/BindGroupTrackerD3D11.h"
         "d3d11/BufferD3D11.h"
+        "d3d11/ComUtils.h"
         "d3d11/CommandBufferD3D11.h"
         "d3d11/CommandRecordingContextD3D11.h"
         "d3d11/ComputePipelineD3D11.h"

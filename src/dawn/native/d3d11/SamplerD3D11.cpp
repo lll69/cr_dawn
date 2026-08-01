@@ -118,21 +118,22 @@ MaybeError Sampler::Initialize(const SamplerDescriptor* descriptor) {
     samplerDesc.MinLOD = descriptor->lodMinClamp;
     samplerDesc.MaxLOD = descriptor->lodMaxClamp;
 
-    DAWN_TRY(CheckHRESULT(ToBackend(GetDevice())
-                              ->GetD3D11Device()
-                              ->CreateSamplerState(&samplerDesc, &mD3d11SamplerState),
-                          "ID3D11Device::CreateSamplerState"));
+    ComPtr<ID3D11SamplerState> samplerState;
+    DAWN_TRY(CheckHRESULT(
+        ToBackend(GetDevice())->GetD3D11Device()->CreateSamplerState(&samplerDesc, &samplerState),
+        "ID3D11Device::CreateSamplerState"));
+    *mD3d11SamplerState.Get() = std::move(samplerState);
 
     SetLabelImpl();
     return {};
 }
 
-ID3D11SamplerState* Sampler::GetD3D11SamplerState() const {
-    return mD3d11SamplerState.Get();
+Ref<LiteComPtr<ID3D11SamplerState>> Sampler::GetD3D11SamplerState() const {
+    return mD3d11SamplerState;
 }
 
 void Sampler::SetLabelImpl() {
-    SetDebugName(ToBackend(GetDevice()), mD3d11SamplerState.Get(), "Dawn_Sampler", GetLabel());
+    SetDebugName(ToBackend(GetDevice()), mD3d11SamplerState->Get(), "Dawn_Sampler", GetLabel());
 }
 
 }  // namespace dawn::native::d3d11

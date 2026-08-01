@@ -140,19 +140,19 @@ class VertexBufferTracker {
 // - For implicit attachments, create the texture and clear it to 0.
 // - For explicit attachments, clear them to the specified clear color if their load operation is
 //   `clear`
-ResultOrError<std::vector<ComPtr<ID3D11UnorderedAccessView>>>
+ResultOrError<std::vector<Ref<LiteComPtr<ID3D11UnorderedAccessView>>>>
 HandlePixelLocalStorageAndGetPixelLocalStorageUAVs(
     DeviceBase* device,
     const BeginRenderPassCmd* renderPass,
     const ScopedSwapStateCommandRecordingContext* commandContext) {
-    std::vector<ComPtr<ID3D11UnorderedAccessView>> pixelLocalStorageUAVs;
+    std::vector<Ref<LiteComPtr<ID3D11UnorderedAccessView>>> pixelLocalStorageUAVs;
     auto d3d11DeviceContext = commandContext->GetD3D11DeviceContext3();
 
     const std::vector<wgpu::TextureFormat>& storageAttachmentSlots =
         renderPass->attachmentState->GetStorageAttachmentSlots();
     uint32_t nextImplicitAttachmentIndex = 0;
     for (size_t attachment = 0; attachment < storageAttachmentSlots.size(); attachment++) {
-        ComPtr<ID3D11UnorderedAccessView> pixelLocalStorageUAV;
+        Ref<LiteComPtr<ID3D11UnorderedAccessView>> pixelLocalStorageUAV;
         if (storageAttachmentSlots[attachment] == wgpu::TextureFormat::Undefined) {
             // Get implicit pixel local storage attachment
             TextureViewBase* implicitPixelLocalStorageTextureView = nullptr;
@@ -168,7 +168,7 @@ HandlePixelLocalStorageAndGetPixelLocalStorageUAVs(
 
             // TODO(dawn:1704): investigate if we can only clear it when necessary.
             uint32_t clearValue[4] = {0, 0, 0, 0};
-            d3d11DeviceContext->ClearUnorderedAccessViewUint(pixelLocalStorageUAV.Get(),
+            d3d11DeviceContext->ClearUnorderedAccessViewUint(pixelLocalStorageUAV->Get(),
                                                              clearValue);
         } else {
             // Get the UAV of the explicit pixel local storage attachment
@@ -185,7 +185,7 @@ HandlePixelLocalStorageAndGetPixelLocalStorageUAVs(
                             float clearValue[4] = {static_cast<float>(attachmentInfo.clearColor.r),
                                                    0, 0, 0};
                             d3d11DeviceContext->ClearUnorderedAccessViewFloat(
-                                pixelLocalStorageUAV.Get(), clearValue);
+                                pixelLocalStorageUAV->Get(), clearValue);
                             break;
                         }
                         case wgpu::TextureFormat::R32Sint: {
@@ -193,14 +193,14 @@ HandlePixelLocalStorageAndGetPixelLocalStorageUAVs(
                                                           attachmentInfo.clearColor.r)),
                                                       0, 0, 0};
                             d3d11DeviceContext->ClearUnorderedAccessViewUint(
-                                pixelLocalStorageUAV.Get(), clearValue);
+                                pixelLocalStorageUAV->Get(), clearValue);
                             break;
                         }
                         case wgpu::TextureFormat::R32Uint: {
                             uint32_t clearValue[4] = {
                                 static_cast<uint32_t>(attachmentInfo.clearColor.r), 0, 0, 0};
                             d3d11DeviceContext->ClearUnorderedAccessViewUint(
-                                pixelLocalStorageUAV.Get(), clearValue);
+                                pixelLocalStorageUAV->Get(), clearValue);
                             break;
                         }
                         default:
@@ -602,11 +602,11 @@ MaybeError CommandBuffer::ExecuteComputePass(
                                           commandContext->GetInternalUniformBuffer(), 0));
                 }
 
-                ID3D11Buffer* d3dBuffer;
+                Ref<LiteComPtr<ID3D11Buffer>> d3dBuffer;
                 DAWN_TRY_ASSIGN(d3dBuffer,
                                 indirectBuffer->GetD3D11NonConstantBuffer(commandContext));
                 commandContext->GetD3D11DeviceContext3()->DispatchIndirect(
-                    d3dBuffer, dispatch->indirectOffset);
+                    d3dBuffer->Get(), dispatch->indirectOffset);
                 break;
             }
 
@@ -737,7 +737,7 @@ MaybeError CommandBuffer::ExecuteRenderPass(
     d3d11DeviceContext->OMSetRenderTargets(static_cast<uint8_t>(attachmentCount),
                                            d3d11RenderTargetViews.data(), d3d11DepthStencilView);
 
-    std::vector<ComPtr<ID3D11UnorderedAccessView>> pixelLocalStorageUAVs;
+    std::vector<Ref<LiteComPtr<ID3D11UnorderedAccessView>>> pixelLocalStorageUAVs;
     if (renderPass->attachmentState->HasPixelLocalStorage()) {
         DAWN_TRY_ASSIGN(pixelLocalStorageUAVs, HandlePixelLocalStorageAndGetPixelLocalStorageUAVs(
                                                    GetDevice(), renderPass, commandContext));
@@ -824,11 +824,11 @@ MaybeError CommandBuffer::ExecuteRenderPass(
                                           immediates.GetFirstIndexContentStartOffset()));
                 }
 
-                ID3D11Buffer* d3dBuffer;
+                Ref<LiteComPtr<ID3D11Buffer>> d3dBuffer;
                 DAWN_TRY_ASSIGN(d3dBuffer,
                                 indirectBuffer->GetD3D11NonConstantBuffer(commandContext));
                 commandContext->GetD3D11DeviceContext3()->DrawInstancedIndirect(
-                    d3dBuffer, validatedDraw.indirectOffset);
+                    d3dBuffer->Get(), validatedDraw.indirectOffset);
 
                 break;
             }
@@ -858,11 +858,11 @@ MaybeError CommandBuffer::ExecuteRenderPass(
                                           immediates.GetFirstIndexContentStartOffset()));
                 }
 
-                ID3D11Buffer* d3dBuffer;
+                Ref<LiteComPtr<ID3D11Buffer>> d3dBuffer;
                 DAWN_TRY_ASSIGN(d3dBuffer,
                                 indirectBuffer->GetD3D11NonConstantBuffer(commandContext));
                 commandContext->GetD3D11DeviceContext3()->DrawIndexedInstancedIndirect(
-                    d3dBuffer, validatedDraw.indirectOffset);
+                    d3dBuffer->Get(), validatedDraw.indirectOffset);
 
                 break;
             }
@@ -896,21 +896,21 @@ MaybeError CommandBuffer::ExecuteRenderPass(
                 UINT indexBufferBaseOffset = cmd->offset;
                 DXGI_FORMAT indexBufferFormat = DXGIIndexFormat(cmd->format);
 
-                ID3D11Buffer* d3dBuffer;
+                Ref<LiteComPtr<ID3D11Buffer>> d3dBuffer;
                 DAWN_TRY_ASSIGN(d3dBuffer, ToGPUUsableBuffer(cmd->buffer.Get())
                                                ->GetD3D11NonConstantBuffer(commandContext));
                 commandContext->GetD3D11DeviceContext3()->IASetIndexBuffer(
-                    d3dBuffer, indexBufferFormat, indexBufferBaseOffset);
+                    d3dBuffer->Get(), indexBufferFormat, indexBufferBaseOffset);
 
                 break;
             }
 
             case Command::SetVertexBuffer: {
                 SetVertexBufferCmd* cmd = iter->NextCommand<SetVertexBufferCmd>();
-                ID3D11Buffer* d3dBuffer;
+                Ref<LiteComPtr<ID3D11Buffer>> d3dBuffer;
                 DAWN_TRY_ASSIGN(d3dBuffer, ToGPUUsableBuffer(cmd->buffer.Get())
                                                ->GetD3D11NonConstantBuffer(commandContext));
-                vertexBufferTracker.OnSetVertexBuffer(cmd->slot, d3dBuffer, cmd->offset);
+                vertexBufferTracker.OnSetVertexBuffer(cmd->slot, d3dBuffer->Get(), cmd->offset);
                 break;
             }
 

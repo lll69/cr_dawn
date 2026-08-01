@@ -39,6 +39,7 @@
 #include "src/dawn/common/ityp_array.h"
 #include "src/dawn/native/Buffer.h"
 #include "src/dawn/native/d3d/d3d_platform.h"
+#include "src/dawn/native/d3d11/ComUtils.h"
 #include "src/dawn/native/d3d11/Forward.h"
 #include "src/dawn/native/d3d11/QueueD3D11.h"
 #include "src/utils/heap_array.h"
@@ -226,17 +227,17 @@ class GPUUsableBuffer final : public Buffer {
     GPUUsableBuffer(DeviceBase* device, const UnpackedPtr<BufferDescriptor>& descriptor);
     ~GPUUsableBuffer() override;
 
-    ResultOrError<ID3D11Buffer*> GetD3D11ConstantBuffer(
+    ResultOrError<Ref<LiteComPtr<ID3D11Buffer>>> GetD3D11ConstantBuffer(
         const ScopedCommandRecordingContext* commandContext);
-    ResultOrError<ID3D11Buffer*> GetD3D11NonConstantBuffer(
+    ResultOrError<Ref<LiteComPtr<ID3D11Buffer>>> GetD3D11NonConstantBuffer(
         const ScopedCommandRecordingContext* commandContext);
 
     ID3D11Buffer* GetD3D11ConstantBufferForTesting();
     ID3D11Buffer* GetD3D11NonConstantBufferForTesting();
 
-    ResultOrError<ComPtr<ID3D11ShaderResourceView>>
+    ResultOrError<Ref<LiteComPtr<ID3D11ShaderResourceView>>>
     UseAsSRV(const ScopedCommandRecordingContext* commandContext, uint64_t offset, uint64_t size);
-    ResultOrError<ComPtr<ID3D11UnorderedAccessView>>
+    ResultOrError<Ref<LiteComPtr<ID3D11UnorderedAccessView>>>
     UseAsUAV(const ScopedCommandRecordingContext* commandContext, uint64_t offset, uint64_t size);
 
     MaybeError PredicatedClear(const ScopedSwapStateCommandRecordingContext* commandContext,
@@ -280,14 +281,14 @@ class GPUUsableBuffer final : public Buffer {
 
     ComPtr<ID3D11Buffer> GetD3D11MappedBuffer() override;
 
-    ResultOrError<ComPtr<ID3D11ShaderResourceView>> CreateD3D11ShaderResourceViewFromD3DBuffer(
-        ID3D11Buffer* d3d11Buffer,
-        uint64_t offset,
-        uint64_t size);
-    ResultOrError<ComPtr<ID3D11UnorderedAccessView1>> CreateD3D11UnorderedAccessViewFromD3DBuffer(
-        ID3D11Buffer* d3d11Buffer,
-        uint64_t offset,
-        uint64_t size);
+    ResultOrError<Ref<LiteComPtr<ID3D11ShaderResourceView>>>
+    CreateD3D11ShaderResourceViewFromD3DBuffer(ID3D11Buffer* d3d11Buffer,
+                                               uint64_t offset,
+                                               uint64_t size);
+    ResultOrError<Ref<LiteComPtr<ID3D11UnorderedAccessView>>>
+    CreateD3D11UnorderedAccessViewFromD3DBuffer(ID3D11Buffer* d3d11Buffer,
+                                                uint64_t offset,
+                                                uint64_t size);
 
     MaybeError UpdateD3D11ConstantBuffer(const ScopedCommandRecordingContext* commandContext,
                                          ID3D11Buffer* d3d11Buffer,
@@ -363,8 +364,8 @@ class GPUUsableBuffer final : public Buffer {
 
     // TODO(dawn:381045722): Use LRU to limit number of cached entries.
     using BufferViewKey = std::tuple<ID3D11Buffer*, uint64_t, uint64_t>;
-    absl::flat_hash_map<BufferViewKey, ComPtr<ID3D11ShaderResourceView>> mSRVCache;
-    absl::flat_hash_map<BufferViewKey, ComPtr<ID3D11UnorderedAccessView1>> mUAVCache;
+    absl::flat_hash_map<BufferViewKey, Ref<LiteComPtr<ID3D11ShaderResourceView>>> mSRVCache;
+    absl::flat_hash_map<BufferViewKey, Ref<LiteComPtr<ID3D11UnorderedAccessView>>> mUAVCache;
 
     D3D11_MAP mD3DMapTypeUsed = D3D11_MAP_WRITE;
 };
