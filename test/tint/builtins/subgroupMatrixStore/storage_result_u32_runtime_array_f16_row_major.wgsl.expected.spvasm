@@ -1,0 +1,81 @@
+; SPIR-V
+; Version: 1.3
+; Generator: Google Tint Compiler; 1
+; Bound: 50
+; Schema: 0
+               OpCapability Shader
+               OpCapability VulkanMemoryModel
+               OpCapability VulkanMemoryModelDeviceScope
+               OpCapability Float16
+               OpCapability StorageBuffer16BitAccess
+               OpCapability CooperativeMatrixKHR
+               OpExtension "SPV_KHR_vulkan_memory_model"
+               OpExtension "SPV_KHR_cooperative_matrix"
+               OpMemoryModel Logical Vulkan
+               OpEntryPoint GLCompute %main "main"
+               OpExecutionMode %main LocalSize 64 1 1
+               OpMemberName %out_block_tint_explicit_layout 0 "inner"
+               OpName %out_block_tint_explicit_layout "out_block_tint_explicit_layout"
+               OpName %main "main"
+               OpName %m "m"
+               OpName %tint_div_u32 "tint_div_u32"
+               OpName %lhs "lhs"
+               OpName %rhs "rhs"
+               OpDecorate %_runtimearr_half ArrayStride 2
+               OpMemberDecorate %out_block_tint_explicit_layout 0 Offset 0
+               OpDecorate %out_block_tint_explicit_layout Block
+               OpDecorate %1 DescriptorSet 0
+               OpDecorate %1 Binding 0
+       %half = OpTypeFloat 16
+%_runtimearr_half = OpTypeRuntimeArray %half
+%out_block_tint_explicit_layout = OpTypeStruct %_runtimearr_half
+%_ptr_StorageBuffer_out_block_tint_explicit_layout = OpTypePointer StorageBuffer %out_block_tint_explicit_layout
+          %1 = OpVariable %_ptr_StorageBuffer_out_block_tint_explicit_layout StorageBuffer
+       %void = OpTypeVoid
+          %8 = OpTypeFunction %void
+       %uint = OpTypeInt 32 0
+     %uint_3 = OpConstant %uint 3
+     %uint_8 = OpConstant %uint 8
+     %uint_2 = OpConstant %uint 2
+         %11 = OpTypeCooperativeMatrixKHR %uint %uint_3 %uint_8 %uint_8 %uint_2
+          %m = OpConstantNull %11
+%_ptr_StorageBuffer__runtimearr_half = OpTypePointer StorageBuffer %_runtimearr_half
+     %uint_0 = OpConstant %uint 0
+     %uint_4 = OpConstant %uint 4
+        %int = OpTypeInt 32 1
+      %int_0 = OpConstant %int 0
+    %uint_16 = OpConstant %uint 16
+     %uint_7 = OpConstant %uint 7
+       %bool = OpTypeBool
+%_ptr_StorageBuffer_half = OpTypePointer StorageBuffer %half
+         %44 = OpTypeFunction %uint %uint %uint
+     %uint_1 = OpConstant %uint 1
+       %main = OpFunction %void None %8
+          %9 = OpLabel
+         %16 = OpAccessChain %_ptr_StorageBuffer__runtimearr_half %1 %uint_0
+         %19 = OpArrayLength %uint %1 0
+         %20 = OpIMul %uint %19 %uint_2
+         %21 = OpFunctionCall %uint %tint_div_u32 %20 %uint_4
+         %24 = OpBitcast %uint %int_0
+         %27 = OpIMul %uint %uint_16 %uint_7
+         %30 = OpIAdd %uint %24 %27
+         %31 = OpIMul %uint %30 %uint_2
+         %32 = OpFunctionCall %uint %tint_div_u32 %31 %uint_4
+         %33 = OpIAdd %uint %32 %uint_8
+         %34 = OpULessThanEqual %bool %33 %21
+         %36 = OpSelect %uint %34 %24 %uint_0
+         %37 = OpSelect %uint %34 %uint_16 %uint_16
+         %38 = OpAccessChain %_ptr_StorageBuffer__runtimearr_half %1 %uint_0
+         %39 = OpAccessChain %_ptr_StorageBuffer_half %38 %36
+               OpCooperativeMatrixStoreKHR %39 %m %uint_0 %37 NonPrivatePointer
+               OpReturn
+               OpFunctionEnd
+%tint_div_u32 = OpFunction %uint None %44
+        %lhs = OpFunctionParameter %uint
+        %rhs = OpFunctionParameter %uint
+         %45 = OpLabel
+         %46 = OpIEqual %bool %rhs %uint_0
+         %47 = OpSelect %uint %46 %uint_1 %rhs
+         %49 = OpUDiv %uint %lhs %47
+               OpReturnValue %49
+               OpFunctionEnd

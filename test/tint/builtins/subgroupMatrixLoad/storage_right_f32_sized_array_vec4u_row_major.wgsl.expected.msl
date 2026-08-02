@@ -1,0 +1,37 @@
+#include <metal_stdlib>
+using namespace metal;
+
+template<typename T, size_t N>
+struct tint_array {
+  const constant T& operator[](size_t i) const constant { return elements[i]; }
+  device T& operator[](size_t i) device { return elements[i]; }
+  const device T& operator[](size_t i) const device { return elements[i]; }
+  thread T& operator[](size_t i) thread { return elements[i]; }
+  const thread T& operator[](size_t i) const thread { return elements[i]; }
+  threadgroup T& operator[](size_t i) threadgroup { return elements[i]; }
+  const threadgroup T& operator[](size_t i) const threadgroup { return elements[i]; }
+  T elements[N];
+};
+
+struct tint_module_vars_struct {
+  const device tint_array<uint4, 1024>* in;
+  device tint_array<uint, 1>* out;
+  const constant tint_array<uint4, 1>* tint_storage_buffer_sizes;
+};
+
+struct tint_array_lengths_struct {
+  uint tint_array_length_0_1;
+};
+
+[[max_total_threads_per_threadgroup(64)]]
+kernel void v(const device tint_array<uint4, 1024>* in [[buffer(0)]], device tint_array<uint, 1>* out [[buffer(1)]], const constant tint_array<uint4, 1>* tint_storage_buffer_sizes [[buffer(30)]]) {
+  tint_module_vars_struct const tint_module_vars = tint_module_vars_struct{.in=in, .out=out, .tint_storage_buffer_sizes=tint_storage_buffer_sizes};
+  tint_array_lengths_struct const v_1 = tint_array_lengths_struct{.tint_array_length_0_1=((*tint_module_vars.tint_storage_buffer_sizes)[0u].y / 4u)};
+  simdgroup_float8x8 v_2 = make_filled_simdgroup_matrix<float, 8, 8>(0.0f);
+  (simdgroup_load(v_2, reinterpret_cast<const device float*>(reinterpret_cast<const device char*>(tint_module_vars.in) + (as_type<uint>(0) * 16u)), ulong(((16u * 16u) / 4u)), ulong2(0ul), false));
+  simdgroup_float8x8 const m = v_2;
+  uint const v_3 = as_type<uint>(0);
+  uint const v_4 = as_type<uint>(16);
+  bool const v_5 = (((v_3 + (v_4 * 7u)) + 8u) <= v_1.tint_array_length_0_1);
+  (simdgroup_store(m, reinterpret_cast<device float*>(reinterpret_cast<device char*>(tint_module_vars.out) + (select(0u, v_3, v_5) * 4u)), ulong(((select(8u, v_4, v_5) * 4u) / 4u)), ulong2(0ul), true));
+}

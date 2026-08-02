@@ -1,0 +1,50 @@
+#include <metal_stdlib>
+using namespace metal;
+
+template<typename T, size_t N>
+struct tint_array {
+  const constant T& operator[](size_t i) const constant { return elements[i]; }
+  device T& operator[](size_t i) device { return elements[i]; }
+  const device T& operator[](size_t i) const device { return elements[i]; }
+  thread T& operator[](size_t i) thread { return elements[i]; }
+  const thread T& operator[](size_t i) const thread { return elements[i]; }
+  threadgroup T& operator[](size_t i) threadgroup { return elements[i]; }
+  const threadgroup T& operator[](size_t i) const threadgroup { return elements[i]; }
+  T elements[N];
+};
+
+struct tint_packed_vec3_f32_array_element {
+  /* 0x0000 */ packed_float3 packed;
+  /* 0x000c */ tint_array<int8_t, 4> tint_pad;
+};
+
+struct tint_module_vars_struct {
+  const device tint_array<tint_packed_vec3_f32_array_element, 1>* in;
+  device tint_array<uint, 1>* out;
+  const constant tint_array<uint4, 1>* tint_storage_buffer_sizes;
+};
+
+struct tint_array_lengths_struct {
+  uint tint_array_length_0_0;
+  uint tint_array_length_0_1;
+};
+
+uint tint_div_u32(uint lhs, uint rhs) {
+  return (lhs / select(rhs, 1u, (rhs == 0u)));
+}
+
+[[max_total_threads_per_threadgroup(64)]]
+kernel void v(const device tint_array<tint_packed_vec3_f32_array_element, 1>* in [[buffer(0)]], device tint_array<uint, 1>* out [[buffer(1)]], const constant tint_array<uint4, 1>* tint_storage_buffer_sizes [[buffer(30)]]) {
+  tint_module_vars_struct const tint_module_vars = tint_module_vars_struct{.in=in, .out=out, .tint_storage_buffer_sizes=tint_storage_buffer_sizes};
+  tint_array_lengths_struct const v_1 = tint_array_lengths_struct{.tint_array_length_0_0=((*tint_module_vars.tint_storage_buffer_sizes)[0u].x / 16u), .tint_array_length_0_1=((*tint_module_vars.tint_storage_buffer_sizes)[0u].y / 4u)};
+  uint const v_2 = tint_div_u32((v_1.tint_array_length_0_0 * 16u), 2u);
+  bool const v_3 = ((tint_div_u32(((0u + (16u * 7u)) * 16u), 2u) + 8u) <= v_2);
+  simdgroup_half8x8 v_4 = make_filled_simdgroup_matrix<half, 8, 8>(0.0h);
+  (simdgroup_load(v_4, reinterpret_cast<const device half*>(reinterpret_cast<const device char*>(tint_module_vars.in) + (select(0u, 0u, v_3) * 16u)), ulong(((select(1u, 16u, v_3) * 16u) / 2u)), ulong2(0ul), true));
+  simdgroup_half8x8 const m = v_4;
+  uint const v_5 = tint_div_u32((v_1.tint_array_length_0_1 * 4u), 2u);
+  uint const v_6 = as_type<uint>(0);
+  uint const v_7 = as_type<uint>(16);
+  bool const v_8 = ((tint_div_u32(((v_6 + (v_7 * 7u)) * 4u), 2u) + 8u) <= v_5);
+  (simdgroup_store(m, reinterpret_cast<device half*>(reinterpret_cast<device char*>(tint_module_vars.out) + (select(0u, v_6, v_8) * 4u)), ulong(((select(4u, v_7, v_8) * 4u) / 2u)), ulong2(0ul), true));
+}

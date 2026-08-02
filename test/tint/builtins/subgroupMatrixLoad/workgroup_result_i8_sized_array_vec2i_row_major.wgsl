@@ -1,0 +1,8 @@
+// [hlsl-dxc] flags: --hlsl-shader-model 6.10
+enable chromium_experimental_subgroup_matrix;
+var<workgroup> in : array<vec2i, 1024>;
+@group(0) @binding(1) var<storage, read_write> out : array<u32>;
+@compute @workgroup_size(64) fn main() {
+  let m = subgroupMatrixLoad<subgroup_matrix_result<i8, 8, 8>, row_major>(&in, 0u, 16u);
+  subgroupMatrixStore<col_major>(&out, 0, m, 16);
+}
