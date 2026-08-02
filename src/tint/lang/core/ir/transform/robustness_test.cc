@@ -3558,20 +3558,21 @@ $B1: {  # root
   $B2: {
     %3:u32 = arrayLength %arr
     %4:u32 = mul %3, 4u
-    %5:u32 = mul 4u, 7u
-    %6:u32 = add 0u, %5
-    %7:u32 = add %6, 4u
-    %8:bool = lte %7, %4
-    %9:ptr<function, subgroup_matrix_result<i8, 8, 4>, read_write> = var undef
-    if %8 [t: $B3] {  # if_1
+    %5:u32 = div %4, 1u
+    %6:u32 = mul 4u, 7u
+    %7:u32 = add 0u, %6
+    %8:u32 = add %7, 4u
+    %9:bool = lte %8, %5
+    %10:ptr<function, subgroup_matrix_result<i8, 8, 4>, read_write> = var undef
+    if %9 [t: $B3] {  # if_1
       $B3: {  # true
-        %10:subgroup_matrix_result<i8, 8, 4> = subgroupMatrixLoad<subgroup_matrix_result<i8, 8, 4>> %arr, 0u, true, 4u
-        store %9, %10
+        %11:subgroup_matrix_result<i8, 8, 4> = subgroupMatrixLoad<subgroup_matrix_result<i8, 8, 4>> %arr, 0u, true, 4u
+        store %10, %11
         exit_if  # if_1
       }
     }
-    %11:subgroup_matrix_result<i8, 8, 4> = load %9
-    ret %11
+    %12:subgroup_matrix_result<i8, 8, 4> = load %10
+    ret %12
   }
 }
 )";
@@ -3636,20 +3637,21 @@ $B1: {  # root
   $B2: {
     %3:u32 = arrayLength %arr
     %4:u32 = mul %3, 4u
-    %5:u32 = mul 4u, 7u
-    %6:u32 = add 0u, %5
-    %7:u32 = add %6, 4u
-    %8:bool = lte %7, %4
-    %9:ptr<function, subgroup_matrix_result<u8, 8, 4>, read_write> = var undef
-    if %8 [t: $B3] {  # if_1
+    %5:u32 = div %4, 1u
+    %6:u32 = mul 4u, 7u
+    %7:u32 = add 0u, %6
+    %8:u32 = add %7, 4u
+    %9:bool = lte %8, %5
+    %10:ptr<function, subgroup_matrix_result<u8, 8, 4>, read_write> = var undef
+    if %9 [t: $B3] {  # if_1
       $B3: {  # true
-        %10:subgroup_matrix_result<u8, 8, 4> = subgroupMatrixLoad<subgroup_matrix_result<u8, 8, 4>> %arr, 0u, true, 4u
-        store %9, %10
+        %11:subgroup_matrix_result<u8, 8, 4> = subgroupMatrixLoad<subgroup_matrix_result<u8, 8, 4>> %arr, 0u, true, 4u
+        store %10, %11
         exit_if  # if_1
       }
     }
-    %11:subgroup_matrix_result<u8, 8, 4> = load %9
-    ret %11
+    %12:subgroup_matrix_result<u8, 8, 4> = load %10
+    ret %12
   }
 }
 )";
@@ -3796,20 +3798,21 @@ $B1: {  # root
     %4:u32 = max %stride, 4u
     %5:u32 = arrayLength %arr
     %6:u32 = mul %5, 4u
-    %7:u32 = mul %4, 7u
-    %8:u32 = add 0u, %7
-    %9:u32 = add %8, 4u
-    %10:bool = lte %9, %6
-    %11:ptr<function, subgroup_matrix_result<i8, 8, 4>, read_write> = var undef
-    if %10 [t: $B3] {  # if_1
+    %7:u32 = div %6, 1u
+    %8:u32 = mul %4, 7u
+    %9:u32 = add 0u, %8
+    %10:u32 = add %9, 4u
+    %11:bool = lte %10, %7
+    %12:ptr<function, subgroup_matrix_result<i8, 8, 4>, read_write> = var undef
+    if %11 [t: $B3] {  # if_1
       $B3: {  # true
-        %12:subgroup_matrix_result<i8, 8, 4> = subgroupMatrixLoad<subgroup_matrix_result<i8, 8, 4>> %arr, 0u, true, %4
-        store %11, %12
+        %13:subgroup_matrix_result<i8, 8, 4> = subgroupMatrixLoad<subgroup_matrix_result<i8, 8, 4>> %arr, 0u, true, %4
+        store %12, %13
         exit_if  # if_1
       }
     }
-    %13:subgroup_matrix_result<i8, 8, 4> = load %11
-    ret %13
+    %14:subgroup_matrix_result<i8, 8, 4> = load %12
+    ret %14
   }
 }
 )";
@@ -3878,20 +3881,21 @@ $B1: {  # root
     %4:u32 = max %stride, 4u
     %5:u32 = arrayLength %arr
     %6:u32 = mul %5, 4u
-    %7:u32 = mul %4, 7u
-    %8:u32 = add 0u, %7
-    %9:u32 = add %8, 4u
-    %10:bool = lte %9, %6
-    %11:ptr<function, subgroup_matrix_result<u8, 8, 4>, read_write> = var undef
-    if %10 [t: $B3] {  # if_1
+    %7:u32 = div %6, 1u
+    %8:u32 = mul %4, 7u
+    %9:u32 = add 0u, %8
+    %10:u32 = add %9, 4u
+    %11:bool = lte %10, %7
+    %12:ptr<function, subgroup_matrix_result<u8, 8, 4>, read_write> = var undef
+    if %11 [t: $B3] {  # if_1
       $B3: {  # true
-        %12:subgroup_matrix_result<u8, 8, 4> = subgroupMatrixLoad<subgroup_matrix_result<u8, 8, 4>> %arr, 0u, true, %4
-        store %11, %12
+        %13:subgroup_matrix_result<u8, 8, 4> = subgroupMatrixLoad<subgroup_matrix_result<u8, 8, 4>> %arr, 0u, true, %4
+        store %12, %13
         exit_if  # if_1
       }
     }
-    %13:subgroup_matrix_result<u8, 8, 4> = load %11
-    ret %13
+    %14:subgroup_matrix_result<u8, 8, 4> = load %12
+    ret %14
   }
 }
 )";
@@ -4039,20 +4043,21 @@ $B1: {  # root
     %4:u32 = max %stride, 8u
     %5:u32 = arrayLength %arr
     %6:u32 = mul %5, 4u
-    %7:u32 = mul %4, 3u
-    %8:u32 = add 0u, %7
-    %9:u32 = add %8, 8u
-    %10:bool = lte %9, %6
-    %11:ptr<function, subgroup_matrix_result<i8, 8, 4>, read_write> = var undef
-    if %10 [t: $B3] {  # if_1
+    %7:u32 = div %6, 1u
+    %8:u32 = mul %4, 3u
+    %9:u32 = add 0u, %8
+    %10:u32 = add %9, 8u
+    %11:bool = lte %10, %7
+    %12:ptr<function, subgroup_matrix_result<i8, 8, 4>, read_write> = var undef
+    if %11 [t: $B3] {  # if_1
       $B3: {  # true
-        %12:subgroup_matrix_result<i8, 8, 4> = subgroupMatrixLoad<subgroup_matrix_result<i8, 8, 4>> %arr, 0u, false, %4
-        store %11, %12
+        %13:subgroup_matrix_result<i8, 8, 4> = subgroupMatrixLoad<subgroup_matrix_result<i8, 8, 4>> %arr, 0u, false, %4
+        store %12, %13
         exit_if  # if_1
       }
     }
-    %13:subgroup_matrix_result<i8, 8, 4> = load %11
-    ret %13
+    %14:subgroup_matrix_result<i8, 8, 4> = load %12
+    ret %14
   }
 }
 )";
@@ -4122,14 +4127,18 @@ $B1: {  # root
   $B2: {
     %4:u32 = max %stride, 2u
     %5:u32 = arrayLength %arr
-    %6:u32 = mul %4, 3u
-    %7:u32 = add 16u, %6
-    %8:u32 = add %7, 2u
-    %9:bool = lte %8, %5
-    %10:u32 = select 0u, 16u, %9
-    %11:u32 = select 2u, %4, %9
-    %12:subgroup_matrix_result<i8, 8, 4> = subgroupMatrixLoad<subgroup_matrix_result<i8, 8, 4>, row_major> %arr, %10, %11
-    ret %12
+    %6:u32 = mul %5, 4u
+    %7:u32 = div %6, 1u
+    %8:u32 = mul %4, 3u
+    %9:u32 = add 16u, %8
+    %10:u32 = mul %9, 4u
+    %11:u32 = div %10, 1u
+    %12:u32 = add %11, 8u
+    %13:bool = lte %12, %7
+    %14:u32 = select 0u, 16u, %13
+    %15:u32 = select 2u, %4, %13
+    %16:subgroup_matrix_result<i8, 8, 4> = subgroupMatrixLoad<subgroup_matrix_result<i8, 8, 4>, row_major> %arr, %14, %15
+    ret %16
   }
 }
 )";
@@ -4198,20 +4207,21 @@ $B1: {  # root
     %4:u32 = max %stride, 8u
     %5:u32 = arrayLength %arr
     %6:u32 = mul %5, 4u
-    %7:u32 = mul %4, 3u
-    %8:u32 = add 0u, %7
-    %9:u32 = add %8, 8u
-    %10:bool = lte %9, %6
-    %11:ptr<function, subgroup_matrix_result<u8, 8, 4>, read_write> = var undef
-    if %10 [t: $B3] {  # if_1
+    %7:u32 = div %6, 1u
+    %8:u32 = mul %4, 3u
+    %9:u32 = add 0u, %8
+    %10:u32 = add %9, 8u
+    %11:bool = lte %10, %7
+    %12:ptr<function, subgroup_matrix_result<u8, 8, 4>, read_write> = var undef
+    if %11 [t: $B3] {  # if_1
       $B3: {  # true
-        %12:subgroup_matrix_result<u8, 8, 4> = subgroupMatrixLoad<subgroup_matrix_result<u8, 8, 4>> %arr, 0u, false, %4
-        store %11, %12
+        %13:subgroup_matrix_result<u8, 8, 4> = subgroupMatrixLoad<subgroup_matrix_result<u8, 8, 4>> %arr, 0u, false, %4
+        store %12, %13
         exit_if  # if_1
       }
     }
-    %13:subgroup_matrix_result<u8, 8, 4> = load %11
-    ret %13
+    %14:subgroup_matrix_result<u8, 8, 4> = load %12
+    ret %14
   }
 }
 )";
@@ -4592,6 +4602,243 @@ $B1: {  # root
     EXPECT_EQ(expect, str());
 }
 
+TEST_P(IR_RobustnessTest, SubgroupMatrixLoad_U32_Matrix_F16_Array) {
+    mod.properties.Add(core::ir::Property::kAllow16BitFloats);
+    auto* v = b.Var("v", ty.ptr(storage, ty.runtime_array(ty.f16())));
+    v->SetBindingPoint(0, 0);
+    mod.root_block->Append(v);
+
+    auto* mat = ty.subgroup_matrix_left(ty.u32(), 8, 8);
+
+    auto* func = b.Function("foo", ty.void_());
+    auto* offset = b.FunctionParam("offset", ty.u32());
+    auto* stride = b.FunctionParam("stride", ty.u32());
+    func->SetParams({offset, stride});
+    b.Append(func->Block(), [&] {
+        b.CallExplicit(mat, BuiltinFn::kSubgroupMatrixLoad,
+                       Vector<TemplateParameter, 2>{mat, Majorness::kColMajor}, v, offset, stride);
+        b.Return(func);
+    });
+
+    auto* src = R"(
+$B1: {  # root
+  %v:ptr<storage, array<f16>, read_write> = var undef @binding_point(0, 0)
+}
+
+%foo = func(%offset:u32, %stride:u32):void {
+  $B2: {
+    %5:subgroup_matrix_left<u32, 8, 8> = subgroupMatrixLoad<subgroup_matrix_left<u32, 8, 8>, col_major> %v, %offset, %stride
+    ret
+  }
+}
+)";
+
+    ASSERT_EQ(src, str());
+
+    auto* no_robust = R"(
+$B1: {  # root
+  %v:ptr<storage, array<f16>, read_write> = var undef @binding_point(0, 0)
+}
+
+%foo = func(%offset:u32, %stride:u32):void {
+  $B2: {
+    %5:u32 = max %stride, 16u
+    %6:subgroup_matrix_left<u32, 8, 8> = subgroupMatrixLoad<subgroup_matrix_left<u32, 8, 8>, col_major> %v, %offset, %5
+    ret
+  }
+}
+)";
+
+    auto* robust = R"(
+$B1: {  # root
+  %v:ptr<storage, array<f16>, read_write> = var undef @binding_point(0, 0)
+}
+
+%foo = func(%offset:u32, %stride:u32):void {
+  $B2: {
+    %5:u32 = max %stride, 16u
+    %6:u32 = arrayLength %v
+    %7:u32 = mul %6, 2u
+    %8:u32 = div %7, 4u
+    %9:u32 = mul %5, 7u
+    %10:u32 = add %offset, %9
+    %11:u32 = mul %10, 2u
+    %12:u32 = div %11, 4u
+    %13:u32 = add %12, 8u
+    %14:bool = lte %13, %8
+    %15:u32 = select 0u, %offset, %14
+    %16:u32 = select 16u, %5, %14
+    %17:subgroup_matrix_left<u32, 8, 8> = subgroupMatrixLoad<subgroup_matrix_left<u32, 8, 8>, col_major> %v, %15, %16
+    ret
+  }
+}
+)";
+
+    RobustnessConfig cfg;
+    cfg.predicate_subgroup_matrix = GetParam();
+    Run(Robustness, cfg);
+
+    EXPECT_EQ(GetParam() ? robust : no_robust, str());
+}
+
+TEST_P(IR_RobustnessTest, SubgroupMatrixLoad_U8_Matrix_Vec4F_Array) {
+    mod.properties.Add(core::ir::Property::kAllow8BitIntegers);
+    auto* v = b.Var("v", ty.ptr(storage, ty.runtime_array(ty.vec4f())));
+    v->SetBindingPoint(0, 0);
+    mod.root_block->Append(v);
+
+    auto* mat = ty.subgroup_matrix_left(ty.u8(), 8, 8);
+
+    auto* func = b.Function("foo", ty.void_());
+    auto* offset = b.FunctionParam("offset", ty.u32());
+    auto* stride = b.FunctionParam("stride", ty.u32());
+    func->SetParams({offset, stride});
+    b.Append(func->Block(), [&] {
+        b.CallExplicit(mat, BuiltinFn::kSubgroupMatrixLoad,
+                       Vector<TemplateParameter, 2>{mat, Majorness::kColMajor}, v, offset, stride);
+        b.Return(func);
+    });
+
+    auto* src = R"(
+$B1: {  # root
+  %v:ptr<storage, array<vec4<f32>>, read_write> = var undef @binding_point(0, 0)
+}
+
+%foo = func(%offset:u32, %stride:u32):void {
+  $B2: {
+    %5:subgroup_matrix_left<u8, 8, 8> = subgroupMatrixLoad<subgroup_matrix_left<u8, 8, 8>, col_major> %v, %offset, %stride
+    ret
+  }
+}
+)";
+
+    ASSERT_EQ(src, str());
+
+    auto* no_robust = R"(
+$B1: {  # root
+  %v:ptr<storage, array<vec4<f32>>, read_write> = var undef @binding_point(0, 0)
+}
+
+%foo = func(%offset:u32, %stride:u32):void {
+  $B2: {
+    %5:u32 = max %stride, 1u
+    %6:subgroup_matrix_left<u8, 8, 8> = subgroupMatrixLoad<subgroup_matrix_left<u8, 8, 8>, col_major> %v, %offset, %5
+    ret
+  }
+}
+)";
+
+    auto* robust = R"(
+$B1: {  # root
+  %v:ptr<storage, array<vec4<f32>>, read_write> = var undef @binding_point(0, 0)
+}
+
+%foo = func(%offset:u32, %stride:u32):void {
+  $B2: {
+    %5:u32 = max %stride, 1u
+    %6:u32 = arrayLength %v
+    %7:u32 = mul %6, 16u
+    %8:u32 = div %7, 1u
+    %9:u32 = mul %5, 7u
+    %10:u32 = add %offset, %9
+    %11:u32 = mul %10, 16u
+    %12:u32 = div %11, 1u
+    %13:u32 = add %12, 16u
+    %14:bool = lte %13, %8
+    %15:u32 = select 0u, %offset, %14
+    %16:u32 = select 1u, %5, %14
+    %17:subgroup_matrix_left<u8, 8, 8> = subgroupMatrixLoad<subgroup_matrix_left<u8, 8, 8>, col_major> %v, %15, %16
+    ret
+  }
+}
+)";
+
+    RobustnessConfig cfg;
+    cfg.predicate_subgroup_matrix = GetParam();
+    Run(Robustness, cfg);
+
+    EXPECT_EQ(GetParam() ? robust : no_robust, str());
+}
+
+TEST_P(IR_RobustnessTest, SubgroupMatrixLoad_F16_Matrix_Vec3U_Array) {
+    mod.properties.Add(core::ir::Property::kAllow16BitFloats);
+    auto* v = b.Var("v", ty.ptr(storage, ty.runtime_array(ty.vec3u())));
+    v->SetBindingPoint(0, 0);
+    mod.root_block->Append(v);
+
+    auto* mat = ty.subgroup_matrix_left(ty.f16(), 8, 8);
+
+    auto* func = b.Function("foo", ty.void_());
+    auto* offset = b.FunctionParam("offset", ty.u32());
+    auto* stride = b.FunctionParam("stride", ty.u32());
+    func->SetParams({offset, stride});
+    b.Append(func->Block(), [&] {
+        b.CallExplicit(mat, BuiltinFn::kSubgroupMatrixLoad,
+                       Vector<TemplateParameter, 2>{mat, Majorness::kColMajor}, v, offset, stride);
+        b.Return(func);
+    });
+
+    auto* src = R"(
+$B1: {  # root
+  %v:ptr<storage, array<vec3<u32>>, read_write> = var undef @binding_point(0, 0)
+}
+
+%foo = func(%offset:u32, %stride:u32):void {
+  $B2: {
+    %5:subgroup_matrix_left<f16, 8, 8> = subgroupMatrixLoad<subgroup_matrix_left<f16, 8, 8>, col_major> %v, %offset, %stride
+    ret
+  }
+}
+)";
+
+    ASSERT_EQ(src, str());
+
+    auto* no_robust = R"(
+$B1: {  # root
+  %v:ptr<storage, array<vec3<u32>>, read_write> = var undef @binding_point(0, 0)
+}
+
+%foo = func(%offset:u32, %stride:u32):void {
+  $B2: {
+    %5:u32 = max %stride, 1u
+    %6:subgroup_matrix_left<f16, 8, 8> = subgroupMatrixLoad<subgroup_matrix_left<f16, 8, 8>, col_major> %v, %offset, %5
+    ret
+  }
+}
+)";
+
+    auto* robust = R"(
+$B1: {  # root
+  %v:ptr<storage, array<vec3<u32>>, read_write> = var undef @binding_point(0, 0)
+}
+
+%foo = func(%offset:u32, %stride:u32):void {
+  $B2: {
+    %5:u32 = max %stride, 1u
+    %6:u32 = arrayLength %v
+    %7:u32 = mul %6, 16u
+    %8:u32 = div %7, 2u
+    %9:u32 = mul %5, 7u
+    %10:u32 = add %offset, %9
+    %11:u32 = mul %10, 16u
+    %12:u32 = div %11, 2u
+    %13:u32 = add %12, 8u
+    %14:bool = lte %13, %8
+    %15:u32 = select 0u, %offset, %14
+    %16:u32 = select 1u, %5, %14
+    %17:subgroup_matrix_left<f16, 8, 8> = subgroupMatrixLoad<subgroup_matrix_left<f16, 8, 8>, col_major> %v, %15, %16
+    ret
+  }
+}
+)";
+
+    RobustnessConfig cfg;
+    cfg.predicate_subgroup_matrix = GetParam();
+    Run(Robustness, cfg);
+
+    EXPECT_EQ(GetParam() ? robust : no_robust, str());
+}
+
 TEST_P(IR_RobustnessTest, SubgroupMatrixStore_StorageRuntimeArray_ConstStride_ColMajor) {
     auto* arr = b.Var("arr", ty.ptr(storage, ty.array<f32>()));
     arr->SetBindingPoint(0, 0);
@@ -4857,13 +5104,14 @@ $B1: {  # root
   $B2: {
     %4:u32 = arrayLength %arr
     %5:u32 = mul %4, 4u
-    %6:u32 = mul 4u, 7u
-    %7:u32 = add 0u, %6
-    %8:u32 = add %7, 4u
-    %9:bool = lte %8, %5
-    if %9 [t: $B3] {  # if_1
+    %6:u32 = div %5, 1u
+    %7:u32 = mul 4u, 7u
+    %8:u32 = add 0u, %7
+    %9:u32 = add %8, 4u
+    %10:bool = lte %9, %6
+    if %10 [t: $B3] {  # if_1
       $B3: {  # true
-        %10:void = subgroupMatrixStore %arr, 0u, %value, true, 4u
+        %11:void = subgroupMatrixStore %arr, 0u, %value, true, 4u
         exit_if  # if_1
       }
     }
@@ -4933,13 +5181,14 @@ $B1: {  # root
   $B2: {
     %4:u32 = arrayLength %arr
     %5:u32 = mul %4, 4u
-    %6:u32 = mul 4u, 7u
-    %7:u32 = add 0u, %6
-    %8:u32 = add %7, 4u
-    %9:bool = lte %8, %5
-    if %9 [t: $B3] {  # if_1
+    %6:u32 = div %5, 1u
+    %7:u32 = mul 4u, 7u
+    %8:u32 = add 0u, %7
+    %9:u32 = add %8, 4u
+    %10:bool = lte %9, %6
+    if %10 [t: $B3] {  # if_1
       $B3: {  # true
-        %10:void = subgroupMatrixStore %arr, 0u, %value, true, 4u
+        %11:void = subgroupMatrixStore %arr, 0u, %value, true, 4u
         exit_if  # if_1
       }
     }
@@ -5089,13 +5338,14 @@ $B1: {  # root
     %5:u32 = max %stride, 4u
     %6:u32 = arrayLength %arr
     %7:u32 = mul %6, 4u
-    %8:u32 = mul %5, 7u
-    %9:u32 = add 0u, %8
-    %10:u32 = add %9, 4u
-    %11:bool = lte %10, %7
-    if %11 [t: $B3] {  # if_1
+    %8:u32 = div %7, 1u
+    %9:u32 = mul %5, 7u
+    %10:u32 = add 0u, %9
+    %11:u32 = add %10, 4u
+    %12:bool = lte %11, %8
+    if %12 [t: $B3] {  # if_1
       $B3: {  # true
-        %12:void = subgroupMatrixStore %arr, 0u, %value, true, %5
+        %13:void = subgroupMatrixStore %arr, 0u, %value, true, %5
         exit_if  # if_1
       }
     }
@@ -5169,13 +5419,14 @@ $B1: {  # root
     %5:u32 = max %stride, 4u
     %6:u32 = arrayLength %arr
     %7:u32 = mul %6, 4u
-    %8:u32 = mul %5, 7u
-    %9:u32 = add 0u, %8
-    %10:u32 = add %9, 4u
-    %11:bool = lte %10, %7
-    if %11 [t: $B3] {  # if_1
+    %8:u32 = div %7, 1u
+    %9:u32 = mul %5, 7u
+    %10:u32 = add 0u, %9
+    %11:u32 = add %10, 4u
+    %12:bool = lte %11, %8
+    if %12 [t: $B3] {  # if_1
       $B3: {  # true
-        %12:void = subgroupMatrixStore %arr, 0u, %value, true, %5
+        %13:void = subgroupMatrixStore %arr, 0u, %value, true, %5
         exit_if  # if_1
       }
     }
@@ -5402,13 +5653,14 @@ $B1: {  # root
     %5:u32 = max %stride, 8u
     %6:u32 = arrayLength %arr
     %7:u32 = mul %6, 4u
-    %8:u32 = mul %5, 3u
-    %9:u32 = add 0u, %8
-    %10:u32 = add %9, 8u
-    %11:bool = lte %10, %7
-    if %11 [t: $B3] {  # if_1
+    %8:u32 = div %7, 1u
+    %9:u32 = mul %5, 3u
+    %10:u32 = add 0u, %9
+    %11:u32 = add %10, 8u
+    %12:bool = lte %11, %8
+    if %12 [t: $B3] {  # if_1
       $B3: {  # true
-        %12:void = subgroupMatrixStore %arr, 0u, %value, false, %5
+        %13:void = subgroupMatrixStore %arr, 0u, %value, false, %5
         exit_if  # if_1
       }
     }
@@ -5482,13 +5734,14 @@ $B1: {  # root
     %5:u32 = max %stride, 8u
     %6:u32 = arrayLength %arr
     %7:u32 = mul %6, 4u
-    %8:u32 = mul %5, 3u
-    %9:u32 = add 0u, %8
-    %10:u32 = add %9, 8u
-    %11:bool = lte %10, %7
-    if %11 [t: $B3] {  # if_1
+    %8:u32 = div %7, 1u
+    %9:u32 = mul %5, 3u
+    %10:u32 = add 0u, %9
+    %11:u32 = add %10, 8u
+    %12:bool = lte %11, %8
+    if %12 [t: $B3] {  # if_1
       $B3: {  # true
-        %12:void = subgroupMatrixStore %arr, 0u, %value, false, %5
+        %13:void = subgroupMatrixStore %arr, 0u, %value, false, %5
         exit_if  # if_1
       }
     }
@@ -5868,6 +6121,246 @@ $B1: {  # root
     Run(Robustness, cfg);
 
     EXPECT_EQ(expect, str());
+}
+
+TEST_P(IR_RobustnessTest, SubgroupMatrixStore_U32_Matrix_F16_Array) {
+    mod.properties.Add(core::ir::Property::kAllow16BitFloats);
+    auto* v = b.Var("v", ty.ptr(storage, ty.runtime_array(ty.f16())));
+    v->SetBindingPoint(0, 0);
+    mod.root_block->Append(v);
+
+    auto* mat = ty.subgroup_matrix_left(ty.u32(), 8, 8);
+
+    auto* func = b.Function("foo", ty.void_());
+    auto* m = b.FunctionParam("m", mat);
+    auto* offset = b.FunctionParam("offset", ty.u32());
+    auto* stride = b.FunctionParam("stride", ty.u32());
+    func->SetParams({m, offset, stride});
+    b.Append(func->Block(), [&] {
+        b.CallExplicit(ty.void_(), BuiltinFn::kSubgroupMatrixStore,
+                       Vector<TemplateParameter, 1>{Majorness::kColMajor}, v, offset, m, stride);
+        b.Return(func);
+    });
+
+    auto* src = R"(
+$B1: {  # root
+  %v:ptr<storage, array<f16>, read_write> = var undef @binding_point(0, 0)
+}
+
+%foo = func(%m:subgroup_matrix_left<u32, 8, 8>, %offset:u32, %stride:u32):void {
+  $B2: {
+    %6:void = subgroupMatrixStore<col_major> %v, %offset, %m, %stride
+    ret
+  }
+}
+)";
+
+    ASSERT_EQ(src, str());
+
+    auto* no_robust = R"(
+$B1: {  # root
+  %v:ptr<storage, array<f16>, read_write> = var undef @binding_point(0, 0)
+}
+
+%foo = func(%m:subgroup_matrix_left<u32, 8, 8>, %offset:u32, %stride:u32):void {
+  $B2: {
+    %6:u32 = max %stride, 16u
+    %7:void = subgroupMatrixStore<col_major> %v, %offset, %m, %6
+    ret
+  }
+}
+)";
+
+    auto* robust = R"(
+$B1: {  # root
+  %v:ptr<storage, array<f16>, read_write> = var undef @binding_point(0, 0)
+}
+
+%foo = func(%m:subgroup_matrix_left<u32, 8, 8>, %offset:u32, %stride:u32):void {
+  $B2: {
+    %6:u32 = max %stride, 16u
+    %7:u32 = arrayLength %v
+    %8:u32 = mul %7, 2u
+    %9:u32 = div %8, 4u
+    %10:u32 = mul %6, 7u
+    %11:u32 = add %offset, %10
+    %12:u32 = mul %11, 2u
+    %13:u32 = div %12, 4u
+    %14:u32 = add %13, 8u
+    %15:bool = lte %14, %9
+    %16:u32 = select 0u, %offset, %15
+    %17:u32 = select 16u, %6, %15
+    %18:void = subgroupMatrixStore<col_major> %v, %16, %m, %17
+    ret
+  }
+}
+)";
+
+    RobustnessConfig cfg;
+    cfg.predicate_subgroup_matrix = GetParam();
+    Run(Robustness, cfg);
+
+    EXPECT_EQ(GetParam() ? robust : no_robust, str());
+}
+
+TEST_P(IR_RobustnessTest, SubgroupMatrixStore_U8_Matrix_Vec4F_Array) {
+    mod.properties.Add(core::ir::Property::kAllow8BitIntegers);
+    auto* v = b.Var("v", ty.ptr(storage, ty.runtime_array(ty.vec4f())));
+    v->SetBindingPoint(0, 0);
+    mod.root_block->Append(v);
+
+    auto* mat = ty.subgroup_matrix_left(ty.u8(), 8, 8);
+
+    auto* func = b.Function("foo", ty.void_());
+    auto* m = b.FunctionParam("m", mat);
+    auto* offset = b.FunctionParam("offset", ty.u32());
+    auto* stride = b.FunctionParam("stride", ty.u32());
+    func->SetParams({m, offset, stride});
+    b.Append(func->Block(), [&] {
+        b.CallExplicit(ty.void_(), BuiltinFn::kSubgroupMatrixStore,
+                       Vector<TemplateParameter, 1>{Majorness::kColMajor}, v, offset, m, stride);
+        b.Return(func);
+    });
+
+    auto* src = R"(
+$B1: {  # root
+  %v:ptr<storage, array<vec4<f32>>, read_write> = var undef @binding_point(0, 0)
+}
+
+%foo = func(%m:subgroup_matrix_left<u8, 8, 8>, %offset:u32, %stride:u32):void {
+  $B2: {
+    %6:void = subgroupMatrixStore<col_major> %v, %offset, %m, %stride
+    ret
+  }
+}
+)";
+
+    ASSERT_EQ(src, str());
+
+    auto* no_robust = R"(
+$B1: {  # root
+  %v:ptr<storage, array<vec4<f32>>, read_write> = var undef @binding_point(0, 0)
+}
+
+%foo = func(%m:subgroup_matrix_left<u8, 8, 8>, %offset:u32, %stride:u32):void {
+  $B2: {
+    %6:u32 = max %stride, 1u
+    %7:void = subgroupMatrixStore<col_major> %v, %offset, %m, %6
+    ret
+  }
+}
+)";
+
+    auto* robust = R"(
+$B1: {  # root
+  %v:ptr<storage, array<vec4<f32>>, read_write> = var undef @binding_point(0, 0)
+}
+
+%foo = func(%m:subgroup_matrix_left<u8, 8, 8>, %offset:u32, %stride:u32):void {
+  $B2: {
+    %6:u32 = max %stride, 1u
+    %7:u32 = arrayLength %v
+    %8:u32 = mul %7, 16u
+    %9:u32 = div %8, 1u
+    %10:u32 = mul %6, 7u
+    %11:u32 = add %offset, %10
+    %12:u32 = mul %11, 16u
+    %13:u32 = div %12, 1u
+    %14:u32 = add %13, 16u
+    %15:bool = lte %14, %9
+    %16:u32 = select 0u, %offset, %15
+    %17:u32 = select 1u, %6, %15
+    %18:void = subgroupMatrixStore<col_major> %v, %16, %m, %17
+    ret
+  }
+}
+)";
+
+    RobustnessConfig cfg;
+    cfg.predicate_subgroup_matrix = GetParam();
+    Run(Robustness, cfg);
+
+    EXPECT_EQ(GetParam() ? robust : no_robust, str());
+}
+
+TEST_P(IR_RobustnessTest, SubgroupMatrixStore_F16_Matrix_Vec3U_Array) {
+    mod.properties.Add(core::ir::Property::kAllow16BitFloats);
+    auto* v = b.Var("v", ty.ptr(storage, ty.runtime_array(ty.vec3u())));
+    v->SetBindingPoint(0, 0);
+    mod.root_block->Append(v);
+
+    auto* mat = ty.subgroup_matrix_left(ty.f16(), 8, 8);
+
+    auto* func = b.Function("foo", ty.void_());
+    auto* m = b.FunctionParam("m", mat);
+    auto* offset = b.FunctionParam("offset", ty.u32());
+    auto* stride = b.FunctionParam("stride", ty.u32());
+    func->SetParams({m, offset, stride});
+    b.Append(func->Block(), [&] {
+        b.CallExplicit(ty.void_(), BuiltinFn::kSubgroupMatrixStore,
+                       Vector<TemplateParameter, 1>{Majorness::kColMajor}, v, offset, m, stride);
+        b.Return(func);
+    });
+
+    auto* src = R"(
+$B1: {  # root
+  %v:ptr<storage, array<vec3<u32>>, read_write> = var undef @binding_point(0, 0)
+}
+
+%foo = func(%m:subgroup_matrix_left<f16, 8, 8>, %offset:u32, %stride:u32):void {
+  $B2: {
+    %6:void = subgroupMatrixStore<col_major> %v, %offset, %m, %stride
+    ret
+  }
+}
+)";
+
+    ASSERT_EQ(src, str());
+
+    auto* no_robust = R"(
+$B1: {  # root
+  %v:ptr<storage, array<vec3<u32>>, read_write> = var undef @binding_point(0, 0)
+}
+
+%foo = func(%m:subgroup_matrix_left<f16, 8, 8>, %offset:u32, %stride:u32):void {
+  $B2: {
+    %6:u32 = max %stride, 1u
+    %7:void = subgroupMatrixStore<col_major> %v, %offset, %m, %6
+    ret
+  }
+}
+)";
+
+    auto* robust = R"(
+$B1: {  # root
+  %v:ptr<storage, array<vec3<u32>>, read_write> = var undef @binding_point(0, 0)
+}
+
+%foo = func(%m:subgroup_matrix_left<f16, 8, 8>, %offset:u32, %stride:u32):void {
+  $B2: {
+    %6:u32 = max %stride, 1u
+    %7:u32 = arrayLength %v
+    %8:u32 = mul %7, 16u
+    %9:u32 = div %8, 2u
+    %10:u32 = mul %6, 7u
+    %11:u32 = add %offset, %10
+    %12:u32 = mul %11, 16u
+    %13:u32 = div %12, 2u
+    %14:u32 = add %13, 8u
+    %15:bool = lte %14, %9
+    %16:u32 = select 0u, %offset, %15
+    %17:u32 = select 1u, %6, %15
+    %18:void = subgroupMatrixStore<col_major> %v, %16, %m, %17
+    ret
+  }
+}
+)";
+
+    RobustnessConfig cfg;
+    cfg.predicate_subgroup_matrix = GetParam();
+    Run(Robustness, cfg);
+
+    EXPECT_EQ(GetParam() ? robust : no_robust, str());
 }
 
 TEST_P(IR_RobustnessTest, BufferView_RootVar) {

@@ -1,0 +1,10 @@
+enable chromium_experimental_subgroup_matrix;
+enable f16;
+
+var<workgroup> out : array<f16, 1024>;
+
+@compute @workgroup_size(64)
+fn main() {
+  let m = subgroup_matrix_left<i32, 8, 8>();
+  subgroupMatrixStore<row_major>(&(out), 0u, m, 16u);
+}
