@@ -1,0 +1,104 @@
+#include <dx/linalg.h>
+using namespace dx::linalg;
+using Matrix_right_u8_8x8 = Matrix<ComponentType::U8, 8, 8, MatrixUse::B, MatrixScope::Wave>;
+
+ByteAddressBuffer in0 : register(t1);
+ByteAddressBuffer in1 : register(t2);
+ByteAddressBuffer in2 : register(t3);
+ByteAddressBuffer in3 : register(t4);
+ByteAddressBuffer in4 : register(t5);
+ByteAddressBuffer in5 : register(t6);
+ByteAddressBuffer in6 : register(t7);
+RWByteAddressBuffer v : register(u0);
+uint tint_div_u32(uint lhs, uint rhs) {
+  return (lhs / select((rhs == 0u), 1u, rhs));
+}
+
+[numthreads(64, 1, 1)]
+void main() {
+  uint v_1 = 0u;
+  in0.GetDimensions(v_1);
+  uint v_2 = tint_div_u32(((v_1 / 4u) * 4u), 1u);
+  bool v_3 = ((tint_div_u32(((0u + (16u * 7u)) * 4u), 1u) + 8u) <= v_2);
+  Matrix_right_u8_8x8 m0 = Matrix_right_u8_8x8::Load(in0, (0u + (select(v_3, 0u, 0u) * 4u)), (select(v_3, 16u, 2u) * 4u), MatrixLayout::ColMajor);
+  uint v_4 = 0u;
+  v.GetDimensions(v_4);
+  uint v_5 = tint_div_u32(((v_4 / 4u) * 4u), 1u);
+  uint v_6 = asuint(int(0));
+  uint v_7 = asuint(int(16));
+  bool v_8 = ((tint_div_u32(((v_6 + (v_7 * 7u)) * 4u), 1u) + 8u) <= v_5);
+  m0.Store(v, (0u + (select(v_8, v_6, 0u) * 4u)), (select(v_8, v_7, 2u) * 4u), MatrixLayout::ColMajor);
+  uint v_9 = 0u;
+  in1.GetDimensions(v_9);
+  uint v_10 = tint_div_u32(((v_9 / 8u) * 8u), 1u);
+  bool v_11 = ((tint_div_u32(((0u + (16u * 7u)) * 8u), 1u) + 8u) <= v_10);
+  Matrix_right_u8_8x8 m1 = Matrix_right_u8_8x8::Load(in1, (0u + (select(v_11, 0u, 0u) * 4u)), (select(v_11, 16u, 1u) * 4u), MatrixLayout::ColMajor);
+  uint v_12 = 0u;
+  v.GetDimensions(v_12);
+  uint v_13 = tint_div_u32(((v_12 / 4u) * 4u), 1u);
+  uint v_14 = asuint(int(0));
+  uint v_15 = asuint(int(16));
+  bool v_16 = ((tint_div_u32(((v_14 + (v_15 * 7u)) * 4u), 1u) + 8u) <= v_13);
+  m1.Store(v, (0u + (select(v_16, v_14, 0u) * 4u)), (select(v_16, v_15, 2u) * 4u), MatrixLayout::ColMajor);
+  uint v_17 = 0u;
+  in2.GetDimensions(v_17);
+  uint v_18 = tint_div_u32(((v_17 / 16u) * 16u), 1u);
+  bool v_19 = ((tint_div_u32(((0u + (16u * 7u)) * 16u), 1u) + 16u) <= v_18);
+  Matrix_right_u8_8x8 m2 = Matrix_right_u8_8x8::Load(in2, (0u + (select(v_19, 0u, 0u) * 4u)), (select(v_19, 16u, 1u) * 4u), MatrixLayout::ColMajor);
+  uint v_20 = 0u;
+  v.GetDimensions(v_20);
+  uint v_21 = tint_div_u32(((v_20 / 4u) * 4u), 1u);
+  uint v_22 = asuint(int(0));
+  uint v_23 = asuint(int(16));
+  bool v_24 = ((tint_div_u32(((v_22 + (v_23 * 7u)) * 4u), 1u) + 8u) <= v_21);
+  m2.Store(v, (0u + (select(v_24, v_22, 0u) * 4u)), (select(v_24, v_23, 2u) * 4u), MatrixLayout::ColMajor);
+  uint v_25 = 0u;
+  in3.GetDimensions(v_25);
+  uint v_26 = tint_div_u32(((v_25 / 16u) * 16u), 1u);
+  bool v_27 = ((tint_div_u32(((0u + (16u * 7u)) * 16u), 1u) + 16u) <= v_26);
+  Matrix_right_u8_8x8 m3 = Matrix_right_u8_8x8::Load(in3, (0u + (select(v_27, 0u, 0u) * 4u)), (select(v_27, 16u, 1u) * 4u), MatrixLayout::ColMajor);
+  uint v_28 = 0u;
+  v.GetDimensions(v_28);
+  uint v_29 = tint_div_u32(((v_28 / 4u) * 4u), 1u);
+  uint v_30 = asuint(int(0));
+  uint v_31 = asuint(int(16));
+  bool v_32 = ((tint_div_u32(((v_30 + (v_31 * 7u)) * 4u), 1u) + 8u) <= v_29);
+  m3.Store(v, (0u + (select(v_32, v_30, 0u) * 4u)), (select(v_32, v_31, 2u) * 4u), MatrixLayout::ColMajor);
+  uint v_33 = 0u;
+  in4.GetDimensions(v_33);
+  uint v_34 = tint_div_u32(((v_33 / 2u) * 2u), 1u);
+  bool v_35 = ((tint_div_u32(((0u + (16u * 7u)) * 2u), 1u) + 8u) <= v_34);
+  Matrix_right_u8_8x8 m4 = Matrix_right_u8_8x8::Load(in4, (0u + (select(v_35, 0u, 0u) * 4u)), (select(v_35, 16u, 4u) * 4u), MatrixLayout::ColMajor);
+  uint v_36 = 0u;
+  v.GetDimensions(v_36);
+  uint v_37 = tint_div_u32(((v_36 / 4u) * 4u), 1u);
+  uint v_38 = asuint(int(0));
+  uint v_39 = asuint(int(16));
+  bool v_40 = ((tint_div_u32(((v_38 + (v_39 * 7u)) * 4u), 1u) + 8u) <= v_37);
+  m4.Store(v, (0u + (select(v_40, v_38, 0u) * 4u)), (select(v_40, v_39, 2u) * 4u), MatrixLayout::ColMajor);
+  uint v_41 = 0u;
+  in5.GetDimensions(v_41);
+  uint v_42 = tint_div_u32(((v_41 / 4u) * 4u), 1u);
+  bool v_43 = ((tint_div_u32(((0u + (16u * 7u)) * 4u), 1u) + 8u) <= v_42);
+  Matrix_right_u8_8x8 m5 = Matrix_right_u8_8x8::Load(in5, (0u + (select(v_43, 0u, 0u) * 4u)), (select(v_43, 16u, 2u) * 4u), MatrixLayout::ColMajor);
+  uint v_44 = 0u;
+  v.GetDimensions(v_44);
+  uint v_45 = tint_div_u32(((v_44 / 4u) * 4u), 1u);
+  uint v_46 = asuint(int(0));
+  uint v_47 = asuint(int(16));
+  bool v_48 = ((tint_div_u32(((v_46 + (v_47 * 7u)) * 4u), 1u) + 8u) <= v_45);
+  m5.Store(v, (0u + (select(v_48, v_46, 0u) * 4u)), (select(v_48, v_47, 2u) * 4u), MatrixLayout::ColMajor);
+  uint v_49 = 0u;
+  in6.GetDimensions(v_49);
+  uint v_50 = tint_div_u32(((v_49 / 8u) * 8u), 1u);
+  bool v_51 = ((tint_div_u32(((0u + (16u * 7u)) * 8u), 1u) + 8u) <= v_50);
+  Matrix_right_u8_8x8 m6 = Matrix_right_u8_8x8::Load(in6, (0u + (select(v_51, 0u, 0u) * 4u)), (select(v_51, 16u, 1u) * 4u), MatrixLayout::ColMajor);
+  uint v_52 = 0u;
+  v.GetDimensions(v_52);
+  uint v_53 = tint_div_u32(((v_52 / 4u) * 4u), 1u);
+  uint v_54 = asuint(int(0));
+  uint v_55 = asuint(int(16));
+  bool v_56 = ((tint_div_u32(((v_54 + (v_55 * 7u)) * 4u), 1u) + 8u) <= v_53);
+  m6.Store(v, (0u + (select(v_56, v_54, 0u) * 4u)), (select(v_56, v_55, 2u) * 4u), MatrixLayout::ColMajor);
+}
+

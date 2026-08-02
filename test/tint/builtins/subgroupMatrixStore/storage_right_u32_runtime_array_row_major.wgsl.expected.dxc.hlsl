@@ -1,0 +1,53 @@
+#include <dx/linalg.h>
+using namespace dx::linalg;
+using Matrix_right_u32_8x8 = Matrix<ComponentType::U32, 8, 8, MatrixUse::B, MatrixScope::Wave>;
+
+RWByteAddressBuffer out0 : register(u0);
+RWByteAddressBuffer out1 : register(u1);
+RWByteAddressBuffer out2 : register(u2);
+RWByteAddressBuffer out3 : register(u3);
+RWByteAddressBuffer out5 : register(u5);
+RWByteAddressBuffer out6 : register(u6);
+uint tint_div_u32(uint lhs, uint rhs) {
+  return (lhs / select((rhs == 0u), 1u, rhs));
+}
+
+[numthreads(64, 1, 1)]
+void main() {
+  Matrix_right_u32_8x8 m = Matrix_right_u32_8x8::Splat(0u);
+  uint v = 0u;
+  out0.GetDimensions(v);
+  uint v_1 = asuint(int(0));
+  bool v_2 = (((v_1 + (16u * 7u)) + 8u) <= (v / 4u));
+  m.Store(out0, (0u + (select(v_2, v_1, 0u) * 4u)), (select(v_2, 16u, 8u) * 4u), MatrixLayout::RowMajor);
+  uint v_3 = 0u;
+  out1.GetDimensions(v_3);
+  uint v_4 = tint_div_u32(((v_3 / 8u) * 8u), 4u);
+  uint v_5 = asuint(int(0));
+  bool v_6 = ((tint_div_u32(((v_5 + (16u * 7u)) * 8u), 4u) + 8u) <= v_4);
+  m.Store(out1, (0u + (select(v_6, v_5, 0u) * 4u)), (select(v_6, 16u, 4u) * 4u), MatrixLayout::RowMajor);
+  uint v_7 = 0u;
+  out2.GetDimensions(v_7);
+  uint v_8 = tint_div_u32(((v_7 / 16u) * 16u), 4u);
+  uint v_9 = asuint(int(0));
+  bool v_10 = ((tint_div_u32(((v_9 + (16u * 7u)) * 16u), 4u) + 8u) <= v_8);
+  m.Store(out2, (0u + (select(v_10, v_9, 0u) * 4u)), (select(v_10, 16u, 2u) * 4u), MatrixLayout::RowMajor);
+  uint v_11 = 0u;
+  out3.GetDimensions(v_11);
+  uint v_12 = tint_div_u32(((v_11 / 16u) * 16u), 4u);
+  uint v_13 = asuint(int(0));
+  bool v_14 = ((tint_div_u32(((v_13 + (16u * 7u)) * 16u), 4u) + 8u) <= v_12);
+  m.Store(out3, (0u + (select(v_14, v_13, 0u) * 4u)), (select(v_14, 16u, 2u) * 4u), MatrixLayout::RowMajor);
+  uint v_15 = 0u;
+  out5.GetDimensions(v_15);
+  uint v_16 = asuint(int(0));
+  bool v_17 = (((v_16 + (16u * 7u)) + 8u) <= (v_15 / 4u));
+  m.Store(out5, (0u + (select(v_17, v_16, 0u) * 4u)), (select(v_17, 16u, 8u) * 4u), MatrixLayout::RowMajor);
+  uint v_18 = 0u;
+  out6.GetDimensions(v_18);
+  uint v_19 = tint_div_u32(((v_18 / 8u) * 8u), 4u);
+  uint v_20 = asuint(int(0));
+  bool v_21 = ((tint_div_u32(((v_20 + (16u * 7u)) * 8u), 4u) + 8u) <= v_19);
+  m.Store(out6, (0u + (select(v_21, v_20, 0u) * 4u)), (select(v_21, 16u, 4u) * 4u), MatrixLayout::RowMajor);
+}
+
