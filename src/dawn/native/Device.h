@@ -64,6 +64,7 @@
 #include "src/dawn/native/Limits.h"
 #include "src/dawn/native/LogEmitter.h"
 #include "src/dawn/native/ObjectBase.h"
+#include "src/dawn/native/PassResourceUsageTracker.h"
 #include "src/dawn/native/Toggles.h"
 #include "src/dawn/native/UsageValidationMode.h"
 #include "src/dawn/native/dawn_platform.h"
@@ -481,6 +482,21 @@ class DeviceBase : public ErrorSink,
     bool ReduceMemoryUsage();
     void PerformIdleTasks();
 
+    // Pooling for SyncScopeUsageTracker's growable storage (PassResourceUsageTracker.h), so
+    // that pass-usage tracking doesn't allocate/free every pass on every frame. Internal
+    // plumbing for SyncScopeUsageTracker; not meant to be called elsewhere. The pool itself is
+    // only trimmed in ReduceMemoryUsage().
+    SyncScopeUsageTracker::Storage AcquireSyncScopeUsageTrackerStorage();
+    void ReleaseSyncScopeUsageTrackerStorage(SyncScopeUsageTracker::Storage storage);
+
+    // Pooling for SyncScopeResourceUsage (PassResourceUsage.h), the per-dispatch/per-pass result
+    // of AcquireSyncScopeUsage(). Used both directly (compute dispatch results) and as the
+    // base-class slice of RenderPassResourceUsage (render pass results); RenderPassResourceUsage's
+    // own querySets/queryAvailabilities fields are left unpooled (rare, small). Internal plumbing
+    // for SyncScopeUsageTracker/CommandBufferBase; only trimmed in ReduceMemoryUsage().
+    SyncScopeResourceUsage AcquireSyncScopeResourceUsage();
+    void ReleaseSyncScopeResourceUsage(SyncScopeResourceUsage usage);
+
     // Returns the memory information gathered from backend specific allocators.
     // TODO(chromium:397720827): Implement allocator memory tracking for D3D12.
     virtual AllocatorMemoryInfo GetAllocatorMemoryInfo() const;
@@ -640,6 +656,12 @@ class DeviceBase : public ErrorSink,
     // when the Device is destroyed.
     MutexProtected<absl::flat_hash_map<ThreadUniqueId, std::unique_ptr<ErrorScopeStack>>>
         mErrorScopeStacks;
+
+    // Pool of SyncScopeUsageTracker::Storage, see AcquireSyncScopeUsageTrackerStorage().
+    MutexProtected<std::vector<SyncScopeUsageTracker::Storage>> mSyncScopeUsageTrackerPool;
+
+    // Pool of SyncScopeResourceUsage, see AcquireSyncScopeResourceUsage().
+    MutexProtected<std::vector<SyncScopeResourceUsage>> mSyncScopeResourceUsagePool;
 
     Ref<AdapterBase> mAdapter;
 

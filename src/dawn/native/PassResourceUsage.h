@@ -78,6 +78,13 @@ struct SyncScopeResourceUsage {
     std::vector<ExternalTextureBase*> externalTextures;
     // TODO(crbug.com/530981417): Have a single ResourceTable per sync scope
     std::vector<ResourceTableBase*> usedResourceTables;
+
+    // Resets to a "freshly default-constructed" state while each vector keeps its capacity, so
+    // this object can be pooled and reused across passes/frames (see DeviceBase's
+    // SyncScopeResourceUsage pool). textureSyncInfos' SubresourceStorage elements are destroyed
+    // (their internal decompressed storage, if any, is freed) — only the outer vector's capacity
+    // survives.
+    void ClearRetainingCapacity();
 };
 
 // Contains all the resource usage data for a compute pass.
@@ -102,7 +109,8 @@ struct ComputePassResourceUsage {
 // track additional data. It is stored for render passes used by a CommandBuffer, but also in
 // RenderBundle so they can be merged into the render passes' usage on ExecuteBundles().
 struct RenderPassResourceUsage : public SyncScopeResourceUsage {
-    // Storage to track the occlusion queries used during the pass.
+    // Storage to track the occlusion queries used during the pass. Not pooled: query sets per
+    // pass are rare, so these are left to allocate/free normally.
     std::vector<QuerySetBase*> querySets;
     std::vector<ityp::vector<QueryIndex, bool>> queryAvailabilities;
     bool usesFramebufferFetch = false;

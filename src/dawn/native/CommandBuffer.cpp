@@ -27,6 +27,8 @@
 
 #include "src/dawn/native/CommandBuffer.h"
 
+#include <utility>
+
 #include "dawn/native/ObjectType_autogen.h"
 #include "src/dawn/native/Buffer.h"
 #include "src/dawn/native/CommandEncoder.h"
@@ -94,6 +96,22 @@ void CommandBufferBase::DestroyImpl(DestroyReason reason) {
     // These metadatas hold raw_ptr to the commands, so they need to be cleared first.
     mIndirectDrawMetadata.clear();
     FreeCommands(&mCommands);
+
+    // Return each pass's SyncScopeResourceUsage vectors to the device's pool (for render passes,
+    // just the base-class slice; querySets/queryAvailabilities aren't pooled, see
+    // PassResourceUsage.h). Render bundles' own resource usage isn't touched here: it's owned by
+    // the bundle, not by this command buffer.
+    DeviceBase* device = GetDevice();
+    for (RenderPassResourceUsage& renderPassUsage : mResourceUsages.renderPasses) {
+        device->ReleaseSyncScopeResourceUsage(
+            std::move(static_cast<SyncScopeResourceUsage&>(renderPassUsage)));
+    }
+    for (ComputePassResourceUsage& computePassUsage : mResourceUsages.computePasses) {
+        for (SyncScopeResourceUsage& dispatchUsage : computePassUsage.dispatchUsages) {
+            device->ReleaseSyncScopeResourceUsage(std::move(dispatchUsage));
+        }
+    }
+
     mResourceUsages = {};
 }
 

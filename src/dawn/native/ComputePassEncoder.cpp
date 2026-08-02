@@ -292,7 +292,7 @@ void ComputePassEncoder::APIDispatchWorkgroups(uint32_t workgroupCountX,
 
             // Record the synchronization scope for Dispatch, which is just the current
             // bindgroups and resource table.
-            AddDispatchSyncScope();
+            AddDispatchSyncScope(SyncScopeUsageTracker(GetDevice()));
 
             DispatchCmd* dispatch = allocator->Allocate<DispatchCmd>(Command::Dispatch);
             dispatch->x = workgroupCountX;
@@ -437,7 +437,7 @@ void ComputePassEncoder::APIDispatchWorkgroupsIndirect(BufferBase* indirectBuffe
                 }
             }
 
-            SyncScopeUsageTracker scope;
+            SyncScopeUsageTracker scope(GetDevice());
             mUsageTracker.AddReferencedBuffer(indirectBuffer);
             Ref<BufferBase> indirectBufferRef = indirectBuffer;
 

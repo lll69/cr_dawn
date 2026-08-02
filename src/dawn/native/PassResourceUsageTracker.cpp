@@ -27,11 +27,13 @@
 
 #include "src/dawn/native/PassResourceUsageTracker.h"
 
+#include <algorithm>
 #include <utility>
 
 #include "src/dawn/common/MatchVariant.h"
 #include "src/dawn/native/BindGroup.h"
 #include "src/dawn/native/Buffer.h"
+#include "src/dawn/native/Device.h"
 #include "src/dawn/native/EnumMaskIterator.h"
 #include "src/dawn/native/ExternalTexture.h"
 #include "src/dawn/native/Format.h"
@@ -41,23 +43,49 @@
 
 namespace dawn::native {
 
+void SyncScopeUsageTracker::Storage::ClearRetainingCapacity() {
+    bufferRecords.clear();
+    textureRecords.clear();
+    textureMergeRecords.clear();
+    externalTextureUsages.clear();
+    usedResourceTables.clear();
+}
+
 SyncScopeUsageTracker::SyncScopeUsageTracker() = default;
 
-SyncScopeUsageTracker::SyncScopeUsageTracker(SyncScopeUsageTracker&&) = default;
+SyncScopeUsageTracker::SyncScopeUsageTracker(DeviceBase* device)
+    : mStorage(device->AcquireSyncScopeUsageTrackerStorage()), mDevice(device) {}
 
-SyncScopeUsageTracker::~SyncScopeUsageTracker() = default;
+SyncScopeUsageTracker::SyncScopeUsageTracker(SyncScopeUsageTracker&& other)
+    : mStorage(std::move(other.mStorage)), mDevice(other.mDevice) {
+    other.mDevice = nullptr;
+}
 
-SyncScopeUsageTracker& SyncScopeUsageTracker::operator=(SyncScopeUsageTracker&&) = default;
+SyncScopeUsageTracker::~SyncScopeUsageTracker() {
+    ReleaseStorage();
+}
+
+SyncScopeUsageTracker& SyncScopeUsageTracker::operator=(SyncScopeUsageTracker&& other) {
+    if (this != &other) {
+        ReleaseStorage();
+        mStorage = std::move(other.mStorage);
+        mDevice = other.mDevice;
+        other.mDevice = nullptr;
+    }
+    return *this;
+}
+
+void SyncScopeUsageTracker::ReleaseStorage() {
+    if (mDevice) {
+        mDevice->ReleaseSyncScopeUsageTrackerStorage(std::move(mStorage));
+        mDevice = nullptr;
+    }
+}
 
 void SyncScopeUsageTracker::BufferUsedAs(BufferBase* buffer,
                                          wgpu::BufferUsage usage,
                                          wgpu::ShaderStage shaderStages) {
-    // absl::flat_hash_map's operator[] will create a new element using the default constructor
-    // if the key didn't exist before.
-    BufferSyncInfo& bufferSyncInfo = mBufferSyncInfos[buffer];
-
-    bufferSyncInfo.usage |= usage;
-    bufferSyncInfo.shaderStages |= shaderStages;
+    mStorage.bufferRecords.push_back(BufferRecord{buffer, usage, shaderStages});
 }
 
 void SyncScopeUsageTracker::TextureViewUsedAs(TextureViewBase* view,
@@ -70,38 +98,7 @@ void SyncScopeUsageTracker::TextureRangeUsedAs(TextureBase* texture,
                                                const SubresourceRange& range,
                                                wgpu::TextureUsage usage,
                                                wgpu::ShaderStage shaderStages) {
-    // Get or create a new TextureSubresourceSyncInfo for that texture (initially filled with
-    // wgpu::TextureUsage::None and WGPUShaderStage_None)
-    auto it = mTextureSyncInfos.try_emplace(
-        texture, texture->GetFormat().aspects, texture->GetArrayLayers(),
-        texture->GetNumMipLevels(),
-        TextureSyncInfo{wgpu::TextureUsage::None, wgpu::ShaderStage::None});
-    TextureSubresourceSyncInfo& textureSyncInfo = it.first->second;
-
-    textureSyncInfo.Update(
-        range, [usage, shaderStages](const SubresourceRange&, TextureSyncInfo* storedSyncInfo) {
-            storedSyncInfo->usage |= usage;
-            storedSyncInfo->shaderStages |= shaderStages;
-        });
-}
-
-void SyncScopeUsageTracker::MergeTextureUsage(TextureBase* texture,
-                                              const TextureSubresourceSyncInfo& textureSyncInfo) {
-    // Get or create a new TextureSubresourceSyncInfo for that texture (initially filled with
-    // wgpu::TextureUsage::None and WGPUShaderStage_None)
-    auto it = mTextureSyncInfos.try_emplace(
-        texture, texture->GetFormat().aspects, texture->GetArrayLayers(),
-        texture->GetNumMipLevels(),
-        TextureSyncInfo{wgpu::TextureUsage::None, wgpu::ShaderStage::None});
-    TextureSubresourceSyncInfo& passTextureSyncInfo = it.first->second;
-
-    passTextureSyncInfo.Merge(
-        textureSyncInfo, [](const SubresourceRange&, TextureSyncInfo* storedSyncInfo,
-                            const TextureSyncInfo& addedSyncInfo) {
-            DAWN_ASSERT((addedSyncInfo.usage & wgpu::TextureUsage::RenderAttachment) == 0);
-            storedSyncInfo->usage |= addedSyncInfo.usage;
-            storedSyncInfo->shaderStages |= addedSyncInfo.shaderStages;
-        });
+    mStorage.textureRecords.push_back(TextureRecord{texture, range, usage, shaderStages});
 }
 
 void SyncScopeUsageTracker::MergeResourceUsages(const SyncScopeResourceUsage& usages) {
@@ -111,15 +108,19 @@ void SyncScopeUsageTracker::MergeResourceUsages(const SyncScopeResourceUsage& us
     }
 
     for (uint32_t i = 0; i < usages.textures.size(); ++i) {
-        MergeTextureUsage(usages.textures[i], usages.textureSyncInfos[i]);
+        // `usages` (typically a RenderBundle's resource usage) must outlive this tracker's
+        // AcquireSyncScopeUsage() call. Render bundles are kept alive via Ref in the command
+        // allocator for the whole pass, so this holds.
+        mStorage.textureMergeRecords.push_back(
+            TextureMergeRecord{usages.textures[i], &usages.textureSyncInfos[i]});
     }
 
     for (ExternalTextureBase* t : usages.externalTextures) {
-        mExternalTextureUsages.insert(t);
+        mStorage.externalTextureUsages.push_back(t);
     }
 
     for (ResourceTableBase* t : usages.usedResourceTables) {
-        mUsedResourceTables.insert(t);
+        mStorage.usedResourceTables.push_back(t);
     }
 }
 
@@ -223,43 +224,122 @@ void SyncScopeUsageTracker::AddBindGroup(BindGroupBase* group) {
     for (const Ref<ExternalTextureBase>& externalTexture : group->GetBoundExternalTextures()) {
         // The ref of bound external texture can be null.
         if (externalTexture) {
-            mExternalTextureUsages.insert(externalTexture.Get());
+            mStorage.externalTextureUsages.push_back(externalTexture.Get());
         }
     }
 }
 
 void SyncScopeUsageTracker::AddResourceTableUsage(ResourceTableBase* table) {
-    mUsedResourceTables.insert(table);
+    mStorage.usedResourceTables.push_back(table);
 }
 
+namespace {
+// Sorts `records` by the given key (a resource pointer), then calls `emit(uniqueRecordsBegin,
+// uniqueRecordsEnd)` once per contiguous run sharing the same key, in sorted (not insertion)
+// order.
+template <typename Record, typename KeyFn, typename EmitFn>
+void ForEachUniqueSorted(std::vector<Record>& records, KeyFn&& key, EmitFn&& emit) {
+    std::sort(records.begin(), records.end(),
+              [&](const Record& a, const Record& b) { return key(a) < key(b); });
+
+    auto groupBegin = records.begin();
+    while (groupBegin != records.end()) {
+        auto groupEnd = groupBegin + 1;
+        while (groupEnd != records.end() && key(*groupEnd) == key(*groupBegin)) {
+            ++groupEnd;
+        }
+        emit(groupBegin, groupEnd);
+        groupBegin = groupEnd;
+    }
+}
+
+template <typename T, typename KeyFn>
+void SortUnique(std::vector<T>& v, KeyFn&& key) {
+    std::sort(v.begin(), v.end(), [&](const T& a, const T& b) { return key(a) < key(b); });
+    v.erase(std::unique(v.begin(), v.end()), v.end());
+}
+}  // anonymous namespace
+
 SyncScopeResourceUsage SyncScopeUsageTracker::AcquireSyncScopeUsage() {
-    SyncScopeResourceUsage result;
-    result.buffers.reserve(mBufferSyncInfos.size());
-    result.bufferSyncInfos.reserve(mBufferSyncInfos.size());
-    result.textures.reserve(mTextureSyncInfos.size());
-    result.textureSyncInfos.reserve(mTextureSyncInfos.size());
+    SyncScopeResourceUsage result =
+        mDevice ? mDevice->AcquireSyncScopeResourceUsage() : SyncScopeResourceUsage{};
 
-    for (auto& [buffer, syncInfo] : mBufferSyncInfos) {
-        result.buffers.push_back(buffer);
-        result.bufferSyncInfos.push_back(std::move(syncInfo));
-    }
-    mBufferSyncInfos.clear();
+    // Buffers: sort by pointer, OR-merge usage/shaderStages across each resource's records.
+    ForEachUniqueSorted(
+        mStorage.bufferRecords, [](const BufferRecord& r) { return r.buffer; },
+        [&](auto begin, auto end) {
+            BufferSyncInfo syncInfo{wgpu::BufferUsage::None, wgpu::ShaderStage::None};
+            for (auto it = begin; it != end; ++it) {
+                syncInfo.usage |= it->usage;
+                syncInfo.shaderStages |= it->shaderStages;
+            }
+            result.buffers.push_back(begin->buffer);
+            result.bufferSyncInfos.push_back(syncInfo);
+        });
+    mStorage.bufferRecords.clear();
 
-    for (auto& [texture, syncInfo] : mTextureSyncInfos) {
+    // Textures: sort range-update records by texture pointer. For each unique texture, build one
+    // SubresourceStorage and replay Update() per record (order doesn't matter, the updates are
+    // commutative ORs), then Merge() any bundle-provided TextureMergeRecords for that texture.
+    auto& textureRecords = mStorage.textureRecords;
+    auto& textureMergeRecords = mStorage.textureMergeRecords;
+    std::sort(textureRecords.begin(), textureRecords.end(),
+              [](const TextureRecord& a, const TextureRecord& b) { return a.texture < b.texture; });
+    std::sort(textureMergeRecords.begin(), textureMergeRecords.end(),
+              [](const TextureMergeRecord& a, const TextureMergeRecord& b) {
+                  return a.texture < b.texture;
+              });
+
+    auto rangeIt = textureRecords.begin();
+    auto mergeIt = textureMergeRecords.begin();
+    while (rangeIt != textureRecords.end() || mergeIt != textureMergeRecords.end()) {
+        TextureBase* texture = (mergeIt == textureMergeRecords.end() ||
+                                (rangeIt != textureRecords.end() && rangeIt->texture < mergeIt->texture))
+                                   ? rangeIt->texture
+                                   : mergeIt->texture;
+
+        TextureSubresourceSyncInfo textureSyncInfo(
+            texture->GetFormat().aspects, texture->GetArrayLayers(), texture->GetNumMipLevels(),
+            TextureSyncInfo{wgpu::TextureUsage::None, wgpu::ShaderStage::None});
+
+        while (rangeIt != textureRecords.end() && rangeIt->texture == texture) {
+            wgpu::TextureUsage usage = rangeIt->usage;
+            wgpu::ShaderStage shaderStages = rangeIt->shaderStages;
+            textureSyncInfo.Update(rangeIt->range, [usage, shaderStages](const SubresourceRange&,
+                                                                          TextureSyncInfo* data) {
+                data->usage |= usage;
+                data->shaderStages |= shaderStages;
+            });
+            ++rangeIt;
+        }
+
+        while (mergeIt != textureMergeRecords.end() && mergeIt->texture == texture) {
+            textureSyncInfo.Merge(*mergeIt->syncInfo,
+                                  [](const SubresourceRange&, TextureSyncInfo* data,
+                                     const TextureSyncInfo& added) {
+                                      DAWN_ASSERT((added.usage & wgpu::TextureUsage::RenderAttachment) ==
+                                                  0);
+                                      data->usage |= added.usage;
+                                      data->shaderStages |= added.shaderStages;
+                                  });
+            ++mergeIt;
+        }
+
         result.textures.push_back(texture);
-        result.textureSyncInfos.push_back(std::move(syncInfo));
+        result.textureSyncInfos.push_back(std::move(textureSyncInfo));
     }
-    mTextureSyncInfos.clear();
+    textureRecords.clear();
+    textureMergeRecords.clear();
 
-    for (auto* const it : mExternalTextureUsages) {
-        result.externalTextures.push_back(it);
-    }
-    mExternalTextureUsages.clear();
+    // Moved (not copied): only the result side is pooled, the tracker's own external-texture and
+    // resource-table vectors aren't reused across passes, so there's no capacity worth keeping.
+    SortUnique(mStorage.externalTextureUsages, [](ExternalTextureBase* t) { return t; });
+    result.externalTextures = std::move(mStorage.externalTextureUsages);
+    mStorage.externalTextureUsages.clear();  // moved-from state is unspecified; ensure it's empty
 
-    for (auto* const it : mUsedResourceTables) {
-        result.usedResourceTables.push_back(it);
-    }
-    mUsedResourceTables.clear();
+    SortUnique(mStorage.usedResourceTables, [](ResourceTableBase* t) { return t; });
+    result.usedResourceTables = std::move(mStorage.usedResourceTables);
+    mStorage.usedResourceTables.clear();  // moved-from state is unspecified; ensure it's empty
 
     return result;
 }
@@ -308,6 +388,9 @@ ComputePassResourceUsage ComputePassResourceUsageTracker::AcquireResourceUsage()
 }
 
 RenderPassResourceUsageTracker::RenderPassResourceUsageTracker() = default;
+
+RenderPassResourceUsageTracker::RenderPassResourceUsageTracker(DeviceBase* device)
+    : SyncScopeUsageTracker(device) {}
 
 RenderPassResourceUsageTracker::RenderPassResourceUsageTracker(RenderPassResourceUsageTracker&&) =
     default;

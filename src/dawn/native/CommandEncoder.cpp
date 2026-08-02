@@ -1408,7 +1408,7 @@ Ref<RenderPassEncoder> CommandEncoder::BeginRenderPass(const RenderPassDescripto
     DeviceBase* device = GetDevice();
     DAWN_ASSERT(device->IsLockedByCurrentThreadIfNeeded());
 
-    RenderPassResourceUsageTracker usageTracker;
+    RenderPassResourceUsageTracker usageTracker(device);
 
     bool depthReadOnly = false;
     bool stencilReadOnly = false;

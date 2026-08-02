@@ -2714,9 +2714,45 @@ bool DeviceBase::ReduceMemoryUsage() {
 
     mErrorScopeStacks.Use([](auto errorScopeStacks) { TrimErrorScopeStacks(*errorScopeStacks); });
 
+    // These pools are only ever trimmed here; steady-state frames just recycle entries.
+    mSyncScopeUsageTrackerPool.Use([](auto pool) { pool->clear(); });
+    mSyncScopeResourceUsagePool.Use([](auto pool) { pool->clear(); });
+
     // TODO(crbug.com/398193014): This could return a future to wait on instead of just a bool
     // saying there is work to wait on.
     return ReduceMemoryUsageImpl();
+}
+
+SyncScopeUsageTracker::Storage DeviceBase::AcquireSyncScopeUsageTrackerStorage() {
+    return mSyncScopeUsageTrackerPool.Use([](auto pool) {
+        if (pool->empty()) {
+            return SyncScopeUsageTracker::Storage{};
+        }
+        SyncScopeUsageTracker::Storage storage = std::move(pool->back());
+        pool->pop_back();
+        return storage;
+    });
+}
+
+void DeviceBase::ReleaseSyncScopeUsageTrackerStorage(SyncScopeUsageTracker::Storage storage) {
+    storage.ClearRetainingCapacity();
+    mSyncScopeUsageTrackerPool.Use([&](auto pool) { pool->push_back(std::move(storage)); });
+}
+
+SyncScopeResourceUsage DeviceBase::AcquireSyncScopeResourceUsage() {
+    return mSyncScopeResourceUsagePool.Use([](auto pool) {
+        if (pool->empty()) {
+            return SyncScopeResourceUsage{};
+        }
+        SyncScopeResourceUsage usage = std::move(pool->back());
+        pool->pop_back();
+        return usage;
+    });
+}
+
+void DeviceBase::ReleaseSyncScopeResourceUsage(SyncScopeResourceUsage usage) {
+    usage.ClearRetainingCapacity();
+    mSyncScopeResourceUsagePool.Use([&](auto pool) { pool->push_back(std::move(usage)); });
 }
 
 void DeviceBase::PerformIdleTasks() {

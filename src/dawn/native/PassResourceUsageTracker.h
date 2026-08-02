@@ -28,8 +28,12 @@
 #ifndef SRC_DAWN_NATIVE_PASSRESOURCEUSAGETRACKER_H_
 #define SRC_DAWN_NATIVE_PASSRESOURCEUSAGETRACKER_H_
 
+#include <vector>
+
 #include "absl/container/flat_hash_map.h"
 #include "absl/container/flat_hash_set.h"
+#include "partition_alloc/pointers/raw_ptr.h"
+#include "partition_alloc/pointers/raw_ptr_exclusion.h"
 #include "src/dawn/common/ityp_vector.h"
 #include "src/dawn/native/IntegerTypes.h"
 #include "src/dawn/native/PassResourceUsage.h"
@@ -39,6 +43,7 @@ namespace dawn::native {
 
 class BindGroupBase;
 class BufferBase;
+class DeviceBase;
 class ExternalTextureBase;
 class QuerySetBase;
 class TextureBase;
@@ -47,8 +52,51 @@ using QueryAvailabilityMap = absl::flat_hash_map<QuerySetBase*, ityp::vector<Que
 
 // Helper class to build SyncScopeResourceUsages
 class SyncScopeUsageTracker {
+  private:
+    // Appended one record per call; deduplicated and merged in AcquireSyncScopeUsage().
+    // Kept as flat vectors (instead of hash maps) so that clear() is guaranteed to retain
+    // capacity, which matters since these are pooled and reused frame-to-frame.
+    // RAW_PTR_EXCLUSION: hot, high-volume per-record fields (one record per BufferUsedAs /
+    // TextureRangeUsedAs call during encoding); the pointees are kept alive by the caller for
+    // the duration of encoding, same lifetime guarantee as the SyncScopeResourceUsage vectors
+    // these get merged into.
+    struct BufferRecord {
+        RAW_PTR_EXCLUSION BufferBase* buffer;
+        wgpu::BufferUsage usage;
+        wgpu::ShaderStage shaderStages;
+    };
+    struct TextureRecord {
+        RAW_PTR_EXCLUSION TextureBase* texture;
+        SubresourceRange range;
+        wgpu::TextureUsage usage;
+        wgpu::ShaderStage shaderStages;
+    };
+    // From MergeResourceUsages (render bundles): the bundle's already-merged per-texture sync
+    // info, applied on top of the range records for that texture in AcquireSyncScopeUsage().
+    struct TextureMergeRecord {
+        RAW_PTR_EXCLUSION TextureBase* texture;
+        RAW_PTR_EXCLUSION const TextureSubresourceSyncInfo* syncInfo;
+    };
+
   public:
+    // All the tracker's growable storage, bundled so it can be pooled on DeviceBase and reused
+    // across passes/frames instead of being allocated and freed each time.
+    struct Storage {
+        std::vector<BufferRecord> bufferRecords;
+        std::vector<TextureRecord> textureRecords;
+        std::vector<TextureMergeRecord> textureMergeRecords;
+        std::vector<ExternalTextureBase*> externalTextureUsages;
+        std::vector<ResourceTableBase*> usedResourceTables;
+
+        void ClearRetainingCapacity();
+    };
+
+    // Un-pooled: storage is allocated fresh and discarded on destruction. Used where the tracker
+    // isn't reused frame-to-frame (e.g. render bundles).
     SyncScopeUsageTracker();
+    // Pooled: storage is acquired from the device's pool and returned to it on destruction (or
+    // on move-assignment overwriting this tracker).
+    explicit SyncScopeUsageTracker(DeviceBase* device);
     SyncScopeUsageTracker(SyncScopeUsageTracker&&);
     ~SyncScopeUsageTracker();
 
@@ -73,16 +121,17 @@ class SyncScopeUsageTracker {
 
     void AddResourceTableUsage(ResourceTableBase* table);
 
-    // Returns the per-pass usage for use by backends for APIs with explicit barriers.
+    // Returns the per-pass usage for use by backends for APIs with explicit barriers. Pulls the
+    // result from the device's SyncScopeResourceUsage pool if this tracker is pooled.
     SyncScopeResourceUsage AcquireSyncScopeUsage();
 
   private:
-    void MergeTextureUsage(TextureBase* texture, const TextureSubresourceSyncInfo& textureSyncInfo);
+    // Returns mStorage to the device pool (if pooled) and nulls mDevice. Called on destruction
+    // and before a move-assignment overwrites an existing pooled storage.
+    void ReleaseStorage();
 
-    absl::flat_hash_map<BufferBase*, BufferSyncInfo> mBufferSyncInfos;
-    absl::flat_hash_map<TextureBase*, TextureSubresourceSyncInfo> mTextureSyncInfos;
-    absl::flat_hash_set<ExternalTextureBase*> mExternalTextureUsages;
-    absl::flat_hash_set<ResourceTableBase*> mUsedResourceTables;
+    Storage mStorage;
+    raw_ptr<DeviceBase> mDevice = nullptr;
 };
 
 // Helper class to build ComputePassResourceUsages
@@ -106,6 +155,7 @@ class ComputePassResourceUsageTracker {
 class RenderPassResourceUsageTracker : public SyncScopeUsageTracker {
   public:
     RenderPassResourceUsageTracker();
+    explicit RenderPassResourceUsageTracker(DeviceBase* device);
     RenderPassResourceUsageTracker(RenderPassResourceUsageTracker&&);
     ~RenderPassResourceUsageTracker();
 

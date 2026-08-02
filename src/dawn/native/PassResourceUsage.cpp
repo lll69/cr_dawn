@@ -31,6 +31,15 @@
 
 namespace dawn::native {
 
+void SyncScopeResourceUsage::ClearRetainingCapacity() {
+    buffers.clear();
+    bufferSyncInfos.clear();
+    textures.clear();
+    textureSyncInfos.clear();
+    externalTextures.clear();
+    usedResourceTables.clear();
+}
+
 absl::flat_hash_set<TextureBase*> GatherWritableTextures(const SyncScopeResourceUsage& scope) {
     absl::flat_hash_set<TextureBase*> writables;
     for (size_t i = 0; i < scope.textures.size(); ++i) {
