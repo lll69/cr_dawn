@@ -1,0 +1,49 @@
+SKIP: FAILED
+
+DXC validation failure:
+hlsl.hlsl:27:5: error: no matching member function for call to 'Store'
+  m.Store(v, 0u, 16u, MatrixLayout::RowMajor);
+  ~~^~~~~
+<built-in:hlsl>/dx/linalg.h:326:8: note: candidate function [with Align = 128] not viable: no known conversion from 'uint4 __attribute__((address_space(3)))[1024]' to 'RWByteAddressBuffer' for 1st argument
+  void Store(RWByteAddressBuffer Res, uint StartOffset, uint Stride,
+       ^
+<built-in:hlsl>/dx/linalg.h:334:7: note: candidate template ignored: disabled by 'enable_if' [with T = vector<unsigned int, 4>, Size = 1024]
+      (hlsl::is_same<typename hlsl::strip_vector_type<T>::type,
+      ^
+
+#include <dx/linalg.h>
+using namespace dx::linalg;
+using Matrix_right_f32_8x8 = Matrix<ComponentType::F32, 8, 8, MatrixUse::B, MatrixScope::Wave>;
+struct main_inputs {
+  uint tint_local_index : SV_GroupIndex;
+};
+
+
+groupshared uint4 v[1024];
+void main_inner(uint tint_local_index) {
+  {
+    uint v_1 = 0u;
+    v_1 = tint_local_index;
+    while(true) {
+      uint v_2 = v_1;
+      if ((v_2 >= 1024u)) {
+        break;
+      }
+      v[((v_2 * 16u) / 16u)] = (0u).xxxx;
+      {
+        v_1 = (v_2 + 64u);
+      }
+    }
+  }
+  GroupMemoryBarrierWithGroupSync();
+  Matrix_right_f32_8x8 m = Matrix_right_f32_8x8::Splat(0.0f);
+  m.Store(v, 0u, 16u, MatrixLayout::RowMajor);
+}
+
+[numthreads(64, 1, 1)]
+void main(main_inputs inputs) {
+  main_inner(inputs.tint_local_index);
+}
+
+
+tint executable returned error: exit status 1

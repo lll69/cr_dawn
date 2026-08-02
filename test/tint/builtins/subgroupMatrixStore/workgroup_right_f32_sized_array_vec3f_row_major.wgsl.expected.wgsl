@@ -1,0 +1,9 @@
+enable chromium_experimental_subgroup_matrix;
+
+var<workgroup> out : array<vec3f, 1024>;
+
+@compute @workgroup_size(64)
+fn main() {
+  let m = subgroup_matrix_right<f32, 8, 8>();
+  subgroupMatrixStore<row_major>(&(out), 0i, m, 16u);
+}

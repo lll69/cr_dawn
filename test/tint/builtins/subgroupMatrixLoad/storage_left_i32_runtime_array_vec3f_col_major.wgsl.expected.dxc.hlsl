@@ -1,0 +1,25 @@
+#include <dx/linalg.h>
+using namespace dx::linalg;
+using Matrix_left_i32_8x8 = Matrix<ComponentType::I32, 8, 8, MatrixUse::A, MatrixScope::Wave>;
+
+ByteAddressBuffer v : register(t0);
+RWByteAddressBuffer v_1 : register(u1);
+uint tint_div_u32(uint lhs, uint rhs) {
+  return (lhs / select((rhs == 0u), 1u, rhs));
+}
+
+[numthreads(64, 1, 1)]
+void main() {
+  uint v_2 = 0u;
+  v.GetDimensions(v_2);
+  uint v_3 = tint_div_u32(((v_2 / 16u) * 16u), 4u);
+  bool v_4 = ((tint_div_u32(((0u + (16u * 7u)) * 16u), 4u) + 8u) <= v_3);
+  Matrix_left_i32_8x8 m = Matrix_left_i32_8x8::Load(v, (0u + (select(v_4, 0u, 0u) * 4u)), (select(v_4, 16u, 2u) * 4u), MatrixLayout::ColMajor);
+  uint v_5 = 0u;
+  v_1.GetDimensions(v_5);
+  uint v_6 = asuint(int(0));
+  uint v_7 = asuint(int(16));
+  bool v_8 = (((v_6 + (v_7 * 7u)) + 8u) <= (v_5 / 4u));
+  m.Store(v_1, (0u + (select(v_8, v_6, 0u) * 4u)), (select(v_8, v_7, 8u) * 4u), MatrixLayout::ColMajor);
+}
+

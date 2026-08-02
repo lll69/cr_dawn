@@ -1,0 +1,64 @@
+#include <metal_stdlib>
+using namespace metal;
+
+template<typename T, size_t N>
+struct tint_array {
+  const constant T& operator[](size_t i) const constant { return elements[i]; }
+  device T& operator[](size_t i) device { return elements[i]; }
+  const device T& operator[](size_t i) const device { return elements[i]; }
+  thread T& operator[](size_t i) thread { return elements[i]; }
+  const thread T& operator[](size_t i) const thread { return elements[i]; }
+  threadgroup T& operator[](size_t i) threadgroup { return elements[i]; }
+  const threadgroup T& operator[](size_t i) const threadgroup { return elements[i]; }
+  T elements[N];
+};
+
+struct tint_packed_vec3_f16_array_element {
+  packed_half3 packed;
+};
+
+struct tint_module_vars_struct {
+  threadgroup tint_array<tint_packed_vec3_f16_array_element, 1024>* in;
+  device tint_array<uint, 1>* out;
+  const constant tint_array<uint4, 1>* tint_storage_buffer_sizes;
+};
+
+struct tint_array_lengths_struct {
+  uint tint_array_length_0_0;
+};
+
+struct tint_symbol_1 {
+  tint_array<tint_packed_vec3_f16_array_element, 1024> tint_symbol;
+};
+
+void main_inner(uint tint_local_index, tint_module_vars_struct tint_module_vars) {
+  {
+    uint v = 0u;
+    v = tint_local_index;
+    while(true) {
+      uint const v_1 = v;
+      if ((v_1 >= 1024u)) {
+        break;
+      }
+      (*tint_module_vars.in)[v_1].packed = packed_half3(half3(0.0h));
+      {
+        v = (v_1 + 64u);
+      }
+    }
+  }
+  (threadgroup_barrier(mem_flags::mem_threadgroup));
+  tint_array_lengths_struct const v_2 = tint_array_lengths_struct{.tint_array_length_0_0=((*tint_module_vars.tint_storage_buffer_sizes)[0u].x / 4u)};
+  simdgroup_float8x8 v_3 = make_filled_simdgroup_matrix<float, 8, 8>(0.0f);
+  (simdgroup_load(v_3, reinterpret_cast<threadgroup float*>(reinterpret_cast<threadgroup char*>(tint_module_vars.in) + (as_type<uint>(0) * 8u)), ulong(((16u * 8u) / 4u)), ulong2(0ul), false));
+  simdgroup_float8x8 const m = v_3;
+  uint const v_4 = as_type<uint>(0);
+  uint const v_5 = as_type<uint>(16);
+  bool const v_6 = (((v_4 + (v_5 * 7u)) + 8u) <= v_2.tint_array_length_0_0);
+  (simdgroup_store(m, reinterpret_cast<device float*>(reinterpret_cast<device char*>(tint_module_vars.out) + (select(0u, v_4, v_6) * 4u)), ulong(((select(8u, v_5, v_6) * 4u) / 4u)), ulong2(0ul), true));
+}
+
+[[max_total_threads_per_threadgroup(64)]]
+kernel void v_7(uint tint_local_index [[thread_index_in_threadgroup]], threadgroup tint_symbol_1* v_8 [[threadgroup(0)]], device tint_array<uint, 1>* out [[buffer(0)]], const constant tint_array<uint4, 1>* tint_storage_buffer_sizes [[buffer(30)]]) {
+  tint_module_vars_struct const tint_module_vars = tint_module_vars_struct{.in=(&(*v_8).tint_symbol), .out=out, .tint_storage_buffer_sizes=tint_storage_buffer_sizes};
+  (main_inner(tint_local_index, tint_module_vars));
+}
