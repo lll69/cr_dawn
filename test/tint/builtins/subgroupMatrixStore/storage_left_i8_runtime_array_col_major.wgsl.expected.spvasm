@@ -1,0 +1,263 @@
+; SPIR-V
+; Version: 1.3
+; Generator: Google Tint Compiler; 1
+; Bound: 189
+; Schema: 0
+               OpCapability Shader
+               OpCapability VulkanMemoryModel
+               OpCapability VulkanMemoryModelDeviceScope
+               OpCapability Float16
+               OpCapability StorageBuffer16BitAccess
+               OpCapability CooperativeMatrixKHR
+               OpCapability Int8
+               OpExtension "SPV_KHR_vulkan_memory_model"
+               OpExtension "SPV_KHR_cooperative_matrix"
+               OpMemoryModel Logical Vulkan
+               OpEntryPoint GLCompute %main "main"
+               OpExecutionMode %main LocalSize 64 1 1
+               OpMemberName %out0_block_tint_explicit_layout 0 "inner"
+               OpName %out0_block_tint_explicit_layout "out0_block_tint_explicit_layout"
+               OpMemberName %out1_block_tint_explicit_layout 0 "inner"
+               OpName %out1_block_tint_explicit_layout "out1_block_tint_explicit_layout"
+               OpMemberName %out2_block_tint_explicit_layout 0 "inner"
+               OpName %out2_block_tint_explicit_layout "out2_block_tint_explicit_layout"
+               OpMemberName %out3_block_tint_explicit_layout 0 "inner"
+               OpName %out3_block_tint_explicit_layout "out3_block_tint_explicit_layout"
+               OpMemberName %out4_block_tint_explicit_layout 0 "inner"
+               OpName %out4_block_tint_explicit_layout "out4_block_tint_explicit_layout"
+               OpMemberName %out5_block_tint_explicit_layout 0 "inner"
+               OpName %out5_block_tint_explicit_layout "out5_block_tint_explicit_layout"
+               OpMemberName %out6_block_tint_explicit_layout 0 "inner"
+               OpName %out6_block_tint_explicit_layout "out6_block_tint_explicit_layout"
+               OpName %main "main"
+               OpName %m "m"
+               OpName %tint_div_u32 "tint_div_u32"
+               OpName %lhs "lhs"
+               OpName %rhs "rhs"
+               OpDecorate %_runtimearr_uint ArrayStride 4
+               OpMemberDecorate %out0_block_tint_explicit_layout 0 Offset 0
+               OpDecorate %out0_block_tint_explicit_layout Block
+               OpDecorate %1 DescriptorSet 0
+               OpDecorate %1 Binding 0
+               OpDecorate %_runtimearr_v2int ArrayStride 8
+               OpMemberDecorate %out1_block_tint_explicit_layout 0 Offset 0
+               OpDecorate %out1_block_tint_explicit_layout Block
+               OpDecorate %6 DescriptorSet 0
+               OpDecorate %6 Binding 1
+               OpDecorate %_runtimearr_v3float ArrayStride 16
+               OpMemberDecorate %out2_block_tint_explicit_layout 0 Offset 0
+               OpDecorate %out2_block_tint_explicit_layout Block
+               OpDecorate %12 DescriptorSet 0
+               OpDecorate %12 Binding 2
+               OpDecorate %_runtimearr_v4uint ArrayStride 16
+               OpMemberDecorate %out3_block_tint_explicit_layout 0 Offset 0
+               OpDecorate %out3_block_tint_explicit_layout Block
+               OpDecorate %18 DescriptorSet 0
+               OpDecorate %18 Binding 3
+               OpDecorate %_runtimearr_half ArrayStride 2
+               OpMemberDecorate %out4_block_tint_explicit_layout 0 Offset 0
+               OpDecorate %out4_block_tint_explicit_layout Block
+               OpDecorate %23 DescriptorSet 0
+               OpDecorate %23 Binding 4
+               OpDecorate %_runtimearr_v2half ArrayStride 4
+               OpMemberDecorate %out5_block_tint_explicit_layout 0 Offset 0
+               OpDecorate %out5_block_tint_explicit_layout Block
+               OpDecorate %28 DescriptorSet 0
+               OpDecorate %28 Binding 5
+               OpDecorate %_runtimearr_v3half ArrayStride 8
+               OpMemberDecorate %out6_block_tint_explicit_layout 0 Offset 0
+               OpDecorate %out6_block_tint_explicit_layout Block
+               OpDecorate %33 DescriptorSet 0
+               OpDecorate %33 Binding 6
+       %uint = OpTypeInt 32 0
+%_runtimearr_uint = OpTypeRuntimeArray %uint
+%out0_block_tint_explicit_layout = OpTypeStruct %_runtimearr_uint
+%_ptr_StorageBuffer_out0_block_tint_explicit_layout = OpTypePointer StorageBuffer %out0_block_tint_explicit_layout
+          %1 = OpVariable %_ptr_StorageBuffer_out0_block_tint_explicit_layout StorageBuffer
+        %int = OpTypeInt 32 1
+      %v2int = OpTypeVector %int 2
+%_runtimearr_v2int = OpTypeRuntimeArray %v2int
+%out1_block_tint_explicit_layout = OpTypeStruct %_runtimearr_v2int
+%_ptr_StorageBuffer_out1_block_tint_explicit_layout = OpTypePointer StorageBuffer %out1_block_tint_explicit_layout
+          %6 = OpVariable %_ptr_StorageBuffer_out1_block_tint_explicit_layout StorageBuffer
+      %float = OpTypeFloat 32
+    %v3float = OpTypeVector %float 3
+%_runtimearr_v3float = OpTypeRuntimeArray %v3float
+%out2_block_tint_explicit_layout = OpTypeStruct %_runtimearr_v3float
+%_ptr_StorageBuffer_out2_block_tint_explicit_layout = OpTypePointer StorageBuffer %out2_block_tint_explicit_layout
+         %12 = OpVariable %_ptr_StorageBuffer_out2_block_tint_explicit_layout StorageBuffer
+     %v4uint = OpTypeVector %uint 4
+%_runtimearr_v4uint = OpTypeRuntimeArray %v4uint
+%out3_block_tint_explicit_layout = OpTypeStruct %_runtimearr_v4uint
+%_ptr_StorageBuffer_out3_block_tint_explicit_layout = OpTypePointer StorageBuffer %out3_block_tint_explicit_layout
+         %18 = OpVariable %_ptr_StorageBuffer_out3_block_tint_explicit_layout StorageBuffer
+       %half = OpTypeFloat 16
+%_runtimearr_half = OpTypeRuntimeArray %half
+%out4_block_tint_explicit_layout = OpTypeStruct %_runtimearr_half
+%_ptr_StorageBuffer_out4_block_tint_explicit_layout = OpTypePointer StorageBuffer %out4_block_tint_explicit_layout
+         %23 = OpVariable %_ptr_StorageBuffer_out4_block_tint_explicit_layout StorageBuffer
+     %v2half = OpTypeVector %half 2
+%_runtimearr_v2half = OpTypeRuntimeArray %v2half
+%out5_block_tint_explicit_layout = OpTypeStruct %_runtimearr_v2half
+%_ptr_StorageBuffer_out5_block_tint_explicit_layout = OpTypePointer StorageBuffer %out5_block_tint_explicit_layout
+         %28 = OpVariable %_ptr_StorageBuffer_out5_block_tint_explicit_layout StorageBuffer
+     %v3half = OpTypeVector %half 3
+%_runtimearr_v3half = OpTypeRuntimeArray %v3half
+%out6_block_tint_explicit_layout = OpTypeStruct %_runtimearr_v3half
+%_ptr_StorageBuffer_out6_block_tint_explicit_layout = OpTypePointer StorageBuffer %out6_block_tint_explicit_layout
+         %33 = OpVariable %_ptr_StorageBuffer_out6_block_tint_explicit_layout StorageBuffer
+       %void = OpTypeVoid
+         %40 = OpTypeFunction %void
+     %uint_3 = OpConstant %uint 3
+     %uint_8 = OpConstant %uint 8
+       %char = OpTypeInt 8 1
+     %uint_0 = OpConstant %uint 0
+         %43 = OpTypeCooperativeMatrixKHR %char %uint_3 %uint_8 %uint_8 %uint_0
+          %m = OpConstantNull %43
+%_ptr_StorageBuffer__runtimearr_uint = OpTypePointer StorageBuffer %_runtimearr_uint
+     %uint_4 = OpConstant %uint 4
+     %uint_1 = OpConstant %uint 1
+      %int_0 = OpConstant %int 0
+    %uint_16 = OpConstant %uint 16
+     %uint_7 = OpConstant %uint 7
+       %bool = OpTypeBool
+     %uint_2 = OpConstant %uint 2
+%_ptr_StorageBuffer_uint = OpTypePointer StorageBuffer %uint
+%_ptr_StorageBuffer__runtimearr_v2int = OpTypePointer StorageBuffer %_runtimearr_v2int
+%_ptr_StorageBuffer_v2int = OpTypePointer StorageBuffer %v2int
+%_ptr_StorageBuffer__runtimearr_v3float = OpTypePointer StorageBuffer %_runtimearr_v3float
+%_ptr_StorageBuffer_v3float = OpTypePointer StorageBuffer %v3float
+%_ptr_StorageBuffer__runtimearr_v4uint = OpTypePointer StorageBuffer %_runtimearr_v4uint
+%_ptr_StorageBuffer_v4uint = OpTypePointer StorageBuffer %v4uint
+%_ptr_StorageBuffer__runtimearr_half = OpTypePointer StorageBuffer %_runtimearr_half
+%_ptr_StorageBuffer_half = OpTypePointer StorageBuffer %half
+%_ptr_StorageBuffer__runtimearr_v2half = OpTypePointer StorageBuffer %_runtimearr_v2half
+%_ptr_StorageBuffer_v2half = OpTypePointer StorageBuffer %v2half
+%_ptr_StorageBuffer__runtimearr_v3half = OpTypePointer StorageBuffer %_runtimearr_v3half
+%_ptr_StorageBuffer_v3half = OpTypePointer StorageBuffer %v3half
+        %184 = OpTypeFunction %uint %uint %uint
+       %main = OpFunction %void None %40
+         %41 = OpLabel
+         %48 = OpAccessChain %_ptr_StorageBuffer__runtimearr_uint %1 %uint_0
+         %50 = OpArrayLength %uint %1 0
+         %51 = OpIMul %uint %50 %uint_4
+         %53 = OpFunctionCall %uint %tint_div_u32 %51 %uint_1
+         %56 = OpBitcast %uint %int_0
+         %58 = OpIMul %uint %uint_16 %uint_7
+         %61 = OpIAdd %uint %56 %58
+         %62 = OpIMul %uint %61 %uint_4
+         %63 = OpFunctionCall %uint %tint_div_u32 %62 %uint_1
+         %64 = OpIAdd %uint %63 %uint_8
+         %65 = OpULessThanEqual %bool %64 %53
+         %67 = OpSelect %uint %65 %56 %uint_0
+         %68 = OpSelect %uint %65 %uint_16 %uint_2
+         %70 = OpAccessChain %_ptr_StorageBuffer__runtimearr_uint %1 %uint_0
+         %71 = OpAccessChain %_ptr_StorageBuffer_uint %70 %67
+               OpCooperativeMatrixStoreKHR %71 %m %uint_1 %68 NonPrivatePointer
+         %74 = OpAccessChain %_ptr_StorageBuffer__runtimearr_v2int %6 %uint_0
+         %76 = OpArrayLength %uint %6 0
+         %77 = OpIMul %uint %76 %uint_8
+         %78 = OpFunctionCall %uint %tint_div_u32 %77 %uint_1
+         %79 = OpBitcast %uint %int_0
+         %80 = OpIMul %uint %uint_16 %uint_7
+         %81 = OpIAdd %uint %79 %80
+         %82 = OpIMul %uint %81 %uint_8
+         %83 = OpFunctionCall %uint %tint_div_u32 %82 %uint_1
+         %84 = OpIAdd %uint %83 %uint_8
+         %85 = OpULessThanEqual %bool %84 %78
+         %86 = OpSelect %uint %85 %79 %uint_0
+         %87 = OpSelect %uint %85 %uint_16 %uint_1
+         %88 = OpAccessChain %_ptr_StorageBuffer__runtimearr_v2int %6 %uint_0
+         %89 = OpAccessChain %_ptr_StorageBuffer_v2int %88 %86
+               OpCooperativeMatrixStoreKHR %89 %m %uint_1 %87 NonPrivatePointer
+         %92 = OpAccessChain %_ptr_StorageBuffer__runtimearr_v3float %12 %uint_0
+         %94 = OpArrayLength %uint %12 0
+         %95 = OpIMul %uint %94 %uint_16
+         %96 = OpFunctionCall %uint %tint_div_u32 %95 %uint_1
+         %97 = OpBitcast %uint %int_0
+         %98 = OpIMul %uint %uint_16 %uint_7
+         %99 = OpIAdd %uint %97 %98
+        %100 = OpIMul %uint %99 %uint_16
+        %101 = OpFunctionCall %uint %tint_div_u32 %100 %uint_1
+        %102 = OpIAdd %uint %101 %uint_16
+        %103 = OpULessThanEqual %bool %102 %96
+        %104 = OpSelect %uint %103 %97 %uint_0
+        %105 = OpSelect %uint %103 %uint_16 %uint_1
+        %106 = OpAccessChain %_ptr_StorageBuffer__runtimearr_v3float %12 %uint_0
+        %107 = OpAccessChain %_ptr_StorageBuffer_v3float %106 %104
+               OpCooperativeMatrixStoreKHR %107 %m %uint_1 %105 NonPrivatePointer
+        %110 = OpAccessChain %_ptr_StorageBuffer__runtimearr_v4uint %18 %uint_0
+        %112 = OpArrayLength %uint %18 0
+        %113 = OpIMul %uint %112 %uint_16
+        %114 = OpFunctionCall %uint %tint_div_u32 %113 %uint_1
+        %115 = OpBitcast %uint %int_0
+        %116 = OpIMul %uint %uint_16 %uint_7
+        %117 = OpIAdd %uint %115 %116
+        %118 = OpIMul %uint %117 %uint_16
+        %119 = OpFunctionCall %uint %tint_div_u32 %118 %uint_1
+        %120 = OpIAdd %uint %119 %uint_16
+        %121 = OpULessThanEqual %bool %120 %114
+        %122 = OpSelect %uint %121 %115 %uint_0
+        %123 = OpSelect %uint %121 %uint_16 %uint_1
+        %124 = OpAccessChain %_ptr_StorageBuffer__runtimearr_v4uint %18 %uint_0
+        %125 = OpAccessChain %_ptr_StorageBuffer_v4uint %124 %122
+               OpCooperativeMatrixStoreKHR %125 %m %uint_1 %123 NonPrivatePointer
+        %128 = OpAccessChain %_ptr_StorageBuffer__runtimearr_half %23 %uint_0
+        %130 = OpArrayLength %uint %23 0
+        %131 = OpIMul %uint %130 %uint_2
+        %132 = OpFunctionCall %uint %tint_div_u32 %131 %uint_1
+        %133 = OpBitcast %uint %int_0
+        %134 = OpIMul %uint %uint_16 %uint_7
+        %135 = OpIAdd %uint %133 %134
+        %136 = OpIMul %uint %135 %uint_2
+        %137 = OpFunctionCall %uint %tint_div_u32 %136 %uint_1
+        %138 = OpIAdd %uint %137 %uint_8
+        %139 = OpULessThanEqual %bool %138 %132
+        %140 = OpSelect %uint %139 %133 %uint_0
+        %141 = OpSelect %uint %139 %uint_16 %uint_4
+        %142 = OpAccessChain %_ptr_StorageBuffer__runtimearr_half %23 %uint_0
+        %143 = OpAccessChain %_ptr_StorageBuffer_half %142 %140
+               OpCooperativeMatrixStoreKHR %143 %m %uint_1 %141 NonPrivatePointer
+        %146 = OpAccessChain %_ptr_StorageBuffer__runtimearr_v2half %28 %uint_0
+        %148 = OpArrayLength %uint %28 0
+        %149 = OpIMul %uint %148 %uint_4
+        %150 = OpFunctionCall %uint %tint_div_u32 %149 %uint_1
+        %151 = OpBitcast %uint %int_0
+        %152 = OpIMul %uint %uint_16 %uint_7
+        %153 = OpIAdd %uint %151 %152
+        %154 = OpIMul %uint %153 %uint_4
+        %155 = OpFunctionCall %uint %tint_div_u32 %154 %uint_1
+        %156 = OpIAdd %uint %155 %uint_8
+        %157 = OpULessThanEqual %bool %156 %150
+        %158 = OpSelect %uint %157 %151 %uint_0
+        %159 = OpSelect %uint %157 %uint_16 %uint_2
+        %160 = OpAccessChain %_ptr_StorageBuffer__runtimearr_v2half %28 %uint_0
+        %161 = OpAccessChain %_ptr_StorageBuffer_v2half %160 %158
+               OpCooperativeMatrixStoreKHR %161 %m %uint_1 %159 NonPrivatePointer
+        %164 = OpAccessChain %_ptr_StorageBuffer__runtimearr_v3half %33 %uint_0
+        %166 = OpArrayLength %uint %33 0
+        %167 = OpIMul %uint %166 %uint_8
+        %168 = OpFunctionCall %uint %tint_div_u32 %167 %uint_1
+        %169 = OpBitcast %uint %int_0
+        %170 = OpIMul %uint %uint_16 %uint_7
+        %171 = OpIAdd %uint %169 %170
+        %172 = OpIMul %uint %171 %uint_8
+        %173 = OpFunctionCall %uint %tint_div_u32 %172 %uint_1
+        %174 = OpIAdd %uint %173 %uint_8
+        %175 = OpULessThanEqual %bool %174 %168
+        %176 = OpSelect %uint %175 %169 %uint_0
+        %177 = OpSelect %uint %175 %uint_16 %uint_1
+        %178 = OpAccessChain %_ptr_StorageBuffer__runtimearr_v3half %33 %uint_0
+        %179 = OpAccessChain %_ptr_StorageBuffer_v3half %178 %176
+               OpCooperativeMatrixStoreKHR %179 %m %uint_1 %177 NonPrivatePointer
+               OpReturn
+               OpFunctionEnd
+%tint_div_u32 = OpFunction %uint None %184
+        %lhs = OpFunctionParameter %uint
+        %rhs = OpFunctionParameter %uint
+        %185 = OpLabel
+        %186 = OpIEqual %bool %rhs %uint_0
+        %187 = OpSelect %uint %186 %uint_1 %rhs
+        %188 = OpUDiv %uint %lhs %187
+               OpReturnValue %188
+               OpFunctionEnd
