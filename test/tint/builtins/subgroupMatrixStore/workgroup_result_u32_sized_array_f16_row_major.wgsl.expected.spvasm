@@ -1,0 +1,81 @@
+; SPIR-V
+; Version: 1.3
+; Generator: Google Tint Compiler; 1
+; Bound: 45
+; Schema: 0
+               OpCapability Shader
+               OpCapability VulkanMemoryModel
+               OpCapability VulkanMemoryModelDeviceScope
+               OpCapability Float16
+               OpCapability StorageBuffer16BitAccess
+               OpCapability CooperativeMatrixKHR
+               OpExtension "SPV_KHR_vulkan_memory_model"
+               OpExtension "SPV_KHR_cooperative_matrix"
+               OpMemoryModel Logical Vulkan
+               OpEntryPoint GLCompute %main "main" %main_local_invocation_index_Input
+               OpExecutionMode %main LocalSize 64 1 1
+               OpName %out "out"
+               OpName %main_local_invocation_index_Input "main_local_invocation_index_Input"
+               OpName %main_inner "main_inner"
+               OpName %tint_local_index "tint_local_index"
+               OpName %m "m"
+               OpName %main "main"
+               OpDecorate %main_local_invocation_index_Input BuiltIn LocalInvocationIndex
+       %half = OpTypeFloat 16
+       %uint = OpTypeInt 32 0
+  %uint_1024 = OpConstant %uint 1024
+%_arr_half_uint_1024 = OpTypeArray %half %uint_1024
+%_ptr_Workgroup__arr_half_uint_1024 = OpTypePointer Workgroup %_arr_half_uint_1024
+        %out = OpVariable %_ptr_Workgroup__arr_half_uint_1024 Workgroup
+%_ptr_Input_uint = OpTypePointer Input %uint
+%main_local_invocation_index_Input = OpVariable %_ptr_Input_uint Input
+       %void = OpTypeVoid
+         %12 = OpTypeFunction %void %uint
+     %uint_2 = OpConstant %uint 2
+ %uint_24840 = OpConstant %uint 24840
+     %uint_3 = OpConstant %uint 3
+     %uint_8 = OpConstant %uint 8
+         %25 = OpTypeCooperativeMatrixKHR %uint %uint_3 %uint_8 %uint_8 %uint_2
+          %m = OpConstantNull %25
+%_ptr_Workgroup_half = OpTypePointer Workgroup %half
+     %uint_0 = OpConstant %uint 0
+    %uint_16 = OpConstant %uint 16
+       %bool = OpTypeBool
+%half_0x0p_0 = OpConstant %half 0x0p+0
+    %uint_64 = OpConstant %uint 64
+         %41 = OpTypeFunction %void
+ %main_inner = OpFunction %void None %12
+%tint_local_index = OpFunctionParameter %uint
+         %13 = OpLabel
+               OpBranch %14
+         %14 = OpLabel
+               OpBranch %17
+         %17 = OpLabel
+         %19 = OpPhi %uint %tint_local_index %14 %20 %16
+               OpLoopMerge %18 %16 None
+               OpBranch %15
+         %15 = OpLabel
+         %33 = OpUGreaterThanEqual %bool %19 %uint_1024
+               OpSelectionMerge %35 None
+               OpBranchConditional %33 %36 %35
+         %36 = OpLabel
+               OpBranch %18
+         %35 = OpLabel
+         %37 = OpAccessChain %_ptr_Workgroup_half %out %19
+               OpStore %37 %half_0x0p_0 NonPrivatePointer
+               OpBranch %16
+         %16 = OpLabel
+         %20 = OpIAdd %uint %19 %uint_64
+               OpBranch %17
+         %18 = OpLabel
+               OpControlBarrier %uint_2 %uint_2 %uint_24840
+         %28 = OpAccessChain %_ptr_Workgroup_half %out %uint_0
+               OpCooperativeMatrixStoreKHR %28 %m %uint_0 %uint_16 NonPrivatePointer
+               OpReturn
+               OpFunctionEnd
+       %main = OpFunction %void None %41
+         %42 = OpLabel
+         %43 = OpLoad %uint %main_local_invocation_index_Input None
+         %44 = OpFunctionCall %void %main_inner %43
+               OpReturn
+               OpFunctionEnd

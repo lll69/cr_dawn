@@ -1,0 +1,17 @@
+SKIP: FAILED
+
+$B1: {  # root
+  %out:ptr<workgroup, array<vec2<f16>, 1024>, read_write> = var undef
+}
+
+%main = @compute @workgroup_size(64i, 1i, 1i) func():void {
+  $B2: {
+    %3:subgroup_matrix_right<u32, 8, 8> = construct
+    %m:subgroup_matrix_right<u32, 8, 8> = let %3
+    %5:void = subgroupMatrixStore<col_major> %out, 0u, %m, 16u
+    ret
+  }
+}
+Failed to generate: subgroup matrices support requires DXC with HLSL 2021
+
+tint executable returned error: exit status 1
