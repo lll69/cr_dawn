@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f5e0d2f_e95a913b",
+        "filename": "src/dawn/wire/client/Queue.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-03T08:17:41Z",
+      "side": 1,
+      "message": "Could we have a TODO to make the `CommandExtension` not require uses of DAWN_UNSAFE_BUFFERS like that?",
+      "revId": "c2e723bd08ba13eec2d95cc37728d01751135242",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1780faf8_afcabde6",
+        "filename": "src/dawn/wire/server/ServerQueue.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-03T08:17:41Z",
+      "side": 1,
+      "message": "nit: maybe explain why we can const cast the volatile away, ditto above.",
+      "revId": "c2e723bd08ba13eec2d95cc37728d01751135242",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
