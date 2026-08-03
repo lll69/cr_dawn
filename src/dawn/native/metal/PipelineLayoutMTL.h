@@ -30,8 +30,10 @@
 
 #import <Metal/Metal.h>
 
+#include "src/dawn/common/Constants.h"
 #include "src/dawn/common/ityp_stack_vec.h"
 #include "src/dawn/native/BindingInfo.h"
+#include "src/dawn/native/IntegerTypes.h"
 #include "src/dawn/native/PerStage.h"
 #include "src/dawn/native/PipelineLayout.h"
 
@@ -45,8 +47,7 @@ inline constexpr size_t kMetalBufferTableSize = 31;
 // The layout of ImmediateBlock:
 // struct ImmediateBlock {
 //    - Normal render/compute immediates, ref to ImmediateLayout.h
-//    - Optional Paddings to align the following vec4 to 16 bytes
-//    - Storage Buffer sizes - vec4<u32> arrays
+//    - Storage Buffer sizes - tightly packed array<u32>
 // };
 inline constexpr size_t kImmediateBlockBufferSlot = kMetalBufferTableSize - 1;
 // The number of Metal buffers Dawn can use in a generic way (i.e. that aren't reserved)
@@ -54,6 +55,14 @@ inline constexpr size_t kGenericMetalBufferSlots = kMetalBufferTableSize - 1;
 
 // The Last buffer slot to be used by argument buffers
 inline constexpr size_t kArgumentBufferSlotMax = kImmediateBlockBufferSlot - 1;
+
+// Returns the byte offset within the ImmediateBlock where the storage buffer sizes array starts.
+// The sizes are stored as a tightly packed array<u32> placed immediately after the pipeline
+// immediates, so the offset is the number of immediates in the pipeline times the element size.
+// Both the shader (via Tint's buffer_sizes_offset) and the upload path must use this same offset.
+inline uint32_t GetImmediateBufferSizesByteOffset(ImmediateMask pipelineImmediateMask) {
+    return static_cast<uint32_t>(pipelineImmediateMask.count()) * kImmediateElementByteSize;
+}
 
 inline constexpr BindGroupIndex kPullingBufferBindingSet = BindGroupIndex(kMaxBindGroups);
 
