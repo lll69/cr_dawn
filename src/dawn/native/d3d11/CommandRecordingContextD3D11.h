@@ -92,8 +92,10 @@ class CommandRecordingContext {
     bool IsValid() const;
 
     static ResultOrError<Ref<BufferBase>> CreateInternalUniformBuffer(DeviceBase* device);
+    // The number of uint32_t elements in the immediate uniform buffer. RenderImmediates and
+    // ComputeImmediates are 4-byte aligned, so their byte size is a whole number of uint32_t.
     static constexpr uint32_t kMaxImmediateSizeD3D11 =
-        std::max(sizeof(RenderImmediates), sizeof(ComputeImmediates));
+        std::max(sizeof(RenderImmediates), sizeof(ComputeImmediates)) / sizeof(uint32_t);
 
     void ReleaseKeyedMutexes();
 
