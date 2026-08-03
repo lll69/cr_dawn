@@ -362,7 +362,7 @@ deps = {
   },
 
   'third_party/swiftshader': {
-    'url': '{swiftshader_git}/SwiftShader@a7c547b55474c3d8bde53711eae24ae0e28bbc0a',
+    'url': '{swiftshader_git}/SwiftShader@4fa1cd56cae62acb63b7fc9c264826b54713248f',
     'condition': 'dawn_standalone',
   },
 
