@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4530ef9b_bd696162",
+        "filename": "src/dawn/dawn_wire.json",
+        "patchSetId": 3
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-03T08:20:02Z",
+      "side": 1,
+      "message": "In a follow-up can you remove both these now empty items, their comments, and code that uses them?",
+      "revId": "c2e723bd08ba13eec2d95cc37728d01751135242",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8f5e0d2f_e95a913b",
         "filename": "src/dawn/wire/client/Queue.cpp",
         "patchSetId": 3
