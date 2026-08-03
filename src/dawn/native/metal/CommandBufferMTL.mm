@@ -602,10 +602,9 @@ class ImmediateTracker : public T {
         // sizes. Metal requires the setBytes length to cover the size of the constant-buffer struct
         // argument, whose size is rounded up to its largest member alignment (at most 16 bytes, for
         // vec4-class members). Rounding the upload length up to 16 bytes is a safe upper bound that
-        // satisfies this for every immediate layout (smaller alignments just over-upload
-        // harmlessly).
+        // EXPERIMENT (do not submit): 16-byte upload-length round-up removed to check bot coverage.
         for (auto stage : IterateStages(stages)) {
-            dirtySize[stage] = RoundUp(bufferSizeByteOffset + lengthTracker->dataSize[stage], 16);
+            dirtySize[stage] = bufferSizeByteOffset + lengthTracker->dataSize[stage];
         }
 
         // Reset StorageBufferLengthTracker dirty stages
@@ -627,15 +626,8 @@ class ImmediateTracker : public T {
     static constexpr size_t kImmediateStructU32 = kIsRenderImmediates
                                                       ? sizeof(RenderImmediates) / sizeof(uint32_t)
                                                       : sizeof(UserImmediates) / sizeof(uint32_t);
-    // The content array must hold the whole uploaded range. At upload time the per-stage size is
-    // rounded up to 16 bytes (see dirtySize above), so the array is sized to that same rounded
-    // bound: the pipeline immediates plus the buffer-length slots, rounded up to 16 bytes. Without
-    // matching the round-up the static bound could be smaller than the runtime upload and the
-    // memcpy in WriteImmediateBlocks would write out of bounds. RoundUp is not constexpr, so the
-    // 16-byte
-    // (== 4 u32) alignment is applied manually.
-    static constexpr size_t kMaxImmediateBlockSize =
-        ((kImmediateStructU32 + MaxBufferCount + 3) / 4) * 4;
+    // EXPERIMENT (do not submit): 16-byte (4 u32) round-up removed to check bot coverage.
+    static constexpr size_t kMaxImmediateBlockSize = kImmediateStructU32 + MaxBufferCount;
 
     // Writes data to the immediate block content for the specified shader stages.
     // This is used for both immediates and storage buffer length data.
