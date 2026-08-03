@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e63603e3_2d90a433",
+        "filename": "src/dawn/common/SlabAllocator.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-03T15:20:17Z",
+      "side": 1,
+      "message": "nit: can we static_assert that in the `SlabAllocator` template maybe?",
+      "revId": "e305bd97dab84e127596ac7df298284444d5315d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "393a5444_655ca27b",
+        "filename": "src/dawn/common/SlabAllocator.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-03T15:20:17Z",
+      "side": 1,
+      "message": "+1, we could make slab allocators default to the same size and contain at least one object. All the backends create slab allocators of 4k anyway,",
+      "revId": "e305bd97dab84e127596ac7df298284444d5315d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9387f140_26999fda",
+        "filename": "src/dawn/tests/unittests/SlabAllocatorTests.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-03T15:20:17Z",
+      "side": 1,
+      "message": "IIRC the fixture isn\u0027t required for death tests: we can just `TEST(SlabAllocatorDeathTest, ...)`.",
+      "revId": "e305bd97dab84e127596ac7df298284444d5315d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
