@@ -146,7 +146,8 @@ TEST_P(SlabAllocatorTests, DeleteAllSlabs) {
     for (Foo* object : objects) {
         allocator.Deallocate(object);
     }
-    EXPECT_EQ(allocator.CountAllocatedSlabsForTesting(), 3u);
+    EXPECT_EQ(allocator.CountAllocatedSlabsForTesting(), 0u);
+    EXPECT_EQ(allocator.GetMemoryBlockAllocatorForTesting()->GetRecycledBlockCountForTesting(), 3u);
 
     allocator.DeleteEmptySlabs();
     EXPECT_EQ(allocator.CountAllocatedSlabsForTesting(), 0u);
@@ -170,7 +171,8 @@ TEST_P(SlabAllocatorTests, DeleteSomeSlabs) {
 
     // Allocate a new object so one slab still has an allocation.
     Foo* object = allocator.Allocate(blocksPerSlab + 1);
-    EXPECT_EQ(allocator.CountAllocatedSlabsForTesting(), 2u);
+    EXPECT_EQ(allocator.CountAllocatedSlabsForTesting(), 1u);
+    EXPECT_EQ(allocator.GetMemoryBlockAllocatorForTesting()->GetRecycledBlockCountForTesting(), 1u);
 
     allocator.DeleteEmptySlabs();
     EXPECT_EQ(allocator.CountAllocatedSlabsForTesting(), 1u);
