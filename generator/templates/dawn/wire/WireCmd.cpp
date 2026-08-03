@@ -45,13 +45,11 @@
 //* Helper macros so that the main [de]serialization functions can be written in a generic manner.
 
 //* Outputs an rvalue that's the number of elements a pointer member points to.
-{%- macro member_length(member, record_accessor, spanify=False) -%}
+{%- macro member_length(member, record_accessor) -%}
     {%- if member.length == "constant" -%}
         {{member.constant_length}}u
-    {%- elif spanify -%}
+    {%- else spanify -%}
         {{record_accessor}}{{as_varName(member.name)}}.size()
-    {%- else -%}
-        {{record_accessor}}{{as_varName(member.length.name)}}
     {%- endif -%}
 {%- endmacro -%}
 
