@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa1f86ff_c2f3620b",
+        "filename": "src/dawn/dawn_native.json",
+        "patchSetId": 6
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-03T08:21:18Z",
+      "side": 1,
+      "message": "In a follow up, can you remove this item, its comment and the code using it?",
+      "revId": "cd2d5a667d1140af6e89f4c4c24f6545e1d5d2d7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
