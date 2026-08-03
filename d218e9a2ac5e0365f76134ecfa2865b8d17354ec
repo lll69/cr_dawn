@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b5e89d29_c647e934",
+        "filename": "docs/dawn/features/msaa_render_to_single_samples.md",
+        "patchSetId": 22
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-03T13:12:04Z",
+      "side": 1,
+      "message": "Let us know when you feel that the tests are ready and on par with what you\u0027d have written, and reviewers can look at it.",
+      "parentUuid": "8ef84d44_71cfd2ce",
+      "revId": "d218e9a2ac5e0365f76134ecfa2865b8d17354ec",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "69cb8197_0eb3ce2d",
         "filename": "src/dawn/native/opengl/CommandBufferGL.cpp",
         "patchSetId": 22
@@ -136,6 +154,24 @@
       "side": 1,
       "message": "The two versions of the functions have different semantics. Only the EXT version can be used in conjunction with `EXT_multsampled_render_to_texture`. I\u0027ve added a comment.\n\nThe test above may not be 100% correct: it\u0027s possible that checking for the presence of the extension would break ES 3.0-style multisampling of depth/stencil textures with `TransientAttachment usage`. But we don\u0027t know at allocation time how the texture will be used. I\u0027ll add a test.\n\nIf so, it may be necessary to reallocate the texture on bind in the (hopefully rare) case where you allocate a depth/stencil texture with `TransientAttachment`, you have `EXT_multisampled_render_to_texture` but decide not to use it.",
       "parentUuid": "f4f4c527_1123a158",
+      "revId": "d218e9a2ac5e0365f76134ecfa2865b8d17354ec",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a10ed04_e14a26cb",
+        "filename": "src/dawn/native/opengl/TextureGL.cpp",
+        "patchSetId": 22
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-03T13:12:04Z",
+      "side": 1,
+      "message": "I\u0027m trying to understand the case that makes this not 100% correct: MSRTSS is enabled on the wgpu::Device, a transient DS texture is created, then used in a non MSRTSS pass, and then what happens that\u0027s not correct?",
+      "parentUuid": "963833e1_9afa845c",
       "revId": "d218e9a2ac5e0365f76134ecfa2865b8d17354ec",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },

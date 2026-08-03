@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22ba17f0_a7ad6b76",
+        "filename": "src/dawn/native/CommandEncoder.cpp",
+        "patchSetId": 25
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-03T13:12:04Z",
+      "side": 1,
+      "message": "```suggestion\n                        \"The %s %s must have %s usage when used with \"\n                        \"MSAARenderToSingleSampled.\",\n                        attachmentTypeStr, attachment, wgpu::TextureUsage::TransientAttachment);\n                    break;\n```",
+      "range": {
+        "startLine": 149,
+        "startChar": 0,
+        "endLine": 152,
+        "endChar": 26
+      },
+      "revId": "2fbcf0fab151e330550006a0796701284ea0163b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
