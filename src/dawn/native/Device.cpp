@@ -412,7 +412,7 @@ MaybeError DeviceBase::Initialize(const UnpackedPtr<DeviceDescriptor>& descripto
 
     mCaches = std::make_unique<DeviceBase::Caches>();
     mDynamicUploader = std::make_unique<DynamicUploader>(this);
-    mMemoryBlockAllocator = std::make_unique<MemoryBlockAllocator>();
+    mMemoryBlockAllocator = AcquireRef(new MemoryBlockAllocator());
     mCallbackTaskManager = AcquireRef(new CallbackTaskManager());
     mInternalPipelineStore = std::make_unique<InternalPipelineStore>(this);
 
@@ -2426,7 +2426,7 @@ DynamicUploader* DeviceBase::GetDynamicUploader() const {
 }
 
 MemoryBlockAllocator* DeviceBase::GetMemoryBlockAllocator() {
-    return mMemoryBlockAllocator.get();
+    return mMemoryBlockAllocator.Get();
 }
 
 // The Toggle device facility
