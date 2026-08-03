@@ -120,6 +120,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebe844e5_43cf938f",
+        "filename": "src/dawn/native/d3d11/BindGroupTrackerD3D11.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2026-08-03T14:51:05Z",
+      "side": 1,
+      "message": "Good idea!",
+      "parentUuid": "95ae67a0_c62085b3",
+      "range": {
+        "startLine": 104,
+        "startChar": 63,
+        "endLine": 105,
+        "endChar": 65
+      },
+      "revId": "edfb0db102213e94c7c3f6cafa426604a8ef991d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d55299ef_37c879d5",
