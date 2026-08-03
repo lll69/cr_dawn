@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d62be2f0_614bc014",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 4303746
+      },
+      "writtenOn": "2026-08-03T02:42:16Z",
+      "side": 1,
+      "message": "This is no longer a spanification CL, but just a clean up to reduce the number of DAWN_UNSAFE_TODO to a single location. Perhaps worth rewriting this comment description.",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 0
+      },
+      "revId": "356c126773647fe58afdd0d4ce42a08b16850335",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0b5e76b2_a8bd967b",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3
