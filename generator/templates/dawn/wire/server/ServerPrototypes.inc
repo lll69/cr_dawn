@@ -29,10 +29,9 @@
 {% for command in cmd_records["command"] %}
     {% set Suffix = command.name.CamelCase() %}
     {% set CmdName = Suffix + "Cmd" %}
-    {% set spanify = CmdName not in cmd_spanification_blocklist %}
     WireResult Handle{{Suffix}}(DeserializeBuffer* deserializeBuffer);
     WireResult Do{{Suffix}}(
-        {%- for member in command.members if (not spanify or not member.is_length) -%}
+        {%- for member in command.members if not member.is_length -%}
             {%- if not loop.first -%}, {% endif %}
             {%- if member.is_return_value -%}
                 {%- if member.handle_type -%}
@@ -42,8 +41,8 @@
                 {%- endif -%}
             {%- elif member.id_type != None -%}
                 Known<WGPU{{member.id_type.name.CamelCase()}}> {{member.name.camelCase()}}
-            {%- elif spanify and member.length and member.length != "constant" -%}
-                {% set element_type = "std::remove_pointer_t<" + decorate(as_cType(member.type.name, spanify), member) + ">" %}
+            {%- elif member.length and member.length != "constant" -%}
+                {% set element_type = "std::remove_pointer_t<" + decorate(as_cType(member.type.name, True), member) + ">" %}
                 {% if is_wire_data_only(member) %}
                     //* If the member is data only, we do not copy the data, so it will be volatile.
                     {% set element_type = "volatile " + element_type %}

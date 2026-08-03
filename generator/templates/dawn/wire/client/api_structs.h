@@ -127,7 +127,6 @@ namespace dawn::wire::client {
 
     {% for type in by_category["structure"] if type.name.get() not in SpecialStructures %}
         {% set CppType = as_cppType(type.name) %}
-        {% set spanify = true %}
         {% if type.chained %}
             {% set chainedStructType = "ChainedStructOut" if type.chained == "out" else "ChainedStruct" %}
             struct {{CppType}} : {{chainedStructType}} {
@@ -171,9 +170,9 @@ namespace dawn::wire::client {
                     {% endif %}
                 {% endif %}
 
-                {% if spanify and member.is_length %}
+                {% if member.is_length %}
                     //* Skip as it's included in the span just below.
-                {% elif spanify and member.length and member.length != "constant" %}
+                {% elif member.length and member.length != "constant" %}
                     // TODO(https://crbug.com/524405497): Support fixed-length spans.
                     {% if member.type.name.canonical_case() == "void" %}
                         {% set element_type = "const std::byte" %}
