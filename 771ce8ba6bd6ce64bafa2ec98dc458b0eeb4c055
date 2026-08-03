@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19f29928_ed715f5e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-03T08:12:50Z",
+      "side": 1,
+      "message": "LGTM, with one question.",
+      "revId": "771ce8ba6bd6ce64bafa2ec98dc458b0eeb4c055",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24a1f997_2e588283",
+        "filename": "generator/templates/dawn/wire/WireCmd.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 510,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-03T08:12:50Z",
+      "side": 1,
+      "message": "Maybe I\u0027m missing something from previous CLs, but how does WireCmd know that the size of `void*` records is in bytes and to copy exactly that number of bytes?",
+      "revId": "771ce8ba6bd6ce64bafa2ec98dc458b0eeb4c055",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
