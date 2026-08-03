@@ -18,6 +18,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0853a64_80fa3e04",
+        "filename": "src/tint/lang/hlsl/writer/raise/split_workgroup_atomics.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 4024649
+      },
+      "writtenOn": "2026-08-03T06:34:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f0e251b_4cd55434",
+      "revId": "78f96dba94406d3c36a3d4db080eddc22931cc97",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "45acae24_c111d90c",
@@ -31,6 +49,30 @@
       "writtenOn": "2026-07-31T22:22:18Z",
       "side": 1,
       "message": "Instead of walking the whole access chain here, can we not just use `CreateDeatomicizedType(access-\u003eResult()-\u003eUnwrapPtr())` here since we\u0027ve already created the deatomicized versions earlier?",
+      "range": {
+        "startLine": 457,
+        "startChar": 0,
+        "endLine": 460,
+        "endChar": 53
+      },
+      "revId": "78f96dba94406d3c36a3d4db080eddc22931cc97",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8df4595_8ffeeaae",
+        "filename": "src/tint/lang/hlsl/writer/raise/split_workgroup_atomics.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 460,
+      "author": {
+        "id": 4024649
+      },
+      "writtenOn": "2026-08-03T06:34:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "45acae24_c111d90c",
       "range": {
         "startLine": 457,
         "startChar": 0,
