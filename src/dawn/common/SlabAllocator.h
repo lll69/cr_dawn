@@ -31,12 +31,15 @@
 #include <algorithm>
 #include <cstdint>
 #include <limits>
+#include <memory>
 #include <type_traits>
 #include <utility>
 
 #include "partition_alloc/pointers/raw_ptr.h"
+#include "src/dawn/common/MemoryBlockAllocator.h"
 #include "src/dawn/common/Numeric.h"
 #include "src/dawn/common/PlacementAllocated.h"
+#include "src/utils/heap_array.h"
 #include "src/utils/numeric.h"
 
 namespace dawn {
@@ -80,6 +83,8 @@ class SlabAllocatorImpl {
     // Deletes any slabs that have zero allocations.
     void DeleteEmptySlabs();
 
+    void Destroy();
+
     uint32_t CountAllocatedSlabsForTesting() const;
 
   protected:
@@ -107,13 +112,13 @@ class SlabAllocatorImpl {
         // | ---------- allocation --------- |
         // | pad | Slab | data ------------> |
         Slab();
-        Slab(char allocation[], IndexLinkNode* head);
+        Slab(HeapArray<std::byte> allocation, IndexLinkNode* head);
         Slab(Slab&& rhs);
 
         // Extract the Slab from the linked list.
         void Splice();
 
-        raw_ptr<char> allocation = nullptr;
+        HeapArray<std::byte> allocation;
         raw_ptr<IndexLinkNode> freeList = nullptr;
 
         raw_ptr<Slab> prev = nullptr;
@@ -174,6 +179,9 @@ class SlabAllocatorImpl {
     const Index mBlocksPerSlab;  // The total number of blocks in a slab.
 
     const size_t mTotalAllocationSize;
+    // TODO(crbug.com/398193014): Reuse Device's MemoryBlockAllocator across multiple
+    // SlabAllocators.
+    std::unique_ptr<MemoryBlockAllocator> mMemoryBlockAllocator;
 
     struct SentinelSlab : Slab {
         SentinelSlab();
@@ -181,6 +189,7 @@ class SlabAllocatorImpl {
 
         SentinelSlab(SentinelSlab&& rhs);
 
+        void Destroy(MemoryBlockAllocator* allocator);
         void Prepend(Slab* slab);
     };
 

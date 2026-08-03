@@ -36,6 +36,7 @@
 #include "absl/container/flat_hash_map.h"
 #include "src/dawn/common/Constants.h"
 #include "src/dawn/common/ContentLessObjectCacheable.h"
+#include "src/dawn/common/MemoryBlockAllocator.h"
 #include "src/dawn/common/Range.h"
 #include "src/dawn/common/SlabAllocator.h"
 #include "src/dawn/common/ityp_vector.h"
@@ -213,7 +214,7 @@ class BindGroupLayoutInternalBase : public ApiObjectBase,
     template <typename BindGroup>
     SlabAllocator<BindGroup> MakeFrontendBindGroupAllocator(size_t size) {
         return SlabAllocator<BindGroup>(
-            size,  // bytes
+            size,
             static_cast<uint32_t>(Align(sizeof(BindGroup), GetBindingDataAlignment())) +
                 checked_cast<uint32_t>(GetBindingDataSize()),                  // size
             uint32_t{std::max(alignof(BindGroup), GetBindingDataAlignment())}  // alignment

@@ -48,6 +48,7 @@ class BindGroupLayout final : public BindGroupLayoutInternalBase {
 
   private:
     ~BindGroupLayout() override = default;
+    void DestroyImpl(DestroyReason reason) override;
     MutexProtected<SlabAllocator<BindGroup>> mBindGroupAllocator;
 };
 
