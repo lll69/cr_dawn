@@ -61,18 +61,6 @@ SlabAllocatorImpl::SentinelSlab::~SentinelSlab() {
     DAWN_CHECK(next == nullptr);
 }
 
-void SlabAllocatorImpl::SentinelSlab::Destroy(MemoryBlockAllocator* allocator) {
-    // Delete the full linked list.
-    while (next) {
-        Slab* slab = next;
-        slab->Splice();
-        DAWN_ASSERT(slab->blocksInUse == 0);
-        HeapArray<std::byte> allocation = std::move(slab->allocation);
-        slab->~Slab();  // Placement delete.
-        allocator->Return(std::move(allocation));
-    }
-}
-
 // SlabAllocatorImpl
 
 SlabAllocatorImpl::SlabAllocatorImpl(MemoryBlockAllocator* memoryBlockAllocator,
@@ -117,11 +105,7 @@ SlabAllocatorImpl::SlabAllocatorImpl(SlabAllocatorImpl&& rhs)
       mFullSlabs(std::move(rhs.mFullSlabs)),
       mRecycledSlabs(std::move(rhs.mRecycledSlabs)) {}
 
-SlabAllocatorImpl::~SlabAllocatorImpl() {
-    mAvailableSlabs.Destroy(mMemoryBlockAllocator.Get());
-    mFullSlabs.Destroy(mMemoryBlockAllocator.Get());
-    mRecycledSlabs.Destroy(mMemoryBlockAllocator.Get());
-}
+SlabAllocatorImpl::~SlabAllocatorImpl() = default;
 
 size_t SlabAllocatorImpl::GetRequiredAllocationSize(Index blocks) const {
     return static_cast<size_t>(mSlabBlocksOffset) + static_cast<size_t>(blocks) * mBlockStride;
@@ -210,28 +194,6 @@ void SlabAllocatorImpl::Slab::Splice() {
 }
 
 void SlabAllocatorImpl::DeleteEmptySlabs() {
-    // TODO(542009502): this should be removed. SlabAllocator should eagerly return the memory block
-    // to the memory block allocator then memory block allocator will implicitly trim the memory
-    // when needed.
-    auto DeleteEmptyFromList = [&](const SentinelSlab& sentinel) {
-        for (Slab* current = sentinel.next; current != nullptr;) {
-            if (current->blocksInUse == 0) {
-                Slab* next = current->next;
-
-                // Remove from list and then delete to avoid dangling pointers.
-                current->Splice();
-                HeapArray<std::byte> allocation = std::move(current->allocation);
-                current->~Slab();
-                mMemoryBlockAllocator->Return(std::move(allocation));
-
-                current = next;
-            } else {
-                current = current->next;
-            }
-        }
-    };
-    DeleteEmptyFromList(mRecycledSlabs);
-    DeleteEmptyFromList(mAvailableSlabs);
     if (mOwnBlockAllocator) {
         mMemoryBlockAllocator->TrimMemory();
     }
@@ -252,6 +214,10 @@ uint32_t SlabAllocatorImpl::CountAllocatedSlabsForTesting() const {
 
 uint32_t SlabAllocatorImpl::GetBlocksPerSlabForTesting() const {
     return mBlocksPerSlab;
+}
+
+MemoryBlockAllocator* SlabAllocatorImpl::GetMemoryBlockAllocatorForTesting() const {
+    return mMemoryBlockAllocator.Get();
 }
 
 void* SlabAllocatorImpl::Allocate() {
@@ -286,7 +252,12 @@ void SlabAllocatorImpl::Deallocate(void* ptr) {
     DAWN_ASSERT(slab->blocksInUse != 0);
     PushFront(slab, node);
 
-    if (slabWasFull) {
+    if (slab->blocksInUse == 0) {
+        slab->Splice();
+        HeapArray<std::byte> allocation = std::move(slab->allocation);
+        slab->~Slab();
+        mMemoryBlockAllocator->Return(std::move(allocation));
+    } else if (slabWasFull) {
         // Slab is in the full list. Move it to the recycled list.
         DAWN_ASSERT(slab->freeList != nullptr);
         slab->Splice();

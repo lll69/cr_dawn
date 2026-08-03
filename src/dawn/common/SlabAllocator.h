@@ -87,6 +87,7 @@ class SlabAllocatorImpl {
 
     uint32_t CountAllocatedSlabsForTesting() const;
     uint32_t GetBlocksPerSlabForTesting() const;
+    MemoryBlockAllocator* GetMemoryBlockAllocatorForTesting() const;
 
   protected:
     // Allocations host their current index and the index of the next free block.
@@ -195,7 +196,6 @@ class SlabAllocatorImpl {
 
         SentinelSlab(SentinelSlab&& rhs);
 
-        void Destroy(MemoryBlockAllocator* allocator);
         void Prepend(Slab* slab);
     };
 
