@@ -33,6 +33,24 @@
       "message": "Maybe I\u0027m missing something from previous CLs, but how does WireCmd know that the size of `void*` records is in bytes and to copy exactly that number of bytes?",
       "revId": "771ce8ba6bd6ce64bafa2ec98dc458b0eeb4c055",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e693dc5_9e632ab2",
+        "filename": "generator/templates/dawn/wire/WireCmd.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 510,
+      "author": {
+        "id": 1002831
+      },
+      "writtenOn": "2026-08-03T20:42:06Z",
+      "side": 1,
+      "message": "Both the `record-\u003e` member and `memberBuffer` are spans now. We are also converting `void*` to `std::byte` via `member_transfer_type` and handling via `is_wire_data_only`. Not sure if that answers your question directly? We know the number of bytes to copy based on the Span size.",
+      "parentUuid": "24a1f997_2e588283",
+      "revId": "771ce8ba6bd6ce64bafa2ec98dc458b0eeb4c055",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
