@@ -92,8 +92,10 @@ class CommandRecordingContext {
     bool IsValid() const;
 
     static ResultOrError<Ref<BufferBase>> CreateInternalUniformBuffer(DeviceBase* device);
-    static constexpr uint32_t kMaxImmediateSizeD3D11 =
-        std::max(sizeof(RenderImmediates), sizeof(ComputeImmediates));
+    // The number of uint32_t elements in the immediate uniform buffer. RenderImmediates and
+    // ComputeImmediates are 4-byte aligned, so their byte size is a whole number of uint32_t.
+    static constexpr uint32_t kMaxImmediateSlotsD3D11 =
+        std::max(sizeof(RenderImmediates), sizeof(ComputeImmediates)) / sizeof(uint32_t);
 
     void ReleaseKeyedMutexes();
 
@@ -116,7 +118,7 @@ class CommandRecordingContext {
 
     // The uniform buffer for built-in variables.
     Ref<GPUUsableBuffer> mUniformBuffer;
-    std::array<uint32_t, kMaxImmediateSizeD3D11> mUniformBufferData{};
+    std::array<uint32_t, kMaxImmediateSlotsD3D11> mUniformBufferData{};
     bool mUniformBufferDirty = true;
 
     absl::flat_hash_set<Ref<d3d::KeyedMutex>> mAcquiredKeyedMutexes;
