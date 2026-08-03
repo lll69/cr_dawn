@@ -141,6 +141,9 @@ wgpu::Status ComputeExternalTextureParams(const wgpu::ColorSpaceDawn& srcColorSp
         case wgpu::ColorSpaceTransferDawn::SRGB:
             srcEOTF = kEOTF_sRGB;
             break;
+        case wgpu::ColorSpaceTransferDawn::BT_1886:
+            srcEOTF = kEOTF_BT_1886;
+            break;
         case wgpu::ColorSpaceTransferDawn::DisplayP3:
             srcEOTF = kEOTF_DisplayP3;
             break;
