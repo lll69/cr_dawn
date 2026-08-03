@@ -194,10 +194,17 @@ source_set("metal") {
 }
 
 config("tint_unittests_config") {
-  include_dirs = [
-    "${tint_googletest_dir}/googlemock/include",
-    "${tint_googletest_dir}/googletest/include",
-  ]
+  if (build_with_chromium) {
+    include_dirs = [
+      "${tint_googletest_dir}/googlemock/include",
+      "${tint_googletest_dir}/googletest/include",
+    ]
+  } else {
+    include_dirs = [
+      "${tint_googletest_dir}/src/googlemock/include",
+      "${tint_googletest_dir}/src/googletest/include",
+    ]
+  }
 
   configs = [
     ":tint_common_config",
