@@ -41,10 +41,6 @@ struct Foo : public PlacementAllocated {
     uint32_t value;
 };
 
-struct alignas(256) AlignedFoo : public Foo {
-    using Foo::Foo;
-};
-
 // Test that a slab allocator of a single object works.
 TEST(SlabAllocatorTests, Single) {
     SlabAllocator<Foo> allocator(1 * sizeof(Foo));
@@ -78,31 +74,6 @@ TEST(SlabAllocatorTests, AllocateSequential) {
 
         // Deallocate all of the objects.
         for (Foo* object : objects) {
-            allocator.Deallocate(object);
-        }
-    }
-
-    // Check large alignment
-    {
-        SlabAllocator<AlignedFoo> allocator(9 * sizeof(AlignedFoo));
-
-        std::vector<AlignedFoo*> objects;
-        for (uint32_t i = 0; i < 21; ++i) {
-            auto* ptr = allocator.Allocate(i);
-            EXPECT_TRUE(std::find(objects.begin(), objects.end(), ptr) == objects.end());
-            objects.push_back(ptr);
-        }
-
-        for (uint32_t i = 0; i < 21; ++i) {
-            // Check that the value is correct and hasn't been trampled.
-            EXPECT_EQ(objects[i]->value, i);
-
-            // Check that the alignment is correct.
-            EXPECT_TRUE(IsPtrAligned(objects[i], 256));
-        }
-
-        // Deallocate all of the objects.
-        for (AlignedFoo* object : objects) {
             allocator.Deallocate(object);
         }
     }
@@ -252,12 +223,21 @@ TEST(SlabAllocatorTests, AllocateDeallocateMany) {
 // larger that the totalObjectBytes would allocate space for no objects but still attempt to fulfill
 // requests.
 TEST(SlabAllocatorTests, TotalObjectBytesTooSmall) {
-    SlabAllocator<AlignedFoo> allocator(sizeof(AlignedFoo) - 1);
+    SlabAllocator<Foo> allocator(sizeof(Foo) - 1);
 
-    AlignedFoo* obj = allocator.Allocate(4u);
+    Foo* obj = allocator.Allocate(4u);
     EXPECT_EQ(obj->value, 4u);
 
     allocator.Deallocate(obj);
+}
+
+using SlabAllocatorDeathTest = ::testing::Test;
+
+TEST_F(SlabAllocatorDeathTest, AlignmentLargerThanMaxAlignT) {
+    struct alignas(256) OverAlignedFoo : public Foo {
+        using Foo::Foo;
+    };
+    EXPECT_DEATH_IF_SUPPORTED(SlabAllocator<OverAlignedFoo>(100), "");
 }
 
 }  // anonymous namespace
