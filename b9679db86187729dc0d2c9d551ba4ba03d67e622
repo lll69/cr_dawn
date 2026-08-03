@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "20bca8e1_3920e684",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-03T13:01:33Z",
+      "side": 1,
+      "message": "You can add a link to a buganizer issue using `b/\u003cid\u003e` syntax.",
+      "parentUuid": "1c219b4b_b3c9ce5b",
+      "revId": "b9679db86187729dc0d2c9d551ba4ba03d67e622",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7c8363d8_b86dab6d",
         "filename": "src/dawn/native/vulkan/BindGroupLayoutVk.h",
         "patchSetId": 1

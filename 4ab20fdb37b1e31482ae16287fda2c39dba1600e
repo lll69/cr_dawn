@@ -1,0 +1,191 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e23e3ef_d8d14705",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-03T13:01:33Z",
+      "side": 1,
+      "message": "While problem 1 looks like a bug, I\u0027m confused as to why problem 2 triggers a VUID: at [1] we overprovision the descriptor pools to contain more descriptors.\n\nAh reading the doc it seems that problem 2 is caused by pools recycling allocations. The current code is a bit misleading because the `DsecriptorSetAllocator::Create` function takes descriptor counts instead of a layout so it seems that it doesn\u0027t require that a single layout is used.\n\nA couple ideas:\n\n - We could add a placeholder `VkPipelineLayout` to `Create` that\u0027s unused for now but marks that we cannot reuse `DescriptorSetAlloctor` with different layouts.\n - The `DescriptorSetAllocator` could contain the layout and we\u0027d remove the `VkPipelineLayout` from `BindGroupLayout`.\n - A TODO next to `Create` that explains the issue and asks that there should be a fix.",
+      "revId": "4ab20fdb37b1e31482ae16287fda2c39dba1600e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98cc0eec_85e1c287",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-03T13:01:33Z",
+      "side": 1,
+      "message": "LGTM overall, though it can be streamlined to better match how things are done in other specializable classes.\n\nDid the VVL trigger when running `dawn_end2end_tests`, especially these tests https://source.chromium.org/chromium/chromium/src/+/main:third_party/dawn/src/dawn/tests/white_box/SharedTextureMemoryYCbCrAndroidTests.cpp;drc\u003d01e82e970b653fa07f3cbb4cd6f3aac5cd6445e4;l\u003d654 ? (I was never able to figure out how to turn on VVLs when running tests with ADB)",
+      "revId": "4ab20fdb37b1e31482ae16287fda2c39dba1600e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ead3d9bd_fd54a250",
+        "filename": "src/dawn/native/vulkan/BindGroupLayoutVk.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-03T13:01:33Z",
+      "side": 1,
+      "message": "[1]",
+      "revId": "4ab20fdb37b1e31482ae16287fda2c39dba1600e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2874f864_34420cf4",
+        "filename": "src/dawn/native/vulkan/BindGroupLayoutVk.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-03T13:01:33Z",
+      "side": 1,
+      "message": "Instead of inserting directli in the specialization map, can we instead do something like:\n\n```\nSpecializationResult r;\nDAWN_TRY_ASSIGN(r, GetOrCreateSpecizalition({}));\n\nmHandle \u003d r.layout.Get();\nmDescriptorSetAllocator \u003d r.allocator.get();\n```",
+      "revId": "4ab20fdb37b1e31482ae16287fda2c39dba1600e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c205da4d_ffbc0eee",
+        "filename": "src/dawn/native/vulkan/BindGroupLayoutVk.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-03T13:01:33Z",
+      "side": 1,
+      "message": "Does the following work?\n\n```suggestion\n        {.layout \u003d mHandle, .allocator \u003d mDescriptorSetAllocator}});\n```",
+      "revId": "4ab20fdb37b1e31482ae16287fda2c39dba1600e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d85b0177_57ca4010",
+        "filename": "src/dawn/native/vulkan/BindGroupLayoutVk.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-03T13:01:33Z",
+      "side": 1,
+      "message": "To match the structure in ComputePipelineVk.cpp for example:\n\n```suggestion\nBindGroupLayout::GetOrCreateSpecialization(const Specialization\u0026 specialization) {\n```",
+      "revId": "4ab20fdb37b1e31482ae16287fda2c39dba1600e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4293898_fd515479",
+        "filename": "src/dawn/native/vulkan/BindGroupLayoutVk.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-03T13:01:33Z",
+      "side": 1,
+      "message": "With the allocator being created in `GetOrCreate`, this becomes much simpler.",
+      "revId": "4ab20fdb37b1e31482ae16287fda2c39dba1600e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "597ed0ae_b8eab4b4",
+        "filename": "src/dawn/native/vulkan/BindGroupLayoutVk.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-03T13:01:33Z",
+      "side": 1,
+      "message": "This condition should never be needed.",
+      "revId": "4ab20fdb37b1e31482ae16287fda2c39dba1600e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "378e7196_9f874e0c",
+        "filename": "src/dawn/native/vulkan/BindGroupLayoutVk.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-03T13:01:33Z",
+      "side": 1,
+      "message": "```suggestion\n    struct SpecializationResult {\n```\n\nTo match the same wording in PipelineLayout / Compute/RenderPipeline.",
+      "revId": "4ab20fdb37b1e31482ae16287fda2c39dba1600e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f4c0344_67cc8642",
+        "filename": "src/dawn/native/vulkan/BindGroupLayoutVk.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-03T13:01:33Z",
+      "side": 1,
+      "message": "[2]",
+      "revId": "4ab20fdb37b1e31482ae16287fda2c39dba1600e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c90037eb_31b023db",
+        "filename": "src/dawn/native/vulkan/BindGroupLayoutVk.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-03T13:01:33Z",
+      "side": 1,
+      "message": "This could be moved next to [2] and made a naked pointer (a `raw_ptr\u003cDescriptorSetAllocator\u003e`) since the `Ref` is held by `mSpecializations`",
+      "revId": "4ab20fdb37b1e31482ae16287fda2c39dba1600e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
