@@ -84,6 +84,7 @@ class BindGroupLayout final : public BindGroupLayoutInternalBase {
   private:
     BindGroupLayout(Device* device, const UnpackedPtr<BindGroupLayoutDescriptor>& descriptor);
     ~BindGroupLayout() override = default;
+    void DestroyImpl(DestroyReason reason) override;
 
     // Contains the offset into the descriptor heap for the given resource view. Samplers and
     // non-samplers are stored in separate descriptor heaps, so the offsets should be unique

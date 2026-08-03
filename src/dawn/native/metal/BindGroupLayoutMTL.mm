@@ -47,7 +47,7 @@ Ref<BindGroupLayout> BindGroupLayout::Create(
 BindGroupLayout::BindGroupLayout(DeviceBase* device,
                                  const UnpackedPtr<BindGroupLayoutDescriptor>& descriptor)
     : BindGroupLayoutInternalBase(device, descriptor),
-      mBindGroupAllocator(MakeFrontendBindGroupAllocator<BindGroup>(4096)) {
+      mBindGroupAllocator(MakeFrontendBindGroupAllocator<BindGroup>()) {
     if (!device->IsToggleEnabled(Toggle::MetalUseArgumentBuffers)) {
         return;
     }
@@ -108,6 +108,11 @@ void BindGroupLayout::DeallocateBindGroup(BindGroup* bindGroup) {
 
 void BindGroupLayout::ReduceMemoryUsage() {
     mBindGroupAllocator->DeleteEmptySlabs();
+}
+
+void BindGroupLayout::DestroyImpl(DestroyReason reason) {
+    BindGroupLayoutInternalBase::DestroyImpl(reason);
+    mBindGroupAllocator->Destroy();
 }
 
 NSPRef<id<MTLArgumentEncoder>> BindGroupLayout::GetArgumentEncoder() const {

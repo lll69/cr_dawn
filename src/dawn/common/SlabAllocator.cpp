@@ -46,8 +46,8 @@ SlabAllocatorImpl::IndexLinkNode::IndexLinkNode(Index index, Index nextIndex)
 // Slab
 
 SlabAllocatorImpl::Slab::Slab() = default;
-SlabAllocatorImpl::Slab::Slab(char allocation[], IndexLinkNode* head)
-    : allocation(allocation), freeList(head) {}
+SlabAllocatorImpl::Slab::Slab(HeapArray<std::byte> allocation, IndexLinkNode* head)
+    : allocation(std::move(allocation)), freeList(head) {}
 
 SlabAllocatorImpl::Slab::Slab(Slab&& rhs) = default;
 
@@ -57,30 +57,41 @@ SlabAllocatorImpl::SentinelSlab::SentinelSlab() = default;
 SlabAllocatorImpl::SentinelSlab::SentinelSlab(SentinelSlab&& rhs) = default;
 
 SlabAllocatorImpl::SentinelSlab::~SentinelSlab() {
-    // Delete the full linked list.
+    DAWN_CHECK(next == nullptr);
+}
+
+void SlabAllocatorImpl::SentinelSlab::Destroy(MemoryBlockAllocator* allocator) {
     while (next) {
         Slab* slab = next;
         slab->Splice();
         DAWN_ASSERT(slab->blocksInUse == 0);
-        char* allocation = slab->allocation;
+        HeapArray<std::byte> allocation = std::move(slab->allocation);
         slab->~Slab();  // Placement delete.
-        AlignedFree(allocation);
+        allocator->Return(std::move(allocation));
     }
 }
 
-// SlabAllocatorImpl
+/*static*/ uint32_t SlabAllocatorImpl::GetSlabHeaderSizeOverhead(uint32_t alignment) {
+    return Align(u32_sizeof<Slab>, alignment);
+}
 
-SlabAllocatorImpl::SlabAllocatorImpl(Index blocksPerSlab,
+SlabAllocatorImpl::SlabAllocatorImpl(MemoryBlockAllocator* memoryBlockAllocator,
                                      uint32_t objectSize,
                                      uint32_t objectAlignment)
     : mAllocationAlignment(std::max(u32_alignof<Slab>, objectAlignment)),
-      mSlabBlocksOffset(Align(u32_sizeof<Slab>, objectAlignment)),
+      mSlabBlocksOffset(GetSlabHeaderSizeOverhead(objectAlignment)),
       mIndexLinkNodeOffset(Align(objectSize, alignof(IndexLinkNode))),
       mBlockStride(Align(mIndexLinkNodeOffset + u32_sizeof<IndexLinkNode>, objectAlignment)),
-      mBlocksPerSlab(blocksPerSlab),
+      mBlocksPerSlab(static_cast<Index>(std::max<size_t>(
+          1,
+          (memoryBlockAllocator->GetBlockSize() - mSlabBlocksOffset) / mBlockStride))),
       mTotalAllocationSize(static_cast<size_t>(mSlabBlocksOffset) +
-                           static_cast<size_t>(mBlocksPerSlab) * mBlockStride) {
-    DAWN_ASSERT(blocksPerSlab > 0);
+                           static_cast<size_t>(mBlocksPerSlab) * mBlockStride),
+      mMemoryBlockAllocator(memoryBlockAllocator) {
+    DAWN_CHECK(memoryBlockAllocator->GetBlockSize() >= mTotalAllocationSize);
+    // TODO(542009502): Currently only support standard alignment. So that standard malloc used by
+    // MemoryBlockAllocator can return a pointer satisfies this alignment.
+    DAWN_CHECK(mAllocationAlignment <= alignof(std::max_align_t));
     DAWN_ASSERT(IsPowerOfTwo(mAllocationAlignment));
 }
 
@@ -91,11 +102,26 @@ SlabAllocatorImpl::SlabAllocatorImpl(SlabAllocatorImpl&& rhs)
       mBlockStride(rhs.mBlockStride),
       mBlocksPerSlab(rhs.mBlocksPerSlab),
       mTotalAllocationSize(rhs.mTotalAllocationSize),
+      mMemoryBlockAllocator(rhs.mMemoryBlockAllocator),
       mAvailableSlabs(std::move(rhs.mAvailableSlabs)),
       mFullSlabs(std::move(rhs.mFullSlabs)),
-      mRecycledSlabs(std::move(rhs.mRecycledSlabs)) {}
+      mRecycledSlabs(std::move(rhs.mRecycledSlabs)) {
+    rhs.mMemoryBlockAllocator = nullptr;
+}
 
-SlabAllocatorImpl::~SlabAllocatorImpl() = default;
+SlabAllocatorImpl::~SlabAllocatorImpl() {
+    Destroy();
+}
+
+void SlabAllocatorImpl::Destroy() {
+    if (mMemoryBlockAllocator == nullptr) {
+        return;
+    }
+    mAvailableSlabs.Destroy(mMemoryBlockAllocator);
+    mFullSlabs.Destroy(mMemoryBlockAllocator);
+    mRecycledSlabs.Destroy(mMemoryBlockAllocator);
+    mMemoryBlockAllocator = nullptr;
+}
 
 SlabAllocatorImpl::IndexLinkNode* SlabAllocatorImpl::OffsetFrom(
     IndexLinkNode* node,
@@ -175,16 +201,19 @@ void SlabAllocatorImpl::Slab::Splice() {
 }
 
 void SlabAllocatorImpl::DeleteEmptySlabs() {
-    auto DeleteEmptyFromList = [](const SentinelSlab& sentinel) {
+    // TODO(542009502): this should be removed. SlabAllocator should eagerly return the memory block
+    // to the memory block allocator then memory block allocator will implicitly trim the memory
+    // when needed.
+    auto DeleteEmptyFromList = [&](const SentinelSlab& sentinel) {
         for (Slab* current = sentinel.next; current != nullptr;) {
             if (current->blocksInUse == 0) {
                 Slab* next = current->next;
 
                 // Remove from list and then delete to avoid dangling pointers.
                 current->Splice();
-                char* allocation = current->allocation;
+                HeapArray<std::byte> allocation = std::move(current->allocation);
                 current->~Slab();
-                AlignedFree(allocation);
+                mMemoryBlockAllocator->Return(std::move(allocation));
 
                 current = next;
             } else {
@@ -207,6 +236,10 @@ uint32_t SlabAllocatorImpl::CountAllocatedSlabsForTesting() const {
     };
 
     return CountSlabs(mAvailableSlabs) + CountSlabs(mRecycledSlabs) + CountSlabs(mFullSlabs);
+}
+
+uint32_t SlabAllocatorImpl::GetBlocksPerSlabForTesting() const {
+    return mBlocksPerSlab;
 }
 
 void* SlabAllocatorImpl::Allocate() {
@@ -264,9 +297,11 @@ void SlabAllocatorImpl::GetNewSlab() {
         return;
     }
 
-    char* alignedPtr = static_cast<char*>(AlignedAlloc(mTotalAllocationSize, mAllocationAlignment));
+    HeapArray<std::byte> allocation = mMemoryBlockAllocator->Allocate(mTotalAllocationSize);
+    std::byte* alignedPtr = allocation.data();
+    DAWN_CHECK(IsPtrAligned(alignedPtr, mAllocationAlignment));
 
-    char* dataStart = DAWN_UNSAFE_TODO(alignedPtr + mSlabBlocksOffset);
+    void* dataStart = allocation.subspan(mSlabBlocksOffset).data();
 
     IndexLinkNode* node = NodeFromObject(dataStart);
     for (Index i = 0; i < mBlocksPerSlab; ++i) {
@@ -277,7 +312,7 @@ void SlabAllocatorImpl::GetNewSlab() {
         OffsetFrom(node, checked_cast<std::make_signed_t<Index>>(mBlocksPerSlab - 1));
     lastNode->nextIndex = kInvalidIndex;
 
-    mAvailableSlabs.Prepend(new (alignedPtr) Slab(alignedPtr, node));
+    mAvailableSlabs.Prepend(new (alignedPtr) Slab(std::move(allocation), node));
 }
 
 }  // namespace dawn

@@ -55,6 +55,7 @@ class BindGroupLayout final : public BindGroupLayoutInternalBase {
   private:
     BindGroupLayout(DeviceBase* device, const UnpackedPtr<BindGroupLayoutDescriptor>& descriptor);
     ~BindGroupLayout() override;
+    void DestroyImpl(DestroyReason reason) override;
 
     MutexProtected<SlabAllocator<BindGroup>> mBindGroupAllocator;
 

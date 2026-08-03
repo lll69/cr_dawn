@@ -30,6 +30,7 @@
 
 #include "gtest/gtest.h"
 #include "src/dawn/common/Math.h"
+#include "src/dawn/common/MemoryBlockAllocator.h"
 #include "src/dawn/common/SlabAllocator.h"
 
 namespace dawn {
@@ -41,13 +42,23 @@ struct Foo : public PlacementAllocated {
     uint32_t value;
 };
 
-struct alignas(256) AlignedFoo : public Foo {
-    using Foo::Foo;
+struct TestSlabAllocatorBase {
+    explicit TestSlabAllocatorBase(size_t slabSize) : memoryBlockAllocator(slabSize) {}
+    MemoryBlockAllocator memoryBlockAllocator;
+};
+
+template <typename T>
+class TestSlabAllocator : private TestSlabAllocatorBase, public SlabAllocator<T> {
+  public:
+    explicit TestSlabAllocator(size_t minSlabSize = 16384)
+        : TestSlabAllocatorBase(minSlabSize +
+                                SlabAllocatorImpl::GetSlabHeaderSizeOverhead(alignof(T))),
+          SlabAllocator<T>(&memoryBlockAllocator) {}
 };
 
 // Test that a slab allocator of a single object works.
 TEST(SlabAllocatorTests, Single) {
-    SlabAllocator<Foo> allocator(1 * sizeof(Foo));
+    TestSlabAllocator<Foo> allocator;
 
     Foo* obj = allocator.Allocate(4u);
     EXPECT_EQ(obj->value, 4u);
@@ -59,7 +70,7 @@ TEST(SlabAllocatorTests, Single) {
 TEST(SlabAllocatorTests, AllocateSequential) {
     // Check small alignment
     {
-        SlabAllocator<Foo> allocator(5 * sizeof(Foo));
+        TestSlabAllocator<Foo> allocator(9 * sizeof(Foo));
 
         std::vector<Foo*> objects;
         for (uint32_t i = 0; i < 10; ++i) {
@@ -81,40 +92,16 @@ TEST(SlabAllocatorTests, AllocateSequential) {
             allocator.Deallocate(object);
         }
     }
-
-    // Check large alignment
-    {
-        SlabAllocator<AlignedFoo> allocator(9 * sizeof(AlignedFoo));
-
-        std::vector<AlignedFoo*> objects;
-        for (uint32_t i = 0; i < 21; ++i) {
-            auto* ptr = allocator.Allocate(i);
-            EXPECT_TRUE(std::find(objects.begin(), objects.end(), ptr) == objects.end());
-            objects.push_back(ptr);
-        }
-
-        for (uint32_t i = 0; i < 21; ++i) {
-            // Check that the value is correct and hasn't been trampled.
-            EXPECT_EQ(objects[i]->value, i);
-
-            // Check that the alignment is correct.
-            EXPECT_TRUE(IsPtrAligned(objects[i], 256));
-        }
-
-        // Deallocate all of the objects.
-        for (AlignedFoo* object : objects) {
-            allocator.Deallocate(object);
-        }
-    }
 }
 
 // Test that when reallocating a number of objects <= pool size, all memory is reused.
 TEST(SlabAllocatorTests, ReusesFreedMemory) {
-    SlabAllocator<Foo> allocator(17 * sizeof(Foo));
+    TestSlabAllocator<Foo> allocator(128);
+    uint32_t blocksPerSlab = allocator.GetBlocksPerSlabForTesting();
 
     // Allocate a number of objects.
     std::set<Foo*> objects;
-    for (uint32_t i = 0; i < 17; ++i) {
+    for (uint32_t i = 0; i < blocksPerSlab; ++i) {
         EXPECT_TRUE(objects.insert(allocator.Allocate(i)).second);
     }
 
@@ -125,7 +112,7 @@ TEST(SlabAllocatorTests, ReusesFreedMemory) {
 
     std::set<Foo*> reallocatedObjects;
     // Allocate objects again. All of the pointers should be the same.
-    for (uint32_t i = 0; i < 17; ++i) {
+    for (uint32_t i = 0; i < blocksPerSlab; ++i) {
         Foo* ptr = allocator.Allocate(i);
         EXPECT_TRUE(reallocatedObjects.insert(ptr).second);
         EXPECT_TRUE(std::find(objects.begin(), objects.end(), ptr) != objects.end());
@@ -139,11 +126,12 @@ TEST(SlabAllocatorTests, ReusesFreedMemory) {
 
 // Test DeleteEmptySlabs() when all slabs are empty.
 TEST(SlabAllocatorTests, DeleteAllSlabs) {
-    SlabAllocator<Foo> allocator(5 * sizeof(Foo));
+    TestSlabAllocator<Foo> allocator(128);
+    uint32_t blocksPerSlab = allocator.GetBlocksPerSlabForTesting();
 
-    // Allocate a number of objects.
+    // Allocate 2 full slabs + 1 object in a 3rd slab.
     std::set<Foo*> objects;
-    for (uint32_t i = 0; i < 11; ++i) {
+    for (uint32_t i = 0; i < 2 * blocksPerSlab + 1; ++i) {
         EXPECT_TRUE(objects.insert(allocator.Allocate(i)).second);
     }
     EXPECT_EQ(allocator.CountAllocatedSlabsForTesting(), 3u);
@@ -156,7 +144,7 @@ TEST(SlabAllocatorTests, DeleteAllSlabs) {
     // Allocate and deallocate one slab full of objects so both available and recycled lists are
     // populated.
     objects.clear();
-    for (uint32_t i = 0; i < 5; ++i) {
+    for (uint32_t i = 0; i < blocksPerSlab; ++i) {
         EXPECT_TRUE(objects.insert(allocator.Allocate(i)).second);
     }
     for (Foo* object : objects) {
@@ -170,11 +158,12 @@ TEST(SlabAllocatorTests, DeleteAllSlabs) {
 
 // Test DeleteEmptySlabs() when one slab is empty and one slab has allocations.
 TEST(SlabAllocatorTests, DeleteSomeSlabs) {
-    SlabAllocator<Foo> allocator(5 * sizeof(Foo));
+    TestSlabAllocator<Foo> allocator(128);
+    uint32_t blocksPerSlab = allocator.GetBlocksPerSlabForTesting();
 
-    // Allocate a number of objects.
+    // Allocate 1 full slab + 1 object in a 2nd slab.
     std::set<Foo*> objects;
-    for (uint32_t i = 0; i < 6; ++i) {
+    for (uint32_t i = 0; i < blocksPerSlab + 1; ++i) {
         EXPECT_TRUE(objects.insert(allocator.Allocate(i)).second);
     }
 
@@ -184,7 +173,7 @@ TEST(SlabAllocatorTests, DeleteSomeSlabs) {
     }
 
     // Allocate a new object so one slab still has an allocation.
-    Foo* object = allocator.Allocate(6u);
+    Foo* object = allocator.Allocate(blocksPerSlab + 1);
     EXPECT_EQ(allocator.CountAllocatedSlabsForTesting(), 2u);
 
     allocator.DeleteEmptySlabs();
@@ -196,7 +185,7 @@ TEST(SlabAllocatorTests, DeleteSomeSlabs) {
 // Test many allocations and deallocations. Meant to catch corner cases with partially
 // empty slabs.
 TEST(SlabAllocatorTests, AllocateDeallocateMany) {
-    SlabAllocator<Foo> allocator(17 * sizeof(Foo));
+    TestSlabAllocator<Foo> allocator(17 * sizeof(Foo));
 
     std::set<Foo*> objects;
     std::set<Foo*> set3;
@@ -248,16 +237,18 @@ TEST(SlabAllocatorTests, AllocateDeallocateMany) {
     }
 }
 
-// Regression test for https://issues.chromium.org/489482634 where a slab allocator with objects
-// larger that the totalObjectBytes would allocate space for no objects but still attempt to fulfill
-// requests.
-TEST(SlabAllocatorTests, TotalObjectBytesTooSmall) {
-    SlabAllocator<AlignedFoo> allocator(sizeof(AlignedFoo) - 1);
+// Name "*DeathTest" per https://google.github.io/googletest/advanced.html#death-test-naming
+using SlabAllocatorDeathTest = ::testing::Test;
 
-    AlignedFoo* obj = allocator.Allocate(4u);
-    EXPECT_EQ(obj->value, 4u);
+// Test when the memory block allocator slabSize is smaller than object size.
+TEST_F(SlabAllocatorDeathTest, ObjectSizeLargerThanSlabSize) {
+    EXPECT_DEATH(TestSlabAllocator<Foo>(sizeof(Foo) - 1), "");
+}
 
-    allocator.Deallocate(obj);
+// Test when the object alignment is larger than std::max_align_t.
+TEST_F(SlabAllocatorDeathTest, AlignmentLargerThanMaxAlignT) {
+    struct alignas(256) OverAlignedFoo : public Foo {};
+    EXPECT_DEATH(TestSlabAllocator<OverAlignedFoo>(), "");
 }
 
 }  // anonymous namespace

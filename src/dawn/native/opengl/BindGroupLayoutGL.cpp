@@ -32,7 +32,7 @@ namespace dawn::native::opengl {
 BindGroupLayout::BindGroupLayout(DeviceBase* device,
                                  const UnpackedPtr<BindGroupLayoutDescriptor>& descriptor)
     : BindGroupLayoutInternalBase(device, descriptor),
-      mBindGroupAllocator(MakeFrontendBindGroupAllocator<BindGroup>(4096)) {}
+      mBindGroupAllocator(MakeFrontendBindGroupAllocator<BindGroup>()) {}
 
 Ref<BindGroup> BindGroupLayout::AllocateBindGroup(
     Device* device,
@@ -46,6 +46,11 @@ void BindGroupLayout::DeallocateBindGroup(BindGroup* bindGroup) {
 
 void BindGroupLayout::ReduceMemoryUsage() {
     mBindGroupAllocator->DeleteEmptySlabs();
+}
+
+void BindGroupLayout::DestroyImpl(DestroyReason reason) {
+    BindGroupLayoutInternalBase::DestroyImpl(reason);
+    mBindGroupAllocator->Destroy();
 }
 
 }  // namespace dawn::native::opengl

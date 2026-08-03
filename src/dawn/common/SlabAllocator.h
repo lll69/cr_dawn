@@ -35,8 +35,10 @@
 #include <utility>
 
 #include "partition_alloc/pointers/raw_ptr.h"
+#include "src/dawn/common/MemoryBlockAllocator.h"
 #include "src/dawn/common/Numeric.h"
 #include "src/dawn/common/PlacementAllocated.h"
+#include "src/utils/heap_array.h"
 #include "src/utils/numeric.h"
 
 namespace dawn {
@@ -80,7 +82,11 @@ class SlabAllocatorImpl {
     // Deletes any slabs that have zero allocations.
     void DeleteEmptySlabs();
 
+    void Destroy();
+
     uint32_t CountAllocatedSlabsForTesting() const;
+    uint32_t GetBlocksPerSlabForTesting() const;
+    static uint32_t GetSlabHeaderSizeOverhead(uint32_t alignment);
 
   protected:
     // Allocations host their current index and the index of the next free block.
@@ -107,13 +113,13 @@ class SlabAllocatorImpl {
         // | ---------- allocation --------- |
         // | pad | Slab | data ------------> |
         Slab();
-        Slab(char allocation[], IndexLinkNode* head);
+        Slab(HeapArray<std::byte> allocation, IndexLinkNode* head);
         Slab(Slab&& rhs);
 
         // Extract the Slab from the linked list.
         void Splice();
 
-        raw_ptr<char> allocation = nullptr;
+        HeapArray<std::byte> allocation;
         raw_ptr<IndexLinkNode> freeList = nullptr;
 
         raw_ptr<Slab> prev = nullptr;
@@ -121,7 +127,9 @@ class SlabAllocatorImpl {
         Index blocksInUse = 0;
     };
 
-    SlabAllocatorImpl(Index blocksPerSlab, uint32_t objectSize, uint32_t objectAlignment);
+    SlabAllocatorImpl(MemoryBlockAllocator* memoryBlockAllocator,
+                      uint32_t objectSize,
+                      uint32_t objectAlignment);
     ~SlabAllocatorImpl();
 
     // Allocate a new block of memory.
@@ -174,6 +182,7 @@ class SlabAllocatorImpl {
     const Index mBlocksPerSlab;  // The total number of blocks in a slab.
 
     const size_t mTotalAllocationSize;
+    raw_ptr<MemoryBlockAllocator> mMemoryBlockAllocator = nullptr;
 
     struct SentinelSlab : Slab {
         SentinelSlab();
@@ -181,6 +190,7 @@ class SlabAllocatorImpl {
 
         SentinelSlab(SentinelSlab&& rhs);
 
+        void Destroy(MemoryBlockAllocator* allocator);
         void Prepend(Slab* slab);
     };
 
@@ -193,12 +203,10 @@ class SlabAllocatorImpl {
 template <typename T>
 class SlabAllocator : public SlabAllocatorImpl {
   public:
-    explicit SlabAllocator(size_t totalObjectBytes,
+    explicit SlabAllocator(MemoryBlockAllocator* memoryBlockAllocator,
                            uint32_t objectSize = u32_sizeof<T>,
                            uint32_t objectAlignment = u32_alignof<T>)
-        : SlabAllocatorImpl(checked_cast<Index>(std::max(totalObjectBytes / objectSize, size_t{1})),
-                            objectSize,
-                            objectAlignment) {}
+        : SlabAllocatorImpl(memoryBlockAllocator, objectSize, objectAlignment) {}
 
     template <typename... Args>
     T* Allocate(Args&&... args) {
