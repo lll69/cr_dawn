@@ -16,6 +16,40 @@
       "message": "I\u0027m going to be OOO next week so no rush on reviewing.",
       "revId": "d60fbcd7731e1c1730834dc3a4b6885a86b97975",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d2b4e88_93af6458",
+        "filename": "src/dawn/native/vulkan/DeviceVk.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 561,
+      "author": {
+        "id": 1001591
+      },
+      "writtenOn": "2026-08-03T20:10:42Z",
+      "side": 1,
+      "message": "Given that we\u0027re checking to see if the device has the extension now above, why is this an assert? Wouldn\u0027t it make sense to add it to `usedKnobs` here?",
+      "revId": "d60fbcd7731e1c1730834dc3a4b6885a86b97975",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45707f60_76cac6c7",
+        "filename": "src/dawn/native/vulkan/PhysicalDeviceVk.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 1330,
+      "author": {
+        "id": 1001591
+      },
+      "writtenOn": "2026-08-03T20:10:42Z",
+      "side": 1,
+      "message": "Is this better off as an `else` for the modified `if` above?",
+      "revId": "d60fbcd7731e1c1730834dc3a4b6885a86b97975",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
