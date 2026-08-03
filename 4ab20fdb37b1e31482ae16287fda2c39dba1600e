@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "9bc22275_b3b6ff91",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 5010196
+      },
+      "writtenOn": "2026-08-03T18:32:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e23e3ef_d8d14705",
+      "revId": "4ab20fdb37b1e31482ae16287fda2c39dba1600e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "98cc0eec_85e1c287",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
@@ -71,6 +89,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7b886ec6_aa4419d5",
+        "filename": "src/dawn/native/vulkan/BindGroupLayoutVk.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 5010196
+      },
+      "writtenOn": "2026-08-03T18:32:33Z",
+      "side": 1,
+      "message": "Made the changes by reusing GetOrCreate function, please review it.",
+      "parentUuid": "2874f864_34420cf4",
+      "revId": "4ab20fdb37b1e31482ae16287fda2c39dba1600e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c205da4d_ffbc0eee",
         "filename": "src/dawn/native/vulkan/BindGroupLayoutVk.cpp",
         "patchSetId": 2
@@ -82,6 +118,24 @@
       "writtenOn": "2026-08-03T13:01:33Z",
       "side": 1,
       "message": "Does the following work?\n\n```suggestion\n        {.layout \u003d mHandle, .allocator \u003d mDescriptorSetAllocator}});\n```",
+      "revId": "4ab20fdb37b1e31482ae16287fda2c39dba1600e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bff7c69c_f92fc91c",
+        "filename": "src/dawn/native/vulkan/BindGroupLayoutVk.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 5010196
+      },
+      "writtenOn": "2026-08-03T18:32:33Z",
+      "side": 1,
+      "message": "This is now moved to GetOrCreate",
+      "parentUuid": "c205da4d_ffbc0eee",
       "revId": "4ab20fdb37b1e31482ae16287fda2c39dba1600e",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -103,6 +157,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "48b19cec_e9a450a0",
+        "filename": "src/dawn/native/vulkan/BindGroupLayoutVk.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 5010196
+      },
+      "writtenOn": "2026-08-03T18:32:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d85b0177_57ca4010",
+      "revId": "4ab20fdb37b1e31482ae16287fda2c39dba1600e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d4293898_fd515479",
@@ -116,6 +188,24 @@
       "writtenOn": "2026-08-03T13:01:33Z",
       "side": 1,
       "message": "With the allocator being created in `GetOrCreate`, this becomes much simpler.",
+      "revId": "4ab20fdb37b1e31482ae16287fda2c39dba1600e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "823bd9b0_7fc2854f",
+        "filename": "src/dawn/native/vulkan/BindGroupLayoutVk.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 5010196
+      },
+      "writtenOn": "2026-08-03T18:32:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d4293898_fd515479",
       "revId": "4ab20fdb37b1e31482ae16287fda2c39dba1600e",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -137,6 +227,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "261111fa_b3bef781",
+        "filename": "src/dawn/native/vulkan/BindGroupLayoutVk.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 5010196
+      },
+      "writtenOn": "2026-08-03T18:32:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "597ed0ae_b8eab4b4",
+      "revId": "4ab20fdb37b1e31482ae16287fda2c39dba1600e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "378e7196_9f874e0c",
@@ -150,6 +258,24 @@
       "writtenOn": "2026-08-03T13:01:33Z",
       "side": 1,
       "message": "```suggestion\n    struct SpecializationResult {\n```\n\nTo match the same wording in PipelineLayout / Compute/RenderPipeline.",
+      "revId": "4ab20fdb37b1e31482ae16287fda2c39dba1600e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba4f6ed7_1fdcba82",
+        "filename": "src/dawn/native/vulkan/BindGroupLayoutVk.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 5010196
+      },
+      "writtenOn": "2026-08-03T18:32:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "378e7196_9f874e0c",
       "revId": "4ab20fdb37b1e31482ae16287fda2c39dba1600e",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -184,6 +310,24 @@
       "writtenOn": "2026-08-03T13:01:33Z",
       "side": 1,
       "message": "This could be moved next to [2] and made a naked pointer (a `raw_ptr\u003cDescriptorSetAllocator\u003e`) since the `Ref` is held by `mSpecializations`",
+      "revId": "4ab20fdb37b1e31482ae16287fda2c39dba1600e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7b900f7_49db9c97",
+        "filename": "src/dawn/native/vulkan/BindGroupLayoutVk.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 5010196
+      },
+      "writtenOn": "2026-08-03T18:32:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c90037eb_31b023db",
       "revId": "4ab20fdb37b1e31482ae16287fda2c39dba1600e",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
