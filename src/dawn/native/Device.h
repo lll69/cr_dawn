@@ -658,7 +658,7 @@ class DeviceBase : public ErrorSink,
     Ref<TextureViewBase> mExternalTexturePlaceholderView;
 
     std::unique_ptr<DynamicUploader> mDynamicUploader;
-    std::unique_ptr<MemoryBlockAllocator> mMemoryBlockAllocator;
+    Ref<MemoryBlockAllocator> mMemoryBlockAllocator;
     Ref<QueueBase> mQueue;
 
     std::atomic<uint32_t> mEmittedCompilationLogCount = 0;

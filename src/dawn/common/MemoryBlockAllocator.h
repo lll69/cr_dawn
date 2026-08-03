@@ -34,6 +34,7 @@
 
 #include "src/dawn/common/LinkedList.h"
 #include "src/dawn/common/MutexProtected.h"
+#include "src/dawn/common/RefCounted.h"
 #include "src/utils/heap_array.h"
 #include "src/utils/non_copyable.h"
 #include "src/utils/non_movable.h"
@@ -55,7 +56,7 @@ namespace dawn {
 // (`Append()`) and popping from the tail provides LIFO / MRU allocation order so that returned
 // blocks remain warm in CPU cache. Since new nodes are always appended at the tail, the oldest
 // blocks remain at the head for early-terminating eviction in Tick().
-class MemoryBlockAllocator : public dawn::NonCopyable {
+class MemoryBlockAllocator : public RefCounted, public dawn::NonCopyable {
   public:
     // Sized slightly below 16 KiB (16384 bytes) so that heap allocator bookkeeping
     // metadata (such as malloc/PartitionAlloc chunk headers) doesn't cause the total
@@ -64,7 +65,7 @@ class MemoryBlockAllocator : public dawn::NonCopyable {
 
     explicit MemoryBlockAllocator(size_t blockSize = kDefaultBlockSize,
                                   uint64_t keepAliveWindow = 60);
-    ~MemoryBlockAllocator();
+    ~MemoryBlockAllocator() override;
 
     HeapArray<std::byte> Allocate(size_t minimumSize);
     void Return(HeapArray<std::byte>&& block);
