@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbba7ea2_0f059513",
+        "filename": "src/dawn/tests/end2end/CopyTests.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 4303746
+      },
+      "writtenOn": "2026-08-03T02:51:23Z",
+      "side": 1,
+      "message": "optional nit: This isn\u0027t super nice, perhaps\n\n```c++\n  // clang-format: off\n  constexpr auto goodBytes \u003d std::to_array\u003cuint8_t\u003e({\n      0x30, 0x00, 0x49, 0x00, 0x56, 0x40, 0x20, 0x00, 0x37, 0x4C, 0x42, 0x00, 0x3F, 0x6C,\n  });\n  // clang-format: on\n```\n\nOptional because the owner already approved the CL and this is just a test function so I guess a little vertical noise is okay.",
+      "range": {
+        "startLine": 236,
+        "startChar": 0,
+        "endLine": 251,
+        "endChar": 11
+      },
+      "revId": "9d0978fc30972c418ca64a4f21684d1aedee34a6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
