@@ -36,6 +36,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5485586_f7564d43",
+        "filename": "src/dawn/dawn_wire.json",
+        "patchSetId": 3
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1002831
+      },
+      "writtenOn": "2026-08-03T21:06:41Z",
+      "side": 1,
+      "message": "Ah, though I am going to delay a bit more before doing this because of some fixed-extent stuff that still requires a bit of this handling. Will remove all of these in one go once everything is settled.",
+      "parentUuid": "2892dc39_f3a458f9",
+      "revId": "c2e723bd08ba13eec2d95cc37728d01751135242",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8f5e0d2f_e95a913b",
