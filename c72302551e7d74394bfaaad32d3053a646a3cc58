@@ -16,6 +16,24 @@
       "message": "So, the assumption in here is that the buffer will already be aligned at 4 bytes due to the requirements of immediate data?",
       "revId": "c72302551e7d74394bfaaad32d3053a646a3cc58",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "490ee195_a0d38911",
+        "filename": "src/dawn/native/metal/CommandBufferMTL.mm",
+        "patchSetId": 25
+      },
+      "lineNbr": 509,
+      "author": {
+        "id": 3758334
+      },
+      "writtenOn": "2026-08-03T08:52:47Z",
+      "side": 0,
+      "message": "No, bufferCount is to calculate how many array elements we need to store buffer length. In previous logic, tint transform issues this memebers with vec4 array, but in this CL we switch to u32 array. So we removes this.",
+      "parentUuid": "93dfc4f6_9f28b2d3",
+      "revId": "c72302551e7d74394bfaaad32d3053a646a3cc58",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
