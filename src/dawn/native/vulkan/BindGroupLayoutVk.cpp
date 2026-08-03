@@ -317,6 +317,7 @@ void BindGroupLayout::DestroyImpl(DestroyReason reason) {
     mHandle = VK_NULL_HANDLE;
 
     mDescriptorSetAllocator = nullptr;
+    mBindGroupAllocator->Destroy();
 }
 
 VkDescriptorSetLayout BindGroupLayout::GetHandle() const {

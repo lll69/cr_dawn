@@ -75,18 +75,28 @@ void SlabAllocatorImpl::SentinelSlab::Destroy(MemoryBlockAllocator* allocator) {
 
 // SlabAllocatorImpl
 
-SlabAllocatorImpl::SlabAllocatorImpl(Index blocksPerSlab,
+SlabAllocatorImpl::SlabAllocatorImpl(MemoryBlockAllocator* memoryBlockAllocator,
+                                     Index minBlocksPerSlab,
                                      uint32_t objectSize,
                                      uint32_t objectAlignment)
     : mAllocationAlignment(std::max(u32_alignof<Slab>, objectAlignment)),
       mSlabBlocksOffset(Align(u32_sizeof<Slab>, objectAlignment)),
       mIndexLinkNodeOffset(Align(objectSize, alignof(IndexLinkNode))),
-      mBlockStride(Align(mIndexLinkNodeOffset + u32_sizeof<IndexLinkNode>, objectAlignment)),
-      mBlocksPerSlab(blocksPerSlab),
-      mTotalAllocationSize(static_cast<size_t>(mSlabBlocksOffset) +
-                           static_cast<size_t>(mBlocksPerSlab) * mBlockStride),
-      mMemoryBlockAllocator(std::make_unique<MemoryBlockAllocator>(mTotalAllocationSize)) {
-    DAWN_ASSERT(blocksPerSlab > 0);
+      mBlockStride(Align(mIndexLinkNodeOffset + u32_sizeof<IndexLinkNode>, objectAlignment)) {
+    size_t minTotalAllocationSize = GetRequiredAllocationSize(minBlocksPerSlab);
+    if (memoryBlockAllocator == nullptr ||
+        memoryBlockAllocator->GetBlockSize() < minTotalAllocationSize) {
+        mOwnedBlockAllocator = std::make_unique<MemoryBlockAllocator>(minTotalAllocationSize);
+        mMemoryBlockAllocator = mOwnedBlockAllocator.get();
+        mBlocksPerSlab = minBlocksPerSlab;
+    } else {
+        mMemoryBlockAllocator = memoryBlockAllocator;
+        mBlocksPerSlab = GetNumberOfBlocks(mMemoryBlockAllocator->GetBlockSize());
+    }
+    mTotalAllocationSize = GetRequiredAllocationSize(mBlocksPerSlab);
+
+    DAWN_CHECK(mBlocksPerSlab >= minBlocksPerSlab);
+    DAWN_CHECK(mBlocksPerSlab > 0);
     // TODO(542009502): Currently only support standard alignment. So that standard malloc used by
     // MemoryBlockAllocator can return a pointer satisfies this alignment.
     DAWN_CHECK(mAllocationAlignment <= alignof(std::max_align_t));
@@ -100,15 +110,36 @@ SlabAllocatorImpl::SlabAllocatorImpl(SlabAllocatorImpl&& rhs)
       mBlockStride(rhs.mBlockStride),
       mBlocksPerSlab(rhs.mBlocksPerSlab),
       mTotalAllocationSize(rhs.mTotalAllocationSize),
-      mMemoryBlockAllocator(std::move(rhs.mMemoryBlockAllocator)),
+      mMemoryBlockAllocator(rhs.mMemoryBlockAllocator),
+      mOwnedBlockAllocator(std::move(rhs.mOwnedBlockAllocator)),
       mAvailableSlabs(std::move(rhs.mAvailableSlabs)),
       mFullSlabs(std::move(rhs.mFullSlabs)),
-      mRecycledSlabs(std::move(rhs.mRecycledSlabs)) {}
+      mRecycledSlabs(std::move(rhs.mRecycledSlabs)) {
+    rhs.mMemoryBlockAllocator = nullptr;
+}
 
 SlabAllocatorImpl::~SlabAllocatorImpl() {
-    mAvailableSlabs.Destroy(mMemoryBlockAllocator.get());
-    mFullSlabs.Destroy(mMemoryBlockAllocator.get());
-    mRecycledSlabs.Destroy(mMemoryBlockAllocator.get());
+    Destroy();
+}
+
+void SlabAllocatorImpl::Destroy() {
+    if (mMemoryBlockAllocator == nullptr) {
+        return;
+    }
+    mAvailableSlabs.Destroy(mMemoryBlockAllocator);
+    mFullSlabs.Destroy(mMemoryBlockAllocator);
+    mRecycledSlabs.Destroy(mMemoryBlockAllocator);
+    mMemoryBlockAllocator = nullptr;
+    mOwnedBlockAllocator.reset();
+}
+
+size_t SlabAllocatorImpl::GetRequiredAllocationSize(Index blocks) const {
+    return static_cast<size_t>(mSlabBlocksOffset) + static_cast<size_t>(blocks) * mBlockStride;
+}
+
+SlabAllocatorImpl::Index SlabAllocatorImpl::GetNumberOfBlocks(size_t allocationSize) const {
+    DAWN_ASSERT(allocationSize >= mSlabBlocksOffset);
+    return checked_cast<Index>((allocationSize - mSlabBlocksOffset) / mBlockStride);
 }
 
 SlabAllocatorImpl::IndexLinkNode* SlabAllocatorImpl::OffsetFrom(
@@ -211,7 +242,9 @@ void SlabAllocatorImpl::DeleteEmptySlabs() {
     };
     DeleteEmptyFromList(mRecycledSlabs);
     DeleteEmptyFromList(mAvailableSlabs);
-    mMemoryBlockAllocator->TrimMemory();
+    if (mOwnedBlockAllocator != nullptr) {
+        mOwnedBlockAllocator->TrimMemory();
+    }
 }
 
 uint32_t SlabAllocatorImpl::CountAllocatedSlabsForTesting() const {
@@ -225,6 +258,10 @@ uint32_t SlabAllocatorImpl::CountAllocatedSlabsForTesting() const {
     };
 
     return CountSlabs(mAvailableSlabs) + CountSlabs(mRecycledSlabs) + CountSlabs(mFullSlabs);
+}
+
+uint32_t SlabAllocatorImpl::GetBlocksPerSlabForTesting() const {
+    return mBlocksPerSlab;
 }
 
 void* SlabAllocatorImpl::Allocate() {

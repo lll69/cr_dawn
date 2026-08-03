@@ -110,6 +110,11 @@ void BindGroupLayout::ReduceMemoryUsage() {
     mBindGroupAllocator->DeleteEmptySlabs();
 }
 
+void BindGroupLayout::DestroyImpl(DestroyReason reason) {
+    BindGroupLayoutInternalBase::DestroyImpl(reason);
+    mBindGroupAllocator->Destroy();
+}
+
 NSPRef<id<MTLArgumentEncoder>> BindGroupLayout::GetArgumentEncoder() const {
     return mArgumentEncoder;
 }

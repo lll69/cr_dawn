@@ -48,4 +48,9 @@ void BindGroupLayout::ReduceMemoryUsage() {
     mBindGroupAllocator->DeleteEmptySlabs();
 }
 
+void BindGroupLayout::DestroyImpl(DestroyReason reason) {
+    BindGroupLayoutInternalBase::DestroyImpl(reason);
+    mBindGroupAllocator->Destroy();
+}
+
 }  // namespace dawn::native::opengl

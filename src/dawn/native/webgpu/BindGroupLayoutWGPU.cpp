@@ -121,6 +121,11 @@ void BindGroupLayout::ReduceMemoryUsage() {
     mBindGroupAllocator->DeleteEmptySlabs();
 }
 
+void BindGroupLayout::DestroyImpl(DestroyReason reason) {
+    BindGroupLayoutInternalBase::DestroyImpl(reason);
+    mBindGroupAllocator->Destroy();
+}
+
 MaybeError BindGroupLayout::AddReferenced(CaptureContext& captureContext) {
     // BindGroupLayouts don't reference anything.
     return {};
