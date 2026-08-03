@@ -71,6 +71,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b50bc4d_56eb4be7",
+        "filename": "docs/dawn/features/msaa_render_to_single_samples.md",
+        "patchSetId": 22
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2026-08-03T15:12:27Z",
+      "side": 1,
+      "message": "I looked over the tests and I think they\u0027re ok to review.",
+      "parentUuid": "b5e89d29_c647e934",
+      "revId": "d218e9a2ac5e0365f76134ecfa2865b8d17354ec",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "69cb8197_0eb3ce2d",
@@ -172,6 +190,24 @@
       "side": 1,
       "message": "I\u0027m trying to understand the case that makes this not 100% correct: MSRTSS is enabled on the wgpu::Device, a transient DS texture is created, then used in a non MSRTSS pass, and then what happens that\u0027s not correct?",
       "parentUuid": "963833e1_9afa845c",
+      "revId": "d218e9a2ac5e0365f76134ecfa2865b8d17354ec",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56d44827_ec58ad1c",
+        "filename": "src/dawn/native/opengl/TextureGL.cpp",
+        "patchSetId": 22
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2026-08-03T15:12:27Z",
+      "side": 1,
+      "message": "I\u0027ve added a test to this CL. The framebuffer status is `GL_FRAMEBUFFER_INCOMPLETE_MULTISAMPLE` (and fails to render correctly). See the Pixel6 results here:\n\nhttps://ci.chromium.org/ui/p/chromium/builders/try/android-dawn-arm64-rel/36866/test-results\n\n```\n[ RUN      ] MultisampledRenderToSingleSampledTest.ES3MSAADrawWithDepthTest/OpenGLES_Mali_G78_compat\nunknown file: Failure\n\nUnexpected mock function call - returning directly.\n    Function call: Call(@0x7ff337dd70 8-byte object \u003c00-C0 13-00 6A-00 00-00\u003e, DeviceLostReason::Unknown, glCheckFramebufferStatus returned GL_FRAMEBUFFER_INCOMPLETE_MULTISAMPLE (0x8D56).\n```",
+      "parentUuid": "4a10ed04_e14a26cb",
       "revId": "d218e9a2ac5e0365f76134ecfa2865b8d17354ec",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
