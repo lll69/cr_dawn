@@ -24,6 +24,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd2e9a74_43ebce6e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 4889860
+      },
+      "writtenOn": "2026-08-04T17:24:28Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "d62be2f0_614bc014",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 0
+      },
+      "revId": "356c126773647fe58afdd0d4ce42a08b16850335",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0b5e76b2_a8bd967b",
@@ -37,6 +61,24 @@
       "writtenOn": "2026-07-31T19:03:00Z",
       "side": 1,
       "message": "Hi @nuskos@google.com can you check this change while Arthur is OOO, thanks",
+      "revId": "356c126773647fe58afdd0d4ce42a08b16850335",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9565b67d_8728b05f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4889860
+      },
+      "writtenOn": "2026-08-04T17:24:28Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "0b5e76b2_a8bd967b",
       "revId": "356c126773647fe58afdd0d4ce42a08b16850335",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
