@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b437703_e50a76e4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001591
+      },
+      "writtenOn": "2026-08-04T22:49:53Z",
+      "side": 1,
+      "message": "LGTM!",
+      "revId": "cee6c2c7fc0ad52622e59fcf52654dd8d15395bf",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "777da981_b72dc218",
+        "filename": "src/utils/warning_suppression_mappings.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1001591
+      },
+      "writtenOn": "2026-08-04T22:49:53Z",
+      "side": 1,
+      "message": "nit: This comment line can probably be removed too.",
+      "revId": "cee6c2c7fc0ad52622e59fcf52654dd8d15395bf",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
