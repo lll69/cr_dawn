@@ -59,6 +59,7 @@ class Device final : public RefCountedWithExternalCount<ObjectWithEventsBase> {
 
     void SetLimits(const Limits* limits);
     void SetFeatures(Span<const wgpu::FeatureName> features);
+    void SetCanImportTransferBufferFromWire(bool canImportTransferBufferFromWire);
 
     bool IsDestroyed() const;
     bool IsKnownLost() const;
@@ -100,6 +101,8 @@ class Device final : public RefCountedWithExternalCount<ObjectWithEventsBase> {
 
     void APIDestroy();
 
+    bool APICanImportTransferBufferFromWire() const;
+
   private:
     void WillDropLastExternalRef() override;
     template <typename Event,
@@ -125,6 +128,7 @@ class Device final : public RefCountedWithExternalCount<ObjectWithEventsBase> {
     // on the lost state.
     bool mIsDestroyed = false;
     bool mIsLost = false;
+    bool mCanImportTransferBufferFromWire = false;
 };
 
 }  // namespace dawn::wire::client

@@ -415,6 +415,10 @@ Queue* Device::APIGetQueue() {
     return ReturnToAPI2(std::move(queue));
 }
 
+void Device::SetCanImportTransferBufferFromWire(bool canImportTransferBufferFromWire) {
+    mCanImportTransferBufferFromWire = canImportTransferBufferFromWire;
+}
+
 template <typename Event, typename Cmd, typename CallbackInfo, typename Descriptor>
 Future Device::CreatePipelineAsync(Descriptor const* descriptor, const CallbackInfo& callbackInfo) {
     using Pipeline = typename Event::Pipeline;
@@ -495,5 +499,9 @@ Device::CreateErrorPipeline<ComputePipeline, DeviceCreateErrorComputePipelineCmd
 template Ref<RenderPipeline>
 Device::CreateErrorPipeline<RenderPipeline, DeviceCreateErrorRenderPipelineCmd>(
     WGPUStringView label);
+
+bool Device::APICanImportTransferBufferFromWire() const {
+    return mCanImportTransferBufferFromWire;
+}
 
 }  // namespace dawn::wire::client

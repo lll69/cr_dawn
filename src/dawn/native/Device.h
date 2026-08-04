@@ -323,6 +323,8 @@ class DeviceBase : public ErrorSink,
     void APIPushErrorScope(wgpu::ErrorFilter filter);
     Future APIPopErrorScope(const WGPUPopErrorScopeCallbackInfo& callbackInfo);
 
+    bool APICanImportTransferBufferFromWire() const;
+
     MaybeError ValidateIsAlive() const;
 
     BlobCache* GetBlobCache() const;
