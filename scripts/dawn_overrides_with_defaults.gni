@@ -116,3 +116,7 @@ if (!defined(dawn_egl_registry_dir)) {
 if (!defined(dawn_emscripten_dir)) {
   dawn_emscripten_dir = "//third_party/emsdk/upstream/emscripten"
 }
+
+if (!defined(dawn_perfetto_dir)) {
+  dawn_perfetto_dir = "//third_party/perfetto"
+}
