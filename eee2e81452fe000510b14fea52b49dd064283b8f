@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3cc276c_e711a7b4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 23
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002831
+      },
+      "writtenOn": "2026-08-04T20:07:00Z",
+      "side": 1,
+      "message": "I think this change might be breaking our BAZEL bots in CI:\nhttps://ci.chromium.org/ui/p/dawn/builders/ci/dawn-mac-arm64-bazel-dbg\nhttps://ci.chromium.org/ui/p/dawn/builders/ci/dawn-mac-arm64-bazel-rel\nhttps://ci.chromium.org/ui/p/dawn/builders/ci/dawn-linux-x64-bazel-rel\nhttps://ci.chromium.org/ui/p/dawn/builders/ci/dawn-linux-x64-bazel-dbg\n\nRelevant error(s):\n\nERROR: \u003cbuiltin\u003e: fetching local_repository rule //:googletest+: java.io.IOException: No MODULE.bazel, REPO.bazel, or WORKSPACE file found in /Volumes/Work/s/w/ir/cache/builder/dawn/third_party/googletest\nERROR: Error computing the main repository mapping: error during computation of main repo mapping: No MODULE.bazel, REPO.bazel, or WORKSPACE file found in /Volumes/Work/s/w/ir/cache/builder/dawn/third_party/googletest\n\nMaybe we should revert this and then figure it out before relanding?",
+      "revId": "eee2e81452fe000510b14fea52b49dd064283b8f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
