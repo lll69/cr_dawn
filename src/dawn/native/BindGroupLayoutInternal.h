@@ -203,10 +203,6 @@ class BindGroupLayoutInternalBase : public ApiObjectBase,
     // Returns a detailed string representation of the layout entries for use in error messages.
     std::string EntriesToString() const;
 
-    // Signals it's an appropriate time to free unused memory. BindGroupLayout implementations often
-    // have SlabAllocator<BindGroup> that need an external signal.
-    virtual void ReduceMemoryUsage();
-
   protected:
     void DestroyImpl(DestroyReason reason) override;
 

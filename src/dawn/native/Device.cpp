@@ -2707,10 +2707,6 @@ bool DeviceBase::ReduceMemoryUsage() {
     mInternalPipelineStore->ResetScratchBuffers();
     mTemporaryUniformBuffer = nullptr;
 
-    GetObjectTrackingList(ObjectType::BindGroupLayoutInternal)->ForEach([](ApiObjectBase* object) {
-        static_cast<BindGroupLayoutInternalBase*>(object)->ReduceMemoryUsage();
-    });
-
     mErrorScopeStacks.Use([](auto errorScopeStacks) { TrimErrorScopeStacks(*errorScopeStacks); });
 
     mMemoryBlockAllocator->TrimMemory();

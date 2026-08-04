@@ -834,8 +834,6 @@ BindingIndex BindGroupLayoutInternalBase::AsBindingIndex(APIBindingIndex binding
     return index;
 }
 
-void BindGroupLayoutInternalBase::ReduceMemoryUsage() {}
-
 size_t BindGroupLayoutInternalBase::ComputeContentHash() {
     ObjectContentHasher recorder;
 

@@ -82,11 +82,9 @@ class SlabAllocatorImpl {
   public:
     SlabAllocatorImpl(SlabAllocatorImpl&& rhs);
 
-    // Deletes any slabs that have zero allocations.
-    void DeleteEmptySlabs();
-
     uint32_t CountAllocatedSlabsForTesting() const;
     uint32_t GetBlocksPerSlabForTesting() const;
+    MemoryBlockAllocator* GetMemoryBlockAllocatorForTesting() const;
 
   protected:
     // Allocations host their current index and the index of the next free block.
@@ -188,7 +186,6 @@ class SlabAllocatorImpl {
 
         SentinelSlab(SentinelSlab&& rhs);
 
-        void Destroy(MemoryBlockAllocator* allocator);
         void Prepend(Slab* slab);
     };
 
