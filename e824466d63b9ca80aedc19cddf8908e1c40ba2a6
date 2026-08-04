@@ -39,6 +39,30 @@
       },
       "revId": "e824466d63b9ca80aedc19cddf8908e1c40ba2a6",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ef17958_4bdd14ed",
+        "filename": "src/dawn/native/d3d11/CommandRecordingContextD3D11.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-04T09:33:12Z",
+      "side": 1,
+      "message": "We can also use the constexpr `Align` from `Math.h`.",
+      "parentUuid": "cee641fc_d06dd37d",
+      "range": {
+        "startLine": 95,
+        "startChar": 4,
+        "endLine": 98,
+        "endChar": 89
+      },
+      "revId": "e824466d63b9ca80aedc19cddf8908e1c40ba2a6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
