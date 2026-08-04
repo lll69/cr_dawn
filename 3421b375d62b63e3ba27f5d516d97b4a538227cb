@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d026104_8e93e51a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001591
+      },
+      "writtenOn": "2026-08-04T23:09:02Z",
+      "side": 1,
+      "message": "LGTM.",
+      "revId": "3421b375d62b63e3ba27f5d516d97b4a538227cb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1dafe295_abf33e00",
+        "filename": "src/dawn/native/utils/WGPUHelpers.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1001591
+      },
+      "writtenOn": "2026-08-04T23:09:02Z",
+      "side": 1,
+      "message": "Hm... This is probably technically correct but I don\u0027t think there\u0027s anything in the spec that guarantees that? Could we at least reword this to indicate where the 4GB limit comes from so it\u0027s easier to track down if that\u0027s ever lifted.",
+      "revId": "3421b375d62b63e3ba27f5d516d97b4a538227cb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
