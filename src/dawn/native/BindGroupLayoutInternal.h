@@ -211,9 +211,9 @@ class BindGroupLayoutInternalBase : public ApiObjectBase,
     void DestroyImpl(DestroyReason reason) override;
 
     template <typename BindGroup>
-    SlabAllocator<BindGroup> MakeFrontendBindGroupAllocator(size_t size) {
+    SlabAllocator<BindGroup> MakeFrontendBindGroupAllocator() {
         return SlabAllocator<BindGroup>(
-            size,  // bytes
+            GetMemoryBlockAllocator(),
             static_cast<uint32_t>(Align(sizeof(BindGroup), GetBindingDataAlignment())) +
                 checked_cast<uint32_t>(GetBindingDataSize()),                  // size
             uint32_t{std::max(alignof(BindGroup), GetBindingDataAlignment())}  // alignment
@@ -222,6 +222,7 @@ class BindGroupLayoutInternalBase : public ApiObjectBase,
 
   private:
     BindGroupLayoutInternalBase(DeviceBase* device, ObjectBase::ErrorTag tag, StringView label);
+    MemoryBlockAllocator* GetMemoryBlockAllocator() const;
 
     // The entries with arbitrary BindingNumber are repacked into a compact BindingIndex range.
     ityp::vector<BindingIndex, BindingInfo> mBindingInfo;

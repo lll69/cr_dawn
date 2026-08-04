@@ -47,7 +47,7 @@ Ref<BindGroupLayout> BindGroupLayout::Create(
 BindGroupLayout::BindGroupLayout(DeviceBase* device,
                                  const UnpackedPtr<BindGroupLayoutDescriptor>& descriptor)
     : BindGroupLayoutInternalBase(device, descriptor),
-      mBindGroupAllocator(MakeFrontendBindGroupAllocator<BindGroup>(4096)) {
+      mBindGroupAllocator(MakeFrontendBindGroupAllocator<BindGroup>()) {
     if (!device->IsToggleEnabled(Toggle::MetalUseArgumentBuffers)) {
         return;
     }

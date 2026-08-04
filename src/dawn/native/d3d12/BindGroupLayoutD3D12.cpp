@@ -111,7 +111,7 @@ BindGroupLayout::BindGroupLayout(Device* device,
       mCbvUavSrvDescriptorCount(0),
       mSamplerDescriptorCount(0),
       mViewSizeIncrement(0),
-      mBindGroupAllocator(MakeFrontendBindGroupAllocator<BindGroup>(4096)) {
+      mBindGroupAllocator(MakeFrontendBindGroupAllocator<BindGroup>()) {
     for (BindingIndex bindingIndex{0u}; bindingIndex < GetBindingCount(); ++bindingIndex) {
         const BindingInfo& bindingInfo = GetBindingInfo(bindingIndex);
 
