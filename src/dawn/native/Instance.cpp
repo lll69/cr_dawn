@@ -31,6 +31,9 @@
 
 #include "dawn/native/ValidationUtils_autogen.h"
 #include "dawn/platform/DawnPlatform.h"
+#if defined(DAWN_USE_PERFETTO)
+#include "src/dawn/platform/tracing/trace_categories.h"
+#endif
 #include "partition_alloc/pointers/raw_ptr.h"
 #include "src/dawn/common/FutureUtils.h"
 #include "src/dawn/common/GPUInfo.h"
@@ -293,6 +296,14 @@ void InstanceBase::DisconnectDawnPlatform() {
 
 // TODO(crbug.com/dawn/832): make the platform an initialization parameter of the instance.
 MaybeError InstanceBase::Initialize(const UnpackedPtr<InstanceDescriptor>& descriptor) {
+#if defined(DAWN_USE_PERFETTO)
+    static bool registered = []() {
+        dawn::TrackEvent::Register();
+        return true;
+    }();
+    std::ignore = registered;
+#endif
+
     // Initialize the platform to the default for now.
     mDefaultPlatform = std::make_unique<dawn::platform::Platform>();
     SetPlatform(mDefaultPlatform.get());
