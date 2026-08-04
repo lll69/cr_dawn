@@ -35,6 +35,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c74fb01_90122af0",
+        "filename": "src/dawn/tests/white_box/SharedBufferMemoryTests_win.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 592,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2026-08-04T07:44:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b646ab5c_0e747703",
+      "revId": "d6abf2555587b39eca2b19549e1518ecfc8a9e96",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ee790269_09d0ec3b",
@@ -48,6 +66,24 @@
       "writtenOn": "2026-08-03T13:27:46Z",
       "side": 1,
       "message": "Can we mention that coverage for that validation is below?",
+      "revId": "d6abf2555587b39eca2b19549e1518ecfc8a9e96",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ec9de50_545f211e",
+        "filename": "src/dawn/tests/white_box/SharedBufferMemoryTests_win.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 614,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2026-08-04T07:44:26Z",
+      "side": 1,
+      "message": "Done\n\nOh I should have removed these as now the CL contains the fix and we don\u0027t need to keep the wgpu buffer size match the underlying D3D12 resource size.",
+      "parentUuid": "ee790269_09d0ec3b",
       "revId": "d6abf2555587b39eca2b19549e1518ecfc8a9e96",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -69,6 +105,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7655db8_a00a5f24",
+        "filename": "src/dawn/tests/white_box/SharedBufferMemoryTests_win.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 669,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2026-08-04T07:44:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ac8d480c_cd906165",
+      "revId": "d6abf2555587b39eca2b19549e1518ecfc8a9e96",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "188b1550_0421e72c",
@@ -82,6 +136,24 @@
       "writtenOn": "2026-08-03T13:27:46Z",
       "side": 1,
       "message": "Would changing `mAllocatedSize` [here](https://source.chromium.org/chromium/chromium/src/+/main:third_party/dawn/src/dawn/native/d3d12/BufferD3D12.cpp;drc\u003d6f5a2e5c14caf493bcd6f9a1117fe34632ee573e;l\u003d166) to be the size of the whole resource fix the issue in a nicer manner? (we wouldn\u0027t need to query D3D12\u0027s desc and instead can just check that the two buffers\u0027 allocated size match and match the copy size)",
+      "revId": "d6abf2555587b39eca2b19549e1518ecfc8a9e96",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ba87a93_97150543",
+        "filename": "src/dawn/tests/white_box/SharedBufferMemoryTests_win.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 704,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2026-08-04T07:44:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "188b1550_0421e72c",
       "revId": "d6abf2555587b39eca2b19549e1518ecfc8a9e96",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
