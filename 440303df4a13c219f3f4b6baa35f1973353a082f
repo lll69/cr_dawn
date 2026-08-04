@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c226e51_89b09a3e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2026-08-04T17:46:59Z",
+      "side": 1,
+      "message": "Think this might not work for vec3, could probably use a unit or E2E test for that case.",
+      "revId": "440303df4a13c219f3f4b6baa35f1973353a082f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e3e816b_2db860db",
+        "filename": "src/tint/lang/core/ir/transform/decompose_access.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 774,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2026-08-04T17:46:59Z",
+      "side": 1,
+      "message": "Shouldn\u0027t we be using the array stride instead of the element size? For a `vec3` the size will be 12 bytes, but the array stride is 16 bytes.\n\nAlso I think the stride is guaranteed to be a multiple of the `BaseEleType()`, so we could do this in one instruction: `b.Multiply(u32_offset_args, u32(array_ty-\u003eStride() / BaseEleType()-\u003eSize()))`.",
+      "range": {
+        "startLine": 770,
+        "startChar": 0,
+        "endLine": 774,
+        "endChar": 85
+      },
+      "revId": "440303df4a13c219f3f4b6baa35f1973353a082f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d8f414e_936af9fa",
+        "filename": "src/tint/lang/core/ir/transform/decompose_access.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 788,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2026-08-04T17:46:59Z",
+      "side": 1,
+      "message": "As above, I think we should be using array stride and also can avoid the divide instruction.",
+      "range": {
+        "startLine": 783,
+        "startChar": 0,
+        "endLine": 788,
+        "endChar": 91
+      },
+      "revId": "440303df4a13c219f3f4b6baa35f1973353a082f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
