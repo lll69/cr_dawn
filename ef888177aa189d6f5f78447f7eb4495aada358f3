@@ -18,6 +18,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "93d24977_43ffdd1b",
+        "filename": "src/dawn/native/Device.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 2707,
+      "author": {
+        "id": 1003516
+      },
+      "writtenOn": "2026-08-04T06:05:17Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "d9fc6678_07937f89",
+      "revId": "ef888177aa189d6f5f78447f7eb4495aada358f3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "94b8891e_d5cfde8b",
@@ -31,6 +49,24 @@
       "writtenOn": "2026-08-03T15:20:17Z",
       "side": 0,
       "message": "Because it is larger than max_align_t? Can we make it `MaxAlignedFoo` and keep the coverage?",
+      "revId": "ef888177aa189d6f5f78447f7eb4495aada358f3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22a37967_15cbccf9",
+        "filename": "src/dawn/tests/unittests/SlabAllocatorTests.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1003516
+      },
+      "writtenOn": "2026-08-04T06:05:17Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "94b8891e_d5cfde8b",
       "revId": "ef888177aa189d6f5f78447f7eb4495aada358f3",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }

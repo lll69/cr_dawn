@@ -18,6 +18,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4b06c83_94fb48de",
+        "filename": "src/dawn/common/SlabAllocator.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1003516
+      },
+      "writtenOn": "2026-08-04T06:05:17Z",
+      "side": 1,
+      "message": "alignment is not a template parameter though. The callers could pass custom [alignment](https://source.chromium.org/chromium/chromium/src/+/main:third_party/dawn/src/dawn/native/BindGroupLayoutInternal.h;drc\u003d08995bd34b815a31ed4a5fbef9d7fa921c9f0053;l\u003d196) not related to T. It\u0027s still a constant, but I think it\u0027s a bit complicated to change in this CL.",
+      "parentUuid": "e63603e3_2d90a433",
+      "revId": "e305bd97dab84e127596ac7df298284444d5315d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "393a5444_655ca27b",
@@ -35,6 +53,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "68487f75_aace9c2a",
+        "filename": "src/dawn/common/SlabAllocator.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1003516
+      },
+      "writtenOn": "2026-08-04T06:05:17Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "393a5444_655ca27b",
+      "revId": "e305bd97dab84e127596ac7df298284444d5315d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9387f140_26999fda",
@@ -48,6 +84,24 @@
       "writtenOn": "2026-08-03T15:20:17Z",
       "side": 1,
       "message": "IIRC the fixture isn\u0027t required for death tests: we can just `TEST(SlabAllocatorDeathTest, ...)`.",
+      "revId": "e305bd97dab84e127596ac7df298284444d5315d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0e5636d_de68420b",
+        "filename": "src/dawn/tests/unittests/SlabAllocatorTests.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1003516
+      },
+      "writtenOn": "2026-08-04T06:05:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9387f140_26999fda",
       "revId": "e305bd97dab84e127596ac7df298284444d5315d",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
