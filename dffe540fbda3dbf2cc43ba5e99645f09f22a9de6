@@ -16,6 +16,23 @@
       "message": "PTAL!",
       "revId": "dffe540fbda3dbf2cc43ba5e99645f09f22a9de6",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d08c8362_2b438abb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002831
+      },
+      "writtenOn": "2026-08-04T17:03:49Z",
+      "side": 1,
+      "message": "Hmm, we\u0027ve had a couple of bugs related to early outs and missing cleanups. I\u0027m wondering if there\u0027s a way to harden stuff like this a bit more so that we don\u0027t miss cleanups as easily in the future. (I\u0027m also worried that someone down the road might look at the code and wonder why not move the skip up to the frontend to unify it... though at least with the regression test we should be safe from this specific case.)",
+      "revId": "dffe540fbda3dbf2cc43ba5e99645f09f22a9de6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
