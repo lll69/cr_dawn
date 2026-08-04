@@ -48,7 +48,6 @@ class BindGroupLayout final : public BindGroupLayoutInternalBase {
     Ref<BindGroup> AllocateBindGroup(Device* device,
                                      const UnpackedPtr<BindGroupDescriptor>& descriptor);
     void DeallocateBindGroup(BindGroup* bindGroup);
-    void ReduceMemoryUsage() override;
 
     NSPRef<id<MTLArgumentEncoder>> GetArgumentEncoder() const;
 

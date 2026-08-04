@@ -61,7 +61,6 @@ class BindGroupLayout final : public BindGroupLayoutInternalBase {
         const UnpackedPtr<BindGroupDescriptor>& descriptor);
     void DeallocateBindGroup(BindGroup* bindGroup);
     void DeallocateDescriptor(CPUDescriptorHeapAllocation* viewAllocation);
-    void ReduceMemoryUsage() override;
 
     // The offset (in descriptor count) into the corresponding descriptor heap. Not valid for
     // dynamic binding indexes.
