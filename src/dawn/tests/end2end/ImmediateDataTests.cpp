@@ -1045,6 +1045,65 @@ TEST_P(ImmediateDataTests, ComputeVec3UserImmediateWithNumWorkgroups) {
                                expectedNumWorkgroups.size());
 }
 
+// A user immediate together with a storage buffer whose arrayLength() is used. On Metal the
+// immediate block is uploaded as a native constant struct, and the buffer-sizes array Tint appends
+// after the user immediate must land at the same offset on both the write (Dawn) and read (shader)
+// sides. A vec3u user immediate (12 bytes of data, 16-byte aligned) pushes the buffer-sizes array
+// onto a 16-byte offset, exercising that agreement. Both the user immediate and the array length
+// must read back correctly.
+TEST_P(ImmediateDataTests, ComputeVec3UserImmediateWithArrayLength) {
+    wgpu::ShaderModule module = utils::CreateShaderModule(device, R"(
+        var<immediate> userImm : vec3u;
+        @group(0) @binding(0) var<storage, read> input : array<u32>;
+        struct Output {
+            userImm : vec3u,
+            length : u32,
+        };
+        @group(0) @binding(1) var<storage, read_write> output : Output;
+
+        @compute @workgroup_size(1, 1, 1) fn csMain() {
+            output.userImm = userImm;
+            output.length = arrayLength(&input);
+        }
+    )");
+
+    wgpu::ComputePipelineDescriptor desc;
+    desc.compute.module = module;
+    wgpu::ComputePipeline pipeline = device.CreateComputePipeline(&desc);
+
+    constexpr uint32_t kInputElements = 7;
+    wgpu::BufferDescriptor inputDesc;
+    inputDesc.size = sizeof(uint32_t) * kInputElements;
+    inputDesc.usage = wgpu::BufferUsage::Storage;
+    wgpu::Buffer input = device.CreateBuffer(&inputDesc);
+
+    wgpu::BufferDescriptor outputDesc;
+    outputDesc.size = sizeof(uint32_t) * 4;
+    outputDesc.usage = wgpu::BufferUsage::CopySrc | wgpu::BufferUsage::Storage;
+    wgpu::Buffer output = device.CreateBuffer(&outputDesc);
+
+    wgpu::BindGroup bg =
+        utils::MakeBindGroup(device, pipeline.GetBindGroupLayout(0), {{0, input}, {1, output}});
+
+    std::array<uint32_t, 3> userImm = {11, 22, 33};
+
+    wgpu::CommandEncoder enc = device.CreateCommandEncoder();
+    wgpu::ComputePassEncoder pass = enc.BeginComputePass();
+    pass.SetPipeline(pipeline);
+    pass.SetBindGroup(0, bg);
+    pass.SetImmediates(0, userImm.data(), userImm.size() * sizeof(uint32_t));
+    pass.DispatchWorkgroups(1);
+    pass.End();
+    wgpu::CommandBuffer commands = enc.Finish();
+    queue.Submit(1, &commands);
+
+    // Output places userImm at byte offset 0 and length at byte offset 12 (a u32 following a
+    // vec3u).
+    std::array<uint32_t, 3> expectedUserImm = {11, 22, 33};
+    EXPECT_BUFFER_U32_RANGE_EQ(expectedUserImm.data(), output, 0, expectedUserImm.size());
+    EXPECT_BUFFER_U32_EQ(kInputElements, output, 12);
+}
+
 DAWN_INSTANTIATE_TEST(ImmediateDataTests,
                       D3D11Backend(),
                       D3D12Backend(),

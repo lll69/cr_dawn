@@ -88,6 +88,7 @@ ResultOrError<Extent3D> ComputePipeline::InitializeImpl() {
 
     mRequiresStorageBufferLength = computeData.needsStorageBufferLength;
     mWorkgroupAllocations = std::move(computeData.workgroupAllocations);
+    mImmediateDataByteSize = computeData.immediateDataByteSize;
 
     return {{uint32_t(computeData.localWorkgroupSize.width),
              uint32_t(computeData.localWorkgroupSize.height),
@@ -112,6 +113,10 @@ MTLSize ComputePipeline::GetLocalWorkGroupSize() const {
 
 bool ComputePipeline::RequiresStorageBufferLength() const {
     return mRequiresStorageBufferLength;
+}
+
+std::optional<uint32_t> ComputePipeline::GetImmediateDataByteSize() const {
+    return mImmediateDataByteSize;
 }
 
 }  // namespace dawn::native::metal

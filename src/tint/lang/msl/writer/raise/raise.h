@@ -28,6 +28,9 @@
 #ifndef SRC_TINT_LANG_MSL_WRITER_RAISE_RAISE_H_
 #define SRC_TINT_LANG_MSL_WRITER_RAISE_RAISE_H_
 
+#include <cstdint>
+#include <optional>
+
 #include "src/tint/lang/msl/writer/common/options.h"
 #include "src/tint/utils/result.h"
 
@@ -42,6 +45,10 @@ namespace tint::msl::writer {
 struct RaiseResult {
     /// `true` if the transformed module needs the storage buffer sizes UBO.
     bool needs_storage_buffer_sizes = false;
+
+    /// The final MSL byte size of the immediate data struct, including trailing padding added to
+    /// satisfy the struct's alignment. Empty when the entry point has no immediate data.
+    std::optional<uint32_t> immediate_data_byte_size;
 };
 
 /// Raise a core IR module to the MSL dialect of the IR.

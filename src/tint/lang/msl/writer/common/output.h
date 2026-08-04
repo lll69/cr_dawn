@@ -29,6 +29,7 @@
 #define SRC_TINT_LANG_MSL_WRITER_COMMON_OUTPUT_H_
 
 #include <cstdint>
+#include <optional>
 #include <string>
 #include <vector>
 
@@ -56,6 +57,10 @@ struct Output {
 
     /// True if the shader needs a UBO of buffer sizes.
     bool needs_storage_buffer_sizes = false;
+
+    /// The final MSL byte size of the immediate data struct, including trailing padding added to
+    /// satisfy the struct's alignment. Empty when the entry point has no immediate data.
+    std::optional<uint32_t> immediate_data_byte_size;
 
     /// True if the generated shader uses the invariant attribute.
     bool has_invariant_attribute = false;

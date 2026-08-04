@@ -31,6 +31,7 @@
 #import <Metal/Metal.h>
 
 #include <memory>
+#include <optional>
 #include <string>
 #include <vector>
 
@@ -61,6 +62,7 @@ class ShaderModule final : public ShaderModuleBase {
         bool needsStorageBufferLength;
         std::vector<uint32_t> workgroupAllocations;
         MTLSize localWorkgroupSize;
+        std::optional<uint32_t> immediateDataByteSize;
     };
 
     MaybeError CreateFunction(SingleShaderStage stage,

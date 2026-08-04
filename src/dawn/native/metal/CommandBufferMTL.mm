@@ -598,16 +598,11 @@ class ImmediateTracker : public T {
                                  lengthTracker->data[stage].data(), lengthTracker->dataSize[stage]);
         }
 
-        // Update per stage dirty size. lengthTracker always keeps last valid length of buffer
-        // sizes. Metal requires the setBytes length to cover the size of the constant-buffer struct
-        // argument, whose size is rounded up to its largest member alignment (at most 16 bytes, for
-        // vec4-class members). Rounding the upload length up to 16 bytes is a safe upper bound that
-        // satisfies this for every immediate layout (smaller alignments just over-upload
-        // harmlessly).
-        // EXPERIMENT (do not submit): removed the 16-byte round-up on the setBytes upload length to
-        // measure whether the Metal bots catch a too-short upload.
+        // Update per stage dirty size. Metal requires the setBytes length to cover the full size of
+        // the constant-buffer struct argument. Tint reports that exact size (including trailing
+        // alignment padding and the appended buffer-sizes array) per stage, so use it directly.
         for (auto stage : IterateStages(stages)) {
-            dirtySize[stage] = bufferSizeByteOffset + lengthTracker->dataSize[stage];
+            dirtySize[stage] = GetImmediateStructByteSize(stage);
         }
 
         // Reset StorageBufferLengthTracker dirty stages
@@ -629,9 +624,26 @@ class ImmediateTracker : public T {
     static constexpr size_t kImmediateStructU32 = kIsRenderImmediates
                                                       ? sizeof(RenderImmediates) / sizeof(uint32_t)
                                                       : sizeof(UserImmediates) / sizeof(uint32_t);
-    // EXPERIMENT (do not submit): removed the 16-byte (4 u32) round-up on the content array size to
-    // measure whether the Metal bots catch the resulting buffer overflow.
-    static constexpr size_t kMaxImmediateBlockSize = kImmediateStructU32 + MaxBufferCount;
+    // The content array must hold the whole uploaded range: the pipeline immediates plus the
+    // buffer-length slots. This static bound is an upper bound of the native immediate struct size
+    // Tint reports at upload time (which includes trailing alignment padding), so the memcpy in
+    // WriteImmediateBlocks stays in bounds. The bound is rounded up to a 16-byte (4 u32) multiple
+    // to cover the largest possible struct alignment; RoundUp is not constexpr, so it is applied
+    // manually.
+    static constexpr size_t kMaxImmediateBlockSize =
+        ((kImmediateStructU32 + MaxBufferCount + 3) / 4) * 4;
+
+    // Returns the exact byte size of the native MSL immediate-block struct for the given stage, as
+    // reported by Tint. This is the length Metal's setBytes must cover.
+    size_t GetImmediateStructByteSize(SingleShaderStage stage) {
+        std::optional<uint32_t> size;
+        if constexpr (kIsRenderImmediates) {
+            size = ToBackend(this->mLastPipeline)->GetImmediateDataByteSize(stage);
+        } else {
+            size = ToBackend(this->mLastPipeline)->GetImmediateDataByteSize();
+        }
+        return size.value_or(0);
+    }
 
     // Writes data to the immediate block content for the specified shader stages.
     // This is used for both immediates and storage buffer length data.

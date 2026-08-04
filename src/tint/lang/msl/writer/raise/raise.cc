@@ -57,8 +57,10 @@
 #include "src/tint/lang/core/ir/transform/vectorize_scalar_matrix_constructors.h"
 #include "src/tint/lang/core/ir/transform/vertex_pulling.h"
 #include "src/tint/lang/core/ir/transform/zero_init_workgroup_memory.h"
+#include "src/tint/lang/core/ir/var.h"
 #include "src/tint/lang/core/type/array.h"
 #include "src/tint/lang/core/type/f32.h"
+#include "src/tint/lang/core/type/pointer.h"
 #include "src/tint/lang/core/type/u32.h"
 #include "src/tint/lang/core/type/vector.h"
 #include "src/tint/lang/msl/writer/common/option_helpers.h"
@@ -270,6 +272,31 @@ Result<RaiseResult> Raise(core::ir::Module& module, const Options& options) {
             .immediate_binding_point = options.immediate_binding_point,
         };
         TINT_CHECK_RESULT(core::ir::transform::ChangeImmediateToUniform(module, config));
+    }
+
+    // Capture the final MSL immediate struct size. ChangeImmediateToUniform has moved the immediate
+    // variable to the uniform address space at the immediate binding point, and its store type now
+    // has the final MSL layout (including trailing padding to satisfy the struct alignment). This
+    // is the exact byte length Dawn must upload with setBytes. Only report it when the variable is
+    // actually referenced: an unused immediate block is not emitted as a shader argument and
+    // nothing is uploaded for it. Capture before ModuleScopeVars, which folds and destroys the
+    // root-block variables.
+    if (options.immediate_binding_point) {
+        for (auto* inst : *module.root_block) {
+            auto* var = inst->As<core::ir::Var>();
+            if (!var || var->BindingPoint() != options.immediate_binding_point) {
+                continue;
+            }
+            if (!var->Result()->IsUsed()) {
+                break;
+            }
+            auto* ptr = var->Result()->Type()->As<core::type::Pointer>();
+            if (!ptr) {
+                continue;
+            }
+            raise_result.immediate_data_byte_size = ptr->StoreType()->Size();
+            break;
+        }
     }
 
     TINT_CHECK_RESULT(raise::ModuleScopeVars(module));

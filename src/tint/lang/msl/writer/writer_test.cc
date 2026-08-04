@@ -219,6 +219,9 @@ kernel void entry(device tint_array<uint, 1>* a [[buffer(0)]]) {
 }
 )");
     EXPECT_FALSE(output_.needs_storage_buffer_sizes);
+    // The immediate block is declared but unused (arrayLength is never called), so no immediate
+    // argument is emitted and nothing is uploaded for it.
+    EXPECT_FALSE(output_.immediate_data_byte_size.has_value());
 }
 
 TEST_F(MslWriterTest, NeedsStorageBufferSizes_True) {
@@ -276,6 +279,36 @@ kernel void entry(device tint_array<uint, 1>* a [[buffer(0)]], const constant ti
 }
 )");
     EXPECT_TRUE(output_.needs_storage_buffer_sizes);
+    EXPECT_EQ(output_.immediate_data_byte_size, 68u);
+}
+
+TEST_F(MslWriterTest, ImmediateDataByteSize_UserImmediateAndArrayLength) {
+    auto* imm = b.Var<immediate, mat4x4<f32>, core::Access::kRead>("u");
+    mod.root_block->Append(imm);
+
+    auto* var = b.Var("a", ty.ptr<storage, array<u32>>());
+    var->SetBindingPoint(0, 0);
+    mod.root_block->Append(var);
+
+    auto* foo = b.ComputeFunction("entry");
+    b.Append(foo->Block(), [&] {
+        auto* length = b.Call<u32>(core::BuiltinFn::kArrayLength, var);
+        b.Store(b.Access<ptr<storage, u32>>(var, 0_u), length);
+        b.Load(imm);
+        b.Return(foo);
+    });
+
+    Options options;
+    options.immediate_binding_point = tint::BindingPoint{0, 30};
+    options.array_length_from_constants.bindpoint_to_size_index[{0u, 0u}] = 0u;
+    options.array_length_from_constants.buffer_sizes_offset = 64u;
+    options.disable_robustness = true;
+    auto result = Generate(options);
+    ASSERT_EQ(result, Success) << result.Failure() << output_.msl;
+    EXPECT_TRUE(output_.needs_storage_buffer_sizes);
+    // mat4x4f (64) + tint_storage_buffer_sizes array<u32,1> (4) = 68, rounded up to the struct's
+    // 16-byte alignment (inherited from mat4x4f) = 80.
+    EXPECT_EQ(output_.immediate_data_byte_size, 80u);
 }
 
 TEST_F(MslWriterTest, ImmediateF16) {
@@ -305,6 +338,7 @@ kernel void entry(const constant half* v [[buffer(30)]]) {
   half const a = (*tint_module_vars.v);
 }
 )");
+    EXPECT_EQ(output_.immediate_data_byte_size, 2u);
 }
 
 TEST_F(MslWriterTest, ImmediateVec3F16) {

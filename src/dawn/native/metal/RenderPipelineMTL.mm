@@ -399,6 +399,7 @@ MaybeError RenderPipeline::InitializeImpl() {
     if (vertexData.needsStorageBufferLength) {
         mStagesRequiringStorageBufferLength |= wgpu::ShaderStage::Vertex;
     }
+    mImmediateDataByteSize[SingleShaderStage::Vertex] = vertexData.immediateDataByteSize;
 
     ShaderModule::MetalFunctionData fragmentData;
     if (GetStageMask() & wgpu::ShaderStage::Fragment) {
@@ -413,6 +414,7 @@ MaybeError RenderPipeline::InitializeImpl() {
         if (fragmentData.needsStorageBufferLength) {
             mStagesRequiringStorageBufferLength |= wgpu::ShaderStage::Fragment;
         }
+        mImmediateDataByteSize[SingleShaderStage::Fragment] = fragmentData.immediateDataByteSize;
 
         const auto& fragmentOutputMask = fragmentStage.metadata->fragmentOutputMask;
         for (auto i : GetColorAttachmentsMask()) {
@@ -523,6 +525,10 @@ uint32_t RenderPipeline::GetMtlVertexBufferIndex(VertexBufferSlot slot) const {
 
 wgpu::ShaderStage RenderPipeline::GetStagesRequiringStorageBufferLength() const {
     return mStagesRequiringStorageBufferLength;
+}
+
+std::optional<uint32_t> RenderPipeline::GetImmediateDataByteSize(SingleShaderStage stage) const {
+    return mImmediateDataByteSize[stage];
 }
 
 NSRef<MTLVertexDescriptor> RenderPipeline::MakeVertexDesc() const {

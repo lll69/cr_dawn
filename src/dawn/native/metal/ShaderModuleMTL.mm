@@ -81,7 +81,8 @@ using WorkgroupAllocations = std::vector<uint32_t>;
     X(bool, needsStorageBufferLength)             \
     X(bool, hasInvariantAttribute)                \
     X(WorkgroupAllocations, workgroupAllocations) \
-    X(Extent3D, localWorkgroupSize)
+    X(Extent3D, localWorkgroupSize)               \
+    X(std::optional<uint32_t>, immediateDataByteSize)
 
 // clang-format off
 DAWN_SERIALIZABLE(struct, MslCompilation, MSL_COMPILATION_MEMBERS) {
@@ -477,6 +478,7 @@ ResultOrError<CacheResult<MslCompilation>> TranslateToMSL(
                 result->has_invariant_attribute,
                 std::move(result->workgroup_allocations),
                 localSize,
+                result->immediate_data_byte_size,
             }};
         },
         "Metal.CompileShaderToMSL");
@@ -520,6 +522,7 @@ MaybeError ShaderModule::CreateFunction(SingleShaderStage stage,
 
     out->needsStorageBufferLength = mslCompilation->needsStorageBufferLength;
     out->workgroupAllocations = std::move(mslCompilation->workgroupAllocations);
+    out->immediateDataByteSize = mslCompilation->immediateDataByteSize;
     out->localWorkgroupSize = MTLSizeMake(mslCompilation->localWorkgroupSize.width,
                                           mslCompilation->localWorkgroupSize.height,
                                           mslCompilation->localWorkgroupSize.depthOrArrayLayers);
