@@ -266,6 +266,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "48fae238_d535b150",
+        "filename": "src/dawn/native/vulkan/BindGroupLayoutVk.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 4269256
+      },
+      "writtenOn": "2026-08-04T11:18:02Z",
+      "side": 1,
+      "message": "@cwallez@chromium.org Since we now create a brand new memory pool (DescriptorSetAllocator) for every single video format variation, could this cause memory to spike if an app rapidly switches between many different formats of external video textures? Since these pools allocate in large batches, do we need to worry about cleaning up old/unused pools over time, or do these get destroyed frequently enough natively?",
+      "parentUuid": "b0bc86fa_c8c77895",
+      "revId": "4ab20fdb37b1e31482ae16287fda2c39dba1600e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "597ed0ae_b8eab4b4",
         "filename": "src/dawn/native/vulkan/BindGroupLayoutVk.cpp",
         "patchSetId": 2
