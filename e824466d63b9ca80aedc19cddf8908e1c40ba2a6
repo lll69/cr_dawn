@@ -16,6 +16,29 @@
       "message": "This is the fix for oversized d3d11 immediate uniform buffer. Update the name to make it not that confused. PTAL, thanks!",
       "revId": "e824466d63b9ca80aedc19cddf8908e1c40ba2a6",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cee641fc_d06dd37d",
+        "filename": "src/dawn/native/d3d11/CommandRecordingContextD3D11.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1003516
+      },
+      "writtenOn": "2026-08-04T06:04:38Z",
+      "side": 1,
+      "message": "Just to be safe\n```suggestion\n    // The number of uint32_t elements in the immediate uniform buffer.\n    static constexpr uint32_t kMaxImmediateSlotsD3D11 \u003d\n        (std::max(sizeof(RenderImmediates), sizeof(ComputeImmediates)) + sizeof(uint32_t) - 1) / sizeof(uint32_t);\n```",
+      "range": {
+        "startLine": 95,
+        "startChar": 4,
+        "endLine": 98,
+        "endChar": 89
+      },
+      "revId": "e824466d63b9ca80aedc19cddf8908e1c40ba2a6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
