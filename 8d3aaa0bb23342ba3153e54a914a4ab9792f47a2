@@ -33,6 +33,24 @@
       "message": "In general I thin an allocation function that returns its allocation with the size makes sense, but I think it might be a bit confusing to use dawn::Span for this. \n\nPerhaps we want a typedef/using statement to mirror [std::allocation_result](https://en.cppreference.com/cpp/memory/allocation_result) or perhaps the not yet standard [std::sized_allocation_t](https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2023/p0901r11.html).\n\nI.E.\n\n```\nusing dawn::AllocationResult \u003d dawn::span\u003cstd::byte, size_t\u003e;\nusing dawn::SizedAllocationT \u003d dawn::span\u003cstd::byte, size_t\u003e;\n```\n\nThis is a bit of an API design question more than a raw spanificaiton question, but spans are usually non-owning, but you usually expect it to point to something that is owned somewhere else. I think the name `std::allocation_result` makes it clearer you should consume this into something that owns it AND then maybe into a span.\n\nBut I think this is something we need to ask Dawn owners because we can\u0027t make such decisions on their style really.",
       "revId": "8d3aaa0bb23342ba3153e54a914a4ab9792f47a2",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d1efbcb_48fb1185",
+        "filename": "src/dawn/common/AlignedAlloc.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-04T09:30:15Z",
+      "side": 1,
+      "message": "Overall the CL looks good, but I think it will be entirely superseeded by https://dawn-review.git.corp.google.com/c/dawn/+/329575 which should land shortly. So we might be able to remove `AlignedAlloc` entirely.",
+      "parentUuid": "73a70294_fc47ea08",
+      "revId": "8d3aaa0bb23342ba3153e54a914a4ab9792f47a2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
