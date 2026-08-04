@@ -33,6 +33,24 @@
       "message": "Hm... This is probably technically correct but I don\u0027t think there\u0027s anything in the spec that guarantees that? Could we at least reword this to indicate where the 4GB limit comes from so it\u0027s easier to track down if that\u0027s ever lifted.",
       "revId": "3421b375d62b63e3ba27f5d516d97b4a538227cb",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b9e462f_ebd8a5e6",
+        "filename": "src/dawn/native/utils/WGPUHelpers.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2026-08-04T23:42:31Z",
+      "side": 1,
+      "message": "Ah this is a leftover of an early CL rebase. We should simply use `size_t` here. (see earlier comment https://dawn-review.git.corp.google.com/c/dawn/+/327015/comment/d3893673_82f556bb/)\nAnd any new call with implicit shorten will be gated by compiler. So no need for the comment really.",
+      "parentUuid": "1dafe295_abf33e00",
+      "revId": "3421b375d62b63e3ba27f5d516d97b4a538227cb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
