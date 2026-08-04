@@ -284,6 +284,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5893cc77_2012ff62",
+        "filename": "src/dawn/native/vulkan/BindGroupLayoutVk.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-04T11:23:07Z",
+      "side": 1,
+      "message": "This seems unrelated to this specific comment thread?\n\nIt won\u0027t get recycled until the BindGroupLayout is destroyed, but in most cases we should expect very few different BGLs with ExternalTextures, and very few different externalFormats. If it becomes an issue (unlikely) then there can be fixed later.",
+      "parentUuid": "48fae238_d535b150",
+      "revId": "4ab20fdb37b1e31482ae16287fda2c39dba1600e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "597ed0ae_b8eab4b4",
         "filename": "src/dawn/native/vulkan/BindGroupLayoutVk.cpp",
         "patchSetId": 2
