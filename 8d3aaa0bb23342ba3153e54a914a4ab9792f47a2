@@ -18,6 +18,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7074e79e_ae7e5ea2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4889860
+      },
+      "writtenOn": "2026-08-04T17:26:32Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "2933eb74_3911d423",
+      "revId": "8d3aaa0bb23342ba3153e54a914a4ab9792f47a2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "73a70294_fc47ea08",
@@ -49,6 +67,24 @@
       "side": 1,
       "message": "Overall the CL looks good, but I think it will be entirely superseeded by https://dawn-review.git.corp.google.com/c/dawn/+/329575 which should land shortly. So we might be able to remove `AlignedAlloc` entirely.",
       "parentUuid": "73a70294_fc47ea08",
+      "revId": "8d3aaa0bb23342ba3153e54a914a4ab9792f47a2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "928854ec_56b26e36",
+        "filename": "src/dawn/common/AlignedAlloc.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 4889860
+      },
+      "writtenOn": "2026-08-04T17:26:32Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "2d1efbcb_48fb1185",
       "revId": "8d3aaa0bb23342ba3153e54a914a4ab9792f47a2",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
