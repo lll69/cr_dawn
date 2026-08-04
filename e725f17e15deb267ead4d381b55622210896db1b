@@ -16,6 +16,23 @@
       "message": "dan is out, adding cwallez@ for owner",
       "revId": "e725f17e15deb267ead4d381b55622210896db1b",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6934dcc_024b83fb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-04T09:26:09Z",
+      "side": 1,
+      "message": "LGTM!",
+      "revId": "e725f17e15deb267ead4d381b55622210896db1b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
