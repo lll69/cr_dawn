@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4ee9f24_6e08a5e8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3460112
+      },
+      "writtenOn": "2026-08-04T17:47:14Z",
+      "side": 1,
+      "message": "I\u0027ve limited this change to only collapsing swizzles when necessary for stores to minimize the blast radius for a refactor CL, but this could be followed up by a change to always collapses chains on load too, or to switch swizzle views to being collapsed on creation, if we wanted to slightly clutter up sem nodes with the info. I could easily be swayed either way on those though.",
+      "revId": "44b907ec94006b0c227d34c86e58d2372858d509",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
