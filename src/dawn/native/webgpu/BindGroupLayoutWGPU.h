@@ -47,7 +47,6 @@ class BindGroupLayout final : public BindGroupLayoutInternalBase,
 
     Ref<BindGroup> AllocateBindGroup(const UnpackedPtr<BindGroupDescriptor>& descriptor);
     void DeallocateBindGroup(BindGroup* bindGroup);
-    void ReduceMemoryUsage() override;
 
     MaybeError AddReferenced(CaptureContext& captureContext) override;
     MaybeError CaptureCreationParameters(CaptureContext& context) override;

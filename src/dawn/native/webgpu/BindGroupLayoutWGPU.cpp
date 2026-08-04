@@ -117,10 +117,6 @@ void BindGroupLayout::DeallocateBindGroup(BindGroup* bindGroup) {
     mBindGroupAllocator->Deallocate(bindGroup);
 }
 
-void BindGroupLayout::ReduceMemoryUsage() {
-    mBindGroupAllocator->DeleteEmptySlabs();
-}
-
 MaybeError BindGroupLayout::AddReferenced(CaptureContext& captureContext) {
     // BindGroupLayouts don't reference anything.
     return {};

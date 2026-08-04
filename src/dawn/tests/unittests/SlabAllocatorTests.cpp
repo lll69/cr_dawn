@@ -151,8 +151,8 @@ TEST(SlabAllocatorTests, ReusesFreedMemory) {
     }
 }
 
-// Test DeleteEmptySlabs() when all slabs are empty.
-TEST(SlabAllocatorTests, DeleteAllSlabs) {
+// Test eager return of empty slabs when all slabs are empty.
+TEST(SlabAllocatorTests, DeallocateAllSlabs) {
     TestSlabAllocator<Foo> allocator(5 * sizeof(Foo));
     const uint32_t blocksPerSlab = allocator.GetBlocksPerSlabForTesting();
 
@@ -177,14 +177,12 @@ TEST(SlabAllocatorTests, DeleteAllSlabs) {
     for (Foo* object : objects) {
         allocator.Deallocate(object);
     }
-    EXPECT_EQ(allocator.CountAllocatedSlabsForTesting(), 3u);
-
-    allocator.DeleteEmptySlabs();
     EXPECT_EQ(allocator.CountAllocatedSlabsForTesting(), 0u);
+    EXPECT_EQ(allocator.GetMemoryBlockAllocatorForTesting()->GetRecycledBlockCountForTesting(), 3u);
 }
 
-// Test DeleteEmptySlabs() when one slab is empty and one slab has allocations.
-TEST(SlabAllocatorTests, DeleteSomeSlabs) {
+// Test eager return of empty slabs when one slab is empty and one slab has allocations.
+TEST(SlabAllocatorTests, DeallocateSomeSlabs) {
     TestSlabAllocator<Foo> allocator(5 * sizeof(Foo));
     const uint32_t blocksPerSlab = allocator.GetBlocksPerSlabForTesting();
 
@@ -201,10 +199,8 @@ TEST(SlabAllocatorTests, DeleteSomeSlabs) {
 
     // Allocate a new object so one slab still has an allocation.
     Foo* object = allocator.Allocate(blocksPerSlab + 1);
-    EXPECT_EQ(allocator.CountAllocatedSlabsForTesting(), 2u);
-
-    allocator.DeleteEmptySlabs();
     EXPECT_EQ(allocator.CountAllocatedSlabsForTesting(), 1u);
+    EXPECT_EQ(allocator.GetMemoryBlockAllocatorForTesting()->GetRecycledBlockCountForTesting(), 1u);
 
     allocator.Deallocate(object);
 }

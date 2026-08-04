@@ -340,10 +340,6 @@ void BindGroupLayout::DeallocateDescriptorSet(DescriptorSetAllocation* descripto
     mDescriptorSetAllocator->Deallocate(descriptorSetAllocation);
 }
 
-void BindGroupLayout::ReduceMemoryUsage() {
-    mBindGroupAllocator->DeleteEmptySlabs();
-}
-
 ResultOrError<std::unique_ptr<OwnedDescriptorSet>> BindGroupLayout::GetSpecializedSetFor(
     const BindGroup* bg,
     const Specialization& specialization) {

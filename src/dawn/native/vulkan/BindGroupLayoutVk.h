@@ -86,7 +86,6 @@ class BindGroupLayout : public BindGroupLayoutInternalBase {
         const UnpackedPtr<BindGroupDescriptor>& descriptor);
     void DeallocateBindGroup(BindGroup* bindGroup);
     void DeallocateDescriptorSet(DescriptorSetAllocation* descriptorSetAllocation);
-    void ReduceMemoryUsage() override;
 
     // Returns a VkDescriptorSet corresponding to a BindGroup but with the necessary modifications
     // for the specialization.

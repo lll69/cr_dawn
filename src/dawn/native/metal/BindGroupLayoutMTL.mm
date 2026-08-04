@@ -106,10 +106,6 @@ void BindGroupLayout::DeallocateBindGroup(BindGroup* bindGroup) {
     mBindGroupAllocator->Deallocate(bindGroup);
 }
 
-void BindGroupLayout::ReduceMemoryUsage() {
-    mBindGroupAllocator->DeleteEmptySlabs();
-}
-
 NSPRef<id<MTLArgumentEncoder>> BindGroupLayout::GetArgumentEncoder() const {
     return mArgumentEncoder;
 }
