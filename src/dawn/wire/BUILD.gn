@@ -176,6 +176,9 @@ dawn_component("wire") {
     ":sources",
     "${dawn_root}/src/dawn/common",
   ]
+  if (is_win) {
+    deps += [ "${dawn_root}/src/dawn/utils:system_utils" ]
+  }
 
   # Make headers publicly visible
   public_deps = [ ":headers" ]

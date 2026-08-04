@@ -301,8 +301,6 @@ class Server : public ServerBase {
     std::weak_ptr<Server> mSelf;
 };
 
-std::unique_ptr<MemoryTransferService> CreateInlineMemoryTransferService();
-
 }  // namespace dawn::wire::server
 
 #endif  // SRC_DAWN_WIRE_SERVER_SERVER_H_

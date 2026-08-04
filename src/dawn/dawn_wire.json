@@ -50,6 +50,7 @@
             { "name": "device id", "type": "ObjectId", "id_type": "device" },
             { "name": "descriptor", "type": "buffer descriptor", "annotation": "const*" },
             { "name": "result", "type": "ObjectHandle", "handle_type": "buffer" },
+            { "name": "from transfer buffer", "type": "bool", "default": "false" },
             { "name": "memory handle create info length", "type": "size_t" },
             { "name": "memory handle create info", "type": "std::byte", "annotation": "const*", "length": "memory handle create info length", "skip_serialize": true}
         ],
@@ -215,7 +216,8 @@
             { "name": "message", "type": "string view" },
             { "name": "limits", "type": "limits", "annotation": "const*", "optional": "true" },
             { "name": "features count", "type": "size_t"},
-            { "name": "features", "type": "feature name", "annotation": "const*", "length": "features count"}
+            { "name": "features", "type": "feature name", "annotation": "const*", "length": "features count"},
+            { "name": "can import transfer buffer from wire", "type": "bool", "optional": "true"}
         ]
     },
     "special commands": {
@@ -263,6 +265,7 @@
             "BufferGetMapState",
             "BufferGetSize",
             "BufferGetUsage",
+            "DeviceCanImportTransferBufferFromWire",
             "DeviceCreateBuffer",
             "DeviceCreateComputePipelineAsync",
             "DeviceCreateRenderPipelineAsync",

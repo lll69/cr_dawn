@@ -55,6 +55,11 @@ namespace {
     return device->APICreateErrorBuffer(&errorBufferDescriptor);
 }
 
+bool UseTransferBuffer(const BufferDescriptor& descriptor) {
+    return (descriptor.size > 0) &&
+           (descriptor.usage & (wgpu::BufferUsage::MapRead | wgpu::BufferUsage::MapWrite));
+}
+
 }  // anonymous namespace
 
 class Buffer::MapAsyncEvent : public TrackedEvent {
@@ -184,6 +189,8 @@ class Buffer::MapAsyncEvent : public TrackedEvent {
 Buffer* Buffer::Create(Device* device, const BufferDescriptor* descriptor) {
     Client* wireClient = device->GetClient();
 
+    bool canImportTransferBufferFromWire = device->APICanImportTransferBufferFromWire();
+
     bool fakeOOMAtWireClientMap = false;
     for (const auto* chain = descriptor->nextInChain; chain != nullptr;
          chain = chain->nextInChain) {
@@ -212,8 +219,18 @@ Buffer* Buffer::Create(Device* device, const BufferDescriptor* descriptor) {
     // Create the MemoryHandle for mappable buffers.
     std::shared_ptr<MemoryTransferService::MemoryHandle> memoryHandle = nullptr;
     size_t memoryHandleCreateInfoLength = 0;
+    bool fromTransferBuffer = false;
     if (mappable) {
-        memoryHandle = wireClient->GetMemoryTransferService()->CreateMemoryHandle(descriptor->size);
+        if (canImportTransferBufferFromWire && UseTransferBuffer(*descriptor)) {
+            memoryHandle =
+                wireClient->GetMemoryTransferService()->CreateMemoryHandleWithTransferBuffer(
+                    descriptor->size);
+            fromTransferBuffer = memoryHandle != nullptr;
+        }
+        if (memoryHandle == nullptr) {
+            memoryHandle =
+                wireClient->GetMemoryTransferService()->CreateMemoryHandle(descriptor->size);
+        }
         if (memoryHandle == nullptr) {
             return ReturnOOMAtClient(device, descriptor);
         }
@@ -241,6 +258,7 @@ Buffer* Buffer::Create(Device* device, const BufferDescriptor* descriptor) {
     cmd.memoryHandleCreateInfo = DAWN_UNSAFE_BUFFERS(Span<const std::byte>(
         static_cast<const std::byte*>(nullptr), memoryHandleCreateInfoLength));
     cmd.result = buffer->GetWireHandle(wireClient);
+    cmd.fromTransferBuffer = fromTransferBuffer;
 
     buffer->mState.Use([&](auto state) {
         state->memoryHandle = memoryHandle;
@@ -566,7 +584,9 @@ void Buffer::FreeMappedData(GuardedState& state) {
     // When in "debug" mode, 0xCA-out the mapped data when we free it so that in we can detect
     // use-after-free of the mapped data. This is particularly useful for WebGPU test about the
     // interaction of mapping and GC.
-    std::ranges::fill(state->mappedData, std::byte(0xCA));
+    if (state->memoryHandle != nullptr && !state->memoryHandle->IsDataSharedWithServer()) {
+        std::ranges::fill(state->mappedData, std::byte(0xCA));
+    }
 #endif  // DAWN_ENABLE_ASSERTS
 
     state->mappedOffset = 0;

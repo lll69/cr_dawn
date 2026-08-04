@@ -1603,6 +1603,12 @@
                 "args": [
                     {"name": "descriptor", "type": "texture descriptor", "annotation": "const*"}
                 ]
+            },
+            {
+                "name": "can import transfer buffer from wire",
+                "tags": ["dawn"],
+                "no autolock": true,
+                "returns": "bool"
             }
         ]
     },
