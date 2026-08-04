@@ -65,7 +65,7 @@ BindGroupLayout::BindGroupLayout(Device* device,
     : BindGroupLayoutInternalBase(device, descriptor),
       RecordableObject(schema::ObjectType::BindGroupLayout),
       ObjectWGPU(device->wgpu->bindGroupLayoutRelease),
-      mBindGroupAllocator(MakeFrontendBindGroupAllocator<BindGroup>(4096)) {
+      mBindGroupAllocator(MakeFrontendBindGroupAllocator<BindGroup>()) {
     // Rebuild the descriptor and resolve internal bindings to regular ones.
     absl::InlinedVector<WGPUBindGroupLayoutEntry, 8> entries(descriptor->entries.size());
 

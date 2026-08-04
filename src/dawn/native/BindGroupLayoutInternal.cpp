@@ -777,6 +777,10 @@ BindGroupLayoutInternalBase::BindGroupLayoutInternalBase(DeviceBase* device,
 
 BindGroupLayoutInternalBase::~BindGroupLayoutInternalBase() = default;
 
+MemoryBlockAllocator* BindGroupLayoutInternalBase::GetMemoryBlockAllocator() const {
+    return GetDevice()->GetMemoryBlockAllocator();
+}
+
 void BindGroupLayoutInternalBase::DestroyImpl(DestroyReason reason) {
     Uncache();
 }

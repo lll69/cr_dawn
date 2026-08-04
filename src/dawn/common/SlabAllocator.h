@@ -38,6 +38,7 @@
 #include "partition_alloc/pointers/raw_ptr.h"
 #include "src/dawn/common/Numeric.h"
 #include "src/dawn/common/PlacementAllocated.h"
+#include "src/dawn/common/Ref.h"
 #include "src/utils/heap_array.h"
 #include "src/utils/numeric.h"
 
@@ -85,6 +86,7 @@ class SlabAllocatorImpl {
     void DeleteEmptySlabs();
 
     uint32_t CountAllocatedSlabsForTesting() const;
+    uint32_t GetBlocksPerSlabForTesting() const;
 
   protected:
     // Allocations host their current index and the index of the next free block.
@@ -125,7 +127,9 @@ class SlabAllocatorImpl {
         Index blocksInUse = 0;
     };
 
-    SlabAllocatorImpl(Index blocksPerSlab, uint32_t objectSize, uint32_t objectAlignment);
+    SlabAllocatorImpl(MemoryBlockAllocator* memoryBlockAllocator,
+                      uint32_t objectSize,
+                      uint32_t objectAlignment);
     ~SlabAllocatorImpl();
 
     // Allocate a new block of memory.
@@ -151,9 +155,7 @@ class SlabAllocatorImpl {
     void PushFront(Slab* slab, IndexLinkNode* node) const;
     IndexLinkNode* PopFront(Slab* slab) const;
 
-    // Replace the current slab with a new one, and chain the old one off of it.
-    // Both slabs may still be used for for allocation/deallocation, but older slabs
-    // will be a little slower to get allocations from.
+    // Automatically allocates a new slab, and adds it to the available list.
     void GetNewSlab();
 
     const uint32_t mAllocationAlignment;
@@ -175,12 +177,10 @@ class SlabAllocatorImpl {
     // distance between aligned blocks of (Allocation + IndexLinkNode)
     const uint32_t mBlockStride;
 
-    const Index mBlocksPerSlab;  // The total number of blocks in a slab.
+    Index mBlocksPerSlab = 0;  // The total number of blocks in a slab.
 
-    const size_t mTotalAllocationSize;
-    // TODO(crbug.com/398193014): Reuse Device's MemoryBlockAllocator across multiple
-    // SlabAllocators.
-    std::unique_ptr<MemoryBlockAllocator> mMemoryBlockAllocator;
+    size_t mTotalAllocationSize = 0;
+    Ref<MemoryBlockAllocator> mMemoryBlockAllocator;
 
     struct SentinelSlab : Slab {
         SentinelSlab();
@@ -201,12 +201,10 @@ class SlabAllocatorImpl {
 template <typename T>
 class SlabAllocator : public SlabAllocatorImpl {
   public:
-    explicit SlabAllocator(size_t totalObjectBytes,
+    explicit SlabAllocator(MemoryBlockAllocator* memoryBlockAllocator,
                            uint32_t objectSize = u32_sizeof<T>,
                            uint32_t objectAlignment = u32_alignof<T>)
-        : SlabAllocatorImpl(checked_cast<Index>(std::max(totalObjectBytes / objectSize, size_t{1})),
-                            objectSize,
-                            objectAlignment) {}
+        : SlabAllocatorImpl(memoryBlockAllocator, objectSize, objectAlignment) {}
 
     template <typename... Args>
     T* Allocate(Args&&... args) {

@@ -75,18 +75,20 @@ void SlabAllocatorImpl::SentinelSlab::Destroy(MemoryBlockAllocator* allocator) {
 
 // SlabAllocatorImpl
 
-SlabAllocatorImpl::SlabAllocatorImpl(Index blocksPerSlab,
+SlabAllocatorImpl::SlabAllocatorImpl(MemoryBlockAllocator* memoryBlockAllocator,
                                      uint32_t objectSize,
                                      uint32_t objectAlignment)
     : mAllocationAlignment(std::max(u32_alignof<Slab>, objectAlignment)),
       mSlabBlocksOffset(Align(u32_sizeof<Slab>, objectAlignment)),
       mIndexLinkNodeOffset(Align(objectSize, alignof(IndexLinkNode))),
       mBlockStride(Align(mIndexLinkNodeOffset + u32_sizeof<IndexLinkNode>, objectAlignment)),
-      mBlocksPerSlab(blocksPerSlab),
-      mTotalAllocationSize(static_cast<size_t>(mSlabBlocksOffset) +
-                           static_cast<size_t>(mBlocksPerSlab) * mBlockStride),
-      mMemoryBlockAllocator(std::make_unique<MemoryBlockAllocator>(mTotalAllocationSize)) {
-    DAWN_ASSERT(blocksPerSlab > 0);
+      mBlocksPerSlab(
+          std::max(Index{1},
+                   checked_cast<Index>((memoryBlockAllocator->GetBlockSize() - mSlabBlocksOffset) /
+                                       mBlockStride))),
+      mTotalAllocationSize(mSlabBlocksOffset + mBlocksPerSlab * mBlockStride),
+      mMemoryBlockAllocator(memoryBlockAllocator) {
+    DAWN_CHECK(mBlocksPerSlab > 0);
     // TODO(542009502): Currently only support standard alignment. So that standard malloc used by
     // MemoryBlockAllocator can return a pointer satisfies this alignment.
     DAWN_CHECK(mAllocationAlignment <= alignof(std::max_align_t));
@@ -106,9 +108,9 @@ SlabAllocatorImpl::SlabAllocatorImpl(SlabAllocatorImpl&& rhs)
       mRecycledSlabs(std::move(rhs.mRecycledSlabs)) {}
 
 SlabAllocatorImpl::~SlabAllocatorImpl() {
-    mAvailableSlabs.Destroy(mMemoryBlockAllocator.get());
-    mFullSlabs.Destroy(mMemoryBlockAllocator.get());
-    mRecycledSlabs.Destroy(mMemoryBlockAllocator.get());
+    mAvailableSlabs.Destroy(mMemoryBlockAllocator.Get());
+    mFullSlabs.Destroy(mMemoryBlockAllocator.Get());
+    mRecycledSlabs.Destroy(mMemoryBlockAllocator.Get());
 }
 
 SlabAllocatorImpl::IndexLinkNode* SlabAllocatorImpl::OffsetFrom(
@@ -211,7 +213,6 @@ void SlabAllocatorImpl::DeleteEmptySlabs() {
     };
     DeleteEmptyFromList(mRecycledSlabs);
     DeleteEmptyFromList(mAvailableSlabs);
-    mMemoryBlockAllocator->TrimMemory();
 }
 
 uint32_t SlabAllocatorImpl::CountAllocatedSlabsForTesting() const {
@@ -225,6 +226,10 @@ uint32_t SlabAllocatorImpl::CountAllocatedSlabsForTesting() const {
     };
 
     return CountSlabs(mAvailableSlabs) + CountSlabs(mRecycledSlabs) + CountSlabs(mFullSlabs);
+}
+
+uint32_t SlabAllocatorImpl::GetBlocksPerSlabForTesting() const {
+    return mBlocksPerSlab;
 }
 
 void* SlabAllocatorImpl::Allocate() {

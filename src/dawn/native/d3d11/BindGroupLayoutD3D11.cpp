@@ -40,7 +40,7 @@ ResultOrError<Ref<BindGroupLayout>> BindGroupLayout::Create(
 BindGroupLayout::BindGroupLayout(Device* device,
                                  const UnpackedPtr<BindGroupLayoutDescriptor>& descriptor)
     : BindGroupLayoutInternalBase(device, descriptor),
-      mBindGroupAllocator(MakeFrontendBindGroupAllocator<BindGroup>(4096)) {}
+      mBindGroupAllocator(MakeFrontendBindGroupAllocator<BindGroup>()) {}
 
 Ref<BindGroup> BindGroupLayout::AllocateBindGroup(
     Device* device,
