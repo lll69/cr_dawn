@@ -105,6 +105,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4646981_d30e7660",
+        "filename": "src/dawn/native/vulkan/BindGroupLayoutVk.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-04T09:20:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7b886ec6_aa4419d5",
+      "revId": "4ab20fdb37b1e31482ae16287fda2c39dba1600e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c205da4d_ffbc0eee",
@@ -136,6 +154,24 @@
       "side": 1,
       "message": "This is now moved to GetOrCreate",
       "parentUuid": "c205da4d_ffbc0eee",
+      "revId": "4ab20fdb37b1e31482ae16287fda2c39dba1600e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ff3a998_fc660f75",
+        "filename": "src/dawn/native/vulkan/BindGroupLayoutVk.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-04T09:20:20Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "bff7c69c_f92fc91c",
       "revId": "4ab20fdb37b1e31482ae16287fda2c39dba1600e",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -212,6 +248,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b0bc86fa_c8c77895",
+        "filename": "src/dawn/native/vulkan/BindGroupLayoutVk.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-04T09:20:20Z",
+      "side": 1,
+      "message": "Did you forget to push a new patchset?",
+      "parentUuid": "823bd9b0_7fc2854f",
+      "revId": "4ab20fdb37b1e31482ae16287fda2c39dba1600e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "597ed0ae_b8eab4b4",
         "filename": "src/dawn/native/vulkan/BindGroupLayoutVk.cpp",
         "patchSetId": 2
@@ -241,6 +295,24 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "597ed0ae_b8eab4b4",
+      "revId": "4ab20fdb37b1e31482ae16287fda2c39dba1600e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc249d29_ad80f68f",
+        "filename": "src/dawn/native/vulkan/BindGroupLayoutVk.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-04T09:20:20Z",
+      "side": 1,
+      "message": "Did you forget to push a new patchset?",
+      "parentUuid": "261111fa_b3bef781",
       "revId": "4ab20fdb37b1e31482ae16287fda2c39dba1600e",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
