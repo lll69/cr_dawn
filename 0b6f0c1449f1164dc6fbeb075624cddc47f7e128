@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3cef988c_4e52c937",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 30
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-04T10:22:07Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "0b6f0c1449f1164dc6fbeb075624cddc47f7e128",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ac50fbc_d227a7f7",
+        "filename": "src/dawn/native/metal/CommandBufferMTL.mm",
+        "patchSetId": 30
+      },
+      "lineNbr": 587,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-04T10:22:07Z",
+      "side": 1,
+      "message": "u-nit: this breadcrumb is also a bit unnecessary maybe.",
+      "revId": "0b6f0c1449f1164dc6fbeb075624cddc47f7e128",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b29302f_9603a049",
+        "filename": "src/dawn/native/metal/CommandBufferMTL.mm",
+        "patchSetId": 30
+      },
+      "lineNbr": 602,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-04T10:22:07Z",
+      "side": 1,
+      "message": "This makes it much more clear why the alignment is needed and the fixup here is much more local!",
+      "revId": "0b6f0c1449f1164dc6fbeb075624cddc47f7e128",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "577e66a8_956536dc",
+        "filename": "src/dawn/native/metal/CommandBufferMTL.mm",
+        "patchSetId": 30
+      },
+      "lineNbr": 630,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-04T10:22:07Z",
+      "side": 1,
+      "message": "Can we make this comment shorter and to the point? It\u0027s quite redundant in how it explains things.",
+      "revId": "0b6f0c1449f1164dc6fbeb075624cddc47f7e128",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f692623f_05313bf8",
+        "filename": "src/dawn/native/metal/CommandBufferMTL.mm",
+        "patchSetId": 30
+      },
+      "lineNbr": 638,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-04T10:22:07Z",
+      "side": 1,
+      "message": "nit: RoundUp? Or is there no constexpr version? Maybe we can use `Align`. We can also have a single function that\u0027s `constexpr AlignSizeForSetBytes` where the explanation lives, in a single place.",
+      "revId": "0b6f0c1449f1164dc6fbeb075624cddc47f7e128",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8334bd72_b379bf13",
+        "filename": "src/dawn/native/metal/ShaderModuleMTL.mm",
+        "patchSetId": 30
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-04T10:22:07Z",
+      "side": 1,
+      "message": "IDK that we need that LLM breadcrumbs comment that will go stale eventually. IMHO the function call means that we don\u0027t really need a comment because if we want to know, it\u0027s clear that we need to look at that function.",
+      "revId": "0b6f0c1449f1164dc6fbeb075624cddc47f7e128",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
