@@ -16,6 +16,29 @@
       "message": "Loko PTAL again!",
       "revId": "1eb2d1f8a1e55fde6f2d769f9c9c3b891ea8f495",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f61d328_26b6a411",
+        "filename": "src/dawn/native/vulkan/BindGroupLayoutVk.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1002831
+      },
+      "writtenOn": "2026-08-04T18:42:32Z",
+      "side": 1,
+      "message": "nit. Maybe this could be `Ref\u003c*\u003e`?, then at construction up in `GetSpecializedSetFor` we could maybe pass `std::move(specialized.allocator`?",
+      "range": {
+        "startLine": 384,
+        "startChar": 39,
+        "endLine": 384,
+        "endChar": 62
+      },
+      "revId": "1eb2d1f8a1e55fde6f2d769f9c9c3b891ea8f495",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
