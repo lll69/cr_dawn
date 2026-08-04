@@ -336,6 +336,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "704ac47e_44d5e987",
+        "filename": "src/dawn/native/vulkan/BindGroupLayoutVk.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-04T17:22:42Z",
+      "side": 1,
+      "message": "May bad, because of the line break in Gerrit I got confused and thought this was a different function. Nothing to address!",
+      "parentUuid": "df5bf735_c0d50586",
+      "revId": "4ab20fdb37b1e31482ae16287fda2c39dba1600e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "597ed0ae_b8eab4b4",
