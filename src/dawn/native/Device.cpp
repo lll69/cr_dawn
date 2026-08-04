@@ -882,6 +882,12 @@ Future DeviceBase::APIPopErrorScope(const WGPUPopErrorScopeCallbackInfo& callbac
     return {futureID};
 }
 
+bool DeviceBase::APICanImportTransferBufferFromWire() const {
+    // TODO(386255678): supports transfer buffer on more platforms.
+    return mToggles.IsEnabled(Toggle::UseTransferBufferFromWire) &&
+           HasFeature(Feature::SharedBufferMemoryFromWindowsHandle);
+}
+
 BlobCache* DeviceBase::GetBlobCache() const {
     return mBlobCache.get();
 }

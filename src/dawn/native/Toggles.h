@@ -222,6 +222,7 @@ enum class Toggle {
     ShadowCopyMapWrite,
     DisableTransientAttachment,
     AutoMapBackendBuffer,
+    UseTransferBufferFromWire,
 
     EnumCount,
     InvalidEnum = EnumCount,

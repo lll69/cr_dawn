@@ -143,8 +143,6 @@ class Client : public ClientBase {
     bool mDisconnected = false;
 };
 
-std::unique_ptr<MemoryTransferService> CreateInlineMemoryTransferService();
-
 }  // namespace dawn::wire::client
 
 #endif  // SRC_DAWN_WIRE_CLIENT_CLIENT_H_
