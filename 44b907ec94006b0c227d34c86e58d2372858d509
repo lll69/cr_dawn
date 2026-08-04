@@ -16,6 +16,201 @@
       "message": "I\u0027ve limited this change to only collapsing swizzles when necessary for stores to minimize the blast radius for a refactor CL, but this could be followed up by a change to always collapses chains on load too, or to switch swizzle views to being collapsed on creation, if we wanted to slightly clutter up sem nodes with the info. I could easily be swayed either way on those though.",
       "revId": "44b907ec94006b0c227d34c86e58d2372858d509",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea7dbfcb_ee4f358a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2026-08-04T19:00:57Z",
+      "side": 1,
+      "message": "This is a nice cleanup, thanks!",
+      "revId": "44b907ec94006b0c227d34c86e58d2372858d509",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "827d9157_b8bd48dc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2026-08-04T19:00:57Z",
+      "side": 1,
+      "message": "I like the idea of eventually collapsing chains for swizzle-loads too, but this is not urgent.",
+      "parentUuid": "f4ee9f24_6e08a5e8",
+      "revId": "44b907ec94006b0c227d34c86e58d2372858d509",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a3e17c2_86b65143",
+        "filename": "src/tint/lang/core/ir/functional_validator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1350,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2026-08-04T19:00:57Z",
+      "side": 1,
+      "message": "We can do these checks more generically in `CheckType()` (which is currently in the structural validator but will be moved here at some point). Then you don\u0027t have to do it separately for each instruction that might use a SwizzleView.",
+      "range": {
+        "startLine": 1346,
+        "startChar": 0,
+        "endLine": 1350,
+        "endChar": 5
+      },
+      "revId": "44b907ec94006b0c227d34c86e58d2372858d509",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e249353_f0c98a0a",
+        "filename": "src/tint/lang/core/ir/transform/lower_swizzle_view.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2026-08-04T19:00:57Z",
+      "side": 1,
+      "message": "Nit: This should never happen unless the module is malformed.",
+      "range": {
+        "startLine": 200,
+        "startChar": 0,
+        "endLine": 202,
+        "endChar": 9
+      },
+      "revId": "44b907ec94006b0c227d34c86e58d2372858d509",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e416c1a_e10c8a8e",
+        "filename": "src/tint/lang/core/ir/transform/lower_swizzle_view.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2026-08-04T19:00:57Z",
+      "side": 1,
+      "message": "Nit: This should never happen unless the module is malformed.",
+      "range": {
+        "startLine": 218,
+        "startChar": 0,
+        "endLine": 220,
+        "endChar": 9
+      },
+      "revId": "44b907ec94006b0c227d34c86e58d2372858d509",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9690aa78_78b04040",
+        "filename": "src/tint/lang/core/ir/transform/lower_swizzle_view.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2026-08-04T19:00:57Z",
+      "side": 1,
+      "message": "When does this one get hit?",
+      "revId": "44b907ec94006b0c227d34c86e58d2372858d509",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9215c703_8fe49e56",
+        "filename": "src/tint/lang/core/ir/transform/lower_swizzle_view.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2026-08-04T19:00:57Z",
+      "side": 1,
+      "message": "Nit: This should never happen unless the module is malformed.",
+      "range": {
+        "startLine": 260,
+        "startChar": 0,
+        "endLine": 262,
+        "endChar": 13
+      },
+      "revId": "44b907ec94006b0c227d34c86e58d2372858d509",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "543a3c90_2fcc2c06",
+        "filename": "src/tint/lang/core/ir/transform/lower_swizzle_view.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2026-08-04T19:00:57Z",
+      "side": 1,
+      "message": "Nit: Is this RHS condition possible here, since we know we are processing a SwizzleView operation?",
+      "revId": "44b907ec94006b0c227d34c86e58d2372858d509",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d2d20f9_823d5a57",
+        "filename": "src/tint/lang/core/ir/transform/lower_swizzle_view_test.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2026-08-04T19:00:57Z",
+      "side": 1,
+      "message": "I kinda feel like the result type of an `access` that takes a SwizzleView should also be a `SwizzleView`, not a pointer. It makes it more explicit that this result cannot be used anywhere a generic ptr-to-f32 can be, and slightly simplifies `IsSwizzleOrAccessToSwizzle()`.\n\nI assume it\u0027s not too hard to get ProgramToIR to do this. In fact the comment on line 891 suggests that maybe it\u0027s already happening when coming from WGSL, unless I\u0027m misreading that?",
+      "revId": "44b907ec94006b0c227d34c86e58d2372858d509",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9700e786_6009d2ec",
+        "filename": "src/tint/lang/wgsl/reader/program_to_ir/program_to_ir.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1473,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2026-08-04T19:00:57Z",
+      "side": 1,
+      "message": "Nit: Prefer doing this in `EmitModule` where we do the other properties (search \"Set properties that are used by the generated module\").",
+      "revId": "44b907ec94006b0c227d34c86e58d2372858d509",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
