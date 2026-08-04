@@ -16,6 +16,29 @@
       "message": "PTAL!",
       "revId": "e793729527d4a4b7fa7b024090a482fcfa8b3f4c",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e2195f7_69c77027",
+        "filename": "src/dawn/common/ExternalTextureParams.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 4699002
+      },
+      "writtenOn": "2026-08-04T09:59:34Z",
+      "side": 1,
+      "message": "nit: different order of cases compared to dawn.json",
+      "range": {
+        "startLine": 144,
+        "startChar": 19,
+        "endLine": 144,
+        "endChar": 50
+      },
+      "revId": "e793729527d4a4b7fa7b024090a482fcfa8b3f4c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
