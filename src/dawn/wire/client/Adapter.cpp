@@ -59,13 +59,15 @@ class RequestDeviceEvent : public TrackedEvent {
                          WGPURequestDeviceStatus status,
                          WGPUStringView message,
                          const WGPULimits* limits,
-                         Span<const WGPUFeatureName> features) {
+                         Span<const WGPUFeatureName> features,
+                         WGPUBool canImportTransferBufferFromWire) {
         DAWN_ASSERT(mDevice != nullptr);
         mStatus = status;
         mMessage = ToString(message);
         if (status == WGPURequestDeviceStatus_Success) {
             mDevice->SetLimits(FromAPI(limits));
             mDevice->SetFeatures(FromAPI(features));
+            mDevice->SetCanImportTransferBufferFromWire(canImportTransferBufferFromWire);
         }
         return WireResult::Success;
     }
@@ -309,9 +311,10 @@ WireResult Client::DoAdapterRequestDeviceCallback(ObjectId instanceId,
                                                   WGPURequestDeviceStatus status,
                                                   WGPUStringView message,
                                                   const WGPULimits* limits,
-                                                  Span<const WGPUFeatureName> features) {
+                                                  Span<const WGPUFeatureName> features,
+                                                  WGPUBool canImportTransferBufferFromWire) {
     return SetFutureReady<RequestDeviceEvent>(instanceId, future.id, status, message, limits,
-                                              features);
+                                              features, canImportTransferBufferFromWire);
 }
 
 Instance* Adapter::APIGetInstance() const {
