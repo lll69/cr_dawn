@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67888a1c_c6ce45f5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3758334
+      },
+      "writtenOn": "2026-08-04T03:25:20Z",
+      "side": 1,
+      "message": "This is the fix for oversized d3d11 immediate uniform buffer. Update the name to make it not that confused. PTAL, thanks!",
+      "revId": "e824466d63b9ca80aedc19cddf8908e1c40ba2a6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
