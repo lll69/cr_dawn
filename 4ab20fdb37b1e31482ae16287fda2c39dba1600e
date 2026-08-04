@@ -320,6 +320,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "df5bf735_c0d50586",
+        "filename": "src/dawn/native/vulkan/BindGroupLayoutVk.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 5010196
+      },
+      "writtenOn": "2026-08-04T15:14:16Z",
+      "side": 1,
+      "message": "Hi Corentin, I didn\u0027t understand the comment: \"With the allocator being created in GetOrCreate, this becomes much simpler.\"\n\nThis comment is already inside the GetOrCreate function. Can you explain me more please?",
+      "parentUuid": "aae5e7e4_30b5f221",
+      "revId": "4ab20fdb37b1e31482ae16287fda2c39dba1600e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "597ed0ae_b8eab4b4",
         "filename": "src/dawn/native/vulkan/BindGroupLayoutVk.cpp",
         "patchSetId": 2
@@ -367,6 +385,24 @@
       "side": 1,
       "message": "Did you forget to push a new patchset?",
       "parentUuid": "261111fa_b3bef781",
+      "revId": "4ab20fdb37b1e31482ae16287fda2c39dba1600e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19152696_1819aba0",
+        "filename": "src/dawn/native/vulkan/BindGroupLayoutVk.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 5010196
+      },
+      "writtenOn": "2026-08-04T15:14:16Z",
+      "side": 1,
+      "message": "Sorry, fixed it",
+      "parentUuid": "fc249d29_ad80f68f",
       "revId": "4ab20fdb37b1e31482ae16287fda2c39dba1600e",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
