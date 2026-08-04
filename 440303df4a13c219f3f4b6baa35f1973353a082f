@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c9109ca9_fc3e8b88",
+        "filename": "src/tint/lang/core/ir/transform/decompose_access.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 774,
+      "author": {
+        "id": 1002266
+      },
+      "writtenOn": "2026-08-04T19:48:45Z",
+      "side": 1,
+      "message": "This change cannot use vec3. That\u0027s for a followup change. In this change the load/store intrinsics are limited to matching type or u16/u32/i32. I agree that stride should be used when vectors are allowed. I was trying to limit the scope of this change.",
+      "parentUuid": "5e3e816b_2db860db",
+      "range": {
+        "startLine": 770,
+        "startChar": 0,
+        "endLine": 774,
+        "endChar": 85
+      },
+      "revId": "440303df4a13c219f3f4b6baa35f1973353a082f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1d8f414e_936af9fa",
         "filename": "src/tint/lang/core/ir/transform/decompose_access.cc",
         "patchSetId": 2
