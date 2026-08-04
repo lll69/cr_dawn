@@ -598,14 +598,24 @@ class ImmediateTracker : public T {
                                  lengthTracker->data[stage].data(), lengthTracker->dataSize[stage]);
         }
 
-        // Update per stage dirty size. lengthTracker always keeps last valid length of buffer
-        // sizes. Metal requires the setBytes length to cover the size of the constant-buffer struct
-        // argument, whose size is rounded up to its largest member alignment (at most 16 bytes, for
-        // vec4-class members). Rounding the upload length up to 16 bytes is a safe upper bound that
-        // satisfies this for every immediate layout (smaller alignments just over-upload
-        // harmlessly).
+        // Update per stage dirty size. Metal requires the setBytes length to cover the full size of
+        // the constant-buffer immediate struct the shader declares. Tint reports that exact size
+        // (immediate struct size, incl. alignment padding and the trailing buffer-sizes array) per
+        // stage. Also ensure the length covers the range Dawn actually wrote for the buffer sizes.
+        // If Tint didn't report a size (no immediates), fall back to a conservative 16-byte-rounded
+        // length that always covers the struct.
         for (auto stage : IterateStages(stages)) {
-            dirtySize[stage] = RoundUp(bufferSizeByteOffset + lengthTracker->dataSize[stage], 16);
+            std::optional<uint32_t> immediateStructSize;
+            if constexpr (kIsRenderImmediates) {
+                immediateStructSize =
+                    ToBackend(this->mLastPipeline)->GetImmediateDataByteSize(stage);
+            } else {
+                immediateStructSize = ToBackend(this->mLastPipeline)->GetImmediateDataByteSize();
+            }
+            uint32_t writtenLength = bufferSizeByteOffset + lengthTracker->dataSize[stage];
+            dirtySize[stage] = immediateStructSize.has_value()
+                                   ? std::max(*immediateStructSize, writtenLength)
+                                   : RoundUp(writtenLength, 16);
         }
 
         // Reset StorageBufferLengthTracker dirty stages

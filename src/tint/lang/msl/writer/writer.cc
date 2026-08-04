@@ -228,6 +228,7 @@ Result<Output> Generate(core::ir::Module& ir, const Options& options) {
     TINT_CHECK_RESULT_UNWRAP(result, Print(ir, options));
 
     result.needs_storage_buffer_sizes = raise_result.needs_storage_buffer_sizes;
+    result.immediate_data_byte_size = raise_result.immediate_data_byte_size;
     return result;
 }
 

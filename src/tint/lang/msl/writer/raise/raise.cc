@@ -57,8 +57,10 @@
 #include "src/tint/lang/core/ir/transform/vectorize_scalar_matrix_constructors.h"
 #include "src/tint/lang/core/ir/transform/vertex_pulling.h"
 #include "src/tint/lang/core/ir/transform/zero_init_workgroup_memory.h"
+#include "src/tint/lang/core/ir/var.h"
 #include "src/tint/lang/core/type/array.h"
 #include "src/tint/lang/core/type/f32.h"
+#include "src/tint/lang/core/type/pointer.h"
 #include "src/tint/lang/core/type/u32.h"
 #include "src/tint/lang/core/type/vector.h"
 #include "src/tint/lang/msl/writer/common/option_helpers.h"
@@ -232,6 +234,21 @@ Result<RaiseResult> Raise(core::ir::Module& module, const Options& options) {
         .replace_bool_with_u32 = options.workarounds.replace_workgroup_bool_with_u32,
     };
     TINT_CHECK_RESULT(raise::FixTypeLayout(module, fix_type_layout_options));
+
+    // After FixTypeLayout the immediate data variable has its final MSL memory layout, and it is
+    // still in the immediate address space (ChangeImmediateToUniform runs later). Record the byte
+    // size of its struct so the backend can upload exactly that many bytes.
+    for (auto* inst : *module.root_block) {
+        auto* var = inst->As<core::ir::Var>();
+        if (!var) {
+            continue;
+        }
+        auto* ptr = var->Result()->Type()->As<core::type::Pointer>();
+        if (ptr && ptr->AddressSpace() == core::AddressSpace::kImmediate) {
+            raise_result.immediate_data_byte_size = ptr->StoreType()->Size();
+            break;
+        }
+    }
 
     TINT_CHECK_RESULT(raise::SimdBallot(module));
 

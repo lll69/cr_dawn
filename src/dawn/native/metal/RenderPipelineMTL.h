@@ -30,7 +30,10 @@
 
 #import <Metal/Metal.h>
 
+#include <optional>
+
 #include "src/dawn/common/NSRef.h"
+#include "src/dawn/native/PerStage.h"
 #include "src/dawn/native/RenderPipeline.h"
 
 namespace dawn::native::metal {
@@ -60,6 +63,10 @@ class RenderPipeline final : public RenderPipelineBase {
 
     wgpu::ShaderStage GetStagesRequiringStorageBufferLength() const;
 
+    // The final byte size of the immediate data struct for @p stage, or nullopt if that stage uses
+    // no immediates.
+    std::optional<uint32_t> GetImmediateDataByteSize(SingleShaderStage stage) const;
+
     MaybeError InitializeImpl() override;
 
   private:
@@ -76,6 +83,7 @@ class RenderPipeline final : public RenderPipelineBase {
     PerVertexBuffer<uint32_t> mMtlVertexBufferIndices;
 
     wgpu::ShaderStage mStagesRequiringStorageBufferLength = wgpu::ShaderStage::None;
+    PerStage<std::optional<uint32_t>> mImmediateDataByteSize;
 };
 
 }  // namespace dawn::native::metal

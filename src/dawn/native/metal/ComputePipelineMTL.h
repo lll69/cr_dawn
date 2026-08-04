@@ -30,6 +30,7 @@
 
 #import <Metal/Metal.h>
 
+#include <optional>
 #include <vector>
 
 #include "src/dawn/common/NSRef.h"
@@ -52,6 +53,8 @@ class ComputePipeline final : public ComputePipelineBase {
     void Encode(id<MTLComputeCommandEncoder> encoder);
     MTLSize GetLocalWorkGroupSize() const;
     bool RequiresStorageBufferLength() const;
+    // The final byte size of the immediate data struct, or nullopt if no immediates are used.
+    std::optional<uint32_t> GetImmediateDataByteSize() const;
 
   private:
     using ComputePipelineBase::ComputePipelineBase;
@@ -60,6 +63,7 @@ class ComputePipeline final : public ComputePipelineBase {
     NSPRef<id<MTLComputePipelineState>> mMtlComputePipelineState;
     bool mRequiresStorageBufferLength;
     std::vector<uint32_t> mWorkgroupAllocations;
+    std::optional<uint32_t> mImmediateDataByteSize;
 };
 
 }  // namespace dawn::native::metal

@@ -276,6 +276,9 @@ kernel void entry(device tint_array<uint, 1>* a [[buffer(0)]], const constant ti
 }
 )");
     EXPECT_TRUE(output_.needs_storage_buffer_sizes);
+    // The immediate struct is 64 bytes of pipeline immediates (buffer_sizes_offset) followed by a
+    // one-element array<u32> of storage buffer sizes.
+    EXPECT_EQ(output_.immediate_data_byte_size, 68u);
 }
 
 TEST_F(MslWriterTest, ImmediateF16) {
@@ -305,6 +308,9 @@ kernel void entry(const constant half* v [[buffer(30)]]) {
   half const a = (*tint_module_vars.v);
 }
 )");
+    // A bare f16 immediate is a 2-byte `half`, demonstrating the size is the real struct size, not
+    // rounded up to 16 bytes.
+    EXPECT_EQ(output_.immediate_data_byte_size, 2u);
 }
 
 TEST_F(MslWriterTest, ImmediateVec3F16) {
