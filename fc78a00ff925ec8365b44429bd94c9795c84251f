@@ -1,0 +1,220 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3fc02bad_6ef0b6ee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-04T14:48:05Z",
+      "side": 1,
+      "message": "LGTM!",
+      "revId": "fc78a00ff925ec8365b44429bd94c9795c84251f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15808f23_d773dc8b",
+        "filename": "src/utils/span.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-04T14:48:05Z",
+      "side": 1,
+      "message": "Maybe we can DAWN_CHECK that the size is the same as Extent and remove the check at [1][2][3][4]",
+      "revId": "fc78a00ff925ec8365b44429bd94c9795c84251f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4af0dcd4_5e92cab7",
+        "filename": "src/utils/span.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-04T14:48:05Z",
+      "side": 1,
+      "message": "[1]",
+      "revId": "fc78a00ff925ec8365b44429bd94c9795c84251f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ac2d9ab_e88146a9",
+        "filename": "src/utils/span.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-04T14:48:05Z",
+      "side": 1,
+      "message": "[2]",
+      "revId": "fc78a00ff925ec8365b44429bd94c9795c84251f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dab3c384_3d1098b5",
+        "filename": "src/utils/span.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-04T14:48:05Z",
+      "side": 1,
+      "message": "[3]",
+      "revId": "fc78a00ff925ec8365b44429bd94c9795c84251f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb73a418_0f33a2b8",
+        "filename": "src/utils/span.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-04T14:48:05Z",
+      "side": 1,
+      "message": "[4]",
+      "revId": "fc78a00ff925ec8365b44429bd94c9795c84251f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7d9b6f5_489796e4",
+        "filename": "src/utils/span.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-04T14:48:05Z",
+      "side": 1,
+      "message": "WDYT of making this the default for this template argument such that we don\u0027t need to specify it all the time (there\u0027s like 20 occurrences of it.)",
+      "range": {
+        "startLine": 415,
+        "startChar": 51,
+        "endLine": 415,
+        "endChar": 71
+      },
+      "revId": "fc78a00ff925ec8365b44429bd94c9795c84251f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b4c0313_357b5ba7",
+        "filename": "src/utils/span.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 568,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-04T14:48:05Z",
+      "side": 1,
+      "message": "This is redundant with `LegalByteReinterpretAs` so maybe it can be skipped? (or is it here for documentation?)",
+      "revId": "fc78a00ff925ec8365b44429bd94c9795c84251f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43efb42e_2ac13764",
+        "filename": "src/utils/span.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 611,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-04T14:48:05Z",
+      "side": 1,
+      "message": "nit: all the functions below could use `auto` to remove some of the noise (but we\u0027ll need a `static_assert` of the type in tests if we do that.)",
+      "revId": "fc78a00ff925ec8365b44429bd94c9795c84251f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46d014ff_f753871b",
+        "filename": "src/utils/span.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 627,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-04T14:48:05Z",
+      "side": 1,
+      "message": "nit: we could use a computed fixed extent for SpanAsBytes in order to avoid a DAWN_CHECK, ditto below.",
+      "range": {
+        "startLine": 627,
+        "startChar": 11,
+        "endLine": 627,
+        "endChar": 22
+      },
+      "revId": "fc78a00ff925ec8365b44429bd94c9795c84251f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35f92408_2fbc6a44",
+        "filename": "src/utils/span_nocompile.nc",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-04T14:48:05Z",
+      "side": 1,
+      "message": "Can we add tests here as well? We don\u0027t have a check that typed integers are still required for fixed extent spans. (esp. for constructors?)",
+      "revId": "fc78a00ff925ec8365b44429bd94c9795c84251f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac2bfbd1_4688aa83",
+        "filename": "src/utils/typed_integer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-04T14:48:05Z",
+      "side": 1,
+      "message": "Can we find a way to not have to expose this?",
+      "revId": "fc78a00ff925ec8365b44429bd94c9795c84251f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
