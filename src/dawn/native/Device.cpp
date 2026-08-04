@@ -2704,7 +2704,6 @@ bool DeviceBase::ReduceMemoryUsage() {
         return false;
     }
     GetDynamicUploader()->Deallocate(GetQueue()->GetCompletedCommandSerial(), /*freeAll=*/true);
-    mMemoryBlockAllocator->TrimMemory();
     mInternalPipelineStore->ResetScratchBuffers();
     mTemporaryUniformBuffer = nullptr;
 
@@ -2713,6 +2712,8 @@ bool DeviceBase::ReduceMemoryUsage() {
     });
 
     mErrorScopeStacks.Use([](auto errorScopeStacks) { TrimErrorScopeStacks(*errorScopeStacks); });
+
+    mMemoryBlockAllocator->TrimMemory();
 
     // TODO(crbug.com/398193014): This could return a future to wait on instead of just a bool
     // saying there is work to wait on.
