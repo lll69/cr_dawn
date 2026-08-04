@@ -51,6 +51,24 @@
       "parentUuid": "24a1f997_2e588283",
       "revId": "771ce8ba6bd6ce64bafa2ec98dc458b0eeb4c055",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c8d0519_e84d1839",
+        "filename": "generator/templates/dawn/wire/WireCmd.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 510,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-04T09:12:40Z",
+      "side": 1,
+      "message": "It answers it, thanks!",
+      "parentUuid": "7e693dc5_9e632ab2",
+      "revId": "771ce8ba6bd6ce64bafa2ec98dc458b0eeb4c055",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
