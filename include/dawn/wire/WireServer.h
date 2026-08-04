@@ -42,6 +42,12 @@ namespace dawn::wire {
 namespace server {
 class Server;
 class MemoryTransferService;
+
+// Create an InlineMemoryTransferService for testing. Note that when NullMemoryTransferService is
+// used, `DeserializeTransferBuffer` will always return nullptr, indicating that we cannot import a
+// TransferBuffer into Dawn in wire server and should call `CreateMemoryHandle` instead.
+std::unique_ptr<MemoryTransferService> CreateInlineMemoryTransferService(
+    std::shared_ptr<TransferBufferManager> transferBufferManager = {});
 }  // namespace server
 
 struct DAWN_WIRE_EXPORT WireServerDescriptor {
@@ -143,6 +149,33 @@ class DAWN_WIRE_EXPORT MemoryTransferService {
         MemoryHandle(const MemoryHandle&) = delete;
         MemoryHandle& operator=(const MemoryHandle&) = delete;
     };
+
+    // Wraps a TransferBuffer and a WGPUSharedBufferMemory that is created from the TransferBuffer.
+    // In Chromium we should implement a TransferBuffer created with a `gpu::Buffer`.
+    class DAWN_WIRE_EXPORT TransferBuffer {
+      public:
+        virtual ~TransferBuffer();
+        virtual void Release();
+
+        bool IsEmpty() const;
+
+        // Return the WGPUSharedBufferMemory owned by this TransferBuffer, or nullptr if it has
+        // not been created yet.
+        WGPUSharedBufferMemory GetSharedBufferMemory() const;
+
+      protected:
+        WGPUSharedBufferMemory mSharedBufferMemory = nullptr;
+    };
+
+    // Deserialize a client-serialized transfer buffer from the given payload. The returned
+    // TransferBuffer imports the shared memory as a WGPUSharedBufferMemory on the given device.
+    // In Chromium we should implement this function to create a TransferBuffer with a `gpu::Buffer`
+    // and import it into Dawn as a WGPUSharedBufferMemory.
+    virtual std::unique_ptr<TransferBuffer> DeserializeTransferBuffer(
+        std::span<const std::byte> deserializeData,
+        size_t bufferSize,
+        const DawnProcTable* procs,
+        WGPUDevice device);
 
   private:
     MemoryTransferService(const MemoryTransferService&) = delete;

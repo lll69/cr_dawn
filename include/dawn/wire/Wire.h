@@ -32,6 +32,7 @@
 
 #include <cstdint>
 #include <limits>
+#include <memory>
 #include <optional>
 #include <span>
 
@@ -73,6 +74,48 @@ struct Handle {
 
     bool operator==(const Handle& other) const = default;
 };
+
+// Currently `TransferBufferHandle` and `TransferBufferManager` are only needed in inline memory
+// transfer services for the Dawn tests on Windows. In Chromium we don't need them because we can
+// allocate a TransferBuffer with existing `MappedMemoryManager`, and we can pass the information to
+// the wire server with the struct `MemoryTransferHandle`.
+// An identifier serialized between client and server to locate a shared buffer in Dawn tests.
+struct DAWN_WIRE_EXPORT TransferBufferHandle {
+    uint64_t id;
+    size_t size;
+};
+
+// Manages a set of transfer buffers that can be shared between the client and server in Dawn tests.
+// Each buffer is identified by an id and is reference counted. We can query the pointer, the size
+// and the underlying file handle of the buffer from TransferBufferManager.
+class DAWN_WIRE_EXPORT TransferBufferManager {
+  public:
+    TransferBufferManager();
+    virtual ~TransferBufferManager();
+
+    virtual uint64_t CreateBuffer(size_t size) = 0;
+
+    virtual bool HasBuffer(uint64_t id) const = 0;
+
+    // Increments the reference count of the buffer.
+    virtual void AddBufferRef(uint64_t id) = 0;
+
+    // Decrements the reference count of the buffer. Destroys the buffer when it reaches 0.
+    virtual void ReleaseBuffer(uint64_t id) = 0;
+
+    virtual uint32_t GetBufferRef(uint64_t id) const = 0;
+
+    // Looks up a previously created buffer by ID. Returns an empty span if not found.
+    virtual std::span<uint8_t> GetBufferPointer(uint64_t id) const = 0;
+
+    // Returns the size of a previously created buffer. Returns 0 if not found.
+    virtual size_t GetBufferSize(uint64_t id) const = 0;
+
+    // Returns the underlying handle of the buffer.
+    virtual void* GeBufferHandle(uint64_t id) const = 0;
+};
+
+std::shared_ptr<TransferBufferManager> CreateTransferBufferManager();
 
 }  // namespace dawn::wire
 

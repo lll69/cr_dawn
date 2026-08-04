@@ -323,6 +323,12 @@ class DeviceBase : public ErrorSink,
     void APIPushErrorScope(wgpu::ErrorFilter filter);
     Future APIPopErrorScope(const WGPUPopErrorScopeCallbackInfo& callbackInfo);
 
+    // Returns true if the device supports importing a TransferBuffer from Dawn wire into Dawn
+    // native as a SharedBufferMemory. It returns true when the backend supports importing a
+    // TransferBuffer as a SharedBufferMemory and the toggle `use_transfer_buffer_from_wire` is
+    // enabled.
+    bool APICanImportTransferBufferFromWire() const;
+
     MaybeError ValidateIsAlive() const;
 
     BlobCache* GetBlobCache() const;

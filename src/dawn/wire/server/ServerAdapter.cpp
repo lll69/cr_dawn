@@ -132,6 +132,8 @@ void Server::OnRequestDeviceCallback(RequestDeviceUserdata* data,
     mProcs->deviceGetLimits(device, &limits);
     cmd.limits = &limits;
 
+    cmd.canImportTransferBufferFromWire = mProcs->deviceCanImportTransferBufferFromWire(device);
+
     // Assign the handle and allocated status if the device is created successfully.
     Known<WGPUDevice> reservation;
     if (FillReservation(data->device, device, &reservation) == WireResult::FatalError) {
