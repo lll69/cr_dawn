@@ -1,0 +1,146 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c83f9029_01e921fb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 26
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-04T10:12:44Z",
+      "side": 1,
+      "message": "LGTM, though the end2end tests are lacking structure a bit, which makes it hard to follow the intent at a glance.",
+      "revId": "2dbf224cbb71d8d2bc10305033e6f524805a1ff7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9815251e_697fd7d2",
+        "filename": "src/dawn/tests/end2end/MultisampledRenderingTests.cpp",
+        "patchSetId": 26
+      },
+      "lineNbr": 1634,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-04T10:12:44Z",
+      "side": 1,
+      "message": "It\u0027s a bit much to add that here when it\u0027s used in a single test. It is also overwritten in that test anyway????",
+      "range": {
+        "startLine": 1630,
+        "startChar": 1,
+        "endLine": 1634,
+        "endChar": 1
+      },
+      "revId": "2dbf224cbb71d8d2bc10305033e6f524805a1ff7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "724fca06_2915f223",
+        "filename": "src/dawn/tests/end2end/MultisampledRenderingTests.cpp",
+        "patchSetId": 26
+      },
+      "lineNbr": 1814,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-04T10:12:44Z",
+      "side": 1,
+      "message": "Can we highlight what in the setup is different from the MSRTSS test above?",
+      "revId": "2dbf224cbb71d8d2bc10305033e6f524805a1ff7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1d545ac_105b6f80",
+        "filename": "src/dawn/tests/unittests/validation/RenderPassDescriptorValidationTests.cpp",
+        "patchSetId": 26
+      },
+      "lineNbr": 1905,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-04T10:12:44Z",
+      "side": 1,
+      "message": "What about (non-null, null), is that supposed to work? We should have a test for it.",
+      "revId": "2dbf224cbb71d8d2bc10305033e6f524805a1ff7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "993b8e07_f96cde72",
+        "filename": "src/dawn/tests/unittests/validation/RenderPassDescriptorValidationTests.cpp",
+        "patchSetId": 26
+      },
+      "lineNbr": 1958,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-04T10:12:44Z",
+      "side": 1,
+      "message": "The test name and the comment should be updated to better call out what is being tested. We could also merge this into `ColorAttachmentNull` to have a single `MultipleColorAttachments` test.",
+      "revId": "2dbf224cbb71d8d2bc10305033e6f524805a1ff7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e5e3c94_23279dff",
+        "filename": "src/dawn/tests/unittests/validation/RenderPassDescriptorValidationTests.cpp",
+        "patchSetId": 26
+      },
+      "lineNbr": 1963,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-04T10:12:44Z",
+      "side": 1,
+      "message": "u-nit: the block is unnecessary since there is a single subtest.",
+      "revId": "2dbf224cbb71d8d2bc10305033e6f524805a1ff7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9234da52_e8e61548",
+        "filename": "src/dawn/tests/unittests/validation/RenderPassDescriptorValidationTests.cpp",
+        "patchSetId": 26
+      },
+      "lineNbr": 2005,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-04T10:12:44Z",
+      "side": 1,
+      "message": "To show that the difference is only the sample count.\n\n```suggestion\n    // Create depth stencil texture with sample count \u003d 1 and TransientAttachment usage.\n```",
+      "revId": "2dbf224cbb71d8d2bc10305033e6f524805a1ff7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3c4a32c_bc9e1bbf",
+        "filename": "src/dawn/tests/unittests/validation/RenderPassDescriptorValidationTests.cpp",
+        "patchSetId": 26
+      },
+      "lineNbr": 2024,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-04T10:12:44Z",
+      "side": 1,
+      "message": "nit: could we have both a control and an error case?",
+      "revId": "2dbf224cbb71d8d2bc10305033e6f524805a1ff7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
