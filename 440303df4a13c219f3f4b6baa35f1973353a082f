@@ -18,6 +18,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f7f4498_a8041a4a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2026-08-04T19:54:42Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "5c226e51_89b09a3e",
+      "revId": "440303df4a13c219f3f4b6baa35f1973353a082f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5e3e816b_2db860db",
@@ -65,6 +83,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1a19c4c_f585078c",
+        "filename": "src/tint/lang/core/ir/transform/decompose_access.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 774,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2026-08-04T19:54:42Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "c9109ca9_fc3e8b88",
+      "range": {
+        "startLine": 770,
+        "startChar": 0,
+        "endLine": 774,
+        "endChar": 85
+      },
+      "revId": "440303df4a13c219f3f4b6baa35f1973353a082f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1d8f414e_936af9fa",
@@ -78,6 +120,30 @@
       "writtenOn": "2026-08-04T17:46:59Z",
       "side": 1,
       "message": "As above, I think we should be using array stride and also can avoid the divide instruction.",
+      "range": {
+        "startLine": 783,
+        "startChar": 0,
+        "endLine": 788,
+        "endChar": 91
+      },
+      "revId": "440303df4a13c219f3f4b6baa35f1973353a082f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40e14ab8_61960b92",
+        "filename": "src/tint/lang/core/ir/transform/decompose_access.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 788,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2026-08-04T19:54:42Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "1d8f414e_936af9fa",
       "range": {
         "startLine": 783,
         "startChar": 0,
