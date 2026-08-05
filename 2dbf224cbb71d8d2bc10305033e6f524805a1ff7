@@ -41,6 +41,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e327482e_031519c5",
+        "filename": "src/dawn/tests/end2end/MultisampledRenderingTests.cpp",
+        "patchSetId": 26
+      },
+      "lineNbr": 1634,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2026-08-05T20:26:24Z",
+      "side": 1,
+      "message": "OK, I\u0027ve changed the `CreateComboRenderPassDescriptorForDepth()` `testDepth` boolean to explicitly pass in the depth/stencil attachment to be used (or null). This makes it more symmetrical with the other attachment parameters: tests that need a bespoke attachment will pass it in, while others will pass mDepthStencilView.",
+      "parentUuid": "9815251e_697fd7d2",
+      "range": {
+        "startLine": 1630,
+        "startChar": 1,
+        "endLine": 1634,
+        "endChar": 1
+      },
+      "revId": "2dbf224cbb71d8d2bc10305033e6f524805a1ff7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "724fca06_2915f223",
@@ -54,6 +78,24 @@
       "writtenOn": "2026-08-04T10:12:44Z",
       "side": 1,
       "message": "Can we highlight what in the setup is different from the MSRTSS test above?",
+      "revId": "2dbf224cbb71d8d2bc10305033e6f524805a1ff7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86246fe2_5f63f843",
+        "filename": "src/dawn/tests/end2end/MultisampledRenderingTests.cpp",
+        "patchSetId": 26
+      },
+      "lineNbr": 1814,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2026-08-05T20:26:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "724fca06_2915f223",
       "revId": "2dbf224cbb71d8d2bc10305033e6f524805a1ff7",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -75,6 +117,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e728b74f_466141d9",
+        "filename": "src/dawn/tests/unittests/validation/RenderPassDescriptorValidationTests.cpp",
+        "patchSetId": 26
+      },
+      "lineNbr": 1905,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2026-08-05T20:26:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c1d545ac_105b6f80",
+      "revId": "2dbf224cbb71d8d2bc10305033e6f524805a1ff7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "993b8e07_f96cde72",
@@ -88,6 +148,24 @@
       "writtenOn": "2026-08-04T10:12:44Z",
       "side": 1,
       "message": "The test name and the comment should be updated to better call out what is being tested. We could also merge this into `ColorAttachmentNull` to have a single `MultipleColorAttachments` test.",
+      "revId": "2dbf224cbb71d8d2bc10305033e6f524805a1ff7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "629f2195_639bad13",
+        "filename": "src/dawn/tests/unittests/validation/RenderPassDescriptorValidationTests.cpp",
+        "patchSetId": 26
+      },
+      "lineNbr": 1958,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2026-08-05T20:26:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "993b8e07_f96cde72",
       "revId": "2dbf224cbb71d8d2bc10305033e6f524805a1ff7",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -109,6 +187,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "24f6b8d8_3574f245",
+        "filename": "src/dawn/tests/unittests/validation/RenderPassDescriptorValidationTests.cpp",
+        "patchSetId": 26
+      },
+      "lineNbr": 1963,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2026-08-05T20:26:24Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "1e5e3c94_23279dff",
+      "revId": "2dbf224cbb71d8d2bc10305033e6f524805a1ff7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9234da52_e8e61548",
@@ -126,6 +222,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "49539947_b810de19",
+        "filename": "src/dawn/tests/unittests/validation/RenderPassDescriptorValidationTests.cpp",
+        "patchSetId": 26
+      },
+      "lineNbr": 2005,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2026-08-05T20:26:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9234da52_e8e61548",
+      "revId": "2dbf224cbb71d8d2bc10305033e6f524805a1ff7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b3c4a32c_bc9e1bbf",
@@ -139,6 +253,24 @@
       "writtenOn": "2026-08-04T10:12:44Z",
       "side": 1,
       "message": "nit: could we have both a control and an error case?",
+      "revId": "2dbf224cbb71d8d2bc10305033e6f524805a1ff7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0cacb9e_83ea0a32",
+        "filename": "src/dawn/tests/unittests/validation/RenderPassDescriptorValidationTests.cpp",
+        "patchSetId": 26
+      },
+      "lineNbr": 2024,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2026-08-05T20:26:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b3c4a32c_bc9e1bbf",
       "revId": "2dbf224cbb71d8d2bc10305033e6f524805a1ff7",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }

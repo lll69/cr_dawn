@@ -212,6 +212,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "838e3cf0_3c7eeb6a",
+        "filename": "src/dawn/native/opengl/TextureGL.cpp",
+        "patchSetId": 22
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2026-08-05T20:26:24Z",
+      "side": 1,
+      "message": "Marked as resolved.",
+      "parentUuid": "56d44827_ec58ad1c",
+      "revId": "d218e9a2ac5e0365f76134ecfa2865b8d17354ec",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "988204bc_a2d40c02",
