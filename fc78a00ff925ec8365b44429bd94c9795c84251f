@@ -285,6 +285,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a353a85_7c80d683",
+        "filename": "src/utils/span.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 627,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-05T09:37:00Z",
+      "side": 1,
+      "message": "Never mind, I thought this would take the fixed extent span constructor that takes a size and CHECKs it, but that\u0027s not the case.",
+      "parentUuid": "6d4664c5_16efdba7",
+      "range": {
+        "startLine": 627,
+        "startChar": 11,
+        "endLine": 627,
+        "endChar": 22
+      },
+      "revId": "fc78a00ff925ec8365b44429bd94c9795c84251f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "35f92408_2fbc6a44",
@@ -351,6 +375,24 @@
       "side": 1,
       "message": "Yea, I am also quite uncomfortable with this change... I think our options are to keep this as is, or the alternative is to make the `Extent` template argument ALWAYS a `size_t`, and then do checks w.r.t to the underlying `Index` type in the templating. This would change the typed fixed spans from looking something like `ityp::span\u003cIndex, int, Index{3u}\u003e` to `ityp::span\u003cIndex, int, 3\u003e`. I don\u0027t think that is TOO bad, but it does change what the constructors for typed spans would look like and the tests at [a]. WDYT?\n\nFor context, to keep it the way it is, it was necessary to make it public because otherwise the compiler complains that the `Extent` template argument is a NTTP and requires that all members are public. (I didn\u0027t realize this restriction and Gemini was the one that pointer me to the documentation about it... It also said that apparently there\u0027s hope of this restriction being lifted in C++26, but not really relevant to us for a while.)",
       "parentUuid": "ac2bfbd1_4688aa83",
+      "revId": "fc78a00ff925ec8365b44429bd94c9795c84251f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ce4b193_ee07c1c0",
+        "filename": "src/utils/typed_integer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-05T09:37:00Z",
+      "side": 1,
+      "message": "Let\u0027s have a comment about that here to explain it, it\u0027s quite surprising when you don\u0027t know this corner of C++. We should really keep the NTTP though instead of size_t.",
+      "parentUuid": "bab9b197_7e7a374f",
       "revId": "fc78a00ff925ec8365b44429bd94c9795c84251f",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }

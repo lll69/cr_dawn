@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "edb0f15a_5200fbc3",
+        "filename": "src/utils/span.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-05T09:37:00Z",
+      "side": 1,
+      "message": "This is a behavior that\u0027s different from std::span, can we call it out in one of the DIFF comments?",
+      "revId": "c872020f87b384da31157769268ea696243c8fc7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
