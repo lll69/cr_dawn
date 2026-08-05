@@ -140,15 +140,16 @@ static const char sRenderValidationShaderSource[] = DAWN_MULTILINE(
         data: array<u32>,
     }
 
+    var<immediate> drawConstants: MultiDrawConstants;
+
     // We have two entry points, which use different descriptors at binding 0.
     // Even though they are overlapping, we only use one for each entry point.
     @group(0) @binding(0) var<storage, read> batch: BatchInfo;
-    @group(0) @binding(0) var<storage, read> drawConstants: MultiDrawConstants;
+    @group(0) @binding(0) var<storage, read_write> indirectDrawCount : IndirectParams;
     @group(0) @binding(1) var<storage, read_write> inputParams: IndirectParams;
     @group(0) @binding(2) var<storage, read_write> outputParams: IndirectParams;
     // Although the drawCountBuffer only has a u32 value, it is stored in a buffer
     // to allow for offsetting the buffer in the shader.
-    @group(0) @binding(3) var<storage, read_write> indirectDrawCount : IndirectParams;
 
     fn numIndirectParamsPerDrawCallInput(flags : u32) -> u32 {
         // Indexed Draw has an extra parameter (firstIndex)
@@ -413,10 +414,9 @@ ResultOrError<ComputePipelineBase*> GetOrCreateMultiDrawValidationPipeline(Devic
             CreateRenderValidationPipelines(
                 device, "validate_multi_draw",
                 {
-                    {0, wgpu::ShaderStage::Compute, wgpu::BufferBindingType::ReadOnlyStorage},
+                    {0, wgpu::ShaderStage::Compute, kInternalStorageBufferBinding},
                     {1, wgpu::ShaderStage::Compute, kInternalStorageBufferBinding},
                     {2, wgpu::ShaderStage::Compute, wgpu::BufferBindingType::Storage},
-                    {3, wgpu::ShaderStage::Compute, kInternalStorageBufferBinding},
                 }));
     }
     return store->multiDrawValidationPipeline.Get();
@@ -631,10 +631,6 @@ MaybeError EncodeIndirectDrawValidationCommands(DeviceBase* device,
     for (const Pass& pass : passes) {
         requiredBatchDataBufferSize = std::max(requiredBatchDataBufferSize, pass.batchDataSize);
     }
-    // Needs to at least be able to store a MultiDrawConstants struct for the multi draw
-    // validation.
-    requiredBatchDataBufferSize =
-        std::max(requiredBatchDataBufferSize, static_cast<uint64_t>(sizeof(MultiDrawConstants)));
 
     DAWN_TRY(outputParamsBuffer.EnsureCapacity(outputParamsSize));
     DAWN_TRY(batchDataBuffer.EnsureCapacity(requiredBatchDataBufferSize));
@@ -745,19 +741,16 @@ MaybeError EncodeIndirectDrawValidationCommands(DeviceBase* device,
         }
     }
     if (!multiDraws.empty() && !skipMultiDrawValidation) {
-        ScratchBuffer& drawConstantsBuffer = store->scratchStorage;
-
         ComputePipelineBase* pipeline;
         DAWN_TRY_ASSIGN(pipeline, GetOrCreateMultiDrawValidationPipeline(device));
 
         Ref<BindGroupLayoutBase> layout;
         DAWN_TRY_ASSIGN(layout, pipeline->GetBindGroupLayout(0));
 
-        std::array<BindGroupEntry, 4> bindings;
+        std::array<BindGroupEntry, 3> bindings;
 
-        BindGroupEntry& drawConstantsBinding = bindings[0];
-        drawConstantsBinding.binding = 0;
-        drawConstantsBinding.buffer = drawConstantsBuffer.GetBuffer();
+        BindGroupEntry& drawCountBinding = bindings[0];
+        drawCountBinding.binding = 0;
 
         BindGroupEntry& inputIndirectBinding = bindings[1];
         inputIndirectBinding.binding = 1;
@@ -765,9 +758,6 @@ MaybeError EncodeIndirectDrawValidationCommands(DeviceBase* device,
         BindGroupEntry& outputParamsBinding = bindings[2];
         outputParamsBinding.binding = 2;
         outputParamsBinding.buffer = outputParamsBuffer.GetBuffer();
-
-        BindGroupEntry& drawCountBinding = bindings[3];
-        drawCountBinding.binding = 3;
 
         BindGroupDescriptor bindGroupDescriptor = {};
         bindGroupDescriptor.layout = layout.Get();
@@ -858,12 +848,10 @@ MaybeError EncodeIndirectDrawValidationCommands(DeviceBase* device,
             Ref<BindGroupBase> bindGroup;
             DAWN_TRY_ASSIGN(bindGroup, device->CreateBindGroup(&bindGroupDescriptor));
 
-            commandEncoder->APIWriteBuffer(drawConstantsBuffer.GetBuffer(), 0,
-                                           ByteSpanFromRef(drawConstants));
-
             Ref<ComputePassEncoder> passEncoder = commandEncoder->BeginComputePass();
             passEncoder->APISetPipeline(pipeline);
             passEncoder->APISetBindGroup(0, bindGroup.Get());
+            passEncoder->APISetImmediates(0, ByteSpanFromRef(drawConstants));
 
             uint32_t workgroupCount = cmd->maxDrawCount / kWorkgroupSize;
             // Integer division rounds down so adding 1 if there is a remainder.
