@@ -48,6 +48,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6bb26cf_ddfdb829",
+        "filename": "src/dawn/native/Buffer.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-05T15:34:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f95dc6e8_2cc2f273",
+      "range": {
+        "startLine": 166,
+        "startChar": 27,
+        "endLine": 166,
+        "endChar": 52
+      },
+      "revId": "ff2aee8b705246348accc57c5d2ace83e686c594",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d26cbd26_a2a51111",
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "Removed `writable`. If we need a const version in the future, it can be called `GetConstMappedRange` like in `webgpu.h`.",
       "parentUuid": "d26cbd26_a2a51111",
+      "range": {
+        "startLine": 169,
+        "startChar": 40,
+        "endLine": 169,
+        "endChar": 48
+      },
+      "revId": "ff2aee8b705246348accc57c5d2ace83e686c594",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "276dcc36_712cf8c6",
+        "filename": "src/dawn/native/Buffer.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-05T15:34:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ed631af_aab47bc1",
       "range": {
         "startLine": 169,
         "startChar": 40,
