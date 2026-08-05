@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e601443_e0d9a7b0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001591
+      },
+      "writtenOn": "2026-08-05T22:13:05Z",
+      "side": 1,
+      "message": "LGTM! Thanks for boiling this down to a minimal repro. I don\u0027t believe we have any Xclipse bots, so no need to put a skip in.",
+      "revId": "ad74516e9226da0082647f9720784657cef97046",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
