@@ -41,6 +41,7 @@
 #include "src/tint/utils/math/math.h"
 #include "src/tint/utils/memory/aligned_storage.h"
 #include "src/tint/utils/rtti/traits.h"
+#include "src/utils/span.h"
 
 // This file implements a custom STL style container & iterator in a performant manner, using
 // C-style data access. It is not unexpected that -Wunsafe-buffer-usage triggers in this code, since
@@ -661,16 +662,15 @@ class HashmapBase {
             static_assert(std::is_trivial_v<Node>,
                           "Node is not trivial, and will require construction / destruction");
             constexpr size_t kAllocationSize = RoundUp(alignof(Node), sizeof(Allocation));
-            auto* memory =
-                reinterpret_cast<std::byte*>(malloc(kAllocationSize + sizeof(Node) * count));
-            TINT_ASSERT(memory) << "out of memory";
-            auto* nodes_allocation = Bitcast<Allocation*>(memory);
+            const size_t total_size = kAllocationSize + sizeof(Node) * count;
+            dawn::Span<std::byte> memory(HeapArray<std::byte>(total_size));
+            TINT_ASSERT(memory.data()) << "out of memory";
+            auto* nodes_allocation = Bitcast<Allocation*>(memory.data());
             nodes_allocation->next = allocations_;
             allocations_ = nodes_allocation;
 
-            auto* nodes = Bitcast<Node*>(memory + kAllocationSize);
-            for (size_t i = 0; i < count; i++) {
-                Add(&nodes[i]);
+            for (Node& node : ReinterpretSpan<Node>(memory.subspan(kAllocationSize))) {
+                Add(node);
             }
         }
     };
