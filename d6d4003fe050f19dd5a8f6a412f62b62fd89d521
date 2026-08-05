@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4ff207e_5b0ce06b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4549472
+      },
+      "writtenOn": "2026-08-05T11:23:22Z",
+      "side": 1,
+      "message": "I also have a forward fix: https://dawn-review.googlesource.com/c/dawn/+/329976",
+      "revId": "d6d4003fe050f19dd5a8f6a412f62b62fd89d521",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
