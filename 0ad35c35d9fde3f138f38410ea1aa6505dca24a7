@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40a1e22e_e0253911",
+        "filename": "src/dawn/native/d3d/SwapChainD3D.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2026-08-05T23:36:47Z",
+      "side": 1,
+      "message": "TIL COM interface and IUnknown (should not use virtual destructor):\nhttps://learn.microsoft.com/en-us/windows/win32/api/unknwn/nn-unknwn-iunknown\nhttps://stackoverflow.com/questions/27289202/virtual-destructor-on-iuknown-derived-interfaces",
+      "revId": "0ad35c35d9fde3f138f38410ea1aa6505dca24a7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d017e23_e0cea03b",
+        "filename": "src/dawn/native/stream/Sink.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2026-08-05T23:36:47Z",
+      "side": 1,
+      "message": "TIL [rule of 5](https://en.cppreference.com/cpp/language/rule_of_three) [1]",
+      "revId": "0ad35c35d9fde3f138f38410ea1aa6505dca24a7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13919ee6_8b3f36d2",
+        "filename": "src/dawn/native/stream/Source.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2026-08-05T23:36:47Z",
+      "side": 1,
+      "message": "ditto [1]",
+      "revId": "0ad35c35d9fde3f138f38410ea1aa6505dca24a7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
