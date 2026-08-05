@@ -35,6 +35,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "562e2af7_570087b2",
+        "filename": "src/dawn/native/metal/CommandBufferMTL.mm",
+        "patchSetId": 30
+      },
+      "lineNbr": 587,
+      "author": {
+        "id": 3758334
+      },
+      "writtenOn": "2026-08-05T08:34:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ac50fbc_d227a7f7",
+      "revId": "0b6f0c1449f1164dc6fbeb075624cddc47f7e128",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7b29302f_9603a049",
@@ -48,6 +66,24 @@
       "writtenOn": "2026-08-04T10:22:07Z",
       "side": 1,
       "message": "This makes it much more clear why the alignment is needed and the fixup here is much more local!",
+      "revId": "0b6f0c1449f1164dc6fbeb075624cddc47f7e128",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "705d4d6b_9dfc2fc9",
+        "filename": "src/dawn/native/metal/CommandBufferMTL.mm",
+        "patchSetId": 30
+      },
+      "lineNbr": 602,
+      "author": {
+        "id": 3758334
+      },
+      "writtenOn": "2026-08-05T08:34:52Z",
+      "side": 1,
+      "message": "Move the comments to the new added kSetBytesAlignment",
+      "parentUuid": "7b29302f_9603a049",
       "revId": "0b6f0c1449f1164dc6fbeb075624cddc47f7e128",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -69,6 +105,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ea37b31_dd9966a9",
+        "filename": "src/dawn/native/metal/CommandBufferMTL.mm",
+        "patchSetId": 30
+      },
+      "lineNbr": 630,
+      "author": {
+        "id": 3758334
+      },
+      "writtenOn": "2026-08-05T08:34:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "577e66a8_956536dc",
+      "revId": "0b6f0c1449f1164dc6fbeb075624cddc47f7e128",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f692623f_05313bf8",
@@ -86,6 +140,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1b25bf0_74e897ef",
+        "filename": "src/dawn/native/metal/CommandBufferMTL.mm",
+        "patchSetId": 30
+      },
+      "lineNbr": 638,
+      "author": {
+        "id": 3758334
+      },
+      "writtenOn": "2026-08-05T08:34:52Z",
+      "side": 1,
+      "message": "Redundent implementation of `Align` in this CL https://dawn-review.googlesource.com/c/dawn/+/329755",
+      "parentUuid": "f692623f_05313bf8",
+      "revId": "0b6f0c1449f1164dc6fbeb075624cddc47f7e128",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8334bd72_b379bf13",
@@ -99,6 +171,24 @@
       "writtenOn": "2026-08-04T10:22:07Z",
       "side": 1,
       "message": "IDK that we need that LLM breadcrumbs comment that will go stale eventually. IMHO the function call means that we don\u0027t really need a comment because if we want to know, it\u0027s clear that we need to look at that function.",
+      "revId": "0b6f0c1449f1164dc6fbeb075624cddc47f7e128",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9abe252e_3ffa2689",
+        "filename": "src/dawn/native/metal/ShaderModuleMTL.mm",
+        "patchSetId": 30
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 3758334
+      },
+      "writtenOn": "2026-08-05T08:34:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8334bd72_b379bf13",
       "revId": "0b6f0c1449f1164dc6fbeb075624cddc47f7e128",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
