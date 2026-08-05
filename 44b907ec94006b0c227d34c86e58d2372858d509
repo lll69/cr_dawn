@@ -53,6 +53,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fcedab33_269d496a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3460112
+      },
+      "writtenOn": "2026-08-05T16:17:41Z",
+      "side": 1,
+      "message": "Filed a bug for it: http://b/542996005",
+      "parentUuid": "827d9157_b8bd48dc",
+      "revId": "44b907ec94006b0c227d34c86e58d2372858d509",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2a3e17c2_86b65143",
@@ -66,6 +84,30 @@
       "writtenOn": "2026-08-04T19:00:57Z",
       "side": 1,
       "message": "We can do these checks more generically in `CheckType()` (which is currently in the structural validator but will be moved here at some point). Then you don\u0027t have to do it separately for each instruction that might use a SwizzleView.",
+      "range": {
+        "startLine": 1346,
+        "startChar": 0,
+        "endLine": 1350,
+        "endChar": 5
+      },
+      "revId": "44b907ec94006b0c227d34c86e58d2372858d509",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97a53e05_55315f1d",
+        "filename": "src/tint/lang/core/ir/functional_validator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1350,
+      "author": {
+        "id": 3460112
+      },
+      "writtenOn": "2026-08-05T16:17:41Z",
+      "side": 1,
+      "message": "Ah, thanks! Moved them over",
+      "parentUuid": "2a3e17c2_86b65143",
       "range": {
         "startLine": 1346,
         "startChar": 0,
@@ -99,6 +141,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8275388_59284a5c",
+        "filename": "src/tint/lang/core/ir/transform/lower_swizzle_view.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 3460112
+      },
+      "writtenOn": "2026-08-05T16:17:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e249353_f0c98a0a",
+      "range": {
+        "startLine": 200,
+        "startChar": 0,
+        "endLine": 202,
+        "endChar": 9
+      },
+      "revId": "44b907ec94006b0c227d34c86e58d2372858d509",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3e416c1a_e10c8a8e",
@@ -112,6 +178,30 @@
       "writtenOn": "2026-08-04T19:00:57Z",
       "side": 1,
       "message": "Nit: This should never happen unless the module is malformed.",
+      "range": {
+        "startLine": 218,
+        "startChar": 0,
+        "endLine": 220,
+        "endChar": 9
+      },
+      "revId": "44b907ec94006b0c227d34c86e58d2372858d509",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4122bcf8_2fbda027",
+        "filename": "src/tint/lang/core/ir/transform/lower_swizzle_view.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 3460112
+      },
+      "writtenOn": "2026-08-05T16:17:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e416c1a_e10c8a8e",
       "range": {
         "startLine": 218,
         "startChar": 0,
@@ -139,6 +229,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3feadd27_78f93a6b",
+        "filename": "src/tint/lang/core/ir/transform/lower_swizzle_view.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 3460112
+      },
+      "writtenOn": "2026-08-05T16:17:41Z",
+      "side": 1,
+      "message": "This one is the normal base case when it\u0027s a var, the above one is the base case for function pointer params. Added some comments.",
+      "parentUuid": "9690aa78_78b04040",
+      "revId": "44b907ec94006b0c227d34c86e58d2372858d509",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9215c703_8fe49e56",
@@ -152,6 +260,30 @@
       "writtenOn": "2026-08-04T19:00:57Z",
       "side": 1,
       "message": "Nit: This should never happen unless the module is malformed.",
+      "range": {
+        "startLine": 260,
+        "startChar": 0,
+        "endLine": 262,
+        "endChar": 13
+      },
+      "revId": "44b907ec94006b0c227d34c86e58d2372858d509",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67d10b4c_6d3c1ddb",
+        "filename": "src/tint/lang/core/ir/transform/lower_swizzle_view.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 3460112
+      },
+      "writtenOn": "2026-08-05T16:17:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9215c703_8fe49e56",
       "range": {
         "startLine": 260,
         "startChar": 0,
@@ -179,6 +311,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ad818bb_8dfc55b2",
+        "filename": "src/tint/lang/core/ir/transform/lower_swizzle_view.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 3460112
+      },
+      "writtenOn": "2026-08-05T16:17:41Z",
+      "side": 1,
+      "message": "Oh yeah, it\u0027s not, this is a holdover from when I had the accessor logic inside the Collapse function, removed.",
+      "parentUuid": "543a3c90_2fcc2c06",
+      "revId": "44b907ec94006b0c227d34c86e58d2372858d509",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8d2d20f9_823d5a57",
@@ -196,6 +346,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d985105_d8d59e91",
+        "filename": "src/tint/lang/core/ir/transform/lower_swizzle_view_test.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 3460112
+      },
+      "writtenOn": "2026-08-05T16:17:41Z",
+      "side": 1,
+      "message": "Good catch, yeah the type is wrong in the test. Simplified and inlined IsSwizzleOrAccessToSwizzle",
+      "parentUuid": "8d2d20f9_823d5a57",
+      "revId": "44b907ec94006b0c227d34c86e58d2372858d509",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9700e786_6009d2ec",
@@ -209,6 +377,24 @@
       "writtenOn": "2026-08-04T19:00:57Z",
       "side": 1,
       "message": "Nit: Prefer doing this in `EmitModule` where we do the other properties (search \"Set properties that are used by the generated module\").",
+      "revId": "44b907ec94006b0c227d34c86e58d2372858d509",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b2f5674_26f27b08",
+        "filename": "src/tint/lang/wgsl/reader/program_to_ir/program_to_ir.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1473,
+      "author": {
+        "id": 3460112
+      },
+      "writtenOn": "2026-08-05T16:17:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9700e786_6009d2ec",
       "revId": "44b907ec94006b0c227d34c86e58d2372858d509",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
