@@ -62,7 +62,8 @@ ResultOrError<Ref<BindGroup>> BindGroup::Create(
 BindGroup::BindGroup(Device* device,
                      const UnpackedPtr<BindGroupDescriptor>& descriptor,
                      DescriptorSetAllocation descriptorSetAllocation)
-    : BindGroupBase(this, device, descriptor), mDescriptorSetAllocation(descriptorSetAllocation) {}
+    : BindGroupBase(dawn::SpanFromRef(*this), device, descriptor),
+      mDescriptorSetAllocation(descriptorSetAllocation) {}
 
 BindGroup::~BindGroup() = default;
 

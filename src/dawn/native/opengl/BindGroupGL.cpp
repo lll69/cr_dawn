@@ -44,7 +44,7 @@ ResultOrError<Ref<BindGroup>> BindGroup::Create(
 }
 
 BindGroup::BindGroup(Device* device, const UnpackedPtr<BindGroupDescriptor>& descriptor)
-    : BindGroupBase(this, device, descriptor) {}
+    : BindGroupBase(dawn::SpanFromRef(*this), device, descriptor) {}
 
 BindGroup::~BindGroup() = default;
 

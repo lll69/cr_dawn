@@ -108,14 +108,14 @@ class BindGroupBase : public ApiObjectBase {
     // Helper to instantiate BindGroupBase. We pass in |derived| because BindGroupBase may not
     // be first in the allocation. The binding data is stored after the Derived class.
     template <typename Derived>
-    BindGroupBase(Derived* derived,
+    BindGroupBase(dawn::Span<Derived> derived,
                   DeviceBase* device,
                   const UnpackedPtr<BindGroupDescriptor>& descriptor)
         : BindGroupBase(
               device,
               descriptor,
               AlignPtr(
-                  DAWN_UNSAFE_TODO(reinterpret_cast<char*>(derived) + sizeof(Derived)),
+                  reinterpret_cast<char*>(derived.end()),
                   descriptor->layout->GetInternalBindGroupLayout()->GetBindingDataAlignment())) {
         static_assert(std::is_base_of<BindGroupBase, Derived>::value);
     }

@@ -53,7 +53,8 @@ ResultOrError<Ref<BindGroup>> BindGroup::Create(
 BindGroup::BindGroup(Device* device,
                      const UnpackedPtr<BindGroupDescriptor>& descriptor,
                      const CPUDescriptorHeapAllocation& viewAllocation)
-    : BindGroupBase(this, device, descriptor), mCPUViewAllocation(viewAllocation) {}
+    : BindGroupBase(dawn::SpanFromRef(*this), device, descriptor),
+      mCPUViewAllocation(viewAllocation) {}
 
 BindGroup::~BindGroup() = default;
 

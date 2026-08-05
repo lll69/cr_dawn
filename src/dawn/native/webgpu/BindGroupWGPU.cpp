@@ -121,7 +121,7 @@ ResultOrError<Ref<BindGroup>> BindGroup::Create(
 }
 
 BindGroup::BindGroup(Device* device, const UnpackedPtr<BindGroupDescriptor>& descriptor)
-    : BindGroupBase(this, device, descriptor),
+    : BindGroupBase(dawn::SpanFromRef(*this), device, descriptor),
       RecordableObject(schema::ObjectType::BindGroup),
       ObjectWGPU(device->wgpu->bindGroupRelease) {
     ComboBindGroupDescriptor desc(descriptor, GetLayout()->GetExternalTextureCount());
