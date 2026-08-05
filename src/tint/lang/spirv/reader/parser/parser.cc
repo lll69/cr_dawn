@@ -1573,6 +1573,31 @@ class Parser {
             return v.value();
         }
 
+        if (v.value()->Type()->Is<core::type::Pointer>()) {
+            if (auto* res = v.value()->As<core::ir::InstructionResult>()) {
+                auto* inst = res->Instruction();
+                if (inst->Is<core::ir::Access>() || inst->Is<core::ir::Let>()) {
+                    auto* spv_inst = spirv_context_->get_def_use_mgr()->GetDef(id);
+                    TINT_ASSERT(spv_inst);
+                    switch (spv_inst->opcode()) {
+                        case spv::Op::OpAccessChain:
+                        case spv::Op::OpInBoundsAccessChain:
+                            EmitAccess(*spv_inst);
+                            break;
+                        case spv::Op::OpCopyObject:
+                            EmitCopyObject(*spv_inst);
+                            break;
+                        default:
+                            TINT_UNREACHABLE() << "unhandled instruction for pointer replication: "
+                                               << spv::OpToString(spv_inst->opcode());
+                    }
+                    auto new_v = values_.Get(id);
+                    TINT_ASSERT(new_v);
+                    return *new_v;
+                }
+            }
+        }
+
         auto* new_v = Propagate(id, v.value());
         if (add_to_scope) {
             AddValue(id, new_v);
