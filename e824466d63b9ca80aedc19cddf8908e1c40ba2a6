@@ -87,6 +87,30 @@
       },
       "revId": "e824466d63b9ca80aedc19cddf8908e1c40ba2a6",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c31b8cb_7e219343",
+        "filename": "src/dawn/native/d3d11/CommandRecordingContextD3D11.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-05T08:37:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "335f83ee_4196fbe5",
+      "range": {
+        "startLine": 95,
+        "startChar": 4,
+        "endLine": 98,
+        "endChar": 89
+      },
+      "revId": "e824466d63b9ca80aedc19cddf8908e1c40ba2a6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
