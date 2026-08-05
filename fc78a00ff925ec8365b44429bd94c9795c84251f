@@ -395,6 +395,24 @@
       "parentUuid": "bab9b197_7e7a374f",
       "revId": "fc78a00ff925ec8365b44429bd94c9795c84251f",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03c00abb_1023ab23",
+        "filename": "src/utils/typed_integer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1002831
+      },
+      "writtenOn": "2026-08-05T21:21:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5ce4b193_ee07c1c0",
+      "revId": "fc78a00ff925ec8365b44429bd94c9795c84251f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }

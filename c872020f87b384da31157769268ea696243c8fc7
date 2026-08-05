@@ -16,6 +16,24 @@
       "message": "This is a behavior that\u0027s different from std::span, can we call it out in one of the DIFF comments?",
       "revId": "c872020f87b384da31157769268ea696243c8fc7",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7bb3ed6c_88b718ac",
+        "filename": "src/utils/span.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1002831
+      },
+      "writtenOn": "2026-08-05T21:21:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "edb0f15a_5200fbc3",
+      "revId": "c872020f87b384da31157769268ea696243c8fc7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
