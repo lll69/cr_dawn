@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f658cce9_3dcaf602",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 33
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-05T09:46:46Z",
+      "side": 1,
+      "message": "LGTM!",
+      "revId": "6cd2d0b7671c689307ddf6ee3cbb0f42a4f35e40",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8bded83d_ed78cceb",
+        "filename": "src/dawn/common/Math.h",
+        "patchSetId": 33
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-05T09:46:46Z",
+      "side": 1,
+      "message": "This change is being done in a different CL as well, did you mean to stack them?",
+      "revId": "6cd2d0b7671c689307ddf6ee3cbb0f42a4f35e40",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d18306c_cb838ed8",
+        "filename": "src/dawn/native/metal/CommandBufferMTL.mm",
+        "patchSetId": 33
+      },
+      "lineNbr": 543,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-05T09:46:46Z",
+      "side": 1,
+      "message": "```suggestion\n// Uploads immediates, both external and internal (including storage buffer lengths) through one Metal setBytes call per stage.\n```",
+      "range": {
+        "startLine": 543,
+        "startChar": 76,
+        "endLine": 543,
+        "endChar": 91
+      },
+      "revId": "6cd2d0b7671c689307ddf6ee3cbb0f42a4f35e40",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}

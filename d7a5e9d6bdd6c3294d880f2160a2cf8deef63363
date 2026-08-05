@@ -124,6 +124,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd81855c_fd51ba6e",
+        "filename": "src/dawn/native/metal/CommandBufferMTL.mm",
+        "patchSetId": 25
+      },
+      "lineNbr": 471,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-05T09:46:46Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "7e4bd0e4_c675057d",
+      "range": {
+        "startLine": 471,
+        "startChar": 7,
+        "endLine": 471,
+        "endChar": 82
+      },
+      "revId": "d7a5e9d6bdd6c3294d880f2160a2cf8deef63363",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f673fd86_37328062",
@@ -346,6 +370,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a44b8f15_716a1070",
+        "filename": "src/dawn/native/metal/CommandBufferMTL.mm",
+        "patchSetId": 25
+      },
+      "lineNbr": 630,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-05T09:46:46Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "5266a902_0c605828",
+      "range": {
+        "startLine": 630,
+        "startChar": 0,
+        "endLine": 630,
+        "endChar": 4
+      },
+      "revId": "d7a5e9d6bdd6c3294d880f2160a2cf8deef63363",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "146175b5_8a04657d",
@@ -359,6 +407,24 @@
       "writtenOn": "2026-07-23T08:51:11Z",
       "side": 1,
       "message": "TBH, for security issue https://issues.chromium.org/u/1/issues/536438952, in this CL we pack elements tightly and eliminate the base that offset calculation is RoundUp but the maxImmediateBlockSize is not. But still do round up here to prevent it.",
+      "revId": "d7a5e9d6bdd6c3294d880f2160a2cf8deef63363",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1495d45_e44b1846",
+        "filename": "src/dawn/native/metal/CommandBufferMTL.mm",
+        "patchSetId": 25
+      },
+      "lineNbr": 635,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-05T09:46:46Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "146175b5_8a04657d",
       "revId": "d7a5e9d6bdd6c3294d880f2160a2cf8deef63363",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
