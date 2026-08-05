@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b20758fc_f41d7146",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000193
+      },
+      "writtenOn": "2026-08-05T22:04:42Z",
+      "side": 1,
+      "message": "PTAL\n\nThis is just the standalone Dawn equivalent of the Chromium CL you reviewed.",
+      "revId": "6e17a91458e1c5f980140e6812ef53a77c4aaf3c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
