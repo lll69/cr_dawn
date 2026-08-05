@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb164e0d_d32984d7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3758334
+      },
+      "writtenOn": "2026-08-05T03:03:01Z",
+      "side": 1,
+      "message": "Bug fix due to put toggle into wrong {}. It skipped but crash the case and trigger zhaoming\u0027s WIP work here: https://dawn-review.googlesource.com/c/dawn/+/327955",
+      "revId": "3bbf313cb7b7fbe72efa2d676f61ee79a16d2932",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
