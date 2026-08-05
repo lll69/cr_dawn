@@ -910,9 +910,38 @@ class DawnTestWithParams : public DawnTestBase, public ::testing::TestWithParam<
     DawnTestWithParams();
     ~DawnTestWithParams() override = default;
 
-    void SetUp() override { DawnTestBase::SetUp(); }
+    void SetUp() final {
+        // Some fixtures are unsupported in configurations where creating their requested device
+        // is itself invalid. Skip those fixtures before DawnTestBase::SetUp() requests a device.
+        DAWN_TEST_UNSUPPORTED_IF(ShouldSkipTestBeforeDeviceCreation());
 
-    void TearDown() override { DawnTestBase::TearDown(); }
+        DawnTestBase::SetUp();
+
+        // DawnTestBase::SetUp() reports a device creation failure by skipping or failing the test,
+        // but those GTest macros return only from DawnTestBase::SetUp(). Do not run fixture setup
+        // after it returns without a device because fixture setup may dereference `device`.
+        if (device) {
+            mSetUpImplCalled = true;
+            SetUpImpl();
+        }
+    }
+
+    void TearDown() final {
+        // GTest calls TearDown() even when device creation prevented SetUpImpl() from running.
+        // Run fixture teardown only if fixture setup was entered, but always clean up base state.
+        if (mSetUpImplCalled) {
+            TearDownImpl();
+        } else {
+            DawnTestBase::TearDown();
+        }
+    }
+
+    virtual bool ShouldSkipTestBeforeDeviceCreation() { return false; }
+    virtual void SetUpImpl() {}
+    virtual void TearDownImpl() { DawnTestBase::TearDown(); }
+
+  private:
+    bool mSetUpImplCalled = false;
 };
 
 template <typename Params>

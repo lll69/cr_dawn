@@ -139,12 +139,10 @@ class DawnPerfTestWithParams : public DawnTestWithParams<Params>, public DawnPer
           DawnPerfTestBase(this, iterationsPerStep, maxStepsInFlight) {}
     ~DawnPerfTestWithParams() override = default;
 
-    // Since this function might fail but has no way to signal that it failed
-    // so it should not be called directly or overridden. Unforutnately there is
-    // no way to enforce that without a huge refactor. Marking it as `final`
-    // at least means derived classes can't incorrectly override it.
-    void SetUp() final {
-        DawnTestWithParams<Params>::SetUp();
+    // Keep perf-test setup in this final hook so derived fixtures use SetUpPerfTest() and cannot
+    // bypass the device-creation guard in DawnTestWithParams::SetUp().
+    void SetUpImpl() final {
+        DawnTestWithParams<Params>::SetUpImpl();
 
         DAWN_TEST_UNSUPPORTED_IF(this->IsCPU());
 

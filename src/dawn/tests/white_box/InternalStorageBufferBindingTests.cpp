@@ -42,8 +42,8 @@ class InternalStorageBufferBindingTests : public DawnTest {
     static constexpr uint32_t kNumValues = 4;
     static constexpr uint32_t kIterations = 4;
 
-    void SetUp() override {
-        DawnTest::SetUp();
+    void SetUpImpl() override {
+        DawnTest::SetUpImpl();
         DAWN_TEST_UNSUPPORTED_IF(UsesWire());
     }
 

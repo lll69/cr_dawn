@@ -57,8 +57,8 @@ class BindGroupTests : public DawnTest {
         required.maxStorageTexturesPerShaderStage = supported.maxStorageTexturesPerShaderStage;
     }
 
-    void SetUp() override {
-        DawnTest::SetUp();
+    void SetUpImpl() override {
+        DawnTest::SetUpImpl();
         mMinUniformBufferOffsetAlignment = GetSupportedLimits().minUniformBufferOffsetAlignment;
     }
     wgpu::CommandBuffer CreateSimpleComputeCommandBuffer(const wgpu::ComputePipeline& pipeline,

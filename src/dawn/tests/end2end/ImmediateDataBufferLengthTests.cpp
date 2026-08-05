@@ -53,8 +53,8 @@ class ImmediateDataBufferLengthTest : public DawnTest {
         DAWN_TEST_UNSUPPORTED_IF(supported.maxImmediateSize == 0);
     }
 
-    void SetUp() override {
-        DawnTest::SetUp();
+    void SetUpImpl() override {
+        DawnTest::SetUpImpl();
 
         // Create a result buffer.
         // Maximum: 2 draw calls, 3 storage buffers and 4 immediates.
@@ -317,8 +317,8 @@ class ImmediateDataBufferLengthComputePipelineTest : public ImmediateDataBufferL
 
 class ImmediateDataBufferLengthRenderPipelineTest : public ImmediateDataBufferLengthTest {
   protected:
-    void SetUp() override {
-        ImmediateDataBufferLengthTest::SetUp();
+    void SetUpImpl() override {
+        ImmediateDataBufferLengthTest::SetUpImpl();
 
         // Create render target for render pipeline tests
         wgpu::TextureDescriptor textureDesc;

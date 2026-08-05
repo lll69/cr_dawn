@@ -34,8 +34,8 @@ namespace {
 
 class TextureSubresourceTest : public DawnTest {
   public:
-    void SetUp() override {
-        DawnTest::SetUp();
+    void SetUpImpl() override {
+        DawnTest::SetUpImpl();
         // TODO(crbug.com/523037182): Produces incorrect result on Pixel 10.
         DAWN_SUPPRESS_TEST_IF(IsAndroid() && IsImgTec() && IsVulkan());
     }

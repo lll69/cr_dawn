@@ -486,8 +486,8 @@ class MaxArrayLengthTest : public DawnTestWithParams<MaxArrayLengthTestParams> {
         supported.UnlinkedCopyTo(&required);
     }
 
-    void SetUp() override {
-        DawnTestWithParams<MaxArrayLengthTestParams>::SetUp();
+    void SetUpImpl() override {
+        DawnTestWithParams<MaxArrayLengthTestParams>::SetUpImpl();
 
         // Will fail with 'VK_ERROR_OUT_OF_DEVICE_MEMORY' due to the maxStorageBufferBindingSize
         // portion of the test

@@ -39,8 +39,8 @@ constexpr uint32_t kRTHeight = 1;
 
 class VertexOnlyRenderPipelineTest : public DawnTest {
   protected:
-    void SetUp() override {
-        DawnTest::SetUp();
+    void SetUpImpl() override {
+        DawnTest::SetUpImpl();
 
         vertexBuffer =
             utils::CreateBufferFromData<float>(device, wgpu::BufferUsage::Vertex,

@@ -39,7 +39,7 @@ namespace {
 
 class BufferViewTest : public DawnTest {
   protected:
-    void SetUp() override { DawnTest::SetUp(); }
+    void SetUpImpl() override { DawnTest::SetUpImpl(); }
 
     void BaseLengthTest(const std::string& wgsl,
                         uint32_t len,

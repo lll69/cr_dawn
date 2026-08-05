@@ -68,8 +68,8 @@ class ExpectEqualToOneOf : public detail::CustomTextureExpectation {
 
 class RenderPassTest : public DawnTest {
   protected:
-    void SetUp() override {
-        DawnTest::SetUp();
+    void SetUpImpl() override {
+        DawnTest::SetUpImpl();
 
         // Shaders to draw a bottom-left triangle in blue.
         mVSModule = utils::CreateShaderModule(device, R"(
@@ -470,10 +470,9 @@ DAWN_INSTANTIATE_TEST(
 
 class RenderPassRenderAreaTest : public RenderPassTest {
   protected:
-    void SetUp() override {
-        DAWN_TEST_UNSUPPORTED_IF(UsesWire());
-        RenderPassTest::SetUp();
-    }
+    bool ShouldSkipTestBeforeDeviceCreation() override { return UsesWire(); }
+
+    void SetUpImpl() override { RenderPassTest::SetUpImpl(); }
 
     std::vector<wgpu::FeatureName> GetRequiredFeatures() override {
         return {wgpu::FeatureName::RenderPassRenderArea};
@@ -579,8 +578,8 @@ DAWN_INSTANTIATE_TEST(RenderPassRenderAreaTest,
 
 class RenderPassTestWithUndefinedLoadStoreOp : public RenderPassTest {
   protected:
-    void SetUp() override {
-        RenderPassTest::SetUp();
+    void SetUpImpl() override {
+        RenderPassTest::SetUpImpl();
 
         // Skip all tests if the DawnAllowUndefinedLoadStoreOp feature is not supported.
         DAWN_TEST_UNSUPPORTED_IF(

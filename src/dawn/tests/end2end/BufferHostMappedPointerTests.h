@@ -62,7 +62,8 @@ DAWN_TEST_PARAM_STRUCT(BufferHostMappedPointerTestParams, Backend);
 class BufferHostMappedPointerTests : public DawnTestWithParams<BufferHostMappedPointerTestParams> {
   protected:
     std::vector<wgpu::FeatureName> GetRequiredFeatures() override;
-    void SetUp() override;
+    bool ShouldSkipTestBeforeDeviceCreation() override;
+    void SetUpImpl() override;
 
     uint32_t mRequiredAlignment;
 };

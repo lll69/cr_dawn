@@ -388,14 +388,14 @@ class CopyTests_WithFormatParam : public CopyTests,
         TextureSpec() { format = GetParam().mTextureFormat; }
     };
 
-    void SetUp() override {
-        DawnTestWithParams<CopyTextureFormatParams>::SetUp();
+    void SetUpImpl() override {
+        DawnTestWithParams<CopyTextureFormatParams>::SetUpImpl();
         switch (GetParam().mTextureFormat) {
             case wgpu::TextureFormat::R16Unorm:
             case wgpu::TextureFormat::RG16Unorm:
             case wgpu::TextureFormat::RGBA16Unorm:
                 DAWN_TEST_UNSUPPORTED_IF(
-                    !device.HasFeature(wgpu::FeatureName::Unorm16TextureFormats));
+                    !SupportsFeatures({wgpu::FeatureName::Unorm16TextureFormats}));
                 break;
             default:
                 break;
@@ -465,8 +465,8 @@ class CopyTests_T2B : public CopyTests_WithFormatParam {
         return requiredFeatures;
     }
 
-    void SetUp() override {
-        CopyTests_WithFormatParam::SetUp();
+    void SetUpImpl() override {
+        CopyTests_WithFormatParam::SetUpImpl();
 
         // TODO(crbug.com/40238674): Fails on Pixel 10 gles on compilation so it must be skipped at
         // this level.
@@ -994,13 +994,13 @@ class CopyTests_T2T : public CopyTests_T2TBase<DawnTestWithParams<CopyTextureFor
         TextureSpec() { format = GetParam().mTextureFormat; }
     };
 
-    void SetUp() override { DawnTestWithParams<CopyTextureFormatParams>::SetUp(); }
+    void SetUpImpl() override { DawnTestWithParams<CopyTextureFormatParams>::SetUpImpl(); }
 };
 
 class CopyTests_T2T_Srgb : public CopyTests_T2TBase<DawnTestWithParams<CopyTextureFormatParams>> {
   protected:
-    void SetUp() override {
-        DawnTestWithParams<CopyTextureFormatParams>::SetUp();
+    void SetUpImpl() override {
+        DawnTestWithParams<CopyTextureFormatParams>::SetUpImpl();
 
         const auto format = GetParam().mTextureFormat;
         // BGRA8UnormSrgb is unsupported in Compatibility mode.
@@ -2266,8 +2266,8 @@ DAWN_INSTANTIATE_TEST(CopyTests_T2B_No_Format_Param,
 
 class CopyTests_T2B_Compat : public CopyTests_T2B {
   protected:
-    void SetUp() override {
-        CopyTests_T2B::SetUp();
+    void SetUpImpl() override {
+        CopyTests_T2B::SetUpImpl();
         DAWN_TEST_UNSUPPORTED_IF(!IsCompatibilityMode());
         DAWN_SUPPRESS_TEST_IF(IsANGLESwiftShader());
     }
@@ -3649,8 +3649,8 @@ DAWN_INSTANTIATE_TEST_P(CopyTests_T2T_Srgb,
 // Test copying 2d texture arrays with binding view dimension set to cube.
 class CopyTests_T2T_Compat : public CopyTests_T2T {
   protected:
-    void SetUp() override {
-        CopyTests_T2T::SetUp();
+    void SetUpImpl() override {
+        CopyTests_T2T::SetUpImpl();
         DAWN_TEST_UNSUPPORTED_IF(!IsCompatibilityMode());
     }
 };

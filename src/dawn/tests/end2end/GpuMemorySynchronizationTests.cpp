@@ -47,8 +47,8 @@ class GpuMemorySyncTests : public DawnTest {
         supported.UnlinkedCopyTo(&required);
     }
 
-    void SetUp() override {
-        DawnTest::SetUp();
+    void SetUpImpl() override {
+        DawnTest::SetUpImpl();
         DAWN_TEST_UNSUPPORTED_IF(GetSupportedLimits().maxStorageBuffersInFragmentStage < 1);
     }
 
@@ -441,8 +441,8 @@ class MultipleWriteThenMultipleReadTests : public DawnTest {
         supported.UnlinkedCopyTo(&required);
     }
 
-    void SetUp() override {
-        DawnTest::SetUp();
+    void SetUpImpl() override {
+        DawnTest::SetUpImpl();
         DAWN_TEST_UNSUPPORTED_IF(GetSupportedLimits().maxStorageBuffersInFragmentStage < 1);
     }
 

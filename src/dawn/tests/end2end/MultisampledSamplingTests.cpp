@@ -61,7 +61,7 @@ class MultisampledSamplingTest : public DawnTest {
     // A compute pipeline to texelFetch the sample locations and output the results to a buffer.
     wgpu::ComputePipeline checkSamplePipeline;
 
-    void SetUp() override { DawnTest::SetUp(); }
+    void SetUpImpl() override { DawnTest::SetUpImpl(); }
 
     void CreatePipelines() {
         {

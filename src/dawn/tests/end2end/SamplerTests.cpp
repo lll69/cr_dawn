@@ -87,8 +87,8 @@ AddressModeTestCase addressModes[] = {
 
 class SamplerTest : public DawnTest {
   protected:
-    void SetUp() override {
-        DawnTest::SetUp();
+    void SetUpImpl() override {
+        DawnTest::SetUpImpl();
         // TODO(crbug.com/523272951): Produces incorrect result on Pixel 10.
         DAWN_SUPPRESS_TEST_IF(IsAndroid() && IsImgTec() && IsVulkan());
 
@@ -274,8 +274,8 @@ class StaticSamplerTest : public SamplerTest {
         return requiredFeatures;
     }
 
-    void SetUp() override {
-        SamplerTest::SetUp();
+    void SetUpImpl() override {
+        SamplerTest::SetUpImpl();
 
         DAWN_TEST_UNSUPPORTED_IF(!SupportsFeatures({wgpu::FeatureName::StaticSamplers}));
     }

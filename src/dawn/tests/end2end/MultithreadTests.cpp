@@ -88,8 +88,8 @@ class MultithreadTests : public DawnTest {
         return features;
     }
 
-    void SetUp() override {
-        DawnTest::SetUp();
+    void SetUpImpl() override {
+        DawnTest::SetUpImpl();
         // TODO(crbug.com/dawn/1678): DawnWire doesn't support thread safe API yet.
         DAWN_TEST_UNSUPPORTED_IF(UsesWire());
     }
@@ -1519,8 +1519,8 @@ TEST_P(MultithreadEncodingTests, ComputePassEncodersInParallel) {
 
 class MultithreadTextureCopyTests : public MultithreadTests {
   protected:
-    void SetUp() override {
-        MultithreadTests::SetUp();
+    void SetUpImpl() override {
+        MultithreadTests::SetUpImpl();
 
         // TODO(crbug.com/522872466): Produces incorrect result on Pixel 10.
         DAWN_SUPPRESS_TEST_IF(IsAndroid() && IsImgTec() && IsVulkan());
@@ -2010,8 +2010,8 @@ TEST_P(MultithreadTextureCopyTests, CopyTextureForBrowserErrorNoDeadLock) {
 
 class MultithreadDrawIndexedIndirectTests : public MultithreadTests {
   protected:
-    void SetUp() override {
-        MultithreadTests::SetUp();
+    void SetUpImpl() override {
+        MultithreadTests::SetUpImpl();
 
         wgpu::ShaderModule vsModule = utils::CreateShaderModule(device, R"(
             @vertex
@@ -2151,8 +2151,8 @@ class TimestampExpectation : public detail::Expectation {
 
 class MultithreadTimestampQueryTests : public MultithreadTests {
   protected:
-    void SetUp() override {
-        MultithreadTests::SetUp();
+    void SetUpImpl() override {
+        MultithreadTests::SetUpImpl();
 
         // Skip all tests if timestamp feature is not supported
         DAWN_TEST_UNSUPPORTED_IF(!SupportsFeatures({wgpu::FeatureName::TimestampQuery}));

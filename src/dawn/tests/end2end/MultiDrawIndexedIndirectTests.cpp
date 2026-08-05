@@ -54,9 +54,10 @@ class MultiDrawIndexedIndirectTest : public DawnTest {
         return {wgpu::FeatureName::MultiDrawIndirect};
     }
 
-    void SetUp() override {
-        DawnTest::SetUp();
-        DAWN_TEST_UNSUPPORTED_IF(!device.HasFeature(wgpu::FeatureName::MultiDrawIndirect));
+    void SetUpImpl() override {
+        DawnTest::SetUpImpl();
+        DAWN_TEST_UNSUPPORTED_IF(
+            !SupportsFeatures({wgpu::FeatureName::MultiDrawIndirect}));
 
         renderPass = utils::CreateBasicRenderPass(device, kRTSize, kRTSize);
 
@@ -510,9 +511,10 @@ class MultiDrawIndexedIndirectUsingFirstVertexTest : public DawnTest {
         bindGroup =
             utils::MakeBindGroup(device, pipeline.GetBindGroupLayout(0), {{0, uniformBuffer}});
     }
-    void SetUp() override {
-        DawnTest::SetUp();
-        DAWN_TEST_UNSUPPORTED_IF(!device.HasFeature(wgpu::FeatureName::MultiDrawIndirect));
+    void SetUpImpl() override {
+        DawnTest::SetUpImpl();
+        DAWN_TEST_UNSUPPORTED_IF(
+            !SupportsFeatures({wgpu::FeatureName::MultiDrawIndirect}));
         GeneralSetup();
     }
     utils::BasicRenderPass renderPass;
@@ -593,9 +595,10 @@ class MultiDrawIndexedIndirectUsingInstanceIndexTest
             })");
     }
 
-    void SetUp() override {
-        DawnTest::SetUp();
-        DAWN_TEST_UNSUPPORTED_IF(!device.HasFeature(wgpu::FeatureName::MultiDrawIndirect));
+    void SetUpImpl() override {
+        DawnTest::SetUpImpl();
+        DAWN_TEST_UNSUPPORTED_IF(
+            !SupportsFeatures({wgpu::FeatureName::MultiDrawIndirect}));
         GeneralSetup();
     }
 };

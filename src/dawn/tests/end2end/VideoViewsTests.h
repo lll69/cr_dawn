@@ -119,7 +119,7 @@ class VideoViewsTestsBase : public DawnTestWithParams<Params> {
     static std::array<Format, 2> PlaneFormats(Format textureFormat);
 
   protected:
-    void SetUp() override;
+    void SetUpImpl() override;
     std::vector<wgpu::FeatureName> GetRequiredFeatures() override;
     bool IsMultiPlanarFormatsSupported() const;
     bool IsMultiPlanarFormatP010Supported() const;

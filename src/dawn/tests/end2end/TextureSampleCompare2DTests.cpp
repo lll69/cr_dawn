@@ -56,8 +56,8 @@ DAWN_TEST_PARAM_STRUCT(TextureSampleCompare2DTestParams, TextureType);
 
 class TextureSampleCompare2DTest : public DawnTestWithParams<TextureSampleCompare2DTestParams> {
   protected:
-    void SetUp() override {
-        DawnTestWithParams<TextureSampleCompare2DTestParams>::SetUp();
+    void SetUpImpl() override {
+        DawnTestWithParams<TextureSampleCompare2DTestParams>::SetUpImpl();
         // TODO(crbug.com/523272961): Produces incorrect result on Pixel 10.
         DAWN_SUPPRESS_TEST_IF(IsAndroid() && IsImgTec() && IsVulkan());
     }

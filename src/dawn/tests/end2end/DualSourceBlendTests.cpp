@@ -44,9 +44,10 @@ constexpr static unsigned int kRTSize = 1;
 
 class DualSourceBlendTests : public DawnTest {
   protected:
-    void SetUp() override {
-        DawnTest::SetUp();
-        DAWN_TEST_UNSUPPORTED_IF(!device.HasFeature(wgpu::FeatureName::DualSourceBlending));
+    void SetUpImpl() override {
+        DawnTest::SetUpImpl();
+        DAWN_TEST_UNSUPPORTED_IF(
+            !SupportsFeatures({wgpu::FeatureName::DualSourceBlending}));
 
         // TODO(crbug.com/522872458): Produces incorrect result on Pixel 10.
         DAWN_SUPPRESS_TEST_IF(IsAndroid() && IsImgTec() && IsVulkan());

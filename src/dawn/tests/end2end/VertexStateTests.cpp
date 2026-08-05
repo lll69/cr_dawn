@@ -55,8 +55,8 @@ constexpr static unsigned int kRTCellSize = 100;
 
 class VertexStateTest : public DawnTest {
   protected:
-    void SetUp() override {
-        DawnTest::SetUp();
+    void SetUpImpl() override {
+        DawnTest::SetUpImpl();
 
         renderPass = utils::CreateBasicRenderPass(device, kRTSize, kRTSize);
     }

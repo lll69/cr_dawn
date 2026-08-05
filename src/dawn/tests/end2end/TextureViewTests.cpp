@@ -142,8 +142,8 @@ class TextureViewSamplingTest : public TextureViewTestBase {
         return static_cast<int>(level * 10) + static_cast<int>(layer + 1);
     }
 
-    void SetUp() override {
-        DawnTest::SetUp();
+    void SetUpImpl() override {
+        DawnTest::SetUpImpl();
 
         // TODO(crbug.com/523211970): Produces incorrect result on Pixel 10.
         DAWN_SUPPRESS_TEST_IF(IsAndroid() && IsImgTec() && IsVulkan());
@@ -702,8 +702,8 @@ TEST_P(TextureViewSamplingTest, TextureCubeMapArrayViewSingleCubeMap) {
 
 class TextureViewRenderingTest : public TextureViewTestBase {
   protected:
-    void SetUp() override {
-        TextureViewTestBase::SetUp();
+    void SetUpImpl() override {
+        TextureViewTestBase::SetUpImpl();
         // TODO(crbug.com/523211969): Produces incorrect result on Pixel 10.
         DAWN_SUPPRESS_TEST_IF(IsAndroid() && IsImgTec() && IsVulkan());
     }
@@ -1215,8 +1215,8 @@ DAWN_INSTANTIATE_TEST(TextureView3DTest,
 
 class TextureView1DTest : public DawnTest {
   protected:
-    void SetUp() override {
-        DawnTest::SetUp();
+    void SetUpImpl() override {
+        DawnTest::SetUpImpl();
         // TODO(crbug.com/523211968): Produces incorrect result on Pixel 10.
         DAWN_SUPPRESS_TEST_IF(IsAndroid() && IsImgTec() && IsVulkan());
     }

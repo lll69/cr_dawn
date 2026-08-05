@@ -47,8 +47,8 @@ using PipelineMultisampleLoadOps = std::array<PipelineMultisampleLoadOp, 16>;
 
 class MultisampledRenderingTest : public DawnTest {
   protected:
-    void SetUp() override {
-        DawnTest::SetUp();
+    void SetUpImpl() override {
+        DawnTest::SetUpImpl();
 
         InitTexturesForTest();
 
@@ -1493,8 +1493,8 @@ TEST_P(MultisampledRenderingWithEmptyPassWorkaroundTest, ResolveOneMultisampledT
 
 class MultisampledRenderingWithTransientAttachmentTest : public MultisampledRenderingTest {
   protected:
-    void SetUp() override {
-        MultisampledRenderingTest::SetUp();
+    void SetUpImpl() override {
+        MultisampledRenderingTest::SetUpImpl();
         // TODO(crbug.com/522868204): Produces incorrect result on Pixel 10.
         DAWN_SUPPRESS_TEST_IF(IsAndroid() && IsImgTec() && IsVulkan());
     }
@@ -1624,8 +1624,8 @@ TEST_P(MultisampledRenderingWithTransientAttachmentTest,
 }
 
 class MultisampledRenderToSingleSampledTest : public MultisampledRenderingTest {
-    void SetUp() override {
-        MultisampledRenderingTest::SetUp();
+    void SetUpImpl() override {
+        MultisampledRenderingTest::SetUpImpl();
 
         // TODO(crbug.com/522872465): Produces incorrect result on Pixel 10.
         DAWN_SUPPRESS_TEST_IF(IsAndroid() && IsImgTec() && IsVulkan());
@@ -1803,8 +1803,8 @@ struct Point {
 
 class DawnLoadResolveTextureTest : public MultisampledRenderingTest {
   protected:
-    void SetUp() override {
-        MultisampledRenderingTest::SetUp();
+    void SetUpImpl() override {
+        MultisampledRenderingTest::SetUpImpl();
 
         // Skip all tests if the DawnLoadResolveTexture feature is not supported.
         DAWN_TEST_UNSUPPORTED_IF(!SupportsFeatures({wgpu::FeatureName::DawnLoadResolveTexture}));

@@ -146,6 +146,8 @@ class ScopedEGLImage {
 
 class EGLImageTestBase : public DawnTest {
   protected:
+    bool ShouldSkipTestBeforeDeviceCreation() override { return UsesWire(); }
+
     std::vector<wgpu::FeatureName> GetRequiredFeatures() override {
         return {wgpu::FeatureName::DawnInternalUsages};
     }
@@ -155,9 +157,8 @@ class EGLImageTestBase : public DawnTest {
                                        string)) != nullptr;
     }
 
-    void SetUp() override {
-        DAWN_TEST_UNSUPPORTED_IF(UsesWire());
-        DawnTest::SetUp();
+    void SetUpImpl() override {
+        DawnTest::SetUpImpl();
 
         // Initialize EGL functions with runtime search paths from the instance
         auto instance = native::FromAPI(GetInstance().Get());

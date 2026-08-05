@@ -42,8 +42,8 @@ constexpr uint32_t kRTSize = 1;
 
 class ImmediateDataTests : public DawnTest {
   protected:
-    void SetUp() override {
-        DawnTest::SetUp();
+    void SetUpImpl() override {
+        DawnTest::SetUpImpl();
 
         mShaderModule = utils::CreateShaderModule(device, R"(
             struct Immediate {
@@ -1064,14 +1064,12 @@ class ImmediateDataF16Tests : public DawnTest {
         return {};
     }
 
-    void SetUp() override {
-        DawnTest::SetUp();
-        // GetRequiredFeatures only requests shader-f16 when the adapter advertises it, but the
-        // device can still be created without it: on D3D12 the adapter reports support even when
-        // the pipeline uses FXC, while enabling the feature requires DXC, so device creation drops
-        // it. Skip when the feature did not make it onto the device. This runs per test because
-        // DawnTest recreates the device for each test case.
-        DAWN_TEST_UNSUPPORTED_IF(!device.HasFeature(wgpu::FeatureName::ShaderF16));
+    void SetUpImpl() override {
+        DawnTest::SetUpImpl();
+        // GetRequiredFeatures() requires ShaderF16 whenever SupportsFeatures() reports adapter
+        // support, so checking the same adapter condition here matches the feature request without
+        // accessing `device`.
+        DAWN_TEST_UNSUPPORTED_IF(!SupportsFeatures({wgpu::FeatureName::ShaderF16}));
     }
 };
 
@@ -1138,8 +1136,8 @@ DAWN_INSTANTIATE_TEST(ImmediateDataF16Tests,
 
 class ImmediateDataWithResourceTableTests : public DawnTest {
   protected:
-    void SetUp() override {
-        DawnTest::SetUp();
+    void SetUpImpl() override {
+        DawnTest::SetUpImpl();
         DAWN_TEST_UNSUPPORTED_IF(
             !SupportsFeatures({wgpu::FeatureName::ChromiumExperimentalSamplingResourceTable}));
 

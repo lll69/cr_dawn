@@ -64,8 +64,8 @@ using TierArchInfoTestBase = DawnTestWithParams<>;
 
 class TierArchInfoTest_TieredMaxLimits : public TierArchInfoTestBase {
   protected:
-    void SetUp() override {
-        TierArchInfoTestBase::SetUp();
+    void SetUpImpl() override {
+        TierArchInfoTestBase::SetUpImpl();
 
         DAWN_TEST_UNSUPPORTED_IF(UsesWire());
     }

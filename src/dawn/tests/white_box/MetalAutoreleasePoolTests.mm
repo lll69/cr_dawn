@@ -38,8 +38,8 @@ using namespace metal;
 
 class MetalAutoreleasePoolTests : public DawnTest {
   private:
-    void SetUp() override {
-        DawnTest::SetUp();
+    void SetUpImpl() override {
+        DawnTest::SetUpImpl();
         DAWN_TEST_UNSUPPORTED_IF(UsesWire());
 
         mMtlQueue = ToBackend(FromAPI(device.Get())->GetQueue());

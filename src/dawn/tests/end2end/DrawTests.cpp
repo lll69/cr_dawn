@@ -36,8 +36,8 @@ constexpr uint32_t kRTSize = 4;
 
 class DrawTest : public DawnTest {
   protected:
-    void SetUp() override {
-        DawnTest::SetUp();
+    void SetUpImpl() override {
+        DawnTest::SetUpImpl();
 
         renderPass = utils::CreateBasicRenderPass(device, kRTSize, kRTSize);
 

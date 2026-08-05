@@ -34,10 +34,11 @@ namespace {
 
 class AdapterPropertiesDrmTest : public DawnTest {
   protected:
-    void SetUp() override {
-        DawnTest::SetUp();
+    void SetUpImpl() override {
+        DawnTest::SetUpImpl();
         DAWN_TEST_UNSUPPORTED_IF(!IsLinux());
-        DAWN_TEST_UNSUPPORTED_IF(!device.HasFeature(wgpu::FeatureName::AdapterPropertiesDrm));
+        DAWN_TEST_UNSUPPORTED_IF(
+            !SupportsFeatures({wgpu::FeatureName::AdapterPropertiesDrm}));
     }
 
     std::vector<wgpu::FeatureName> GetRequiredFeatures() override {

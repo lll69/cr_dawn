@@ -73,8 +73,8 @@ class DepthStencilSamplingTest : public DawnTestWithParams<DepthStencilSamplingT
         StencilAsUint,
     };
 
-    void SetUp() override {
-        DawnTestWithParams<DepthStencilSamplingTestParams>::SetUp();
+    void SetUpImpl() override {
+        DawnTestWithParams<DepthStencilSamplingTestParams>::SetUpImpl();
 
         DAWN_TEST_UNSUPPORTED_IF(!mIsFormatSupported);
 

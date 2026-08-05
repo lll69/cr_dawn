@@ -31,8 +31,8 @@ namespace {
 
 class GLExplicitExtensionsTests : public DawnTest {
   protected:
-    void SetUp() override {
-        DawnTest::SetUp();
+    void SetUpImpl() override {
+        DawnTest::SetUpImpl();
         // Without ANGLE we cannot have a GL context requesting extensions explicitly.
         DAWN_TEST_UNSUPPORTED_IF(!IsANGLE());
     }

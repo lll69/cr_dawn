@@ -100,8 +100,8 @@ class OcclusionExpectation : public detail::Expectation {
 
 class OcclusionQueryTests : public QueryTests {
   protected:
-    void SetUp() override {
-        QueryTests::SetUp();
+    void SetUpImpl() override {
+        QueryTests::SetUpImpl();
 
         // Create basic render pipeline
         vsModule = utils::CreateShaderModule(device, R"(
@@ -734,8 +734,8 @@ class TimestampExpectation : public detail::Expectation {
 
 class TimestampQueryTestsBase : public QueryTests {
   protected:
-    void SetUp() override {
-        QueryTests::SetUp();
+    void SetUpImpl() override {
+        QueryTests::SetUpImpl();
 
         // TODO(crbug.com/458607667): Timestamp tests are flaky on WARP.
         DAWN_SUPPRESS_TEST_IF(IsWARP());
@@ -757,8 +757,8 @@ class TimestampQueryTestsBase : public QueryTests {
 
 class TimestampQueryTests : public TimestampQueryTestsBase {
   protected:
-    void SetUp() override {
-        TimestampQueryTestsBase::SetUp();
+    void SetUpImpl() override {
+        TimestampQueryTestsBase::SetUpImpl();
 
         // Skip all tests if timestamp feature is not supported
         DAWN_TEST_UNSUPPORTED_IF(!SupportsFeatures({wgpu::FeatureName::TimestampQuery}));
@@ -1355,8 +1355,8 @@ TEST_P(TimestampQueryTests, ManyWriteTimestampDistinctQuerySets) {
 
 class TimestampQueryInsidePassesTests : public TimestampQueryTestsBase {
   protected:
-    void SetUp() override {
-        TimestampQueryTestsBase::SetUp();
+    void SetUpImpl() override {
+        TimestampQueryTestsBase::SetUpImpl();
 
         // Skip all tests if timestamp feature is not supported
         DAWN_TEST_UNSUPPORTED_IF(

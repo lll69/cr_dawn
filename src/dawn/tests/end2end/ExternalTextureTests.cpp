@@ -83,8 +83,8 @@ static const YUVTestData kColor1 = {0.6402,
 template <typename Parent>
 class ExternalTextureTestsBase : public Parent {
   protected:
-    void SetUp() override {
-        Parent::SetUp();
+    void SetUpImpl() override {
+        Parent::SetUpImpl();
 
         vsModule = utils::CreateShaderModule(this->device, R"(
             @vertex fn main(@builtin(vertex_index) VertexIndex : u32) -> @builtin(position) vec4f {
@@ -2210,8 +2210,8 @@ DAWN_TEST_PARAM_STRUCT(OOBTestParams, Rotation, Flip, AccessMode, OOBAccess);
 
 class ExternalTextureOOBTests : public ExternalTextureTestsBase<DawnTestWithParams<OOBTestParams>> {
   protected:
-    void SetUp() override {
-        ExternalTextureTestsBase<DawnTestWithParams<OOBTestParams>>::SetUp();
+    void SetUpImpl() override {
+        ExternalTextureTestsBase<DawnTestWithParams<OOBTestParams>>::SetUpImpl();
 
         // TODO(crbug.com/522872460): Produces incorrect result on Pixel 10.
         DAWN_SUPPRESS_TEST_IF(IsAndroid() && IsImgTec() && IsVulkan());

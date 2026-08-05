@@ -118,9 +118,12 @@ SharedTextureMemoryTestVulkanBackend::ChainBeginState(
     return state;
 }
 
-void SharedTextureMemoryNoFeatureTests::SetUp() {
-    DAWN_TEST_UNSUPPORTED_IF(UsesWire());
-    DawnTestWithParams<SharedTextureMemoryTestParams>::SetUp();
+bool SharedTextureMemoryNoFeatureTests::ShouldSkipTestBeforeDeviceCreation() {
+    return UsesWire();
+}
+
+void SharedTextureMemoryNoFeatureTests::SetUpImpl() {
+    DawnTestWithParams<SharedTextureMemoryTestParams>::SetUpImpl();
     // TODO(crbug.com/483147423): Implement Capture.
     DAWN_SUPPRESS_TEST_IF(IsCaptureReplayCheckingEnabled());
     GetParam().mBackend->SetUp(device);
@@ -150,9 +153,12 @@ std::vector<wgpu::FeatureName> SharedTextureMemoryTests::GetRequiredFeatures() {
     return features;
 }  // namespace dawn
 
-void SharedTextureMemoryTests::SetUp() {
-    DAWN_TEST_UNSUPPORTED_IF(UsesWire());
-    DawnTestWithParams<SharedTextureMemoryTestParams>::SetUp();
+bool SharedTextureMemoryTests::ShouldSkipTestBeforeDeviceCreation() {
+    return UsesWire();
+}
+
+void SharedTextureMemoryTests::SetUpImpl() {
+    DawnTestWithParams<SharedTextureMemoryTestParams>::SetUpImpl();
     DAWN_TEST_UNSUPPORTED_IF(
         !SupportsFeatures(GetParam().mBackend->RequiredFeatures(GetAdapter().Get())));
     // TODO(crbug.com/342213634): Crashes on ChromeOS volteer devices.
@@ -169,13 +175,13 @@ void SharedTextureMemoryTests::SetUp() {
     GetParam().mBackend->SetUp(device);
 }
 
-void SharedTextureMemoryNoFeatureTests::TearDown() {
-    DawnTestWithParams<SharedTextureMemoryTestParams>::TearDown();
+void SharedTextureMemoryNoFeatureTests::TearDownImpl() {
+    DawnTestWithParams<SharedTextureMemoryTestParams>::TearDownImpl();
     GetParam().mBackend->TearDown();
 }
 
-void SharedTextureMemoryTests::TearDown() {
-    DawnTestWithParams<SharedTextureMemoryTestParams>::TearDown();
+void SharedTextureMemoryTests::TearDownImpl() {
+    DawnTestWithParams<SharedTextureMemoryTestParams>::TearDownImpl();
     GetParam().mBackend->TearDown();
 }
 

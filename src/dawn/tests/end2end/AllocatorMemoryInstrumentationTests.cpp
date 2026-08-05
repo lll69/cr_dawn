@@ -34,8 +34,8 @@ namespace {
 
 class AllocatorMemoryInstrumentationTest : public DawnTest {
   protected:
-    void SetUp() override {
-        DawnTest::SetUp();
+    void SetUpImpl() override {
+        DawnTest::SetUpImpl();
         // Native GetAllocatorMemoryInfo method is unsupported on wire.
         DAWN_TEST_UNSUPPORTED_IF(UsesWire());
     }

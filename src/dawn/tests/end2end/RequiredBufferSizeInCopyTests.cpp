@@ -95,8 +95,8 @@ DAWN_TEST_PARAM_STRUCT(RequiredBufferSizeInCopyTestsParams,
 class RequiredBufferSizeInCopyTests
     : public DawnTestWithParams<RequiredBufferSizeInCopyTestsParams> {
   protected:
-    void SetUp() override {
-        DawnTestWithParams<RequiredBufferSizeInCopyTestsParams>::SetUp();
+    void SetUpImpl() override {
+        DawnTestWithParams<RequiredBufferSizeInCopyTestsParams>::SetUpImpl();
         // TODO(crbug.com/523272950): Produces incorrect result on Pixel 10.
         DAWN_SUPPRESS_TEST_IF(IsAndroid() && IsImgTec() && IsOpenGLES());
     }

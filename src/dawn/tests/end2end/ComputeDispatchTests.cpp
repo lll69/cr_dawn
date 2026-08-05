@@ -42,8 +42,8 @@ constexpr static std::initializer_list<uint32_t> kSentinelData{0, 0, 0};
 
 class ComputeDispatchTests : public DawnTest {
   protected:
-    void SetUp() override {
-        DawnTest::SetUp();
+    void SetUpImpl() override {
+        DawnTest::SetUpImpl();
 
         // Write workgroup number into the output buffer if we saw the biggest dispatch
         // To make sure the dispatch was not called, write maximum u32 value for 0 dispatches
@@ -335,8 +335,8 @@ DAWN_TEST_PARAM_STRUCT(Params, UseNumWorkgoups);
 
 class ComputeMultipleDispatchesTests : public DawnTestWithParams<Params> {
   protected:
-    void SetUp() override {
-        DawnTestWithParams<Params>::SetUp();
+    void SetUpImpl() override {
+        DawnTestWithParams<Params>::SetUpImpl();
 
         bindGroupLayout = utils::MakeBindGroupLayout(
             device, {{0, wgpu::ShaderStage::Compute, wgpu::BufferBindingType::Uniform,
@@ -592,8 +592,8 @@ DAWN_TEST_PARAM_STRUCT(LinearParams, LinearBuiltin);
 
 class ComputeLinearIndexingDispatchTests : public DawnTestWithParams<LinearParams> {
   protected:
-    void SetUp() override {
-        DawnTestWithParams<LinearParams>::SetUp();
+    void SetUpImpl() override {
+        DawnTestWithParams<LinearParams>::SetUpImpl();
         const auto builtin = GetParam().mLinearBuiltin;
 
         wgpu::ShaderModule module = utils::CreateShaderModule(device, R"(

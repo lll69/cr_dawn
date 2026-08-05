@@ -42,15 +42,16 @@ class PixelLocalStorageTests : public DawnTest {
         required.maxStorageBuffersPerShaderStage = supported.maxStorageBuffersPerShaderStage;
     }
 
-    void SetUp() override {
-        DawnTest::SetUp();
+    void SetUpImpl() override {
+        DawnTest::SetUpImpl();
         DAWN_TEST_UNSUPPORTED_IF(
-            !device.HasFeature(wgpu::FeatureName::PixelLocalStorageCoherent) &&
-            !device.HasFeature(wgpu::FeatureName::PixelLocalStorageNonCoherent));
+            !SupportsFeatures({wgpu::FeatureName::PixelLocalStorageCoherent}) &&
+            !SupportsFeatures({wgpu::FeatureName::PixelLocalStorageNonCoherent}));
 
         DAWN_TEST_UNSUPPORTED_IF(GetSupportedLimits().maxStorageBuffersInFragmentStage < 1);
 
-        supportsCoherent = device.HasFeature(wgpu::FeatureName::PixelLocalStorageCoherent);
+        supportsCoherent =
+            SupportsFeatures({wgpu::FeatureName::PixelLocalStorageCoherent});
     }
 
     std::vector<wgpu::FeatureName> GetRequiredFeatures() override {

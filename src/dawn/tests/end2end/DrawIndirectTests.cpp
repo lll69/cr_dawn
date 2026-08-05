@@ -40,8 +40,8 @@ constexpr utils::RGBA8 notFilled(0, 0, 0, 0);
 
 class DrawIndirectTest : public DawnTest {
   protected:
-    void SetUp() override {
-        DawnTest::SetUp();
+    void SetUpImpl() override {
+        DawnTest::SetUpImpl();
 
         renderPass = utils::CreateBasicRenderPass(device, kRTSize, kRTSize);
 
@@ -217,8 +217,8 @@ class DrawIndirectUsingFirstVertexTest : public DawnTest {
             utils::MakeBindGroup(device, pipeline.GetBindGroupLayout(0), {{0, uniformBuffer}});
     }
 
-    void SetUp() override {
-        DawnTest::SetUp();
+    void SetUpImpl() override {
+        DawnTest::SetUpImpl();
         GeneralSetup();
     }
 
@@ -303,9 +303,10 @@ class DrawIndirectUsingInstanceIndexTest : public DrawIndirectUsingFirstVertexTe
             })");
     }
 
-    void SetUp() override {
-        DawnTest::SetUp();
-        DAWN_TEST_UNSUPPORTED_IF(!device.HasFeature(wgpu::FeatureName::IndirectFirstInstance));
+    void SetUpImpl() override {
+        DawnTest::SetUpImpl();
+        DAWN_TEST_UNSUPPORTED_IF(
+            !SupportsFeatures({wgpu::FeatureName::IndirectFirstInstance}));
         GeneralSetup();
     }
 };

@@ -48,8 +48,8 @@ VideoViewsTestBackend::PlatformTexture::~PlatformTexture() = default;
 
 VideoViewsTestBackend::~VideoViewsTestBackend() = default;
 
-void VideoViewsTestsBase::SetUp() {
-    DawnTestWithParams<Params>::SetUp();
+void VideoViewsTestsBase::SetUpImpl() {
+    DawnTestWithParams<Params>::SetUpImpl();
     DAWN_TEST_UNSUPPORTED_IF(UsesWire());
     DAWN_TEST_UNSUPPORTED_IF(!IsMultiPlanarFormatsSupported());
     // TODO(crbug.com/342213634): Crashes on ChromeOS volteer devices.
@@ -510,8 +510,8 @@ wgpu::ShaderModule VideoViewsTestsBase::GetTestVertexShaderModule() const {
 
 class VideoViewsTests : public VideoViewsTestsBase {
   protected:
-    void SetUp() override {
-        VideoViewsTestsBase::SetUp();
+    void SetUpImpl() override {
+        VideoViewsTestsBase::SetUpImpl();
         DAWN_TEST_UNSUPPORTED_IF(UsesWire());
         DAWN_TEST_UNSUPPORTED_IF(!IsMultiPlanarFormatsSupported());
         DAWN_TEST_UNSUPPORTED_IF(!IsFormatSupported());
@@ -520,12 +520,12 @@ class VideoViewsTests : public VideoViewsTestsBase {
         mBackend->OnSetUp(device);
     }
 
-    void TearDown() override {
+    void TearDownImpl() override {
         if (mBackend) {
             mBackend->OnTearDown();
             mBackend = nullptr;
         }
-        VideoViewsTestsBase::TearDown();
+        VideoViewsTestsBase::TearDownImpl();
     }
     std::unique_ptr<VideoViewsTestBackend> mBackend;
 };
@@ -1028,8 +1028,8 @@ TEST_P(VideoViewsTests, SampleYUVAtoRGBAMultipleSamplers) {
 
 class VideoViewsValidationTests : public VideoViewsTests {
   protected:
-    void SetUp() override {
-        VideoViewsTests::SetUp();
+    void SetUpImpl() override {
+        VideoViewsTests::SetUpImpl();
         DAWN_TEST_UNSUPPORTED_IF(HasToggleEnabled("skip_validation"));
     }
 };
@@ -1561,12 +1561,13 @@ TEST_P(VideoViewsValidationTests, WriteTexturePlaneAspectsFails) {
 
 class VideoViewsRenderTargetTests : public VideoViewsValidationTests {
   protected:
-    void SetUp() override {
-        VideoViewsValidationTests::SetUp();
+    void SetUpImpl() override {
+        VideoViewsValidationTests::SetUpImpl();
 
         DAWN_TEST_UNSUPPORTED_IF(!IsMultiPlanarFormatsSupported());
 
-        DAWN_TEST_UNSUPPORTED_IF(!device.HasFeature(wgpu::FeatureName::MultiPlanarRenderTargets));
+        DAWN_TEST_UNSUPPORTED_IF(
+            !SupportsFeatures({wgpu::FeatureName::MultiPlanarRenderTargets}));
 
         DAWN_TEST_UNSUPPORTED_IF(!utils::IsRenderableFormat(device, GetPlaneFormat(0)));
         DAWN_TEST_UNSUPPORTED_IF(!utils::IsRenderableFormat(device, GetPlaneFormat(1)));
@@ -2214,14 +2215,14 @@ TEST_P(VideoViewsRenderTargetTests, RenderFromLumaToChromaPlane) {
 
 class VideoViewsExtendedUsagesTests : public VideoViewsTestsBase {
   protected:
-    void SetUp() override {
-        VideoViewsTestsBase::SetUp();
+    void SetUpImpl() override {
+        VideoViewsTestsBase::SetUpImpl();
 
         DAWN_TEST_UNSUPPORTED_IF(!IsMultiPlanarFormatsSupported());
         DAWN_TEST_UNSUPPORTED_IF(!IsFormatSupported());
 
         DAWN_TEST_UNSUPPORTED_IF(
-            !device.HasFeature(wgpu::FeatureName::MultiPlanarFormatExtendedUsages));
+            !SupportsFeatures({wgpu::FeatureName::MultiPlanarFormatExtendedUsages}));
     }
 
     std::vector<wgpu::FeatureName> GetRequiredFeatures() override {
