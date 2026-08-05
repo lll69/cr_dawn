@@ -63,7 +63,8 @@ DAWN_TEST_PARAM_STRUCT(SharedBufferMemoryTestParams, Backend);
 
 class SharedBufferMemoryTests : public DawnTestWithParams<SharedBufferMemoryTestParams> {
   public:
-    void SetUp() override;
+    bool ShouldSkipTestBeforeDeviceCreation() override;
+    void SetUpImpl() override;
     std::vector<wgpu::FeatureName> GetRequiredFeatures() override;
     bool SupportsBackend();
 };

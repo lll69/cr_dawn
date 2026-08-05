@@ -44,8 +44,8 @@ DAWN_TEST_PARAM_STRUCT(PrimitiveIndexTestsParams, RequirePrimitiveIndexFeature);
 
 class PrimitiveIndexTests : public DawnTestWithParams<PrimitiveIndexTestsParams> {
   public:
-    void SetUp() override {
-        DawnTestWithParams<PrimitiveIndexTestsParams>::SetUp();
+    void SetUpImpl() override {
+        DawnTestWithParams<PrimitiveIndexTestsParams>::SetUpImpl();
         // TODO(crbug.com/523134902): Produces incorrect result on Pixel 10.
         DAWN_SUPPRESS_TEST_IF(IsAndroid() && IsImgTec() && IsVulkan());
     }

@@ -41,8 +41,8 @@ using ::testing::NiceMock;
 
 class D3D12CachingTests : public DawnTest {
   protected:
-    void SetUp() override {
-        DawnTest::SetUp();
+    void SetUpImpl() override {
+        DawnTest::SetUpImpl();
         // TODO(dawn:1341) Re-enable tests once shader caching is re-implemented.
         DAWN_SKIP_TEST_IF_BASE(true, "suppressed", "TODO(dawn:1341)");
     }

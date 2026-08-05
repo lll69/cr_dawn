@@ -159,16 +159,18 @@ DAWN_TEST_PARAM_STRUCT(SharedTextureMemoryTestParams, Backend, LayerCount);
 
 class SharedTextureMemoryNoFeatureTests : public DawnTestWithParams<SharedTextureMemoryTestParams> {
   protected:
-    void SetUp() override;
-    void TearDown() override;
+    bool ShouldSkipTestBeforeDeviceCreation() override;
+    void SetUpImpl() override;
+    void TearDownImpl() override;
 };
 
 class SharedTextureMemoryTests : public DawnTestWithParams<SharedTextureMemoryTestParams> {
   protected:
     std::vector<wgpu::FeatureName> GetRequiredFeatures() override;
 
-    void SetUp() override;
-    void TearDown() override;
+    bool ShouldSkipTestBeforeDeviceCreation() override;
+    void SetUpImpl() override;
+    void TearDownImpl() override;
 
     wgpu::Device CreateDevice();
 

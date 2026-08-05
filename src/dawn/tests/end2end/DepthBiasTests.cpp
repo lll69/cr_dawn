@@ -44,8 +44,8 @@ enum class QuadAngle { Flat, TiltedX };
 
 class DepthBiasTests : public DawnTest {
   protected:
-    void SetUp() override {
-        DawnTest::SetUp();
+    void SetUpImpl() override {
+        DawnTest::SetUpImpl();
 
         // TODO(crbug.com/473870505): [Capture] support depth/stencil and multi-planar textures.
         DAWN_SUPPRESS_TEST_IF(IsCaptureReplayCheckingEnabled());

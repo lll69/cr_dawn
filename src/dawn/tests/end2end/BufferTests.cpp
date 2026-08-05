@@ -60,8 +60,8 @@ DAWN_TEST_PARAM_STRUCT(BufferMappingTestParams, FutureCallbackMode);
 
 class BufferMappingTests : public DawnTestWithParams<BufferMappingTestParams> {
   protected:
-    void SetUp() override {
-        DawnTestWithParams<BufferMappingTestParams>::SetUp();
+    void SetUpImpl() override {
+        DawnTestWithParams<BufferMappingTestParams>::SetUpImpl();
         // Wire only supports polling / spontaneous futures.
         DAWN_TEST_UNSUPPORTED_IF(UsesWire() &&
                                  GetParam().mFutureCallbackMode == wgpu::CallbackMode::WaitAnyOnly);
@@ -1483,8 +1483,8 @@ class BufferMapExtendedUsagesTests : public DawnTest {
     }
 
   protected:
-    void SetUp() override {
-        DawnTest::SetUp();
+    void SetUpImpl() override {
+        DawnTest::SetUpImpl();
 
         DAWN_TEST_UNSUPPORTED_IF(UsesWire());
         // Skip all tests if the required feature is not supported.

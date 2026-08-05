@@ -47,9 +47,12 @@ std::vector<wgpu::FeatureName> BufferHostMappedPointerTests::GetRequiredFeatures
     return {wgpu::FeatureName::HostMappedPointer};
 }
 
-void BufferHostMappedPointerTests::SetUp() {
-    DAWN_TEST_UNSUPPORTED_IF(UsesWire());
-    DawnTestWithParams<BufferHostMappedPointerTestParams>::SetUp();
+bool BufferHostMappedPointerTests::ShouldSkipTestBeforeDeviceCreation() {
+    return UsesWire();
+}
+
+void BufferHostMappedPointerTests::SetUpImpl() {
+    DawnTestWithParams<BufferHostMappedPointerTestParams>::SetUpImpl();
     DAWN_TEST_UNSUPPORTED_IF(!SupportsFeatures({wgpu::FeatureName::HostMappedPointer}));
 
     dawn::utils::ComboLimits limits;
@@ -65,8 +68,8 @@ GTEST_ALLOW_UNINSTANTIATED_PARAMETERIZED_TEST(BufferHostMappedPointerTests);
 namespace {
 
 class BufferHostMappedPointerNoFeatureTests : public DawnTest {
-    void SetUp() override {
-        DawnTest::SetUp();
+    void SetUpImpl() override {
+        DawnTest::SetUpImpl();
         DAWN_TEST_UNSUPPORTED_IF(UsesWire());
     }
 };

@@ -37,8 +37,8 @@ constexpr uint32_t kRTSize = 400;
 
 class IndexFormatTest : public DawnTest {
   protected:
-    void SetUp() override {
-        DawnTest::SetUp();
+    void SetUpImpl() override {
+        DawnTest::SetUpImpl();
 
         renderPass = utils::CreateBasicRenderPass(device, kRTSize, kRTSize);
     }
@@ -258,8 +258,8 @@ class TriangleStripPrimitiveRestartTests : public IndexFormatTest {
   protected:
     wgpu::Buffer mVertexBuffer;
 
-    void SetUp() override {
-        IndexFormatTest::SetUp();
+    void SetUpImpl() override {
+        IndexFormatTest::SetUpImpl();
         mVertexBuffer = utils::CreateBufferFromData<float>(device, wgpu::BufferUsage::Vertex,
                                                            {
                                                                0.0f,  1.0f,  0.0f, 1.0f,  // 0
@@ -394,8 +394,8 @@ class LineStripPrimitiveRestartTests : public IndexFormatTest {
   protected:
     wgpu::Buffer mVertexBuffer;
 
-    void SetUp() override {
-        IndexFormatTest::SetUp();
+    void SetUpImpl() override {
+        IndexFormatTest::SetUpImpl();
         mVertexBuffer = utils::CreateBufferFromData<float>(device, wgpu::BufferUsage::Vertex,
                                                            {
                                                                1.0f, 1.0f, 0.0f, 1.0f,  // 0

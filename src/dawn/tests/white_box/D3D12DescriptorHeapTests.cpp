@@ -54,8 +54,8 @@ constexpr uint32_t kFrameDepth = 2;
 
 class D3D12DescriptorHeapTests : public DawnTest {
   protected:
-    void SetUp() override {
-        DawnTest::SetUp();
+    void SetUpImpl() override {
+        DawnTest::SetUpImpl();
 
         // Tests reach directly in d3d12::Device and friends so skip them on wire and with implicit
         // device sync.
@@ -1615,8 +1615,8 @@ class D3D12ResourceTableDescriptorHeapTests : public D3D12DescriptorHeapTests {
     // for the default resources plus one for the metadata buffer.
     uint32_t mImplicitDescriptorCount;
 
-    void SetUp() override {
-        D3D12DescriptorHeapTests::SetUp();
+    void SetUpImpl() override {
+        D3D12DescriptorHeapTests::SetUpImpl();
         if (IsSkipped() || HasFatalFailure()) {
             return;
         }

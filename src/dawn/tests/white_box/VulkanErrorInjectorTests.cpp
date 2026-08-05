@@ -41,8 +41,8 @@ namespace {
 
 class VulkanErrorInjectorTests : public DawnTest {
   public:
-    void SetUp() override {
-        DawnTest::SetUp();
+    void SetUpImpl() override {
+        DawnTest::SetUpImpl();
         DAWN_TEST_UNSUPPORTED_IF(UsesWire());
 
         mDeviceVk = native::vulkan::ToBackend(native::FromAPI(device.Get()));

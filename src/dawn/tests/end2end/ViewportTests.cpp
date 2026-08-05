@@ -36,8 +36,8 @@ namespace {
 
 class ViewportTest : public DawnTest {
   private:
-    void SetUp() override {
-        DawnTest::SetUp();
+    void SetUpImpl() override {
+        DawnTest::SetUpImpl();
 
         mQuadVS = utils::CreateShaderModule(device, R"(
             @vertex

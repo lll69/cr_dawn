@@ -53,8 +53,8 @@ namespace {
 
 class CaptureAndReplayTests : public DawnTest {
   public:
-    void SetUp() override {
-        DawnTest::SetUp();
+    void SetUpImpl() override {
+        DawnTest::SetUpImpl();
 
         // This test is already testing capture and replay, we don't need to wrap it and test again.
         DAWN_TEST_UNSUPPORTED_IF(IsCaptureReplayCheckingEnabled());
@@ -2697,8 +2697,8 @@ DAWN_INSTANTIATE_TEST(CaptureAndReplayDrawTests, WebGPUBackend());
 
 class CaptureAndReplayTimestampTests : public CaptureAndReplayTests {
   protected:
-    void SetUp() override {
-        CaptureAndReplayTests::SetUp();
+    void SetUpImpl() override {
+        CaptureAndReplayTests::SetUpImpl();
         DAWN_TEST_UNSUPPORTED_IF(
             !SupportsFeatures({wgpu::FeatureName::ChromiumExperimentalTimestampQueryInsidePasses}));
     }
@@ -2762,8 +2762,8 @@ struct GLFWindowDestroyer {
 
 class CaptureAndReplaySurfaceTests : public CaptureAndReplayTests {
   protected:
-    void SetUp() override {
-        CaptureAndReplayTests::SetUp();
+    void SetUpImpl() override {
+        CaptureAndReplayTests::SetUpImpl();
 
         // TODO(crbug.com/dawn/2531): Failing on newer Linux/Intel driver version.
         // However, IsIntel() and IsMesa() don't work with the null backend.
@@ -2778,8 +2778,8 @@ class CaptureAndReplaySurfaceTests : public CaptureAndReplayTests {
         mWindow.reset(glfwCreateWindow(1, 1, "CaptureAndReplaySurfaceTests", nullptr, nullptr));
     }
 
-    void TearDown() override {
-        CaptureAndReplayTests::TearDown();
+    void TearDownImpl() override {
+        CaptureAndReplayTests::TearDownImpl();
 
         mWindow.reset();
         mReplayWindow.reset();

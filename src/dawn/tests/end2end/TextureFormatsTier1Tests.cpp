@@ -253,8 +253,8 @@ class TextureFormatsTier1Test : public DawnTest {
 
 class RenderAttachmentFormatsTest : public TextureFormatsTier1Test {
   protected:
-    void SetUp() override {
-        TextureFormatsTier1Test::SetUp();
+    void SetUpImpl() override {
+        TextureFormatsTier1Test::SetUpImpl();
         // TODO(crbug.com/523211957): Produces incorrect result on Pixel 10.
         DAWN_SUPPRESS_TEST_IF(IsAndroid() && IsImgTec() && IsVulkan());
     }
@@ -462,8 +462,8 @@ DAWN_INSTANTIATE_TEST(BlendableFormatsTest,
 
 class MultisampleResolveFormatsTest : public TextureFormatsTier1Test {
   protected:
-    void SetUp() override {
-        TextureFormatsTier1Test::SetUp();
+    void SetUpImpl() override {
+        TextureFormatsTier1Test::SetUpImpl();
         // TODO(crbug.com/522869944): Produces incorrect result on Pixel 10.
         DAWN_SUPPRESS_TEST_IF(IsAndroid() && IsImgTec() && IsVulkan());
     }
@@ -583,8 +583,8 @@ class MultisampleFormatsTest : public TextureFormatsTier1Test {
     static constexpr uint32_t kSize = 16;
     static constexpr uint32_t kMultisampleCount = 4;
 
-    void SetUp() override {
-        TextureFormatsTier1Test::SetUp();
+    void SetUpImpl() override {
+        TextureFormatsTier1Test::SetUpImpl();
         DAWN_SUPPRESS_TEST_IF(!IsCompatibilityMode());
 
         // TODO(crbug.com/473899151): [Capture] multisampled.

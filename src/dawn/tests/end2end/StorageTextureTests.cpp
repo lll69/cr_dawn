@@ -2133,8 +2133,8 @@ DAWN_INSTANTIATE_TEST(ReadWriteStorageTextureTests,
 
 class Tier1StorageValidationTests : public StorageTextureTests {
   public:
-    void SetUp() override {
-        StorageTextureTests::SetUp();
+    void SetUpImpl() override {
+        StorageTextureTests::SetUpImpl();
         DAWN_TEST_UNSUPPORTED_IF(!SupportsFeatures({wgpu::FeatureName::TextureFormatsTier1}));
     }
     std::vector<wgpu::FeatureName> GetRequiredFeatures() override {
@@ -2197,8 +2197,8 @@ DAWN_INSTANTIATE_TEST(Tier1StorageValidationTests,
 
 class Tier2StorageValidationTests : public ReadWriteStorageTextureTests {
   public:
-    void SetUp() override {
-        StorageTextureTests::SetUp();
+    void SetUpImpl() override {
+        StorageTextureTests::SetUpImpl();
         DAWN_TEST_UNSUPPORTED_IF(!SupportsFeatures({wgpu::FeatureName::TextureFormatsTier2}));
     }
     std::vector<wgpu::FeatureName> GetRequiredFeatures() override {

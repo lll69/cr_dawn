@@ -44,8 +44,8 @@ DAWN_TEST_PARAM_STRUCT(ReadOnlyDepthStencilAttachmentTestsParams, TextureFormat)
 class ReadOnlyDepthStencilAttachmentTests
     : public DawnTestWithParams<ReadOnlyDepthStencilAttachmentTestsParams> {
   protected:
-    void SetUp() override {
-        DawnTestWithParams<ReadOnlyDepthStencilAttachmentTestsParams>::SetUp();
+    void SetUpImpl() override {
+        DawnTestWithParams<ReadOnlyDepthStencilAttachmentTestsParams>::SetUpImpl();
         DAWN_TEST_UNSUPPORTED_IF(!mIsFormatSupported);
     }
 
@@ -423,8 +423,8 @@ TEST_P(ReadOnlyStencilAttachmentTests, NotSampleFromAttachment) {
 
 class ReadOnlyDepthAndStencilAttachmentTests : public ReadOnlyDepthStencilAttachmentTests {
   protected:
-    void SetUp() override {
-        ReadOnlyDepthStencilAttachmentTests::SetUp();
+    void SetUpImpl() override {
+        ReadOnlyDepthStencilAttachmentTests::SetUpImpl();
 
         // TODO(crbug.com/473870505): [Capture] support depth/stencil and multi-planar textures.
         DAWN_SUPPRESS_TEST_IF(IsCaptureReplayCheckingEnabled());

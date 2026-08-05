@@ -37,8 +37,8 @@ namespace {
 
 class ShaderPrintTest : public DawnTest {
   public:
-    void SetUp() override {
-        DawnTest::SetUp();
+    void SetUpImpl() override {
+        DawnTest::SetUpImpl();
 
         // TODO(434213725): The current implementation of print for Metal uses MSL's os_log
         // function, which is only available on Apple Silicon and requires macOS 15.

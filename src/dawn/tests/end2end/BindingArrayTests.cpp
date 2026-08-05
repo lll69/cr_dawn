@@ -39,8 +39,8 @@ namespace {
 
 class SizedBindingArrayTests : public DawnTest {
   public:
-    void SetUp() override {
-        DawnTest::SetUp();
+    void SetUpImpl() override {
+        DawnTest::SetUpImpl();
 
         // TODO(https://issues.chromium.org/411573959) Fails using WARP but not on real hardware.
         // WARP 10.0.19031.4355 samples the wrong textures when indexing while WARP 1.0.12.0 fails

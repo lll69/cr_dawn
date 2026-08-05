@@ -234,8 +234,8 @@ class CopyTextureForBrowserTests : public Parent {
         return textureData;
     }
 
-    void SetUp() override {
-        Parent::SetUp();
+    void SetUpImpl() override {
+        Parent::SetUpImpl();
 
         // TODO(crbug.com/40238674): Fails on Pixel 10 gles on compilation so it must be skipped at
         // this level.

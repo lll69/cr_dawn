@@ -56,8 +56,8 @@ namespace {
 
 class TextureZeroInitTest : public DawnTest {
   protected:
-    void SetUp() override {
-        DawnTest::SetUp();
+    void SetUpImpl() override {
+        DawnTest::SetUpImpl();
         DAWN_TEST_UNSUPPORTED_IF(UsesWire());
     }
     wgpu::TextureDescriptor CreateTextureDescriptor(
@@ -2263,8 +2263,8 @@ DAWN_INSTANTIATE_TEST(
 // =============================================================================
 class TextureZeroInitRenderAreaTest : public TextureZeroInitTest {
   protected:
-    void SetUp() override {
-        TextureZeroInitTest::SetUp();
+    void SetUpImpl() override {
+        TextureZeroInitTest::SetUpImpl();
         DAWN_TEST_UNSUPPORTED_IF(!mRenderAreaSupported);
     }
 
@@ -2475,8 +2475,8 @@ DAWN_INSTANTIATE_TEST(TextureZeroInitRenderAreaTest,
 
 class CompressedTextureZeroInitTest : public TextureZeroInitTest {
   protected:
-    void SetUp() override {
-        DawnTest::SetUp();
+    void SetUpImpl() override {
+        DawnTest::SetUpImpl();
 
         DAWN_TEST_UNSUPPORTED_IF(UsesWire());
         DAWN_TEST_UNSUPPORTED_IF(!IsBCFormatSupported());

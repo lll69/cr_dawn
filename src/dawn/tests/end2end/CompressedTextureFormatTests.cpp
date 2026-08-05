@@ -56,8 +56,8 @@ DAWN_TEST_PARAM_STRUCT(CompressedTextureFormatTestParams, TextureFormat);
 
 class CompressedTextureFormatTest : public DawnTestWithParams<CompressedTextureFormatTestParams> {
   protected:
-    void SetUp() override {
-        DawnTestWithParams<CompressedTextureFormatTestParams>::SetUp();
+    void SetUpImpl() override {
+        DawnTestWithParams<CompressedTextureFormatTestParams>::SetUpImpl();
         // TODO(crbug.com/518857263): Produces incorrect result on Pixel 10.
         DAWN_SUPPRESS_TEST_IF(IsAndroid() && IsImgTec() && IsVulkan());
     }
@@ -1356,8 +1356,8 @@ DAWN_INSTANTIATE_TEST(CompressedTextureFormatSpecificTest,
 
 class CompressedTextureWriteTextureTest : public CompressedTextureFormatTest {
   protected:
-    void SetUp() override {
-        CompressedTextureFormatTest::SetUp();
+    void SetUpImpl() override {
+        CompressedTextureFormatTest::SetUpImpl();
         DAWN_TEST_UNSUPPORTED_IF(!IsFormatSupported());
     }
 
@@ -1491,10 +1491,10 @@ DAWN_INSTANTIATE_TEST_P(CompressedTextureWriteTextureTest,
                                                          utils::kCompressedFormats.end()));
 
 class UnalignedCompressedTextureFormatTest : public CompressedTextureFormatTest {
-    void SetUp() override {
-        CompressedTextureFormatTest::SetUp();
+    void SetUpImpl() override {
+        CompressedTextureFormatTest::SetUpImpl();
         DAWN_TEST_UNSUPPORTED_IF(
-            !device.HasFeature(wgpu::FeatureName::TextureCompressionUnaligned));
+            !SupportsFeatures({wgpu::FeatureName::TextureCompressionUnaligned}));
     }
 
     std::vector<wgpu::FeatureName> GetRequiredFeatures() override {

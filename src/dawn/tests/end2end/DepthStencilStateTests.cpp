@@ -42,8 +42,8 @@ constexpr static unsigned int kRTSize = 64;
 
 class DepthStencilStateTest : public DawnTest {
   protected:
-    void SetUp() override {
-        DawnTest::SetUp();
+    void SetUpImpl() override {
+        DawnTest::SetUpImpl();
 
         // TODO(crbug.com/458102531): Flaky on WARP.
         DAWN_SUPPRESS_TEST_IF(IsWindows() && IsWARP());

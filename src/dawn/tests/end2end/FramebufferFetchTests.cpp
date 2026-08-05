@@ -37,9 +37,9 @@ namespace {
 
 class FramebufferFetchTests : public DawnTest {
   protected:
-    void SetUp() override {
-        DawnTest::SetUp();
-        DAWN_TEST_UNSUPPORTED_IF(!device.HasFeature(wgpu::FeatureName::FramebufferFetch));
+    void SetUpImpl() override {
+        DawnTest::SetUpImpl();
+        DAWN_TEST_UNSUPPORTED_IF(!SupportsFeatures({wgpu::FeatureName::FramebufferFetch}));
     }
 
     std::vector<wgpu::FeatureName> GetRequiredFeatures() override {

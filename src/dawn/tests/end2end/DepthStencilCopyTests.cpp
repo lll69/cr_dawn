@@ -107,8 +107,8 @@ static_assert(kClearStencil != kGarbageStencil);
 
 class DepthStencilCopyTests : public DawnTestWithParams<DepthStencilCopyTestParams> {
   protected:
-    void SetUp() override {
-        DawnTestWithParams<DepthStencilCopyTestParams>::SetUp();
+    void SetUpImpl() override {
+        DawnTestWithParams<DepthStencilCopyTestParams>::SetUpImpl();
 
         DAWN_TEST_UNSUPPORTED_IF(!mIsFormatSupported);
 
@@ -840,8 +840,8 @@ TEST_P(DepthCopyTests, BufferCopySizeEdgeCase) {
 }
 
 class DepthCopyTests_Compat : public DepthCopyTests {
-    void SetUp() override {
-        DepthCopyTests::SetUp();
+    void SetUpImpl() override {
+        DepthCopyTests::SetUpImpl();
         DAWN_SUPPRESS_TEST_IF(!IsCompatibilityMode());
     }
 
@@ -1458,8 +1458,8 @@ TEST_P(StencilCopyTests, CopyNonzeroMipThenReadWithStencilTest) {
 }
 
 class StencilCopyTests_Compat : public StencilCopyTests {
-    void SetUp() override {
-        StencilCopyTests::SetUp();
+    void SetUpImpl() override {
+        StencilCopyTests::SetUpImpl();
         DAWN_SUPPRESS_TEST_IF(!IsCompatibilityMode());
     }
 

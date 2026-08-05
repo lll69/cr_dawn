@@ -54,8 +54,8 @@ class SurfaceTests : public DawnTest {
     }
 
   public:
-    void SetUp() override {
-        DawnTest::SetUp();
+    void SetUpImpl() override {
+        DawnTest::SetUpImpl();
         DAWN_TEST_UNSUPPORTED_IF(UsesWire());
 
         // TODO(crbug.com/dawn/2531): Failing on newer Linux/Intel driver version.
@@ -92,8 +92,8 @@ class SurfaceTests : public DawnTest {
         baseConfig.viewFormats = nullptr;
     }
 
-    void TearDown() override {
-        DawnTest::TearDown();
+    void TearDownImpl() override {
+        DawnTest::TearDownImpl();
 
         // Destroy the window after the `wgpu::Surface surface` created in test body released.
         mWindow.reset();

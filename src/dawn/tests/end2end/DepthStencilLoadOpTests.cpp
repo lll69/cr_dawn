@@ -75,8 +75,8 @@ constexpr std::array<uint8_t, kMipLevelCount> kStencilValues = {7u, 3u};
 
 class DepthStencilLoadOpTests : public DawnTestWithParams<DepthStencilLoadOpTestParams> {
   protected:
-    void SetUp() override {
-        DawnTestWithParams<DepthStencilLoadOpTestParams>::SetUp();
+    void SetUpImpl() override {
+        DawnTestWithParams<DepthStencilLoadOpTestParams>::SetUpImpl();
 
         DAWN_TEST_UNSUPPORTED_IF(!mIsFormatSupported);
 
@@ -307,8 +307,8 @@ GTEST_ALLOW_UNINSTANTIATED_PARAMETERIZED_TEST(DepthStencilLoadOpTests);
 
 class StencilClearValueOverflowTest : public DepthStencilLoadOpTests {
   protected:
-    void SetUp() override {
-        DepthStencilLoadOpTests::SetUp();
+    void SetUpImpl() override {
+        DepthStencilLoadOpTests::SetUpImpl();
         // TODO(crbug.com/523211964): Produces incorrect result on Pixel 10.
         DAWN_SUPPRESS_TEST_IF(IsAndroid() && IsImgTec() && IsVulkan());
     }

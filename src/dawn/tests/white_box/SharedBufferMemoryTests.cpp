@@ -39,9 +39,12 @@
 
 namespace dawn {
 
-void SharedBufferMemoryTests::SetUp() {
-    DAWN_TEST_UNSUPPORTED_IF(UsesWire());
-    DawnTestWithParams<SharedBufferMemoryTestParams>::SetUp();
+bool SharedBufferMemoryTests::ShouldSkipTestBeforeDeviceCreation() {
+    return UsesWire();
+}
+
+void SharedBufferMemoryTests::SetUpImpl() {
+    DawnTestWithParams<SharedBufferMemoryTestParams>::SetUpImpl();
     DAWN_TEST_UNSUPPORTED_IF(!SupportsBackend());
 }
 

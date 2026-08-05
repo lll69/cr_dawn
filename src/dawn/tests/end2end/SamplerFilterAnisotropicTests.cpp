@@ -48,8 +48,8 @@ const std::array<utils::RGBA8, 3> colors = {utils::RGBA8::kRed, utils::RGBA8::kG
 
 class SamplerFilterAnisotropicTest : public DawnTest {
   protected:
-    void SetUp() override {
-        DawnTest::SetUp();
+    void SetUpImpl() override {
+        DawnTest::SetUpImpl();
         mRenderPass = utils::CreateBasicRenderPass(device, kRTSize, kRTSize);
 
         wgpu::ShaderModule vsModule = utils::CreateShaderModule(device, R"(

@@ -42,8 +42,8 @@ using MockMapAsyncCallback = MockCppCallback<void (*)(wgpu::MapAsyncStatus, wgpu
 
 class DeviceLifetimeTests : public DawnTest {
   protected:
-    void SetUp() override {
-        DawnTest::SetUp();
+    void SetUpImpl() override {
+        DawnTest::SetUpImpl();
 
         // TODO(crbug.com/474139502): [Capture] hit device guard on replay.
         DAWN_SUPPRESS_TEST_IF(IsCaptureReplayCheckingEnabled());

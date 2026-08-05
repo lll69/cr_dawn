@@ -81,8 +81,8 @@ class GLTextureTestBase : public DawnTest {
         }
     }
 
-    void SetUp() override {
-        DawnTest::SetUp();
+    void SetUpImpl() override {
+        DawnTest::SetUpImpl();
         DAWN_TEST_UNSUPPORTED_IF(!SupportsFeatures({wgpu::FeatureName::ANGLETextureSharing}));
         DAWN_TEST_UNSUPPORTED_IF(UsesWire());
 

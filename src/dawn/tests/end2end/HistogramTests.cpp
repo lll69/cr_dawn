@@ -69,7 +69,7 @@ class DawnHistogramMockPlatform : public dawn::platform::Platform {
 
 class HistogramTests : public DawnTest {
   protected:
-    void SetUp() override { DawnTest::SetUp(); }
+    void SetUpImpl() override { DawnTest::SetUpImpl(); }
 
     std::unique_ptr<platform::Platform> CreateTestPlatform() override {
         auto p = std::make_unique<NiceMock<DawnHistogramMockPlatform>>();

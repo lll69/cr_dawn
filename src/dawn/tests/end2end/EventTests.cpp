@@ -143,8 +143,8 @@ class EventCompletionTests : public DawnTestWithParams<EventCompletionTestParams
     uint64_t mCallbacksIssuedCount = 0;
     uint64_t mCallbacksWaitedCount = 0;
 
-    void SetUp() override {
-        DawnTestWithParams::SetUp();
+    void SetUpImpl() override {
+        DawnTestWithParams::SetUpImpl();
         WaitTypeAndCallbackMode mode = GetParam().mWaitTypeAndCallbackMode;
         if (!HasToggleEnabled("spontaneous_queue_events")) {
             DAWN_TEST_UNSUPPORTED_IF(mode == WaitTypeAndCallbackMode::Spin_AllowSpontaneous);

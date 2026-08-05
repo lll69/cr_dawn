@@ -73,8 +73,8 @@ class VulkanImageWrappingTestBase : public DawnTestWithParams<ImageWrappingParam
     }
 
   public:
-    void SetUp() override {
-        DawnTestWithParams::SetUp();
+    void SetUpImpl() override {
+        DawnTestWithParams::SetUpImpl();
         DAWN_TEST_UNSUPPORTED_IF(UsesWire());
 
         // TODO(dawn:1552): Nvidia doesn't seem to correctly reflect whether an import requires a
@@ -122,16 +122,16 @@ class VulkanImageWrappingTestBase : public DawnTestWithParams<ImageWrappingParam
         defaultTexture = testTextures[0].get();
     }
 
-    void TearDown() override {
+    void TearDownImpl() override {
         if (UsesWire()) {
-            DawnTestWithParams::TearDown();
+            DawnTestWithParams::TearDownImpl();
             return;
         }
 
         defaultTexture = nullptr;
         testTextures = {};
         mBackend = nullptr;
-        DawnTestWithParams::TearDown();
+        DawnTestWithParams::TearDownImpl();
     }
 
     ExternalImageDescriptorVkForTesting GetExternalImageDescriptor() {
@@ -299,8 +299,8 @@ TEST_P(VulkanImageWrappingValidationTests, DestroyedTextureSignalSemaphoreExport
 // These tests are skipped if the harness is using the wire.
 class VulkanImageWrappingUsageTests : public VulkanImageWrappingTestBase {
   public:
-    void SetUp() override {
-        VulkanImageWrappingTestBase::SetUp();
+    void SetUpImpl() override {
+        VulkanImageWrappingTestBase::SetUpImpl();
         if (UsesWire()) {
             return;
         }
@@ -1023,8 +1023,8 @@ class VulkanImageWrappingMultithreadTests : public VulkanImageWrappingUsageTests
         return features;
     }
 
-    void SetUp() override {
-        VulkanImageWrappingUsageTests::SetUp();
+    void SetUpImpl() override {
+        VulkanImageWrappingUsageTests::SetUpImpl();
         // TODO(crbug.com/dawn/1678): DawnWire doesn't support thread safe API yet.
         DAWN_TEST_UNSUPPORTED_IF(UsesWire());
     }

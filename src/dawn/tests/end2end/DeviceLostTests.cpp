@@ -57,11 +57,11 @@ class DeviceLostTest : public DawnTest {
         required.maxStorageBuffersPerShaderStage = supported.maxStorageBuffersPerShaderStage;
     }
 
-    void SetUp() override { DawnTest::SetUp(); }
+    void SetUpImpl() override { DawnTest::SetUpImpl(); }
 
-    void TearDown() override {
+    void TearDownImpl() override {
         WaitABit();
-        DawnTest::TearDown();
+        DawnTest::TearDownImpl();
     }
 
     template <typename T>

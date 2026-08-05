@@ -43,8 +43,8 @@ class BufferAllocatedSizeTests : public DawnTest {
         return device.CreateBuffer(&desc);
     }
 
-    void SetUp() override {
-        DawnTest::SetUp();
+    void SetUpImpl() override {
+        DawnTest::SetUpImpl();
         DAWN_TEST_UNSUPPORTED_IF(UsesWire());
     }
 };

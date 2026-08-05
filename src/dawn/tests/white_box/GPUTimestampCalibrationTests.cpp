@@ -101,8 +101,8 @@ class ExpectBetweenTimestamps : public detail::Expectation {
 
 class GPUTimestampCalibrationTests : public DawnTestWithParams<GPUTimestampCalibrationTestParams> {
   protected:
-    void SetUp() override {
-        DawnTestWithParams<GPUTimestampCalibrationTestParams>::SetUp();
+    void SetUpImpl() override {
+        DawnTestWithParams<GPUTimestampCalibrationTestParams>::SetUpImpl();
 
         DAWN_TEST_UNSUPPORTED_IF(UsesWire());
         // Requires that timestamp query feature is enabled and timestamp query conversion is
@@ -119,9 +119,9 @@ class GPUTimestampCalibrationTests : public DawnTestWithParams<GPUTimestampCalib
         DAWN_TEST_UNSUPPORTED_IF(!mBackend->IsSupported());
     }
 
-    void TearDown() override {
+    void TearDownImpl() override {
         mBackend = nullptr;
-        DawnTestWithParams::TearDown();
+        DawnTestWithParams::TearDownImpl();
     }
 
     std::vector<wgpu::FeatureName> GetRequiredFeatures() override {

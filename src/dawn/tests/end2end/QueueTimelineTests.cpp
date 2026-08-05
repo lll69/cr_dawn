@@ -44,8 +44,8 @@ using MockQueueWorkDoneCallback = MockCppCallback<wgpu::QueueWorkDoneCallback<vo
 
 class QueueTimelineTests : public DawnTest {
   protected:
-    void SetUp() override {
-        DawnTest::SetUp();
+    void SetUpImpl() override {
+        DawnTest::SetUpImpl();
 
         wgpu::BufferDescriptor descriptor;
         descriptor.size = 4;
