@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3dc76177_0a701e73",
+        "filename": "src/utils/span.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1002831
+      },
+      "writtenOn": "2026-08-05T00:01:50Z",
+      "side": 1,
+      "message": "Note that I had to change this and support a default constructor (even for non-zero fixed extents) to make it a bit easier to use... I added appropriate checks in order to support this to verify that the internal pointer isn\u0027t `nullptr`. Without this, it is very difficult to work with fixed-extent spans without needing to do a bunch of DAWN_UNSAFE_BUFFERs.",
+      "range": {
+        "startLine": 202,
+        "startChar": 4,
+        "endLine": 202,
+        "endChar": 44
+      },
+      "revId": "25fab19d652f6a76ede7d04198428d47224032c0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}

@@ -37,6 +37,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "b17285e7_549fb325",
+        "filename": "src/utils/span.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1002831
+      },
+      "writtenOn": "2026-08-05T00:01:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "15808f23_d773dc8b",
+      "revId": "fc78a00ff925ec8365b44429bd94c9795c84251f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "4af0dcd4_5e92cab7",
         "filename": "src/utils/span.h",
         "patchSetId": 2
@@ -128,6 +146,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "cdf06419_85c80a4d",
+        "filename": "src/utils/span.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 1002831
+      },
+      "writtenOn": "2026-08-05T00:01:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e7d9b6f5_489796e4",
+      "range": {
+        "startLine": 415,
+        "startChar": 51,
+        "endLine": 415,
+        "endChar": 71
+      },
+      "revId": "fc78a00ff925ec8365b44429bd94c9795c84251f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "8b4c0313_357b5ba7",
         "filename": "src/utils/span.h",
         "patchSetId": 2
@@ -139,6 +181,24 @@
       "writtenOn": "2026-08-04T14:48:05Z",
       "side": 1,
       "message": "This is redundant with `LegalByteReinterpretAs` so maybe it can be skipped? (or is it here for documentation?)",
+      "revId": "fc78a00ff925ec8365b44429bd94c9795c84251f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e0c2e58_3102254f",
+        "filename": "src/utils/span.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 568,
+      "author": {
+        "id": 1002831
+      },
+      "writtenOn": "2026-08-05T00:01:50Z",
+      "side": 1,
+      "message": "No, I forgot I moved it up to `LegalByteReinterpretAs` also... Done.",
+      "parentUuid": "8b4c0313_357b5ba7",
       "revId": "fc78a00ff925ec8365b44429bd94c9795c84251f",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -156,6 +216,24 @@
       "writtenOn": "2026-08-04T14:48:05Z",
       "side": 1,
       "message": "nit: all the functions below could use `auto` to remove some of the noise (but we\u0027ll need a `static_assert` of the type in tests if we do that.)",
+      "revId": "fc78a00ff925ec8365b44429bd94c9795c84251f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b60d491f_7a268a8d",
+        "filename": "src/utils/span.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 611,
+      "author": {
+        "id": 1002831
+      },
+      "writtenOn": "2026-08-05T00:01:50Z",
+      "side": 1,
+      "message": "Done. Those static_assert tests already exists, and were updated appropriately.",
+      "parentUuid": "43efb42e_2ac13764",
       "revId": "fc78a00ff925ec8365b44429bd94c9795c84251f",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -185,6 +263,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6d4664c5_16efdba7",
+        "filename": "src/utils/span.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 627,
+      "author": {
+        "id": 1002831
+      },
+      "writtenOn": "2026-08-05T00:01:50Z",
+      "side": 1,
+      "message": "Changed these to `auto`, but I\u0027m not sure which `DAWN_CHECK` you are referring to that could be avoided?",
+      "parentUuid": "46d014ff_f753871b",
+      "range": {
+        "startLine": 627,
+        "startChar": 11,
+        "endLine": 627,
+        "endChar": 22
+      },
+      "revId": "fc78a00ff925ec8365b44429bd94c9795c84251f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "35f92408_2fbc6a44",
         "filename": "src/utils/span_nocompile.nc",
         "patchSetId": 2
@@ -196,6 +298,24 @@
       "writtenOn": "2026-08-04T14:48:05Z",
       "side": 1,
       "message": "Can we add tests here as well? We don\u0027t have a check that typed integers are still required for fixed extent spans. (esp. for constructors?)",
+      "revId": "fc78a00ff925ec8365b44429bd94c9795c84251f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73b4f7cf_6383e428",
+        "filename": "src/utils/span_nocompile.nc",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1002831
+      },
+      "writtenOn": "2026-08-05T00:01:50Z",
+      "side": 1,
+      "message": "[a] Done",
+      "parentUuid": "35f92408_2fbc6a44",
       "revId": "fc78a00ff925ec8365b44429bd94c9795c84251f",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -213,6 +333,24 @@
       "writtenOn": "2026-08-04T14:48:05Z",
       "side": 1,
       "message": "Can we find a way to not have to expose this?",
+      "revId": "fc78a00ff925ec8365b44429bd94c9795c84251f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bab9b197_7e7a374f",
+        "filename": "src/utils/typed_integer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1002831
+      },
+      "writtenOn": "2026-08-05T00:01:50Z",
+      "side": 1,
+      "message": "Yea, I am also quite uncomfortable with this change... I think our options are to keep this as is, or the alternative is to make the `Extent` template argument ALWAYS a `size_t`, and then do checks w.r.t to the underlying `Index` type in the templating. This would change the typed fixed spans from looking something like `ityp::span\u003cIndex, int, Index{3u}\u003e` to `ityp::span\u003cIndex, int, 3\u003e`. I don\u0027t think that is TOO bad, but it does change what the constructors for typed spans would look like and the tests at [a]. WDYT?\n\nFor context, to keep it the way it is, it was necessary to make it public because otherwise the compiler complains that the `Extent` template argument is a NTTP and requires that all members are public. (I didn\u0027t realize this restriction and Gemini was the one that pointer me to the documentation about it... It also said that apparently there\u0027s hope of this restriction being lifted in C++26, but not really relevant to us for a while.)",
+      "parentUuid": "ac2bfbd1_4688aa83",
       "revId": "fc78a00ff925ec8365b44429bd94c9795c84251f",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
