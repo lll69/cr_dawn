@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03e68b70_7c0b6f08",
+        "filename": "src/dawn/tests/end2end/BufferTests.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 1190,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2026-08-05T22:14:40Z",
+      "side": 1,
+      "message": "skipping the CreateBufferOOM* when \"skip_validation\" tests as the newly added `checked_cast` seems to crash these tests, which make sense.\n(Sorry I must miss clicking dry-run after the rebase so let this slipped through, please take a second look, thanks!)",
+      "revId": "4b74784cd5264ffabdbc5349c4c4078b6564ced4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
