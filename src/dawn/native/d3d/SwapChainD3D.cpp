@@ -103,6 +103,8 @@ DXGI_USAGE ToDXGIUsage(DeviceBase* device, wgpu::TextureFormat format, wgpu::Tex
 
 #if defined(DAWN_USE_WINDOWS_UI)
 // Interface from microsoft.ui.xaml.media.dxinterop.h
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wnon-virtual-dtor"
 MIDL_INTERFACE("63aad0b8-7c24-40ff-85a8-640d944cc325")
 IWinUISwapChainPanelNative : public IUnknown {
   public:
@@ -110,6 +112,7 @@ IWinUISwapChainPanelNative : public IUnknown {
         /* [annotation][in] */
         _In_ IDXGISwapChain * swapChain) = 0;
 };
+#pragma clang diagnostic pop
 #endif  // defined(DAWN_USE_WINDOWS_UI)
 
 }  // namespace
