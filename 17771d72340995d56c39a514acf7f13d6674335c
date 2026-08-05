@@ -70,6 +70,30 @@
       },
       "revId": "17771d72340995d56c39a514acf7f13d6674335c",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "263aa90e_b398496e",
+        "filename": "src/dawn/native/Buffer.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-05T15:30:27Z",
+      "side": 0,
+      "message": "At the moment all the backends keep the memory resident at all times, except maybe the WebGPU backend. We can fix that in a follow-up when dealing with `GetMappedPointerImpl` because at the moment it always represents the start of the allocation, not the start of the currently mapped range. I\u0027ll handle that in a follow-up. The biggest problem is that we need to be able to get the full allocation including padding bytes in a bunch of cases, hence `GetFullMappedAllocatedRange`.\n\nIn the follow-up `GetFullMappedAllocatedRange` will look something like:\n\n```\nDAWN_ASSERT(mMappedData.size() \u003d\u003d GetAllocatedSize());\nDAWN_ASSERT(currently mapped at creation);\nreturn mMappedData;\n```\n\nand `GetMappedRange` will use `mMappedData` instead of calling `GetFullMappedAllocatedRange`",
+      "parentUuid": "a6de6240_bb9b3e8e",
+      "range": {
+        "startLine": 166,
+        "startChar": 4,
+        "endLine": 174,
+        "endChar": 6
+      },
+      "revId": "17771d72340995d56c39a514acf7f13d6674335c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }

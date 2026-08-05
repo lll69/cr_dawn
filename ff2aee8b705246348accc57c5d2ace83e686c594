@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f95dc6e8_2cc2f273",
+        "filename": "src/dawn/native/Buffer.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-05T15:30:27Z",
+      "side": 1,
+      "message": "This is internal only and shouldn\u0027t fail unless there is a logic error in Dawn. I\u0027ll make a `GetMappedRangeInternal` that returns an `optional` and is used by this `GetMappedRange` and by `APIGetMappedRange`",
+      "parentUuid": "64629ff2_02b003dc",
+      "range": {
+        "startLine": 166,
+        "startChar": 27,
+        "endLine": 166,
+        "endChar": 52
+      },
+      "revId": "ff2aee8b705246348accc57c5d2ace83e686c594",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d26cbd26_a2a51111",
         "filename": "src/dawn/native/Buffer.h",
         "patchSetId": 10
@@ -37,6 +61,30 @@
       "writtenOn": "2026-07-28T18:20:31Z",
       "side": 1,
       "message": "Should `writable` control whether the returned span is `const`? Or do we rely on it always returning a non-const span",
+      "range": {
+        "startLine": 169,
+        "startChar": 40,
+        "endLine": 169,
+        "endChar": 48
+      },
+      "revId": "ff2aee8b705246348accc57c5d2ace83e686c594",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ed631af_aab47bc1",
+        "filename": "src/dawn/native/Buffer.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-05T15:30:27Z",
+      "side": 1,
+      "message": "Removed `writable`. If we need a const version in the future, it can be called `GetConstMappedRange` like in `webgpu.h`.",
+      "parentUuid": "d26cbd26_a2a51111",
       "range": {
         "startLine": 169,
         "startChar": 40,
