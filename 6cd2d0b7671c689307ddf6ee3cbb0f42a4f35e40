@@ -35,6 +35,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "87eee9f5_ea1a0cc4",
+        "filename": "src/dawn/common/Math.h",
+        "patchSetId": 33
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 3758334
+      },
+      "writtenOn": "2026-08-06T02:47:46Z",
+      "side": 1,
+      "message": "Yes, and use rebase to remove redundant part.",
+      "parentUuid": "8bded83d_ed78cceb",
+      "revId": "6cd2d0b7671c689307ddf6ee3cbb0f42a4f35e40",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1d18306c_cb838ed8",
@@ -48,6 +66,30 @@
       "writtenOn": "2026-08-05T09:46:46Z",
       "side": 1,
       "message": "```suggestion\n// Uploads immediates, both external and internal (including storage buffer lengths) through one Metal setBytes call per stage.\n```",
+      "range": {
+        "startLine": 543,
+        "startChar": 76,
+        "endLine": 543,
+        "endChar": 91
+      },
+      "revId": "6cd2d0b7671c689307ddf6ee3cbb0f42a4f35e40",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a538baa_3f82a5bb",
+        "filename": "src/dawn/native/metal/CommandBufferMTL.mm",
+        "patchSetId": 33
+      },
+      "lineNbr": 543,
+      "author": {
+        "id": 3758334
+      },
+      "writtenOn": "2026-08-06T02:47:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d18306c_cb838ed8",
       "range": {
         "startLine": 543,
         "startChar": 76,
