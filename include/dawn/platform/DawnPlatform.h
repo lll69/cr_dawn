@@ -197,6 +197,10 @@ class DAWN_PLATFORM_EXPORT Platform {
     // stuck.
     virtual void ReportProgress();
 
+  protected:
+    // Creates the default worker task pool with at most |maxThreadCount| task handling threads.
+    std::unique_ptr<WorkerTaskPool> CreateDefaultWorkerTaskPool(uint32_t maxThreadCount);
+
   private:
     Platform(const Platform&) = delete;
     Platform& operator=(const Platform&) = delete;

@@ -39,6 +39,13 @@ using testing::NotNull;
 using MockTaskCallback = testing::MockCallback<platform::PostWorkerTaskCallback>;
 using MockJobCallback = testing::MockCallback<platform::PostWorkerJobCallback>;
 
+class CustomWorkerTaskPoolPlatform : public platform::Platform {
+  public:
+    std::unique_ptr<platform::WorkerTaskPool> CreateWorkerTaskPool() override {
+        return CreateDefaultWorkerTaskPool(1);
+    }
+};
+
 class WorkerTaskPoolTests : public testing::Test {
   protected:
     WorkerTaskPoolTests() : pool(platform.CreateWorkerTaskPool()) {}
@@ -46,6 +53,12 @@ class WorkerTaskPoolTests : public testing::Test {
     platform::Platform platform;
     std::unique_ptr<platform::WorkerTaskPool> pool;
 };
+
+// Verifies that subclasses can create the default worker task pool with a custom thread count.
+TEST(WorkerTaskPoolPlatformTests, CreateDefaultWorkerTaskPool) {
+    CustomWorkerTaskPoolPlatform platform;
+    EXPECT_THAT(platform.CreateWorkerTaskPool(), NotNull());
+}
 
 // Verifies that a task does work on another thread and we can wait on it.
 TEST_F(WorkerTaskPoolTests, PostTask) {
