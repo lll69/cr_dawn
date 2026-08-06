@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "847e50e2_0bf14aa6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 34
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-06T07:30:41Z",
+      "side": 1,
+      "message": "LGTM! Tint changes not reviewed by Dan are just comment changes so feel free to land!",
+      "revId": "0a154fac2978e40a9760b585f74f6cbf7bbf62c0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
