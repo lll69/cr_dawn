@@ -1447,7 +1447,7 @@ def as_wireType(metadata, typ):
 
 def as_dawnType(metadata, typ):
     if typ.category == 'object':
-        return typ.name.CamelCase() + '*'
+        return "detail::" + typ.name.CamelCase() + '*'
     elif typ.category in ['bitmask', 'enum'] or typ.name.get() == 'bool':
         return metadata.namespace + '::' + typ.name.CamelCase()
     elif typ.category == 'structure':
@@ -1875,11 +1875,16 @@ class MultiGeneratorFromDawnJSON(Generator):
                     'as_frontendType': lambda typ: as_frontendType(metadata, typ),
                     'as_annotated_frontendType': \
                         lambda arg: annotate(as_frontendType(metadata, arg.type), arg),
+                    'as_dawnType': lambda typ: as_dawnType(metadata, typ),
+                    'as_annotated_dawnType': \
+                        lambda arg: annotate(as_dawnType(metadata, arg.type), arg),
                 },
                 native_json['metadata'],
             ]
 
             imported_templates += [
+                "dawn/api_structs.h.tmpl",
+                "dawn/api_structs.cpp.tmpl",
                 "dawn/cpp_macros.tmpl",
             ]
 
