@@ -140,6 +140,7 @@ class Buffer : public BufferBase {
         ScopedMap(ScopedMap&& other);
         ScopedMap& operator=(ScopedMap&& other);
 
+        // TODO(https://crbug.com/439062058): Spanify ScopedMap as Span<std::byte>.
         uint8_t* GetMappedData() const;
 
         void Reset();
@@ -182,8 +183,7 @@ class Buffer : public BufferBase {
 
     virtual ComPtr<ID3D11Buffer> GetD3D11MappedBuffer();
 
-    // TODO(https://crbug.com/501491697): Spanify this.
-    Atomic<uint8_t*, std::memory_order::relaxed> mMappedData{nullptr};
+    Span<std::byte> mMappedData;
 
   private:
     MaybeError Initialize(bool mappedAtCreation,
@@ -193,7 +193,7 @@ class Buffer : public BufferBase {
     void UnmapImpl(BufferState oldState, BufferState newState) override;
     bool IsCPUWritableAtCreation() const override;
     MaybeError MapAtCreationImpl() override;
-    void* GetMappedPointerImpl() override;
+    Span<std::byte> GetMappedRangeImpl(size_t offset, size_t size) override;
     std::optional<DeviceGuard> UseDeviceGuardForDestroy() override;
 
     MaybeError InitializeToZero(const ScopedCommandRecordingContext* commandContext);
@@ -205,7 +205,7 @@ class Buffer : public BufferBase {
     // Track whether padding bytes have been cleared to zero.
     bool mPaddingCleared = false;
     // Temporary storage for MapAtCreation when the lock cannot be acquired.
-    HeapArray<uint8_t> mMapAtCreationData;
+    HeapArray<std::byte> mMapAtCreationData;
 
     // A buffer can only have one scheduled map request at a time, so we embed the request object
     // here to avoid heap allocations.
