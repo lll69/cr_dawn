@@ -205,38 +205,46 @@ bool Buffer::IsCPUWritableAtCreation() const {
 }
 
 MaybeError Buffer::MapAtCreationImpl() {
+    mMappedDataOffsetInBuffer = 0u;
+
     auto device = ToBackend(GetDevice());
     if (device->IsToggleEnabled(Toggle::GLDefer)) {
         mCPUStaging.resize(GetAllocatedSize());
-        mMappedData = mCPUStaging.data();
+        mMappedData = mCPUStaging;
         return {};
     }
+
     return device->ExecuteGL(
         ExecutionQueueBase::SubmitMode::Normal, [this](const OpenGLFunctions& gl) -> MaybeError {
             DAWN_GL_TRY(gl, BindBuffer(GL_ARRAY_BUFFER, mBuffer));
-            mMappedData = DAWN_GL_TRY_ALWAYS_CHECK(
+            void* mappedPointer = DAWN_GL_TRY_ALWAYS_CHECK(
                 gl, MapBufferRange(GL_ARRAY_BUFFER, 0, GetAllocatedSize(), GL_MAP_WRITE_BIT));
+            // SAFETY: A successful call to glMapBufferRange returns a pointer to `length` bytes of
+            // data.
+            mMappedData =
+                DAWN_UNSAFE_BUFFERS({static_cast<std::byte*>(mappedPointer), GetAllocatedSize()});
             return {};
         });
 }
 
 MaybeError Buffer::MapAsyncImpl(wgpu::MapMode mode, size_t offset, size_t size) {
+    // We only map the range requested by the MapAsync call so mMappedData will correspond to an
+    // interval in the buffer that can be at an offset from the start.
+    mMappedDataOffsetInBuffer = offset;
+
+    // It is an error to map an empty range in OpenGL so skip empty glMapBufferRange calls.
+    if (size == 0) {
+        mMappedData = {};
+        return {};
+    }
+
     // This allows the specific code sequence of MapAsync(Write) / WaitAny() to work in deferral
     // at the cost of a host-side copy. This should be removed in favour of eager buffer mapping,
     // once that's implemented.
     if ((mode & wgpu::MapMode::Write) && GetDevice()->IsToggleEnabled(Toggle::ShadowCopyMapWrite)) {
-        mCPUStaging.resize(GetSize());
-        mMappedData = mCPUStaging.data();
+        mCPUStaging.resize(size);
+        mMappedData = mCPUStaging;
         return {};
-    }
-
-    // It is an error to map an empty range in OpenGL. We always have at least a 4-byte buffer
-    // so we extend the range to be 4 bytes.
-    if (size == 0) {
-        if (offset != 0) {
-            offset -= 4;
-        }
-        size = 4;
     }
 
     auto deviceGuard = GetDevice()->GetGuard();
@@ -252,20 +260,20 @@ MaybeError Buffer::MapAsyncImpl(wgpu::MapMode mode, size_t offset, size_t size) 
             // This does GPU->CPU synchronization, we could require a high
             // version of OpenGL that would let us map the buffer unsynchronized.
             DAWN_GL_TRY(gl, BindBuffer(GL_ARRAY_BUFFER, self->mBuffer));
-            void* mappedData = nullptr;
+            void* mappedPointer = nullptr;
             if (mode & wgpu::MapMode::Read) {
-                mappedData = DAWN_GL_TRY_ALWAYS_CHECK(
+                mappedPointer = DAWN_GL_TRY_ALWAYS_CHECK(
                     gl, MapBufferRange(GL_ARRAY_BUFFER, offset, size, GL_MAP_READ_BIT));
             } else {
                 DAWN_ASSERT(mode & wgpu::MapMode::Write);
-                mappedData = DAWN_GL_TRY_ALWAYS_CHECK(
+                mappedPointer = DAWN_GL_TRY_ALWAYS_CHECK(
                     gl, MapBufferRange(GL_ARRAY_BUFFER, offset, size,
                                        GL_MAP_WRITE_BIT | GL_MAP_UNSYNCHRONIZED_BIT));
             }
 
-            // The frontend asks that the pointer returned by GetMappedPointer is from the start of
-            // the resource but OpenGL gives us the pointer at offset. Remove the offset.
-            self->mMappedData = DAWN_UNSAFE_TODO(static_cast<uint8_t*>(mappedData) - offset);
+            // SAFETY: A successful call to glMapBufferRange returns a pointer to `length` bytes of
+            // data.
+            self->mMappedData = DAWN_UNSAFE_BUFFERS({static_cast<std::byte*>(mappedPointer), size});
             return {};
         });
 }
@@ -274,9 +282,9 @@ MaybeError Buffer::FinalizeMapImpl(BufferState newState) {
     return {};
 }
 
-void* Buffer::GetMappedPointerImpl() {
-    // The mapping offset has already been removed.
-    return mMappedData;
+Span<std::byte> Buffer::GetMappedRangeImpl(size_t offset, size_t size) {
+    DAWN_ASSERT(offset >= mMappedDataOffsetInBuffer);
+    return mMappedData.subspan(offset - mMappedDataOffsetInBuffer, size);
 }
 
 void Buffer::UnmapImpl(BufferState oldState, BufferState newState) {
@@ -287,13 +295,25 @@ void Buffer::UnmapImpl(BufferState oldState, BufferState newState) {
     if (newState == BufferState::Destroyed) {
         return;
     }
+
+    // There is nothing to do for empty mappings, and the buffer wasn't even mapped.
+    if (mMappedData.empty()) {
+        return;
+    }
+
     IgnoreErrors(
         device->EnqueueGL([self = Ref<Buffer>(this)](const OpenGLFunctions& gl) -> MaybeError {
             DAWN_GL_TRY(gl, BindBuffer(GL_ARRAY_BUFFER, self->mBuffer));
             if (self->mCPUStaging.size() > 0) {
-                auto mappedData = DAWN_GL_TRY_ALWAYS_CHECK(
-                    gl, MapBufferRange(GL_ARRAY_BUFFER, 0, self->GetSize(), GL_MAP_WRITE_BIT));
-                DAWN_UNSAFE_TODO(memcpy(mappedData, self->mCPUStaging.data(), self->GetSize()));
+                void* mappedPointer = DAWN_GL_TRY_ALWAYS_CHECK(
+                    gl, MapBufferRange(GL_ARRAY_BUFFER, self->mMappedDataOffsetInBuffer,
+                                       self->mCPUStaging.size(), GL_MAP_WRITE_BIT));
+
+                // SAFETY: A successful call to glMapBufferRange returns a pointer to `length` bytes
+                // of data.
+                Span<std::byte> mappedData = DAWN_UNSAFE_BUFFERS(
+                    {static_cast<std::byte*>(mappedPointer), self->mCPUStaging.size()});
+                mappedData.CopyFrom(self->mCPUStaging);
                 self->mCPUStaging.resize(0);
             }
             DAWN_GL_TRY(gl, UnmapBuffer(GL_ARRAY_BUFFER));
@@ -303,7 +323,7 @@ void Buffer::UnmapImpl(BufferState oldState, BufferState newState) {
 
 void Buffer::DestroyImpl(DestroyReason reason) {
     BufferBase::DestroyImpl(reason);
-    mMappedData = nullptr;
+    mMappedData = {};
 
     IgnoreErrors(ToBackend(GetDevice())
                      ->EnqueueDestroyGL(this, &Buffer::GetHandle, reason,
