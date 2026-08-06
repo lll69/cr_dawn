@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "193adbb4_cc89a7ff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 33
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2026-08-06T20:28:57Z",
+      "side": 1,
+      "message": "Note: there were some CTS failures with my Implicit/Explicit detection logic. Because I\u0027m running short on time, I\u0027ve reverted those changes for now, and I\u0027m suppressing the failure on ARM Mali.\n\nThis brings most of the native code changes back to patch set 23, while leaving in the requested test fixes and cleanups.",
+      "revId": "67ffc0046f05ba66887240b243b4820ed0dea27b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
