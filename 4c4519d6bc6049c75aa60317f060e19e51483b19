@@ -16,6 +16,24 @@
       "message": "Can we comment why we cannot add a virtual dtor here?",
       "revId": "4c4519d6bc6049c75aa60317f060e19e51483b19",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1a32420_9139c663",
+        "filename": "src/dawn/native/d3d/SwapChainD3D.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2026-08-06T17:20:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "811e4d1e_dbee6d7c",
+      "revId": "4c4519d6bc6049c75aa60317f060e19e51483b19",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
