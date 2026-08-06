@@ -22,6 +22,30 @@
       },
       "revId": "8e6c1175653d6d14e8b080fbdc84898fbcb02e79",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f38427f_88527ca2",
+        "filename": "src/dawn/native/d3d11/BindGroupTrackerD3D11.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2026-08-06T21:57:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "199bfc11_fe00fab4",
+      "range": {
+        "startLine": 346,
+        "startChar": 25,
+        "endLine": 346,
+        "endChar": 37
+      },
+      "revId": "8e6c1175653d6d14e8b080fbdc84898fbcb02e79",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
