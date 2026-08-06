@@ -46,6 +46,12 @@ namespace dawn::wire::client {
     {% endif %}
 {% endfor %}
 
+namespace detail {
+{% for type in by_category["object"] %}
+    using {{type.name.CamelCase()}} = {{type.name.CamelCase()}};
+{% endfor %}
+}
+
 {% include 'dawn/api_structs.h.tmpl' %}
 
 } // namespace dawn::wire::client
