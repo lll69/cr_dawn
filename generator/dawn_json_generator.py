@@ -1445,7 +1445,7 @@ def as_wireType(metadata, typ):
         return as_cppType(typ.name)
 
 
-def as_wire_clientType(metadata, typ):
+def as_dawnType(metadata, typ):
     if typ.category == 'object':
         return typ.name.CamelCase() + '*'
     elif typ.category in ['bitmask', 'enum'] or typ.name.get() == 'bool':
@@ -1454,7 +1454,6 @@ def as_wire_clientType(metadata, typ):
         return as_cppType(typ.name)
     else:
         return as_cType(metadata.c_prefix, typ.name)
-
 
 
 def c_methods(params, typ):
@@ -1981,6 +1980,8 @@ class MultiGeneratorFromDawnJSON(Generator):
 
             imported_templates += [
                 "dawn/cpp_macros.tmpl",
+                "dawn/api_structs.h.tmpl",
+                "dawn/api_structs.cpp.tmpl",
             ]
 
             wire_params = [
@@ -1989,9 +1990,9 @@ class MultiGeneratorFromDawnJSON(Generator):
                     'as_annotated_wireType': \
                         lambda arg: annotate(as_wireType(metadata, arg.type), arg),
                     'is_wire_serializable': lambda type : is_wire_serializable(type),
-                    'as_wire_clientType': lambda typ: as_wire_clientType(metadata, typ),
-                    'as_annotated_wire_clientType': \
-                        lambda arg: annotate(as_wire_clientType(metadata, arg.type), arg),
+                    'as_dawnType': lambda typ: as_dawnType(metadata, typ),
+                    'as_annotated_dawnType': \
+                        lambda arg: annotate(as_dawnType(metadata, arg.type), arg),
                     'is_wire_data_only': \
                         lambda member: member.type.name.get() in ['void', 'std::byte'] and \
                                        not member.skip_serialize,
