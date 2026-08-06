@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "098487b4_df53f3cc",
+        "filename": "src/dawn/native/d3d11/BindGroupTrackerD3D11.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1003501
+      },
+      "writtenOn": "2026-08-06T06:07:42Z",
+      "side": 1,
+      "message": "just curious, why a static cast is needed here? UINT is defined as 32 bits unsigned int. And idx is `uint32_t`.",
+      "range": {
+        "startLine": 228,
+        "startChar": 38,
+        "endLine": 228,
+        "endChar": 49
+      },
+      "revId": "72b716bed3a72a3140614daeeb325426b1b0e739",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
