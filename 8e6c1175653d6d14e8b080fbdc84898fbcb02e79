@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "199bfc11_fe00fab4",
+        "filename": "src/dawn/native/d3d11/BindGroupTrackerD3D11.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1003516
+      },
+      "writtenOn": "2026-08-06T21:34:38Z",
+      "side": 1,
+      "message": "I think this should already be checked in the front-end because D3D11 has a [hard cap](https://source.chromium.org/chromium/chromium/src/+/main:third_party/dawn/src/dawn/native/d3d11/PhysicalDeviceD3D11.cpp;drc\u003daad75e6649272da7ab0dfb088f20335c8161f4c7;l\u003d280) on the uniform buffer size (4096 * 16) that it cannot be that big.",
+      "range": {
+        "startLine": 346,
+        "startChar": 25,
+        "endLine": 346,
+        "endChar": 37
+      },
+      "revId": "8e6c1175653d6d14e8b080fbdc84898fbcb02e79",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
