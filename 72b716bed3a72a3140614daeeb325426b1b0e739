@@ -22,6 +22,30 @@
       },
       "revId": "72b716bed3a72a3140614daeeb325426b1b0e739",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4706dba_f70fca1c",
+        "filename": "src/dawn/native/d3d11/BindGroupTrackerD3D11.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2026-08-06T19:36:48Z",
+      "side": 1,
+      "message": "Ah You are right that UINT is the same 32 bit int. (I tried removed the cast and it passed compiling. I think it\u0027s brought in when rebasing onto https://dawn-review.git.corp.google.com/c/dawn/+/304397 and the calling function changed (`lambda(size_t idx,...` -\u003e `SetConstantBuffersImpl(uint32_t idx,...`) while I still preserved the cast during the rebase)\n\nI revisited cast in this file at https://dawn-review.git.corp.google.com/c/dawn/+/330396. (also fixed 2 exisiting static_cast to checked_cast) PTAL there. Thanks!",
+      "parentUuid": "098487b4_df53f3cc",
+      "range": {
+        "startLine": 228,
+        "startChar": 38,
+        "endLine": 228,
+        "endChar": 49
+      },
+      "revId": "72b716bed3a72a3140614daeeb325426b1b0e739",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
