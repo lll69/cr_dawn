@@ -373,6 +373,18 @@ implicit(N: num, T: scalar) fn select(vec<N, bool>, vec<N, T>, vec<N, T>) -> vec
 @member_function implicit(K: subgroup_matrix_kind, C: num, R: num)
   fn Set(ptr<function, subgroup_matrix<K, u8, C, R>, read_write>, index: u32, value: u32)
 
+@member_function implicit(K: subgroup_matrix_kind, T: i8, C: num, R: num)
+  fn Cast<TR: i32>(subgroup_matrix<K, T, C, R>) -> subgroup_matrix<K, TR, C, R>
+
+@member_function implicit(K: subgroup_matrix_kind, T: i32, C: num, R: num)
+  fn Cast<TR: i8>(subgroup_matrix<K, T, C, R>) -> subgroup_matrix<K, TR, C, R>
+
+@member_function implicit(K: subgroup_matrix_kind, T: u8, C: num, R: num)
+  fn Cast<TR: u32>(subgroup_matrix<K, T, C, R>) -> subgroup_matrix<K, TR, C, R>
+
+@member_function implicit(K: subgroup_matrix_kind, T: u32, C: num, R: num)
+  fn Cast<TR: u8>(subgroup_matrix<K, T, C, R>) -> subgroup_matrix<K, TR, C, R>
+
 ////////////////////////////////////////////////////////////////////////////////
 // Member Functions                                                           //
 ////////////////////////////////////////////////////////////////////////////////
