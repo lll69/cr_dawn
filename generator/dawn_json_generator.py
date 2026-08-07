@@ -1586,6 +1586,9 @@ def make_base_render_params(metadata):
             'as_cProc': as_cProc,
             'as_cType': lambda name, spanify=False: as_cType(c_prefix, name, spanify),
             'as_cppType': as_cppType,
+            'as_dawnType': lambda typ: as_dawnType(metadata, typ),
+            'as_annotated_dawnType': \
+                lambda arg: annotate(as_dawnType(metadata, arg.type), arg),
             'as_jsEnumValue': as_jsEnumValue,
             'has_wasmType': has_wasmType,
             'as_wasmType': as_wasmType,
@@ -2013,6 +2016,16 @@ class MultiGeneratorFromDawnJSON(Generator):
             renders.append(
                 FileRender('dawn/wire/WireCmd.cpp',
                            'src/dawn/wire/WireCmd_autogen.cpp', wire_params))
+            renders.append(
+                FileRender(
+                    'dawn/wire/api_structs.h', 'src/dawn/wire/' +
+                    metadata.namespace + '_structs_autogen.h', wire_params))
+            renders.append(
+                FileRender(
+                    'dawn/wire/api_structs.cpp',
+                    'src/dawn/wire/' + metadata.namespace +
+                    '_structs_autogen.cpp', wire_params))
+
             renders.append(
                 FileRender('dawn/wire/client/ApiObjects.h',
                            'src/dawn/wire/client/ApiObjects_autogen.h',
