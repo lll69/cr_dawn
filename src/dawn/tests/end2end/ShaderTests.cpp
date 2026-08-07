@@ -3728,6 +3728,59 @@ fn main(in : FSIn) -> @location(0) vec4f {
     readbackBuffer.Unmap();
 }
 
+// Test dynamic indexing into a boolean vector.
+// This is a minimal reproducer for a suspected driver bug on Intel Mac
+// (https://crbug.com/540789158).
+TEST_P(ShaderTests, BoolVectorDynamicIndexStore) {
+    std::string shader = R"(
+        struct Input {
+            index : i32,
+            value : u32,
+        }
+
+        @group(0) @binding(0) var<storage, read> input : Input;
+        @group(0) @binding(1) var<storage, read_write> output : array<u32, 3>;
+
+        @compute @workgroup_size(1) fn main() {
+            var v = vec3<bool>(true, true, true);
+            v[input.index] = (input.value != 0u);
+            output[0] = select(0u, 1u, v.x);
+            output[1] = select(0u, 1u, v.y);
+            output[2] = select(0u, 1u, v.z);
+        }
+    )";
+
+    wgpu::ComputePipeline pipeline = CreateComputePipeline(shader.c_str(), "main");
+
+    // Write false (0u) to index 2 (which maps to v.z)
+    std::vector<uint32_t> inputData = {2, 0u};
+    wgpu::Buffer inputBuffer = utils::CreateBufferFromData(
+        device, inputData.data(), inputData.size() * sizeof(uint32_t), wgpu::BufferUsage::Storage);
+
+    wgpu::Buffer outputBuffer = CreateBuffer(3);
+
+    wgpu::BindGroup bindGroup = utils::MakeBindGroup(device, pipeline.GetBindGroupLayout(0),
+                                                     {{0, inputBuffer}, {1, outputBuffer}});
+
+    wgpu::CommandBuffer commands;
+    {
+        wgpu::CommandEncoder encoder = device.CreateCommandEncoder();
+        wgpu::ComputePassEncoder pass = encoder.BeginComputePass();
+        pass.SetPipeline(pipeline);
+        pass.SetBindGroup(0, bindGroup);
+        pass.DispatchWorkgroups(1);
+        pass.End();
+        commands = encoder.Finish();
+    }
+    queue.Submit(1, &commands);
+
+    // Initial v: (true, true, true) -> {1, 1, 1}
+    // Writing false to v[2] maps to v.z.
+    // Expected final v: (true, true, false) -> {1, 1, 0}
+    std::vector<uint32_t> expected = {1u, 1u, 0u};
+    EXPECT_BUFFER_U32_RANGE_EQ(expected.data(), outputBuffer, 0, 3);
+}
+
 DAWN_INSTANTIATE_TEST(ShaderTests,
                       D3D11Backend(),
                       D3D12Backend(),
