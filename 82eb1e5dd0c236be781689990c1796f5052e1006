@@ -34,6 +34,24 @@
       "parentUuid": "c8a57d1d_9b7c2a29",
       "revId": "82eb1e5dd0c236be781689990c1796f5052e1006",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51e6bdf0_d3173264",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000193
+      },
+      "writtenOn": "2026-08-07T23:06:33Z",
+      "side": 1,
+      "message": "Ah, it was fixed earlier today in https://dawn-review.git.corp.google.com/c/dawn/+/330755 but Dawn hasn\u0027t rolled into Chromium since then so it didn\u0027t show up in code search.",
+      "parentUuid": "ba86ab79_48052663",
+      "revId": "82eb1e5dd0c236be781689990c1796f5052e1006",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
