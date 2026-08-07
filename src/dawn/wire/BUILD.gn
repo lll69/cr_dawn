@@ -53,6 +53,7 @@ dawn_json_generator("gen") {
     "${dawn_template_dir}/dawn/dawn_platform.h.tmpl",
     "${dawn_template_dir}/dawn/wire/api_structs.h",
     "${dawn_template_dir}/dawn/wire/api_structs.cpp",
+    "${dawn_template_dir}/dawn/wire/dawn_platform.h",
     "${dawn_template_dir}/dawn/wire/ObjectType.h",
     "${dawn_template_dir}/dawn/wire/WireCmd.h",
     "${dawn_template_dir}/dawn/wire/WireCmd.cpp",
@@ -71,6 +72,7 @@ dawn_json_generator("gen") {
     "${dawn_template_dir}/dawn/wire/server/WGPUTraits.h",
   ]
   outputs = [
+    "src/dawn/wire/dawn_platform.h",
     "src/dawn/wire/wgpu_structs_autogen.h",
     "src/dawn/wire/wgpu_structs_autogen.cpp",
     "src/dawn/wire/ObjectType_autogen.h",
@@ -182,12 +184,11 @@ source_set("sources") {
   ]
 
   configs += [ "${dawn_root}/src/dawn/common:internal_config" ]
-  sources =
-      filter_exclude(get_target_outputs(":gen"),
-                     [
-                       "*/client/*",
-                       "*/server/*",
-                     ])
+  sources = filter_exclude(get_target_outputs(":gen"),
+                           [
+                             "*/client/*",
+                             "*/server/*",
+                           ])
   sources += [
     "BufferConsumer.h",
     "ChunkedCommandHandler.cpp",
