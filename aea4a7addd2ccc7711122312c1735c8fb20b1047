@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "821c1d42_7f25e78d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000193
+      },
+      "writtenOn": "2026-08-07T23:33:36Z",
+      "side": 1,
+      "message": "PTAL\n\nNot enabling autosubmit for now since I still need to verify that Windows compile times are comparable (ANGLE + Windows and Dawn + Linux were comparable, so it\u0027s probably fine).\n\n* [Sample n2 Linux build](https://ci.chromium.org/ui/p/dawn/builders/ci/dawn-linux-x64-sws-cmake-rel/1920/infra) (46 minute compile)\n* [Sample e4 Linux build](https://ci.chromium.org/ui/p/dawn/builders/try.shadow/dawn-cq-linux-x64-cmake-rel/1/infra) (40 minute compile)\n* [Sample n2 Windows build](https://ci.chromium.org/ui/p/dawn/builders/ci/dawn-win-x64-sws-msvc-cmake-rel/1463/infra) (54 minute compile)\n* [Sample e4 Windows build](https://ci.chromium.org/ui/p/dawn/builders/try.shadow/dawn-cq-win-x64-msvc-cmake-rel/2/infra) (still running)",
+      "revId": "aea4a7addd2ccc7711122312c1735c8fb20b1047",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
