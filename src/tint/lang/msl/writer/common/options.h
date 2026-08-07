@@ -124,6 +124,10 @@ struct Options {
         /// Set to `true` to replace bool types in workgroup storage with u32.
         bool replace_workgroup_bool_with_u32 = false;
 
+        /// Set to `true` to replace dynamic component stores on boolean vectors with select-based
+        /// masks.
+        bool replace_bool_vector_dynamic_stores = false;
+
         /// Set to `true` to collapse nested subgroupMin and subgroupMax operations.
         bool collapse_subgroup_min_max = false;
 
@@ -139,6 +143,7 @@ struct Options {
                      polyfill_unpack_2x16_unorm,
                      polyfill_tanh_f16,
                      replace_workgroup_bool_with_u32,
+                     replace_bool_vector_dynamic_stores,
                      collapse_subgroup_min_max,
                      fix_u32_div_mod);
         TINT_REFLECT_HASH_CODE(Workarounds);

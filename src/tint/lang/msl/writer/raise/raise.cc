@@ -70,6 +70,7 @@
 #include "src/tint/lang/msl/writer/raise/fix_type_layout.h"
 #include "src/tint/lang/msl/writer/raise/module_constant.h"
 #include "src/tint/lang/msl/writer/raise/module_scope_vars.h"
+#include "src/tint/lang/msl/writer/raise/scalarize_bool_vector_dynamic_stores.h"
 #include "src/tint/lang/msl/writer/raise/shader_io.h"
 #include "src/tint/lang/msl/writer/raise/simd_ballot.h"
 #include "src/tint/lang/msl/writer/raise/switch_return.h"
@@ -275,6 +276,10 @@ Result<RaiseResult> Raise(core::ir::Module& module, const Options& options) {
     }
 
     TINT_CHECK_RESULT(raise::ModuleScopeVars(module));
+
+    if (options.workarounds.replace_bool_vector_dynamic_stores) {
+        TINT_CHECK_RESULT(raise::ScalarizeBoolVectorDynamicStores(module));
+    }
 
     {
         raise::BinaryPolyfillConfig config{

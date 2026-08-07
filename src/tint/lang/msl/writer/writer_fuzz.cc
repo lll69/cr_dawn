@@ -62,6 +62,7 @@ struct FuzzedOptions {
     SubstituteOverridesConfig substitute_overrides_config;
     bool polyfill_tanh_f16;
     bool replace_workgroup_bool_with_u32;
+    bool replace_bool_vector_dynamic_stores;
     bool collapse_subgroup_min_max;
     bool fix_u32_div_mod;
 
@@ -86,6 +87,7 @@ struct FuzzedOptions {
                  substitute_overrides_config,
                  polyfill_tanh_f16,
                  replace_workgroup_bool_with_u32,
+                 replace_bool_vector_dynamic_stores,
                  collapse_subgroup_min_max,
                  fix_u32_div_mod);
     TINT_REFLECT_HASH_CODE(FuzzedOptions);
@@ -140,6 +142,8 @@ Result<SuccessType> IRFuzzer(core::ir::Module& module,
     options.workarounds.polyfill_tanh_f16 = fuzzed_options.polyfill_tanh_f16;
     options.workarounds.replace_workgroup_bool_with_u32 =
         fuzzed_options.replace_workgroup_bool_with_u32;
+    options.workarounds.replace_bool_vector_dynamic_stores =
+        fuzzed_options.replace_bool_vector_dynamic_stores;
     options.workarounds.collapse_subgroup_min_max = fuzzed_options.collapse_subgroup_min_max;
     options.fixed_sample_mask = fuzzed_options.fixed_sample_mask;
     options.pixel_local_attachments = fuzzed_options.pixel_local_attachments;

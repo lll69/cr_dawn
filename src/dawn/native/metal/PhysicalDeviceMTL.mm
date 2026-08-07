@@ -587,6 +587,11 @@ void PhysicalDevice::SetupBackendDeviceToggles(dawn::platform::Platform* platfor
         deviceToggles->Default(Toggle::MetalReplaceWorkgroupBoolWithU32, true);
     }
 
+    // https://crbug.com/540789158: Dynamic element store on boolean vectors is buggy on Intel Mac.
+    if (gpu_info::IsIntel(vendorId)) {
+        deviceToggles->Default(Toggle::MetalUseSwitchForBoolVectorDynamicStores, true);
+    }
+
     // Enable the integer range analysis for shader robustness by default if the corresponding
     // platform feature is enabled.
     deviceToggles->Default(
