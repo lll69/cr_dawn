@@ -16,6 +16,24 @@
       "message": "This should be handled automatically by https://autoroll.skia.org/r/chromium-dawn, although it\u0027s been broken for a few days due to one of the dependencies in DEPS changing its path. I\u0027ll have a fix out for that shortly.",
       "revId": "82eb1e5dd0c236be781689990c1796f5052e1006",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba86ab79_48052663",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000193
+      },
+      "writtenOn": "2026-08-07T23:01:38Z",
+      "side": 1,
+      "message": "I\u0027m actually surprised that you didn\u0027t run into issues running the roller script locally, but the roll contents seem valid, so stamping to unblock you.",
+      "parentUuid": "c8a57d1d_9b7c2a29",
+      "revId": "82eb1e5dd0c236be781689990c1796f5052e1006",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
