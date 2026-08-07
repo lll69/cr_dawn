@@ -153,6 +153,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d04f0c2_ed0ca7f5",
+        "filename": "src/dawn/native/Device.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 2792,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2026-08-07T08:48:08Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "1f0e6dc4_26fd88ab",
+      "range": {
+        "startLine": 2786,
+        "startChar": 0,
+        "endLine": 2792,
+        "endChar": 1
+      },
+      "revId": "c938afaa66a52223502a5765b5a81997fd4d6e49",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7e86947c_5ae5e7a0",
@@ -176,6 +200,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d55fff9_6261a9e3",
+        "filename": "src/dawn/wire/server/ServerBuffer.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2026-08-07T08:48:08Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "7e86947c_5ae5e7a0",
+      "range": {
+        "startLine": 176,
+        "startChar": 12,
+        "endLine": 188,
+        "endChar": 13
+      },
+      "revId": "c938afaa66a52223502a5765b5a81997fd4d6e49",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ebd2e235_cf3d7eeb",
@@ -189,6 +237,30 @@
       "writtenOn": "2026-03-23T20:07:09Z",
       "side": 1,
       "message": "The changes in this file and in `ClientInlineMemoryTransferService.cpp` feel like they should just be in entirely separate files that are only included in the source set if we are compiling for Windows.",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 29
+      },
+      "revId": "c938afaa66a52223502a5765b5a81997fd4d6e49",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad28b145_2bb70b3c",
+        "filename": "src/dawn/wire/server/ServerInlineMemoryTransferService.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2026-08-07T08:48:08Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "ebd2e235_cf3d7eeb",
       "range": {
         "startLine": 50,
         "startChar": 0,
