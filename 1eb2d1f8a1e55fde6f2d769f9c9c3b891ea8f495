@@ -41,6 +41,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "30c7abab_4b33fa7f",
+        "filename": "src/dawn/native/vulkan/BindGroupLayoutVk.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 5010196
+      },
+      "writtenOn": "2026-08-07T05:16:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d1d4e1a_50092435",
+      "range": {
+        "startLine": 328,
+        "startChar": 0,
+        "endLine": 331,
+        "endChar": 38
+      },
+      "revId": "1eb2d1f8a1e55fde6f2d769f9c9c3b891ea8f495",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8f61d328_26b6a411",
@@ -54,6 +78,30 @@
       "writtenOn": "2026-08-04T18:42:32Z",
       "side": 1,
       "message": "nit. Maybe this could be `Ref\u003c*\u003e`?, then at construction up in `GetSpecializedSetFor` we could maybe pass `std::move(specialized.allocator`?",
+      "range": {
+        "startLine": 384,
+        "startChar": 39,
+        "endLine": 384,
+        "endChar": 62
+      },
+      "revId": "1eb2d1f8a1e55fde6f2d769f9c9c3b891ea8f495",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64e34c79_7a020f2f",
+        "filename": "src/dawn/native/vulkan/BindGroupLayoutVk.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 5010196
+      },
+      "writtenOn": "2026-08-07T05:16:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8f61d328_26b6a411",
       "range": {
         "startLine": 384,
         "startChar": 39,
