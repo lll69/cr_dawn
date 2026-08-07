@@ -54,6 +54,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "ad916e39_03d7b1c7",
+        "filename": "src/dawn/tests/end2end/MultisampledRenderingTests.cpp",
+        "patchSetId": 33
+      },
+      "lineNbr": 1790,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2026-08-07T14:51:10Z",
+      "side": 1,
+      "message": "Oops, actually [1] was causing non-error failures on other Android devices. It seems only Mali has a problem; PowerVR and Qualcomm are ok with it and were failing by passing.\n\nReverted [1] but left the suppression as-is.",
+      "parentUuid": "d0eb2d09_4506f663",
+      "revId": "67ffc0046f05ba66887240b243b4820ed0dea27b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "1238a64b_1cd7ac15",
         "filename": "src/dawn/tests/end2end/MultisampledRenderingTests.cpp",
         "patchSetId": 33
