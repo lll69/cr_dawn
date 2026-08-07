@@ -36,7 +36,7 @@ def _apply_linux_cmake_builder_defaults(kwargs):
     # common e2-standard-8 because RBE is not currently supported for CMake
     # builds. The newer CPUs used by n2-standard-8 GCE instances result in
     # significantly faster local compile times.
-    kwargs.setdefault("machine_type", "n2-standard-8")
+    kwargs.setdefault("machine_type", "e4-standard-8")
     kwargs.setdefault("os", os.LINUX_DEFAULT)
     kwargs.setdefault("ssd", None)
     return kwargs
@@ -58,7 +58,7 @@ def _apply_win_cmake_builder_defaults(kwargs):
     # the use of MSVC means that RBE is unsupported for remote compilation. The
     # newer CPUs used by n2-standard-8 GCE instances result in significantly
     # faster compile times.
-    kwargs.setdefault("machine_type", "n2-standard-8")
+    kwargs.setdefault("machine_type", "e4-standard-8")
     kwargs.setdefault("os", os.WINDOWS_DEFAULT)
     kwargs.setdefault("ssd", None)
     return kwargs
