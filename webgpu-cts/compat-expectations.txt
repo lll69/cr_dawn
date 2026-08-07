@@ -91,7 +91,7 @@
 # results: [ Failure RetryOnFailure Skip Slow ]
 # END TAG HEADER
 
-# Last rolled: 2026-07-30 09:03:51AM
+# Last rolled: 2026-08-07 08:43:24AM
 
 # conflicts_allowed: true
 # full_wildcard_support: true
@@ -2502,7 +2502,6 @@ crbug.com/487349982 webgpu:api,validation,buffer,mapping:mapAsync,state,mappingP
 # Apparent GPU process crash from trying to create a big buffer
 crbug.com/491869936 [ linux nvidia ] webgpu:api,validation,buffer,create:limit:* [ Failure ]
 
-
 # Alias analysis failures
 crbug.com/538691038 [ intel linux ] webgpu:shader,validation,functions,alias_analysis:two_pointers:address_space="function";aliased=false [ Failure ]
 crbug.com/538691038 [ android-pixel-10 ] webgpu:shader,validation,functions,alias_analysis:two_pointers_to_array_elements:address_space="workgroup";index=0;aliased=false [ Failure ]
@@ -3169,6 +3168,7 @@ crbug.com/0000 [ linux nvidia ] webgpu:api,validation,encoding,encoder_open_stat
 crbug.com/0000 [ android-pixel-6 ] webgpu:api,validation,encoding,encoder_open_state:render_pass_commands:command="setImmediates" [ Failure ]
 crbug.com/0000 [ intel linux ] webgpu:api,validation,encoding,encoder_open_state:render_pass_commands:command="setImmediates" [ Failure ]
 crbug.com/0000 [ linux nvidia ] webgpu:api,validation,encoding,encoder_open_state:render_pass_commands:command="setImmediates" [ Failure ]
+crbug.com/0000 [ android-pixel-10 ] webgpu:api,validation,image_copy,texture_related:origin_alignment:method="CopyB2T";format="r16sint";depthOrArrayLayers=1;dimension="2d" [ Failure ]
 crbug.com/0000 [ linux nvidia ] webgpu:api,validation,queue,copyToTexture,CopyExternalImageToTexture:source_image,crossOrigin:sourceImage="offscreenCanvas";isOriginClean=true [ Failure ]
 crbug.com/0000 [ intel linux ] webgpu:shader,execution,expression,call,builtin,textureDimensions:depth:format="depth16unorm";aspect="all";samples=1 [ Failure ]
 crbug.com/0000 [ intel linux ] webgpu:shader,execution,expression,call,builtin,textureDimensions:depth:format="depth16unorm";aspect="all";samples=4 [ Failure ]
@@ -3299,6 +3299,7 @@ crbug.com/0000 [ linux nvidia ] webgpu:shader,execution,flow_control,eval_order:
 crbug.com/0000 [ android-pixel-6 ] webgpu:shader,execution,flow_control,eval_order:array_index_via_ptrs: [ Failure ]
 crbug.com/0000 [ intel linux ] webgpu:shader,execution,flow_control,eval_order:array_index_via_ptrs: [ Failure ]
 crbug.com/0000 [ linux nvidia ] webgpu:shader,execution,flow_control,eval_order:array_index_via_ptrs: [ Failure ]
+crbug.com/0000 [ android-pixel-10 ] webgpu:shader,execution,value_init:mat:addressSpace="function";type="f16" [ Failure ]
 crbug.com/0000 [ android-pixel-10 ] webgpu:shader,execution,value_init:struct:addressSpace="private" [ Failure ]
 crbug.com/0000 [ android-pixel-6 ] webgpu:shader,execution,zero_init:compute,zero_init:addressSpace="function";workgroupSize=[1,1,1];batch__=3 [ Failure ]
 crbug.com/0000 [ intel linux ] webgpu:shader,execution,zero_init:compute,zero_init:addressSpace="function";workgroupSize=[1,1,1];batch__=3 [ Failure ]
