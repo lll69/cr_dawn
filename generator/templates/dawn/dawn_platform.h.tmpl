@@ -40,17 +40,35 @@
     inline {{CType}}* ToAPI({{DawnType}}* rhs) {
         return reinterpret_cast<{{CType}}*>(rhs);
     }
+    inline const {{CType}}* ToAPI(const {{CType}}* rhs) {
+        return rhs;
+    }
+    inline {{CType}}* ToAPI({{CType}}* rhs) {
+        return rhs;
+    }
     inline const {{DawnType}}* FromAPI(const {{CType}}* rhs) {
         return reinterpret_cast<const {{DawnType}}*>(rhs);
     }
     inline {{DawnType}}* FromAPI({{CType}}* rhs) {
         return reinterpret_cast<{{DawnType}}*>(rhs);
     }
+    inline const {{DawnType}}* FromAPI(const {{DawnType}}* rhs) {
+        return rhs;
+    }
+    inline {{DawnType}}* FromAPI({{DawnType}}* rhs) {
+        return rhs;
+    }
     inline const {{DawnType}}& FromAPI(const {{CType}}& rhs) {
         return *reinterpret_cast<const {{DawnType}}*>(&rhs);
     }
     inline {{DawnType}}& FromAPI({{CType}}& rhs) {
         return *reinterpret_cast<{{DawnType}}*>(&rhs);
+    }
+    inline const {{DawnType}}& FromAPI(const {{DawnType}}& rhs) {
+        return rhs;
+    }
+    inline {{DawnType}}& FromAPI({{DawnType}}& rhs) {
+        return rhs;
     }
     inline const {{CppType}}* ToCppAPI(const {{DawnType}}* rhs) {
         return reinterpret_cast<const {{CppType}}*>(rhs);
@@ -69,7 +87,7 @@
 {% set ChainedStructName = Name("chained struct") %}
 {{render_structure_conversions(ChainedStructName)|indent}}
 
-{% for type in by_category["structure"] if type.name.get() != "string view" %}
+{% for type in by_category["structure"] if type.name.get() not in ["string view", "future"] %}
     {{render_structure_conversions(type.name)|indent}}
 
 {% endfor %}
@@ -102,14 +120,78 @@
 inline WGPUFuture ToAPI(Future rhs) {
     return {rhs.id};
 }
+inline WGPUFuture ToAPI(WGPUFuture rhs) {
+    return rhs;
+}
 inline Future FromAPI(WGPUFuture rhs) {
     return Future{rhs.id};
+}
+inline Future FromAPI(Future rhs) {
+    return rhs;
+}
+inline const WGPUFuture* ToAPI(const Future* rhs) {
+    return reinterpret_cast<const WGPUFuture*>(rhs);
+}
+inline const WGPUFuture* ToAPI(const WGPUFuture* rhs) {
+    return rhs;
+}
+inline WGPUFuture* ToAPI(Future* rhs) {
+    return reinterpret_cast<WGPUFuture*>(rhs);
+}
+inline WGPUFuture* ToAPI(WGPUFuture* rhs) {
+    return rhs;
+}
+inline const Future* FromAPI(const WGPUFuture* rhs) {
+    return reinterpret_cast<const Future*>(rhs);
+}
+inline const Future* FromAPI(const Future* rhs) {
+    return rhs;
+}
+inline Future* FromAPI(WGPUFuture* rhs) {
+    return reinterpret_cast<Future*>(rhs);
+}
+inline Future* FromAPI(Future* rhs) {
+    return rhs;
 }
 inline WGPUStringView ToAPI(StringView rhs) {
     return {rhs.data, rhs.length};
 }
+inline WGPUStringView ToAPI(WGPUStringView rhs) {
+    return rhs;
+}
 inline StringView FromAPI(WGPUStringView rhs) {
     return StringView(rhs);
+}
+inline StringView FromAPI(StringView rhs) {
+    return rhs;
+}
+inline const WGPUStringView* ToAPI(const StringView* rhs) {
+    return reinterpret_cast<const WGPUStringView*>(rhs);
+}
+inline const WGPUStringView* ToAPI(const WGPUStringView* rhs) {
+    return rhs;
+}
+inline WGPUStringView* ToAPI(StringView* rhs) {
+    return reinterpret_cast<WGPUStringView*>(rhs);
+}
+inline WGPUStringView* ToAPI(WGPUStringView* rhs) {
+    return rhs;
+}
+inline const StringView* FromAPI(const WGPUStringView* rhs) {
+    return reinterpret_cast<const StringView*>(rhs);
+}
+inline const StringView* FromAPI(const StringView* rhs) {
+    return rhs;
+}
+inline StringView* FromAPI(WGPUStringView* rhs) {
+    return reinterpret_cast<StringView*>(rhs);
+}
+inline StringView* FromAPI(StringView* rhs) {
+    return rhs;
+}
+
+inline WGPUBool ToAPI(wgpu::Bool rhs) {
+    return static_cast<WGPUBool>(rhs);
 }
 
 template <typename T>
@@ -122,7 +204,19 @@ struct EnumCount;
     };
 {% endfor %}
 
-{% for type in by_category["enum"] + by_category["bitmask"] %}
+{% for type in by_category["enum"] %}
+    inline {{as_cType(type.name)}} ToAPI(wgpu::{{as_cppType(type.name)}} rhs) {
+        return static_cast<{{as_cType(type.name)}}>(rhs);
+    }
+    inline const {{as_cType(type.name)}}* ToAPI(const wgpu::{{as_cppType(type.name)}}* rhs) {
+        return reinterpret_cast<const {{as_cType(type.name)}}*>(rhs);
+    }
+    inline {{as_cType(type.name)}}* ToAPI(wgpu::{{as_cppType(type.name)}}* rhs) {
+        return reinterpret_cast<{{as_cType(type.name)}}*>(rhs);
+    }
+{% endfor %}
+
+{% for type in by_category["bitmask"] %}
     inline {{as_cType(type.name)}} ToAPI(wgpu::{{as_cppType(type.name)}} rhs) {
         return static_cast<{{as_cType(type.name)}}>(rhs);
     }
@@ -148,28 +242,40 @@ struct EnumCount;
 
 // Fallback ToAPI and FromAPI for primitive and matching pointer types.
 template <typename T>
-    requires std::is_fundamental_v<T> || std::is_same_v<T, std::byte>
+    requires std::is_fundamental_v<T> || std::is_same_v<T, std::byte> || std::is_void_v<T>
 inline T* ToAPI(T* rhs) {
     return rhs;
 }
 
 template <typename T>
-    requires std::is_fundamental_v<T> || std::is_same_v<T, std::byte>
+    requires std::is_fundamental_v<T> || std::is_same_v<T, std::byte> || std::is_void_v<T>
 inline T* FromAPI(T* rhs) {
     return rhs;
 }
 
-// Templated helper for converting Spans.
 template <typename T>
-auto ToAPI(dawn::Span<T> rhs) {
-    using ResultItem = std::remove_pointer_t<decltype(ToAPI(rhs.data()))>;
-    // SAFETY: The returned Span has the same lifetime as the input Span.
-    return DAWN_UNSAFE_BUFFERS(dawn::Span<ResultItem>(ToAPI(rhs.data()), rhs.size()));
+    requires(std::is_fundamental_v<T> && !std::is_void_v<T>) || std::is_same_v<T, std::byte>
+inline T ToAPI(T rhs) {
+    return rhs;
 }
 
 template <typename T>
-auto FromAPI(dawn::Span<T> rhs) {
+    requires(std::is_fundamental_v<T> && !std::is_void_v<T>) || std::is_same_v<T, std::byte>
+inline T FromAPI(T rhs) {
+    return rhs;
+}
+
+// Templated helper for converting Spans.
+template <typename T, typename Index, typename PtrType, Index Extent>
+auto ToAPI(dawn::detail::SpanBase<T, Index, PtrType, Extent> rhs) {
+    using ResultItem = std::remove_pointer_t<decltype(ToAPI(rhs.data()))>;
+    // SAFETY: The returned Span has the same lifetime as the input Span.
+    return DAWN_UNSAFE_BUFFERS(dawn::detail::SpanBase<ResultItem, Index, ResultItem*, Extent>(ToAPI(rhs.data()), rhs.size()));
+}
+
+template <typename T, typename Index, typename PtrType, Index Extent>
+auto FromAPI(dawn::detail::SpanBase<T, Index, PtrType, Extent> rhs) {
     using ResultItem = std::remove_pointer_t<decltype(FromAPI(rhs.data()))>;
     // SAFETY: The returned Span has the same lifetime as the input Span.
-    return DAWN_UNSAFE_BUFFERS(dawn::Span<ResultItem>(FromAPI(rhs.data()), rhs.size()));
+    return DAWN_UNSAFE_BUFFERS(dawn::detail::SpanBase<ResultItem, Index, ResultItem*, Extent>(FromAPI(rhs.data()), rhs.size()));
 }

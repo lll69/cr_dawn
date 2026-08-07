@@ -26,6 +26,7 @@
 //* OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 #include "src/dawn/wire/server/Server.h"
+#include "dawn/wire/dawn_platform.h"
 #include "src/utils/assert.h"
 
 namespace dawn::wire::server {
