@@ -16,6 +16,23 @@
       "message": "The bug was approved for M144 LTS. PTAL.",
       "revId": "e7e46311a819aedabca90be87994293b313da521",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6b669bb_21103758",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3711353
+      },
+      "writtenOn": "2026-08-07T02:34:34Z",
+      "side": 1,
+      "message": "It looks like that the trybots in Dawn Gerrit didn\u0027t support M144 branch. I verified that the patchset was built in M144 locally. So, could you please land this CL?",
+      "revId": "e7e46311a819aedabca90be87994293b313da521",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
