@@ -91,7 +91,7 @@
 # results: [ Failure RetryOnFailure Skip Slow ]
 # END TAG HEADER
 
-# Last rolled: 2026-07-30 09:03:51AM
+# Last rolled: 2026-08-07 05:04:30AM
 
 # conflicts_allowed: true
 # full_wildcard_support: true
@@ -193,7 +193,6 @@ crbug.com/449521989 [ intel-0x3e9b mac ] webgpu:shader,execution,expression,call
 # The "Skip" expectations in this section are expected to be removable at some
 # point.
 ################################################################################
-
 
 # SharedImage interop failures on Linux
 # Skipped instead of just Crash because of the number of failures
@@ -499,7 +498,6 @@ crbug.com/42240847 [ android qualcomm ] webgpu:api,operation,command_buffer,quer
 
 # Failures due to Windows/NVIDIA driver upgrade
 crbug.com/42241352 [ nvidia-0x2184 nvidia_ge_31.0.15.4601 win10 ] webgpu:api,operation,command_buffer,image_copy:offsets_and_sizes:initMethod="WriteTexture";checkMethod="PartialCopyT2B";* [ Failure ]
-
 
 # Failures due to AMD Macbook OS upgrade
 crbug.com/42251220 [ amd mac ] webgpu:shader,execution,expression,call,builtin,ldexp:f16:inputSource="storage_r";vectorize=3 [ Failure ] # CAT:Accuracy
@@ -808,7 +806,6 @@ crbug.com/407109059 [ amd-0x67ef mac ] webgpu:shader,execution,expression,call,b
 
 # All textureSampleBias tests marked failing on Mac M2
 crbug.com/407076135 [ apple-angle-metal-renderer:-apple-m2 mac ] webgpu:shader,execution,expression,call,builtin,textureSampleBias:* [ Failure ] # CAT:Accuracy
-
 
 # `texture_utils:readTextureToTexelViews` failures with "stencil8" arrays/cubes on Mac (AMD/Intel)
 crbug.com/407147670 [ amd-0x67ef mac ] webgpu:shader,execution,expression,call,builtin,texture_utils:readTextureToTexelViews:srcFormat="stencil8";texelViewFormat="stencil8";viewDimension="2d-array";sampleCount=1 [ Failure ] # CAT:Accuracy
