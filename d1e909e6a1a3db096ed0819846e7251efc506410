@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a544028_8c1db751",
+        "filename": "src/dawn/dawn.json",
+        "patchSetId": 3
+      },
+      "lineNbr": 3260,
+      "author": {
+        "id": 1002831
+      },
+      "writtenOn": "2026-08-07T19:50:08Z",
+      "side": 1,
+      "message": "Just for my understanding, the plan is to eventually pass the resource table via this structure instead of just having a bool right?",
+      "range": {
+        "startLine": 3260,
+        "startChar": 5,
+        "endLine": 3260,
+        "endChar": 41
+      },
+      "revId": "d1e909e6a1a3db096ed0819846e7251efc506410",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41421674_f500b178",
+        "filename": "src/dawn/tests/unittests/validation/ResourceTableValidationTests.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 643,
+      "author": {
+        "id": 1002831
+      },
+      "writtenOn": "2026-08-07T19:50:08Z",
+      "side": 1,
+      "message": "nit. existing and doesn\u0027t have to be done in this change, but instead of a bool for the `MakeRenderPipeline` helper, I think it would be better for tests to just have a `MakeRenderPipeline` and a `MakeRenderPipelineThatUsesResourceTable` helper. They could use an internal helper that branches with the bool, but I think in tests its better to be a bit more descriptive since the context is so far from the declaration of the helper.",
+      "range": {
+        "startLine": 642,
+        "startChar": 8,
+        "endLine": 643,
+        "endChar": 84
+      },
+      "revId": "d1e909e6a1a3db096ed0819846e7251efc506410",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
