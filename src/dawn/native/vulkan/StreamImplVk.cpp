@@ -121,7 +121,7 @@ template <>
 void stream::Stream<VkDescriptorSetLayoutBindingFlagsCreateInfo>::Write(
     stream::Sink* sink,
     const VkDescriptorSetLayoutBindingFlagsCreateInfo& t) {
-    StreamIn(sink, Iterable(t.pBindingFlags, t.bindingCount));
+    StreamIn(sink, ToSpan(t.pBindingFlags, t.bindingCount));
     SerializePnext(sink, &t);
 }
 
@@ -129,7 +129,7 @@ template <>
 void stream::Stream<VkDescriptorSetLayoutCreateInfo>::Write(
     stream::Sink* sink,
     const VkDescriptorSetLayoutCreateInfo& t) {
-    StreamIn(sink, t.flags, Iterable(t.pBindings, t.bindingCount));
+    StreamIn(sink, t.flags, ToSpan(t.pBindings, t.bindingCount));
     SerializePnext<VkDescriptorSetLayoutBindingFlagsCreateInfo>(sink, &t);
 }
 
@@ -143,7 +143,7 @@ void stream::Stream<VkPipelineLayoutCreateInfo>::Write(stream::Sink* sink,
                                                        const VkPipelineLayoutCreateInfo& t) {
     // The set layouts are not serialized here because they are pointers to backend objects.
     // They need to be cross-referenced with the frontend objects and serialized from there.
-    StreamIn(sink, t.flags, Iterable(t.pPushConstantRanges, t.pushConstantRangeCount));
+    StreamIn(sink, t.flags, ToSpan(t.pPushConstantRanges, t.pushConstantRangeCount));
     SerializePnext(sink, &t);
 }
 
@@ -170,8 +170,8 @@ void stream::Stream<VkSpecializationMapEntry>::Write(stream::Sink* sink,
 template <>
 void stream::Stream<VkSpecializationInfo>::Write(stream::Sink* sink,
                                                  const VkSpecializationInfo& t) {
-    StreamIn(sink, Iterable(t.pMapEntries, t.mapEntryCount),
-             Iterable(static_cast<const uint8_t*>(t.pData), t.dataSize));
+    StreamIn(sink, ToSpan(t.pMapEntries, t.mapEntryCount),
+             ToSpan(static_cast<const uint8_t*>(t.pData), t.dataSize));
 }
 
 template <>
@@ -179,7 +179,7 @@ void stream::Stream<VkPipelineShaderStageCreateInfo>::Write(
     stream::Sink* sink,
     const VkPipelineShaderStageCreateInfo& t) {
     // The shader module is not serialized here because it is a pointer to a backend object.
-    StreamIn(sink, t.flags, t.stage, Iterable(t.pName, strlen(t.pName)), t.pSpecializationInfo);
+    StreamIn(sink, t.flags, t.stage, ToSpan(t.pName, strlen(t.pName)), t.pSpecializationInfo);
     SerializePnext<VkPipelineShaderStageRequiredSubgroupSizeCreateInfoEXT>(sink, &t);
 }
 
@@ -212,8 +212,8 @@ template <>
 void stream::Stream<VkPipelineVertexInputStateCreateInfo>::Write(
     stream::Sink* sink,
     const VkPipelineVertexInputStateCreateInfo& t) {
-    StreamIn(sink, t.flags, Iterable(t.pVertexBindingDescriptions, t.vertexBindingDescriptionCount),
-             Iterable(t.pVertexAttributeDescriptions, t.vertexAttributeDescriptionCount));
+    StreamIn(sink, t.flags, ToSpan(t.pVertexBindingDescriptions, t.vertexBindingDescriptionCount),
+             ToSpan(t.pVertexAttributeDescriptions, t.vertexAttributeDescriptionCount));
     SerializePnext(sink, &t);
 }
 
@@ -257,8 +257,8 @@ template <>
 void stream::Stream<VkPipelineViewportStateCreateInfo>::Write(
     stream::Sink* sink,
     const VkPipelineViewportStateCreateInfo& t) {
-    StreamIn(sink, t.flags, Iterable(t.pViewports, t.viewportCount),
-             Iterable(t.pScissors, t.scissorCount));
+    StreamIn(sink, t.flags, ToSpan(t.pViewports, t.viewportCount),
+             ToSpan(t.pScissors, t.scissorCount));
     SerializePnext(sink, &t);
 }
 
@@ -309,7 +309,7 @@ template <>
 void stream::Stream<VkPipelineColorBlendStateCreateInfo>::Write(
     stream::Sink* sink,
     const VkPipelineColorBlendStateCreateInfo& t) {
-    StreamIn(sink, t.flags, t.logicOpEnable, t.logicOp, Iterable(t.pAttachments, t.attachmentCount),
+    StreamIn(sink, t.flags, t.logicOpEnable, t.logicOp, ToSpan(t.pAttachments, t.attachmentCount),
              t.blendConstants);
     SerializePnext(sink, &t);
 }
@@ -318,7 +318,7 @@ template <>
 void stream::Stream<VkPipelineDynamicStateCreateInfo>::Write(
     stream::Sink* sink,
     const VkPipelineDynamicStateCreateInfo& t) {
-    StreamIn(sink, t.flags, Iterable(t.pDynamicStates, t.dynamicStateCount));
+    StreamIn(sink, t.flags, ToSpan(t.pDynamicStates, t.dynamicStateCount));
     SerializePnext(sink, &t);
 }
 
@@ -346,7 +346,7 @@ void stream::Stream<vulkan::RenderPassCacheQuery>::Write(stream::Sink* sink,
     StreamIn(sink, t.hasDepthStencil);
     if (t.hasDepthStencil) {
         StreamIn(sink, t.depthStencilFormat, t.depthLoadOp, t.depthStoreOp, t.depthReadOnly,
-                 t.stencilLoadOp, t.stencilStoreOp, t.stencilReadOnly);
+                  t.stencilLoadOp, t.stencilStoreOp, t.stencilReadOnly);
     }
 }
 
@@ -358,7 +358,7 @@ void stream::Stream<VkGraphicsPipelineCreateInfo>::Write(stream::Sink* sink,
     // serialized from there. The base pipeline information is also currently not serialized since
     // we do not use them in our backend implementation. If we decide to use them later on, they
     // also need to be cross-referenced from the frontend.
-    StreamIn(sink, t.flags, Iterable(t.pStages, t.stageCount), t.pVertexInputState,
+    StreamIn(sink, t.flags, ToSpan(t.pStages, t.stageCount), t.pVertexInputState,
              t.pInputAssemblyState, t.pTessellationState, t.pViewportState, t.pRasterizationState,
              t.pMultisampleState, t.pDepthStencilState, t.pColorBlendState, t.pDynamicState,
              t.subpass);
@@ -369,7 +369,7 @@ template <>
 void stream::Stream<VkPipelineRenderingCreateInfoKHR>::Write(
     stream::Sink* sink,
     const VkPipelineRenderingCreateInfoKHR& t) {
-    StreamIn(sink, t.viewMask, Iterable(t.pColorAttachmentFormats, t.colorAttachmentCount),
+    StreamIn(sink, t.viewMask, ToSpan(t.pColorAttachmentFormats, t.colorAttachmentCount),
              t.depthAttachmentFormat, t.stencilAttachmentFormat);
 }
 

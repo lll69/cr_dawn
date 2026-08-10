@@ -117,12 +117,12 @@ TEST(SerializeTests, CallsWrite) {
     StreamIn(&sink, a);
 }
 
-// Test that ByteVectorSink calls Write on all elements of an iterable.
-TEST(SerializeTests, StreamInIterable) {
-    constexpr size_t kIterableSize = 100;
+// Test that ByteVectorSink calls Write on all elements of a span.
+TEST(SerializeTests, StreamInSpan) {
+    constexpr size_t kSpanSize = 100;
 
-    std::vector<A> vec(kIterableSize);
-    auto iterable = Iterable(vec.data(), kIterableSize);
+    std::vector<A> vec(kSpanSize);
+    auto span = ToSpan(vec.data(), kSpanSize);
 
     // Expect write to be called for each element
     for (const auto& a : vec) {
@@ -130,11 +130,11 @@ TEST(SerializeTests, StreamInIterable) {
     }
 
     ByteVectorSink sink;
-    StreamIn(&sink, iterable);
+    StreamIn(&sink, span);
 
     // Expecting the size of the container.
     ByteVectorSink expected;
-    StreamIn(&expected, kIterableSize);
+    StreamIn(&expected, kSpanSize);
     EXPECT_THAT(sink, VectorEq(expected));
 }
 
