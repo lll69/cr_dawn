@@ -16,6 +16,24 @@
       "message": "I know this is unchanged, but I\u0027m confused by it. Should this be the `result.Length()`? I there an advantage to relying on the no-op behaviour?",
       "revId": "48695735c876105d8f0b656a8410a5f8485c5b50",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "036d048a_7c29dd34",
+        "filename": "src/tint/lang/hlsl/writer/raise/builtin_polyfill.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2018,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2026-08-10T22:07:45Z",
+      "side": 1,
+      "message": "Sorry, I\u0027m not sure I understand the question.\n\nThis is looping over every element in the matrix. Which `result` are you referring to? The `result` variable created here is just a single matrix that holds the transformed result. And which no-op behaviour are you referring to?",
+      "parentUuid": "019a494b_f5ebd1a0",
+      "revId": "48695735c876105d8f0b656a8410a5f8485c5b50",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
