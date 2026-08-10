@@ -36,6 +36,7 @@
 #include "src/dawn/tests/StringViewMatchers.h"
 #include "src/dawn/tests/unittests/wire/WireFutureTest.h"
 #include "src/dawn/tests/unittests/wire/WireTest.h"
+#include "src/dawn/wire/client/Device.h"
 #include "src/utils/compiler.h"
 #include "webgpu/webgpu_cpp.h"
 
@@ -383,6 +384,44 @@ TEST_P(WireAdapterTests, RequestDeviceWireHandle) {
 
     device = nullptr;
     // Cleared when the device is destroyed.
+    EXPECT_CALL(api, DeviceRelease(apiDevice));
+    FlushClient();
+}
+
+// Test that CanImportMemoryHandleFromWire returns true when the toggle is set in the descriptor.
+TEST_P(WireAdapterTests, RequestDeviceCanImportMemoryHandleAsBuffersFromWireToggle) {
+    const char* toggleName = "allow_importing_memory_handle_as_buffers";
+    wgpu::DawnTogglesDescriptor togglesDesc;
+    togglesDesc.enabledToggles = &toggleName;
+    togglesDesc.enabledToggleCount = 1;
+
+    wgpu::DeviceDescriptor desc = {};
+    desc.nextInChain = &togglesDesc;
+    RequestDevice(&desc);
+
+    WGPUDevice apiDevice = GetNewDevice();
+    EXPECT_CALL(api, OnAdapterRequestDevice(apiAdapter, NotNull(), _)).WillOnce([&] {
+        EXPECT_CALL(api, OnDeviceSetLoggingCallback(apiDevice, _)).Times(1);
+        EXPECT_CALL(api, DeviceGetLimits(apiDevice, NotNull())).Times(1);
+        EXPECT_CALL(api, DeviceGetFeatures(apiDevice, NotNull())).Times(1);
+        api.CallAdapterRequestDeviceCallback(apiAdapter, WGPURequestDeviceStatus_Success, apiDevice,
+                                             kEmptyOutputStringView);
+    });
+    FlushClient();
+    FlushFutures();
+
+    wgpu::Device device;
+    ExpectWireCallbacksWhen([&](auto& mockCb) {
+        EXPECT_CALL(mockCb, Call(wgpu::RequestDeviceStatus::Success, NotNull(), EmptySizedString()))
+            .WillOnce(WithArg<1>([&](wgpu::Device result) {
+                device = std::move(result);
+                auto* clientDevice = reinterpret_cast<dawn::wire::client::Device*>(device.Get());
+                EXPECT_TRUE(clientDevice->CanImportMemoryHandleAsBuffers());
+            }));
+        FlushCallbacks();
+    });
+
+    device = nullptr;
     EXPECT_CALL(api, DeviceRelease(apiDevice));
     FlushClient();
 }

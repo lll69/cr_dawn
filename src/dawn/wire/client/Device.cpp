@@ -315,6 +315,14 @@ void Device::SetFeatures(Span<const wgpu::FeatureName> features) {
     mLimitsAndFeatures.SetFeatures(features);
 }
 
+void Device::SetAllowImportingMemoryHandleAsBuffers(bool value) {
+    mCanImportMemoryHandleAsBuffers = value;
+}
+
+bool Device::CanImportMemoryHandleAsBuffers() const {
+    return mCanImportMemoryHandleAsBuffers;
+}
+
 void Device::HandleError(WGPUErrorType errorType, WGPUStringView message) {
     const auto device = ToAPI(this);
     mCallbackInfos.CallErrorCallback(&device, errorType, message);
