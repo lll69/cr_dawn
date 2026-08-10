@@ -55,6 +55,9 @@ struct DecomposeAccessOptions {
     // pointer's array element base type does not match the matrix element type.
     bool workgroup_subgroup_matrix = false;
 
+    // Specify if alignment should be set on decomposed accesses
+    bool add_alignment = false;
+
     // TODO(b/477295042): should there be a uniform standard layout option? When enabled uniform
     // could be treated like every other storage class.
 };

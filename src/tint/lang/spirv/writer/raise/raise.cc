@@ -184,7 +184,7 @@ Result<SuccessType> Raise(core::ir::Module& module, const Options& options) {
     // Uniform buffers are only unconditionally decomposed if the implementation does not support
     // uniform buffer standard layout. Otherwise, only buffer type variables are decomposed.
     core::ir::transform::DecomposeAccessOptions decompose_config{
-        .uniform = !options.extensions.use_uniform_buffers};
+        .uniform = !options.extensions.use_uniform_buffers, .add_alignment = true};
     TINT_CHECK_RESULT(core::ir::transform::DecomposeAccess(module, decompose_config));
     if (options.extensions.use_uniform_buffers) {
         TINT_CHECK_RESULT(core::ir::transform::Std140(module));
@@ -269,6 +269,7 @@ Result<SuccessType> Raise(core::ir::Module& module, const Options& options) {
                     .immediate = true,
                     .minimum_array_size = options.minimum_immediate_size,
                     .allow_dynamic_immediate_indices = false,
+                    .add_alignment = true,
                 }));
 
     // BlockDecoratedStructs must run again to wrap the decomposed immediate array in a block
