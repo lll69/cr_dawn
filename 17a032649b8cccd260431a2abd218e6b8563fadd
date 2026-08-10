@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03a4c5c4_51742bba",
+        "filename": "generator/templates/dawn/api_structs.h.tmpl",
+        "patchSetId": 2
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-10T07:48:44Z",
+      "side": 1,
+      "message": "We should be able to remove this if we handle `ShaderModuleFromSPIRV` to no longer have a `length` for `code`. Instead we\u0027ll need to special case ShaderModule creation in the wire, to proxy via a separate struct that does have a `size_t` length (`ShaderModuleFromSPIRVDawn`?). It\u0027s a bit annoying.",
+      "revId": "17a032649b8cccd260431a2abd218e6b8563fadd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dae9ab0d_4bbc3ae1",
+        "filename": "generator/templates/dawn/api_structs.h.tmpl",
+        "patchSetId": 2
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-10T07:48:44Z",
+      "side": 1,
+      "message": "Let\u0027s just provide an empty `structure_span_index_type_override` in `dawn_wire.json`, same for functions.",
+      "revId": "17a032649b8cccd260431a2abd218e6b8563fadd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "928ee3b9_9c6632c0",
+        "filename": "generator/templates/dawn/api_structs.h.tmpl",
+        "patchSetId": 2
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-10T07:48:44Z",
+      "side": 1,
+      "message": "TIL about the tilde operator in Jinja.",
+      "revId": "17a032649b8cccd260431a2abd218e6b8563fadd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19ccf641_13d37a67",
+        "filename": "generator/templates/dawn/wire/client/api_structs.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-10T07:48:44Z",
+      "side": 1,
+      "message": "Both sides of the type alias look the same? What is this doing? Maybe explain that it is importing in the detail:: namespace?",
+      "revId": "17a032649b8cccd260431a2abd218e6b8563fadd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
