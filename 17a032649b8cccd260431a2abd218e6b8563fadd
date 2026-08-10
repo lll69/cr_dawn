@@ -18,6 +18,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2a9ecac_9b9af5a8",
+        "filename": "generator/templates/dawn/api_structs.h.tmpl",
+        "patchSetId": 2
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1002831
+      },
+      "writtenOn": "2026-08-10T23:50:02Z",
+      "side": 1,
+      "message": "Yea.. leaving this as is for now, but the ideal case is that we can just update the upstream header to use size_t instead of uint32.",
+      "parentUuid": "03a4c5c4_51742bba",
+      "revId": "17a032649b8cccd260431a2abd218e6b8563fadd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dae9ab0d_4bbc3ae1",
@@ -31,6 +49,24 @@
       "writtenOn": "2026-08-10T07:48:44Z",
       "side": 1,
       "message": "Let\u0027s just provide an empty `structure_span_index_type_override` in `dawn_wire.json`, same for functions.",
+      "revId": "17a032649b8cccd260431a2abd218e6b8563fadd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21c15831_1c887745",
+        "filename": "generator/templates/dawn/api_structs.h.tmpl",
+        "patchSetId": 2
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1002831
+      },
+      "writtenOn": "2026-08-10T23:50:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dae9ab0d_4bbc3ae1",
       "revId": "17a032649b8cccd260431a2abd218e6b8563fadd",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -65,6 +101,24 @@
       "writtenOn": "2026-08-10T07:48:44Z",
       "side": 1,
       "message": "Both sides of the type alias look the same? What is this doing? Maybe explain that it is importing in the detail:: namespace?",
+      "revId": "17a032649b8cccd260431a2abd218e6b8563fadd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1379c9ae_fa889258",
+        "filename": "generator/templates/dawn/wire/client/api_structs.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1002831
+      },
+      "writtenOn": "2026-08-10T23:50:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "19ccf641_13d37a67",
       "revId": "17a032649b8cccd260431a2abd218e6b8563fadd",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
