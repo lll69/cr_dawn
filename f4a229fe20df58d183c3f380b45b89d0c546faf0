@@ -155,6 +155,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b7bb456d_7e17e571",
+        "filename": "src/tint/lang/hlsl/hlsl.def",
+        "patchSetId": 4
+      },
+      "lineNbr": 1012,
+      "author": {
+        "id": 1002266
+      },
+      "writtenOn": "2026-08-10T22:52:19Z",
+      "side": 1,
+      "message": "Maybe I misunderstood your comment. Yes, this could probably be `u16/u32` given the previous overload was for matching types.",
+      "parentUuid": "9eb307cf_eae0a9a9",
+      "revId": "f4a229fe20df58d183c3f380b45b89d0c546faf0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "66ad1f71_70c7f269",
         "filename": "src/tint/lang/wgsl/wgsl.def",
         "patchSetId": 4
