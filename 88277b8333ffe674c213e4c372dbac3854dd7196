@@ -16,6 +16,29 @@
       "message": "Patchset 4 has the absolute path for all the failures observed. The latest patchset reduces them using wildcards and I would appreciate a glance over to ensure I didn\u0027t over or under suppress.",
       "revId": "88277b8333ffe674c213e4c372dbac3854dd7196",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42d25fe5_a801da8b",
+        "filename": "webgpu-cts/expectations.txt",
+        "patchSetId": 11
+      },
+      "lineNbr": 939,
+      "author": {
+        "id": 1000193
+      },
+      "writtenOn": "2026-08-10T23:54:53Z",
+      "side": 1,
+      "message": "It seems like this block can be simplified to a single expectation for `webgpu:api,validation,capability_checks,limits,maxInterStageShaderVariables:createRenderPipeline,at_over:*testValueName\u003d\"atLimit\";async\u003d*;items\u003d*primitive_index*` ?\n\nIt seems like the thing that all of these have in common is:\n\n* The test name up to `at_over`\n* `testValueName\u003d\"atLimit\";async\u003d*`\n* The `items` list contains `primitive_index`\n\nIn general, the WebGPU team is okay with a few stray tests being caught by an expectation if it keeps the file significantly shorter.",
+      "range": {
+        "startLine": 939,
+        "startChar": 0,
+        "endLine": 939,
+        "endChar": 296
+      },
+      "revId": "88277b8333ffe674c213e4c372dbac3854dd7196",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
