@@ -94,6 +94,30 @@
       },
       "revId": "17771d72340995d56c39a514acf7f13d6674335c",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23f2c233_c63315d6",
+        "filename": "src/dawn/native/Buffer.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-08-10T21:02:54Z",
+      "side": 0,
+      "message": "Ack. Are those asserts invalid to add right now? I.e. do we actually rely on it being always resident - do we need `GetFullMappedAllocatedRange` to work when we haven\u0027t mapped the full buffer?\n\nAgree GetFullMappedAllocatedRange is different from GetMappedRange due to the padding but unsure if there\u0027s other stuff that needs to be different about it.\n\nAnyway fine to land since you\u0027re starting on the next part already.",
+      "parentUuid": "263aa90e_b398496e",
+      "range": {
+        "startLine": 166,
+        "startChar": 4,
+        "endLine": 174,
+        "endChar": 6
+      },
+      "revId": "17771d72340995d56c39a514acf7f13d6674335c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
