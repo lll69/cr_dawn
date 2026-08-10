@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb886ab0_36143b61",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 60
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2026-08-10T14:37:41Z",
+      "side": 1,
+      "message": "The change looks good to me.\n\nThe trace events used to be sent through this platform method to Chrome: https://source.chromium.org/chromium/chromium/src/+/main:third_party/dawn/include/dawn/platform/DawnPlatform.h;l\u003d152-161;drc\u003dc8738dd61c7284dfa1e34c973c7b82b2c0d99c30\n\nCan you follow up by removing the implementation of this method in Chrome and then removing this method in Dawn?\n\nAdding cwallez too",
+      "revId": "c4d1435d75a63ba553d1051a2f01e41fb417f049",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
