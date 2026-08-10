@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee9251f0_489ef97e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3460112
+      },
+      "writtenOn": "2026-08-10T13:17:13Z",
+      "side": 1,
+      "message": "Thanks, actually already have a bug for this but hadn\u0027t marked them as triaged yet: https://crbug.com/540789158",
+      "revId": "347ec81afef16e5158643544bf61f745f74186d6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
