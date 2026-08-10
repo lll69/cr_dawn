@@ -38,7 +38,16 @@
 namespace dawn::native::d3d12 {
 
 PlatformFunctions::PlatformFunctions() = default;
-PlatformFunctions::~PlatformFunctions() = default;
+PlatformFunctions::~PlatformFunctions() {
+#ifdef DAWN_USE_AGILITY_SDK
+    // These interfaces are declared before mD3D12Lib, so reverse-order member destruction would
+    // unload d3d12.dll (and potentially D3D12Core.dll) before releasing the interfaces. Their
+    // Release methods use vtables implemented by D3D12Core.dll. Reset them in the destructor body,
+    // which runs before member destruction, while the implementation is still loaded.
+    mDeviceFactory.Reset();
+    mDeviceConfiguration.Reset();
+#endif
+}
 
 MaybeError PlatformFunctions::Initialize(std::span<const std::string> searchPaths) {
     DAWN_TRY(Base::Initialize());
