@@ -16,6 +16,24 @@
       "message": "Hmm, this validation should already be happening in the ShaderIO transform itself:\nhttps://source.chromium.org/chromium/chromium/src/+/main:third_party/dawn/src/tint/lang/glsl/writer/raise/shader_io.cc;l\u003d150-152?q\u003dshader_io.cc\u0026ss\u003dchromium\n(we\u0027ve been moving more towards validating user options in transforms to keep logic together, instead of using CanGenerate)\n\nSo this case is supposed to fail gracefully without causing a fuzzer failure. I\u0027m not sure why we are still running the validation after the fuzzer in that case?",
       "revId": "23a83692014264fc4c1f6b724d3c54af09b18f41",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4caf5819_0377f9eb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2026-08-10T20:30:08Z",
+      "side": 1,
+      "message": "You are correct, there is a missing return in the fuzzing harness, so when a transform fails to run it doesn\u0027t early return, so the post-run validation check is still performed.",
+      "parentUuid": "1c9d9541_5fa31808",
+      "revId": "23a83692014264fc4c1f6b724d3c54af09b18f41",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
