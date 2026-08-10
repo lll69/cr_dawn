@@ -28,6 +28,7 @@
 """Invokes the hermetic Bazelisk binary to build LiteRT-LM and copy the output
 binary to GN's output directory."""
 
+import os
 from pathlib import Path
 import shutil
 import subprocess
@@ -66,9 +67,18 @@ def main():
     script_dir = Path(__file__).resolve().parent
     project_root = script_dir.parent.parent
     litert_lm_dir = script_dir / 'src'
+    platform_name = get_platform_name()
+    prebuilt_cipd_dir = script_dir / 'data' / 'prebuilt' / platform_name
 
-    if not litert_lm_dir.exists():
-        print("Error: LiteRT-LM source directory not found.", file=sys.stderr)
+    # LiteRT-LM is a submodule and also relies on a CIPD-unpacked prebuilts
+    # package. Verify both are checked out. Since git creates an empty directory
+    # or git link for submodules, check for a sentinel file (WORKSPACE) to
+    # verify the source is actually present.
+    is_checked_out = (litert_lm_dir /
+                      'WORKSPACE').exists() and prebuilt_cipd_dir.exists()
+
+    if not is_checked_out:
+        print("Error: LiteRT-LM dependencies not found.", file=sys.stderr)
         print(
             "Please add the following to your .gclient file under 'custom_vars':",
             file=sys.stderr)
@@ -78,7 +88,6 @@ def main():
         sys.exit(1)
 
     bazelisk_path = project_root / 'tools' / 'bazelisk' / 'bazelisk'
-    prebuilt_cipd_dir = script_dir / 'data' / 'prebuilt'
     prebuilt_src_dir = litert_lm_dir / 'prebuilt'
     backup_dir = litert_lm_dir / 'prebuilt_backup'
 
@@ -112,7 +121,7 @@ def main():
 
         print("Symlinking prebuilt binaries to LiteRT-LM workspace...")
         prebuilt_src_dir.mkdir()
-        platform_dir = prebuilt_cipd_dir / platform_name
+        platform_dir = prebuilt_cipd_dir
         if not platform_dir.exists():
             print(
                 f"Error: Prebuilt shared library dependencies not found in: {platform_dir}",
@@ -140,15 +149,70 @@ def main():
             '--compilation_mode=opt',
             '--define=litert_link_capi_so=true',
             '--define=resolve_symbols_in_exec=false',
-            BAZEL_TARGET,
         ]
 
-        proc = subprocess.run(build_cmd, cwd=litert_lm_dir)
+        if platform_name.startswith('macos'):
+            build_cmd.append('--macos_minimum_os=12.0')
+            build_cmd.append('--host_macos_minimum_os=12.0')
+            build_cmd.append('--xcode_version=26.5')
+            build_cmd.append('--action_env=DEVELOPER_DIR')
+            build_cmd.append('--host_action_env=DEVELOPER_DIR')
+            build_cmd.append('--repo_env=DEVELOPER_DIR')
+
+        build_cmd.append(BAZEL_TARGET)
+
+        env = dict(os.environ)
+
+        # Use the Chromium provided hermetic Xcode.
+        if platform_name.startswith('macos'):
+            hermetic_xcode_path = project_root / 'build' / 'mac_files' / 'xcode_binaries'
+            if hermetic_xcode_path.exists():
+                env['DEVELOPER_DIR'] = str(hermetic_xcode_path)
+
+        # Prepend the hermetic LLVM toolchain bin directory to PATH and set CC/CXX.
+        llvm_bin_dir = project_root / 'third_party' / 'llvm-build' / 'Release+Asserts' / 'bin'
+        temp_bin_dir = litert_lm_dir / 'temp_bin'
+
+        if llvm_bin_dir.exists():
+            # Create a temporary bin directory and symlink 'install_name_tool' to 'llvm-install-name-tool'
+            # so that Bazel rules_python can rewrite libpython3.13 dylib's LC_ID_DYLIB field hermetically
+            # without requiring Apple's system xcode-select or developer tools.
+            if temp_bin_dir.exists():
+                shutil.rmtree(temp_bin_dir)
+            temp_bin_dir.mkdir()
+
+            llvm_install_name_tool = llvm_bin_dir / 'llvm-install-name-tool'
+            if llvm_install_name_tool.exists():
+                (temp_bin_dir /
+                 'install_name_tool').symlink_to(llvm_install_name_tool)
+            elif (llvm_bin_dir / 'llvm-objcopy').exists():
+                (temp_bin_dir / 'install_name_tool').symlink_to(llvm_bin_dir /
+                                                                'llvm-objcopy')
+
+            env['PATH'] = f"{temp_bin_dir}:{llvm_bin_dir}:{env.get('PATH', '')}"
+
+            # Explicitly set CC and CXX to the hermetic compilers so Bazel's
+            # cc_configure selects them.
+            env['CC'] = str(llvm_bin_dir / 'clang')
+            env['CXX'] = str(llvm_bin_dir / 'clang++')
+
+        # Always run 'bazel clean --expunge' on macOS to avoid stale toolchain cache
+        # issues.
+        if platform_name.startswith('macos'):
+            clean_cmd = [str(bazelisk_path), 'clean', '--expunge']
+            subprocess.run(clean_cmd, cwd=litert_lm_dir, env=env)
+
+        proc = subprocess.run(build_cmd, cwd=litert_lm_dir, env=env)
         if proc.returncode != 0:
             print("Error: Bazel build failed.", file=sys.stderr)
             sys.exit(proc.returncode)
 
     finally:
+        # Clean up temporary bin directory if it exists.
+        temp_bin_dir = litert_lm_dir / 'temp_bin'
+        if temp_bin_dir.exists():
+            shutil.rmtree(temp_bin_dir)
+
         # Restore the original Git-tracked prebuilt directory regardless of
         # success or failure. This keeps the Git tree clean for gclient sync.
         print("Restoring original Git-tracked prebuilt directory...")
@@ -173,7 +237,7 @@ def main():
 
     # Copy other prebuilt LiteRT dependencies to the build output directory for
     # running.
-    target_prebuilt_dir = prebuilt_cipd_dir / platform_name
+    target_prebuilt_dir = prebuilt_cipd_dir
     if target_prebuilt_dir.exists():
         for f in target_prebuilt_dir.iterdir():
             if f.is_file():
