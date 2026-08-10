@@ -72,6 +72,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ea53741_332a9ad8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-10T08:36:04Z",
+      "side": 1,
+      "message": "Ok so we want to parametrize on that in end2end tests and maybe wire unittests? For end2end we could add a hack that passes the toggle lists to the wire helper and that one looks at specific strings. Not great but at least it\u0027s test only code. For the wire unittests we should find a way to do it that changes how the memory services are configured / initialized? Maybe we can add some setter on the wire helper? IDK.",
+      "parentUuid": "05d0693c_235abcff",
+      "revId": "f12a53632dc6f4ff69b0790e85c91b32daf1387a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "09748b00_aca7487d",
