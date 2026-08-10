@@ -69,6 +69,24 @@
       "parentUuid": "053bf50e_d9fff332",
       "revId": "c4d1435d75a63ba553d1051a2f01e41fb417f049",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01f88c54_f12e2396",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 60
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4549472
+      },
+      "writtenOn": "2026-08-10T15:42:58Z",
+      "side": 1,
+      "message": "\u003e Also, can you make this work with the cmake/bazel builds? \n\nFor cmake, I created https://dawn-review.googlesource.com/c/dawn/+/331155\nIt sorta works but uses the amalgamated perfetto SDK (perfetto.h, that\u0027s the only target exposed through cmake)\n\n\u003e  understand that perfetto may not have build files for those systems.\n\nPerfetto does build with bazel, but AFAIU src/dawn/platform isn\u0027t built on bazel?",
+      "parentUuid": "81a8537f_02776963",
+      "revId": "c4d1435d75a63ba553d1051a2f01e41fb417f049",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
