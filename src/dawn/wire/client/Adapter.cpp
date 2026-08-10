@@ -46,12 +46,15 @@ class RequestDeviceEvent : public TrackedEvent {
   public:
     static constexpr EventType kType = EventType::RequestDevice;
 
-    RequestDeviceEvent(const WGPURequestDeviceCallbackInfo& callbackInfo, Ref<Device> device)
+    RequestDeviceEvent(const WGPURequestDeviceCallbackInfo& callbackInfo,
+                       Ref<Device> device,
+                       bool useTransferBufferFromWire)
         : TrackedEvent(callbackInfo.mode),
           mCallback(callbackInfo.callback),
           mUserdata1(callbackInfo.userdata1),
           mUserdata2(callbackInfo.userdata2),
-          mDevice(std::move(device)) {}
+          mDevice(std::move(device)),
+          mUseTransferBufferFromWire(useTransferBufferFromWire) {}
 
     EventType GetType() override { return kType; }
 
@@ -66,6 +69,7 @@ class RequestDeviceEvent : public TrackedEvent {
         if (status == WGPURequestDeviceStatus_Success) {
             mDevice->SetLimits(FromAPI(limits));
             mDevice->SetFeatures(FromAPI(features));
+            mDevice->SetUseTransferBufferFromWire(mUseTransferBufferFromWire);
         }
         return WireResult::Success;
     }
@@ -108,7 +112,7 @@ class RequestDeviceEvent : public TrackedEvent {
 
     // Note that the message is optional because we want to return nullptr when it wasn't set
     // instead of a pointer to an empty string.
-    WGPURequestDeviceStatus mStatus;
+    WGPURequestDeviceStatus mStatus = WGPURequestDeviceStatus_Error;
     std::string mMessage;
 
     // The device is created when we call RequestDevice. It is guaranteed to be alive
@@ -116,7 +120,32 @@ class RequestDeviceEvent : public TrackedEvent {
     // ownership of it until either an error occurs at which point the Event cleans it up, or it
     // returns the device to the user who then takes ownership as the Event goes away.
     Ref<Device> mDevice;
+    bool mUseTransferBufferFromWire = false;
 };
+
+bool HasUseTransferBufferFromWireToggle(const DeviceDescriptor* descriptor) {
+    if (descriptor == nullptr) {
+        return false;
+    }
+
+    for (const auto* chain = descriptor->nextInChain; chain != nullptr;
+         chain = chain->nextInChain) {
+        if (chain->sType == wgpu::SType::DawnTogglesDescriptor) {
+            const auto* togglesDesc = reinterpret_cast<const wgpu::DawnTogglesDescriptor*>(chain);
+            // SAFETY: Below is safe as `enabledToggleCount` is the number of elements in
+            // `enabledToggles`.
+            for (const auto* toggle : DAWN_UNSAFE_BUFFERS(Span<const char* const>(
+                     togglesDesc->enabledToggles, togglesDesc->enabledToggleCount))) {
+                if (std::string_view(toggle) == "use_transfer_buffer_from_wire") {
+                    return true;
+                }
+            }
+            break;
+        }
+    }
+
+    return false;
+}
 
 }  // anonymous namespace
 
@@ -278,7 +307,8 @@ Future Adapter::APIRequestDevice(const DeviceDescriptor* descriptor,
     Client* client = GetClient();
     Ref<Device> device = client->Make<Device>(GetInstance(), this, descriptor);
     auto [futureIDInternal, tracked] =
-        GetEventManager().TrackEvent(AcquireRef(new RequestDeviceEvent(callbackInfo, device)));
+        GetEventManager().TrackEvent(AcquireRef(new RequestDeviceEvent(
+            callbackInfo, device, HasUseTransferBufferFromWireToggle(descriptor))));
     if (!tracked) {
         return {futureIDInternal};
     }

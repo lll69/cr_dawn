@@ -1547,8 +1547,11 @@ wgpu::Device DawnTestBase::CreateDevice(std::string isolationKey) {
     // to CreateDeviceImpl.
     mNextIsolationKeyQueue.push(std::move(isolationKey));
 
-    // RequestDevice is overridden by CreateDeviceImpl and device descriptor is ignored by it.
+    // Although RequestDevice is overridden by CreateDeviceImpl we still need to set the toggles
+    // from test parameters for dawn wire.
     wgpu::DeviceDescriptor deviceDesc = {};
+    ParamTogglesHelper deviceTogglesHelper(mParam, native::ToggleStage::Device);
+    deviceDesc.nextInChain = &deviceTogglesHelper.togglesDesc;
 
     // Set up the mocks for device loss.
     deviceDesc.SetDeviceLostCallback(wgpu::CallbackMode::AllowSpontaneous,

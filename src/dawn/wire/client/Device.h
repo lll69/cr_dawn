@@ -59,6 +59,8 @@ class Device final : public RefCountedWithExternalCount<ObjectWithEventsBase> {
 
     void SetLimits(const Limits* limits);
     void SetFeatures(Span<const wgpu::FeatureName> features);
+    void SetUseTransferBufferFromWire(bool value);
+    bool CanUseTransferBufferFromWire() const;
 
     bool IsDestroyed() const;
     bool IsKnownLost() const;
@@ -125,6 +127,7 @@ class Device final : public RefCountedWithExternalCount<ObjectWithEventsBase> {
     // on the lost state.
     bool mIsDestroyed = false;
     bool mIsLost = false;
+    bool mCanUseTransferBufferFromWire = false;
 };
 
 }  // namespace dawn::wire::client
