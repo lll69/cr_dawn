@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d712fedb_de022216",
+        "filename": "src/tint/lang/core/ir/transform/robustness.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 516,
+      "author": {
+        "id": 1002266
+      },
+      "writtenOn": "2026-08-10T22:46:31Z",
+      "side": 1,
+      "message": "I\u0027m not sure. I tried to facilitate what I anticipate as more common uses cases (e.g. non-minimally sized matrices). The spec describes the rounding up to array stride in a few places, but it might still be a footgun for very small matrices.",
+      "parentUuid": "27cd56f7_1ede66d3",
+      "revId": "f4a229fe20df58d183c3f380b45b89d0c546faf0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c8065c78_4e888556",
         "filename": "src/tint/lang/core/ir/transform/robustness.cc",
         "patchSetId": 4
@@ -31,6 +49,30 @@
       "writtenOn": "2026-08-10T22:01:43Z",
       "side": 1,
       "message": "Looks like stride/offset is changed to elements of the matrix, but `const_length` is still in terms of array elements? Is that a bug?\n\nAlso why can\u0027t we just keep this calculation in terms of the array elements?",
+      "range": {
+        "startLine": 528,
+        "startChar": 0,
+        "endLine": 535,
+        "endChar": 44
+      },
+      "revId": "f4a229fe20df58d183c3f380b45b89d0c546faf0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6478382_033e9787",
+        "filename": "src/tint/lang/core/ir/transform/robustness.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 535,
+      "author": {
+        "id": 1002266
+      },
+      "writtenOn": "2026-08-10T22:46:31Z",
+      "side": 1,
+      "message": "I was trying to minimize the amount of changes in the code. My preference would be bytes, but that would lead to even more churn in the code. It might be a good followup or maybe even better deferred to when we remove the deprecated variants, but I can choose whichever you prefer now. The deprecated variants are in terms of matrix elements.",
+      "parentUuid": "c8065c78_4e888556",
       "range": {
         "startLine": 528,
         "startChar": 0,
@@ -60,6 +102,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "17bedcd4_5c1f761c",
+        "filename": "src/tint/lang/core/ir/transform/robustness.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 558,
+      "author": {
+        "id": 1002266
+      },
+      "writtenOn": "2026-08-10T22:46:31Z",
+      "side": 1,
+      "message": "The two sets of load/store variants treat stride differently. The majorness templated variants have to put `min_stride` into array elements first in order for the `max` operation to be correct, but the rest of the code used matrix elements (mostly). This can all be cleaner when we stop supporting both variants.",
+      "parentUuid": "ce312dd6_9facdc22",
+      "revId": "f4a229fe20df58d183c3f380b45b89d0c546faf0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e1f087a9_7b8544a7",
         "filename": "src/tint/lang/hlsl/hlsl.def",
         "patchSetId": 4
@@ -77,6 +137,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9eb307cf_eae0a9a9",
+        "filename": "src/tint/lang/hlsl/hlsl.def",
+        "patchSetId": 4
+      },
+      "lineNbr": 1012,
+      "author": {
+        "id": 1002266
+      },
+      "writtenOn": "2026-08-10T22:46:31Z",
+      "side": 1,
+      "message": "The way I read the spec for HLSL it could be a scalar or vector of the matrix element or u32 (or soonish u16). So If the array\u0027s base element type matches the matrix I don\u0027t decompose. Because of that I allow more overloads.",
+      "parentUuid": "e1f087a9_7b8544a7",
+      "revId": "f4a229fe20df58d183c3f380b45b89d0c546faf0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "66ad1f71_70c7f269",
         "filename": "src/tint/lang/wgsl/wgsl.def",
         "patchSetId": 4
@@ -88,6 +166,24 @@
       "writtenOn": "2026-08-10T22:01:43Z",
       "side": 1,
       "message": "I wonder if we should we require that the array stride is \u003e\u003d sizeof(matrix_element_type), otherwise you could end up with misaligned offset/stride values (e.g. loading `subgroup_matrix\u003cf32\u003e` from an `array\u003cf16\u003e`).",
+      "revId": "f4a229fe20df58d183c3f380b45b89d0c546faf0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18c58d74_484fd9ec",
+        "filename": "src/tint/lang/wgsl/wgsl.def",
+        "patchSetId": 4
+      },
+      "lineNbr": 1664,
+      "author": {
+        "id": 1002266
+      },
+      "writtenOn": "2026-08-10T22:46:31Z",
+      "side": 1,
+      "message": "I don\u0027t know all the geometries hardware supports, but the worst case is u8 matrix and vec4u array. The WGSL spec proposal describes the round up behaviour for stride. In my mind the more realistic cases are not very small arrays (e.g. a u8 matrix with \u003c 16 byte stride). I didn\u0027t want to limit those practical cases. Honestly, I\u0027m not sure what\u0027s best.",
+      "parentUuid": "66ad1f71_70c7f269",
       "revId": "f4a229fe20df58d183c3f380b45b89d0c546faf0",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
