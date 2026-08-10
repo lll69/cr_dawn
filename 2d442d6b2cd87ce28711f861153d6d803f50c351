@@ -1,0 +1,147 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7388d94f_68e5f792",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-10T07:31:50Z",
+      "side": 1,
+      "message": "That\u0027s good context but can we also describe what\u0027s done in this commit? (namely removing the support for blocklist and associated code, adding support for fixed extents in autogen code).",
+      "revId": "2d442d6b2cd87ce28711f861153d6d803f50c351",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f77b9a2_55822772",
+        "filename": "generator/templates/dawn/wire/WireCmd.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 518,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-10T07:31:50Z",
+      "side": 1,
+      "message": "Same as comment below, this could used the fixed from dynamic span constructor.\n\n\u003e Please fix this WARNING reported by PRESUBMIT: DAWN_UNSAFE_BUFFERS usages must be accompanied by a // SAFETY: comment explainin...\n\u003e\n\u003e DAWN_UNSAFE_BUFFERS usages must be accompanied by a // SAFETY: comment explaining why they are safe.",
+      "range": {
+        "startLine": 517,
+        "startChar": 0,
+        "endLine": 518,
+        "endChar": 0
+      },
+      "revId": "2d442d6b2cd87ce28711f861153d6d803f50c351",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efc616fd_87da4b29",
+        "filename": "generator/templates/dawn/wire/WireCmd.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 533,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-10T07:31:50Z",
+      "side": 1,
+      "message": "Why do we copy with bytes now?",
+      "revId": "2d442d6b2cd87ce28711f861153d6d803f50c351",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3bf2a949_55bcd083",
+        "filename": "generator/templates/dawn/wire/WireCmd.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 681,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-10T07:31:50Z",
+      "side": 1,
+      "message": "Isn\u0027t there a CHECKing constructor from dynamic to fixed extent spans? There are few enough commands that use constant lengths !\u003d 1 that IMHO the extra check would be worth it for the removal of this `DAWN_UNSAFE_BUFFERS`.\n\n\u003e Please fix this WARNING reported by PRESUBMIT: DAWN_UNSAFE_BUFFERS usages must be accompanied by a // SAFETY: comment explainin...\n\u003e\n\u003e DAWN_UNSAFE_BUFFERS usages must be accompanied by a // SAFETY: comment explaining why they are safe.",
+      "range": {
+        "startLine": 680,
+        "startChar": 0,
+        "endLine": 681,
+        "endChar": 0
+      },
+      "revId": "2d442d6b2cd87ce28711f861153d6d803f50c351",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61baf971_06b395ee",
+        "filename": "generator/templates/dawn/wire/client/ApiProcs.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-10T07:31:50Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by PRESUBMIT: DAWN_UNSAFE_BUFFERS usages must be accompanied by a // SAFETY: comment explainin...\n\nDAWN_UNSAFE_BUFFERS usages must be accompanied by a // SAFETY: comment explaining why they are safe.",
+      "range": {
+        "startLine": 162,
+        "startChar": 0,
+        "endLine": 163,
+        "endChar": 0
+      },
+      "revId": "2d442d6b2cd87ce28711f861153d6d803f50c351",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "802dfcb5_390dd6f1",
+        "filename": "generator/templates/dawn/wire/client/ApiProcs.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-10T07:31:50Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by PRESUBMIT: DAWN_UNSAFE_BUFFERS usages must be accompanied by a // SAFETY: comment explainin...\n\nDAWN_UNSAFE_BUFFERS usages must be accompanied by a // SAFETY: comment explaining why they are safe.",
+      "range": {
+        "startLine": 165,
+        "startChar": 0,
+        "endLine": 166,
+        "endChar": 0
+      },
+      "revId": "2d442d6b2cd87ce28711f861153d6d803f50c351",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "381b83d5_f53bc010",
+        "filename": "generator/templates/dawn/wire/client/api_structs.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-10T07:31:50Z",
+      "side": 1,
+      "message": "Potential follow-up: Maybe it would make sense to have a shared template that declares a macro for creating a span from a record. This code is heavily duplicated right now.",
+      "revId": "2d442d6b2cd87ce28711f861153d6d803f50c351",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
