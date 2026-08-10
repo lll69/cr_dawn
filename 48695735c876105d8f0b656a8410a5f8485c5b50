@@ -34,6 +34,24 @@
       "parentUuid": "019a494b_f5ebd1a0",
       "revId": "48695735c876105d8f0b656a8410a5f8485c5b50",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c1c8f77_ae500b8a",
+        "filename": "src/tint/lang/hlsl/writer/raise/builtin_polyfill.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2018,
+      "author": {
+        "id": 1002266
+      },
+      "writtenOn": "2026-08-10T22:30:59Z",
+      "side": 1,
+      "message": "`Get()` and `Set()` work on indices for that particular invocation. Each invocation holds `[0, Length() - 1]` elements (potentially non-uniform). The HLSL spec says `Get()` on an index outside that range returns 0 and `Set()` on an index outside that range is a nop. However, given the cooperative nature it is highly unlikely that one thread holds all the elements. So I would have expected the upper end of the loop range to be `Length()`.",
+      "parentUuid": "036d048a_7c29dd34",
+      "revId": "48695735c876105d8f0b656a8410a5f8485c5b50",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
