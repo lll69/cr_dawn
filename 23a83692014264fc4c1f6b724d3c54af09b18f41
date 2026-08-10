@@ -34,6 +34,24 @@
       "parentUuid": "1c9d9541_5fa31808",
       "revId": "23a83692014264fc4c1f6b724d3c54af09b18f41",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09b3c9b7_71b1fc30",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2026-08-10T20:43:26Z",
+      "side": 1,
+      "message": "I was thinking that the CanGenerate was run as part of the fuzzing harness, not by the transform itself.",
+      "parentUuid": "4caf5819_0377f9eb",
+      "revId": "23a83692014264fc4c1f6b724d3c54af09b18f41",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
