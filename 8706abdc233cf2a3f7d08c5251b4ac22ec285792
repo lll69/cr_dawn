@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f74c0b7_3126367e",
+        "filename": "generator/templates/dawn/dawn_platform.h.tmpl",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-10T07:38:37Z",
+      "side": 1,
+      "message": "I\u0027m slightly worried that as_dawnType being different for `dawn::wire` and `dawn::native` will cause confusion in the future but we can fix it when we hit that issue, if ever.",
+      "range": {
+        "startLine": 35,
+        "startChar": 22,
+        "endLine": 35,
+        "endChar": 33
+      },
+      "revId": "8706abdc233cf2a3f7d08c5251b4ac22ec285792",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
