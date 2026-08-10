@@ -24,6 +24,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c596213e_8f4a6b17",
+        "filename": "src/dawn/dawn.json",
+        "patchSetId": 3
+      },
+      "lineNbr": 3260,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-10T08:01:47Z",
+      "side": 1,
+      "message": "It isn\u0027t the plan: the render bundle inherits the resource table set in the render pass. That\u0027s because the render bundle is an addition to the render pass\u0027s usage scope and we allow at most one resource table per usage scope.",
+      "parentUuid": "6a544028_8c1db751",
+      "range": {
+        "startLine": 3260,
+        "startChar": 5,
+        "endLine": 3260,
+        "endChar": 41
+      },
+      "revId": "d1e909e6a1a3db096ed0819846e7251efc506410",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "41421674_f500b178",
@@ -37,6 +61,30 @@
       "writtenOn": "2026-08-07T19:50:08Z",
       "side": 1,
       "message": "nit. existing and doesn\u0027t have to be done in this change, but instead of a bool for the `MakeRenderPipeline` helper, I think it would be better for tests to just have a `MakeRenderPipeline` and a `MakeRenderPipelineThatUsesResourceTable` helper. They could use an internal helper that branches with the bool, but I think in tests its better to be a bit more descriptive since the context is so far from the declaration of the helper.",
+      "range": {
+        "startLine": 642,
+        "startChar": 8,
+        "endLine": 643,
+        "endChar": 84
+      },
+      "revId": "d1e909e6a1a3db096ed0819846e7251efc506410",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36d8f752_9df838e6",
+        "filename": "src/dawn/tests/unittests/validation/ResourceTableValidationTests.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 643,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-10T08:01:47Z",
+      "side": 1,
+      "message": "Added a follow-up that does this.",
+      "parentUuid": "41421674_f500b178",
       "range": {
         "startLine": 642,
         "startChar": 8,
