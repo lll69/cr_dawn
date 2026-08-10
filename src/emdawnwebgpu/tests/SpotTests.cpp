@@ -520,4 +520,25 @@ TEST_P(SpotTests, TextureBindingViewDimension) {
                                     : wgpu::TextureViewDimension::Undefined);
 }
 
+TEST_P(SpotTests, AdapterInfo) {
+    wgpu::AdapterPropertiesSubgroupMatrixConfigs extConfigs;
+    wgpu::AdapterInfo info;
+    info.nextInChain = &extConfigs;
+
+    mAdapter.GetInfo(&info);
+    std::cout << "AdapterInfo:\n  ";
+    std::cout << info.vendor << ", " << info.architecture << ", " << info.device << ", "
+              << info.description << ",\n  ";
+    std::cout << info.backendType << ", " << info.adapterType << ",\n  ";
+    std::cout << info.vendorID << ", " << info.deviceID << ",\n  ";
+    std::cout << info.subgroupMinSize << ", " << info.subgroupMaxSize << "\n";
+    std::cout << "AdapterPropertiesSubgroupMatrixConfigs:\n";
+    for (size_t i = 0;
+         auto cfg : DAWN_UNSAFE_TODO(std::span(extConfigs.configs, extConfigs.configCount))) {
+        std::cout << "  [" << i << "]: " << cfg.componentType << ", " << cfg.resultComponentType
+                  << ", " << cfg.M << ", " << cfg.N << ", " << cfg.K << "\n";
+        ++i;
+    }
+}
+
 }  // namespace
