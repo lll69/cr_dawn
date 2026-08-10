@@ -33,6 +33,7 @@
 #include "src/tint/lang/core/ir/validator.h"
 #include "src/tint/lang/core/ir/var.h"
 #include "src/tint/lang/core/type/binding_array.h"
+#include "src/tint/lang/core/type/f32.h"
 #include "src/tint/lang/core/type/pointer.h"
 #include "src/tint/lang/core/type/storage_texture.h"
 #include "src/tint/lang/core/type/struct.h"
@@ -181,14 +182,30 @@ Result<SuccessType> CanGenerate(const core::ir::Module& ir, const Options& optio
         }
         return Success;
     };
+
+    // Check for unsupported BGRA swizzle
+    auto check_bgra_swizzle = [&](const core::IOAttributes& attributes,
+                                  const core::type::Type* ty) -> Result<SuccessType> {
+        if (attributes.location && options.bgra_swizzle_locations.contains(*attributes.location)) {
+            if (!ty->DeepestElement()->Is<core::type::F32>()) {
+                return Failure{"BGRA swizzle is only supported for f32 types"};
+            }
+        }
+        return Success;
+    };
+
     // Check input attributes.
     for (auto* param : ep_func->Params()) {
         if (auto* str = param->Type()->As<core::type::Struct>()) {
             for (auto* member : str->Members()) {
-                TINT_CHECK_RESULT(check_io_attributes(member->Attributes()));
+                auto& attributes = member->Attributes();
+                TINT_CHECK_RESULT(check_io_attributes(attributes));
+                TINT_CHECK_RESULT(check_bgra_swizzle(attributes, member->Type()));
             }
         } else {
-            TINT_CHECK_RESULT(check_io_attributes(param->Attributes()));
+            auto& attributes = param->Attributes();
+            TINT_CHECK_RESULT(check_io_attributes(attributes));
+            TINT_CHECK_RESULT(check_bgra_swizzle(attributes, param->Type()));
         }
     }
     // Check output attributes.

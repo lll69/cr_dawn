@@ -343,5 +343,59 @@ void main() {
 )");
 }
 
+TEST_F(GlslWriterTest, BgraSwizzle_NonF32) {
+    auto* func = b.Function("main", ty.void_(), core::ir::Function::PipelineStage::kFragment);
+    auto* param = b.FunctionParam("param", ty.i32());
+    param->SetLocation(0);
+    param->SetInterpolation(core::Interpolation{core::InterpolationType::kFlat});
+    func->AppendParam(param);
+    b.Append(func->Block(), [&] { b.Return(func); });
+
+    Options options;
+    options.entry_point_name = "main";
+    options.bgra_swizzle_locations.insert(0);
+    auto result = Generate(options);
+    EXPECT_NE(result, Success);
+    EXPECT_EQ(result.Failure().reason, "BGRA swizzle is only supported for f32 types");
+}
+
+TEST_F(GlslWriterTest, BgraSwizzle_StructMember_NonF32) {
+    auto* str =
+        ty.Struct(mod.symbols.New("MyInputs"),
+                  {
+                      {mod.symbols.New("color"), ty.i32(),
+                       core::IOAttributes{
+                           .location = 0u,
+                           .interpolation = core::Interpolation{core::InterpolationType::kFlat}}},
+                  });
+    auto* func = b.Function("main", ty.void_(), core::ir::Function::PipelineStage::kFragment);
+    auto* param = b.FunctionParam("param", str);
+    func->AppendParam(param);
+    b.Append(func->Block(), [&] { b.Return(func); });
+
+    Options options;
+    options.entry_point_name = "main";
+    options.bgra_swizzle_locations.insert(0);
+    auto result = Generate(options);
+    EXPECT_NE(result, Success);
+    EXPECT_EQ(result.Failure().reason, "BGRA swizzle is only supported for f32 types");
+}
+
+TEST_F(GlslWriterTest, BgraSwizzle_Vector_NonF32) {
+    auto* func = b.Function("main", ty.void_(), core::ir::Function::PipelineStage::kFragment);
+    auto* param = b.FunctionParam("param", ty.vec4i());
+    param->SetLocation(0);
+    param->SetInterpolation(core::Interpolation{core::InterpolationType::kFlat});
+    func->AppendParam(param);
+    b.Append(func->Block(), [&] { b.Return(func); });
+
+    Options options;
+    options.entry_point_name = "main";
+    options.bgra_swizzle_locations.insert(0);
+    auto result = Generate(options);
+    EXPECT_NE(result, Success);
+    EXPECT_EQ(result.Failure().reason, "BGRA swizzle is only supported for f32 types");
+}
+
 }  // namespace
 }  // namespace tint::glsl::writer
