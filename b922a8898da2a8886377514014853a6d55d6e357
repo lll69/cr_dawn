@@ -16,6 +16,57 @@
       "message": "PTAL, thanks!",
       "revId": "b922a8898da2a8886377514014853a6d55d6e357",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a834f8c7_2ad84402",
+        "filename": "src/dawn/native/SharedBufferMemory.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-10T07:11:15Z",
+      "side": 1,
+      "message": "nit: can we do:\n\n```\nif (fakeOOMAtNativeMap) {\n    return DAWN_OUT_OF_MEMORY_ERROR(\"DawnFakeBufferOOMForTesting fakeOOMAtNativeMap\");\n}\nDAWN_TRY(buffer-\u003eMapAtCreation());\n```\n?",
+      "revId": "b922a8898da2a8886377514014853a6d55d6e357",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06cbec70_69d1964d",
+        "filename": "src/dawn/tests/white_box/SharedBufferMemoryTests.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 984,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-10T07:11:15Z",
+      "side": 1,
+      "message": "Can we also have a case with both at false so we can see that creation is successful?",
+      "revId": "b922a8898da2a8886377514014853a6d55d6e357",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c6eb573_2bf2e22a",
+        "filename": "src/dawn/tests/white_box/SharedBufferMemoryTests.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 993,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-10T07:11:15Z",
+      "side": 1,
+      "message": "Can we also have a check that if the buffer is not mapped at creation, the fakeOOMAtNativeMap flag doesn\u0027t cause an error?",
+      "revId": "b922a8898da2a8886377514014853a6d55d6e357",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
