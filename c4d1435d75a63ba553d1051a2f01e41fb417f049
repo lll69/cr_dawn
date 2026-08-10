@@ -51,6 +51,24 @@
       "message": "Also, can you make this work with the cmake/bazel builds? Dawn has a bunch of users on those build systems who would appreciate perfetto working.",
       "revId": "c4d1435d75a63ba553d1051a2f01e41fb417f049",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81a8537f_02776963",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 60
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2026-08-10T14:49:13Z",
+      "side": 1,
+      "message": "Also, I understand that perfetto may not have build files for those systems. It\u0027s fine to skip if that\u0027s the case.",
+      "parentUuid": "053bf50e_d9fff332",
+      "revId": "c4d1435d75a63ba553d1051a2f01e41fb417f049",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
