@@ -48,6 +48,7 @@
 #include "src/dawn/native/stream/Source.h"
 #include "src/utils/compiler.h"
 #include "src/utils/platform.h"
+#include "src/utils/span.h"
 #include "src/utils/typed_integer.h"
 
 namespace dawn::ityp {
@@ -666,31 +667,21 @@ class Stream<std::variant<Types...>> {
     }
 };
 
-// Helper class to contain the begin/end iterators of an iterable.
-namespace detail {
-template <typename Iterator>
-struct Iterable {
-    Iterator begin;
-    Iterator end;
-};
-}  // namespace detail
-
-// Helper for making detail::Iterable from a pointer and count.
+// Helper for making dawn::Span from a pointer and count.
 template <typename T>
-auto Iterable(const T* ptr, size_t count) {
-    using Iterator = const T*;
-    return detail::Iterable<Iterator>{ptr, DAWN_UNSAFE_TODO(ptr + count)};
+dawn::Span<const T> ToSpan(const T* ptr, size_t count) {
+    return DAWN_UNSAFE_BUFFERS(dawn::Span<const T>(ptr, count));
 }
 
-// Stream specialization for detail::Iterable which writes the number of elements,
-// followed by the elements.
-template <typename Iterator>
-class Stream<detail::Iterable<Iterator>> {
+// Stream specialization for dawn::Span which writes the number of elements, followed by the
+// elements.
+template <typename T>
+class Stream<dawn::Span<T>> {
   public:
-    static void Write(stream::Sink* sink, const detail::Iterable<Iterator>& iter) {
-        StreamIn(sink, std::distance(iter.begin, iter.end));
-        for (auto it = iter.begin; it != iter.end; DAWN_UNSAFE_TODO(++it)) {
-            StreamIn(sink, *it);
+    static void Write(stream::Sink* sink, const dawn::Span<T>& span) {
+        StreamIn(sink, span.size());
+        for (const T& element : span) {
+            StreamIn(sink, element);
         }
     }
 };
