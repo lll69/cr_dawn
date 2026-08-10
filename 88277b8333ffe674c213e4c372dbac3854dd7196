@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c91d231_b40261c1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4688718
+      },
+      "writtenOn": "2026-08-10T23:37:26Z",
+      "side": 1,
+      "message": "Patchset 4 has the absolute path for all the failures observed. The latest patchset reduces them using wildcards and I would appreciate a glance over to ensure I didn\u0027t over or under suppress.",
+      "revId": "88277b8333ffe674c213e4c372dbac3854dd7196",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
