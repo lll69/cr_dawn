@@ -54,6 +54,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "05d0693c_235abcff",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2026-08-10T08:29:22Z",
+      "side": 1,
+      "message": "But we still need a way to disable it in standalone Dawn to test both using and not using Transfer Buffer in end2end tests.",
+      "parentUuid": "9cf2f1d5_ca94e7ba",
+      "revId": "f12a53632dc6f4ff69b0790e85c91b32daf1387a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "09748b00_aca7487d",
