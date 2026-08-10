@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27cd56f7_1ede66d3",
+        "filename": "src/tint/lang/core/ir/transform/robustness.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 516,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2026-08-10T22:01:43Z",
+      "side": 1,
+      "message": "I put a comment in wgsl.def about this too, but should we just disallow that case so that the base address is always aligned to the matrix element type size?",
+      "revId": "f4a229fe20df58d183c3f380b45b89d0c546faf0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8065c78_4e888556",
+        "filename": "src/tint/lang/core/ir/transform/robustness.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 535,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2026-08-10T22:01:43Z",
+      "side": 1,
+      "message": "Looks like stride/offset is changed to elements of the matrix, but `const_length` is still in terms of array elements? Is that a bug?\n\nAlso why can\u0027t we just keep this calculation in terms of the array elements?",
+      "range": {
+        "startLine": 528,
+        "startChar": 0,
+        "endLine": 535,
+        "endChar": 44
+      },
+      "revId": "f4a229fe20df58d183c3f380b45b89d0c546faf0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce312dd6_9facdc22",
+        "filename": "src/tint/lang/core/ir/transform/robustness.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 558,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2026-08-10T22:01:43Z",
+      "side": 1,
+      "message": "AFAICT `min_stride` was potentially changed to be in terms of elements of the matrix in const length/stride/offset code above, but sometimes it will still be in terms of array elements?",
+      "revId": "f4a229fe20df58d183c3f380b45b89d0c546faf0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1f087a9_7b8544a7",
+        "filename": "src/tint/lang/hlsl/hlsl.def",
+        "patchSetId": 4
+      },
+      "lineNbr": 1012,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2026-08-10T22:01:43Z",
+      "side": 1,
+      "message": "Why do we need these extra overloads? For HLSL don\u0027t we just use u32/u16 via DecomposeAccess if the types don\u0027t match?",
+      "revId": "f4a229fe20df58d183c3f380b45b89d0c546faf0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66ad1f71_70c7f269",
+        "filename": "src/tint/lang/wgsl/wgsl.def",
+        "patchSetId": 4
+      },
+      "lineNbr": 1664,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2026-08-10T22:01:43Z",
+      "side": 1,
+      "message": "I wonder if we should we require that the array stride is \u003e\u003d sizeof(matrix_element_type), otherwise you could end up with misaligned offset/stride values (e.g. loading `subgroup_matrix\u003cf32\u003e` from an `array\u003cf16\u003e`).",
+      "revId": "f4a229fe20df58d183c3f380b45b89d0c546faf0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
