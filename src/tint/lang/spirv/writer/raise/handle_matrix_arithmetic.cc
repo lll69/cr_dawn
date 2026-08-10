@@ -62,7 +62,17 @@ struct State {
                 }
             } else if (auto* convert = inst->As<core::ir::Convert>()) {
                 if (convert->Result()->Type()->Is<core::type::Matrix>()) {
-                    ReplaceConvert(convert);
+                    ReplaceMatrixConversion(convert);
+                }
+            } else if (auto* construct = inst->As<core::ir::Construct>()) {
+                if (construct->Result()->Type()->Is<core::type::Matrix>()) {
+                    if (construct->Args().size() == 1) {
+                        auto* arg = construct->Args()[0];
+                        if (arg->Type()->Is<core::type::Matrix>() &&
+                            arg->Type() != construct->Result()->Type()) {
+                            ReplaceMatrixConversion(construct);
+                        }
+                    }
                 }
             }
         }
@@ -136,14 +146,14 @@ struct State {
         binary->Destroy();
     }
 
-    /// Replace a matrix convert instruction.
-    /// @param convert the instruction to replace
-    void ReplaceConvert(core::ir::Convert* convert) {
-        auto* arg = convert->Args()[core::ir::Convert::kValueOperandOffset];
+    /// Replace a matrix convert or construct instruction.
+    /// @param call the instruction to replace, should be a Convert or Construct with a Matrix type
+    void ReplaceMatrixConversion(core::ir::Call* call) {
+        auto* arg = call->Args()[0];
         auto* in_mat = arg->Type()->As<core::type::Matrix>();
-        auto* out_mat = convert->Result()->Type()->As<core::type::Matrix>();
+        auto* out_mat = call->Result()->Type()->As<core::type::Matrix>();
 
-        b.InsertBefore(convert, [&] {
+        b.InsertBefore(call, [&] {
             // Extract and convert each column separately.
             Vector<core::ir::Value*, 4> args;
             for (uint32_t c = 0; c < out_mat->Columns(); c++) {
@@ -153,10 +163,10 @@ struct State {
             }
 
             // Reconstruct the result matrix from the converted columns.
-            b.ConstructWithResult(convert->DetachResult(), std::move(args));
+            b.ConstructWithResult(call->DetachResult(), std::move(args));
         });
 
-        convert->Destroy();
+        call->Destroy();
     }
 };
 

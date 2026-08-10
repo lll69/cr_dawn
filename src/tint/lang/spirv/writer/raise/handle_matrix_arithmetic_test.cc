@@ -586,5 +586,70 @@ TEST_F(SpirvWriter_HandleMatrixArithmeticTest, Convert_Mat2x2_F16_to_F32) {
     EXPECT_EQ(expect, str());
 }
 
+TEST_F(SpirvWriter_HandleMatrixArithmeticTest, Construct_Mat2x2_F16_to_F32) {
+    auto* arg = b.FunctionParam("arg", ty.mat2x2<f32>());
+    auto* func = b.Function("foo", ty.mat2x2<f16>());
+    func->SetParams({arg});
+
+    b.Append(func->Block(), [&] {
+        auto* result = b.Construct(ty.mat2x2<f16>(), arg);
+        b.Return(func, result);
+    });
+
+    auto* src = R"(
+%foo = func(%arg:mat2x2<f32>):mat2x2<f16> {
+  $B1: {
+    %3:mat2x2<f16> = construct %arg
+    ret %3
+  }
+}
+)";
+    EXPECT_EQ(src, str());
+
+    auto* expect = R"(
+%foo = func(%arg:mat2x2<f32>):mat2x2<f16> {
+  $B1: {
+    %3:vec2<f32> = access %arg, 0u
+    %4:vec2<f16> = convert %3
+    %5:vec2<f32> = access %arg, 1u
+    %6:vec2<f16> = convert %5
+    %7:mat2x2<f16> = construct %4, %6
+    ret %7
+  }
+}
+)";
+
+    Run(HandleMatrixArithmetic);
+
+    EXPECT_EQ(expect, str());
+}
+
+TEST_F(SpirvWriter_HandleMatrixArithmeticTest, Construct_Mat2x2_Identity) {
+    auto* arg = b.FunctionParam("arg", ty.mat2x2<f32>());
+    auto* func = b.Function("foo", ty.mat2x2<f32>());
+    func->SetParams({arg});
+
+    b.Append(func->Block(), [&] {
+        auto* result = b.Construct(ty.mat2x2<f32>(), arg);
+        b.Return(func, result);
+    });
+
+    auto* src = R"(
+%foo = func(%arg:mat2x2<f32>):mat2x2<f32> {
+  $B1: {
+    %3:mat2x2<f32> = construct %arg
+    ret %3
+  }
+}
+)";
+    EXPECT_EQ(src, str());
+
+    auto* expect = src;
+
+    Run(HandleMatrixArithmetic);
+
+    EXPECT_EQ(expect, str());
+}
+
 }  // namespace
 }  // namespace tint::spirv::writer::raise
