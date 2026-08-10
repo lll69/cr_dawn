@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "7828b0d1_1443cbf2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-10T08:01:28Z",
+      "side": 1,
+      "message": "I have strong concerns about tying a `dawn::native` concept (Toggles) with `dawn::wire`. Can you explain why it is needed so we can find an alternative?",
+      "revId": "f12a53632dc6f4ff69b0790e85c91b32daf1387a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "09748b00_aca7487d",
