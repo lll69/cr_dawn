@@ -18,6 +18,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "33a76db7_3859150b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2026-08-10T08:11:40Z",
+      "side": 1,
+      "message": "I think we need a way to disable the TransferBuffer even on the adapters that have all the features that support it. It is better to first enable it on the trusted platforms, then on more platforms, then on all platforms.",
+      "parentUuid": "7828b0d1_1443cbf2",
+      "revId": "f12a53632dc6f4ff69b0790e85c91b32daf1387a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "09748b00_aca7487d",
