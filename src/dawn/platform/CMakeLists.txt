@@ -54,3 +54,11 @@ endif()
 if (DAWN_USE_BUILT_DXC)
   target_compile_definitions(dawn_platform PRIVATE "DAWN_USE_BUILT_DXC")
 endif()
+
+if (DAWN_ENABLE_PERFETTO)
+  target_sources(dawn_platform PRIVATE
+    "tracing/trace_categories.cc"
+    "tracing/trace_categories.h"
+  )
+  target_link_libraries(dawn_platform PRIVATE ${PERFETTO_LIBRARIES})
+endif()

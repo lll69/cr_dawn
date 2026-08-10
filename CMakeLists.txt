@@ -170,6 +170,7 @@ option(DAWN_BUILD_SAMPLES "Enables building Dawn's samples" ${BUILD_SAMPLES})
 option(DAWN_BUILD_TESTS "Enables building Dawn's tests" ${BUILD_TESTS})
 option(DAWN_BUILD_NODE_BINDINGS "Enables building Dawn's NodeJS bindings" OFF)
 option(DAWN_ENABLE_SWIFTSHADER "Enables building Swiftshader as part of the build and Vulkan adapter discovery" OFF)
+option(DAWN_ENABLE_PERFETTO "Enable Perfetto tracing" OFF)
 option(DAWN_BUILD_BENCHMARKS "Build Dawn benchmarks" OFF)
 option(DAWN_BUILD_PROTOBUF "Build the protobuf dependencies" ON)
 option(DAWN_BUILD_FUZZERS "Build Dawn fuzzers" OFF)
@@ -491,6 +492,57 @@ set(TINT_SPIRV_TOOLS_DIR   ${DAWN_SPIRV_TOOLS_DIR})
 ################################################################################
 # Run on all subdirectories
 ################################################################################
+if (DAWN_ENABLE_PERFETTO)
+    set(DAWN_PERFETTO_SDK_DIR "" CACHE PATH "Path to Perfetto SDK (containing perfetto.cc/h)")
+    
+    if (DAWN_PERFETTO_SDK_DIR)
+        message(STATUS "Dawn: Using Perfetto SDK from ${DAWN_PERFETTO_SDK_DIR}")
+        
+        set(PERFETTO_GEN_DIR "${CMAKE_CURRENT_BINARY_DIR}/perfetto_redirect")
+        file(MAKE_DIRECTORY "${PERFETTO_GEN_DIR}/perfetto/tracing")
+        
+        # Create redirecting headers to support perfetto SDK with original include paths
+        file(WRITE "${PERFETTO_GEN_DIR}/perfetto/tracing/track_event.h"
+            "#include \"perfetto.h\"\n"
+        )
+        file(WRITE "${PERFETTO_GEN_DIR}/perfetto/tracing/track_event_legacy.h"
+            "#include \"perfetto.h\"\n"
+        )
+        
+        add_library(perfetto STATIC "${DAWN_PERFETTO_SDK_DIR}/perfetto.cc")
+        target_include_directories(perfetto PUBLIC "${DAWN_PERFETTO_SDK_DIR}" "${PERFETTO_GEN_DIR}")
+        target_compile_definitions(perfetto PUBLIC "DAWN_USE_PERFETTO")
+        
+        find_package(Threads REQUIRED)
+        target_link_libraries(perfetto PUBLIC Threads::Threads)
+        if (WIN32)
+            target_compile_options(perfetto PRIVATE "/bigobj")
+            target_link_libraries(perfetto PUBLIC ws2_32)
+        endif()
+        
+        set(PERFETTO_LIBRARIES perfetto)
+        set(PERFETTO_FOUND TRUE)
+    else()
+        find_package(PkgConfig)
+        if (PKG_CONFIG_FOUND)
+            pkg_check_modules(PERFETTO perfetto)
+        endif()
+        
+        if (PERFETTO_FOUND)
+            message(STATUS "Dawn: Using system Perfetto")
+            add_library(perfetto_dep INTERFACE)
+            target_link_libraries(perfetto_dep INTERFACE ${PERFETTO_LIBRARIES})
+            target_include_directories(perfetto_dep INTERFACE ${PERFETTO_INCLUDE_DIRS})
+            target_compile_definitions(perfetto_dep INTERFACE "DAWN_USE_PERFETTO")
+            set(PERFETTO_LIBRARIES perfetto_dep)
+        endif()
+    endif()
+
+    if (NOT PERFETTO_FOUND)
+        message(FATAL_ERROR "Dawn: Perfetto enabled but not found. Please install it or set DAWN_PERFETTO_SDK_DIR to point to the amalgamated SDK.")
+    endif()
+endif()
+
 add_subdirectory(third_party)
 
 # TODO(crbug.com/tint/455): Tint does not currently build with CMake when
