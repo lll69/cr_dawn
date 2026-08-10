@@ -38,7 +38,12 @@
 namespace dawn::native::d3d12 {
 
 PlatformFunctions::PlatformFunctions() = default;
-PlatformFunctions::~PlatformFunctions() = default;
+PlatformFunctions::~PlatformFunctions() {
+#ifdef DAWN_USE_AGILITY_SDK
+    mDeviceFactory.Reset();
+    mDeviceConfiguration.Reset();
+#endif
+}
 
 MaybeError PlatformFunctions::Initialize(std::span<const std::string> searchPaths) {
     DAWN_TRY(Base::Initialize());
