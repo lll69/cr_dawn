@@ -370,6 +370,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "62ce70af_e152348e",
+        "filename": "src/dawn/platform/BUILD.gn",
+        "patchSetId": 60
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-11T14:47:41Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "3df00320_0b6db117",
+      "revId": "c4d1435d75a63ba553d1051a2f01e41fb417f049",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "33fbf9a0_d553649f",
