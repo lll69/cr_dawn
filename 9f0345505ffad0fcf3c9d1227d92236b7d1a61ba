@@ -18,6 +18,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b88c247_7ffa34b1",
+        "filename": "src/dawn/native/ImmediatesTracker.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 3758334
+      },
+      "writtenOn": "2026-08-11T04:21:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4d30404e_7c36694f",
+      "revId": "9f0345505ffad0fcf3c9d1227d92236b7d1a61ba",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "613e90d3_8bb11738",
@@ -31,6 +49,30 @@
       "writtenOn": "2026-07-08T09:42:40Z",
       "side": 1,
       "message": "nit: slight preference for making them take `Span\u003cconst uint32_t\u003e` since they deal with uint32_t offsets and lengths, and doing the `SpanAsBytes` inside them.",
+      "range": {
+        "startLine": 410,
+        "startChar": 1,
+        "endLine": 416,
+        "endChar": 5
+      },
+      "revId": "9f0345505ffad0fcf3c9d1227d92236b7d1a61ba",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69d0e317_403eeb75",
+        "filename": "src/dawn/native/d3d12/CommandBufferD3D12.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 416,
+      "author": {
+        "id": 3758334
+      },
+      "writtenOn": "2026-08-11T04:21:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "613e90d3_8bb11738",
       "range": {
         "startLine": 410,
         "startChar": 1,
@@ -58,6 +100,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba7dc502_5aca88ac",
+        "filename": "src/dawn/native/d3d12/CommandBufferD3D12.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 794,
+      "author": {
+        "id": 3758334
+      },
+      "writtenOn": "2026-08-11T04:21:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a2da160_0d2df873",
+      "revId": "9f0345505ffad0fcf3c9d1227d92236b7d1a61ba",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fb4da8c6_f1d6f86c",
@@ -71,6 +131,24 @@
       "writtenOn": "2026-07-08T09:42:40Z",
       "side": 1,
       "message": "nit: `std::array` ditto below.\n\nOr `using DynamicStorageBufferLengths \u003d std::array\u003c...\u003e`",
+      "revId": "9f0345505ffad0fcf3c9d1227d92236b7d1a61ba",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a576c54e_5afb0a27",
+        "filename": "src/dawn/native/d3d12/ImmediatesLayoutD3D12.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 3758334
+      },
+      "writtenOn": "2026-08-11T04:21:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb4da8c6_f1d6f86c",
       "revId": "9f0345505ffad0fcf3c9d1227d92236b7d1a61ba",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -92,6 +170,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ddab930_e51ce517",
+        "filename": "src/dawn/native/d3d12/ImmediatesLayoutD3D12.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 3758334
+      },
+      "writtenOn": "2026-08-11T04:21:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dfd4c99f_90064f33",
+      "revId": "9f0345505ffad0fcf3c9d1227d92236b7d1a61ba",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4a324b8c_5e925892",
@@ -105,6 +201,24 @@
       "writtenOn": "2026-07-08T09:42:40Z",
       "side": 1,
       "message": "The change to use `array\u003cu32\u003e` would remove this.",
+      "revId": "9f0345505ffad0fcf3c9d1227d92236b7d1a61ba",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b635cd75_888bdd90",
+        "filename": "src/dawn/native/d3d12/ImmediatesLayoutD3D12.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 3758334
+      },
+      "writtenOn": "2026-08-11T04:21:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a324b8c_5e925892",
       "revId": "9f0345505ffad0fcf3c9d1227d92236b7d1a61ba",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }

@@ -286,6 +286,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "26a84bd9_96c22be9",
+        "filename": "src/dawn/native/d3d12/ComputePipelineD3D12.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 3758334
+      },
+      "writtenOn": "2026-08-11T04:21:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9d00413f_54074206",
+      "revId": "59af3282ba396ba5fc54a2ab9a8077bd1ad62a0a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a0c62b19_8b14ea87",
@@ -470,6 +488,24 @@
       "side": 1,
       "message": "I see your point. \nYes, tint transform arrayLengthFromImmediate(https://source.chromium.org/chromium/chromium/src/+/main:third_party/dawn/src/tint/lang/core/ir/transform/array_length_from.h;drc\u003d94484b2ce4a6932d18d7a6f95373b436afb20c55;l\u003d72) and arrayOffsetFromImmediate(https://source.chromium.org/chromium/chromium/src/+/main:third_party/dawn/src/tint/lang/hlsl/writer/raise/array_offset_from_immediate.h;drc\u003d94484b2ce4a6932d18d7a6f95373b436afb20c55;l\u003d46) expect array\u003cvec4\u003e, and considering the following decompose transform will flat all things into array\u003cvec4\u003e, we can use array\u003cu32\u003e and no implicit padding required. I\u0027ll change the tint transform in another CL as the base for this CL.",
       "parentUuid": "dccd2f83_eebe3789",
+      "revId": "59af3282ba396ba5fc54a2ab9a8077bd1ad62a0a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35d47f4a_06f69205",
+        "filename": "src/dawn/native/d3d12/RenderPipelineD3D12.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 3758334
+      },
+      "writtenOn": "2026-08-11T04:21:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a765916_1b573a9a",
       "revId": "59af3282ba396ba5fc54a2ab9a8077bd1ad62a0a",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }

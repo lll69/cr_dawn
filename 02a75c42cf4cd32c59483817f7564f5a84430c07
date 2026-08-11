@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3747c250_ed9a93c5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 49
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3758334
+      },
+      "writtenOn": "2026-08-11T04:21:49Z",
+      "side": 1,
+      "message": "cwallez@, I integrated your CL https://dawn-review.googlesource.com/c/dawn/+/324775 here (spanify ImmediateTracker) to check the new added helper function span params with bots. I\u0027ll do rebase after you landed that.\n\nAll comments addressed and PTAL again, thanks!",
+      "revId": "02a75c42cf4cd32c59483817f7564f5a84430c07",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
