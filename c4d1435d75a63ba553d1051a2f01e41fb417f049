@@ -18,6 +18,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6b9e694_b665523e",
+        "filename": ".gitmodules",
+        "patchSetId": 60
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 4549472
+      },
+      "writtenOn": "2026-08-11T14:16:47Z",
+      "side": 1,
+      "message": "I think this was auto generated, but we can revert without issue.",
+      "parentUuid": "ea41e072_9670b082",
+      "revId": "c4d1435d75a63ba553d1051a2f01e41fb417f049",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "52e6b266_a9841b5c",
@@ -31,6 +49,24 @@
       "writtenOn": "2026-08-11T12:28:16Z",
       "side": 1,
       "message": "Can you add to `build_overrides/dawn.gni` and `scripts/roll_chromium_deps.py` ?",
+      "revId": "c4d1435d75a63ba553d1051a2f01e41fb417f049",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f00a0d58_8ec17728",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 60
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 4549472
+      },
+      "writtenOn": "2026-08-11T14:16:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "52e6b266_a9841b5c",
       "revId": "c4d1435d75a63ba553d1051a2f01e41fb417f049",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -157,6 +193,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dab2ebfc_a38b95d0",
+        "filename": "src/dawn/native/Instance.cpp",
+        "patchSetId": 60
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 4549472
+      },
+      "writtenOn": "2026-08-11T14:16:47Z",
+      "side": 1,
+      "message": "This is correct as-is, but I added a comment to explain the logic here.",
+      "parentUuid": "1d6fed0c_95ebebde",
+      "revId": "c4d1435d75a63ba553d1051a2f01e41fb417f049",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2d070423_e7c6e3e4",
@@ -170,6 +224,24 @@
       "writtenOn": "2026-08-11T12:28:16Z",
       "side": 1,
       "message": "```suggestion\n        std::ignore \u003d registered();\n```",
+      "revId": "c4d1435d75a63ba553d1051a2f01e41fb417f049",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95087580_3eb00cf7",
+        "filename": "src/dawn/native/Instance.cpp",
+        "patchSetId": 60
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 4549472
+      },
+      "writtenOn": "2026-08-11T14:16:47Z",
+      "side": 1,
+      "message": "`registered` was a dummy static variable used to make dawn::TrackEvent::Register happen once, but I replaced it with std::call_one().",
+      "parentUuid": "2d070423_e7c6e3e4",
       "revId": "c4d1435d75a63ba553d1051a2f01e41fb417f049",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -193,6 +265,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e43fb9d5_be18e300",
+        "filename": "src/dawn/native/vulkan/QueueVk.cpp",
+        "patchSetId": 60
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 4549472
+      },
+      "writtenOn": "2026-08-11T14:16:47Z",
+      "side": 1,
+      "message": "If you mean replacing e.g. TRACE_EVENT by DAWN_TRACE_EVENT, I think that doesn\u0027t work well with other existing macros, TRACE_COUNTER, TRACE_EVENT_BEGIN etc (and possibly future ones).\n\nBut we can replace \"gpu.dawn\" by DAWN_TRACE_CATEGORY() and e.g. \"gpu.dawn.recording\" by DAWN_TRACE_CATEGORY(\"recording\") (done in latest patchset), WDYT?",
+      "parentUuid": "ab0cda9d_046e601f",
+      "revId": "c4d1435d75a63ba553d1051a2f01e41fb417f049",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ccb5fad0_86b1c808",
         "filename": "src/dawn/platform/BUILD.gn",
         "patchSetId": 60
@@ -204,6 +294,24 @@
       "writtenOn": "2026-08-11T12:28:16Z",
       "side": 1,
       "message": "This can be done in [`dawn_override_with_defaults.gni`](https://source.chromium.org/chromium/chromium/src/+/main:third_party/dawn/scripts/dawn_overrides_with_defaults.gni;l\u003d1?q\u003ddawn_overr\u0026sq\u003d)",
+      "revId": "c4d1435d75a63ba553d1051a2f01e41fb417f049",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a50c986_3a1ab30d",
+        "filename": "src/dawn/platform/BUILD.gn",
+        "patchSetId": 60
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 4549472
+      },
+      "writtenOn": "2026-08-11T14:16:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ccb5fad0_86b1c808",
       "revId": "c4d1435d75a63ba553d1051a2f01e41fb417f049",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -225,6 +333,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b05e595_2abb89c2",
+        "filename": "src/dawn/platform/BUILD.gn",
+        "patchSetId": 60
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 4549472
+      },
+      "writtenOn": "2026-08-11T14:16:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "33fbf9a0_d553649f",
+      "revId": "c4d1435d75a63ba553d1051a2f01e41fb417f049",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "10122dda_ff1ff90b",
@@ -238,6 +364,24 @@
       "writtenOn": "2026-08-11T12:28:16Z",
       "side": 1,
       "message": "nit: could we have a TODO here and wherever else relevant to no longer use the legacy trace events?",
+      "revId": "c4d1435d75a63ba553d1051a2f01e41fb417f049",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce786b82_b52db485",
+        "filename": "src/dawn/platform/tracing/TraceEvent.h",
+        "patchSetId": 60
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 4549472
+      },
+      "writtenOn": "2026-08-11T14:16:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "10122dda_ff1ff90b",
       "revId": "c4d1435d75a63ba553d1051a2f01e41fb417f049",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -261,6 +405,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a57dea09_ad276d97",
+        "filename": "src/dawn/platform/tracing/trace_categories.h",
+        "patchSetId": 60
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 4549472
+      },
+      "writtenOn": "2026-08-11T14:16:47Z",
+      "side": 1,
+      "message": "This isn\u0027t strictly needed, but this is what we do in chromium, v8, webrtc.\nI think it makes it more obvious where to add new tracing categories, and there\u0027s a few places where we only need trace_categories.h, although I\u0027m open to merging.",
+      "parentUuid": "34692b7a_5ba61e9b",
+      "revId": "c4d1435d75a63ba553d1051a2f01e41fb417f049",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ebb5c419_f6a958d5",
         "filename": "src/dawn/platform/tracing/trace_categories.h",
         "patchSetId": 60
@@ -272,6 +434,24 @@
       "writtenOn": "2026-08-11T12:28:16Z",
       "side": 1,
       "message": "What happens if we add an event that\u0027s not in any of these categories?",
+      "revId": "c4d1435d75a63ba553d1051a2f01e41fb417f049",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91cc5393_fa98c2a0",
+        "filename": "src/dawn/platform/tracing/trace_categories.h",
+        "patchSetId": 60
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 4549472
+      },
+      "writtenOn": "2026-08-11T14:16:47Z",
+      "side": 1,
+      "message": "We get something like:\n\n```\n../../src/dawn/native/vulkan/QueueVk.cpp:105:9: error: constexpr variable \u0027kCatIndex_ADD_TO_PERFETTO_DEFINE_CATEGORIES_IF_FAILS_105\u0027 must be initialized by a constant expression\n  105 |         TRACE_EVENT(\"invalid_category\", \"CommandBufferVk::RecordCommands\");\n      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n...\n../../third_party/perfetto/include/perfetto/tracing/track_event_category_registry.h:280:75: note: in call to \u0027[] {}.operator()()\u0027\n  280 |         /* Invalid category -- add it to PERFETTO_DEFINE_CATEGORIES(). */ [] {\n  281 |         PERFETTO_CHECK(\n  282 |             false \u0026\u0026\n  283 |             \"A track event used an unknown category. Please add it to \"\n  284 |             \"PERFETTO_DEFINE_CATEGORIES().\");\n  285 |         return kInvalidCategoryIndex;\n  286 |       }();\n```",
+      "parentUuid": "ebb5c419_f6a958d5",
       "revId": "c4d1435d75a63ba553d1051a2f01e41fb417f049",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
