@@ -16,6 +16,40 @@
       "message": "cwallez@, I integrated your CL https://dawn-review.googlesource.com/c/dawn/+/324775 here (spanify ImmediateTracker) to check the new added helper function span params with bots. I\u0027ll do rebase after you landed that.\n\nAll comments addressed and PTAL again, thanks!",
       "revId": "02a75c42cf4cd32c59483817f7564f5a84430c07",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03c245c1_c0daa27c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 49
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-11T12:10:27Z",
+      "side": 1,
+      "message": "LGTM, I\u0027ll try to land https://dawn-review.git.corp.google.com/c/dawn/+/330737 so you can rebase on top. (I was missing a `{}` on `mData` it seems?)",
+      "revId": "02a75c42cf4cd32c59483817f7564f5a84430c07",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eda8e8e8_ae0b377a",
+        "filename": "src/dawn/native/d3d12/CommandBufferD3D12.cpp",
+        "patchSetId": 49
+      },
+      "lineNbr": 800,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-11T12:10:27Z",
+      "side": 1,
+      "message": "Can we instead have a `DAWN_UNSAFE_TODO` and a TODO to support constructing a span from a stack vec? It should work but maybe the stack vec needs to be tagged as a range.",
+      "revId": "02a75c42cf4cd32c59483817f7564f5a84430c07",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
