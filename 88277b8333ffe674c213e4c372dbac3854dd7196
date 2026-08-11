@@ -39,6 +39,30 @@
       },
       "revId": "88277b8333ffe674c213e4c372dbac3854dd7196",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23944e9c_b7b910a0",
+        "filename": "webgpu-cts/expectations.txt",
+        "patchSetId": 11
+      },
+      "lineNbr": 939,
+      "author": {
+        "id": 4688718
+      },
+      "writtenOn": "2026-08-11T20:19:57Z",
+      "side": 1,
+      "message": "That makes sense to me. Thanks for the heads up.",
+      "parentUuid": "42d25fe5_a801da8b",
+      "range": {
+        "startLine": 939,
+        "startChar": 0,
+        "endLine": 939,
+        "endChar": 296
+      },
+      "revId": "88277b8333ffe674c213e4c372dbac3854dd7196",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
