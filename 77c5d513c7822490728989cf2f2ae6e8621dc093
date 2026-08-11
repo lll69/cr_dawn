@@ -53,6 +53,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2865768b_8a9129e4",
+        "filename": "src/tint/lang/core/ir/transform/decompose_access.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 810,
+      "author": {
+        "id": 1002266
+      },
+      "writtenOn": "2026-08-11T22:42:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "60609395_c03e896e",
+      "revId": "77c5d513c7822490728989cf2f2ae6e8621dc093",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ba9f5d98_7bdbf474",
@@ -66,6 +84,30 @@
       "writtenOn": "2026-08-11T19:44:48Z",
       "side": 1,
       "message": "This isn\u0027t the case anymore so this can just be a single multiply at runtime",
+      "range": {
+        "startLine": 515,
+        "startChar": 0,
+        "endLine": 516,
+        "endChar": 39
+      },
+      "revId": "77c5d513c7822490728989cf2f2ae6e8621dc093",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9a2d731_e10b5cde",
+        "filename": "src/tint/lang/core/ir/transform/robustness.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 516,
+      "author": {
+        "id": 1002266
+      },
+      "writtenOn": "2026-08-11T22:42:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ba9f5d98_7bdbf474",
       "range": {
         "startLine": 515,
         "startChar": 0,
@@ -93,6 +135,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "887b8474_81278396",
+        "filename": "src/tint/lang/core/ir/transform/robustness.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 552,
+      "author": {
+        "id": 1002266
+      },
+      "writtenOn": "2026-08-11T22:42:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f2295859_3da296f9",
+      "revId": "77c5d513c7822490728989cf2f2ae6e8621dc093",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "28bb5b6b_c63e6446",
@@ -116,6 +176,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a7cb441_decbbf33",
+        "filename": "src/tint/lang/msl/writer/raise/builtin_polyfill.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1165,
+      "author": {
+        "id": 1002266
+      },
+      "writtenOn": "2026-08-11T22:42:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "28bb5b6b_c63e6446",
+      "range": {
+        "startLine": 1164,
+        "startChar": 0,
+        "endLine": 1165,
+        "endChar": 74
+      },
+      "revId": "77c5d513c7822490728989cf2f2ae6e8621dc093",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4b75c321_f766f5cc",
@@ -129,6 +213,24 @@
       "writtenOn": "2026-08-11T19:44:48Z",
       "side": 1,
       "message": "and here",
+      "revId": "77c5d513c7822490728989cf2f2ae6e8621dc093",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19d7144a_64cb22ba",
+        "filename": "src/tint/lang/msl/writer/raise/builtin_polyfill.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1253,
+      "author": {
+        "id": 1002266
+      },
+      "writtenOn": "2026-08-11T22:42:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4b75c321_f766f5cc",
       "revId": "77c5d513c7822490728989cf2f2ae6e8621dc093",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
