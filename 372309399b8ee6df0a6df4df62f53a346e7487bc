@@ -65,6 +65,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8ceb620_36397256",
+        "filename": "src/dawn/native/opengl/SharedFenceEGL.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 4889860
+      },
+      "writtenOn": "2026-08-11T19:40:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "778847ae_770642e5",
+      "range": {
+        "startLine": 65,
+        "startChar": 57,
+        "endLine": 65,
+        "endChar": 91
+      },
+      "revId": "372309399b8ee6df0a6df4df62f53a346e7487bc",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c0026af2_97719b1c",
@@ -130,6 +154,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4929cc9_88afd2c0",
+        "filename": "src/dawn/native/opengl/UtilsEGL.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 4889860
+      },
+      "writtenOn": "2026-08-11T19:40:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "575c872a_4136be77",
+      "range": {
+        "startLine": 118,
+        "startChar": 62,
+        "endLine": 118,
+        "endChar": 76
+      },
+      "revId": "372309399b8ee6df0a6df4df62f53a346e7487bc",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b9ea021a_2ac59be0",
@@ -143,6 +191,24 @@
       "writtenOn": "2026-07-31T02:36:42Z",
       "side": 1,
       "message": "A similar check would be needed here. I also think `ConvertEGLIntParameterListToEGLAttrib` should be deleted and a simplified version inlined here:\n```suggestion\n        std::vector\u003cEGLAttrib\u003e convertedAttribs;\n        for (EGLint attrib : attribs) {\n            convertedAttribs.push_back(static_cast\u003cEGLAttrib\u003e(attrib));\n        }\n        DAWN_CHECK(attribs.data() \u003d\u003d nullptr || attribs.back() \u003d\u003d nullptr);\n```",
+      "revId": "372309399b8ee6df0a6df4df62f53a346e7487bc",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f31691ff_ee79013c",
+        "filename": "src/dawn/native/opengl/UtilsEGL.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 4889860
+      },
+      "writtenOn": "2026-08-11T19:40:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b9ea021a_2ac59be0",
       "revId": "372309399b8ee6df0a6df4df62f53a346e7487bc",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
