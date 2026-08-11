@@ -153,7 +153,7 @@ class Builder {
     Builder(Builder&& rhs);
 
     /// Destructor
-    ~Builder();
+    virtual ~Builder();
 
     /// Move assignment operator
     /// @param rhs the builder to move
@@ -173,13 +173,13 @@ class Builder {
     }
 
     /// @returns a reference to the program's AST root Module
-    Module& AST() {
+    virtual Module& AST() {
         AssertNotMoved();
         return *ast_;
     }
 
     /// @returns a reference to the program's AST root Module
-    const Module& AST() const {
+    virtual const Module& AST() const {
         AssertNotMoved();
         return *ast_;
     }
@@ -3571,7 +3571,7 @@ class Builder {
 
   protected:
     /// Asserts that the builder has not been moved.
-    void AssertNotMoved() const;
+    virtual void AssertNotMoved() const;
 
     /// The last Node identifier
     NodeID last_ast_node_id_ = NodeID{static_cast<decltype(NodeID::value)>(0) - 1};

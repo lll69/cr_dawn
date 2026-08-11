@@ -28,6 +28,7 @@
 #ifndef SRC_TINT_LANG_WGSL_SEM_BREAK_IF_STATEMENT_H_
 #define SRC_TINT_LANG_WGSL_SEM_BREAK_IF_STATEMENT_H_
 
+#include "src/tint/lang/wgsl/ast/break_if_statement.h"
 #include "src/tint/lang/wgsl/sem/statement.h"
 
 // Forward declarations
@@ -55,7 +56,7 @@ class BreakIfStatement final : public Castable<BreakIfStatement, CompoundStateme
     ~BreakIfStatement() override;
 
     /// @returns the AST node
-    const ast::BreakIfStatement* Declaration() const;
+    const ast::BreakIfStatement* Declaration() const override;
 
     /// @returns the break-if-statement condition expression
     const ValueExpression* Condition() const { return condition_; }
