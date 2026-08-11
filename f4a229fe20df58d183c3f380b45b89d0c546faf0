@@ -36,6 +36,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "375d3ff7_2cc70c34",
+        "filename": "src/tint/lang/core/ir/transform/robustness.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 516,
+      "author": {
+        "id": 1002266
+      },
+      "writtenOn": "2026-08-11T17:57:23Z",
+      "side": 1,
+      "message": "Marked as resolved.",
+      "parentUuid": "d712fedb_de022216",
+      "revId": "f4a229fe20df58d183c3f380b45b89d0c546faf0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c8065c78_4e888556",
@@ -286,6 +304,24 @@
       "side": 1,
       "message": "I don\u0027t think small matrix element size is a problem. I\u0027m more concerned about small array element size that causes unaligned accesses for the larger matrix element types.\n\nI don\u0027t imagine that removing those combinations would limit practical use cases, but I\u0027m not 100% sure.",
       "parentUuid": "18c58d74_484fd9ec",
+      "revId": "f4a229fe20df58d183c3f380b45b89d0c546faf0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9401bf3_4705705a",
+        "filename": "src/tint/lang/wgsl/wgsl.def",
+        "patchSetId": 4
+      },
+      "lineNbr": 1664,
+      "author": {
+        "id": 1002266
+      },
+      "writtenOn": "2026-08-11T17:57:23Z",
+      "side": 1,
+      "message": "Added wgsl validation for this.",
+      "parentUuid": "31d4f021_1b97d899",
       "revId": "f4a229fe20df58d183c3f380b45b89d0c546faf0",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
