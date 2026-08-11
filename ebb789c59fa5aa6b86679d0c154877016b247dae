@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc77b5c0_fe8f73cf",
+        "filename": "src/dawn/native/d3d12/PlatformFunctionsD3D12.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-11T08:44:56Z",
+      "side": 1,
+      "message": "nit: comment why we\u0027re doing this as it seems unnecessary if we don\u0027t know about the destruction order issue.",
+      "revId": "ebb789c59fa5aa6b86679d0c154877016b247dae",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
