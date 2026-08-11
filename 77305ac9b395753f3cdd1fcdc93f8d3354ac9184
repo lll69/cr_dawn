@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03757b7c_5f3e0881",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000193
+      },
+      "writtenOn": "2026-08-11T20:22:12Z",
+      "side": 1,
+      "message": "Adding the rubber stamper to see if that works with one owner LGTM",
+      "revId": "77305ac9b395753f3cdd1fcdc93f8d3354ac9184",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
