@@ -50,7 +50,7 @@ class Expression : public Castable<Expression, Node> {
     ~Expression() override;
 
     /// @returns the AST node
-    const ast::Expression* Declaration() const { return declaration_; }
+    virtual const ast::Expression* Declaration() const { return declaration_; }
 
     /// @return the statement that owns this expression
     const Statement* Stmt() const { return statement_; }

@@ -195,7 +195,7 @@ class KnownObjectsBase {
         return WireResult::Success;
     }
 
-    WireResult FillReservation(ObjectHandle handle, T nativeHandle, Known<T>* known = nullptr) {
+    WireResult FillReservationImpl(ObjectHandle handle, T nativeHandle, Known<T>* known = nullptr) {
         DAWN_ASSERT(handle.id < mKnown.size());
         DAWN_ASSERT(nativeHandle != nullptr);
         Data* data = &mKnown[handle.id];
@@ -217,9 +217,9 @@ class KnownObjectsBase {
     // Allocates the data for a given ID and returns it in result.
     // Returns false if the ID is already allocated, or too far ahead, or if ID is 0 (ID 0 is
     // reserved for nullptr). Invalidates all the Data*
-    WireResult Allocate(Reserved<T>* result,
-                        ObjectHandle handle,
-                        AllocationState state = AllocationState::Allocated) {
+    WireResult AllocateImpl(Reserved<T>* result,
+                            ObjectHandle handle,
+                            AllocationState state = AllocationState::Allocated) {
         if (handle.id == 0 || handle.id > mKnown.size()) {
             return WireResult::FatalError;
         }
@@ -252,7 +252,7 @@ class KnownObjectsBase {
     }
 
     // Marks an ID as deallocated
-    void Free(ObjectId id) {
+    void FreeImpl(ObjectId id) {
         DAWN_ASSERT(id < mKnown.size());
         Data data;
         data.generation = mKnown[id].generation;
@@ -292,6 +292,18 @@ template <typename T>
 class KnownObjects : public KnownObjectsBase<T> {
   public:
     KnownObjects() = default;
+
+    WireResult Allocate(Reserved<T>* result,
+                        ObjectHandle handle,
+                        AllocationState state = AllocationState::Allocated) {
+        return KnownObjectsBase<T>::AllocateImpl(result, handle, state);
+    }
+
+    WireResult FillReservation(ObjectHandle handle, T nativeHandle, Known<T>* known = nullptr) {
+        return KnownObjectsBase<T>::FillReservationImpl(handle, nativeHandle, known);
+    }
+
+    void Free(ObjectId id) { KnownObjectsBase<T>::FreeImpl(id); }
 };
 
 template <>
@@ -302,14 +314,15 @@ class KnownObjects<WGPUDevice> : public KnownObjectsBase<WGPUDevice> {
     WireResult Allocate(Reserved<WGPUDevice>* result,
                         ObjectHandle handle,
                         AllocationState state = AllocationState::Allocated) {
-        WIRE_TRY(KnownObjectsBase<WGPUDevice>::Allocate(result, handle, state));
+        WIRE_TRY(KnownObjectsBase<WGPUDevice>::AllocateImpl(result, handle, state));
         return WireResult::Success;
     }
 
     WireResult FillReservation(ObjectHandle handle,
                                WGPUDevice nativeHandle,
                                Known<WGPUDevice>* known = nullptr) {
-        auto result = KnownObjectsBase<WGPUDevice>::FillReservation(handle, nativeHandle, known);
+        auto result =
+            KnownObjectsBase<WGPUDevice>::FillReservationImpl(handle, nativeHandle, known);
         if (result == WireResult::Success) {
             mKnownSet.insert((*known)->handle);
         }
@@ -318,7 +331,7 @@ class KnownObjects<WGPUDevice> : public KnownObjectsBase<WGPUDevice> {
 
     void Free(ObjectId id) {
         mKnownSet.erase(mKnown[id].handle);
-        KnownObjectsBase<WGPUDevice>::Free(id);
+        KnownObjectsBase<WGPUDevice>::FreeImpl(id);
     }
 
     bool IsKnown(WGPUDevice device) const { return mKnownSet.contains(device); }

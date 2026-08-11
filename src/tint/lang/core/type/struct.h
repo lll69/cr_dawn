@@ -230,7 +230,7 @@ class StructMember : public Castable<StructMember, Node> {
     void SetStruct(const Struct* s) { struct_ = s; }
 
     /// @returns the structure that owns this member
-    const core::type::Struct* Struct() const { return struct_; }
+    virtual const core::type::Struct* Struct() const { return struct_; }
 
     /// @returns the type of the member
     const core::type::Type* Type() const { return type_; }
