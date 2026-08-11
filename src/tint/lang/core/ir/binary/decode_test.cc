@@ -182,6 +182,33 @@ TEST_F(IRBinaryDecodeTest, StripInvalidStructMemberNames) {
     EXPECT_TRUE(found);
 }
 
+TEST_F(IRBinaryDecodeTest, DuplicateStructMemberName) {
+    auto* S = ty.Struct(b.ir.symbols.New("S"), {
+                                                   {b.ir.symbols.New("a"), ty.i32()},
+                                                   {b.ir.symbols.New("b"), ty.i32()},
+                                               });
+    b.Append(b.ir.root_block, [&] { b.Var(ty.ptr<function, read_write>(S)); });
+
+    auto res = EncodeToProto(mod);
+    ASSERT_EQ(res, Success);
+
+    auto pb_mod = std::move(res.Get());
+    bool found_proto = false;
+    for (int i = 0; i < pb_mod->types_size(); ++i) {
+        if (pb_mod->types(i).has_struct_()) {
+            auto* s = pb_mod->mutable_types(i)->mutable_struct_();
+            s->mutable_member(1)->set_name("a");
+            found_proto = true;
+            break;
+        }
+    }
+    ASSERT_TRUE(found_proto);
+
+    auto decoded = Decode(*pb_mod);
+    EXPECT_NE(decoded, Success);
+    EXPECT_THAT(decoded.Failure().reason, testing::HasSubstr("duplicate struct member name: a"));
+}
+
 struct IRBinaryDecodeInternalNameTest : public IRTestHelper,
                                         public testing::WithParamInterface<std::string_view> {};
 TEST_P(IRBinaryDecodeInternalNameTest, ValidInternalName) {
