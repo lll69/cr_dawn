@@ -923,6 +923,7 @@ struct Decoder {
         }
 
         Vector<const core::type::StructMember*, 8> members_out;
+        Hashset<std::string, 8> member_names;
         uint32_t offset = 0;
         for (auto& member_in : struct_in.member()) {
             auto member_name_in = member_in.name();
@@ -936,6 +937,9 @@ struct Decoder {
                 if (!options_.strip_invalid_identifiers) {
                     return mod_out_.Types().invalid();
                 }
+            } else if (!member_names.Add(*member_name)) {
+                err_ << "duplicate struct member name: " << *member_name << "\n";
+                return mod_out_.Types().invalid();
             }
 
             auto symbol =
