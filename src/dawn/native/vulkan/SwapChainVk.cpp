@@ -296,33 +296,57 @@ ResultOrError<SwapChain::Config> SwapChain::ChooseConfig(
             "Vulkan SwapChain must support %s with sRGB colorspace.", config.wgpuFormat));
     }
 
-    // Only the identity transform with opaque alpha is supported for now.
+    // Only the identity transform is supported for now.
     DAWN_INVALID_IF(
         (surfaceInfo.capabilities.supportedTransforms & VK_SURFACE_TRANSFORM_IDENTITY_BIT_KHR) == 0,
         "Vulkan SwapChain must support the identity transform.");
 
     config.transform = VK_SURFACE_TRANSFORM_IDENTITY_BIT_KHR;
 
-    config.alphaMode = VK_COMPOSITE_ALPHA_OPAQUE_BIT_KHR;
-#if !DAWN_PLATFORM_IS(ANDROID)
-    DAWN_INVALID_IF(
-        (surfaceInfo.capabilities.supportedCompositeAlpha & VK_COMPOSITE_ALPHA_OPAQUE_BIT_KHR) == 0,
-        "Vulkan SwapChain must support opaque alpha.");
-#else
-    // TODO(dawn:286): investigate composite alpha for WebGPU native
-    std::array<VkCompositeAlphaFlagBitsKHR, 4u> compositeAlphaFlags = {
-        VK_COMPOSITE_ALPHA_OPAQUE_BIT_KHR,
-        VK_COMPOSITE_ALPHA_PRE_MULTIPLIED_BIT_KHR,
-        VK_COMPOSITE_ALPHA_POST_MULTIPLIED_BIT_KHR,
-        VK_COMPOSITE_ALPHA_INHERIT_BIT_KHR,
-    };
-    for (uint32_t i : Range(4u)) {
-        if (surfaceInfo.capabilities.supportedCompositeAlpha & compositeAlphaFlags[i]) {
-            config.alphaMode = compositeAlphaFlags[i];
-            break;
+    // Honor the WebGPU surface configuration's alphaMode on all platforms. This previously
+    // hardcoded OPAQUE everywhere except Android, which silently dropped a request from the
+    // application for per-pixel transparency. See dawn:286.
+    {
+        VkCompositeAlphaFlagBitsKHR requestedVk = VK_COMPOSITE_ALPHA_OPAQUE_BIT_KHR;
+        switch (GetAlphaMode()) {
+            case wgpu::CompositeAlphaMode::Premultiplied:
+                requestedVk = VK_COMPOSITE_ALPHA_PRE_MULTIPLIED_BIT_KHR;
+                break;
+            case wgpu::CompositeAlphaMode::Unpremultiplied:
+                requestedVk = VK_COMPOSITE_ALPHA_POST_MULTIPLIED_BIT_KHR;
+                break;
+            case wgpu::CompositeAlphaMode::Inherit:
+                requestedVk = VK_COMPOSITE_ALPHA_INHERIT_BIT_KHR;
+                break;
+            case wgpu::CompositeAlphaMode::Opaque:
+            case wgpu::CompositeAlphaMode::Auto:
+            default:
+                requestedVk = VK_COMPOSITE_ALPHA_OPAQUE_BIT_KHR;
+                break;
         }
+        if (surfaceInfo.capabilities.supportedCompositeAlpha & requestedVk) {
+            config.alphaMode = requestedVk;
+        } else {
+            // Fall back to the first supported mode, ordered so that OPAQUE is the last resort
+            // if the surface refuses the requested one.
+            const std::array<VkCompositeAlphaFlagBitsKHR, 4u> kAlphaModeFallbacks = {
+                VK_COMPOSITE_ALPHA_PRE_MULTIPLIED_BIT_KHR,
+                VK_COMPOSITE_ALPHA_POST_MULTIPLIED_BIT_KHR,
+                VK_COMPOSITE_ALPHA_INHERIT_BIT_KHR,
+                VK_COMPOSITE_ALPHA_OPAQUE_BIT_KHR,
+            };
+            config.alphaMode = VK_COMPOSITE_ALPHA_OPAQUE_BIT_KHR;
+            for (uint32_t i : Range(4u)) {
+                if (surfaceInfo.capabilities.supportedCompositeAlpha & kAlphaModeFallbacks[i]) {
+                    config.alphaMode = kAlphaModeFallbacks[i];
+                    break;
+                }
+            }
+        }
+        DAWN_INVALID_IF(
+            (surfaceInfo.capabilities.supportedCompositeAlpha & config.alphaMode) == 0,
+            "Vulkan SwapChain: no supported composite alpha mode.");
     }
-#endif  // #if !DAWN_PLATFORM_IS(ANDROID)
 
     // Choose the number of images for the swapchain= and clamp it to the min and max from the
     // surface capabilities. maxImageCount = 0 means there is no limit.
