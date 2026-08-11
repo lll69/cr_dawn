@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62632190_e609a200",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2026-08-11T20:37:26Z",
+      "side": 1,
+      "message": "PTAL\n\nI am not enabling auto-submit, since this will suppress the specific timeout issue I am looking at addressing in the original report. This is just an incidental finding from my investigation that I will land after fixing the root issue.",
+      "revId": "8133330ceb75ea87b331c525e9fad4ca7f2fde7d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
