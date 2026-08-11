@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55739818_bd6455eb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-11T08:46:48Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "1a94fee64d7aad5a7621f3a59c9e54407e39ad0b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d7e1449_0a67c54a",
+        "filename": "src/utils/span.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-11T08:46:48Z",
+      "side": 1,
+      "message": "This version doesn\u0027t seem necessary since we are only calling `const` member functions on `other`.",
+      "revId": "1a94fee64d7aad5a7621f3a59c9e54407e39ad0b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
