@@ -103,6 +103,8 @@ source_set("sources") {
     "ChunkedCommandHandler.h",
     "ChunkedCommandSerializer.cpp",
     "ChunkedCommandSerializer.h",
+    "InlineSharedMemoryManager.cpp",
+    "InlineSharedMemoryManager.h",
     "ObjectHandle.cpp",
     "ObjectHandle.h",
     "SupportedFeatures.cpp",
