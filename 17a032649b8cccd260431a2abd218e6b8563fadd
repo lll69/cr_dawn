@@ -36,6 +36,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aac3a8e0_80e6a39d",
+        "filename": "generator/templates/dawn/api_structs.h.tmpl",
+        "patchSetId": 2
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-11T08:49:07Z",
+      "side": 1,
+      "message": "I don\u0027t think that\u0027s going to happen because we promised stability.",
+      "parentUuid": "b2a9ecac_9b9af5a8",
+      "revId": "17a032649b8cccd260431a2abd218e6b8563fadd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dae9ab0d_4bbc3ae1",
