@@ -54,6 +54,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "830da621_1ba2c9ff",
+        "filename": "generator/templates/dawn/api_structs.h.tmpl",
+        "patchSetId": 2
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1002831
+      },
+      "writtenOn": "2026-08-11T18:47:03Z",
+      "side": 1,
+      "message": "I guess another (rather nasty) alternative is to template-ize Span to allow for different underlying sizes... Could be doable, but not sure whether it\u0027ll be that worth it for the time being since this is the only instance that I think would need that atm...",
+      "parentUuid": "aac3a8e0_80e6a39d",
+      "revId": "17a032649b8cccd260431a2abd218e6b8563fadd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dae9ab0d_4bbc3ae1",
