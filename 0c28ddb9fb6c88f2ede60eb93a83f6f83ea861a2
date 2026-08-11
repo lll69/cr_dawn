@@ -68,6 +68,24 @@
       "message": "I suspect that this won\u0027t work quite the way you hope since AFAIK the builders responsible for making things available in CIPD do not build anything for RISC-V, but it doesn\u0027t hurt to try.",
       "revId": "0c28ddb9fb6c88f2ede60eb93a83f6f83ea861a2",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e7260b1_cf06f65c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-08-11T18:41:37Z",
+      "side": 1,
+      "message": "Ah good point, I would be a little surprised if we have packages for riscv64. @h.dwwwwww@gmail.com have you tried this locally? Does it work?",
+      "parentUuid": "1c3db4f8_5f2cfe76",
+      "revId": "0c28ddb9fb6c88f2ede60eb93a83f6f83ea861a2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
