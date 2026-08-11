@@ -35,6 +35,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6f8a43c_675d4c47",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 49
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3758334
+      },
+      "writtenOn": "2026-08-11T13:04:40Z",
+      "side": 1,
+      "message": "Yes, I think that\u0027s why the bots fail.",
+      "parentUuid": "03c245c1_c0daa27c",
+      "revId": "02a75c42cf4cd32c59483817f7564f5a84430c07",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eda8e8e8_ae0b377a",
