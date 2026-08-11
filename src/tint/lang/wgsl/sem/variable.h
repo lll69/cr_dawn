@@ -34,6 +34,7 @@
 #include "src/tint/api/common/override_id.h"
 #include "src/tint/lang/core/enums.h"
 #include "src/tint/lang/core/type/type.h"
+#include "src/tint/lang/wgsl/ast/identifier_expression.h"
 #include "src/tint/lang/wgsl/ast/parameter.h"
 #include "src/tint/lang/wgsl/sem/value_expression.h"
 #include "src/tint/utils/containers/unique_vector.h"
@@ -63,7 +64,7 @@ class Variable : public Castable<Variable, Node> {
     ~Variable() override;
 
     /// @returns the AST declaration node
-    const ast::Variable* Declaration() const { return declaration_; }
+    virtual const ast::Variable* Declaration() const { return declaration_; }
 
     /// @param type the variable type
     void SetType(const core::type::Type* type) { type_ = type; }
@@ -206,7 +207,7 @@ class Parameter final : public Castable<Parameter, Variable> {
     ~Parameter() override;
 
     /// @returns the AST declaration node
-    const ast::Parameter* Declaration() const {
+    const ast::Parameter* Declaration() const override {
         return static_cast<const ast::Parameter*>(Variable::Declaration());
     }
 
@@ -253,7 +254,7 @@ class VariableUser final : public Castable<VariableUser, ValueExpression> {
     ~VariableUser() override;
 
     /// @returns the AST node
-    const ast::IdentifierExpression* Declaration() const;
+    const ast::IdentifierExpression* Declaration() const override;
 
     /// @returns the variable that this expression refers to
     const sem::Variable* Variable() const { return variable_; }

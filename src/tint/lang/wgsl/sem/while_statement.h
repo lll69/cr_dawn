@@ -28,6 +28,7 @@
 #ifndef SRC_TINT_LANG_WGSL_SEM_WHILE_STATEMENT_H_
 #define SRC_TINT_LANG_WGSL_SEM_WHILE_STATEMENT_H_
 
+#include "src/tint/lang/wgsl/ast/while_statement.h"
 #include "src/tint/lang/wgsl/sem/statement.h"
 
 // Forward declarations
@@ -55,7 +56,7 @@ class WhileStatement final : public Castable<WhileStatement, CompoundStatement> 
     ~WhileStatement() override;
 
     /// @returns the AST node
-    const ast::WhileStatement* Declaration() const;
+    const ast::WhileStatement* Declaration() const override;
 
     /// @returns the whilecondition expression
     const ValueExpression* Condition() const { return condition_; }

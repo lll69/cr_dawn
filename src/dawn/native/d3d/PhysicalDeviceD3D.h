@@ -44,7 +44,7 @@ class PhysicalDevice : public PhysicalDeviceBase {
     ~PhysicalDevice() override;
 
     IDXGIAdapter3* GetHardwareAdapter() const;
-    Backend* GetBackend() const;
+    virtual Backend* GetBackend() const;
 
     ResultOrError<PhysicalDeviceSurfaceCapabilities> GetSurfaceCapabilities(
         InstanceBase* instance,

@@ -49,12 +49,12 @@ class RefCountedWithExternalCount : public T {
 
     using T::T;
 
-    void APIAddRef() {
+    void APIAddRef() override {
         IncrementExternalRefCount();
         T::APIAddRef();
     }
 
-    void APIRelease() {
+    void APIRelease() override {
         if (mExternalRefCount.Decrement()) {
             WillDropLastExternalRef();
         }
