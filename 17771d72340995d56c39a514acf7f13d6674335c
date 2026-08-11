@@ -118,6 +118,30 @@
       },
       "revId": "17771d72340995d56c39a514acf7f13d6674335c",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4003d7f8_ac94a16a",
+        "filename": "src/dawn/native/Buffer.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-11T12:33:03Z",
+      "side": 0,
+      "message": "The ASSERTs are unfortunately not valid yet, but I added them already in https://dawn-review.git.corp.google.com/c/dawn/+/330355/2/src/dawn/native/Buffer.cpp#573 but I\u0027m having some issues getting that CL to pass CQ because it touches all backends at once so these are always tricky.\n\nThank you for the LGTM and the discussion.",
+      "parentUuid": "23f2c233_c63315d6",
+      "range": {
+        "startLine": 166,
+        "startChar": 4,
+        "endLine": 174,
+        "endChar": 6
+      },
+      "revId": "17771d72340995d56c39a514acf7f13d6674335c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
