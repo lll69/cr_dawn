@@ -24,6 +24,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8542eee_123ab916",
+        "filename": "third_party/emdawnwebgpu/pkg/webgpu/src/library_webgpu.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 661,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-08-11T21:34:28Z",
+      "side": 1,
+      "message": "Whoops! :)",
+      "parentUuid": "67a7ca87_2535fa7d",
+      "range": {
+        "startLine": 661,
+        "startChar": 73,
+        "endLine": 661,
+        "endChar": 74
+      },
+      "revId": "ce27de682137d214e18f5bc9a341a40c35e02641",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "444e8caf_3a24cb13",
@@ -37,6 +61,30 @@
       "writtenOn": "2026-08-11T06:43:34Z",
       "side": 1,
       "message": "K",
+      "range": {
+        "startLine": 662,
+        "startChar": 73,
+        "endLine": 662,
+        "endChar": 74
+      },
+      "revId": "ce27de682137d214e18f5bc9a341a40c35e02641",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "842582c5_4fe315a3",
+        "filename": "third_party/emdawnwebgpu/pkg/webgpu/src/library_webgpu.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 662,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-08-11T21:34:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "444e8caf_3a24cb13",
       "range": {
         "startLine": 662,
         "startChar": 73,
