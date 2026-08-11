@@ -88,6 +88,24 @@
       "parentUuid": "d4a3037c_88de3469",
       "revId": "48695735c876105d8f0b656a8410a5f8485c5b50",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0cfaf59_e6a79278",
+        "filename": "src/tint/lang/hlsl/writer/raise/builtin_polyfill.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2018,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2026-08-11T15:46:46Z",
+      "side": 1,
+      "message": "Opened a spec issue for clarification:\nhttps://github.com/microsoft/hlsl-specs/issues/914",
+      "parentUuid": "6c191aa1_2e02f740",
+      "revId": "48695735c876105d8f0b656a8410a5f8485c5b50",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
