@@ -86,6 +86,24 @@
       "parentUuid": "eda8e8e8_ae0b377a",
       "revId": "02a75c42cf4cd32c59483817f7564f5a84430c07",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aafe79d1_f9d9f4cc",
+        "filename": "src/dawn/native/d3d12/CommandBufferD3D12.cpp",
+        "patchSetId": 49
+      },
+      "lineNbr": 800,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-11T16:02:38Z",
+      "side": 1,
+      "message": "Yes, at the moment feel free to ignore if you add a TODO that will be fixed during spanification.",
+      "parentUuid": "46de3c10_f987adde",
+      "revId": "02a75c42cf4cd32c59483817f7564f5a84430c07",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
