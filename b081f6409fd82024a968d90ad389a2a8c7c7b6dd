@@ -16,6 +16,24 @@
       "message": "What about a static method on `WorkerTaskPool` that\u0027s `CreateDawnDefault(maxThreads)`? The creation creation function being protected on `Platform` is kinda weird as the creation of the object itself is independent of the Platform.\n\nNote also that the interface here is not stable and may evolve over time.",
       "revId": "b081f6409fd82024a968d90ad389a2a8c7c7b6dd",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ff0a353_c3e6be75",
+        "filename": "include/dawn/platform/DawnPlatform.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 3968485
+      },
+      "writtenOn": "2026-08-11T03:03:26Z",
+      "side": 1,
+      "message": "Thanks for the suggestion! Done. I moved the factory to `WorkerTaskPool` as a public static method.",
+      "parentUuid": "24c1ba39_fb50371c",
+      "revId": "b081f6409fd82024a968d90ad389a2a8c7c7b6dd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
