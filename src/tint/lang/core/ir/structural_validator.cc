@@ -499,6 +499,28 @@ bool Structural::CheckResult(const Instruction* inst, size_t idx) {
         return false;
     }
 
+    const core::type::Type* ty = result->Type();
+    bool check_size = false;
+
+    if (auto* ptr = ty->As<core::type::Pointer>()) {
+        if (ptr->AddressSpace() == core::AddressSpace::kFunction ||
+            ptr->AddressSpace() == core::AddressSpace::kPrivate) {
+            check_size = true;
+            ty = ptr->StoreType();
+        }
+    } else {
+        check_size = true;
+    }
+
+    if (check_size) {
+        if (ty->Size() > tint::internal_limits::kMaxTemporaryStorageSize) {
+            AddResultError(inst, idx)
+                << "result type size (" << ty->Size() << ") exceeds maximum allowed ("
+                << tint::internal_limits::kMaxTemporaryStorageSize << ")";
+            return false;
+        }
+    }
+
     return true;
 }
 
