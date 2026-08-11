@@ -85,6 +85,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "800a5ecc_f1c5dd89",
+        "filename": "src/tint/lang/core/ir/transform/robustness.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 535,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2026-08-11T15:36:59Z",
+      "side": 1,
+      "message": "OK, keeping this in matrix elements for now seems fine.\n\nStill seems like a bug that `const_length` is not converted to matrix elements though?",
+      "parentUuid": "d6478382_033e9787",
+      "range": {
+        "startLine": 528,
+        "startChar": 0,
+        "endLine": 535,
+        "endChar": 44
+      },
+      "revId": "f4a229fe20df58d183c3f380b45b89d0c546faf0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ce312dd6_9facdc22",
         "filename": "src/tint/lang/core/ir/transform/robustness.cc",
         "patchSetId": 4
@@ -114,6 +138,24 @@
       "side": 1,
       "message": "The two sets of load/store variants treat stride differently. The majorness templated variants have to put `min_stride` into array elements first in order for the `max` operation to be correct, but the rest of the code used matrix elements (mostly). This can all be cleaner when we stop supporting both variants.",
       "parentUuid": "ce312dd6_9facdc22",
+      "revId": "f4a229fe20df58d183c3f380b45b89d0c546faf0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5566b76_e5e3f22e",
+        "filename": "src/tint/lang/core/ir/transform/robustness.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 558,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2026-08-11T15:36:59Z",
+      "side": 1,
+      "message": "Oh I see, I missed that this was all inside a `majorness_template` block.\nI look forward to removing the old overloads to make this all cleaner.",
+      "parentUuid": "17bedcd4_5c1f761c",
       "revId": "f4a229fe20df58d183c3f380b45b89d0c546faf0",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -202,6 +244,24 @@
       "side": 1,
       "message": "I don\u0027t know all the geometries hardware supports, but the worst case is u8 matrix and vec4u array. The WGSL spec proposal describes the round up behaviour for stride. In my mind the more realistic cases are not very small arrays (e.g. a u8 matrix with \u003c 16 byte stride). I didn\u0027t want to limit those practical cases. Honestly, I\u0027m not sure what\u0027s best.",
       "parentUuid": "66ad1f71_70c7f269",
+      "revId": "f4a229fe20df58d183c3f380b45b89d0c546faf0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31d4f021_1b97d899",
+        "filename": "src/tint/lang/wgsl/wgsl.def",
+        "patchSetId": 4
+      },
+      "lineNbr": 1664,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2026-08-11T15:36:59Z",
+      "side": 1,
+      "message": "I don\u0027t think small matrix element size is a problem. I\u0027m more concerned about small array element size that causes unaligned accesses for the larger matrix element types.\n\nI don\u0027t imagine that removing those combinations would limit practical use cases, but I\u0027m not 100% sure.",
+      "parentUuid": "18c58d74_484fd9ec",
       "revId": "f4a229fe20df58d183c3f380b45b89d0c546faf0",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
