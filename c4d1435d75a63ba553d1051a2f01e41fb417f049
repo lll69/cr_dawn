@@ -354,6 +354,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3df00320_0b6db117",
+        "filename": "src/dawn/platform/BUILD.gn",
+        "patchSetId": 60
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 4549472
+      },
+      "writtenOn": "2026-08-11T14:36:36Z",
+      "side": 1,
+      "message": "Oh right; I ended up doing something similar to https://crrev.com/c/8237233 (for angle), so that perfetto is only enabled if embedders override dawn_perfetto_dir (so I\u0027ll follow up with updating chromium override).",
+      "parentUuid": "45931810_1ff483fb",
+      "revId": "c4d1435d75a63ba553d1051a2f01e41fb417f049",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "33fbf9a0_d553649f",
         "filename": "src/dawn/platform/BUILD.gn",
         "patchSetId": 60
