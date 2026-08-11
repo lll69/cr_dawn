@@ -70,6 +70,24 @@
       "parentUuid": "4c1c8f77_ae500b8a",
       "revId": "48695735c876105d8f0b656a8410a5f8485c5b50",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c191aa1_2e02f740",
+        "filename": "src/tint/lang/hlsl/writer/raise/builtin_polyfill.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2018,
+      "author": {
+        "id": 1002266
+      },
+      "writtenOn": "2026-08-11T15:37:45Z",
+      "side": 1,
+      "message": "Oh man, that\u0027s not good. The only way I could see would be to synchronize via workgroup memory, but that would be awful.",
+      "parentUuid": "d4a3037c_88de3469",
+      "revId": "48695735c876105d8f0b656a8410a5f8485c5b50",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
