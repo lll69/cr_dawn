@@ -16,6 +16,40 @@
       "message": "PTAnL?",
       "revId": "9e546c53eb68c8eff9f215632457b787aa2970a7",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c214943_5b44205d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 65
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-11T14:24:46Z",
+      "side": 1,
+      "message": "LGTM!",
+      "revId": "9e546c53eb68c8eff9f215632457b787aa2970a7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb3ec9a4_47a53803",
+        "filename": "src/dawn/platform/tracing/TraceEvent.h",
+        "patchSetId": 65
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-11T14:24:46Z",
+      "side": 1,
+      "message": "[1]",
+      "revId": "9e546c53eb68c8eff9f215632457b787aa2970a7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }

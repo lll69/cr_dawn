@@ -283,6 +283,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7c2f172b_c7de31d8",
+        "filename": "src/dawn/native/vulkan/QueueVk.cpp",
+        "patchSetId": 60
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-11T14:24:46Z",
+      "side": 1,
+      "message": "Ah it\u0027s unfortunately a bit verbose, but could work. I was thinking about `DAWN_TRACE_EVENT` because we already need to handle all macros when we start using them by adding them at [1].",
+      "parentUuid": "e43fb9d5_be18e300",
+      "revId": "c4d1435d75a63ba553d1051a2f01e41fb417f049",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ccb5fad0_86b1c808",
         "filename": "src/dawn/platform/BUILD.gn",
         "patchSetId": 60
@@ -312,6 +330,24 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "ccb5fad0_86b1c808",
+      "revId": "c4d1435d75a63ba553d1051a2f01e41fb417f049",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45931810_1ff483fb",
+        "filename": "src/dawn/platform/BUILD.gn",
+        "patchSetId": 60
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-11T14:24:46Z",
+      "side": 1,
+      "message": "Did you forget to add it? (but also I think it\u0027s ok if we don\u0027t have it given it\u0027s in `dawn.gni` now)",
+      "parentUuid": "0a50c986_3a1ab30d",
       "revId": "c4d1435d75a63ba553d1051a2f01e41fb417f049",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -421,6 +457,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f9690f2_4bdebb0c",
+        "filename": "src/dawn/platform/tracing/trace_categories.h",
+        "patchSetId": 60
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-11T14:24:46Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "a57dea09_ad276d97",
+      "revId": "c4d1435d75a63ba553d1051a2f01e41fb417f049",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ebb5c419_f6a958d5",
@@ -452,6 +506,24 @@
       "side": 1,
       "message": "We get something like:\n\n```\n../../src/dawn/native/vulkan/QueueVk.cpp:105:9: error: constexpr variable \u0027kCatIndex_ADD_TO_PERFETTO_DEFINE_CATEGORIES_IF_FAILS_105\u0027 must be initialized by a constant expression\n  105 |         TRACE_EVENT(\"invalid_category\", \"CommandBufferVk::RecordCommands\");\n      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n...\n../../third_party/perfetto/include/perfetto/tracing/track_event_category_registry.h:280:75: note: in call to \u0027[] {}.operator()()\u0027\n  280 |         /* Invalid category -- add it to PERFETTO_DEFINE_CATEGORIES(). */ [] {\n  281 |         PERFETTO_CHECK(\n  282 |             false \u0026\u0026\n  283 |             \"A track event used an unknown category. Please add it to \"\n  284 |             \"PERFETTO_DEFINE_CATEGORIES().\");\n  285 |         return kInvalidCategoryIndex;\n  286 |       }();\n```",
       "parentUuid": "ebb5c419_f6a958d5",
+      "revId": "c4d1435d75a63ba553d1051a2f01e41fb417f049",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17a2126c_e9b008e4",
+        "filename": "src/dawn/platform/tracing/trace_categories.h",
+        "patchSetId": 60
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-11T14:24:46Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "91cc5393_fa98c2a0",
       "revId": "c4d1435d75a63ba553d1051a2f01e41fb417f049",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
