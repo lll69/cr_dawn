@@ -84,7 +84,7 @@ class Statement : public Castable<Statement, Node> {
     ~Statement() override;
 
     /// @return the AST node for this statement
-    const ast::Statement* Declaration() const { return declaration_; }
+    virtual const ast::Statement* Declaration() const { return declaration_; }
 
     /// @return the statement that encloses this statement
     const CompoundStatement* Parent() const { return parent_; }

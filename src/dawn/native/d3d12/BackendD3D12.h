@@ -34,6 +34,7 @@
 
 #include "src/dawn/native/BackendConnection.h"
 #include "src/dawn/native/d3d/BackendD3D.h"
+#include "src/dawn/native/d3d12/PlatformFunctionsD3D12.h"
 #include "src/dawn/native/d3d12/d3d12_platform.h"
 
 namespace dawn::native::d3d12 {
@@ -57,7 +58,7 @@ class Backend final : public d3d::Backend {
     ComPtr<IDxcCompiler3> GetDxcCompiler() const;
     ComPtr<IDxcValidator> GetDxcValidator() const;
 
-    const PlatformFunctions* GetFunctions() const;
+    const PlatformFunctions* GetFunctions() const override;
 
     // Creates an ID3D12Device for the given adapter via PlatformFunctions::CreateDevice().
     ResultOrError<ComPtr<ID3D12Device>> CreateD3DDevice(IUnknown* adapter);

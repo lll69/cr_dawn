@@ -75,7 +75,7 @@ class SwapChainBase : public RefCounted {
     // This is because losing the last reference to the SwapChain will detach its surface which
     // explicitly destroys the current texture. Explicit destruction of textures is not thread safe
     // yet.
-    void APIRelease() { ReleaseAndLockBeforeDestroy(); }
+    void APIRelease() override { ReleaseAndLockBeforeDestroy(); }
 
     DeviceBase* GetDevice() const;
     uint32_t GetWidth() const;

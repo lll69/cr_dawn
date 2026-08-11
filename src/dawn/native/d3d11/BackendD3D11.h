@@ -31,6 +31,7 @@
 #include <vector>
 
 #include "src/dawn/native/d3d/BackendD3D.h"
+#include "src/dawn/native/d3d11/PlatformFunctionsD3D11.h"
 
 namespace dawn::native::d3d11 {
 
@@ -41,7 +42,7 @@ class Backend : public d3d::Backend {
     explicit Backend(InstanceBase* instance);
 
     MaybeError Initialize();
-    const PlatformFunctions* GetFunctions() const;
+    const PlatformFunctions* GetFunctions() const override;
 
     std::vector<Ref<PhysicalDeviceBase>> DiscoverPhysicalDevices(
         const UnpackedPtr<RequestAdapterOptions>& options) override;

@@ -30,6 +30,7 @@
 
 #include <vector>
 
+#include "src/tint/lang/wgsl/ast/case_statement.h"
 #include "src/tint/lang/wgsl/sem/block_statement.h"
 
 // Forward declarations
@@ -87,7 +88,7 @@ class CaseStatement final : public Castable<CaseStatement, CompoundStatement> {
     ~CaseStatement() override;
 
     /// @return the AST node for this statement
-    const ast::CaseStatement* Declaration() const;
+    const ast::CaseStatement* Declaration() const override;
 
     /// @param body the case body block statement
     void SetBlock(const BlockStatement* body) { body_ = body; }

@@ -68,6 +68,11 @@ class Struct final : public Castable<Struct, core::type::Struct> {
     const ast::Struct* Declaration() const { return declaration_; }
 
     /// @returns the members of the structure
+    // C++ does not support covariant virtual overrides for types returned by value (like
+    // VectorRef). Thus, Members() is kept non-virtual, using Base::Members to prevent hiding the
+    // base method, and NOLINT is used to suppress the shadowing warning.
+    using Base::Members;
+    // NOLINTNEXTLINE(bugprone-derived-method-shadowing-base-method)
     VectorRef<const StructMember*> Members() const {
         return Base::Members().ReinterpretCast<const StructMember*>();
     }
@@ -105,7 +110,9 @@ class StructMember final : public Castable<StructMember, core::type::StructMembe
     const ast::StructMember* Declaration() const { return declaration_; }
 
     /// @returns the structure that owns this member
-    const sem::Struct* Struct() const { return static_cast<const sem::Struct*>(Base::Struct()); }
+    const sem::Struct* Struct() const override {
+        return static_cast<const sem::Struct*>(Base::Struct());
+    }
 
   private:
     const ast::StructMember* const declaration_;

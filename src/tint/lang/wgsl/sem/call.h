@@ -65,7 +65,7 @@ class Call final : public Castable<Call, ValueExpression> {
     const auto& Arguments() const { return arguments_; }
 
     /// @returns the AST node
-    const ast::CallExpression* Declaration() const {
+    const ast::CallExpression* Declaration() const override {
         return static_cast<const ast::CallExpression*>(declaration_);
     }
 

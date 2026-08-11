@@ -30,6 +30,7 @@
 
 #include <cstddef>
 
+#include "src/tint/lang/wgsl/ast/block_statement.h"
 #include "src/tint/lang/wgsl/sem/statement.h"
 
 // Forward declarations
@@ -57,7 +58,7 @@ class BlockStatement : public Castable<BlockStatement, CompoundStatement> {
 
     /// @returns the AST block statement associated with this semantic block
     /// statement
-    const ast::BlockStatement* Declaration() const;
+    const ast::BlockStatement* Declaration() const override;
 };
 
 /// The root block statement for a function

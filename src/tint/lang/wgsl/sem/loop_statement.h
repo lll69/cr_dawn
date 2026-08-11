@@ -68,7 +68,7 @@ class LoopContinuingBlockStatement final
     ~LoopContinuingBlockStatement() override;
 
     /// @returns the AST node
-    const ast::BlockStatement* Declaration() const;
+    const ast::BlockStatement* Declaration() const override;
 };
 
 }  // namespace tint::sem

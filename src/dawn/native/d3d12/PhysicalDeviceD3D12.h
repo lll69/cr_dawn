@@ -32,6 +32,7 @@
 
 #include "src/dawn/native/PhysicalDevice.h"
 #include "src/dawn/native/d3d/PhysicalDeviceD3D.h"
+#include "src/dawn/native/d3d12/BackendD3D12.h"
 #include "src/dawn/native/d3d12/D3D12Info.h"
 #include "src/dawn/native/d3d12/d3d12_platform.h"
 
@@ -54,7 +55,7 @@ class PhysicalDevice : public d3d::PhysicalDevice {
     uint32_t GetAppliedShaderModelUnderToggles(const TogglesState& toggles) const;
 
     const D3D12DeviceInfo& GetDeviceInfo() const;
-    Backend* GetBackend() const;
+    Backend* GetBackend() const override;
     ComPtr<ID3D12Device> GetDevice() const;
 
     bool SupportsBufferMapExtendedUsages() const;

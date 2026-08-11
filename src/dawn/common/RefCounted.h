@@ -86,8 +86,8 @@ class RefCounted {
     // operating on a raw pointer to a RefCounted instead of a valid Ref that may be soon deleted.
     bool TryAddRef();
 
-    void APIAddRef() { AddRef(); }
-    void APIRelease() { Release(); }
+    virtual void APIAddRef() { AddRef(); }
+    virtual void APIRelease() { Release(); }
 
   protected:
     virtual ~RefCounted();
