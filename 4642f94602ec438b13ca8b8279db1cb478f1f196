@@ -16,6 +16,23 @@
       "message": "Still waiting for 2 +1s :)",
       "revId": "4642f94602ec438b13ca8b8279db1cb478f1f196",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "152341e3_f9b94aff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 66
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2026-08-11T18:58:03Z",
+      "side": 1,
+      "message": "still lgtm",
+      "revId": "4642f94602ec438b13ca8b8279db1cb478f1f196",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
