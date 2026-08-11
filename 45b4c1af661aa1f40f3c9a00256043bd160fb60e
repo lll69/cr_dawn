@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f9638d5_da654de6",
+        "filename": "src/dawn/native/d3d12/PlatformFunctionsD3D12.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000262
+      },
+      "writtenOn": "2026-08-11T16:38:32Z",
+      "side": 1,
+      "message": "I think a better fix would be to rearrange the ordering such that `mDeviceFactory` and `mDeviceConfiguration` are after the `DynamicLib` members in the class.",
+      "range": {
+        "startLine": 44,
+        "startChar": 7,
+        "endLine": 45,
+        "endChar": 65
+      },
+      "revId": "45b4c1af661aa1f40f3c9a00256043bd160fb60e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
