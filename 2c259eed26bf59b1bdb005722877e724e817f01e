@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67fd6fee_d7d6ac59",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-08-11T18:20:39Z",
+      "side": 1,
+      "message": "still lgtm but real CQ failure (crash in test)",
+      "revId": "2c259eed26bf59b1bdb005722877e724e817f01e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
