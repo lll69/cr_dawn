@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "27c59f61_2d92d420",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4889860
+      },
+      "writtenOn": "2026-08-11T16:51:56Z",
+      "side": 1,
+      "message": "Uploaded a new patchset, i\u0027m still not satisfied with the result, but at least the Write method is now using spans safetly, however if the ToSpan is not created then a bunch of UNSAFE_TODOs will be added.",
+      "parentUuid": "15020a96_37adebec",
+      "revId": "fa2bbcf5f0809a865b55e749b009827739c619a7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "568c461d_5ae2cde6",
         "filename": "src/dawn/native/stream/Stream.h",
         "patchSetId": 2
