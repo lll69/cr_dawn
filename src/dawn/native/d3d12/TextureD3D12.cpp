@@ -532,6 +532,7 @@ void Texture::TransitionSubresourceRange(std::vector<D3D12_RESOURCE_BARRIER>* ba
 
     // Update the tracked state.
     state->lastState = newState;
+    MarkDirtyInResourceTable();
 
     // The COMMON state represents a state where no write operations can be pending, and
     // where all pixels are uncompressed. This makes it possible to transition to and
