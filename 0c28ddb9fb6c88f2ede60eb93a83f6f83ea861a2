@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "531c24ce_051f8323",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-08-11T18:24:23Z",
+      "side": 1,
+      "message": "I suspect that\u0027s just for the Android emulator. I assume your riscv64 thing is not for Android so I don\u0027t think it has this issue.",
+      "revId": "0c28ddb9fb6c88f2ede60eb93a83f6f83ea861a2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b66ff872_90deb943",
