@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94b7980b_e8e2e987",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 66
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4549472
+      },
+      "writtenOn": "2026-08-11T18:23:39Z",
+      "side": 1,
+      "message": "Still waiting for 2 +1s :)",
+      "revId": "4642f94602ec438b13ca8b8279db1cb478f1f196",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}

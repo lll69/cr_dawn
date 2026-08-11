@@ -301,6 +301,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8a094fc6_8c7d6ce3",
+        "filename": "src/dawn/native/vulkan/QueueVk.cpp",
+        "patchSetId": 60
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 4549472
+      },
+      "writtenOn": "2026-08-11T18:23:39Z",
+      "side": 1,
+      "message": "We can make it work, I just feel it\u0027s cleaner / easier to manage to scope DAWN_TRACE_CATEGORY to categories (similar to TRACE_DISABLED_BY_DEFAULT in chromium).\nTRACE_EVENT also supports dynamic categories (https://perfetto.dev/docs/instrumentation/track-events#dynamic-and-test-only-categories) which wouldn\u0027t work with DAWN_TRACE_EVENT()",
+      "parentUuid": "7c2f172b_c7de31d8",
+      "revId": "c4d1435d75a63ba553d1051a2f01e41fb417f049",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ccb5fad0_86b1c808",
         "filename": "src/dawn/platform/BUILD.gn",
         "patchSetId": 60
