@@ -68,6 +68,24 @@
       "message": "Can we instead have a `DAWN_UNSAFE_TODO` and a TODO to support constructing a span from a stack vec? It should work but maybe the stack vec needs to be tagged as a range.",
       "revId": "02a75c42cf4cd32c59483817f7564f5a84430c07",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46de3c10_f987adde",
+        "filename": "src/dawn/native/d3d12/CommandBufferD3D12.cpp",
+        "patchSetId": 49
+      },
+      "lineNbr": 800,
+      "author": {
+        "id": 3758334
+      },
+      "writtenOn": "2026-08-11T15:26:02Z",
+      "side": 1,
+      "message": "This triggers cl upload warning: \" src\\dawn\\native\\d3d12\\CommandBufferD3D12.cpp:798:\n      Do not introduce new instances of DAWN_UNSAFE_TODO.\n      Use DAWN_UNSAFE_BUFFERS with a // SAFETY: comment instead,\"",
+      "parentUuid": "eda8e8e8_ae0b377a",
+      "revId": "02a75c42cf4cd32c59483817f7564f5a84430c07",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
