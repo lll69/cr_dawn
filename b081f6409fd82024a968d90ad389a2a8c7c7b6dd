@@ -34,6 +34,24 @@
       "parentUuid": "24c1ba39_fb50371c",
       "revId": "b081f6409fd82024a968d90ad389a2a8c7c7b6dd",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3b78736_6933db87",
+        "filename": "include/dawn/platform/DawnPlatform.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 3968485
+      },
+      "writtenOn": "2026-08-11T03:09:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5ff0a353_c3e6be75",
+      "revId": "b081f6409fd82024a968d90ad389a2a8c7c7b6dd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
