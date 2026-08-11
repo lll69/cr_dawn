@@ -2918,6 +2918,99 @@ TEST_P(ResourceTableTests, SwitchUseResourceTableAndNot) {
     EXPECT_BUFFER_U32_EQ(42, resultBuffer, 8);
 }
 
+// Test that a resource used in a bindful way outside of a usage scope will get correctly barriered the next time it is used in a resource table.
+TEST_P(ResourceTableTests, ResourceBarrierNotifiedOfBindfulUse) {
+    // The texture that we'll use for the test and put it in a ResourceTable..
+    wgpu::TextureDescriptor tDesc = {
+        .usage = wgpu::TextureUsage::TextureBinding | wgpu::TextureUsage::RenderAttachment,
+        .size = {1, 1},
+        .format = wgpu::TextureFormat::R32Uint,
+    };
+    wgpu::Texture texture = device.CreateTexture(&tDesc);
+
+    wgpu::TextureViewDescriptor vDesc = {.usage = wgpu::TextureUsage::TextureBinding};
+    wgpu::ResourceTable table = MakeResourceTable(1, {{0, {.textureView = texture.CreateView(&vDesc)}}});
+
+    // Pipeline that writes the getResource<>(0)'s content at an offset in a storage buffer.
+    wgpu::ComputePipelineDescriptor pDesc;
+    pDesc.compute.module = utils::CreateShaderModule(device, R"(
+        enable chromium_experimental_resource_table;
+
+        @group(0) @binding(0) var<storage, read_write> results : array<u32>;
+        var<immediate> resultIndex : u32;
+        @compute @workgroup_size(1) fn main() {
+            if !hasResource<texture_2d<u32>>(0) {
+                results[resultIndex] = 0xBEEF;
+            } else {
+                let tex = getResource<texture_2d<u32>>(0);
+                results[resultIndex] = textureLoad(tex, vec2(0), 0).x;
+            }
+        }
+    )");
+    wgpu::ComputePipeline pipeline = device.CreateComputePipeline(&pDesc);
+
+    // The result storage buffer and BindGroup.
+    wgpu::BufferDescriptor bDesc = {
+        .usage = wgpu::BufferUsage::Storage | wgpu::BufferUsage::CopySrc,
+        .size = sizeof(uint32_t) * 2,
+    };
+    wgpu::Buffer resultBuffer = device.CreateBuffer(&bDesc);
+    wgpu::BindGroup resultBG =
+        utils::MakeBindGroup(device, pipeline.GetBindGroupLayout(0), {{0, resultBuffer}});
+
+    // Sample the texture bindlessly, render to it bindfully, then sample bindlessly again.
+    wgpu::CommandEncoder encoder = device.CreateCommandEncoder();
+
+    const uint32_t kZeroIndex = 0;
+    const uint32_t kCafeIndex = 1;
+
+    {
+        wgpu::ComputePassEncoder pass = encoder.BeginComputePass();
+        pass.SetBindGroup(0, resultBG);
+        pass.SetResourceTable(table);
+        pass.SetPipeline(pipeline);
+        pass.SetImmediates(0, &kZeroIndex, sizeof(kZeroIndex));
+
+        pass.DispatchWorkgroups(1);
+        pass.End();
+    }
+
+    // Try with copy from buffer?
+    // Try with storage write?
+    {
+        wgpu::RenderPassColorAttachment attachment {
+            .view = texture.CreateView(),
+            .loadOp = wgpu::LoadOp::Clear,
+            .storeOp = wgpu::StoreOp::Store,
+            .clearValue = {.r =0xCAFE},
+        };
+        wgpu::RenderPassDescriptor passDesc{
+            .colorAttachmentCount = 1,
+            .colorAttachments = &attachment,
+        };
+        wgpu::RenderPassEncoder pass = encoder.BeginRenderPass(&passDesc);
+        pass.End();
+    }
+
+    {
+        wgpu::ComputePassEncoder pass = encoder.BeginComputePass();
+        pass.SetBindGroup(0, resultBG);
+        pass.SetResourceTable(table);
+        pass.SetPipeline(pipeline);
+        pass.SetImmediates(0, &kCafeIndex, sizeof(kCafeIndex));
+
+        pass.DispatchWorkgroups(1);
+        pass.End();
+    }
+
+    wgpu::CommandBuffer commands = encoder.Finish();
+    queue.Submit(1, &commands);
+
+    // Check results
+    EXPECT_BUFFER_U32_EQ(0u, resultBuffer, kZeroIndex * sizeof(uint32_t));
+    EXPECT_BUFFER_U32_EQ(0xCAFEu, resultBuffer, kCafeIndex * sizeof(uint32_t));
+}
+
 // TODO(479179409): Add tests for dynamic validation of filterability
 //   - BGL has tex2d, shader has tex1d, swap in default tex1d
 //   - BGL has sampler_comparison, shader has sampler, swap in sampler
