@@ -16,6 +16,24 @@
       "message": "I think we should actually disallow this, so that there\u0027s only one way to do conversions (which would also match WGSL).\n\nThe validator uses the intrinsic table when checking `construct` overloads, but it doesn\u0027t actually make sure the overload we get from the table is a construct vs a convert. We do it correctly when checking `convert` here:\nhttps://source.chromium.org/chromium/chromium/src/+/refs/tags/153.0.8000.0:third_party/dawn/src/tint/lang/core/ir/functional_validator.cc;l\u003d1599\n\nbut we are missing that same check for `construct`:\nhttps://source.chromium.org/chromium/chromium/src/+/refs/tags/153.0.8000.0:third_party/dawn/src/tint/lang/core/ir/functional_validator.cc;l\u003d880-891",
       "revId": "94f0880c311c926182aa9aa3e07f839c841c61ee",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44054bce_bcd553ef",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2026-08-11T14:14:57Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "6f42b4f5_165e5b66",
+      "revId": "94f0880c311c926182aa9aa3e07f839c841c61ee",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
