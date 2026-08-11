@@ -52,6 +52,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e84a4e0e_1f77287d",
+        "filename": "src/dawn/native/vulkan/DeviceVk.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 561,
+      "author": {
+        "id": 1004831
+      },
+      "writtenOn": "2026-08-11T14:11:36Z",
+      "side": 1,
+      "message": "Right, this assert doesn\u0027t doesn\u0027t make a ton of sense now that I think about it. It\u0027s checking something equivalent to the if statement `mDeviceInfo.HasExt(DeviceExt::RasterizationOrderAttachmentAccess)` since usedKnobs has the same extensions as mDeviceInfo.\n\nI actually removed the check in the if statement, the toggle is forced false if extension isn\u0027t available, so that check is sufficient. I left the assert since it\u0027s sanity check and matches existing code here (eg. UseVulkanMemoryModel below).",
+      "parentUuid": "0d2b4e88_93af6458",
+      "revId": "d60fbcd7731e1c1730834dc3a4b6885a86b97975",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "45707f60_76cac6c7",
@@ -65,6 +83,24 @@
       "writtenOn": "2026-08-03T20:10:42Z",
       "side": 1,
       "message": "Is this better off as an `else` for the modified `if` above?",
+      "revId": "d60fbcd7731e1c1730834dc3a4b6885a86b97975",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28264d81_36cbe20d",
+        "filename": "src/dawn/native/vulkan/PhysicalDeviceVk.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 1330,
+      "author": {
+        "id": 1004831
+      },
+      "writtenOn": "2026-08-11T14:11:36Z",
+      "side": 1,
+      "message": "Do you mean where the feature is enabled? If so that happens in a different function. I did move the default set to else branch here since it\u0027s not needed if toggled is forced off.",
+      "parentUuid": "45707f60_76cac6c7",
       "revId": "d60fbcd7731e1c1730834dc3a4b6885a86b97975",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
