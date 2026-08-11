@@ -16,6 +16,29 @@
       "message": "PTAL!",
       "revId": "31d89edcb07fecff0cf2e826d13fd83db8362e68",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04ac3223_85cce456",
+        "filename": "src/dawn/native/Queue.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1002831
+      },
+      "writtenOn": "2026-08-11T18:35:50Z",
+      "side": 1,
+      "message": "We should add a TODO here to update this code. Or maybe we could do it here also? I think it\u0027s probably just a matter of using `TakeFirst()` and `CopyPrefixFrom()` appropriately below?",
+      "range": {
+        "startLine": 82,
+        "startChar": 4,
+        "endLine": 84,
+        "endChar": 0
+      },
+      "revId": "31d89edcb07fecff0cf2e826d13fd83db8362e68",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
