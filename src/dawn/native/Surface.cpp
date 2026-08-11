@@ -373,7 +373,7 @@ Surface::~Surface() {
     if (mRecycledSwapChain != nullptr) {
         mRecycledSwapChain->DetachFromSurface();
         mRecycledSwapChain = nullptr;
-    }
+    } 
 }
 
 InstanceBase* Surface::GetInstance() const {
