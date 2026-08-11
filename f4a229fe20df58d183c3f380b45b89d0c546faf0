@@ -149,6 +149,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "626ff411_a62c59c6",
+        "filename": "src/tint/lang/core/ir/transform/robustness.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 535,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2026-08-11T19:44:48Z",
+      "side": 1,
+      "message": "Ah, I understand now. Thanks.",
+      "parentUuid": "45618df3_22663fcf",
+      "range": {
+        "startLine": 528,
+        "startChar": 0,
+        "endLine": 535,
+        "endChar": 44
+      },
+      "revId": "f4a229fe20df58d183c3f380b45b89d0c546faf0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ce312dd6_9facdc22",
