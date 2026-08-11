@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed5e89f7_e038d4b7",
+        "filename": "src/dawn/native/opengl/SharedFenceEGL.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1002831
+      },
+      "writtenOn": "2026-08-11T21:36:05Z",
+      "side": 1,
+      "message": "nit. Could this actually be an std::array?",
+      "range": {
+        "startLine": 52,
+        "startChar": 4,
+        "endLine": 56,
+        "endChar": 6
+      },
+      "revId": "f8d26877cbef170e5a3e29c85fe2b1da94e2e644",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
