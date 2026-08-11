@@ -1,6 +1,40 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea41e072_9670b082",
+        "filename": ".gitmodules",
+        "patchSetId": 60
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-11T12:28:16Z",
+      "side": 1,
+      "message": "nit: unrelated change? ditto for meson",
+      "revId": "c4d1435d75a63ba553d1051a2f01e41fb417f049",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52e6b266_a9841b5c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 60
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-11T12:28:16Z",
+      "side": 1,
+      "message": "Can you add to `build_overrides/dawn.gni` and `scripts/roll_chromium_deps.py` ?",
+      "revId": "c4d1435d75a63ba553d1051a2f01e41fb417f049",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "bb886ab0_36143b61",
@@ -85,6 +119,159 @@
       "side": 1,
       "message": "\u003e Also, can you make this work with the cmake/bazel builds? \n\nFor cmake, I created https://dawn-review.googlesource.com/c/dawn/+/331155\nIt sorta works but uses the amalgamated perfetto SDK (perfetto.h, that\u0027s the only target exposed through cmake)\n\n\u003e  understand that perfetto may not have build files for those systems.\n\nPerfetto does build with bazel, but AFAIU src/dawn/platform isn\u0027t built on bazel?",
       "parentUuid": "81a8537f_02776963",
+      "revId": "c4d1435d75a63ba553d1051a2f01e41fb417f049",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5a92f45_311dabc0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 60
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-11T12:28:16Z",
+      "side": 1,
+      "message": "LGTM as well!",
+      "revId": "c4d1435d75a63ba553d1051a2f01e41fb417f049",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d6fed0c_95ebebde",
+        "filename": "src/dawn/native/Instance.cpp",
+        "patchSetId": 60
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-11T12:28:16Z",
+      "side": 1,
+      "message": "This seems inverted, but at the same time I\u0027m not sure what\u0027s the like between `IsInitialized` and `TrackEvent::Register`\n\n```suggestion\n    if (!perfetto::Tracing::IsInitialized()) {\n```",
+      "revId": "c4d1435d75a63ba553d1051a2f01e41fb417f049",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d070423_e7c6e3e4",
+        "filename": "src/dawn/native/Instance.cpp",
+        "patchSetId": 60
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-11T12:28:16Z",
+      "side": 1,
+      "message": "```suggestion\n        std::ignore \u003d registered();\n```",
+      "revId": "c4d1435d75a63ba553d1051a2f01e41fb417f049",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab0cda9d_046e601f",
+        "filename": "src/dawn/native/vulkan/QueueVk.cpp",
+        "patchSetId": 60
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-11T12:28:16Z",
+      "side": 1,
+      "message": "Discussion: WDYT of adding `DAWN_TRACE_EVENT` that automatically prefixes with `gpu.dawn` so that the prefix can be changed somewhat easily in the future depending on the embedder? That we are at the `gpu.dawn` path seems very Chromium-specific (but maybe we expect to only be used in Chromium?)",
+      "revId": "c4d1435d75a63ba553d1051a2f01e41fb417f049",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ccb5fad0_86b1c808",
+        "filename": "src/dawn/platform/BUILD.gn",
+        "patchSetId": 60
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-11T12:28:16Z",
+      "side": 1,
+      "message": "This can be done in [`dawn_override_with_defaults.gni`](https://source.chromium.org/chromium/chromium/src/+/main:third_party/dawn/scripts/dawn_overrides_with_defaults.gni;l\u003d1?q\u003ddawn_overr\u0026sq\u003d)",
+      "revId": "c4d1435d75a63ba553d1051a2f01e41fb417f049",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33fbf9a0_d553649f",
+        "filename": "src/dawn/platform/BUILD.gn",
+        "patchSetId": 60
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-11T12:28:16Z",
+      "side": 1,
+      "message": "nit: the comment should associated stay with `dawn_headers.h`",
+      "revId": "c4d1435d75a63ba553d1051a2f01e41fb417f049",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10122dda_ff1ff90b",
+        "filename": "src/dawn/platform/tracing/TraceEvent.h",
+        "patchSetId": 60
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-11T12:28:16Z",
+      "side": 1,
+      "message": "nit: could we have a TODO here and wherever else relevant to no longer use the legacy trace events?",
+      "revId": "c4d1435d75a63ba553d1051a2f01e41fb417f049",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34692b7a_5ba61e9b",
+        "filename": "src/dawn/platform/tracing/trace_categories.h",
+        "patchSetId": 60
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-11T12:28:16Z",
+      "side": 1,
+      "message": "Any reason that this is in a different header than `TraceEvent.h`?",
+      "revId": "c4d1435d75a63ba553d1051a2f01e41fb417f049",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebb5c419_f6a958d5",
+        "filename": "src/dawn/platform/tracing/trace_categories.h",
+        "patchSetId": 60
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-11T12:28:16Z",
+      "side": 1,
+      "message": "What happens if we add an event that\u0027s not in any of these categories?",
       "revId": "c4d1435d75a63ba553d1051a2f01e41fb417f049",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
