@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f6a6823a_030889c8",
+        "filename": "src/tint/lang/core/ir/instruction.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1002266
+      },
+      "writtenOn": "2026-08-12T16:27:40Z",
+      "side": 1,
+      "message": "There\u0027s no clone for Instruction and I wasn\u0027t sure if we wanted to force every clone implementation to call it. Clone is only used in 1 transform right now.",
+      "parentUuid": "e3cf2a78_7c1eecf6",
+      "revId": "a602f6ad99f5d4090ffbd52a26c76c95013f886a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a93bf2f3_b40e46c0",
         "filename": "src/tint/lang/core/ir/structural_validator.cc",
         "patchSetId": 1
@@ -49,6 +67,24 @@
           ]
         }
       ],
+      "revId": "a602f6ad99f5d4090ffbd52a26c76c95013f886a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1715e19b_f19d7520",
+        "filename": "src/tint/lang/core/ir/structural_validator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2066,
+      "author": {
+        "id": 1002266
+      },
+      "writtenOn": "2026-08-12T16:27:40Z",
+      "side": 1,
+      "message": "Thanks",
+      "parentUuid": "a93bf2f3_b40e46c0",
       "revId": "a602f6ad99f5d4090ffbd52a26c76c95013f886a",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
