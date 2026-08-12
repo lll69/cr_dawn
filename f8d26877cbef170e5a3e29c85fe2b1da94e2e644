@@ -95,6 +95,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1006e1f9_d97d052a",
+        "filename": "src/dawn/native/opengl/UtilsEGL.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 4889860
+      },
+      "writtenOn": "2026-08-12T19:04:01Z",
+      "side": 1,
+      "message": "can\u0027t add nullptr to vector convertedAttribs, no known conversion from \u0027std::nullptr_t\u0027 to \u0027const int\u0027 for 1st argument",
+      "parentUuid": "e6050723_63e1e4ca",
+      "range": {
+        "startLine": 109,
+        "startChar": 0,
+        "endLine": 112,
+        "endChar": 76
+      },
+      "revId": "f8d26877cbef170e5a3e29c85fe2b1da94e2e644",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8df65334_eb82171c",
