@@ -36,6 +36,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ab747b1_07ba24dd",
+        "filename": "src/tint/lang/core/ir/instruction.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2026-08-12T16:31:50Z",
+      "side": 1,
+      "message": "Acknowledged. OK we can add it later if we need to.",
+      "parentUuid": "f6a6823a_030889c8",
+      "revId": "a602f6ad99f5d4090ffbd52a26c76c95013f886a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a93bf2f3_b40e46c0",
