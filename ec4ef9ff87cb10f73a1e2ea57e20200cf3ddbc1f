@@ -34,6 +34,24 @@
       "parentUuid": "636ed6f5_afcaa4eb",
       "revId": "ec4ef9ff87cb10f73a1e2ea57e20200cf3ddbc1f",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2463b7e_f00607a8",
+        "filename": "src/tint/lang/spirv/writer/raise/builtin_polyfill.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1387,
+      "author": {
+        "id": 1002266
+      },
+      "writtenOn": "2026-08-12T18:22:12Z",
+      "side": 1,
+      "message": "I\u0027ve changed this and the printer to avoid workgroup. The decompose CL will not filter address spaces.",
+      "parentUuid": "5bb74427_d181183f",
+      "revId": "ec4ef9ff87cb10f73a1e2ea57e20200cf3ddbc1f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
