@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0cb79ca2_9a1aeac5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2026-08-12T16:33:53Z",
+      "side": 1,
+      "message": "Not a full review, but this comment relates to the previous CL.",
+      "revId": "9e8ab525211bc934ee2178cec5d5b8f7483d764a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76750d58_7ea8fda0",
+        "filename": "src/tint/lang/core/ir/transform/decompose_access.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 549,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2026-08-12T16:33:53Z",
+      "side": 1,
+      "message": "I lean towards always adding the alignment information here, and leaving it up to the printers to decide whether or not to use it. The SPIR-V printer can avoid emitting it for workgroup.",
+      "range": {
+        "startLine": 549,
+        "startChar": 37,
+        "endLine": 549,
+        "endChar": 97
+      },
+      "revId": "9e8ab525211bc934ee2178cec5d5b8f7483d764a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
