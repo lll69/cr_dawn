@@ -392,6 +392,9 @@ TEST_P(SubgroupMatrixTest, WorkgroupSizeXMustBeMultipleOfMaxSubgroupSize) {
         std::ostringstream shader;
         shader << "enable chromium_experimental_subgroup_matrix;\n";
         if (config.resultComponentType == wgpu::SubgroupMatrixComponentType::F16) {
+            if (!adapter.HasFeature(wgpu::FeatureName::ShaderF16)) {
+                continue;
+            }
             shader << "enable f16;\n";
         }
         shader << "alias ResultComponentType = "
