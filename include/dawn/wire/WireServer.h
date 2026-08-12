@@ -103,6 +103,9 @@ class DAWN_WIRE_EXPORT MemoryTransferService {
         // supported.
         virtual std::span<std::byte> GetSource() const { return {}; }
 
+        // Returns true if this handle aliases memory directly shared with the wire client.
+        virtual bool UseTransferBuffer() const { return false; }
+
         // Get the required serialization size for SerializeDataUpdate for the range [offset, offset
         // + size)
         virtual size_t GetSerializeDataUpdateSize(size_t offset, size_t size) const = 0;
@@ -138,6 +141,13 @@ class DAWN_WIRE_EXPORT MemoryTransferService {
                                            size_t offset,
                                            size_t size,
                                            std::span<std::byte> target) = 0;
+
+        // Returns a WGPUBuffer wrapping this handle's shared memory with BeginAccess called,
+        // or nullptr if not supported. The handle retains ownership of the underlying
+        // WGPUSharedBufferMemory and releases it on destruction.
+        virtual /* nullable */ WGPUBuffer TryWrapInBuffer(const DawnProcTable* procs,
+                                                          WGPUDevice device,
+                                                          const WGPUBufferDescriptor* descriptor);
 
       private:
         MemoryHandle(const MemoryHandle&) = delete;
