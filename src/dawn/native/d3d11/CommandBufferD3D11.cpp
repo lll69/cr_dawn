@@ -649,8 +649,9 @@ MaybeError CommandBuffer::ExecuteComputePass(
             case Command::SetImmediates: {
                 SetImmediatesCmd* cmd = mCommands.NextCommand<SetImmediatesCmd>();
                 DAWN_ASSERT(cmd->size > 0);
-                Span<const std::byte> data = mCommands.NextData<std::byte>(cmd->size);
-                immediates.SetImmediates(cmd->offset, data);
+                Span<const uint8_t> data = mCommands.NextData<uint8_t>(cmd->size);
+                // TODO(https://crbug.com/532946455): Spanify ImmediateTracker.
+                immediates.SetImmediates(cmd->offset, data.data(), data.size());
                 break;
             }
 
@@ -927,8 +928,9 @@ MaybeError CommandBuffer::ExecuteRenderPass(
             case Command::SetImmediates: {
                 SetImmediatesCmd* cmd = iter->NextCommand<SetImmediatesCmd>();
                 DAWN_ASSERT(cmd->size > 0);
-                Span<const std::byte> data = iter->NextData<std::byte>(cmd->size);
-                immediates.SetImmediates(cmd->offset, data);
+                Span<const uint8_t> data = iter->NextData<uint8_t>(cmd->size);
+                // TODO(https://crbug.com/532946455): Spanify ImmediateTracker.
+                immediates.SetImmediates(cmd->offset, data.data(), data.size());
                 break;
             }
 
