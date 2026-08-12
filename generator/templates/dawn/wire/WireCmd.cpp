@@ -44,6 +44,44 @@
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 #endif
 
+namespace dawn::wire {
+
+namespace {
+
+template <typename Dst, typename Src>
+constexpr WireResult TryAssign(Dst& dst, const Src& src) {
+    using CleanDst = std::remove_cvref_t<Dst>;
+    using CleanSrc = std::remove_cvref_t<Src>;
+    if constexpr (std::is_same_v<CleanDst, CleanSrc>) {
+        dst = src;
+        return WireResult::Success;
+    } else if constexpr (std::integral<CleanDst> && std::integral<CleanSrc>) {
+        if (!std::in_range<CleanDst>(src)) {
+            return WireResult::FatalError;
+        }
+        dst = dawn::checked_cast<CleanDst>(src);
+        return WireResult::Success;
+    } else if constexpr ((std::is_same_v<CleanDst, bool> && std::is_same_v<CleanSrc, wgpu::Bool>) ||
+                         (std::is_same_v<CleanDst, wgpu::Bool> && std::is_same_v<CleanSrc, bool>) ||
+                         (std::is_same_v<CleanDst, WGPUOptionalBool> &&
+                          std::is_same_v<CleanSrc, wgpu::OptionalBool>) ||
+                         (std::is_same_v<CleanDst, wgpu::OptionalBool> &&
+                          std::is_same_v<CleanSrc, WGPUOptionalBool>)) {
+        // A static_cast is necessary here because:
+        // 1. `wgpu::Bool` is a wrapper struct around an integral value while the wire transfer
+        //    type uses native `bool`.
+        // 2. `wgpu::OptionalBool` is a scoped enum class while the wire transfer type uses the C
+        //    enum `WGPUOptionalBool`.
+        dst = static_cast<CleanDst>(src);
+        return WireResult::Success;
+    } else {
+        return WireResult::FatalError;
+    }
+}
+
+}  // anonymous namespace
+}  // namespace dawn::wire
+
 //* Helper macros so that the main [de]serialization functions can be written in a generic manner.
 
 //* Outputs an rvalue that's the number of elements a pointer member points to.
@@ -63,6 +101,12 @@
         ObjectId
     {%- elif type.category == "structure" -%}
         {{as_cppType(type.name)}}Transfer
+    {%- elif type.name.get() == "bool" -%}
+        bool
+    {%- elif type.name.get() == "optional bool" -%}
+        {{as_cType(type.name)}}
+    {%- elif type.category in ["enum", "bitmask"] -%}
+        wgpu::{{as_cppType(type.name)}}
     {%- elif as_cType(type.name) == "size_t" -%}
         {{as_cType(types["uint64_t"].name)}}
     {%- elif type.name.canonical_case() == "void" -%}
@@ -79,7 +123,7 @@
 {%- endmacro -%}
 
 //* Outputs the serialization code to put `in` in `out`
-{%- macro serialize_member(type, optional, in, out, is_cmd=False) -%}
+{%- macro serialize_member(type, optional, in, out) -%}
     {%- if type.category == "object" -%}
         {%- set Optional = "Optional" if optional else "" -%}
         WIRE_TRY(provider.Get{{Optional}}Id({{in}}, &{{out}}));
@@ -91,16 +135,12 @@
     {%- elif not is_wire_serializable(type) -%}
         if ({{in}} != nullptr) return WireResult::FatalError;
     {%- else -%}
-        {%- if is_cmd -%}
-            {{out}} = static_cast<decltype({{out}})>({{in}});
-        {%- else -%}
-            {{out}} = static_cast<decltype({{out}})>(ToAPI({{in}}));
-        {%- endif -%}
+        WIRE_TRY(TryAssign({{out}}, {{in}}));
     {%- endif -%}
 {%- endmacro -%}
 
 //* Outputs the deserialization code to put `in` in `out`
-{%- macro deserialize_member(type, optional, in, out, is_cmd=False) -%}
+{%- macro deserialize_member(type, optional, in, out) -%}
     {%- if type.category == "object" -%}
         {%- set Optional = "Optional" if optional else "" -%}
         WIRE_TRY(resolver.Get{{Optional}}FromId({{in}}, &{{out}}));
@@ -119,19 +159,8 @@
         {{out}} = WGPU_{{type.name.SNAKE_CASE()}}_INIT;
     {%- elif not is_wire_serializable(type) %}
         {{out}} = nullptr;
-    {%- elif type.name.get() == "size_t" -%}
-        //* Deserializing into size_t requires check that the uint64_t used on the wire won't narrow.
-        if (!std::in_range<size_t>({{in}})) {
-            return WireResult::FatalError;
-        }
-        {{out}} = checked_cast<size_t>({{in}});
     {%- else -%}
-        static_assert(sizeof({{out}}) >= sizeof({{in}}), "Deserialize assignment may not narrow.");
-            {%- if is_cmd -%}
-                {{out}} = static_cast<decltype({{out}})>({{in}});
-            {%- else -%}
-                {{out}} = static_cast<decltype({{out}})>(FromAPI({{in}}));
-            {%- endif -%}
+        WIRE_TRY(TryAssign({{out}}, {{in}}));
     {%- endif -%}
 {%- endmacro -%}
 
@@ -149,14 +178,11 @@
     //* Structure for the wire format of each of the records. Members that are values
     //* are embedded directly in the structure. Other members are assumed to be in the
     //* memory directly following the structure in the buffer.
-    //* Structure for the wire format of each of the records. Members that are values
-    //* are embedded directly in the structure. Other members are assumed to be in the
-    //* memory directly following the structure in the buffer.
     struct {{TransferStructName}}{{Inherits}} {
         static_assert({{[is_cmd, record.extensible, record.chained].count(True)}} <= 1,
                       "Record must be at most one of is_cmd, extensible, and chained.");
         {% if record.extensible %}
-            WGPUBool hasNextInChain;
+            bool hasNextInChain;
         {% elif record.chained %}
             ChainedStructTransfer chain;
         {% endif %}
@@ -303,7 +329,7 @@
                         case wgpu::SType::{{extension.name.CamelCase()}}: {
                             volatile {{CppType}}Transfer* chainTransfer;
                             WIRE_TRY(buffer->Next(&chainTransfer));
-                            chainTransfer->chain.sType = static_cast<WGPUSType>(next->sType);
+                            chainTransfer->chain.sType = next->sType;
                             chainTransfer->chain.hasNext = next->nextInChain != nullptr;
 
                             WIRE_TRY({{CppType}}Serialize(*reinterpret_cast<{{CppType}} const*>(next), chainTransfer, buffer, provider));
@@ -312,13 +338,13 @@
                     {% endfor %}
                     default: {
                         // Invalid enum. Serialize just the invalid sType for validation purposes.
-                        dawn::WarningLog() << "Unknown sType " << static_cast<uint32_t>(next->sType) << " discarded.";
+                        ::dawn::WarningLog() << "Unknown sType " << static_cast<uint32_t>(next->sType) << " discarded.";
 
                         volatile DawnInjectedInvalidSTypeTransfer* chainTransfer;
                         WIRE_TRY(buffer->Next(&chainTransfer));
-                        chainTransfer->chain.sType = WGPUSType_DawnInjectedInvalidSType;
+                        chainTransfer->chain.sType = wgpu::SType::DawnInjectedInvalidSType;
                         chainTransfer->chain.hasNext = next->nextInChain != nullptr;
-                        chainTransfer->invalidSType = static_cast<WGPUSType>(next->sType);
+                        chainTransfer->invalidSType = next->sType;
                         break;
                     }
                 }
@@ -327,7 +353,7 @@
         {% endif %}
         {% if record.chained %}
             //* Should be set by the root descriptor's call to SerializeChainedStruct.
-            DAWN_ASSERT(transfer->chain.sType == {{as_cEnum(types["s type"].name, record.name)}});
+            DAWN_ASSERT(transfer->chain.sType == wgpu::SType::{{as_cppEnum(record.name)}});
             DAWN_ASSERT(transfer->chain.hasNext == (record.nextInChain != nullptr));
         {% endif %}
 
@@ -346,7 +372,7 @@
                     //* Skipped serializing length {{ memberName }} from record as it will be serialized when we handle the member.
                     {% continue %}
                 {% endif %}
-                {{serialize_member(member.type, member.optional, "record." + memberName, "transfer->" + memberName, is_cmd)}}
+                {{serialize_member(member.type, member.optional, "record." + memberName, "transfer->" + memberName)}}
                 {% continue %}
             {% endif %}
             //* Allocate space and write the non-value arguments in it.
@@ -366,7 +392,7 @@
             {% endif %}
                 auto memberLength = {{member_length(member, "record.")}};
                 {% if member.length != "constant" %}
-                    {{serialize_member(member.length.type, false, "memberLength", "transfer->" + as_varName(member.length.name), is_cmd)}}
+                    {{serialize_member(member.length.type, false, "memberLength", "transfer->" + as_varName(member.length.name))}}
                 {% endif %}
                 {% if member.skip_serialize %}
                     }
@@ -378,27 +404,20 @@
                 }
                 WIRE_TRY(buffer->NextN(checked_cast<size_t>(memberLength), &memberBuffer));
 
-                {% if member.length and member.constant_length != 1 %}
+                {% if member.constant_length == 1 %}
+                    {% if member.type.is_wire_transparent %}
+                        SpanAsWritableBytes(memberBuffer).CopyFrom(ByteSpanFromRef(*record.{{memberName}}));
+                    {% else %}
+                        {{serialize_member(member.type, member.array_element_optional, "*record." + memberName, "memberBuffer[0]")}}
+                    {% endif %}
+                {% else %}
                     {% if member.type.is_wire_transparent %}
                         if (memberLength != 0) {
                             SpanAsWritableBytes(memberBuffer).CopyFrom(SpanAsBytes(record.{{memberName}}));
                         }
                     {% else %}
-                        //* This loop cannot overflow because it iterates up to |memberLength|. Even if
-                        //* memberLength were the maximum integer value, |i| would become equal to it
-                        //* just before exiting the loop, but not increment past or wrap around.
-                        for (decltype(memberLength) i = 0; i < memberLength; ++i) {
-                            {{serialize_member(member.type, member.array_element_optional, "record." + memberName + "[i]", "memberBuffer[i]", is_cmd)}}
-                        }
-                    {% endif %}
-                {% else %}
-                    {% if member.type.is_wire_transparent %}
-                        if (memberLength != 0) {
-                            SpanAsWritableBytes(memberBuffer).CopyFrom(SpanAsBytes(DAWN_UNSAFE_TODO(Span<std::remove_pointer_t<decltype(record.{{memberName}})>>(record.{{memberName}}, 1u))));
-                        }
-                    {% else %}
-                        for (decltype(memberLength) i = 0; i < memberLength; ++i) {
-                            {{serialize_member(member.type, member.array_element_optional, "record." + memberName + "[i]", "memberBuffer[i]", is_cmd)}}
+                        for (auto [i, member] : Enumerate(memberBuffer)) {
+                            {{serialize_member(member.type, member.array_element_optional, "record." + memberName + "[i]", "member")}}
                         }
                     {% endif %}
                 {% endif %}
@@ -434,20 +453,22 @@
             while (hasNext) {
                 const volatile ChainedStructTransfer* header;
                 WIRE_TRY(deserializeBuffer->Peek(&header));
-                WGPUSType sType = header->sType;
+                wgpu::SType sType = header->sType;
                 hasNext = header->hasNext;
 
                 switch (sType) {
+                    //* All extensible types need to be able to handle deserializing the invalid
+                    //* sType struct.
                     {% set extensions = record.extensions if record.output else record.extensions + [types['dawn injected invalid s type']] %}
                     {% for extension in extensions if extension.name.CamelCase() not in client_side_structures %}
                         {% set CppType = as_cppType(extension.name) %}
-                        case {{as_cEnum(types["s type"].name, extension.name)}}: {
+                        case wgpu::SType::{{as_cppEnum(extension.name)}}: {
                             const volatile {{CppType}}Transfer* chainTransfer;
                             WIRE_TRY(deserializeBuffer->Read(&chainTransfer));
 
                             {{CppType}}* typedOutStruct;
                             WIRE_TRY(GetSpace(allocator, &typedOutStruct));
-                            typedOutStruct->sType = static_cast<wgpu::SType>(sType);
+                            typedOutStruct->sType = sType;
                             typedOutStruct->nextInChain = nullptr;
                             WIRE_TRY({{CppType}}Deserialize(typedOutStruct, chainTransfer,
                                                           deserializeBuffer, allocator, resolver));
@@ -484,7 +505,7 @@
                     //* Skipped deserializing length {{ memberName }} as it is included in the span.
                     {% continue %}
                 {% endif %}
-                {{deserialize_member(member.type, member.optional, "transfer->" + memberName, "record->" + memberName, is_cmd)}}
+                {{deserialize_member(member.type, member.optional, "transfer->" + memberName, "record->" + memberName)}}
                 {% continue %}
             {% endif %}
             //* Get extra buffer data, and copy pointed to values in extra allocated space. Note that
@@ -498,10 +519,10 @@
                 //* uninitialized pointer.
                 {% do assert(member.length == "constant") %}
                 bool has_{{memberName}} = transfer->has_{{memberName}};
-                {% if member.length and member.constant_length != 1 %}
-                    record->{{memberName}} = {};
-                {% else %}
+                {% if member.constant_length == 1 %}
                     record->{{memberName}} = nullptr;
+                {% else %}
+                    record->{{memberName}} = {};
                 {% endif %}
                 if (has_{{memberName}}) {
             {% else %}
@@ -514,7 +535,24 @@
                 Span<const volatile {{member_transfer_type(member.type)}}> memberBuffer;
                 WIRE_TRY(deserializeBuffer->ReadN(checked_cast<size_t>(memberLength), &memberBuffer));
 
-                {% if member.length and member.constant_length != 1 %}
+                {% if member.constant_length == 1 %}
+                    {% if is_wire_data_only(member) %}
+                        record->{{memberName}} =
+                            const_cast<const {{member_transfer_type(member.type)}}*>(memberBuffer.data());
+                    {% else %}
+                        {{as_dawnType(member.type)}}* copiedMember;
+                        WIRE_TRY(GetSpace(allocator, &copiedMember));
+                        record->{{memberName}} = copiedMember;
+
+                        {% if member.type.is_wire_transparent %}
+                            if (!memberBuffer.empty()) {
+                                ByteSpanFromRef(*copiedMember).CopyFrom(SpanAsBytes(memberBuffer));
+                            }
+                        {% else %}
+                            {{deserialize_member(member.type, member.array_element_optional, "memberBuffer[0]", "*copiedMember")}}
+                        {% endif %}
+                    {% endif %}
+                {% else %}
                     //* For data-only members (e.g. "data" in WriteBuffer and WriteTexture), they are
                     //* not security sensitive so we can directly refer the data inside the transfer
                     //* buffer in dawn_native. For other members, as prevention of TOCTOU attacks is an
@@ -531,42 +569,15 @@
                             Span<{{as_dawnType(member.type)}}> copiedMembers;
                             WIRE_TRY(GetSpace(allocator, memberBuffer.size(), &copiedMembers));
                         {% endif %}
-                        {% if is_cmd %}
-                            record->{{memberName}} = ToAPI(copiedMembers);
-                        {% else %}
-                            record->{{memberName}} = copiedMembers;
-                        {% endif %}
+                        record->{{memberName}} = copiedMembers;
 
                         {% if member.type.is_wire_transparent %}
                             if (!memberBuffer.empty()) {
                                 SpanAsWritableBytes(copiedMembers).CopyFrom(SpanAsBytes(memberBuffer));
                             }
                         {% else %}
-                            for (decltype(memberLength) i = 0; i < memberLength; ++i) {
-                                {{deserialize_member(member.type, member.array_element_optional, "memberBuffer[i]", "copiedMembers[i]", is_cmd)}}
-                            }
-                        {% endif %}
-                    {% endif %}
-                {% else %}
-                    {% if is_wire_data_only(member) %}
-                        record->{{memberName}} =
-                            const_cast<const {{member_transfer_type(member.type)}}*>(memberBuffer.data());
-                    {% else %}
-                        {{as_dawnType(member.type)}}* copiedMember;
-                        WIRE_TRY(GetSpace(allocator, &copiedMember));
-                        {% if is_cmd %}
-                            record->{{memberName}} = ToAPI(copiedMember);
-                        {% else %}
-                            record->{{memberName}} = copiedMember;
-                        {% endif %}
-
-                        {% if member.type.is_wire_transparent %}
-                            if (!memberBuffer.empty()) {
-                                SpanAsWritableBytes(Span<{{as_dawnType(member.type)}}>(copiedMember, 1u)).CopyFrom(SpanAsBytes(memberBuffer));
-                            }
-                        {% else %}
-                            for (decltype(memberLength) i = 0; i < memberLength; ++i) {
-                                {{deserialize_member(member.type, member.array_element_optional, "memberBuffer[i]", "*copiedMember", is_cmd)}}
+                            for (auto [i, member] : Enumerate(memberBuffer)) {
+                                {{deserialize_member(member.type, member.array_element_optional, "member", "copiedMembers[i]" )}}
                             }
                         {% endif %}
                     {% endif %}
@@ -694,7 +705,7 @@ WireResult GetSpace(DeserializeAllocator* allocator, T** out) {
 }
 
 struct ChainedStructTransfer {
-    WGPUSType sType;
+    wgpu::SType sType;
     bool hasNext;
 
     ChainedStructTransfer() = default;
@@ -793,6 +804,8 @@ WireResult StringViewSerialize(
             return WireResult::FatalError;
         }
         WIRE_TRY(buffer->NextN(checked_cast<size_t>(length), &memberBuffer));
+        // TODO(https://crbug.com/524406299): Use Span::CopyFrom.
+        // TODO(https://crbug.com/528027992): Spanify the record members.
         std::ranges::copy(record.data, record.data + length, memberBuffer.begin());
     }
     transfer->length = length;
@@ -838,6 +851,7 @@ WireResult StringViewDeserialize(
 
     Span<char> copiedString;
     WIRE_TRY(GetSpace(allocator, stringLength, &copiedString));
+    // TODO(https://crbug.com/524406299): Use Span::CopyFrom.
     std::ranges::copy(stringInBuffer, copiedString.begin());
 
     record->data = copiedString.data();

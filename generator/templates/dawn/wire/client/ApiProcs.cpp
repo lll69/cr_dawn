@@ -155,8 +155,15 @@ namespace dawn::wire::client {
                     {% if arg.is_length %}
                         //* Skipped as it is included in the span below.
                     {% elif arg.length and arg.constant_length != 1 %}
-                        using {{varName}}SpanT = std::remove_pointer_t<{{decorate(as_cType(arg.type.name, True), arg)}}>;
-                        auto* {{varName}}Ptr = reinterpret_cast<{{varName}}SpanT*>({{varName}});
+                        {% if arg.type.name.get() == "void" %}
+                            {% set raw_type = "std::byte" %}
+                        {% elif arg.type.category == "object" %}
+                            {% set raw_type = as_cType(arg.type.name) %}
+                        {% else %}
+                            {% set raw_type = as_dawnType(arg.type) %}
+                        {% endif %}
+                        using {{varName}}SpanT = std::remove_pointer_t<{{decorate(raw_type, arg)}}>;
+                        auto* {{varName}}Ptr = reinterpret_cast<{{varName}}SpanT*>(dawn::wire::FromAPI({{varName}}));
                         {% if arg.length == "constant" %}
                             // SAFETY: The webgpu.h user is required to pass valid ranges of objects.
                             cmd.{{varName}} = DAWN_UNSAFE_BUFFERS(dawn::Span<{{varName}}SpanT, {{arg.constant_length}}>({{varName}}Ptr));
@@ -166,7 +173,7 @@ namespace dawn::wire::client {
                             cmd.{{varName}} = DAWN_UNSAFE_BUFFERS(dawn::Span<{{varName}}SpanT>({{varName}}Ptr, {{varName}}SizeV));
                         {% endif %}
                     {% else %}
-                        cmd.{{varName}} = {{varName}};
+                        cmd.{{varName}} = dawn::wire::FromAPI({{varName}});
                     {% endif %}
                 {% endfor %}
 

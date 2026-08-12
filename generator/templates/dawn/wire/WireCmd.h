@@ -33,6 +33,7 @@
 #include <optional>
 
 #include "dawn/wire/ObjectType_autogen.h"
+#include "dawn/wire/dawn_platform.h"
 #include "src/dawn/wire/BufferConsumer.h"
 #include "src/dawn/wire/ObjectHandle.h"
 #include "src/dawn/wire/WireResult.h"
@@ -74,7 +75,6 @@ namespace dawn::wire {
         {% for command in cmd_records["special command"] %}
             {{command.name.CamelCase()}},
         {% endfor %}
-
         // Enums used on the wire format.
         {% for command in cmd_records["command"] %}
             {{command.name.CamelCase()}},
@@ -150,14 +150,19 @@ namespace dawn::wire {
                 {% if member.length == "constant" %}
                     {% set length = member.constant_length %}
                 {% endif %}
-                {% set element_type = "std::remove_pointer_t<" + decorate(as_cType(member.type.name, True), member) + ">" %}
+                {% if member.type.name.get() == "void" %}
+                    {% set raw_type = "std::byte" %}
+                {% else %}
+                    {% set raw_type = as_dawnType(member.type) %}
+                {% endif %}
+                {% set element_type = "std::remove_pointer_t<" + decorate(raw_type, member) + ">" %}
                 {% if is_wire_data_only(member) %}
                     //* If the member is data only, we do not copy the data, so it will be volatile.
                     {% set element_type = "volatile " + element_type %}
                 {% endif %}
                 ityp::span<size_t, {{element_type}}, {{length}}> {{as_varName(member.name)}};
             {% else %}
-                {{as_annotated_cType(member)}};
+                {{as_annotated_dawnType(member)}};
             {% endif %}
         {% endfor %}
     };
