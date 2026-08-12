@@ -71,6 +71,7 @@ struct ReservedInstance {
 struct DAWN_WIRE_EXPORT WireClientDescriptor {
     CommandSerializer* serializer;
     client::MemoryTransferService* memoryTransferService = nullptr;
+    bool useTransferBuffer = false;
 };
 
 class DAWN_WIRE_EXPORT WireClient : public CommandHandler {
@@ -93,6 +94,8 @@ class DAWN_WIRE_EXPORT WireClient : public CommandHandler {
 
     Handle GetWireHandle(WGPUDevice device) const;
 
+    bool GetUseTransferBuffer() const;
+
     // Disconnects the client.
     // Commands allocated after this point will not be sent.
     void Disconnect();
@@ -101,6 +104,7 @@ class DAWN_WIRE_EXPORT WireClient : public CommandHandler {
 
   private:
     std::unique_ptr<client::Client> mImpl;
+    bool mUseTransferBuffer = false;
 };
 
 namespace client {
@@ -135,6 +139,12 @@ class DAWN_WIRE_EXPORT MemoryTransferService {
         // wgpu::Buffer::GetMappedRange().
         virtual std::span<std::byte> GetData() const = 0;
 
+        // Returns true if GetData() aliases memory that is directly shared with the server (e.g. a
+        // shared transfer buffer or the MemoryHandle implementation in Chromium). Such memory must
+        // not be overwritten on free because the server may still read it. Returns true by default
+        // as it is the case in Chromium.
+        virtual bool IsDataSharedWithServer() const { return true; }
+
         // Get the required serialization size for SerializeDataUpdate for the range [offset, offset
         // + size)
         virtual size_t GetSerializeDataUpdateSize(size_t offset, size_t size) const = 0;
@@ -166,6 +176,8 @@ class DAWN_WIRE_EXPORT MemoryTransferService {
         MemoryHandle(const MemoryHandle&) = delete;
         MemoryHandle& operator=(const MemoryHandle&) = delete;
     };
+
+    virtual std::unique_ptr<MemoryHandle> CreateMemoryHandleFromSharedMemory(size_t size);
 
   private:
     MemoryTransferService(const MemoryTransferService&) = delete;
