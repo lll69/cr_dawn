@@ -16,6 +16,24 @@
       "message": "Should be chromium_experimental_subgroup_matrix",
       "revId": "c84f227e6071ae08aaed2d0e4131ad813ef54da6",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4fbeebd_ec9890c4",
+        "filename": "src/tint/lang/wgsl/reader/parser/enable_directive_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1002266
+      },
+      "writtenOn": "2026-08-12T20:28:02Z",
+      "side": 1,
+      "message": "Yeah that was a bad copy/paste.",
+      "parentUuid": "008ff529_1b8b5d4c",
+      "revId": "c84f227e6071ae08aaed2d0e4131ad813ef54da6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
