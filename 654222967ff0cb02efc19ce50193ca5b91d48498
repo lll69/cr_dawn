@@ -16,6 +16,23 @@
       "message": "PTAL again!",
       "revId": "654222967ff0cb02efc19ce50193ca5b91d48498",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d51c9c6_90beb742",
+        "filename": "src/utils/span_tests.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 657,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-08-12T18:07:58Z",
+      "side": 1,
+      "message": "Doesn\u0027t this write unallocated memory? Might need to make a size-3 span on a size-4 destination to avoid it",
+      "revId": "654222967ff0cb02efc19ce50193ca5b91d48498",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
