@@ -105,6 +105,24 @@
       "parentUuid": "a93bf2f3_b40e46c0",
       "revId": "a602f6ad99f5d4090ffbd52a26c76c95013f886a",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd28970b_a202789b",
+        "filename": "src/tint/lang/core/ir/structural_validator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2066,
+      "author": {
+        "id": 1002266
+      },
+      "writtenOn": "2026-08-12T17:20:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1715e19b_f19d7520",
+      "revId": "a602f6ad99f5d4090ffbd52a26c76c95013f886a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
