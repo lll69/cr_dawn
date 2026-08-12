@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b293561d_dfa21e8d",
+        "filename": "src/tint/lang/core/ir/transform/decompose_access.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2026-08-12T18:51:53Z",
+      "side": 1,
+      "message": "Similar to the argument about workgroup: any reason not to just always add the alignment here and let downstream consumers decide whether or not to do anything with it?\n\nIf nothing else it means we don\u0027t need separate tests since the existing tests will all cover it.",
+      "revId": "8ca8d556017957e1b6b24d034872d69a63c87f70",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
