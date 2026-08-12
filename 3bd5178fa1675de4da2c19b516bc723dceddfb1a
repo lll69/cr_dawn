@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "66934e71_e0717a52",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2026-08-12T00:16:53Z",
+      "side": 1,
+      "message": "I think CQ has just confirmed this too, but we don\u0027t do the same dependency for subgroup matrix on the API side so I expect E2E tests to fail.\n\nFor subgroup matrix do we strictly need the dependency? I guess if you\u0027re using subgroup matrix then you probably want to use `subgroup_id`, but also you technically don\u0027t need anything from the `subgroups` extension in order to use subgroup matrix stuff.",
+      "revId": "3bd5178fa1675de4da2c19b516bc723dceddfb1a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "150d2381_aeb2782d",
         "filename": "test/tint/extensions/subgroup_size_control/basic.wgsl.expected.wgsl",
         "patchSetId": 1
@@ -14,6 +31,24 @@
       "writtenOn": "2026-08-12T00:01:46Z",
       "side": 1,
       "message": "I think this is useful, but let me know if you prefer it not happen.",
+      "revId": "3bd5178fa1675de4da2c19b516bc723dceddfb1a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8cf3de88_c3edc5c4",
+        "filename": "test/tint/extensions/subgroup_size_control/basic.wgsl.expected.wgsl",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2026-08-12T00:16:53Z",
+      "side": 1,
+      "message": "Looks fine to me.",
+      "parentUuid": "150d2381_aeb2782d",
       "revId": "3bd5178fa1675de4da2c19b516bc723dceddfb1a",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
