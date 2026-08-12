@@ -34,6 +34,24 @@
       "parentUuid": "67fd6fee_d7d6ac59",
       "revId": "2c259eed26bf59b1bdb005722877e724e817f01e",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62fc59b5_ebcc5180",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-08-12T18:00:56Z",
+      "side": 1,
+      "message": "D3D12 should be the same BTW:\nhttps://github.com/webgpu-native/webgpu-headers/issues/180#issuecomment-1654333273",
+      "parentUuid": "824310b4_2f24ab6b",
+      "revId": "2c259eed26bf59b1bdb005722877e724e817f01e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
