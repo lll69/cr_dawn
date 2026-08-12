@@ -86,6 +86,24 @@
       "parentUuid": "1c3db4f8_5f2cfe76",
       "revId": "0c28ddb9fb6c88f2ede60eb93a83f6f83ea861a2",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc6189ba_b2c11263",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5078134
+      },
+      "writtenOn": "2026-08-12T00:23:13Z",
+      "side": 1,
+      "message": "Yeah. It now builds fine on riscv64, both Dawn itself and its dependencies (cef in my case), and tests pass.\nI\u0027m not sure about the CIPD code path, but without the patch, it fails with `Unable to determine architecture`.",
+      "parentUuid": "9e7260b1_cf06f65c",
+      "revId": "0c28ddb9fb6c88f2ede60eb93a83f6f83ea861a2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
