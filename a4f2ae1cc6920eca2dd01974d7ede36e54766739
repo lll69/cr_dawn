@@ -16,6 +16,24 @@
       "message": "Usually for cherry picks, doesn\u0027t the thing generate a [M*] in the description? It also usually says it\u0027s a cherry pick which is helpful since I didn\u0027t immediately realize it was a cherry pick.",
       "revId": "a4f2ae1cc6920eca2dd01974d7ede36e54766739",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8231ec4_c6477bb9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2026-08-12T20:00:34Z",
+      "side": 1,
+      "message": "i did the cherry-pick from the gerrit UI.  I don\u0027t know why it looks this way.\nBut it\u0027s targeting the chromium/7977 branch which is the one named on the Chromium releases page.",
+      "parentUuid": "823f7af4_516d52b2",
+      "revId": "a4f2ae1cc6920eca2dd01974d7ede36e54766739",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
