@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "09ce7fe2_9a394fc9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002266
+      },
+      "writtenOn": "2026-08-12T12:56:12Z",
+      "side": 1,
+      "message": "We can also separate the subgroup matrix question out of this CL since it is experimental.",
+      "parentUuid": "60b01fac_e1884e50",
+      "revId": "3bd5178fa1675de4da2c19b516bc723dceddfb1a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "150d2381_aeb2782d",
         "filename": "test/tint/extensions/subgroup_size_control/basic.wgsl.expected.wgsl",
         "patchSetId": 1
