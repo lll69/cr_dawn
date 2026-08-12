@@ -264,6 +264,11 @@ class AnnotatedTypedMember:
         self.annotation = annotation
         self.optional = optional
         self.json_data = json_data
+        self.length = None
+        self.constant_length = None
+        self.is_length = False
+        self.spanify = True
+        self.index_type = json_data.get('index_type', 'size_t')
 
 
 # Methods and structures are both "records", so record members correspond to
@@ -282,9 +287,6 @@ class RecordMember(AnnotatedTypedMember):
                  skip_serialize=False):
         super().__init__(typ, annotation, optional, json_data)
         self.name = name
-        self.length = None
-        self.is_length = False
-        self.optional = optional
         self.array_element_optional = array_element_optional
         if array_element_optional:
             assert annotation == 'const*', 'array_element_optional can only be used on array types'
@@ -470,7 +472,13 @@ class Command(Record):
         self.derived_method = None
 
 
-def linked_record_members(json_data, types, check_span_regularity=False):
+def linked_record_members(record,
+                          json_data,
+                          types,
+                          check_span_regularity=False,
+                          prefix='',
+                          spanification_blocklist=None,
+                          span_index_type_override=None):
     members = []
     members_by_name = {}
     index_of_member = {}
@@ -495,7 +503,14 @@ def linked_record_members(json_data, types, check_span_regularity=False):
         members_by_name[member.name.canonical_case()] = member
         index_of_member[member.name.canonical_case()] = i
 
+    record_name = prefix + record.name.CamelCase()
+    is_blocklisted = bool(spanification_blocklist
+                          and record_name in spanification_blocklist)
+
     for (member, m) in zip(members, json_data):
+        if is_blocklisted:
+            member.spanify = False
+
         if member.annotation != 'value':
             if not 'length' in m:
                 if member.type.category != 'object':
@@ -518,6 +533,19 @@ def linked_record_members(json_data, types, check_span_regularity=False):
                 member.length = members_by_name[m['length']]
                 member.length.is_length = True
 
+            if span_index_type_override:
+                key = f'{record_name}::{as_varName(member.name)}'
+                if key in span_index_type_override:
+                    assert member.constant_length != 1, (
+                        f'{key} in span_index_type_override has no spanifiable length'
+                    )
+                    member.index_type = span_index_type_override[key]
+
+    if is_blocklisted:
+        assert any(m.length and m.constant_length != 1 for m in members), (
+            f'{record_name} in spanification_blocklist has no spanifiable members'
+        )
+
     return members
 
 
@@ -526,7 +554,10 @@ def linked_record_members(json_data, types, check_span_regularity=False):
 ############################################################
 
 
-def link_object(obj, types):
+def link_object(obj,
+                types,
+                spanification_blocklist=None,
+                span_index_type_override=None):
     # Disable method's autolock if obj's "no autolock" = True
     obj_scoped_autolock_enabled = not obj.json_data.get('no autolock', False)
 
@@ -536,17 +567,28 @@ def link_object(obj, types):
         # link_function sets 'returns' and 'arguments'
         method = Method(Name(json_data['name']), None, None, autolock_enabled,
                         json_data)
-        link_function(method, types)
+        link_function(method,
+                      types,
+                      prefix=obj.name.CamelCase(),
+                      spanification_blocklist=spanification_blocklist,
+                      span_index_type_override=span_index_type_override)
         return method
 
     obj.methods = [make_method(m) for m in obj.json_data.get('methods', [])]
     obj.methods.sort(key=lambda method: method.name)
 
 
-def link_structure(struct, types):
-    struct.members = linked_record_members(struct.json_data['members'],
-                                           types,
-                                           check_span_regularity=True)
+def link_structure(struct,
+                   types,
+                   spanification_blocklist=None,
+                   span_index_type_override=None):
+    struct.members = linked_record_members(
+        struct,
+        struct.json_data['members'],
+        types,
+        check_span_regularity=True,
+        spanification_blocklist=spanification_blocklist,
+        span_index_type_override=span_index_type_override)
     for root in struct.json_data.get('chain roots', []):
         struct.chain_roots.append(types[root])
         types[root].extensions.append(struct)
@@ -569,7 +611,11 @@ def link_constant(constant, types):
     assert constant.type.name.native
 
 
-def link_function(function, types):
+def link_function(function,
+                  types,
+                  prefix='',
+                  spanification_blocklist=None,
+                  span_index_type_override=None):
     # "returns" may be either a bare type name or a AnnotatedTypedMember-like.
     returns = function.json_data.get('returns')
     assert returns != 'void', '"returns": "void" should be omitted instead'
@@ -581,7 +627,12 @@ def link_function(function, types):
             returns.get('optional', False), returns)
 
     function.arguments = linked_record_members(
-        function.json_data.get('args', []), types)
+        function,
+        function.json_data.get('args', []),
+        types,
+        prefix=prefix,
+        spanification_blocklist=spanification_blocklist,
+        span_index_type_override=span_index_type_override)
 
 
 # Sort structures so that if struct A has struct B as a member, then B is
@@ -674,7 +725,7 @@ def topo_sort_object(objects):
     return result
 
 
-def parse_json(json, enabled_tags, disabled_tags=None):
+def parse_json(json, enabled_tags, disabled_tags=None, metadata=None):
     is_enabled = lambda json_data: item_is_enabled(
         enabled_tags, json_data) and not item_is_disabled(
             disabled_tags, json_data)
@@ -706,14 +757,34 @@ def parse_json(json, enabled_tags, disabled_tags=None):
         by_category[category].append(parsed)
         types[name] = parsed
 
+    structure_spanification_blocklist = metadata.get(
+        'structure_spanification_blocklist', []) if metadata else None
+    structure_span_index_type_override = metadata.get(
+        'structure_span_index_type_override', {}) if metadata else None
+    function_spanification_blocklist = metadata.get(
+        'function_spanification_blocklist', []) if metadata else None
+    function_span_index_type_override = metadata.get(
+        'function_span_index_type_override', {}) if metadata else None
+
     for obj in by_category['object']:
-        link_object(obj, types)
+        link_object(obj,
+                    types,
+                    spanification_blocklist=function_spanification_blocklist,
+                    span_index_type_override=function_span_index_type_override)
 
     for struct in by_category['structure']:
-        link_structure(struct, types)
+        link_structure(
+            struct,
+            types,
+            spanification_blocklist=structure_spanification_blocklist,
+            span_index_type_override=structure_span_index_type_override)
 
     for callback_info in by_category['callback info']:
-        link_structure(callback_info, types)
+        link_structure(
+            callback_info,
+            types,
+            spanification_blocklist=structure_spanification_blocklist,
+            span_index_type_override=structure_span_index_type_override)
 
     for callback_function in by_category['callback function']:
         link_function_pointer(callback_function, types)
@@ -728,7 +799,11 @@ def parse_json(json, enabled_tags, disabled_tags=None):
         link_constant(constant, types)
 
     for function in by_category['function']:
-        link_function(function, types)
+        link_function(
+            function,
+            types,
+            spanification_blocklist=function_spanification_blocklist,
+            span_index_type_override=function_span_index_type_override)
 
     # Sort everything by name
     for category in by_category.keys():
@@ -845,15 +920,19 @@ def compute_wire_params(api_params, wire_json):
         ]
 
     for (name, json_data) in wire_json['commands'].items():
-        commands.append(Command(name, linked_record_members(json_data, types)))
+        cmd = Command(name)
+        cmd.members = linked_record_members(cmd, json_data, types)
+        commands.append(cmd)
 
     for (name, json_data) in wire_json['return commands'].items():
-        return_commands.append(
-            Command(name, linked_record_members(json_data, types)))
+        cmd = Command(name)
+        cmd.members = linked_record_members(cmd, json_data, types)
+        return_commands.append(cmd)
 
     for (name, json_data) in wire_json['special commands'].items():
-        special_commands.append(
-            Command(name, linked_record_members(json_data, types)))
+        cmd = Command(name)
+        cmd.members = linked_record_members(cmd, json_data, types)
+        special_commands.append(cmd)
 
     wire_params['cmd_records'] = {
         'command': commands,
@@ -1451,13 +1530,60 @@ def as_dawnType(metadata, typ):
     if isinstance(typ, Name):
         return as_cppType(typ)
     if typ.category == 'object':
-        return "detail::" + typ.name.CamelCase() + '*'
+        return 'detail::' + typ.name.CamelCase() + '*'
     elif typ.category in ['bitmask', 'enum'] or typ.name.get() == 'bool':
         return metadata.namespace + '::' + typ.name.CamelCase()
     elif typ.category == 'structure':
         return as_cppType(typ.name)
     else:
         return as_cType(metadata.c_prefix, typ.name)
+
+
+def as_annotated_dawnType(metadata, arg, *, is_volatile=False):
+    if arg is None:
+        return 'void'
+
+    if getattr(arg, 'spanify',
+               True) and arg.length and arg.constant_length != 1:
+        if arg.type.name.canonical_case() == 'void':
+            element_type = 'const std::byte'
+        else:
+            raw_type = as_dawnType(metadata, arg.type)
+            if arg.annotation == 'const*const*':
+                element_type = 'const ' + raw_type + '* const'
+            elif arg.annotation == 'const*':
+                if raw_type.endswith('*'):
+                    element_type = raw_type + ' const'
+                else:
+                    element_type = 'const ' + raw_type
+            elif arg.annotation == '*':
+                element_type = raw_type
+            else:
+                element_type = raw_type
+
+        if is_volatile:
+            element_type = 'volatile ' + element_type
+
+        index_type = getattr(arg, 'index_type', 'size_t')
+        if arg.length == 'constant':
+            if index_type == 'size_t':
+                length = str(arg.constant_length)
+            else:
+                length = f'{index_type}{{{arg.constant_length}}}'
+        else:
+            length = f'dawn::detail::DynamicExtent<{index_type}>'
+
+        type_str = f'ityp::span<{index_type}, {element_type}, {length}>'
+    else:
+        raw_type = as_dawnType(metadata, arg.type)
+        type_str = decorate(raw_type, arg, with_nullability=False)
+        if is_volatile:
+            type_str = 'volatile ' + type_str
+
+    if isinstance(arg, RecordMember):
+        type_str += ' ' + as_varName(arg.name)
+
+    return type_str
 
 
 def c_methods(params, typ):
@@ -1586,12 +1712,12 @@ def make_base_render_params(metadata):
             'as_cProc': as_cProc,
             'as_cType': lambda name, spanify=False: as_cType(c_prefix, name, spanify),
             'as_cppType': as_cppType,
+            'as_dawnType': lambda typ: as_dawnType(metadata, typ),
+            'as_annotated_dawnType': \
+                lambda arg, is_volatile=False: as_annotated_dawnType(metadata, arg, is_volatile=is_volatile),
             'as_jsEnumValue': as_jsEnumValue,
             'has_wasmType': has_wasmType,
             'as_wasmType': as_wasmType,
-            'as_dawnType': lambda typ: as_dawnType(metadata, typ),
-            'as_annotated_dawnType': \
-                lambda arg: annotate(as_dawnType(metadata, arg.type), arg),
             'convert_cType_to_cppType': convert_cType_to_cppType,
             'as_varName': as_varName,
             'decorate': lambda typ, arg: decorate(typ, arg, with_nullability=False),
@@ -1681,12 +1807,17 @@ class MultiGeneratorFromDawnJSON(Generator):
         renders = []
         imported_templates = []
 
+        native_metadata = native_json.get('metadata',
+                                          {}) if native_json else {}
+
         params_dawn = parse_json(loaded_json,
-                                 enabled_tags=['dawn', 'native', 'deprecated'])
+                                 enabled_tags=['dawn', 'native', 'deprecated'],
+                                 metadata=native_metadata)
 
         params_all = parse_json(
             loaded_json,
-            enabled_tags=['dawn', 'emscripten', 'native', 'deprecated'])
+            enabled_tags=['dawn', 'emscripten', 'native', 'deprecated'],
+            metadata=native_metadata)
 
         metadata = params_dawn['metadata']
         RENDER_PARAMS_BASE = make_base_render_params(metadata)
