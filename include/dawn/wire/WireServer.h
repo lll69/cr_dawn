@@ -144,6 +144,29 @@ class DAWN_WIRE_EXPORT MemoryTransferService {
         MemoryHandle& operator=(const MemoryHandle&) = delete;
     };
 
+    class DAWN_WIRE_EXPORT TransferBuffer {
+      public:
+        virtual ~TransferBuffer();
+        virtual void Release();
+
+        bool IsEmpty() const;
+
+        // Return the WGPUSharedBufferMemory owned by this TransferBuffer, or nullptr if it has
+        // not been created yet.
+        WGPUSharedBufferMemory GetSharedBufferMemory() const;
+
+      protected:
+        WGPUSharedBufferMemory mSharedBufferMemory = nullptr;
+    };
+
+    // Deserialize a client-serialized transfer buffer from the given payload. The returned
+    // TransferBuffer imports the shared memory as a WGPUSharedBufferMemory on the given device.
+    virtual std::unique_ptr<TransferBuffer> DeserializeTransferBuffer(
+        std::span<const std::byte> deserializeData,
+        size_t bufferSize,
+        const DawnProcTable* procs,
+        WGPUDevice device);
+
   private:
     MemoryTransferService(const MemoryTransferService&) = delete;
     MemoryTransferService& operator=(const MemoryTransferService&) = delete;

@@ -43,6 +43,12 @@ BackendTestConfig::BackendTestConfig(wgpu::BackendType backendType,
       forceEnabledWorkarounds(forceEnabledWorkarounds),
       forceDisabledWorkarounds(forceDisabledWorkarounds) {}
 
+BackendTestConfig BackendTestConfig::WithTransferBuffer(bool value) const {
+    BackendTestConfig copy = *this;
+    copy.useTransferBufferInWire = value;
+    return copy;
+}
+
 BackendTestConfig D3D11Backend(std::initializer_list<const char*> forceEnabledWorkarounds,
                                std::initializer_list<const char*> forceDisabledWorkarounds) {
     return BackendTestConfig(wgpu::BackendType::D3D11, forceEnabledWorkarounds,
@@ -153,7 +159,8 @@ AdapterTestParam::AdapterTestParam(const BackendTestConfig& config,
                                    const TestAdapterProperties& adapterProperties)
     : adapterProperties(adapterProperties),
       forceEnabledWorkarounds(config.forceEnabledWorkarounds),
-      forceDisabledWorkarounds(config.forceDisabledWorkarounds) {}
+      forceDisabledWorkarounds(config.forceDisabledWorkarounds),
+      useTransferBufferInWire(config.useTransferBufferInWire) {}
 
 std::ostream& operator<<(std::ostream& os, const AdapterTestParam& param) {
     os << param.adapterProperties.ParamName() << " " << param.adapterProperties.name;
@@ -171,6 +178,9 @@ std::ostream& operator<<(std::ostream& os, const AdapterTestParam& param) {
     }
     for (const char* forceDisabledWorkaround : param.forceDisabledWorkarounds) {
         os << "; d:" << forceDisabledWorkaround;
+    }
+    if (param.useTransferBufferInWire) {
+        os << "; transferBuffer";
     }
     return os;
 }
