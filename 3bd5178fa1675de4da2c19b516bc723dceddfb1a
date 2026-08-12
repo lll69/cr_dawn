@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "150d2381_aeb2782d",
+        "filename": "test/tint/extensions/subgroup_size_control/basic.wgsl.expected.wgsl",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002266
+      },
+      "writtenOn": "2026-08-12T00:01:46Z",
+      "side": 1,
+      "message": "I think this is useful, but let me know if you prefer it not happen.",
+      "revId": "3bd5178fa1675de4da2c19b516bc723dceddfb1a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
