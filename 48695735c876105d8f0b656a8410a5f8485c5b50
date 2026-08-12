@@ -106,6 +106,24 @@
       "parentUuid": "6c191aa1_2e02f740",
       "revId": "48695735c876105d8f0b656a8410a5f8485c5b50",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f83bb30_5f011045",
+        "filename": "src/tint/lang/hlsl/writer/raise/builtin_polyfill.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2018,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2026-08-12T15:26:08Z",
+      "side": 1,
+      "message": "Concern addressed - if an element is mapped to multiple threads then the storage will be duplicated, so duplicating the scalar operation is safe and actually required.\n\nThe switch to `Length()` is done in the parent CL.",
+      "parentUuid": "f0cfaf59_e6a79278",
+      "revId": "48695735c876105d8f0b656a8410a5f8485c5b50",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
