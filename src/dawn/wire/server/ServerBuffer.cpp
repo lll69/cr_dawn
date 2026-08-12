@@ -28,6 +28,7 @@
 #include <limits>
 #include <memory>
 #include <span>
+#include <utility>
 
 #include "dawn/wire/WireCmd_autogen.h"
 #include "src/dawn/common/StringViewUtils.h"
@@ -59,6 +60,7 @@ WireResult Server::PreHandleBufferUnmap(const BufferUnmapCmd& cmd) {
             // memoryHandle could have possibly been deleted if buffer is already destroyed so we
             // don't assert it's non-null
             mapState->memoryHandle = nullptr;
+            buffer->transferBuffer = nullptr;
         }
     });
 
@@ -112,29 +114,70 @@ WireResult Server::DoBufferMapAsync(Known<WGPUBuffer> buffer,
 WireResult Server::DoDeviceCreateBuffer(Known<WGPUDevice> device,
                                         const WGPUBufferDescriptor* descriptor,
                                         ObjectHandle bufferHandle,
+                                        WGPUBool fromTransferBuffer,
                                         Span<const std::byte> memoryHandleCreateInfo) {
     // Create and register the buffer object.
     Reserved<WGPUBuffer> buffer;
     WIRE_TRY(Allocate(&buffer, bufferHandle));
-    buffer->handle = mProcs->deviceCreateBuffer(device->handle, descriptor);
     buffer->usage = descriptor->usage;
     buffer->mappedAtCreation = (descriptor->mappedAtCreation != 0u);
-
-    // A null buffer indicates that mapping-at-creation failed inside createBuffer. Unmark the
-    // buffer as allocated so we will skip freeing it.
-    if (buffer->handle == nullptr) {
-        DAWN_ASSERT(descriptor->mappedAtCreation);
-        buffer->state = AllocationState::Reserved;
-        return WireResult::Success;
-    }
 
     bool isMappable =
         descriptor->mappedAtCreation != 0u ||
         (descriptor->usage & (WGPUBufferUsage_MapRead | WGPUBufferUsage_MapWrite)) != 0u;
 
+    if (!isMappable) {
+        buffer->handle = mProcs->deviceCreateBuffer(device->handle, descriptor);
+        return WireResult::Success;
+    }
+
     return buffer->mapState.Use([&](auto mapState) {
-        if (isMappable) {
-            // Deserialize metadata produced from the client to create a companion server handle.
+        DAWN_ASSERT(isMappable);
+        if (fromTransferBuffer) {
+            std::unique_ptr<MemoryTransferService::TransferBuffer> transferBuffer =
+                mMemoryTransferService->DeserializeTransferBuffer(
+                    memoryHandleCreateInfo, checked_cast<size_t>(descriptor->size), mProcs.get(),
+                    device.data->handle);
+            if (transferBuffer->IsEmpty()) {
+                return WireResult::FatalError;
+            }
+            WGPUSharedBufferMemory sharedBufferMemory = transferBuffer->GetSharedBufferMemory();
+            if (sharedBufferMemory == nullptr) {
+                return WireResult::FatalError;
+            }
+            WGPUBuffer bufferHandle =
+                mProcs->sharedBufferMemoryCreateBuffer(sharedBufferMemory, descriptor);
+            if (bufferHandle == nullptr) {
+                return WireResult::FatalError;
+            }
+
+            buffer->handle = bufferHandle;
+            buffer->transferBuffer = std::move(transferBuffer);
+
+            WGPUSharedBufferMemoryBeginAccessDescriptor beginAccessDesc = {};
+            beginAccessDesc.initialized = true;
+            beginAccessDesc.fenceCount = 0;
+            if (mProcs->sharedBufferMemoryBeginAccess(sharedBufferMemory, buffer->handle,
+                                                      &beginAccessDesc) != WGPUStatus_Success) {
+                return WireResult::FatalError;
+            }
+
+            return WireResult::Success;
+
+        } else {
+            buffer->handle = mProcs->deviceCreateBuffer(device->handle, descriptor);
+
+            // A null buffer indicates that mapping-at-creation failed inside createBuffer.
+            // Unmark the
+            // buffer as allocated so we will skip freeing it.
+            if (buffer->handle == nullptr) {
+                DAWN_ASSERT(descriptor->mappedAtCreation);
+                buffer->state = AllocationState::Reserved;
+                return WireResult::Success;
+            }
+
+            // Deserialize metadata produced from the client to create a companion server
+            // handle.
             mapState->memoryHandle =
                 mMemoryTransferService->DeserializeMemoryHandle(memoryHandleCreateInfo);
             if (mapState->memoryHandle == nullptr) {
@@ -149,6 +192,10 @@ WireResult Server::DoBufferUpdateMappedData(Known<WGPUBuffer> buffer,
                                             Span<const std::byte> writeDataUpdateInfo,
                                             size_t offset,
                                             size_t size) {
+    if (buffer->transferBuffer != nullptr) {
+        return WireResult::Success;
+    }
+
     return buffer->mapState.Use([&](auto mapState) {
         if (size == WGPU_WHOLE_MAP_SIZE) {
             return WireResult::FatalError;
@@ -211,6 +258,13 @@ void Server::OnBufferMapAsyncCallback(MapUserdata* data,
         case WGPUMapMode_Read: {
             buffer->mapState.Use([&](auto mapState) {
                 DAWN_ASSERT(data->size != WGPU_WHOLE_MAP_SIZE);  // Validated in DoBufferMapAsync.
+
+                if (buffer->transferBuffer != nullptr) {
+                    cmd.readDataUpdateInfo = {};
+                    SerializeCommand(cmd);
+                    return;
+                }
+
                 const std::byte* mappedData = static_cast<const std::byte*>(
                     mProcs->bufferGetConstMappedRange(data->bufferObj, data->offset, data->size));
 
