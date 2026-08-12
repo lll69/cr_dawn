@@ -52,6 +52,24 @@
       "parentUuid": "5bb74427_d181183f",
       "revId": "ec4ef9ff87cb10f73a1e2ea57e20200cf3ddbc1f",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf79a328_13bfd250",
+        "filename": "src/tint/lang/spirv/writer/raise/builtin_polyfill.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1387,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2026-08-12T18:43:35Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "b2463b7e_f00607a8",
+      "revId": "ec4ef9ff87cb10f73a1e2ea57e20200cf3ddbc1f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
