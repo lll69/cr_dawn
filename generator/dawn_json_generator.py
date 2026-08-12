@@ -264,6 +264,9 @@ class AnnotatedTypedMember:
         self.annotation = annotation
         self.optional = optional
         self.json_data = json_data
+        self.length = None
+        self.constant_length = None
+        self.is_length = False
 
 
 # Methods and structures are both "records", so record members correspond to
@@ -282,9 +285,6 @@ class RecordMember(AnnotatedTypedMember):
                  skip_serialize=False):
         super().__init__(typ, annotation, optional, json_data)
         self.name = name
-        self.length = None
-        self.is_length = False
-        self.optional = optional
         self.array_element_optional = array_element_optional
         if array_element_optional:
             assert annotation == 'const*', 'array_element_optional can only be used on array types'
@@ -674,7 +674,61 @@ def topo_sort_object(objects):
     return result
 
 
-def parse_json(json, enabled_tags, disabled_tags=None):
+def apply_overrides(by_category, overrides):
+    structures = by_category.get('structure', [])
+    objects = by_category.get('object', [])
+    functions = by_category.get('function', [])
+
+    for key, prop_dict in overrides.items():
+        parts = key.split('::')
+        target = None
+
+        if len(parts) == 1:
+            name = parts[0]
+            for struct in structures:
+                if struct.name.CamelCase() == name:
+                    target = struct
+            for obj in objects:
+                if obj.name.CamelCase() == name:
+                    target = obj
+            for fn in functions:
+                if fn.name.CamelCase() == name:
+                    target = fn
+
+        elif len(parts) == 2:
+            p0, p1 = parts[0], parts[1]
+            for struct in structures:
+                if struct.name.CamelCase() == p0:
+                    for member in struct.members:
+                        if as_varName(member.name) == p1:
+                            target = member
+            for fn in functions:
+                if fn.name.CamelCase() == p0:
+                    for arg in fn.arguments:
+                        if as_varName(arg.name) == p1:
+                            target = arg
+            for obj in objects:
+                if obj.name.CamelCase() == p0:
+                    for method in obj.methods:
+                        if method.name.CamelCase() == p1:
+                            target = method
+
+        elif len(parts) == 3:
+            p0, p1, p2 = parts[0], parts[1], parts[2]
+            for obj in objects:
+                if obj.name.CamelCase() == p0:
+                    for method in obj.methods:
+                        if method.name.CamelCase() == p1:
+                            for arg in method.arguments:
+                                if as_varName(arg.name) == p2:
+                                    target = arg
+
+        assert target is not None, f'Override instance "{key}" not found in dawn.json'
+        for prop, val in prop_dict.items():
+            setattr(target, prop, val)
+
+
+def parse_json(json, enabled_tags, disabled_tags=None, metadata=None):
     is_enabled = lambda json_data: item_is_enabled(
         enabled_tags, json_data) and not item_is_disabled(
             disabled_tags, json_data)
@@ -743,6 +797,9 @@ def parse_json(json, enabled_tags, disabled_tags=None):
 
     for struct in by_category['structure']:
         struct.update_metadata()
+
+    overrides = metadata.get('overrides', {}) if metadata else {}
+    apply_overrides(by_category, overrides)
 
     api_params = {
         'types': types,
@@ -1445,21 +1502,6 @@ def as_wireType(metadata, typ):
         return as_cppType(typ.name)
 
 
-def as_dawnType(metadata, typ):
-    # Standalone Name instances (e.g. for manually instantiated structures like
-    # ChainedStruct) are treated as structure types.
-    if isinstance(typ, Name):
-        return as_cppType(typ)
-    if typ.category == 'object':
-        return "detail::" + typ.name.CamelCase() + '*'
-    elif typ.category in ['bitmask', 'enum'] or typ.name.get() == 'bool':
-        return metadata.namespace + '::' + typ.name.CamelCase()
-    elif typ.category == 'structure':
-        return as_cppType(typ.name)
-    else:
-        return as_cType(metadata.c_prefix, typ.name)
-
-
 def c_methods(params, typ):
     if typ.category == 'object':
         return typ.methods + [
@@ -1589,9 +1631,6 @@ def make_base_render_params(metadata):
             'as_jsEnumValue': as_jsEnumValue,
             'has_wasmType': has_wasmType,
             'as_wasmType': as_wasmType,
-            'as_dawnType': lambda typ: as_dawnType(metadata, typ),
-            'as_annotated_dawnType': \
-                lambda arg: annotate(as_dawnType(metadata, arg.type), arg),
             'convert_cType_to_cppType': convert_cType_to_cppType,
             'as_varName': as_varName,
             'decorate': lambda typ, arg: decorate(typ, arg, with_nullability=False),
@@ -1681,12 +1720,17 @@ class MultiGeneratorFromDawnJSON(Generator):
         renders = []
         imported_templates = []
 
+        native_metadata = native_json.get('metadata',
+                                          {}) if native_json else {}
+
         params_dawn = parse_json(loaded_json,
-                                 enabled_tags=['dawn', 'native', 'deprecated'])
+                                 enabled_tags=['dawn', 'native', 'deprecated'],
+                                 metadata=native_metadata)
 
         params_all = parse_json(
             loaded_json,
-            enabled_tags=['dawn', 'emscripten', 'native', 'deprecated'])
+            enabled_tags=['dawn', 'emscripten', 'native', 'deprecated'],
+            metadata=native_metadata)
 
         metadata = params_dawn['metadata']
         RENDER_PARAMS_BASE = make_base_render_params(metadata)
@@ -1980,9 +2024,11 @@ class MultiGeneratorFromDawnJSON(Generator):
                            [RENDER_PARAMS_BASE, params]))
 
         if 'wire' in targets:
+            wire_metadata = wire_json.get('metadata', {}) if wire_json else {}
             params_dawn_wire = parse_json(loaded_json,
                                           enabled_tags=['dawn', 'deprecated'],
-                                          disabled_tags=['native'])
+                                          disabled_tags=['native'],
+                                          metadata=wire_metadata)
             additional_params = compute_wire_params(params_dawn_wire,
                                                     wire_json)
 
