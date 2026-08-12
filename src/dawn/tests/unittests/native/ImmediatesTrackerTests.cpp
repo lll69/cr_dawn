@@ -156,36 +156,38 @@ TEST_F(ImmediatesTrackerTest, OnPipelineChange) {
 
 // Test immediate setting update dirty bits and contents correctly.
 TEST_F(ImmediatesTrackerTest, SetImmediates) {
-    constexpr size_t kUserImmediateDataStartByteOffset = 0u;
-    constexpr uint32_t offset = 1u * kImmediateElementByteSize;
+    static constexpr uint32_t rangeOffset = 1u * kImmediateElementByteSize;
+    static constexpr uint32_t dataOffset = 2u;
+    static constexpr uint32_t userImmediateDataSize = 2u * kImmediateElementByteSize;
+    ImmediateMask expected = GetImmediateBlockBits(0u, sizeof(UserImmediates));
 
-    // Since userImmediates are the first members, we know the mask will have exactly one hole
-    // (because offset is 1 element).
-    ImmediateMask expectedDirtyMask = ImmediateMask(0b110);
-
-    std::array<int32_t, 2u> newData = {-6, 8};
+    size_t userImmediateDataStartByteOffset = 0u;
     // RenderImmediatesTracker
     {
         RenderImmediatesTestTracker tracker;
-        tracker.SetImmediates(offset, ByteSpanFromRef(newData));
+        int32_t userImmediateData[] = {2, 4, -6, 8};
+        tracker.SetImmediates(rangeOffset,
+                              reinterpret_cast<uint8_t*>(&userImmediateData[dataOffset]),
+                              userImmediateDataSize);
+        EXPECT_TRUE(tracker.GetDirtyBits() == expected);
 
-        EXPECT_TRUE(tracker.GetDirtyBits() == expectedDirtyMask);
-        size_t offsetInTracker = kUserImmediateDataStartByteOffset + offset;
-        EXPECT_TRUE(std::ranges::equal(
-            ByteSpanFromRef(newData),
-            tracker.GetContent().GetDataBytes(offsetInTracker, sizeof(newData))));
+        uint32_t userImmediateDataRangeOffset = userImmediateDataStartByteOffset + rangeOffset;
+        EXPECT_TRUE(memcmp(tracker.GetContent().Get<int32_t>(userImmediateDataRangeOffset),
+                           &userImmediateData[dataOffset], userImmediateDataSize) == 0);
     }
 
     // ComputeImmediatesTracker
     {
         ComputeImmediatesTestTracker tracker;
-        tracker.SetImmediates(offset, ByteSpanFromRef(newData));
+        int32_t userImmediateData[] = {2, 4, -6, 8};
+        tracker.SetImmediates(rangeOffset,
+                              reinterpret_cast<uint8_t*>(&userImmediateData[dataOffset]),
+                              userImmediateDataSize);
+        EXPECT_TRUE(tracker.GetDirtyBits() == expected);
 
-        EXPECT_TRUE(tracker.GetDirtyBits() == expectedDirtyMask);
-        size_t offsetInTracker = kUserImmediateDataStartByteOffset + offset;
-        EXPECT_TRUE(std::ranges::equal(
-            ByteSpanFromRef(newData),
-            tracker.GetContent().GetDataBytes(offsetInTracker, sizeof(newData))));
+        uint32_t userImmediateDataRangeOffset = userImmediateDataStartByteOffset + rangeOffset;
+        EXPECT_TRUE(memcmp(tracker.GetContent().Get<int32_t>(userImmediateDataRangeOffset),
+                           &userImmediateData[dataOffset], userImmediateDataSize) == 0);
     }
 
     device.Destroy();
