@@ -30,7 +30,10 @@
 //* implementations templates. It assumes that the implementing file includes
 //* the corresponding api_structs_autogen.h.
 
-{%- macro render_structure_conversions(name) -%}
+//* Renders pointer conversions between C types (WGPU...*), Dawn internal types
+//* (DawnType*), and C++ API types (wgpu::...*), including identity overloads.
+//* This is the shared base macro used by both default and copy structure conversions.
+{%- macro render_pointer_structure_conversions(name) -%}
     {% set CType = as_cType(name) %}
     {% set DawnType = as_dawnType(name) %}
     {% set CppType = "wgpu::" + as_cppType(name) %}
@@ -58,18 +61,6 @@
     inline {{DawnType}}* FromAPI({{DawnType}}* rhs) {
         return rhs;
     }
-    inline const {{DawnType}}& FromAPI(const {{CType}}& rhs) {
-        return *reinterpret_cast<const {{DawnType}}*>(&rhs);
-    }
-    inline {{DawnType}}& FromAPI({{CType}}& rhs) {
-        return *reinterpret_cast<{{DawnType}}*>(&rhs);
-    }
-    inline const {{DawnType}}& FromAPI(const {{DawnType}}& rhs) {
-        return rhs;
-    }
-    inline {{DawnType}}& FromAPI({{DawnType}}& rhs) {
-        return rhs;
-    }
     inline const {{CppType}}* ToCppAPI(const {{DawnType}}* rhs) {
         return reinterpret_cast<const {{CppType}}*>(rhs);
     }
@@ -84,12 +75,60 @@
     }
 {%- endmacro -%}
 
+//* Renders reference conversions for standard (non-copyable / descriptor) structures.
+//* This provides lvalue reference conversions (FromAPI(const &) and FromAPI(&)) to allow
+//* referencing structure instances across API boundaries without deep copies.
+{%- macro render_reference_structure_conversions(name) -%}
+    {% set CType = as_cType(name) %}
+    {% set DawnType = as_dawnType(name) %}
+    inline const {{DawnType}}& FromAPI(const {{CType}}& rhs) {
+        return *reinterpret_cast<const {{DawnType}}*>(&rhs);
+    }
+    inline {{DawnType}}& FromAPI({{CType}}& rhs) {
+        return *reinterpret_cast<{{DawnType}}*>(&rhs);
+    }
+    inline const {{DawnType}}& FromAPI(const {{DawnType}}& rhs) {
+        return rhs;
+    }
+    inline {{DawnType}}& FromAPI({{DawnType}}& rhs) {
+        return rhs;
+    }
+{%- endmacro -%}
+
+//* Renders conversions for trivial copyable structures (e.g. StringView, Future)
+//* that are passed and returned by value across API boundaries.
+//* This provides by-value ToAPI and FromAPI copy overloads. The reference overloads
+//* from render_reference_structure_conversions are omitted to prevent C++ overload
+//* ambiguity when passing non-const lvalues by value.
+{%- macro render_copy_structure_conversions(name) -%}
+    {% set CType = as_cType(name) %}
+    {% set DawnType = as_dawnType(name) %}
+    inline {{CType}} ToAPI({{DawnType}} rhs) {
+        return *reinterpret_cast<const {{CType}}*>(&rhs);
+    }
+    inline {{CType}} ToAPI({{CType}} rhs) {
+        return rhs;
+    }
+    inline {{DawnType}} FromAPI({{CType}} rhs) {
+        return *reinterpret_cast<const {{DawnType}}*>(&rhs);
+    }
+    inline {{DawnType}} FromAPI({{DawnType}} rhs) {
+        return rhs;
+    }
+{%- endmacro -%}
+
 {% set ChainedStructName = Name("chained struct") %}
-{{render_structure_conversions(ChainedStructName)|indent}}
+{{render_pointer_structure_conversions(ChainedStructName)|indent}}
+{{render_reference_structure_conversions(ChainedStructName)|indent}}
 
-{% for type in by_category["structure"] if type.name.get() not in ["string view", "future"] %}
-    {{render_structure_conversions(type.name)|indent}}
-
+{% set CopyStructs = ["string view", "future"] %}
+{% for type in by_category["structure"] %}
+    {{render_pointer_structure_conversions(type.name)|indent}}
+    {% if type.name.get() in CopyStructs %}
+        {{render_copy_structure_conversions(type.name)|indent}}
+    {% else %}
+        {{render_reference_structure_conversions(type.name)|indent}}
+    {% endif %}
 {% endfor %}
 
 {% for type in by_category["object"] %}
@@ -116,82 +155,32 @@
     }
 {% endfor %}
 
-//* Special structs that we want to allow copies for since they are trivial.
-inline WGPUFuture ToAPI(Future rhs) {
-    return {rhs.id};
-}
-inline WGPUFuture ToAPI(WGPUFuture rhs) {
-    return rhs;
-}
-inline Future FromAPI(WGPUFuture rhs) {
-    return Future{rhs.id};
-}
-inline Future FromAPI(Future rhs) {
-    return rhs;
-}
-inline const WGPUFuture* ToAPI(const Future* rhs) {
-    return reinterpret_cast<const WGPUFuture*>(rhs);
-}
-inline const WGPUFuture* ToAPI(const WGPUFuture* rhs) {
-    return rhs;
-}
-inline WGPUFuture* ToAPI(Future* rhs) {
-    return reinterpret_cast<WGPUFuture*>(rhs);
-}
-inline WGPUFuture* ToAPI(WGPUFuture* rhs) {
-    return rhs;
-}
-inline const Future* FromAPI(const WGPUFuture* rhs) {
-    return reinterpret_cast<const Future*>(rhs);
-}
-inline const Future* FromAPI(const Future* rhs) {
-    return rhs;
-}
-inline Future* FromAPI(WGPUFuture* rhs) {
-    return reinterpret_cast<Future*>(rhs);
-}
-inline Future* FromAPI(Future* rhs) {
-    return rhs;
-}
-inline WGPUStringView ToAPI(StringView rhs) {
-    return {rhs.data, rhs.length};
-}
-inline WGPUStringView ToAPI(WGPUStringView rhs) {
-    return rhs;
-}
-inline StringView FromAPI(WGPUStringView rhs) {
-    return StringView(rhs);
-}
-inline StringView FromAPI(StringView rhs) {
-    return rhs;
-}
-inline const WGPUStringView* ToAPI(const StringView* rhs) {
-    return reinterpret_cast<const WGPUStringView*>(rhs);
-}
-inline const WGPUStringView* ToAPI(const WGPUStringView* rhs) {
-    return rhs;
-}
-inline WGPUStringView* ToAPI(StringView* rhs) {
-    return reinterpret_cast<WGPUStringView*>(rhs);
-}
-inline WGPUStringView* ToAPI(WGPUStringView* rhs) {
-    return rhs;
-}
-inline const StringView* FromAPI(const WGPUStringView* rhs) {
-    return reinterpret_cast<const StringView*>(rhs);
-}
-inline const StringView* FromAPI(const StringView* rhs) {
-    return rhs;
-}
-inline StringView* FromAPI(WGPUStringView* rhs) {
-    return reinterpret_cast<StringView*>(rhs);
-}
-inline StringView* FromAPI(StringView* rhs) {
-    return rhs;
-}
-
+//* In the C API (webgpu.h), WGPUBool is a typedef for uint32_t rather than a distinct
+//* struct or enum. In the C++ API, wgpu::Bool is a wrapper struct around WGPUBool.
+//* We intentionally do NOT define `FromAPI(WGPUBool)` or `FromAPI(const WGPUBool*)`
+//* here, because in C++ WGPUBool is indistinguishable from uint32_t and defining those
+//* overloads would cause non-template overload resolution to match ALL uint32_t
+//* parameters (like binding indices, counts, sizes) and erroneously convert them into
+//* wgpu::Bool.
+//* Instead, we define explicit conversions operating specifically on `wgpu::Bool`,
+//* while WGPUBool (uint32_t) is handled via the fundamental fallback templates.
 inline WGPUBool ToAPI(wgpu::Bool rhs) {
     return static_cast<WGPUBool>(rhs);
+}
+inline wgpu::Bool FromAPI(wgpu::Bool rhs) {
+    return rhs;
+}
+inline const WGPUBool* ToAPI(const wgpu::Bool* rhs) {
+    return reinterpret_cast<const WGPUBool*>(rhs);
+}
+inline WGPUBool* ToAPI(wgpu::Bool* rhs) {
+    return reinterpret_cast<WGPUBool*>(rhs);
+}
+inline const wgpu::Bool* FromAPI(const wgpu::Bool* rhs) {
+    return rhs;
+}
+inline wgpu::Bool* FromAPI(wgpu::Bool* rhs) {
+    return rhs;
 }
 
 template <typename T>
@@ -204,7 +193,7 @@ struct EnumCount;
     };
 {% endfor %}
 
-{% for type in by_category["enum"] %}
+{% for type in by_category["enum"] + by_category["bitmask"] %}
     inline {{as_cType(type.name)}} ToAPI(wgpu::{{as_cppType(type.name)}} rhs) {
         return static_cast<{{as_cType(type.name)}}>(rhs);
     }
@@ -214,21 +203,31 @@ struct EnumCount;
     inline {{as_cType(type.name)}}* ToAPI(wgpu::{{as_cppType(type.name)}}* rhs) {
         return reinterpret_cast<{{as_cType(type.name)}}*>(rhs);
     }
-{% endfor %}
 
-{% for type in by_category["bitmask"] %}
-    inline {{as_cType(type.name)}} ToAPI(wgpu::{{as_cppType(type.name)}} rhs) {
-        return static_cast<{{as_cType(type.name)}}>(rhs);
-    }
-    inline const {{as_cType(type.name)}}* ToAPI(const wgpu::{{as_cppType(type.name)}}* rhs) {
-        return reinterpret_cast<const {{as_cType(type.name)}}*>(rhs);
-    }
-    inline {{as_cType(type.name)}}* ToAPI(wgpu::{{as_cppType(type.name)}}* rhs) {
-        return reinterpret_cast<{{as_cType(type.name)}}*>(rhs);
-    }
+    {% if type.name.get() != "feature name" or metadata.native_namespace != "dawn native" %}
+        inline wgpu::{{as_cppType(type.name)}} FromAPI(wgpu::{{as_cppType(type.name)}} rhs) {
+            return rhs;
+        }
+        inline const wgpu::{{as_cppType(type.name)}}* FromAPI(const wgpu::{{as_cppType(type.name)}}* rhs) {
+            return rhs;
+        }
+        inline wgpu::{{as_cppType(type.name)}}* FromAPI(wgpu::{{as_cppType(type.name)}}* rhs) {
+            return rhs;
+        }
+    {% endif %}
 {% endfor %}
 
 {% for type in by_category["enum"] %}
+    inline {{as_cType(type.name)}} ToAPI({{as_cType(type.name)}} rhs) {
+        return rhs;
+    }
+    inline const {{as_cType(type.name)}}* ToAPI(const {{as_cType(type.name)}}* rhs) {
+        return rhs;
+    }
+    inline {{as_cType(type.name)}}* ToAPI({{as_cType(type.name)}}* rhs) {
+        return rhs;
+    }
+
     inline wgpu::{{as_cppType(type.name)}} FromAPI({{as_cType(type.name)}} rhs) {
         return static_cast<wgpu::{{as_cppType(type.name)}}>(rhs);
     }
@@ -242,25 +241,33 @@ struct EnumCount;
 
 // Fallback ToAPI and FromAPI for primitive and matching pointer types.
 template <typename T>
-    requires std::is_fundamental_v<T> || std::is_same_v<T, std::byte> || std::is_void_v<T>
+    requires(
+        std::is_fundamental_v<std::remove_cv_t<T>> ||
+        std::is_same_v<std::remove_cv_t<T>, std::byte> ||
+        std::is_void_v<std::remove_cv_t<T>>)
 inline T* ToAPI(T* rhs) {
     return rhs;
 }
-
 template <typename T>
-    requires std::is_fundamental_v<T> || std::is_same_v<T, std::byte> || std::is_void_v<T>
+    requires(
+        std::is_fundamental_v<std::remove_cv_t<T>> ||
+        std::is_same_v<std::remove_cv_t<T>, std::byte> ||
+        std::is_void_v<std::remove_cv_t<T>>)
 inline T* FromAPI(T* rhs) {
     return rhs;
 }
 
 template <typename T>
-    requires(std::is_fundamental_v<T> && !std::is_void_v<T>) || std::is_same_v<T, std::byte>
+    requires(
+        (std::is_fundamental_v<std::remove_cv_t<T>> && !std::is_void_v<std::remove_cv_t<T>>) ||
+        std::is_same_v<std::remove_cv_t<T>, std::byte>)
 inline T ToAPI(T rhs) {
     return rhs;
 }
-
 template <typename T>
-    requires(std::is_fundamental_v<T> && !std::is_void_v<T>) || std::is_same_v<T, std::byte>
+    requires(
+        (std::is_fundamental_v<std::remove_cv_t<T>> && !std::is_void_v<std::remove_cv_t<T>>) ||
+        std::is_same_v<std::remove_cv_t<T>, std::byte>)
 inline T FromAPI(T rhs) {
     return rhs;
 }

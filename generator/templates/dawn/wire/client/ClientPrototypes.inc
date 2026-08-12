@@ -40,10 +40,15 @@
                 {% if member.length == "constant" %}
                     {% set length = member.constant_length %}
                 {% endif %}
-                {% set element_type = "std::remove_pointer_t<" + decorate(as_cType(member.type.name, True), member) + ">" %}
+                {% if member.type.name.get() == "void" %}
+                    {% set raw_type = "std::byte" %}
+                {% else %}
+                    {% set raw_type = as_dawnType(member.type) %}
+                {% endif %}
+                {% set element_type = "std::remove_pointer_t<" + decorate(raw_type, member) + ">" %}
                 ityp::span<size_t, {{element_type}}, {{length}}> {{as_varName(member.name)}}
             {%- else -%}
-                {{as_annotated_wireType(member)}}
+                {{as_annotated_dawnType(member)}}
             {%- endif -%}
         {%- endfor -%}
     );
