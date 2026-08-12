@@ -39,6 +39,30 @@
       },
       "revId": "9e8ab525211bc934ee2178cec5d5b8f7483d764a",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b863cb7_eaa32840",
+        "filename": "src/tint/lang/core/ir/transform/decompose_access.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 549,
+      "author": {
+        "id": 1002266
+      },
+      "writtenOn": "2026-08-12T16:38:12Z",
+      "side": 1,
+      "message": "Ok, I can do that",
+      "parentUuid": "76750d58_7ea8fda0",
+      "range": {
+        "startLine": 549,
+        "startChar": 37,
+        "endLine": 549,
+        "endChar": 97
+      },
+      "revId": "9e8ab525211bc934ee2178cec5d5b8f7483d764a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
