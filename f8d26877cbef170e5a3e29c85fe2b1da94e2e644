@@ -143,6 +143,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ee17c49_e396878e",
+        "filename": "src/dawn/native/opengl/UtilsEGL.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-08-12T22:25:42Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "ad092692_295dbd0f",
+      "range": {
+        "startLine": 109,
+        "startChar": 0,
+        "endLine": 112,
+        "endChar": 76
+      },
+      "revId": "f8d26877cbef170e5a3e29c85fe2b1da94e2e644",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8df65334_eb82171c",

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f335fd53_e0b4829a",
+        "filename": "src/dawn/native/opengl/UtilsEGL.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-08-12T22:25:42Z",
+      "side": 1,
+      "message": "oops sorry I forgot EGLAttrib is uintptr_t and not a pointer\n\n```suggestion\n        convertedAttribs.push_back(0);  // ensure null-terminator if none\n```",
+      "revId": "b22244389c6a5955b1e4fe0df2c2314282c241c0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
