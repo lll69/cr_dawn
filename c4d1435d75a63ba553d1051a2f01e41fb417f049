@@ -317,6 +317,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0b78b5a_845b5f1a",
+        "filename": "src/dawn/native/vulkan/QueueVk.cpp",
+        "patchSetId": 60
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-12T08:16:05Z",
+      "side": 1,
+      "message": "Ok, it\u0027s a bit unfortunate but also easy to change in the future.",
+      "parentUuid": "8a094fc6_8c7d6ce3",
+      "revId": "c4d1435d75a63ba553d1051a2f01e41fb417f049",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ccb5fad0_86b1c808",
