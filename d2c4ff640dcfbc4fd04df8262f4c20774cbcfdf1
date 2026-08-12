@@ -24,6 +24,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cff260ff_2c5fa978",
+        "filename": "src/dawn/tests/unittests/validation/BindGroupValidationTests.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 3875,
+      "author": {
+        "id": 4889860
+      },
+      "writtenOn": "2026-08-12T19:10:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "46d53d17_82194ca5",
+      "range": {
+        "startLine": 3873,
+        "startChar": 8,
+        "endLine": 3875,
+        "endChar": 9
+      },
+      "revId": "d2c4ff640dcfbc4fd04df8262f4c20774cbcfdf1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6b75e883_10d438b7",
@@ -47,6 +71,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "699d93c3_3d37c927",
+        "filename": "src/dawn/tests/unittests/validation/BindGroupValidationTests.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 3893,
+      "author": {
+        "id": 4889860
+      },
+      "writtenOn": "2026-08-12T19:10:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6b75e883_10d438b7",
+      "range": {
+        "startLine": 3891,
+        "startChar": 8,
+        "endLine": 3893,
+        "endChar": 9
+      },
+      "revId": "d2c4ff640dcfbc4fd04df8262f4c20774cbcfdf1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1fe5c6ec_66d43ff2",
@@ -60,6 +108,30 @@
       "writtenOn": "2026-08-12T18:12:54Z",
       "side": 1,
       "message": "nit. Since we do this constructor multiple times, maybe worthwhile to have an intermediate variable? Same for the test below.",
+      "range": {
+        "startLine": 4001,
+        "startChar": 27,
+        "endLine": 4001,
+        "endChar": 58
+      },
+      "revId": "d2c4ff640dcfbc4fd04df8262f4c20774cbcfdf1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78535426_e3a17f72",
+        "filename": "src/dawn/tests/unittests/validation/BindGroupValidationTests.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 4001,
+      "author": {
+        "id": 4889860
+      },
+      "writtenOn": "2026-08-12T19:10:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1fe5c6ec_66d43ff2",
       "range": {
         "startLine": 4001,
         "startChar": 27,
