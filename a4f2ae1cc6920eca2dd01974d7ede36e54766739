@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "823f7af4_516d52b2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002831
+      },
+      "writtenOn": "2026-08-12T19:54:19Z",
+      "side": 1,
+      "message": "Usually for cherry picks, doesn\u0027t the thing generate a [M*] in the description? It also usually says it\u0027s a cherry pick which is helpful since I didn\u0027t immediately realize it was a cherry pick.",
+      "revId": "a4f2ae1cc6920eca2dd01974d7ede36e54766739",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
