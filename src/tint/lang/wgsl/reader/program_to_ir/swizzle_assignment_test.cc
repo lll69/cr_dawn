@@ -195,16 +195,15 @@ TEST_F(ProgramToIRSwizzleAssignmentTest, CompoundAssignment_ChainedSwizzle) {
   $B1: {
     %v:ptr<function, vec4<f32>, read_write> = var undef
     %3:vec4<f32> = load %v
-    %4:vec3<f32> = swizzle %3, zyx
-    %5:vec2<f32> = swizzle %4, xz
-    %6:vec2<f32> = add %5, vec2<f32>(1.0f, 2.0f)
-    %7:vec4<f32> = load %v
-    %8:f32 = access %6, 0u
+    %4:vec2<f32> = swizzle %3, zx
+    %5:vec2<f32> = add %4, vec2<f32>(1.0f, 2.0f)
+    %6:vec4<f32> = load %v
+    %7:f32 = access %5, 0u
+    %8:f32 = access %5, 1u
     %9:f32 = access %6, 1u
-    %10:f32 = access %7, 1u
-    %11:f32 = access %7, 3u
-    %12:vec4<f32> = construct %9, %10, %8, %11
-    store %v, %12
+    %10:f32 = access %6, 3u
+    %11:vec4<f32> = construct %8, %9, %7, %10
+    store %v, %11
     ret
   }
 }
@@ -271,10 +270,9 @@ TEST_F(ProgramToIRSwizzleAssignmentTest, CompoundAssignment_SwizzleIndexedConsta
   $B1: {
     %v:ptr<function, vec4<f32>, read_write> = var undef
     %3:vec4<f32> = load %v
-    %4:vec3<f32> = swizzle %3, xyz
-    %5:f32 = access %4, 0i
-    %6:f32 = add %5, 1.0f
-    store_vector_element %v, 0u, %6
+    %4:f32 = access %3, 0u
+    %5:f32 = add %4, 1.0f
+    store_vector_element %v, 0u, %5
     ret
   }
 }
@@ -300,8 +298,8 @@ TEST_F(ProgramToIRSwizzleAssignmentTest, CompoundAssignment_SwizzleIndexedDynami
     %i:ptr<function, i32, read_write> = var undef
     %4:i32 = load %i
     %5:vec4<f32> = load %v
-    %6:vec3<f32> = swizzle %5, xyz
-    %7:f32 = access %6, %4
+    %6:u32 = access array<u32, 3>(0u, 1u, 2u), %4
+    %7:f32 = access %5, %6
     %8:f32 = add %7, 1.0f
     %9:u32 = access array<u32, 3>(0u, 1u, 2u), %4
     store_vector_element %v, %9, %8

@@ -27,7 +27,7 @@ matrix<float16_t, 4, 3> v_1(uint start_byte_offset) {
 void f() {
   matrix<float16_t, 3, 4> t = transpose(v_1(64u));
   float16_t l = length(tint_bitcast_to_f16(u[0u].zw).xyz.zxy);
-  float16_t a = abs(tint_bitcast_to_f16(u[0u].zw).xyz.zxy.x);
+  float16_t a = abs(tint_bitcast_to_f16(u[0u].zw).xyz.z);
   float16_t v_12 = (t[0u].x + float16_t(l));
   s.Store<float16_t>(0u, (v_12 + float16_t(a)));
 }

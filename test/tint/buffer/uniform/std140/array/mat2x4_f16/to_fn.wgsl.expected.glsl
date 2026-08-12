@@ -54,5 +54,5 @@ void main() {
   float16_t v_11 = a(v_8(0u));
   float16_t v_12 = (v_11 + b(v_3(16u)));
   float16_t v_13 = (v_12 + c(tint_bitcast_to_16bit(v_1.inner[1u].xy).ywxz));
-  v_2.inner = (v_13 + d(tint_bitcast_to_16bit(v_1.inner[1u].xy).ywxz.x));
+  v_2.inner = (v_13 + d(tint_bitcast_to_16bit(v_1.inner[1u].xy).y));
 }

@@ -56,5 +56,5 @@ void main() {
   b(v_3(384u));
   c(v_2(400u));
   d(uintBitsToFloat(v_1.inner[2u].xyz).zxy);
-  e(uintBitsToFloat(v_1.inner[2u].xyz).zxy.x);
+  e(uintBitsToFloat(v_1.inner[2u].xyz).z);
 }

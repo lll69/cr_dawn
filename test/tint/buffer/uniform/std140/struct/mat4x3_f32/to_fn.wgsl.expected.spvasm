@@ -1,7 +1,7 @@
 ; SPIR-V
 ; Version: 1.3
 ; Generator: Google Tint Compiler; 1
-; Bound: 144
+; Bound: 143
 ; Schema: 0
                OpCapability Shader
                OpMemoryModel Logical GLSL450
@@ -61,15 +61,15 @@
 %_ptr_Uniform_v4uint = OpTypePointer Uniform %v4uint
      %uint_2 = OpConstant %uint 2
      %v3uint = OpTypeVector %uint 3
-         %68 = OpTypeFunction %mat4v3float %uint
+         %67 = OpTypeFunction %mat4v3float %uint
     %uint_16 = OpConstant %uint 16
     %uint_32 = OpConstant %uint 32
-         %97 = OpTypeFunction %S %uint
+         %96 = OpTypeFunction %S %uint
     %uint_15 = OpConstant %uint 15
    %uint_128 = OpConstant %uint 128
-        %120 = OpTypeFunction %_arr_S_uint_4 %uint
+        %119 = OpTypeFunction %_arr_S_uint_4 %uint
 %_ptr_Function__arr_S_uint_4 = OpTypePointer Function %_arr_S_uint_4
-        %124 = OpConstantNull %_arr_S_uint_4
+        %123 = OpConstantNull %_arr_S_uint_4
        %bool = OpTypeBool
    %uint_192 = OpConstant %uint 192
 %_ptr_Function_S = OpTypePointer Function %S
@@ -117,92 +117,91 @@
          %61 = OpLoad %v4uint %60 None
          %62 = OpVectorShuffle %v3uint %61 %61 0 1 2
          %63 = OpBitcast %v3float %62
-         %64 = OpVectorShuffle %v3float %63 %63 2 0 1
-         %65 = OpCompositeExtract %float %64 0
-         %66 = OpFunctionCall %void %e %65
+         %64 = OpCompositeExtract %float %63 2
+         %65 = OpFunctionCall %void %e %64
                OpReturn
                OpFunctionEnd
-         %48 = OpFunction %mat4v3float None %68
+         %48 = OpFunction %mat4v3float None %67
 %start_byte_offset = OpFunctionParameter %uint
-         %69 = OpLabel
-         %70 = OpUDiv %uint %start_byte_offset %uint_16
-         %72 = OpAccessChain %_ptr_Uniform_v4uint %1 %uint_0 %70
-         %73 = OpLoad %v4uint %72 None
-         %74 = OpVectorShuffle %v3uint %73 %73 0 1 2
-         %75 = OpBitcast %v3float %74
-         %76 = OpIAdd %uint %uint_16 %start_byte_offset
-         %77 = OpUDiv %uint %76 %uint_16
-         %78 = OpAccessChain %_ptr_Uniform_v4uint %1 %uint_0 %77
-         %79 = OpLoad %v4uint %78 None
-         %80 = OpVectorShuffle %v3uint %79 %79 0 1 2
-         %81 = OpBitcast %v3float %80
-         %82 = OpIAdd %uint %uint_32 %start_byte_offset
-         %84 = OpUDiv %uint %82 %uint_16
-         %85 = OpAccessChain %_ptr_Uniform_v4uint %1 %uint_0 %84
-         %86 = OpLoad %v4uint %85 None
-         %87 = OpVectorShuffle %v3uint %86 %86 0 1 2
-         %88 = OpBitcast %v3float %87
-         %89 = OpIAdd %uint %uint_48 %start_byte_offset
-         %90 = OpUDiv %uint %89 %uint_16
-         %91 = OpAccessChain %_ptr_Uniform_v4uint %1 %uint_0 %90
-         %92 = OpLoad %v4uint %91 None
-         %93 = OpVectorShuffle %v3uint %92 %92 0 1 2
-         %94 = OpBitcast %v3float %93
-         %95 = OpCompositeConstruct %mat4v3float %75 %81 %88 %94
-               OpReturnValue %95
+         %68 = OpLabel
+         %69 = OpUDiv %uint %start_byte_offset %uint_16
+         %71 = OpAccessChain %_ptr_Uniform_v4uint %1 %uint_0 %69
+         %72 = OpLoad %v4uint %71 None
+         %73 = OpVectorShuffle %v3uint %72 %72 0 1 2
+         %74 = OpBitcast %v3float %73
+         %75 = OpIAdd %uint %uint_16 %start_byte_offset
+         %76 = OpUDiv %uint %75 %uint_16
+         %77 = OpAccessChain %_ptr_Uniform_v4uint %1 %uint_0 %76
+         %78 = OpLoad %v4uint %77 None
+         %79 = OpVectorShuffle %v3uint %78 %78 0 1 2
+         %80 = OpBitcast %v3float %79
+         %81 = OpIAdd %uint %uint_32 %start_byte_offset
+         %83 = OpUDiv %uint %81 %uint_16
+         %84 = OpAccessChain %_ptr_Uniform_v4uint %1 %uint_0 %83
+         %85 = OpLoad %v4uint %84 None
+         %86 = OpVectorShuffle %v3uint %85 %85 0 1 2
+         %87 = OpBitcast %v3float %86
+         %88 = OpIAdd %uint %uint_48 %start_byte_offset
+         %89 = OpUDiv %uint %88 %uint_16
+         %90 = OpAccessChain %_ptr_Uniform_v4uint %1 %uint_0 %89
+         %91 = OpLoad %v4uint %90 None
+         %92 = OpVectorShuffle %v3uint %91 %91 0 1 2
+         %93 = OpBitcast %v3float %92
+         %94 = OpCompositeConstruct %mat4v3float %74 %80 %87 %93
+               OpReturnValue %94
                OpFunctionEnd
-         %44 = OpFunction %S None %97
+         %44 = OpFunction %S None %96
 %start_byte_offset_0 = OpFunctionParameter %uint
-         %98 = OpLabel
-         %99 = OpUDiv %uint %start_byte_offset_0 %uint_16
-        %100 = OpAccessChain %_ptr_Uniform_v4uint %1 %uint_0 %99
-        %101 = OpBitwiseAnd %uint %start_byte_offset_0 %uint_15
-        %103 = OpShiftRightLogical %uint %101 %uint_2
-        %104 = OpLoad %v4uint %100 None
-        %105 = OpVectorExtractDynamic %uint %104 %103
-        %106 = OpBitcast %int %105
-        %107 = OpIAdd %uint %uint_16 %start_byte_offset_0
-        %108 = OpFunctionCall %mat4v3float %48 %107
-        %109 = OpIAdd %uint %uint_128 %start_byte_offset_0
-        %111 = OpUDiv %uint %109 %uint_16
-        %112 = OpAccessChain %_ptr_Uniform_v4uint %1 %uint_0 %111
-        %113 = OpBitwiseAnd %uint %109 %uint_15
-        %114 = OpShiftRightLogical %uint %113 %uint_2
-        %115 = OpLoad %v4uint %112 None
-        %116 = OpVectorExtractDynamic %uint %115 %114
-        %117 = OpBitcast %int %116
-        %118 = OpCompositeConstruct %S %106 %108 %117
-               OpReturnValue %118
+         %97 = OpLabel
+         %98 = OpUDiv %uint %start_byte_offset_0 %uint_16
+         %99 = OpAccessChain %_ptr_Uniform_v4uint %1 %uint_0 %98
+        %100 = OpBitwiseAnd %uint %start_byte_offset_0 %uint_15
+        %102 = OpShiftRightLogical %uint %100 %uint_2
+        %103 = OpLoad %v4uint %99 None
+        %104 = OpVectorExtractDynamic %uint %103 %102
+        %105 = OpBitcast %int %104
+        %106 = OpIAdd %uint %uint_16 %start_byte_offset_0
+        %107 = OpFunctionCall %mat4v3float %48 %106
+        %108 = OpIAdd %uint %uint_128 %start_byte_offset_0
+        %110 = OpUDiv %uint %108 %uint_16
+        %111 = OpAccessChain %_ptr_Uniform_v4uint %1 %uint_0 %110
+        %112 = OpBitwiseAnd %uint %108 %uint_15
+        %113 = OpShiftRightLogical %uint %112 %uint_2
+        %114 = OpLoad %v4uint %111 None
+        %115 = OpVectorExtractDynamic %uint %114 %113
+        %116 = OpBitcast %int %115
+        %117 = OpCompositeConstruct %S %105 %107 %116
+               OpReturnValue %117
                OpFunctionEnd
-         %40 = OpFunction %_arr_S_uint_4 None %120
+         %40 = OpFunction %_arr_S_uint_4 None %119
 %start_byte_offset_1 = OpFunctionParameter %uint
-        %121 = OpLabel
+        %120 = OpLabel
         %a_1 = OpVariable %_ptr_Function__arr_S_uint_4 Function
-               OpStore %a_1 %124
-               OpBranch %125
-        %125 = OpLabel
-               OpBranch %128
-        %128 = OpLabel
-        %130 = OpPhi %uint %uint_0 %125 %131 %127
-               OpLoopMerge %129 %127 None
-               OpBranch %126
-        %126 = OpLabel
-        %133 = OpUGreaterThanEqual %bool %130 %uint_4
-               OpSelectionMerge %135 None
-               OpBranchConditional %133 %136 %135
-        %136 = OpLabel
-               OpBranch %129
-        %135 = OpLabel
-        %137 = OpIMul %uint %130 %uint_192
-        %139 = OpIAdd %uint %start_byte_offset_1 %137
-        %140 = OpAccessChain %_ptr_Function_S %a_1 %130
-        %142 = OpFunctionCall %S %44 %139
-               OpStore %140 %142 None
+               OpStore %a_1 %123
+               OpBranch %124
+        %124 = OpLabel
                OpBranch %127
         %127 = OpLabel
-        %131 = OpIAdd %uint %130 %uint_1
+        %129 = OpPhi %uint %uint_0 %124 %130 %126
+               OpLoopMerge %128 %126 None
+               OpBranch %125
+        %125 = OpLabel
+        %132 = OpUGreaterThanEqual %bool %129 %uint_4
+               OpSelectionMerge %134 None
+               OpBranchConditional %132 %135 %134
+        %135 = OpLabel
                OpBranch %128
-        %129 = OpLabel
-        %132 = OpLoad %_arr_S_uint_4 %a_1 None
-               OpReturnValue %132
+        %134 = OpLabel
+        %136 = OpIMul %uint %129 %uint_192
+        %138 = OpIAdd %uint %start_byte_offset_1 %136
+        %139 = OpAccessChain %_ptr_Function_S %a_1 %129
+        %141 = OpFunctionCall %S %44 %138
+               OpStore %139 %141 None
+               OpBranch %126
+        %126 = OpLabel
+        %130 = OpIAdd %uint %129 %uint_1
+               OpBranch %127
+        %128 = OpLabel
+        %131 = OpLoad %_arr_S_uint_4 %a_1 None
+               OpReturnValue %131
                OpFunctionEnd

@@ -25,7 +25,7 @@ layout(local_size_x = 1, local_size_y = 1, local_size_z = 1) in;
 void main() {
   mat2x4 t = transpose(v_2(64u));
   float l = length(uintBitsToFloat(v.inner[0u].zw).yx);
-  float a = abs(uintBitsToFloat(v.inner[0u].zw).yx.x);
+  float a = abs(uintBitsToFloat(v.inner[0u].zw).y);
   float v_13 = (t[0u].x + float(l));
   v_1.inner = (v_13 + float(a));
 }
