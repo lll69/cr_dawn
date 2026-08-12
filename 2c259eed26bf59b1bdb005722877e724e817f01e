@@ -16,6 +16,24 @@
       "message": "still lgtm but real CQ failure (crash in test)",
       "revId": "2c259eed26bf59b1bdb005722877e724e817f01e",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "824310b4_2f24ab6b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-12T16:19:16Z",
+      "side": 1,
+      "message": "Not to self when investigating more, the D3D11 functional spec requires that mapped pointer for resources are aligned to 16 bytes.",
+      "parentUuid": "67fd6fee_d7d6ac59",
+      "revId": "2c259eed26bf59b1bdb005722877e724e817f01e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
