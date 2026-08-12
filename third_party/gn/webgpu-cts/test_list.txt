@@ -6710,6 +6710,8 @@ webgpu:api,operation,rendering,depth:depth_compare_func:format="depth32float-ste
 webgpu:api,operation,rendering,depth:depth_compare_func:format="depth32float-stencil8";depthCompare="always";depthClearValue=0
 webgpu:api,operation,rendering,depth:reverse_depth:reversed=false
 webgpu:api,operation,rendering,depth:reverse_depth:reversed=true
+webgpu:api,operation,rendering,depth:fragment_depth_qualifiers:mode="less"
+webgpu:api,operation,rendering,depth:fragment_depth_qualifiers:mode="greater"
 webgpu:api,operation,rendering,depth_bias:depth_bias:quadAngle=0;bias=8388608;biasSlopeScale=0;biasClamp=0
 webgpu:api,operation,rendering,depth_bias:depth_bias:quadAngle=0;bias=8388608;biasSlopeScale=0;biasClamp=0.125
 webgpu:api,operation,rendering,depth_bias:depth_bias:quadAngle=0;bias=-8388608;biasSlopeScale=0;biasClamp=0.125
