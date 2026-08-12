@@ -74,6 +74,12 @@ struct Handle {
     bool operator==(const Handle& other) const = default;
 };
 
+// Serialized as the first byte of memoryHandleCreateInfo to distinguish handle types.
+enum class MemoryHandleType : uint8_t {
+    kStagingData = 0,
+    kTransferBuffer = 1,
+};
+
 }  // namespace dawn::wire
 
 #endif  // INCLUDE_DAWN_WIRE_WIRE_H_

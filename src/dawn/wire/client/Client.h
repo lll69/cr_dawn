@@ -56,8 +56,12 @@ class EventManager;
 
 class Client : public ClientBase {
   public:
-    Client(CommandSerializer* serializer, MemoryTransferService* memoryTransferService);
+    Client(CommandSerializer* serializer,
+           MemoryTransferService* memoryTransferService,
+           bool useTransferBuffer = false);
     ~Client() override;
+
+    bool GetUseTransferBuffer() const { return mUseTransferBuffer; }
 
     // Make<T>(arg1, arg2, arg3) creates a new T, calling a constructor of the form:
     //
@@ -141,6 +145,7 @@ class Client : public ClientBase {
     std::unique_ptr<MemoryTransferService> mOwnedMemoryTransferService = nullptr;
     raw_ptr<MemoryTransferService> mMemoryTransferService = nullptr;
     bool mDisconnected = false;
+    bool mUseTransferBuffer = false;
 };
 
 std::unique_ptr<MemoryTransferService> CreateInlineMemoryTransferService();
