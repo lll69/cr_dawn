@@ -104,6 +104,24 @@
       "parentUuid": "46de3c10_f987adde",
       "revId": "02a75c42cf4cd32c59483817f7564f5a84430c07",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2280980_ab44ad07",
+        "filename": "src/dawn/native/d3d12/CommandBufferD3D12.cpp",
+        "patchSetId": 49
+      },
+      "lineNbr": 800,
+      "author": {
+        "id": 3758334
+      },
+      "writtenOn": "2026-08-12T06:40:06Z",
+      "side": 1,
+      "message": "Acknowledged and done.",
+      "parentUuid": "aafe79d1_f9d9f4cc",
+      "revId": "02a75c42cf4cd32c59483817f7564f5a84430c07",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
