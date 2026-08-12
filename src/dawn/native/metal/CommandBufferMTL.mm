@@ -470,20 +470,10 @@ struct StorageBufferLengthTracker {
     // TODO(crbug.com/366291600): Remove this logic when merging
     // StorageBufferLengthTracker in ImmediateTracker.
     void OnSetPipeline(RenderPipelineBase* pipeline) {
-        size_t immediateCount = pipeline->GetImmediateMask().count();
-        if (immediateCount != mLastImmediateCounts) {
-            mLastImmediateCounts = immediateCount;
-            dirtyStages |= (wgpu::ShaderStage::Vertex | wgpu::ShaderStage::Fragment);
-        }
+        dirtyStages |= (wgpu::ShaderStage::Vertex | wgpu::ShaderStage::Fragment);
     }
 
-    void OnSetPipeline(ComputePipelineBase* pipeline) {
-        size_t immediateCount = pipeline->GetImmediateMask().count();
-        if (immediateCount != mLastImmediateCounts) {
-            mLastImmediateCounts = immediateCount;
-            dirtyStages |= wgpu::ShaderStage::Compute;
-        }
-    }
+    void OnSetPipeline(ComputePipelineBase* pipeline) { dirtyStages |= wgpu::ShaderStage::Compute; }
 
     // TODO(crbug.com/366291600): Remove unused storage buffer size in immediate block
     // to avoid uploading unused data.
@@ -520,8 +510,6 @@ struct StorageBufferLengthTracker {
         DAWN_ASSERT(bufferCount <= data[SingleShaderStage::Compute].size());
         dataSize[SingleShaderStage::Compute] = sizeof(uint32_t) * bufferCount;
     }
-
-    size_t mLastImmediateCounts = 0;
 };
 
 class RenderImmediatesTracker
@@ -620,6 +608,9 @@ class ImmediateTracker : public T {
                               size_t offset,
                               const void* data,
                               size_t size) {
+        if (size == 0) {
+            return;
+        }
         DAWN_ASSERT(offset < kMaxImmediateBlockSize);
         DAWN_ASSERT(size <= sizeof(uint32_t) * (kMaxImmediateBlockSize - offset));
         // Copy data to all affected shader stages
@@ -633,13 +624,14 @@ class ImmediateTracker : public T {
 
     // Uploads the immediate block content to the Metal render encoder.
     void UploadImmediates(id<MTLRenderCommandEncoder> renderEncoder) {
-        if (dirtyStages & wgpu::ShaderStage::Vertex) {
+        if ((dirtyStages & wgpu::ShaderStage::Vertex) && dirtySize[SingleShaderStage::Vertex] > 0) {
             [renderEncoder setVertexBytes:mImmediateBlockContent[SingleShaderStage::Vertex].data()
                                    length:dirtySize[SingleShaderStage::Vertex]
                                   atIndex:kImmediateBlockBufferSlot];
         }
 
-        if (dirtyStages & wgpu::ShaderStage::Fragment) {
+        if ((dirtyStages & wgpu::ShaderStage::Fragment) &&
+            dirtySize[SingleShaderStage::Fragment] > 0) {
             [renderEncoder
                 setFragmentBytes:mImmediateBlockContent[SingleShaderStage::Fragment].data()
                           length:dirtySize[SingleShaderStage::Fragment]
@@ -652,7 +644,8 @@ class ImmediateTracker : public T {
 
     // Uploads the immediate block content to the Metal compute encoder.
     void UploadImmediates(id<MTLComputeCommandEncoder> computeEncoder) {
-        if (dirtyStages == wgpu::ShaderStage::None) {
+        if (dirtyStages == wgpu::ShaderStage::None || dirtySize[SingleShaderStage::Compute] == 0) {
+            dirtyStages = wgpu::ShaderStage::None;
             return;
         }
 
