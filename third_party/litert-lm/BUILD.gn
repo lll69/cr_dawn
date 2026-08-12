@@ -30,7 +30,19 @@ action("litert_lm_advanced_main") {
   args =
       [ rebase_path("$root_out_dir/litert_lm_advanced_main", root_build_dir) ]
   outputs = [ "$root_out_dir/litert_lm_advanced_main" ]
+  if (is_linux) {
+    outputs += [
+      "$root_out_dir/BUILD",
+      "$root_out_dir/libGemmaModelConstraintProvider.so",
+      "$root_out_dir/libLiteRt.so",
+      "$root_out_dir/libLiteRtTopKWebGpuSampler.so",
+      "$root_out_dir/libLiteRtWebGpuAccelerator.so",
+    ]
+  }
   inputs = [ "build_litert_lm.py" ]
   deps = [ "//src/dawn/native:webgpu_dawn" ]
-  data = [ "data/model.litertlm" ]
+  data = [
+    "data/model.litertlm",
+    "//scripts/run_litert_lm_benchmark.py",
+  ]
 }
