@@ -16,6 +16,24 @@
       "message": "Is there any reason not to just always put the alignment on the instruction, using the alignment of the array element if no specific alignment was specified?\n\nThat way we wouldn\u0027t need two different overloads of the intrinsic in spirv.def.",
       "revId": "ec4ef9ff87cb10f73a1e2ea57e20200cf3ddbc1f",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5bb74427_d181183f",
+        "filename": "src/tint/lang/spirv/writer/raise/builtin_polyfill.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1387,
+      "author": {
+        "id": 1002266
+      },
+      "writtenOn": "2026-08-12T16:31:27Z",
+      "side": 1,
+      "message": "It\u0027s unclear if it works on non-explicit layout storage classes. See vulkan internal issue 4939.",
+      "parentUuid": "636ed6f5_afcaa4eb",
+      "revId": "ec4ef9ff87cb10f73a1e2ea57e20200cf3ddbc1f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
