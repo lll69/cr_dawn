@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "008ff529_1b8b5d4c",
+        "filename": "src/tint/lang/wgsl/reader/parser/enable_directive_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2026-08-12T19:23:57Z",
+      "side": 1,
+      "message": "Should be chromium_experimental_subgroup_matrix",
+      "revId": "c84f227e6071ae08aaed2d0e4131ad813ef54da6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
