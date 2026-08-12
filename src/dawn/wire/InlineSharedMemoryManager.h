@@ -35,8 +35,15 @@
 
 #include "dawn/wire/dawn_wire_export.h"
 #include "src/dawn/common/SystemHandle.h"
+#include "src/dawn/wire/client/Client.h"
+#include "src/dawn/wire/server/Server.h"
 
 namespace dawn::wire {
+
+struct TransferBufferHandle {
+    uint64_t id;
+    size_t size;
+};
 
 class InlineSharedMemoryManager {
   public:
@@ -64,6 +71,16 @@ class InlineSharedMemoryManager {
     // Returns the underlying handle of the buffer.
     virtual SystemHandle::Handle GetBufferHandle(uint64_t id) const = 0;
 };
+
+namespace client {
+std::unique_ptr<MemoryTransferService> CreateInlineMemoryTransferService(
+    std::shared_ptr<InlineSharedMemoryManager> sharedMemoryManager);
+}  // namespace client
+
+namespace server {
+std::unique_ptr<MemoryTransferService> CreateInlineMemoryTransferService(
+    std::shared_ptr<InlineSharedMemoryManager> sharedMemoryManager);
+}  // namespace server
 
 std::shared_ptr<InlineSharedMemoryManager> CreateInlineSharedMemoryManager();
 

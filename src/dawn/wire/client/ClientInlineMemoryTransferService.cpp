@@ -31,6 +31,7 @@
 #include <utility>
 
 #include "dawn/wire/WireClient.h"
+#include "src/dawn/wire/InlineSharedMemoryManager.h"
 #include "src/dawn/wire/client/Client.h"
 #include "src/utils/assert.h"
 #include "src/utils/compiler.h"
@@ -85,12 +86,69 @@ class InlineMemoryTransferService : public MemoryTransferService {
             return true;
         }
 
+        // Return false as `mStagingData` is not shared with the inline memory transfer service in
+        // wire server.
+        bool IsDataSharedWithServer() const override { return false; }
+
       private:
         HeapArray<std::byte> mStagingData;
     };
 
+    // A memory handle backed by a shared transfer buffer. The buffer memory is directly shared with
+    // the server, so data updates don't need to be serialized; only the TransferBufferHandle
+    // identifying the buffer is serialized on creation.
+    class MemoryHandleWithTransferBuffer : public MemoryHandle {
+      public:
+        MemoryHandleWithTransferBuffer(
+            std::shared_ptr<InlineSharedMemoryManager> sharedMemoryManager,
+            uint64_t bufferId)
+            : mSharedMemoryManager(std::move(sharedMemoryManager)),
+              mBufferId(bufferId),
+              mSize(mSharedMemoryManager->GetBufferSize(bufferId)) {}
+
+        ~MemoryHandleWithTransferBuffer() override {
+            mSharedMemoryManager->ReleaseBuffer(mBufferId);
+        }
+
+        size_t GetSerializeCreateSize() const override { return sizeof(TransferBufferHandle); }
+        void SerializeCreate(std::span<volatile std::byte> serializeSpace) const override {
+            DAWN_ASSERT(serializeSpace.size() == GetSerializeCreateSize());
+            TransferBufferHandle handle{mBufferId, mSize};
+            auto handleBytes = std::as_bytes(std::span<const TransferBufferHandle, 1>(&handle, 1));
+            for (size_t i = 0; i < handleBytes.size(); ++i) {
+                serializeSpace[i] = handleBytes[i];
+            }
+            mSharedMemoryManager->AddBufferRef(mBufferId);
+        }
+
+        std::span<std::byte> GetData() const override {
+            return std::as_writable_bytes(mSharedMemoryManager->GetBufferPointer(mBufferId));
+        }
+
+        size_t GetSerializeDataUpdateSize(size_t offset, size_t size) const override { return 0; }
+        void SerializeDataUpdate(std::span<volatile std::byte> serializeData,
+                                 size_t offset,
+                                 size_t size) const override {
+            DAWN_ASSERT(serializeData.size() == GetSerializeDataUpdateSize(offset, size));
+        }
+
+        bool DeserializeDataUpdate(std::span<const std::byte> deserializeData,
+                                   size_t offset,
+                                   size_t size) override {
+            return deserializeData.empty();
+        }
+
+      private:
+        std::shared_ptr<InlineSharedMemoryManager> mSharedMemoryManager;
+        uint64_t mBufferId;
+        size_t mSize;
+    };
+
   public:
     InlineMemoryTransferService() {}
+    explicit InlineMemoryTransferService(
+        std::shared_ptr<InlineSharedMemoryManager> sharedMemoryManager)
+        : mSharedMemoryManager(std::move(sharedMemoryManager)) {}
     ~InlineMemoryTransferService() override = default;
 
     std::unique_ptr<MemoryHandle> CreateMemoryHandle(size_t size) override {
@@ -101,10 +159,30 @@ class InlineMemoryTransferService : public MemoryTransferService {
 
         return std::make_unique<MemoryHandleImpl>(std::move(stagingData));
     }
+
+    std::unique_ptr<MemoryHandle> CreateMemoryHandleFromSharedMemory(size_t size) override {
+        if (mSharedMemoryManager == nullptr) {
+            return {};
+        }
+
+        uint64_t bufferId = mSharedMemoryManager->CreateBuffer(size);
+        if (bufferId == 0) {
+            return {};
+        }
+
+        return std::make_unique<MemoryHandleWithTransferBuffer>(mSharedMemoryManager, bufferId);
+    }
+
+    std::shared_ptr<InlineSharedMemoryManager> mSharedMemoryManager;
 };
 
 std::unique_ptr<MemoryTransferService> CreateInlineMemoryTransferService() {
     return std::make_unique<InlineMemoryTransferService>();
+}
+
+std::unique_ptr<MemoryTransferService> CreateInlineMemoryTransferService(
+    std::shared_ptr<InlineSharedMemoryManager> sharedMemoryManager) {
+    return std::make_unique<InlineMemoryTransferService>(std::move(sharedMemoryManager));
 }
 
 }  // namespace dawn::wire::client

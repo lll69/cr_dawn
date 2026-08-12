@@ -139,6 +139,13 @@ class DAWN_WIRE_EXPORT MemoryTransferService {
                                            size_t size,
                                            std::span<std::byte> target) = 0;
 
+        // Returns a WGPUBuffer wrapping this handle's shared memory with BeginAccess called,
+        // or nullptr if not supported. The handle retains ownership of the underlying
+        // WGPUSharedBufferMemory and releases it on destruction.
+        virtual /* nullable */ WGPUBuffer TryWrapInBuffer(const DawnProcTable* procs,
+                                                          WGPUDevice device,
+                                                          const WGPUBufferDescriptor* descriptor);
+
       private:
         MemoryHandle(const MemoryHandle&) = delete;
         MemoryHandle& operator=(const MemoryHandle&) = delete;

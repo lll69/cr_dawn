@@ -27,8 +27,10 @@
 
 #include <cstring>
 #include <memory>
+#include <utility>
 
 #include "dawn/wire/WireServer.h"
+#include "src/dawn/wire/InlineSharedMemoryManager.h"
 #include "src/dawn/wire/server/Server.h"
 #include "src/utils/assert.h"
 #include "src/utils/compiler.h"
@@ -69,20 +71,107 @@ class InlineMemoryTransferService : public MemoryTransferService {
         }
     };
 
+#if DAWN_PLATFORM_IS(WINDOWS)
+    class MemoryHandleWithTransferBuffer : public MemoryHandleImpl {
+      public:
+        MemoryHandleWithTransferBuffer(
+            std::shared_ptr<InlineSharedMemoryManager> sharedMemoryManager,
+            const TransferBufferHandle& handle)
+            : mSharedMemoryManager(std::move(sharedMemoryManager)), mHandle(handle) {
+            // Keep the buffer alive on the server side even if the wire client destroys it.
+            [[maybe_unused]] uint32_t refCount = mSharedMemoryManager->GetBufferRef(mHandle.id);
+            DAWN_ASSERT(refCount == 1u || refCount == 2u);
+        }
+
+        ~MemoryHandleWithTransferBuffer() override {
+            if (mSharedBufferMemory != nullptr) {
+                mProcs->sharedBufferMemoryRelease(mSharedBufferMemory);
+            }
+            mSharedMemoryManager->ReleaseBuffer(mHandle.id);
+        }
+
+        WGPUBuffer TryWrapInBuffer(const DawnProcTable* procs,
+                                   WGPUDevice device,
+                                   const WGPUBufferDescriptor* descriptor) override {
+            WGPUSharedBufferMemoryFromWindowsHandleDescriptor windowsHandleDesc = {};
+            windowsHandleDesc.chain.sType = WGPUSType_SharedBufferMemoryFromWindowsHandleDescriptor;
+            windowsHandleDesc.handle = mSharedMemoryManager->GetBufferHandle(mHandle.id);
+            windowsHandleDesc.size = Align(static_cast<uint64_t>(mHandle.size),
+                                           kD3D12SharedBufferMemoryFileMappingHandleSizeAlignment);
+
+            WGPUSharedBufferMemoryDescriptor desc = {};
+            desc.nextInChain = &windowsHandleDesc.chain;
+
+            mProcs = procs;
+            mSharedBufferMemory = procs->deviceImportSharedBufferMemory(device, &desc);
+            if (mSharedBufferMemory == nullptr) {
+                return nullptr;
+            }
+
+            WGPUBuffer buffer =
+                procs->sharedBufferMemoryCreateBuffer(mSharedBufferMemory, descriptor);
+            if (buffer == nullptr) {
+                return nullptr;
+            }
+
+            WGPUSharedBufferMemoryBeginAccessDescriptor beginAccessDesc = {};
+            beginAccessDesc.initialized = true;
+            beginAccessDesc.fenceCount = 0;
+            if (procs->sharedBufferMemoryBeginAccess(mSharedBufferMemory, buffer,
+                                                     &beginAccessDesc) != WGPUStatus_Success) {
+                procs->bufferRelease(buffer);
+                return nullptr;
+            }
+
+            return buffer;
+        }
+
+      private:
+        std::shared_ptr<InlineSharedMemoryManager> mSharedMemoryManager;
+        TransferBufferHandle mHandle;
+        WGPUSharedBufferMemory mSharedBufferMemory = nullptr;
+        raw_ptr<const DawnProcTable> mProcs = nullptr;
+    };
+#endif  // DAWN_PLATFORM_IS(WINDOWS)
+
     InlineMemoryTransferService() {}
+    explicit InlineMemoryTransferService(
+        std::shared_ptr<InlineSharedMemoryManager> sharedMemoryManager)
+        : mSharedMemoryManager(std::move(sharedMemoryManager)) {}
     ~InlineMemoryTransferService() override = default;
 
     std::unique_ptr<MemoryHandle> DeserializeMemoryHandle(
         std::span<const std::byte> creationData) override {
-        if (!creationData.empty()) {
-            return nullptr;
+        if (creationData.empty()) {
+            return std::make_unique<MemoryHandleImpl>();
         }
-        return std::make_unique<MemoryHandleImpl>();
+#if DAWN_PLATFORM_IS(WINDOWS)
+        if (mSharedMemoryManager != nullptr &&
+            creationData.size() == sizeof(TransferBufferHandle)) {
+            TransferBufferHandle handle;
+            std::ranges::copy(
+                creationData.subspan(0, sizeof(TransferBufferHandle)),
+                std::as_writable_bytes(std::span<TransferBufferHandle, 1>(&handle, 1)).begin());
+            if (mSharedMemoryManager->HasBuffer(handle.id)) {
+                return std::make_unique<MemoryHandleWithTransferBuffer>(mSharedMemoryManager,
+                                                                        handle);
+            }
+        }
+#endif
+        return nullptr;
     }
+
+  private:
+    std::shared_ptr<InlineSharedMemoryManager> mSharedMemoryManager;
 };
 
 std::unique_ptr<MemoryTransferService> CreateInlineMemoryTransferService() {
     return std::make_unique<InlineMemoryTransferService>();
+}
+
+std::unique_ptr<MemoryTransferService> CreateInlineMemoryTransferService(
+    std::shared_ptr<InlineSharedMemoryManager> sharedMemoryManager) {
+    return std::make_unique<InlineMemoryTransferService>(std::move(sharedMemoryManager));
 }
 
 }  // namespace dawn::wire::server
