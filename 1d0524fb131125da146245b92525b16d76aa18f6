@@ -70,6 +70,30 @@
       },
       "revId": "1d0524fb131125da146245b92525b16d76aa18f6",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2832c50f_e7a28c47",
+        "filename": "src/utils/span_tests.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-12T07:50:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "25ac1078_3309d0a0",
+      "range": {
+        "startLine": 388,
+        "startChar": 20,
+        "endLine": 388,
+        "endChar": 21
+      },
+      "revId": "1d0524fb131125da146245b92525b16d76aa18f6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
