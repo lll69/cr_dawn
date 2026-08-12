@@ -16,6 +16,23 @@
       "message": "Testing this out before actually attempting to land.",
       "revId": "136a638288291d61b1925d93549e399d2c5c4658",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb89f7d7_2d9b829e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000193
+      },
+      "writtenOn": "2026-08-12T22:11:01Z",
+      "side": 1,
+      "message": "It does look like this is the culprit after all. Without this revert applied, 5/10 context_lost tasks I triggered on Mac/M2/ASAN ran into issues in `ContextLost_WebGPUStressRequestDeviceAndRemoveLoop`. With this revert applied, 0/10 tasks had issues in that test.",
+      "revId": "136a638288291d61b1925d93549e399d2c5c4658",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
