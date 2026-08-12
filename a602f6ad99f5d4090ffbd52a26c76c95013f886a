@@ -1,0 +1,56 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3cf2a78_7c1eecf6",
+        "filename": "src/tint/lang/core/ir/instruction.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2026-08-12T16:15:53Z",
+      "side": 1,
+      "message": "Why not? Is there ever a case where a cloned memory op wouldn\u0027t have the same alignment guarantees?",
+      "revId": "a602f6ad99f5d4090ffbd52a26c76c95013f886a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a93bf2f3_b40e46c0",
+        "filename": "src/tint/lang/core/ir/structural_validator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2066,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2026-08-12T16:15:53Z",
+      "side": 1,
+      "message": "Nit: tint::IsPowerOfTwo",
+      "fixSuggestions": [
+        {
+          "fixId": "68c8aa41_fe9fc488",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/tint/lang/core/ir/structural_validator.cc",
+              "range": {
+                "startLine": 2066,
+                "startChar": 0,
+                "endLine": 2067,
+                "endChar": 0
+              },
+              "replacement": "        if (!tint::IsPowerOfTwo(align_val)) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a602f6ad99f5d4090ffbd52a26c76c95013f886a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
