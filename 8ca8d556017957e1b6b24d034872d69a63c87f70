@@ -34,6 +34,24 @@
       "parentUuid": "b293561d_dfa21e8d",
       "revId": "8ca8d556017957e1b6b24d034872d69a63c87f70",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83389bbc_24ca4b6d",
+        "filename": "src/tint/lang/core/ir/transform/decompose_access.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2026-08-12T19:03:19Z",
+      "side": 1,
+      "message": "I don\u0027t mind the test churn personally since it should only affect the unit tests for this transform.\n\nBut also it\u0027s fine to remove the optionality later if you prefer.",
+      "parentUuid": "b5dc4232_42aa6ef7",
+      "revId": "8ca8d556017957e1b6b24d034872d69a63c87f70",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
