@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a952627b_961618c9",
+        "filename": "src/dawn/native/CompilationMessages.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-12T16:07:13Z",
+      "side": 1,
+      "message": "size_t",
+      "revId": "f84115412aba8b31d98b5c50bfc39b1c7ed42316",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ea53135_acf382c7",
+        "filename": "src/dawn/native/CompilationMessages.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-12T16:07:13Z",
+      "side": 1,
+      "message": "Update comment",
+      "revId": "f84115412aba8b31d98b5c50bfc39b1c7ed42316",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
