@@ -16,6 +16,23 @@
       "message": "PTAL, thanks!",
       "revId": "ec56d5ba3bb5d3a7aea0a348a88d0f39014e73e9",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79a207e5_9f10c554",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-12T08:59:27Z",
+      "side": 1,
+      "message": "I\u0027ll wait for Antonio\u0027s review on this. I don\u0027t remember if we are allowed to distribute the Agility SDK in Chromium builds automatically.",
+      "revId": "ec56d5ba3bb5d3a7aea0a348a88d0f39014e73e9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
