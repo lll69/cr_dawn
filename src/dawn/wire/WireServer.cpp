@@ -27,6 +27,8 @@
 
 #include "dawn/wire/WireServer.h"
 
+#include <memory>
+
 #include "src/dawn/wire/server/Server.h"
 
 namespace dawn::wire {
@@ -85,6 +87,13 @@ MemoryTransferService::~MemoryTransferService() = default;
 MemoryTransferService::MemoryHandle::MemoryHandle() = default;
 
 MemoryTransferService::MemoryHandle::~MemoryHandle() = default;
+
+WGPUBuffer MemoryTransferService::MemoryHandle::TryWrapInBuffer(const DawnProcTable*,
+                                                                WGPUDevice,
+                                                                const WGPUBufferDescriptor*) {
+    return nullptr;
+}
+
 }  // namespace server
 
 }  // namespace dawn::wire

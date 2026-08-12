@@ -100,6 +100,8 @@ class Device final : public RefCountedWithExternalCount<ObjectWithEventsBase> {
 
     void APIDestroy();
 
+    bool APICanImportTransferBufferFromWire() const;
+
   private:
     void WillDropLastExternalRef() override;
     template <typename Event,

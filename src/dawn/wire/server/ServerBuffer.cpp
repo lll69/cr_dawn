@@ -117,29 +117,54 @@ WireResult Server::DoDeviceCreateBuffer(Known<WGPUDevice> device,
     // Create and register the buffer object.
     Reserved<WGPUBuffer> buffer;
     WIRE_TRY(Allocate(&buffer, bufferHandle));
-    buffer->handle = mProcs->deviceCreateBuffer(device->handle, descriptor);
     buffer->usage = descriptor->usage;
     buffer->mappedAtCreation = (descriptor->mappedAtCreation != 0u);
 
-    // A null buffer indicates that mapping-at-creation failed inside createBuffer. Unmark the
-    // buffer as allocated so we will skip freeing it.
+    bool isMappable =
+        descriptor->mappedAtCreation != 0u ||
+        (descriptor->usage & (WGPUBufferUsage_MapRead | WGPUBufferUsage_MapWrite)) != 0u;
+
+    if (!isMappable) {
+        buffer->handle = mProcs->deviceCreateBuffer(device->handle, descriptor);
+        return WireResult::Success;
+    }
+
+    auto memoryHandle = mMemoryTransferService->DeserializeMemoryHandle(memoryHandleCreateInfo);
+
+    if (memoryHandle != nullptr && memoryHandle->UseTransferBuffer()) {
+        // Disallow transfer buffers for usages vulnerable to TOCTOU bypassing GPU validation.
+        constexpr WGPUBufferUsage kDisallowedForTransfer =
+            WGPUBufferUsage_Indirect | WGPUBufferUsage_Index;
+        if (descriptor->usage & kDisallowedForTransfer) {
+            return WireResult::FatalError;
+        }
+        WGPUBuffer wgpuBuffer =
+            memoryHandle->TryWrapInBuffer(mProcs.get(), device->handle, descriptor);
+        if (wgpuBuffer == nullptr) {
+            return WireResult::FatalError;
+        }
+        buffer->handle = wgpuBuffer;
+        return buffer->mapState.Use([&](auto mapState) {
+            mapState->memoryHandle = std::move(memoryHandle);
+            return WireResult::Success;
+        });
+    }
+
+    // Create the buffer so the object owns a valid handle that can be released during teardown,
+    // even when handle deserialization failed. A null buffer indicates that mapping-at-creation
+    // failed inside createBuffer, so unmark the buffer as allocated to skip freeing it.
+    buffer->handle = mProcs->deviceCreateBuffer(device->handle, descriptor);
     if (buffer->handle == nullptr) {
         DAWN_ASSERT(descriptor->mappedAtCreation);
         buffer->state = AllocationState::Reserved;
         return WireResult::Success;
     }
 
-    bool isMappable =
-        descriptor->mappedAtCreation != 0u ||
-        (descriptor->usage & (WGPUBufferUsage_MapRead | WGPUBufferUsage_MapWrite)) != 0u;
-
-    std::unique_ptr<MemoryTransferService::MemoryHandle> memoryHandle = nullptr;
-    if (isMappable) {
-        memoryHandle = mMemoryTransferService->DeserializeMemoryHandle(memoryHandleCreateInfo);
-        if (memoryHandle == nullptr) {
-            return WireResult::FatalError;
-        }
+    // Report the handle deserialization failure now that the buffer holds a valid handle.
+    if (memoryHandle == nullptr) {
+        return WireResult::FatalError;
     }
+
     return buffer->mapState.Use([&](auto mapState) {
         mapState->memoryHandle = std::move(memoryHandle);
         return WireResult::Success;
@@ -153,30 +178,31 @@ WireResult Server::DoBufferUpdateMappedData(Known<WGPUBuffer> buffer,
     if (size == WGPU_WHOLE_MAP_SIZE) {
         return WireResult::FatalError;
     }
-    std::byte* mappedData =
-        static_cast<std::byte*>(mProcs->bufferGetMappedRange(buffer->handle, offset, size));
-
-    // There are a few valid reasons why getting the mapped range would fail here:
-    //  - The buffer was implicitly unmapped because of a device.Destroy() call.
-    //  - The buffer was an error buffer created just to replace an OOM mappedAtCreation buffer.
-    // Unfortunately validating exactly that the failure is due to a valid reason and not
-    // another is difficult, so we return WireResult::Success even for misuses of the wire
-    // protocol (like a size being larger than the buffer's size, etc).
-    if (mappedData == nullptr) {
-        return WireResult::Success;
-    }
-
-    // SAFETY: If GetMappedRange returns non-null, it points to at least `size` valid bytes.
-    Span<std::byte> DAWN_UNSAFE_BUFFERS(mappedRange{mappedData, size});
 
     return buffer->mapState.Use([&](auto mapState) {
-        // However it is easy to check for misuses of the wire protocol to UpdateMappedData without
-        // a MemoryHandle.
         if (!mapState->memoryHandle) {
             return WireResult::FatalError;
         }
+        // Transfer buffers are directly shared; no deserialization needed.
+        if (mapState->memoryHandle->UseTransferBuffer()) {
+            return WireResult::Success;
+        }
 
-        // Deserialize the flush info and flush updated data from the handle into mappedRange.
+        std::byte* mappedData =
+            static_cast<std::byte*>(mProcs->bufferGetMappedRange(buffer->handle, offset, size));
+
+        // There are a few valid reasons why getting the mapped range would fail here:
+        //  - The buffer was implicitly unmapped because of a device.Destroy() call.
+        //  - The buffer was an error buffer created just to replace an OOM mappedAtCreation buffer.
+        // Unfortunately validating exactly that the failure is due to a valid reason and not
+        // another is difficult, so we return WireResult::Success even for misuses of the wire
+        // protocol (like a size being larger than the buffer's size, etc).
+        if (mappedData == nullptr) {
+            return WireResult::Success;
+        }
+
+        // SAFETY: If GetMappedRange returns non-null, it points to at least `size` valid bytes.
+        Span<std::byte> DAWN_UNSAFE_BUFFERS(mappedRange{mappedData, size});
         if (!mapState->memoryHandle->DeserializeDataUpdate(writeDataUpdateInfo, offset, size,
                                                            mappedRange)) {
             return WireResult::FatalError;
@@ -219,6 +245,11 @@ void Server::OnBufferMapAsyncCallback(MapUserdata* data,
             Span<const std::byte> DAWN_UNSAFE_BUFFERS(mappedRange{mappedData, data->size});
 
             buffer->mapState.Use([&](auto mapState) {
+                // Transfer buffers are directly shared; no read update serialization needed.
+                if (mapState->memoryHandle && mapState->memoryHandle->UseTransferBuffer()) {
+                    SerializeCommand(cmd);
+                    return;
+                }
                 size_t dataUpdateInfoLength =
                     mapState->memoryHandle->GetSerializeDataUpdateSize(data->offset, data->size);
                 // SAFETY: This Span is NEVER supposed to be read/serialized, so nullptr is fine.

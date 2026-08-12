@@ -299,6 +299,11 @@ bool Device::APIHasFeature(wgpu::FeatureName feature) const {
     return mLimitsAndFeatures.HasFeature(feature);
 }
 
+bool Device::APICanImportTransferBufferFromWire() const {
+    return GetClient()->GetUseTransferBuffer() &&
+           mLimitsAndFeatures.HasFeature(wgpu::FeatureName::SharedBufferMemoryFromWindowsHandle);
+}
+
 void Device::APIGetFeatures(SupportedFeatures* features) const {
     mLimitsAndFeatures.ToSupportedFeatures(features);
 }
