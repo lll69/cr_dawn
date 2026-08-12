@@ -71,6 +71,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "10853656_c09351b7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002266
+      },
+      "writtenOn": "2026-08-12T14:38:44Z",
+      "side": 1,
+      "message": "I\u0027ve switched this CL to just subgroup_size_control enabling subgroups.",
+      "parentUuid": "09ce7fe2_9a394fc9",
+      "revId": "3bd5178fa1675de4da2c19b516bc723dceddfb1a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "150d2381_aeb2782d",
