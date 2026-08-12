@@ -18,6 +18,23 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "58feda6b_ee7b44d2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002266
+      },
+      "writtenOn": "2026-08-12T01:20:15Z",
+      "side": 1,
+      "message": "https://github.com/gpuweb/cts/pull/4693 will address the CTS failures.",
+      "revId": "3bd5178fa1675de4da2c19b516bc723dceddfb1a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "150d2381_aeb2782d",
