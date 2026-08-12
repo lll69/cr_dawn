@@ -16,6 +16,24 @@
       "message": "lgtm but I guess there\u0027s a merge conflict in d3d12?",
       "revId": "99917547cefc7dc98b40ae4b4dd95be353908443",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03270af7_bfdcd100",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000193
+      },
+      "writtenOn": "2026-08-12T22:24:45Z",
+      "side": 1,
+      "message": "Since I suspect this is just causing an existing issue to become more visible, I\u0027ll also investigate a forward fix.",
+      "parentUuid": "9b3a9edf_f8d69f40",
+      "revId": "99917547cefc7dc98b40ae4b4dd95be353908443",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
