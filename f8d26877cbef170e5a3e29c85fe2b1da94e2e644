@@ -24,6 +24,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bdf247d8_54ece197",
+        "filename": "src/dawn/native/opengl/SharedFenceEGL.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 4889860
+      },
+      "writtenOn": "2026-08-12T16:34:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed5e89f7_e038d4b7",
+      "range": {
+        "startLine": 52,
+        "startChar": 4,
+        "endLine": 56,
+        "endChar": 6
+      },
+      "revId": "f8d26877cbef170e5a3e29c85fe2b1da94e2e644",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7bfc4db3_998ef998",
@@ -47,6 +71,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6050723_63e1e4ca",
+        "filename": "src/dawn/native/opengl/UtilsEGL.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 4889860
+      },
+      "writtenOn": "2026-08-12T16:34:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7bfc4db3_998ef998",
+      "range": {
+        "startLine": 109,
+        "startChar": 0,
+        "endLine": 112,
+        "endChar": 76
+      },
+      "revId": "f8d26877cbef170e5a3e29c85fe2b1da94e2e644",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8df65334_eb82171c",
@@ -60,6 +108,30 @@
       "writtenOn": "2026-08-12T07:52:14Z",
       "side": 1,
       "message": "nit: just `Span` since we are in the `dawn` namespace. Ditto in other places.",
+      "range": {
+        "startLine": 54,
+        "startChar": 53,
+        "endLine": 54,
+        "endChar": 59
+      },
+      "revId": "f8d26877cbef170e5a3e29c85fe2b1da94e2e644",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a16ea27_a59c7a48",
+        "filename": "src/dawn/native/opengl/UtilsEGL.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 4889860
+      },
+      "writtenOn": "2026-08-12T16:34:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8df65334_eb82171c",
       "range": {
         "startLine": 54,
         "startChar": 53,
