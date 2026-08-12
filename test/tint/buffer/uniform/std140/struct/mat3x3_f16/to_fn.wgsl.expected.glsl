@@ -67,5 +67,5 @@ void main() {
   b(v_10(256u));
   c(v_2(264u));
   d(tint_bitcast_to_16bit(v_1.inner[1u].xy).xyz.zxy);
-  e(tint_bitcast_to_16bit(v_1.inner[1u].xy).xyz.zxy.x);
+  e(tint_bitcast_to_16bit(v_1.inner[1u].xy).xyz.z);
 }

@@ -75,6 +75,6 @@ void f() {
   b(v_17);
   c(v_1(264u));
   d(tint_bitcast_to_f16(u[1u].xy).ywxz);
-  e(tint_bitcast_to_f16(u[1u].xy).ywxz.x);
+  e(tint_bitcast_to_f16(u[1u].xy).y);
 }
 

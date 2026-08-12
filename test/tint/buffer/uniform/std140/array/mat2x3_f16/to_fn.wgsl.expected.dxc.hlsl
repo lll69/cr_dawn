@@ -60,6 +60,6 @@ void f() {
   float16_t v_11 = a(v_10);
   float16_t v_12 = (v_11 + b(v_1(16u)));
   float16_t v_13 = (v_12 + c(tint_bitcast_to_f16(u[1u].xy).xyz.zxy));
-  s.Store<float16_t>(0u, (v_13 + d(tint_bitcast_to_f16(u[1u].xy).xyz.zxy.x)));
+  s.Store<float16_t>(0u, (v_13 + d(tint_bitcast_to_f16(u[1u].xy).xyz.z)));
 }
 

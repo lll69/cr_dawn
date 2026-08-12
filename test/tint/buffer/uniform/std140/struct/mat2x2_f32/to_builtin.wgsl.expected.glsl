@@ -15,5 +15,5 @@ layout(local_size_x = 1, local_size_y = 1, local_size_z = 1) in;
 void main() {
   mat2 t = transpose(v_1(264u));
   float l = length(uintBitsToFloat(v.inner[1u].xy).yx);
-  float a = abs(uintBitsToFloat(v.inner[1u].xy).yx.x);
+  float a = abs(uintBitsToFloat(v.inner[1u].xy).y);
 }

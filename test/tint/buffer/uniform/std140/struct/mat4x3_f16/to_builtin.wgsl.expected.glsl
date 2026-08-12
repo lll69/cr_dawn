@@ -25,5 +25,5 @@ layout(local_size_x = 1, local_size_y = 1, local_size_z = 1) in;
 void main() {
   f16mat3x4 t = transpose(v_1(264u));
   float16_t l = length(tint_bitcast_to_16bit(v.inner[1u].xy).xyz.zxy);
-  float16_t a = abs(tint_bitcast_to_16bit(v.inner[1u].xy).xyz.zxy.x);
+  float16_t a = abs(tint_bitcast_to_16bit(v.inner[1u].xy).xyz.z);
 }

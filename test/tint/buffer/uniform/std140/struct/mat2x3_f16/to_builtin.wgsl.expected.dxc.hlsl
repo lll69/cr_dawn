@@ -20,6 +20,6 @@ matrix<float16_t, 2, 3> v_1(uint start_byte_offset) {
 void f() {
   matrix<float16_t, 3, 2> t = transpose(v_1(264u));
   float16_t l = length(tint_bitcast_to_f16(u[1u].xy).xyz.zxy);
-  float16_t a = abs(tint_bitcast_to_f16(u[1u].xy).xyz.zxy.x);
+  float16_t a = abs(tint_bitcast_to_f16(u[1u].xy).xyz.z);
 }
 

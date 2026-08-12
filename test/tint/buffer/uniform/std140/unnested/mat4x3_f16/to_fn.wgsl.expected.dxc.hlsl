@@ -44,6 +44,6 @@ void f() {
   b(tint_bitcast_to_f16(u[0u].zw).xyz);
   b(tint_bitcast_to_f16(u[0u].zw).xyz.zxy);
   c(tint_bitcast_to_f16_1(u[0u].z).x);
-  c(tint_bitcast_to_f16(u[0u].zw).xyz.zxy.x);
+  c(tint_bitcast_to_f16(u[0u].zw).xyz.z);
 }
 

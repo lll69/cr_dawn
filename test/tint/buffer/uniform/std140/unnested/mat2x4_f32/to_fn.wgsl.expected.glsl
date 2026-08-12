@@ -20,5 +20,5 @@ void main() {
   b(uintBitsToFloat(v_1.inner[1u]).ywxz);
   uvec4 v_3 = v_1.inner[1u];
   c(uintBitsToFloat(v_3.x));
-  c(uintBitsToFloat(v_1.inner[1u]).ywxz.x);
+  c(uintBitsToFloat(v_1.inner[1u]).y);
 }

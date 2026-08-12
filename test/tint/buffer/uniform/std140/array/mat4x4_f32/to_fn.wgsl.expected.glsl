@@ -46,5 +46,5 @@ void main() {
   float v_7 = a(v_4(0u));
   float v_8 = (v_7 + b(v_3(64u)));
   float v_9 = (v_8 + c(uintBitsToFloat(v_1.inner[4u]).ywxz));
-  v_2.inner = (v_9 + d(uintBitsToFloat(v_1.inner[4u]).ywxz.x));
+  v_2.inner = (v_9 + d(uintBitsToFloat(v_1.inner[4u]).y));
 }

@@ -37,5 +37,5 @@ void main() {
   b(tint_bitcast_to_16bit(v_1.inner[0u].zw).xyz.zxy);
   uvec4 v_13 = v_1.inner[0u];
   c(tint_bitcast_to_16bit_1(v_13.z).x);
-  c(tint_bitcast_to_16bit(v_1.inner[0u].zw).xyz.zxy.x);
+  c(tint_bitcast_to_16bit(v_1.inner[0u].zw).xyz.z);
 }

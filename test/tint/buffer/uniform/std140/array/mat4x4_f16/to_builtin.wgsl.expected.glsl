@@ -29,7 +29,7 @@ layout(local_size_x = 1, local_size_y = 1, local_size_z = 1) in;
 void main() {
   f16mat4 t = transpose(v_2(64u));
   float16_t l = length(tint_bitcast_to_16bit(v.inner[0u].zw).ywxz);
-  float16_t a = abs(tint_bitcast_to_16bit(v.inner[0u].zw).ywxz.x);
+  float16_t a = abs(tint_bitcast_to_16bit(v.inner[0u].zw).y);
   float16_t v_13 = (t[0u].x + float16_t(l));
   v_1.inner = (v_13 + float16_t(a));
 }
