@@ -52,6 +52,24 @@
       "parentUuid": "b5dc4232_42aa6ef7",
       "revId": "8ca8d556017957e1b6b24d034872d69a63c87f70",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27633738_84a066e4",
+        "filename": "src/tint/lang/core/ir/transform/decompose_access.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1002266
+      },
+      "writtenOn": "2026-08-12T20:53:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "83389bbc_24ca4b6d",
+      "revId": "8ca8d556017957e1b6b24d034872d69a63c87f70",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
