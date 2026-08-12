@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f9fd2fe_b0367d47",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5078134
+      },
+      "writtenOn": "2026-08-12T01:18:49Z",
+      "side": 1,
+      "message": "I forgot to use `git cl format` before submitting. Amended the commit. Apologize for that. I will try to use `git cl upload` next time...",
+      "revId": "1efb25c0f743c2b815734d74a30b20688ff6a149",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
