@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b3a9edf_f8d69f40",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-08-12T22:22:41Z",
+      "side": 1,
+      "message": "lgtm but I guess there\u0027s a merge conflict in d3d12?",
+      "revId": "99917547cefc7dc98b40ae4b4dd95be353908443",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
