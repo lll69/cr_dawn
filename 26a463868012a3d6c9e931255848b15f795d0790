@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d55bdf5c_33fd11ad",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-08-12T21:53:09Z",
+      "side": 1,
+      "message": "metadata fields like \"Bug\" should be in the \"last paragraph\" to make sure they\u0027re picked up",
+      "revId": "26a463868012a3d6c9e931255848b15f795d0790",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7078068_fa3ea716",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-08-12T21:53:09Z",
+      "side": 1,
+      "message": "LGTM, I don\u0027t see any references in skia or chrome in codesearch",
+      "revId": "26a463868012a3d6c9e931255848b15f795d0790",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
