@@ -31,6 +31,7 @@
 #include <cstdint>
 
 namespace dawn {
+class ArenaAllocator;
 template <typename T>
 class Ref;
 }  // namespace dawn

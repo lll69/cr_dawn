@@ -28,8 +28,10 @@
 #ifndef SRC_DAWN_NATIVE_PASSRESOURCEUSAGETRACKER_H_
 #define SRC_DAWN_NATIVE_PASSRESOURCEUSAGETRACKER_H_
 
+#include "absl/container/btree_map.h"
+#include "absl/container/btree_set.h"
 #include "absl/container/flat_hash_map.h"
-#include "absl/container/flat_hash_set.h"
+#include "src/dawn/common/ArenaAllocator.h"
 #include "src/dawn/common/ityp_vector.h"
 #include "src/dawn/native/IntegerTypes.h"
 #include "src/dawn/native/PassResourceUsage.h"
@@ -48,7 +50,7 @@ using QueryAvailabilityMap = absl::flat_hash_map<QuerySetBase*, ityp::vector<Que
 // Helper class to build SyncScopeResourceUsages
 class SyncScopeUsageTracker {
   public:
-    SyncScopeUsageTracker();
+    explicit SyncScopeUsageTracker(ArenaAllocator* arena);
     SyncScopeUsageTracker(SyncScopeUsageTracker&&);
     ~SyncScopeUsageTracker();
 
@@ -79,9 +81,16 @@ class SyncScopeUsageTracker {
   private:
     void MergeTextureUsage(TextureBase* texture, const TextureSubresourceSyncInfo& textureSyncInfo);
 
-    absl::flat_hash_map<BufferBase*, BufferSyncInfo> mBufferSyncInfos;
-    absl::flat_hash_map<TextureBase*, TextureSubresourceSyncInfo> mTextureSyncInfos;
-    absl::flat_hash_set<ExternalTextureBase*> mExternalTextureUsages;
+    template <typename Key, typename Value, typename Compare = std::less<Key>>
+    using ArenaMap =
+        absl::btree_map<Key, Value, Compare, ArenaStlAllocator<std::pair<const Key, Value>>>;
+    template <typename Key, typename Compare = std::less<Key>>
+    using ArenaSet = absl::btree_set<Key, Compare, ArenaStlAllocator<Key>>;
+
+    raw_ptr<ArenaAllocator> mArena = nullptr;
+    ArenaMap<BufferBase*, BufferSyncInfo> mBufferSyncInfos;
+    ArenaMap<TextureBase*, TextureSubresourceSyncInfo> mTextureSyncInfos;
+    ArenaSet<ExternalTextureBase*> mExternalTextureUsages;
     raw_ptr<ResourceTableBase> mUsedResourceTable = nullptr;
 };
 
@@ -105,7 +114,7 @@ class ComputePassResourceUsageTracker {
 // Helper class to build RenderPassResourceUsages
 class RenderPassResourceUsageTracker : public SyncScopeUsageTracker {
   public:
-    RenderPassResourceUsageTracker();
+    explicit RenderPassResourceUsageTracker(ArenaAllocator* arena);
     RenderPassResourceUsageTracker(RenderPassResourceUsageTracker&&);
     ~RenderPassResourceUsageTracker();
 

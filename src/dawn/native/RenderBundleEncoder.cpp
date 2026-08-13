@@ -125,10 +125,12 @@ RenderBundleEncoder::RenderBundleEncoder(
     : RenderEncoderBase(device,
                         descriptor->label,
                         &mBundleEncodingContext,
+                        RenderPassResourceUsageTracker(&mArenaAllocator),
                         device->GetOrCreateAttachmentState(descriptor),
                         descriptor->depthReadOnly,
                         descriptor->stencilReadOnly),
-      mBundleEncodingContext(device, this) {
+      mBundleEncodingContext(device, this),
+      mArenaAllocator(device->GetMemoryBlockAllocator()) {
     GetObjectTrackingList()->Track(this);
 
     // Gather the resource table information.
@@ -142,7 +144,8 @@ RenderBundleEncoder::RenderBundleEncoder(
 
 RenderBundleEncoder::RenderBundleEncoder(DeviceBase* device, ErrorTag errorTag, StringView label)
     : RenderEncoderBase(device, &mBundleEncodingContext, errorTag, label),
-      mBundleEncodingContext(device, errorTag) {}
+      mBundleEncodingContext(device, errorTag),
+      mArenaAllocator(device->GetMemoryBlockAllocator()) {}
 
 RenderBundleEncoder::~RenderBundleEncoder() {
     mEncodingContext = nullptr;

@@ -1299,7 +1299,9 @@ Ref<CommandEncoder> CommandEncoder::MakeError(DeviceBase* device, StringView lab
 
 CommandEncoder::CommandEncoder(DeviceBase* device,
                                const UnpackedPtr<CommandEncoderDescriptor>& descriptor)
-    : ApiObjectBase(device, descriptor->label), mEncodingContext(device, this) {
+    : ApiObjectBase(device, descriptor->label),
+      mEncodingContext(device, this),
+      mArenaAllocator(device->GetMemoryBlockAllocator()) {
     GetObjectTrackingList()->Track(this);
 
     auto* internalUsageDesc = descriptor.Get<DawnEncoderInternalUsageDescriptor>();
@@ -1313,7 +1315,8 @@ CommandEncoder::CommandEncoder(DeviceBase* device,
 CommandEncoder::CommandEncoder(DeviceBase* device, ObjectBase::ErrorTag tag, StringView label)
     : ApiObjectBase(device, tag, label),
       mEncodingContext(device, tag),
-      mUsageValidationMode(UsageValidationMode::Default) {}
+      mUsageValidationMode(UsageValidationMode::Default),
+      mArenaAllocator(device->GetMemoryBlockAllocator()) {}
 
 ObjectType CommandEncoder::GetType() const {
     return ObjectType::CommandEncoder;
@@ -1343,6 +1346,10 @@ void CommandEncoder::TrackUsedQuerySet(QuerySetBase* querySet) {
 
 ityp::vector<PassIndex, IndirectDrawMetadata> CommandEncoder::AcquireIndirectDrawMetadata() {
     return mEncodingContext.AcquireIndirectDrawMetadata();
+}
+
+ArenaAllocator* CommandEncoder::GetArenaAllocator() {
+    return &mArenaAllocator;
 }
 
 // Implementation of the API's command recording methods
@@ -1418,7 +1425,7 @@ Ref<RenderPassEncoder> CommandEncoder::BeginRenderPass(const RenderPassDescripto
     DeviceBase* device = GetDevice();
     DAWN_ASSERT(device->IsLockedByCurrentThreadIfNeeded());
 
-    RenderPassResourceUsageTracker usageTracker;
+    RenderPassResourceUsageTracker usageTracker(&mArenaAllocator);
 
     bool depthReadOnly = false;
     bool stencilReadOnly = false;

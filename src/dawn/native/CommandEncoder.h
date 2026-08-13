@@ -28,11 +28,13 @@
 #ifndef SRC_DAWN_NATIVE_COMMANDENCODER_H_
 #define SRC_DAWN_NATIVE_COMMANDENCODER_H_
 
+#include <memory>
 #include <string>
 #include <vector>
 
 #include "absl/container/flat_hash_set.h"
 #include "partition_alloc/pointers/raw_ptr.h"
+#include "src/dawn/common/ArenaAllocator.h"
 #include "src/dawn/common/StackAllocated.h"
 #include "src/dawn/native/EncodingContext.h"
 #include "src/dawn/native/Error.h"
@@ -110,6 +112,8 @@ class CommandEncoder final : public ApiObjectBase {
     ResultOrError<Ref<CommandBufferBase>> Finish(
         const CommandBufferDescriptor* descriptor = nullptr);
 
+    ArenaAllocator* GetArenaAllocator();
+
     // `InternalUsageScope` is a scoped class that temporarily changes validation such that the
     // command encoder includes internal resource usages.
     friend class InternalUsageScope;
@@ -128,7 +132,6 @@ class CommandEncoder final : public ApiObjectBase {
 
     [[nodiscard]] InternalUsageScope MakeInternalUsageScope();
 
-
   private:
     CommandEncoder(DeviceBase* device, const UnpackedPtr<CommandEncoderDescriptor>& descriptor);
     CommandEncoder(DeviceBase* device, ObjectBase::ErrorTag tag, StringView label);
@@ -145,6 +148,7 @@ class CommandEncoder final : public ApiObjectBase {
     uint64_t mDebugGroupStackSize = 0;
 
     UsageValidationMode mUsageValidationMode = UsageValidationMode::Default;
+    ArenaAllocator mArenaAllocator;
 };
 
 }  // namespace dawn::native

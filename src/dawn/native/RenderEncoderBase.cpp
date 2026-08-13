@@ -48,10 +48,12 @@ namespace dawn::native {
 RenderEncoderBase::RenderEncoderBase(DeviceBase* device,
                                      StringView label,
                                      EncodingContext* encodingContext,
+                                     RenderPassResourceUsageTracker usageTracker,
                                      Ref<AttachmentState> attachmentState,
                                      bool depthReadOnly,
                                      bool stencilReadOnly)
     : ProgrammableEncoder(device, label, encodingContext),
+      mUsageTracker(std::move(usageTracker)),
       mIndirectDrawMetadata(device->GetLimits()),
       mAttachmentState(std::move(attachmentState)),
       mDisableBaseVertex(device->IsToggleEnabled(Toggle::DisableBaseVertex)),
@@ -65,6 +67,7 @@ RenderEncoderBase::RenderEncoderBase(DeviceBase* device,
                                      ErrorTag errorTag,
                                      StringView label)
     : ProgrammableEncoder(device, encodingContext, errorTag, label),
+      mUsageTracker(nullptr),
       mIndirectDrawMetadata(device->GetLimits()),
       mDisableBaseVertex(device->IsToggleEnabled(Toggle::DisableBaseVertex)),
       mDisableBaseInstance(device->IsToggleEnabled(Toggle::DisableBaseInstance)) {}

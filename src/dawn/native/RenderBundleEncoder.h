@@ -28,6 +28,7 @@
 #ifndef SRC_DAWN_NATIVE_RENDERBUNDLEENCODER_H_
 #define SRC_DAWN_NATIVE_RENDERBUNDLEENCODER_H_
 
+#include "src/dawn/common/ArenaAllocator.h"
 #include "src/dawn/native/EncodingContext.h"
 #include "src/dawn/native/Error.h"
 #include "src/dawn/native/Forward.h"
@@ -76,6 +77,7 @@ class RenderBundleEncoder final : public RenderEncoderBase {
     RenderPassResourceUsage mUsages;
 
     bool mUsesResourceTable = false;
+    ArenaAllocator mArenaAllocator;
 };
 
 }  // namespace dawn::native

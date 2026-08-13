@@ -60,8 +60,9 @@ class ArenaAllocator : public NonCopyable {
         return new (mem) T(std::forward<Args>(args)...);
     }
 
-  private:
     void* AllocateBytes(size_t size, size_t alignment);
+
+  private:
     void AllocateNewBlock(size_t size, size_t alignment);
 
     struct BlockHeader {
@@ -72,6 +73,36 @@ class ArenaAllocator : public NonCopyable {
     raw_ptr<MemoryBlockAllocator> mPool = nullptr;
     raw_ptr<BlockHeader> mHeadBlock = nullptr;
     Span<std::byte> mCurrentBlockRemaining;
+};
+
+// STL-compatible allocator adapter so that std and absl containers can allocate memory from an
+// ArenaAllocator.
+template <typename T>
+class ArenaStlAllocator {
+  public:
+    using value_type = T;
+
+    explicit ArenaStlAllocator(ArenaAllocator* arena) : mArena(arena) {}
+
+    template <typename U>
+    ArenaStlAllocator(const ArenaStlAllocator<U>& other) : mArena(other.mArena) {}
+
+    T* allocate(size_t n) {
+        return static_cast<T*>(mArena->AllocateBytes(n * sizeof(T), alignof(T)));
+    }
+
+    void deallocate(T*, size_t) noexcept {}
+
+    template <typename U>
+    bool operator==(const ArenaStlAllocator<U>& other) const {
+        return mArena == other.mArena;
+    }
+    template <typename U>
+    bool operator!=(const ArenaStlAllocator<U>& other) const {
+        return mArena != other.mArena;
+    }
+
+    raw_ptr<ArenaAllocator> mArena = nullptr;
 };
 
 }  // namespace dawn

@@ -41,7 +41,14 @@
 
 namespace dawn::native {
 
-SyncScopeUsageTracker::SyncScopeUsageTracker() = default;
+SyncScopeUsageTracker::SyncScopeUsageTracker(ArenaAllocator* arena)
+    : mArena(arena),
+      mBufferSyncInfos(ArenaMap<BufferBase*, BufferSyncInfo>::key_compare(),
+                       ArenaMap<BufferBase*, BufferSyncInfo>::allocator_type(arena)),
+      mTextureSyncInfos(ArenaMap<TextureBase*, TextureSubresourceSyncInfo>::key_compare(),
+                        ArenaMap<TextureBase*, TextureSubresourceSyncInfo>::allocator_type(arena)),
+      mExternalTextureUsages(ArenaSet<ExternalTextureBase*>::key_compare(),
+                             ArenaSet<ExternalTextureBase*>::allocator_type(arena)) {}
 
 SyncScopeUsageTracker::SyncScopeUsageTracker(SyncScopeUsageTracker&&) = default;
 
@@ -306,7 +313,8 @@ ComputePassResourceUsage ComputePassResourceUsageTracker::AcquireResourceUsage()
     return std::move(mUsage);
 }
 
-RenderPassResourceUsageTracker::RenderPassResourceUsageTracker() = default;
+RenderPassResourceUsageTracker::RenderPassResourceUsageTracker(ArenaAllocator* arena)
+    : SyncScopeUsageTracker(arena) {}
 
 RenderPassResourceUsageTracker::RenderPassResourceUsageTracker(RenderPassResourceUsageTracker&&) =
     default;
