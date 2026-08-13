@@ -78,9 +78,13 @@
                                 {% set userdata = 'userdata1' %}
                             //* User data is used to carry the JNI context (env) for use by the
                             //* callback.
+                            {% if member.type.name.get() in ['uncaptured error callback', 'device lost callback', 'logging callback'] %}
+                            UserData* userData1 = static_cast<UserData *>({{ userdata }});
+                            {% else %}
                             std::unique_ptr<UserData> userData1{static_cast<UserData *>({{ userdata }})};
-                            JNIEnv *env = NULL;
+                            {% endif %}
                             JavaVM* jvm = userData1->jvm;
+                            JNIEnv *env = NULL;
                             //* Deal with difference in signatures between Oracle's jni.h and Android's.
                             #ifdef _JAVASOFT_JNI_H_  //* Oracle's jni.h violates the JNI spec.
                                 jvm->AttachCurrentThread(reinterpret_cast<void**>(&env), NULL);
