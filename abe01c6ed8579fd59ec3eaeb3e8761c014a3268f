@@ -34,6 +34,23 @@
       "parentUuid": "5c7890ea_10f7635c",
       "revId": "abe01c6ed8579fd59ec3eaeb3e8761c014a3268f",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51720e10_da41b55f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-13T13:51:39Z",
+      "side": 1,
+      "message": "LGTM, you can press the \"Submit to CQ button\".\n\nIt would be nice to know which devices you found exhibiting this issue.",
+      "revId": "abe01c6ed8579fd59ec3eaeb3e8761c014a3268f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
