@@ -52,6 +52,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "507b64f1_3d5580b3",
+        "filename": "include/dawn/wire/Wire.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2026-08-13T10:51:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "91901966_ce1d6395",
+      "revId": "a70b50c12e5a1dedef87b20c05205061539e12b9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4c326fec_55caf3ce",
@@ -65,6 +83,24 @@
       "writtenOn": "2026-08-07T15:42:18Z",
       "side": 1,
       "message": "\"transfer manager\" is a Chromium concept. What\u0027s the essence of it? SharedMemoryManager maybe? Also I\u0027m surprised there is only a single one and not a client / server pair.",
+      "revId": "a70b50c12e5a1dedef87b20c05205061539e12b9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6dae15a9_a82fb478",
+        "filename": "include/dawn/wire/Wire.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2026-08-13T10:51:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4c326fec_55caf3ce",
       "revId": "a70b50c12e5a1dedef87b20c05205061539e12b9",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -103,6 +139,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e0f7ce3_900c0746",
+        "filename": "include/dawn/wire/WireClient.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2026-08-13T10:51:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2fe5db89_f6f712f4",
+      "revId": "a70b50c12e5a1dedef87b20c05205061539e12b9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a1115aa6_c5235950",
@@ -120,6 +174,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9ded9df_576a8134",
+        "filename": "include/dawn/wire/WireServer.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2026-08-13T10:51:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a1115aa6_c5235950",
+      "revId": "a70b50c12e5a1dedef87b20c05205061539e12b9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "821caec7_32de9d6c",
@@ -133,6 +205,24 @@
       "writtenOn": "2026-08-07T15:42:18Z",
       "side": 1,
       "message": "`dawn::native` shouldn\u0027t need to know anything about this. It\u0027s the wire that decide based on supported features if it will try to directly import the `MemoryHandle` as buffers or not. This and the changes to `dawn.json` should be able to be removed.",
+      "revId": "a70b50c12e5a1dedef87b20c05205061539e12b9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d83427b0_80a10321",
+        "filename": "src/dawn/native/Toggles.cpp",
+        "patchSetId": 21
+      },
+      "lineNbr": 915,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2026-08-13T10:51:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "821caec7_32de9d6c",
       "revId": "a70b50c12e5a1dedef87b20c05205061539e12b9",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -177,6 +267,48 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2fba00c6_7738bee1",
+        "filename": "src/dawn/wire/Wire.cpp",
+        "patchSetId": 21
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2026-08-13T10:51:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ddfb46a_42b8912e",
+      "revId": "a70b50c12e5a1dedef87b20c05205061539e12b9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fec36979_dc30603d",
+        "filename": "src/dawn/wire/Wire.cpp",
+        "patchSetId": 21
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2026-08-13T10:51:50Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "02db47be_01fe5386",
+      "range": {
+        "startLine": 66,
+        "startChar": 6,
+        "endLine": 66,
+        "endChar": 31
+      },
+      "revId": "a70b50c12e5a1dedef87b20c05205061539e12b9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c6eaef6a_463496c1",
@@ -194,6 +326,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "131d17b1_2adaf8a7",
+        "filename": "src/dawn/wire/client/Buffer.cpp",
+        "patchSetId": 21
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2026-08-13T10:51:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c6eaef6a_463496c1",
+      "revId": "a70b50c12e5a1dedef87b20c05205061539e12b9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "544c78d5_d2d9267d",
@@ -207,6 +357,30 @@
       "writtenOn": "2026-08-07T15:42:18Z",
       "side": 1,
       "message": "Isn\u0027t that always the case? Instead can we keep on the `Buffer` that is may be created by wrapping the `MemoryHandle`?\n\n`IsDataSharedWithServer` can be removed after that.",
+      "range": {
+        "startLine": 588,
+        "startChar": 64,
+        "endLine": 588,
+        "endChar": 86
+      },
+      "revId": "a70b50c12e5a1dedef87b20c05205061539e12b9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74998437_464748df",
+        "filename": "src/dawn/wire/client/Buffer.cpp",
+        "patchSetId": 21
+      },
+      "lineNbr": 588,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2026-08-13T10:51:50Z",
+      "side": 1,
+      "message": "We need `IsDataSharedWithServer` to pass the end2end tests that will fill the mapped data before checking the buffer data with `EXPECT_BUFFER_DATA` at the end of the test.",
+      "parentUuid": "544c78d5_d2d9267d",
       "range": {
         "startLine": 588,
         "startChar": 64,
@@ -257,6 +431,48 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "19e9b7a8_dcbd55fe",
+        "filename": "src/dawn/wire/server/ServerAdapter.cpp",
+        "patchSetId": 21
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2026-08-13T10:51:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b3c2fae0_a2dd8599",
+      "range": {
+        "startLine": 135,
+        "startChar": 8,
+        "endLine": 135,
+        "endChar": 39
+      },
+      "revId": "a70b50c12e5a1dedef87b20c05205061539e12b9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d986f88a_438a5f0d",
+        "filename": "src/dawn/wire/server/ServerAdapter.cpp",
+        "patchSetId": 21
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2026-08-13T10:51:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "50bc1f70_74dd184d",
+      "revId": "a70b50c12e5a1dedef87b20c05205061539e12b9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "902c0b03_a10d60e2",
@@ -274,6 +490,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9f53e13_9ef1880f",
+        "filename": "src/dawn/wire/server/ServerBuffer.cpp",
+        "patchSetId": 21
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2026-08-13T10:51:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "902c0b03_a10d60e2",
+      "revId": "a70b50c12e5a1dedef87b20c05205061539e12b9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bde0c200_707a8fa4",
@@ -287,6 +521,24 @@
       "writtenOn": "2026-08-07T15:42:18Z",
       "side": 1,
       "message": "This can be moved outside of the mutex because being imported from the memory handle is a permanent property of the buffer.",
+      "revId": "a70b50c12e5a1dedef87b20c05205061539e12b9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed0b8048_680ef64b",
+        "filename": "src/dawn/wire/server/ServerBuffer.cpp",
+        "patchSetId": 21
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2026-08-13T10:51:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bde0c200_707a8fa4",
       "revId": "a70b50c12e5a1dedef87b20c05205061539e12b9",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -325,6 +577,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0c1cf57_7bf8c77a",
+        "filename": "src/dawn/wire/server/ServerBuffer.cpp",
+        "patchSetId": 21
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2026-08-13T10:51:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b08aea41_152885a2",
+      "revId": "a70b50c12e5a1dedef87b20c05205061539e12b9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "043eeabc_4d466695",
@@ -338,6 +608,30 @@
       "writtenOn": "2026-08-07T15:42:18Z",
       "side": 1,
       "message": "We can move the creation data saying if it is a transfer buffer or not in this payload. It\u0027s empty for now but doesn\u0027t need to be.",
+      "range": {
+        "startLine": 123,
+        "startChar": 1,
+        "endLine": 125,
+        "endChar": 9
+      },
+      "revId": "a70b50c12e5a1dedef87b20c05205061539e12b9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ddf1b7a_d990ec31",
+        "filename": "src/dawn/wire/server/ServerInlineMemoryTransferService.cpp",
+        "patchSetId": 21
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2026-08-13T10:51:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "043eeabc_4d466695",
       "range": {
         "startLine": 123,
         "startChar": 1,
