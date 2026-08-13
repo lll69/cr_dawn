@@ -72,6 +72,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c228abe4_45b64424",
+        "filename": "src/dawn/common/RefCountedWithExternalCount.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-08-13T19:13:16Z",
+      "side": 1,
+      "message": "AddRef and Release are called a lot more often than those functions. If they\u0027re non-virtual, I\u0027m pretty sure callsites of AddRef/Release should be able to identify the exact function that\u0027s being called and avoid a vtable lookup (and even inline it, which is ideal).\n\nThe reason it\u0027s considered \"bugprone\" is _because_ it doesn\u0027t do the vtable lookup. If we have:\n\n```\nclass Derived : RefCountedWithExternalCount;\n```\n\nthen: `derived-\u003eAPIAddRef()` and `static_cast\u003cRefCounted*\u003e(derived)-\u003eAPIAddRef()` call different methods.",
+      "parentUuid": "079722fa_a6111192",
+      "revId": "fd207160cfe8653c919d17e320b0f057bb94d757",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3a3273fd_2795790f",
         "filename": "src/dawn/native/d3d/BackendD3D.h",
         "patchSetId": 3
