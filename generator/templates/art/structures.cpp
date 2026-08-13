@@ -30,6 +30,8 @@
 
 #include <cassert>
 #include <string>
+#include <mutex>
+#include <unordered_map>
 
 #include <jni.h>
 #include <webgpu/webgpu.h>
@@ -43,6 +45,83 @@
 // into the native Dawn API.
 
 namespace dawn::kotlin_api {
+
+static std::mutex gDeviceCallbacksMutex;
+static std::unordered_map<WGPUDevice, std::vector<UserData*>> gDeviceCallbacks;
+static std::mutex gInstanceCallbacksMutex;
+static std::unordered_map<WGPUInstance, std::vector<UserData*>> gInstanceCallbacks;
+
+UserData::~UserData() {
+    if (jvm) {
+        JNIEnv* env = nullptr;
+        bool needsDetach = false;
+        if (jvm->GetEnv(reinterpret_cast<void**>(&env), JNI_VERSION_1_6) == JNI_EDETACHED) {
+#ifdef _JAVASOFT_JNI_H_
+            if (jvm->AttachCurrentThread(reinterpret_cast<void**>(&env), nullptr) == JNI_OK) {
+                needsDetach = true;
+            }
+#else
+            if (jvm->AttachCurrentThread(&env, nullptr) == JNI_OK) {
+                needsDetach = true;
+            }
+#endif
+        }
+        if (env) {
+            if (callback) env->DeleteGlobalRef(callback);
+            if (executor) env->DeleteGlobalRef(executor);
+        }
+        if (needsDetach) {
+            jvm->DetachCurrentThread();
+        }
+    }
+    for (auto* ud : recurringCallbacks) {
+        delete ud;
+    }
+}
+
+void RegisterDeviceCallbacks(WGPUDevice device, const std::vector<UserData*>& callbacks) {
+    if (callbacks.empty()) return;
+    std::lock_guard<std::mutex> lock(gDeviceCallbacksMutex);
+    auto& list = gDeviceCallbacks[device];
+    list.insert(list.end(), callbacks.begin(), callbacks.end());
+}
+
+void FreeDeviceCallbacks(WGPUDevice device) {
+    std::vector<UserData*> callbacksToFree;
+    {
+        std::lock_guard<std::mutex> lock(gDeviceCallbacksMutex);
+        auto it = gDeviceCallbacks.find(device);
+        if (it != gDeviceCallbacks.end()) {
+            callbacksToFree = std::move(it->second);
+            gDeviceCallbacks.erase(it);
+        }
+    }
+    for (UserData* ud : callbacksToFree) {
+        delete ud;
+    }
+}
+
+void RegisterInstanceCallbacks(WGPUInstance instance, const std::vector<UserData*>& callbacks) {
+    if (callbacks.empty()) return;
+    std::lock_guard<std::mutex> lock(gInstanceCallbacksMutex);
+    auto& list = gInstanceCallbacks[instance];
+    list.insert(list.end(), callbacks.begin(), callbacks.end());
+}
+
+void FreeInstanceCallbacks(WGPUInstance instance) {
+    std::vector<UserData*> callbacksToFree;
+    {
+        std::lock_guard<std::mutex> lock(gInstanceCallbacksMutex);
+        auto it = gInstanceCallbacks.find(instance);
+        if (it != gInstanceCallbacks.end()) {
+            callbacksToFree = std::move(it->second);
+            gInstanceCallbacks.erase(it);
+        }
+    }
+    for (UserData* ud : callbacksToFree) {
+        delete ud;
+    }
+}
 
 // Helper functions to call the correct JNIEnv::Call*Method depending on what return type we expect.
 void CallGetter(JNIEnv* env, jmethodID getter, jobject obj, jboolean* result) {
