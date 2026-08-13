@@ -33,6 +33,23 @@
       "message": "seems probably right but I don\u0027t understand how the spanification CL triggered this or how this prevents that Align from failing",
       "revId": "e6adf2587998fe2d0d1fce558fc6810b205e085e",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aeca78e1_f8356a31",
+        "filename": "src/dawn/native/metal/CommandBufferMTL.mm",
+        "patchSetId": 1
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-13T13:24:11Z",
+      "side": 1,
+      "message": "I spend some time looking at this and I\u0027m pretty sure that the problem is that this variable is uninitialized.\n```suggestion\n    PerStage\u003cuint32_t\u003e dataSize{0u};\n```\n\nIf immediates are used without any storage buffers, no code runs in this class (and dataSize stays uninitialized, `dirtyStages \u003d None`). Then we get to `ImmediateTracker::Apply` where the following loop reads that uninitialized data and triggers the ASSERT:\n\n```\n       for (auto stage : IterateStages(stages)) {\n            dirtySize[stage] \u003d\n                Align(bufferSizeByteOffset + lengthTracker-\u003edataSize[stage], kSetBytesAlignment);\n        }\n```\n\nI was able to repro this by initializing `dataSize` to `0xFFFFFFFFu` and running the dawn_end2end_tests.\n\nIt maybe explains why a seemingly unrelated CL triggers the issue: changing the layout of structures, even slightly, will change what data is in the uninitialized variable.\n\nI don\u0027t know of a good way to add a test for this unfortunately.\n\nhttps://dawn-review.git.corp.google.com/c/dawn/+/332315",
+      "revId": "e6adf2587998fe2d0d1fce558fc6810b205e085e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
