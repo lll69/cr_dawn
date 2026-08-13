@@ -88,6 +88,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ec47cac_26a40519",
+        "filename": "src/dawn/common/RefCountedWithExternalCount.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2026-08-13T23:36:17Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "c228abe4_45b64424",
+      "revId": "fd207160cfe8653c919d17e320b0f057bb94d757",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3a3273fd_2795790f",
@@ -105,6 +123,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "080707a4_e6c34fb2",
+        "filename": "src/dawn/native/d3d/BackendD3D.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2026-08-13T23:36:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a3273fd_2795790f",
+      "revId": "fd207160cfe8653c919d17e320b0f057bb94d757",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5858ed2a_a7a2d02e",
@@ -118,6 +154,24 @@
       "writtenOn": "2026-08-13T00:35:04Z",
       "side": 1,
       "message": "same here, GetBackendBase",
+      "revId": "fd207160cfe8653c919d17e320b0f057bb94d757",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7a70f92_0703a3d0",
+        "filename": "src/dawn/native/d3d/PhysicalDeviceD3D.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2026-08-13T23:36:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5858ed2a_a7a2d02e",
       "revId": "fd207160cfe8653c919d17e320b0f057bb94d757",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }

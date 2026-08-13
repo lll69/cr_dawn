@@ -35,6 +35,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ef3e180_88859004",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2026-08-13T23:36:17Z",
+      "side": 1,
+      "message": "Split the tint changes to separate CL and ask tint folks.",
+      "parentUuid": "40679c03_3f4d4431",
+      "revId": "d19bbccd745e6c452bc4a865cbcc1d8d0310f099",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "300ca0c1_ba946c1f",
@@ -48,6 +66,24 @@
       "writtenOn": "2026-08-13T00:35:04Z",
       "side": 1,
       "message": "maybe make these protected",
+      "revId": "d19bbccd745e6c452bc4a865cbcc1d8d0310f099",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9a8faaf_0c2fc4cb",
+        "filename": "src/dawn/wire/server/ObjectStorage.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2026-08-13T23:36:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "300ca0c1_ba946c1f",
       "revId": "d19bbccd745e6c452bc4a865cbcc1d8d0310f099",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -69,6 +105,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fe353a9_f6dc59ee",
+        "filename": "src/dawn/wire/server/ObjectStorage.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2026-08-13T23:36:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "99eaa5ff_f8fb21b0",
+      "revId": "d19bbccd745e6c452bc4a865cbcc1d8d0310f099",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9139ca8e_0e5b1471",
@@ -82,6 +136,24 @@
       "writtenOn": "2026-08-13T00:35:04Z",
       "side": 1,
       "message": "Can the comment explain what this enables? It seems like it wouldn\u0027t be valid because these methods have the same argument signature so they can\u0027t be overloads.",
+      "revId": "d19bbccd745e6c452bc4a865cbcc1d8d0310f099",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b55ad53e_a9468c99",
+        "filename": "src/tint/lang/wgsl/sem/struct.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2026-08-13T23:36:17Z",
+      "side": 1,
+      "message": "(Separated. But tint Declaration/Struct should be intentional static shadow and should be similiar to this Members change (either NOLINT or rename); There\u0027s no need to `using Base::Members` to expose tint::type::Struct::Members either)",
+      "parentUuid": "9139ca8e_0e5b1471",
       "revId": "d19bbccd745e6c452bc4a865cbcc1d8d0310f099",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
