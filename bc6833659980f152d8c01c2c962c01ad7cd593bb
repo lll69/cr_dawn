@@ -16,6 +16,52 @@
       "message": "PTAL, thanks!",
       "revId": "bc6833659980f152d8c01c2c962c01ad7cd593bb",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0233a473_75e1718f",
+        "filename": "src/dawn/wire/server/ServerBuffer.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-13T14:13:28Z",
+      "side": 1,
+      "message": "Same here for consistency. A race could only be with the callback that only does a GetMappedRange, so it should be safe otherwise.",
+      "range": {
+        "startLine": 156,
+        "startChar": 0,
+        "endLine": 171,
+        "endChar": 0
+      },
+      "revId": "bc6833659980f152d8c01c2c962c01ad7cd593bb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "477bf897_cdaf487f",
+        "filename": "src/dawn/wire/server/ServerBuffer.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-13T14:13:28Z",
+      "side": 1,
+      "message": "Getting the mapped range should still be done in the mutex, because otherwise a race with `Destroy` will invalidate the span between the time we get it, and the time we use it to serialize the command.",
+      "range": {
+        "startLine": 214,
+        "startChar": 0,
+        "endLine": 221,
+        "endChar": 2
+      },
+      "revId": "bc6833659980f152d8c01c2c962c01ad7cd593bb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
