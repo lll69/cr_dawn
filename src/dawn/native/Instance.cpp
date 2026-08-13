@@ -299,9 +299,9 @@ MaybeError InstanceBase::Initialize(const UnpackedPtr<InstanceDescriptor>& descr
 
     // Process DawnInstanceDescriptor
     if (const auto* dawnDesc = descriptor.Get<DawnInstanceDescriptor>()) {
-        for (uint32_t i = 0; i < dawnDesc->additionalRuntimeSearchPathsCount; ++i) {
-            mRuntimeSearchPaths.push_back(
-                DAWN_UNSAFE_TODO(dawnDesc->additionalRuntimeSearchPaths[i]));
+        for (const char* path : DAWN_UNSAFE_BUFFERS(dawn::Span(
+                 dawnDesc->additionalRuntimeSearchPaths, dawnDesc->additionalRuntimeSearchPathsCount))) {
+            mRuntimeSearchPaths.push_back(path);
         }
         SetPlatform(dawnDesc->platform);
 
