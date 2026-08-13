@@ -183,6 +183,12 @@ jobject toByteBuffer(JNIEnv *env, const void* address, jlong size) {
                 }
             {% endif %}
         {% endif %}
+        {% if not obj and method.name.get() == 'create instance' %}
+            if (result != nullptr) {
+                RegisterInstanceCallbacks(result, c.recurringCallbacks);
+                c.recurringCallbacks.clear();
+            }
+        {% endif %}
         {{ convert_to_kotlin("args." + as_varName(_kotlin_return.name) if _kotlin_return.annotation == '*' else 'result',
                              'result_kt',
                              'size' if _kotlin_return.type.name.get() in ['void const *', 'void *'] or _kotlin_return.length == 'size_t',
@@ -205,6 +211,12 @@ jobject toByteBuffer(JNIEnv *env, const void* address, jlong size) {
         jclass clz = classes->{{ obj.name.camelCase() }};
         const {{ as_cType(obj.name) }} handle = reinterpret_cast<{{ as_cType(obj.name) }}>(
                 env->CallLongMethod(obj, env->GetMethodID(clz, "getHandle", "()J")));
+        {% if obj.name.get() == 'device' %}
+        FreeDeviceCallbacks(handle);
+        {% endif %}
+        {% if obj.name.get() == 'instance' %}
+        FreeInstanceCallbacks(handle);
+        {% endif %}
         wgpu{{ obj.name.CamelCase() }}Release(handle);
     }
 {% endfor %}
