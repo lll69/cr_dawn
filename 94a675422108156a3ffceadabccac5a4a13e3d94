@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65ddb7ee_7d972be1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-13T13:56:51Z",
+      "side": 1,
+      "message": "It seems that both the CL woth this name, and `Support VK_KHR_swapchain_mutable_format` got squashed in this CL? Did you mean to do it?",
+      "revId": "94a675422108156a3ffceadabccac5a4a13e3d94",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
