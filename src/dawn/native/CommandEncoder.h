@@ -64,6 +64,7 @@ class CommandEncoder final : public ApiObjectBase {
     CommandIterator AcquireCommands();
     CommandBufferResourceUsage AcquireResourceUsages();
     ityp::vector<PassIndex, IndirectDrawMetadata> AcquireIndirectDrawMetadata();
+    std::unique_ptr<ArenaAllocator> AcquireArenaAllocator();
 
     void TrackUsedQuerySet(QuerySetBase* querySet);
 
@@ -140,6 +141,7 @@ class CommandEncoder final : public ApiObjectBase {
 
     MaybeError ValidateFinish() const;
 
+    std::unique_ptr<ArenaAllocator> mArenaAllocator;
     EncodingContext mEncodingContext;
     absl::flat_hash_set<BufferBase*> mTopLevelBuffers;
     absl::flat_hash_set<TextureBase*> mTopLevelTextures;
@@ -148,7 +150,6 @@ class CommandEncoder final : public ApiObjectBase {
     uint64_t mDebugGroupStackSize = 0;
 
     UsageValidationMode mUsageValidationMode = UsageValidationMode::Default;
-    ArenaAllocator mArenaAllocator;
 };
 
 }  // namespace dawn::native

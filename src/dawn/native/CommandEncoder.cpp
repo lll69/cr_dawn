@@ -1300,8 +1300,8 @@ Ref<CommandEncoder> CommandEncoder::MakeError(DeviceBase* device, StringView lab
 CommandEncoder::CommandEncoder(DeviceBase* device,
                                const UnpackedPtr<CommandEncoderDescriptor>& descriptor)
     : ApiObjectBase(device, descriptor->label),
-      mEncodingContext(device, this),
-      mArenaAllocator(device->GetMemoryBlockAllocator()) {
+      mArenaAllocator(std::make_unique<ArenaAllocator>(device->GetMemoryBlockAllocator())),
+      mEncodingContext(device, this, mArenaAllocator.get()) {
     GetObjectTrackingList()->Track(this);
 
     auto* internalUsageDesc = descriptor.Get<DawnEncoderInternalUsageDescriptor>();
@@ -1315,8 +1315,7 @@ CommandEncoder::CommandEncoder(DeviceBase* device,
 CommandEncoder::CommandEncoder(DeviceBase* device, ObjectBase::ErrorTag tag, StringView label)
     : ApiObjectBase(device, tag, label),
       mEncodingContext(device, tag),
-      mUsageValidationMode(UsageValidationMode::Default),
-      mArenaAllocator(device->GetMemoryBlockAllocator()) {}
+      mUsageValidationMode(UsageValidationMode::Default) {}
 
 ObjectType CommandEncoder::GetType() const {
     return ObjectType::CommandEncoder;
@@ -1348,8 +1347,12 @@ ityp::vector<PassIndex, IndirectDrawMetadata> CommandEncoder::AcquireIndirectDra
     return mEncodingContext.AcquireIndirectDrawMetadata();
 }
 
+std::unique_ptr<ArenaAllocator> CommandEncoder::AcquireArenaAllocator() {
+    return std::move(mArenaAllocator);
+}
+
 ArenaAllocator* CommandEncoder::GetArenaAllocator() {
-    return &mArenaAllocator;
+    return mArenaAllocator.get();
 }
 
 // Implementation of the API's command recording methods
@@ -1425,7 +1428,7 @@ Ref<RenderPassEncoder> CommandEncoder::BeginRenderPass(const RenderPassDescripto
     DeviceBase* device = GetDevice();
     DAWN_ASSERT(device->IsLockedByCurrentThreadIfNeeded());
 
-    RenderPassResourceUsageTracker usageTracker(&mArenaAllocator);
+    RenderPassResourceUsageTracker usageTracker(mArenaAllocator.get());
 
     bool depthReadOnly = false;
     bool stencilReadOnly = false;

@@ -298,8 +298,8 @@ MaybeError CommandBuffer::Execute(const ScopedSwapStateCommandRecordingContext* 
 
     auto LazyClearSyncScope = [&commandContext,
                                pendingSerial](const SyncScopeResourceUsage& scope) -> MaybeError {
-        for (size_t i = 0; i < scope.textures.size(); i++) {
-            Texture* texture = ToBackend(scope.textures[i]);
+        for (const auto& [textureBase, textureSyncInfo] : scope.textures) {
+            Texture* texture = ToBackend(textureBase);
 
             // Clear subresources that are not render attachments or storage attachment. Render
             // attachments will be cleared in RecordBeginRenderPass by setting the loadop to clear
@@ -307,8 +307,8 @@ MaybeError CommandBuffer::Execute(const ScopedSwapStateCommandRecordingContext* 
             // attachments will also be cleared in RecordBeginRenderPass by
             // ClearUnorderedAccessView*() when the texture subresource has not been initialized
             // before the render pass.
-            DAWN_TRY(scope.textureSyncInfos[i].Iterate([&](const SubresourceRange& range,
-                                                           TextureSyncInfo syncInfo) -> MaybeError {
+            DAWN_TRY(textureSyncInfo.Iterate([&](const SubresourceRange& range,
+                                                 TextureSyncInfo syncInfo) -> MaybeError {
                 if (syncInfo.usage & ~(wgpu::TextureUsage::RenderAttachment |
                                        wgpu::TextureUsage::StorageAttachment)) {
                     DAWN_TRY(texture->EnsureSubresourceContentInitialized(commandContext, range));
@@ -317,7 +317,7 @@ MaybeError CommandBuffer::Execute(const ScopedSwapStateCommandRecordingContext* 
             }));
         }
 
-        for (BufferBase* buffer : scope.buffers) {
+        for (const auto& [buffer, syncInfo] : scope.buffers) {
             DAWN_TRY(ToBackend(buffer)->TrackUsage(commandContext, pendingSerial));
             DAWN_TRY(ToBackend(buffer)->EnsureDataInitialized(commandContext));
         }
@@ -336,7 +336,7 @@ MaybeError CommandBuffer::Execute(const ScopedSwapStateCommandRecordingContext* 
             case Command::BeginComputePass: {
                 mCommands.NextCommand<BeginComputePassCmd>();
                 for (const SyncScopeResourceUsage& scope : nextComputePass->dispatchUsages) {
-                    for (TextureBase* texture : scope.textures) {
+                    for (const auto& [texture, syncInfo] : scope.textures) {
                         DAWN_TRY(ToBackend(texture)->SynchronizeTextureBeforeUse(commandContext));
                     }
                     DAWN_TRY(LazyClearSyncScope(scope));
@@ -349,7 +349,7 @@ MaybeError CommandBuffer::Execute(const ScopedSwapStateCommandRecordingContext* 
 
             case Command::BeginRenderPass: {
                 auto* cmd = mCommands.NextCommand<BeginRenderPassCmd>();
-                for (TextureBase* texture : nextRenderPass->textures) {
+                for (const auto& [texture, syncInfo] : nextRenderPass->textures) {
                     DAWN_TRY(ToBackend(texture)->SynchronizeTextureBeforeUse(commandContext));
                 }
                 for (ExternalTextureBase* externalTexture : nextRenderPass->externalTextures) {

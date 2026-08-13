@@ -37,10 +37,14 @@
 
 namespace dawn::native {
 
-EncodingContext::EncodingContext(DeviceBase* device, const ApiObjectBase* initialEncoder)
+EncodingContext::EncodingContext(DeviceBase* device,
+                                 const ApiObjectBase* initialEncoder,
+                                 ArenaAllocator* arena)
     : mDevice(device),
       mTopLevelEncoder(initialEncoder),
       mCurrentEncoder(initialEncoder),
+      mRenderPassUsages(std::in_place, arena),
+      mComputePassUsages(std::in_place, arena),
       mPendingCommands(device->GetMemoryBlockAllocator()),
       mStatus(Status::Open) {
     DAWN_CHECK(!initialEncoder->IsError());
@@ -63,6 +67,8 @@ void EncodingContext::Destroy() {
     if (!mWereIndirectDrawMetadataAcquired) {
         mIndirectDrawMetadata.clear();
     }
+    mRenderPassUsages.reset();
+    mComputePassUsages.reset();
     if (!mWereCommandsAcquired) {
         CommandIterator commands = AcquireCommands();
         FreeCommands(&commands);
@@ -175,7 +181,7 @@ MaybeError EncodingContext::ExitRenderPass(const ApiObjectBase* passEncoder,
 
     mIndirectDrawMetadata.emplace_back(std::move(indirectDrawMetadata));
 
-    mRenderPassUsages.emplace_back(usageTracker.AcquireResourceUsage());
+    mRenderPassUsages->Insert(usageTracker.AcquireResourceUsage());
     return {};
 }
 
@@ -185,7 +191,7 @@ void EncodingContext::ExitComputePass(const ApiObjectBase* passEncoder,
     DAWN_CHECK(mCurrentEncoder == passEncoder);
 
     mCurrentEncoder = mTopLevelEncoder;
-    mComputePassUsages.emplace_back(std::move(usages));
+    mComputePassUsages->Insert(std::move(usages));
 }
 
 void EncodingContext::EnsurePassExited(const ApiObjectBase* passEncoder) {
@@ -198,25 +204,23 @@ void EncodingContext::EnsurePassExited(const ApiObjectBase* passEncoder) {
 }
 
 const RenderPassUsages& EncodingContext::GetRenderPassUsages() const {
-    DAWN_CHECK(!mWereRenderPassUsagesAcquired);
-    return mRenderPassUsages;
+    return mRenderPassUsages.value();
 }
 
 RenderPassUsages EncodingContext::AcquireRenderPassUsages() {
-    DAWN_CHECK(!mWereRenderPassUsagesAcquired);
-    mWereRenderPassUsagesAcquired = true;
-    return std::move(mRenderPassUsages);
+    RenderPassUsages usages = std::move(mRenderPassUsages.value());
+    mRenderPassUsages.reset();
+    return usages;
 }
 
 const ComputePassUsages& EncodingContext::GetComputePassUsages() const {
-    DAWN_CHECK(!mWereComputePassUsagesAcquired);
-    return mComputePassUsages;
+    return mComputePassUsages.value();
 }
 
 ComputePassUsages EncodingContext::AcquireComputePassUsages() {
-    DAWN_CHECK(!mWereComputePassUsagesAcquired);
-    mWereComputePassUsagesAcquired = true;
-    return std::move(mComputePassUsages);
+    ComputePassUsages usages = std::move(mComputePassUsages.value());
+    mComputePassUsages.reset();
+    return usages;
 }
 
 ityp::vector<PassIndex, IndirectDrawMetadata> EncodingContext::AcquireIndirectDrawMetadata() {

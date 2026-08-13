@@ -29,6 +29,7 @@
 #define SRC_DAWN_NATIVE_ENCODINGCONTEXT_H_
 
 #include <memory>
+#include <optional>
 #include <string>
 #include <utility>
 #include <vector>
@@ -52,7 +53,7 @@ class ApiObjectBase;
 // It performs error tracking as well as encoding state for render/compute passes.
 class EncodingContext {
   public:
-    EncodingContext(DeviceBase* device, const ApiObjectBase* initialEncoder);
+    EncodingContext(DeviceBase* device, const ApiObjectBase* initialEncoder, ArenaAllocator* arena);
     EncodingContext(DeviceBase* device, ErrorMonad::ErrorTag tag);
     ~EncodingContext();
 
@@ -205,10 +206,8 @@ class EncodingContext {
     // CommandEncoder::Begin/EndPass.
     raw_ptr<const ApiObjectBase> mCurrentEncoder;
 
-    RenderPassUsages mRenderPassUsages;
-    bool mWereRenderPassUsagesAcquired = false;
-    ComputePassUsages mComputePassUsages;
-    bool mWereComputePassUsagesAcquired = false;
+    std::optional<RenderPassUsages> mRenderPassUsages;
+    std::optional<ComputePassUsages> mComputePassUsages;
 
     // One for each render pass.
     ityp::vector<PassIndex, IndirectDrawMetadata> mIndirectDrawMetadata;

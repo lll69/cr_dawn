@@ -812,13 +812,13 @@ CommandBuffer::CommandBuffer(CommandEncoder* encoder, const CommandBufferDescrip
 
 MaybeError CommandBuffer::Execute(const OpenGLFunctions& gl) {
     auto LazyClearSyncScope = [gl](const SyncScopeResourceUsage& scope) -> MaybeError {
-        for (size_t i = 0; i < scope.textures.size(); i++) {
-            Texture* texture = ToBackend(scope.textures[i]);
+        for (const auto& [textureBase, textureSyncInfo] : scope.textures) {
+            Texture* texture = ToBackend(textureBase);
 
             // Clear subresources that are not render attachments. Render attachments will be
             // cleared in RecordBeginRenderPass by setting the loadop to clear when the texture
             // subresource has not been initialized before the render pass.
-            DAWN_TRY(scope.textureSyncInfos[i].Iterate(
+            DAWN_TRY(textureSyncInfo.Iterate(
                 [&](const SubresourceRange& range, const TextureSyncInfo& syncInfo) -> MaybeError {
                     if (syncInfo.usage & ~wgpu::TextureUsage::RenderAttachment) {
                         DAWN_TRY(texture->EnsureSubresourceContentInitialized(gl, range));
@@ -827,7 +827,7 @@ MaybeError CommandBuffer::Execute(const OpenGLFunctions& gl) {
                 }));
         }
 
-        for (BufferBase* bufferBase : scope.buffers) {
+        for (const auto& [bufferBase, syncInfo] : scope.buffers) {
             DAWN_TRY(ToBackend(bufferBase)->EnsureDataInitialized());
         }
         return {};
@@ -856,7 +856,7 @@ MaybeError CommandBuffer::Execute(const OpenGLFunctions& gl) {
 
             case Command::BeginRenderPass: {
                 auto* cmd = mCommands.NextCommand<BeginRenderPassCmd>();
-                for (TextureBase* texture : nextRenderPass->textures) {
+                for (const auto& [texture, syncInfo] : nextRenderPass->textures) {
                     DAWN_TRY(ToBackend(texture)->SynchronizeTextureBeforeUse());
                 }
                 DAWN_TRY(LazyClearSyncScope(*nextRenderPass));

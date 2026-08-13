@@ -42,6 +42,10 @@
 #include "src/dawn/native/Texture.h"
 #include "src/dawn/native/dawn_platform.h"
 
+namespace dawn {
+class ArenaAllocator;
+}  // namespace dawn
+
 namespace dawn::native {
 
 struct BeginComputePassCmd;
@@ -55,6 +59,7 @@ struct TextureCopy;
 class CommandBufferBase : public ApiObjectBase {
   public:
     CommandBufferBase(CommandEncoder* encoder, const CommandBufferDescriptor* descriptor);
+    ~CommandBufferBase() override;
 
     static Ref<CommandBufferBase> MakeError(DeviceBase* device, StringView label);
 
@@ -80,6 +85,7 @@ class CommandBufferBase : public ApiObjectBase {
   private:
     CommandBufferBase(DeviceBase* device, ObjectBase::ErrorTag tag, StringView label);
 
+    std::unique_ptr<ArenaAllocator> mArenaAllocator;
     std::optional<CommandBufferResourceUsage> mResourceUsages;
     // TODO(crbug.com/542502488): RenderPassResourceUsage and IndirectDrawMetadata have a 1:1
     // mapping per render pass. Consider consolidating them into a single per-pass container.

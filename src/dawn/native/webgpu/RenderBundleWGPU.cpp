@@ -165,15 +165,17 @@ void EncodeRenderBundleCommand(const DawnProcTable& wgpu,
 Ref<RenderBundleBase> RenderBundle::Create(RenderBundleEncoderBase* encoder,
                                            const RenderBundleDescriptor* descriptor,
                                            RenderPassResourceUsage usages,
-                                           IndirectDrawMetadata indirectDrawMetaData) {
-    return AcquireRef(
-        new RenderBundle(encoder, descriptor, std::move(usages), std::move(indirectDrawMetaData)));
+                                           IndirectDrawMetadata indirectDrawMetaData,
+                                           std::unique_ptr<ArenaAllocator> arenaAllocator) {
+    return AcquireRef(new RenderBundle(encoder, descriptor, std::move(usages),
+                                       std::move(indirectDrawMetaData), std::move(arenaAllocator)));
 }
 
 RenderBundle::RenderBundle(RenderBundleEncoderBase* encoder,
                            const RenderBundleDescriptor* descriptor,
                            RenderPassResourceUsage usages,
-                           IndirectDrawMetadata indirectDrawMetaData)
+                           IndirectDrawMetadata indirectDrawMetaData,
+                           std::unique_ptr<ArenaAllocator> arenaAllocator)
     : RenderBundleBase(encoder,
                        descriptor,
                        encoder->AcquireAttachmentState(),
@@ -181,7 +183,8 @@ RenderBundle::RenderBundle(RenderBundleEncoderBase* encoder,
                        encoder->IsStencilReadOnly(),
                        encoder->UsesResourceTable(),
                        std::move(usages),
-                       std::move(indirectDrawMetaData)),
+                       std::move(indirectDrawMetaData),
+                       std::move(arenaAllocator)),
       RecordableObject(schema::ObjectType::RenderBundle),
       ObjectWGPU(ToBackend(GetDevice())->wgpu->renderBundleRelease) {
     Device* device = ToBackend(GetDevice());

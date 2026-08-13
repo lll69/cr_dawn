@@ -1094,13 +1094,13 @@ MaybeError CommandBuffer::FillCommands(CommandRecordingContext* commandContext) 
 
     auto LazyClearSyncScope = [](const SyncScopeResourceUsage& scope,
                                  CommandRecordingContext* commandContext) -> MaybeError {
-        for (size_t i = 0; i < scope.textures.size(); ++i) {
-            Texture* texture = ToBackend(scope.textures[i]);
+        for (const auto& [textureBase, textureSyncInfo] : scope.textures) {
+            Texture* texture = ToBackend(textureBase);
 
             // Clear subresources that are not attachments. Attachments will be cleared in
             // RecordBeginRenderPass by setting the loadop to clear when the texture subresource
             // has not been initialized before the render pass.
-            DAWN_TRY(scope.textureSyncInfos[i].Iterate(
+            DAWN_TRY(textureSyncInfo.Iterate(
                 [&](const SubresourceRange& range, const TextureSyncInfo& syncInfo) -> MaybeError {
                     if (syncInfo.usage & ~(wgpu::TextureUsage::RenderAttachment |
                                            wgpu::TextureUsage::StorageAttachment)) {
@@ -1110,7 +1110,7 @@ MaybeError CommandBuffer::FillCommands(CommandRecordingContext* commandContext) 
                     return {};
                 }));
         }
-        for (BufferBase* bufferBase : scope.buffers) {
+        for (const auto& [bufferBase, syncInfo] : scope.buffers) {
             ToBackend(bufferBase)->EnsureDataInitialized(commandContext);
         }
         return {};

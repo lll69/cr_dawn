@@ -506,10 +506,10 @@ MaybeError QueueBase::ValidateSubmit(Span<CommandBufferBase* const> commands,
 
         // Maybe track last usage for other resources, and use it to release resources earlier?
         for (const SyncScopeResourceUsage& scope : usages.renderPasses) {
-            for (BufferBase* buffer : scope.buffers) {
+            for (const auto& [buffer, syncInfo] : scope.buffers) {
                 DAWN_TRY(ValidateBuffer(buffer));
             }
-            for (const TextureBase* texture : scope.textures) {
+            for (const auto& [texture, syncInfo] : scope.textures) {
                 DAWN_TRY(texture->ValidateCanUseInSubmitNow());
             }
             for (const ExternalTextureBase* externalTexture : scope.externalTextures) {

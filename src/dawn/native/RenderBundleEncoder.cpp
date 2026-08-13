@@ -121,16 +121,17 @@ ResultOrError<UnpackedPtr<RenderBundleEncoderDescriptor>> ValidateRenderBundleEn
 
 RenderBundleEncoder::RenderBundleEncoder(
     DeviceBase* device,
-    const UnpackedPtr<RenderBundleEncoderDescriptor>& descriptor)
+    const UnpackedPtr<RenderBundleEncoderDescriptor>& descriptor,
+    std::unique_ptr<ArenaAllocator> arenaAllocator)
     : RenderEncoderBase(device,
                         descriptor->label,
                         &mBundleEncodingContext,
-                        RenderPassResourceUsageTracker(&mArenaAllocator),
+                        RenderPassResourceUsageTracker(arenaAllocator.get()),
                         device->GetOrCreateAttachmentState(descriptor),
                         descriptor->depthReadOnly,
                         descriptor->stencilReadOnly),
-      mBundleEncodingContext(device, this),
-      mArenaAllocator(device->GetMemoryBlockAllocator()) {
+      mArenaAllocator(std::move(arenaAllocator)),
+      mBundleEncodingContext(device, this, mArenaAllocator.get()) {
     GetObjectTrackingList()->Track(this);
 
     // Gather the resource table information.
@@ -144,8 +145,7 @@ RenderBundleEncoder::RenderBundleEncoder(
 
 RenderBundleEncoder::RenderBundleEncoder(DeviceBase* device, ErrorTag errorTag, StringView label)
     : RenderEncoderBase(device, &mBundleEncodingContext, errorTag, label),
-      mBundleEncodingContext(device, errorTag),
-      mArenaAllocator(device->GetMemoryBlockAllocator()) {}
+      mBundleEncodingContext(device, errorTag) {}
 
 RenderBundleEncoder::~RenderBundleEncoder() {
     mEncodingContext = nullptr;
@@ -162,7 +162,8 @@ void RenderBundleEncoder::DestroyImpl(DestroyReason reason) {
 Ref<RenderBundleEncoder> RenderBundleEncoder::Create(
     DeviceBase* device,
     const UnpackedPtr<RenderBundleEncoderDescriptor>& descriptor) {
-    return AcquireRef(new RenderBundleEncoder(device, descriptor));
+    return AcquireRef(new RenderBundleEncoder(
+        device, descriptor, std::make_unique<ArenaAllocator>(device->GetMemoryBlockAllocator())));
 }
 
 // static
@@ -184,6 +185,10 @@ RenderPassResourceUsage RenderBundleEncoder::AcquireRenderPassUsages() {
 
 IndirectDrawMetadata RenderBundleEncoder::AcquireIndirectDrawMetadata() {
     return std::move(mIndirectDrawMetadata);
+}
+
+std::unique_ptr<ArenaAllocator> RenderBundleEncoder::AcquireArenaAllocator() {
+    return std::move(mArenaAllocator);
 }
 
 RenderBundleBase* RenderBundleEncoder::APIFinish(const RenderBundleDescriptor* descriptor) {

@@ -331,29 +331,28 @@ MaybeError TransitionAndClearForSyncScope(CommandRecordingContext* commandContex
 
     wgpu::BufferUsage bufferUsages = wgpu::BufferUsage::None;
 
-    for (size_t i = 0; i < usages.buffers.size(); ++i) {
-        Buffer* buffer = ToBackend(usages.buffers[i]);
+    for (const auto& [bufferBase, syncInfo] : usages.buffers) {
+        Buffer* buffer = ToBackend(bufferBase);
 
         // TODO(crbug.com/dawn/852): clear storage buffers with ClearUnorderedAccessView*().
         DAWN_TRY(buffer->EnsureDataInitialized(commandContext));
 
         D3D12_RESOURCE_BARRIER barrier;
-        if (buffer->TrackUsageAndGetResourceBarrier(commandContext, &barrier,
-                                                    usages.bufferSyncInfos[i].usage)) {
+        if (buffer->TrackUsageAndGetResourceBarrier(commandContext, &barrier, syncInfo.usage)) {
             barriers.push_back(barrier);
         }
-        bufferUsages |= usages.bufferSyncInfos[i].usage;
+        bufferUsages |= syncInfo.usage;
     }
 
     wgpu::TextureUsage textureUsages = wgpu::TextureUsage::None;
 
-    for (size_t i = 0; i < usages.textures.size(); ++i) {
-        Texture* texture = ToBackend(usages.textures[i]);
+    for (const auto& [textureBase, textureSyncInfo] : usages.textures) {
+        Texture* texture = ToBackend(textureBase);
 
         // Clear subresources that are not render attachments. Render attachments will be
         // cleared in RecordBeginRenderPass by setting the loadop to clear when the texture
         // subresource has not been initialized before the render pass.
-        DAWN_TRY(usages.textureSyncInfos[i].Iterate(
+        DAWN_TRY(textureSyncInfo.Iterate(
             [&](const SubresourceRange& range, const TextureSyncInfo& syncInfo) -> MaybeError {
                 if (syncInfo.usage & ~wgpu::TextureUsage::RenderAttachment) {
                     DAWN_TRY(texture->EnsureSubresourceContentInitialized(commandContext, range));
@@ -362,9 +361,7 @@ MaybeError TransitionAndClearForSyncScope(CommandRecordingContext* commandContex
                 return {};
             }));
 
-        ToBackend(usages.textures[i])
-            ->TrackUsageAndGetResourceBarrierForPass(commandContext, &barriers,
-                                                     usages.textureSyncInfos[i]);
+        texture->TrackUsageAndGetResourceBarrierForPass(commandContext, &barriers, textureSyncInfo);
     }
 
     if (barriers.size()) {

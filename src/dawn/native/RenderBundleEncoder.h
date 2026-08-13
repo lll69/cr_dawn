@@ -60,12 +60,14 @@ class RenderBundleEncoder final : public RenderEncoderBase {
 
     RenderPassResourceUsage AcquireRenderPassUsages();
     IndirectDrawMetadata AcquireIndirectDrawMetadata();
+    std::unique_ptr<ArenaAllocator> AcquireArenaAllocator();
 
     bool UsesResourceTable() const;
 
   private:
     RenderBundleEncoder(DeviceBase* device,
-                        const UnpackedPtr<RenderBundleEncoderDescriptor>& descriptor);
+                        const UnpackedPtr<RenderBundleEncoderDescriptor>& descriptor,
+                        std::unique_ptr<ArenaAllocator> arenaAllocator);
     RenderBundleEncoder(DeviceBase* device, ErrorTag errorTag, StringView label);
 
     void DestroyImpl(DestroyReason reason) override;
@@ -73,13 +75,13 @@ class RenderBundleEncoder final : public RenderEncoderBase {
     ResultOrError<Ref<RenderBundleBase>> Finish(const RenderBundleDescriptor* descriptor);
     MaybeError ValidateFinish(const RenderPassResourceUsage& usages) const;
 
+    std::unique_ptr<ArenaAllocator> mArenaAllocator;
     EncodingContext mBundleEncodingContext;
 
     // Temporarily store for validation and will be moved to RenderBundle afterwards.
     std::optional<RenderPassResourceUsage> mUsages;
 
     bool mUsesResourceTable = false;
-    ArenaAllocator mArenaAllocator;
 };
 
 }  // namespace dawn::native

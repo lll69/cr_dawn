@@ -459,8 +459,8 @@ MaybeError PrepareResourcesForSyncScope(Device* device,
     BufferBarrier vertexBufferBarrier;
     BufferBarrier nonVertexBufferBarrier;
 
-    for (size_t i = 0; i < scope.buffers.size(); ++i) {
-        Buffer* buffer = ToBackend(scope.buffers[i]);
+    for (const auto& [bufferBase, bufferSyncInfo] : scope.buffers) {
+        Buffer* buffer = ToBackend(bufferBase);
         buffer->EnsureDataInitialized(recordingContext);
 
         // `kIndirectBufferForFrontendValidation` is only for the front-end validation and should be
@@ -472,12 +472,11 @@ MaybeError PrepareResourcesForSyncScope(Device* device,
         // We remove `kIndirectBufferForFrontendValidation` in this function instead of in the
         // function `BufferVk::TrackUsageAndGetResourceBarrier()` because on Vulkan backend this
         // is the only place that we need to handle `kIndirectBufferForFrontendValidation`.
-        wgpu::BufferUsage usage =
-            scope.bufferSyncInfos[i].usage & (~kIndirectBufferForFrontendValidation);
+        wgpu::BufferUsage usage = bufferSyncInfo.usage & (~kIndirectBufferForFrontendValidation);
 
         recordingContext->CheckBufferNeedsEagerTransition(buffer, usage);
         BufferBarrier barrier =
-            buffer->TrackUsageAndGetResourceBarrier(usage, scope.bufferSyncInfos[i].shaderStages);
+            buffer->TrackUsageAndGetResourceBarrier(usage, bufferSyncInfo.shaderStages);
 
         if (barrier.dstStages & kVertexStages) {
             vertexBufferBarrier.Merge(barrier);
@@ -497,8 +496,8 @@ MaybeError PrepareResourcesForSyncScope(Device* device,
 
     // TODO(crbug.com/dawn/851): Add image barriers directly to the correct vector.
     std::vector<VkImageMemoryBarrier> imageBarriers;
-    for (size_t i = 0; i < scope.textures.size(); ++i) {
-        Texture* texture = ToBackend(scope.textures[i]);
+    for (const auto& [textureBase, textureSyncInfo] : scope.textures) {
+        Texture* texture = ToBackend(textureBase);
 
         VkPipelineStageFlags srcStages = 0;
         VkPipelineStageFlags dstStages = 0;
@@ -506,14 +505,14 @@ MaybeError PrepareResourcesForSyncScope(Device* device,
         // Clear subresources that are not render attachments. Render attachments will be
         // cleared in RecordBeginRenderPass by setting the loadop to clear when the texture
         // subresource has not been initialized before the render pass.
-        DAWN_TRY(scope.textureSyncInfos[i].Iterate(
+        DAWN_TRY(textureSyncInfo.Iterate(
             [&](const SubresourceRange& range, const TextureSyncInfo& syncInfo) -> MaybeError {
                 if (syncInfo.usage & ~wgpu::TextureUsage::RenderAttachment) {
                     DAWN_TRY(texture->EnsureSubresourceContentInitialized(recordingContext, range));
                 }
                 return {};
             }));
-        texture->TransitionUsageForPass(recordingContext, scope.textureSyncInfos[i], &imageBarriers,
+        texture->TransitionUsageForPass(recordingContext, textureSyncInfo, &imageBarriers,
                                         &srcStages, &dstStages);
 
         if (!imageBarriers.empty()) {

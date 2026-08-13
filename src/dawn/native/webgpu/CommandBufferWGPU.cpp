@@ -65,15 +65,15 @@ void CommandBuffer::SetLabelImpl() {
 namespace {
 
 void PrepareResourcesForSyncScope(const SyncScopeResourceUsage& scope) {
-    for (size_t i = 0; i < scope.textures.size(); i++) {
-        Texture* texture = ToBackend(scope.textures[i]);
+    for (const auto& [textureBase, textureSyncInfo] : scope.textures) {
+        Texture* texture = ToBackend(textureBase);
 
         texture->SynchronizeTextureBeforeUse();
 
         // Mark subresources as cleared that are not render attachments as initialized.
         // Render attachments will be marked as cleared in Encode BeginRenderPass.
         // The actual clearing relies on the inner device.
-        scope.textureSyncInfos[i].Iterate(
+        textureSyncInfo.Iterate(
             [&](const SubresourceRange& range, const TextureSyncInfo& syncInfo) -> void {
                 if (syncInfo.usage & ~wgpu::TextureUsage::RenderAttachment) {
                     texture->SetIsSubresourceContentInitialized(true, range);
@@ -81,7 +81,7 @@ void PrepareResourcesForSyncScope(const SyncScopeResourceUsage& scope) {
             });
     }
 
-    for (BufferBase* bufferBase : scope.buffers) {
+    for (const auto& [bufferBase, syncInfo] : scope.buffers) {
         bufferBase->SetInitialized(true);
     }
 }
@@ -689,10 +689,10 @@ MaybeError CaptureRenderPass(CaptureContext& captureContext, CommandIterator& co
 
 MaybeError AddReferencedPassResourceUsages(CaptureContext& captureContext,
                                            const SyncScopeResourceUsage& usages) {
-    for (auto buffer : usages.buffers) {
+    for (const auto& [buffer, syncInfo] : usages.buffers) {
         DAWN_TRY(captureContext.AddResource(ToBackend(buffer)));
     }
-    for (auto texture : usages.textures) {
+    for (const auto& [texture, syncInfo] : usages.textures) {
         DAWN_TRY(captureContext.AddResource(ToBackend(texture)));
     }
     return {};

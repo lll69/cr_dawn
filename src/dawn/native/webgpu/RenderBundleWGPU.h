@@ -44,12 +44,14 @@ class RenderBundle final : public RenderBundleBase,
     static Ref<RenderBundleBase> Create(RenderBundleEncoderBase* encoder,
                                         const RenderBundleDescriptor* descriptor,
                                         RenderPassResourceUsage usages,
-                                        IndirectDrawMetadata indirectDrawMetaData);
+                                        IndirectDrawMetadata indirectDrawMetaData,
+                                        std::unique_ptr<ArenaAllocator> arenaAllocator);
 
     RenderBundle(RenderBundleEncoderBase* encoder,
                  const RenderBundleDescriptor* descriptor,
                  RenderPassResourceUsage usages,
-                 IndirectDrawMetadata indirectDrawMetaData);
+                 IndirectDrawMetadata indirectDrawMetaData,
+                 std::unique_ptr<ArenaAllocator> arenaAllocator);
 
     MaybeError AddReferenced(CaptureContext& captureContext) override;
     MaybeError CaptureCreationParameters(CaptureContext& context) override;

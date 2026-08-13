@@ -112,13 +112,12 @@ void SyncScopeUsageTracker::MergeTextureUsage(TextureBase* texture,
 }
 
 void SyncScopeUsageTracker::MergeResourceUsages(const SyncScopeResourceUsage& usages) {
-    for (uint32_t i = 0; i < usages.buffers.size(); ++i) {
-        BufferUsedAs(usages.buffers[i], usages.bufferSyncInfos[i].usage,
-                     usages.bufferSyncInfos[i].shaderStages);
+    for (const auto& [buffer, syncInfo] : usages.buffers) {
+        BufferUsedAs(buffer, syncInfo.usage, syncInfo.shaderStages);
     }
 
-    for (uint32_t i = 0; i < usages.textures.size(); ++i) {
-        MergeTextureUsage(usages.textures[i], usages.textureSyncInfos[i]);
+    for (const auto& [texture, syncInfo] : usages.textures) {
+        MergeTextureUsage(texture, syncInfo);
     }
 
     for (ExternalTextureBase* t : usages.externalTextures) {
@@ -239,38 +238,25 @@ void SyncScopeUsageTracker::SetUsedResourceTable(ResourceTableBase* table) {
 }
 
 SyncScopeResourceUsage SyncScopeUsageTracker::AcquireSyncScopeUsage() {
-    std::vector<BufferBase*> buffers;
-    std::vector<BufferSyncInfo> bufferSyncInfos;
-    buffers.reserve(mBufferSyncInfos.size());
-    bufferSyncInfos.reserve(mBufferSyncInfos.size());
-
+    BufferSyncUsages buffers(mArena);
     for (auto& [buffer, syncInfo] : mBufferSyncInfos) {
-        buffers.push_back(buffer);
-        bufferSyncInfos.push_back(std::move(syncInfo));
+        buffers.Insert(buffer, std::move(syncInfo));
     }
     mBufferSyncInfos.clear();
 
-    std::vector<TextureBase*> textures;
-    std::vector<TextureSubresourceSyncInfo> textureSyncInfos;
-    textures.reserve(mTextureSyncInfos.size());
-    textureSyncInfos.reserve(mTextureSyncInfos.size());
-
+    TextureSyncUsages textures(mArena);
     for (auto& [texture, syncInfo] : mTextureSyncInfos) {
-        textures.push_back(texture);
-        textureSyncInfos.push_back(std::move(syncInfo));
+        textures.Insert(texture, std::move(syncInfo));
     }
     mTextureSyncInfos.clear();
 
-    std::vector<ExternalTextureBase*> externalTextures;
-    externalTextures.reserve(mExternalTextureUsages.size());
-
+    ArenaList<ExternalTextureBase*> externalTextures(mArena);
     for (auto* const it : mExternalTextureUsages) {
-        externalTextures.push_back(it);
+        externalTextures.Insert(it);
     }
     mExternalTextureUsages.clear();
 
-    return SyncScopeResourceUsage(std::move(buffers), std::move(bufferSyncInfos),
-                                  std::move(textures), std::move(textureSyncInfos),
+    return SyncScopeResourceUsage(std::move(buffers), std::move(textures),
                                   std::move(externalTextures), std::move(mUsedResourceTable));
 }
 

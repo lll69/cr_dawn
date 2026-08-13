@@ -129,21 +129,20 @@ std::string ToTextureSyncScopeResourceUsage(wgpu::TextureUsage syncScopeTextureU
 // Performs validation of the "synchronization scope" rules of WebGPU.
 MaybeError ValidateSyncScopeResourceUsage(const SyncScopeResourceUsage& scope) {
     // Buffers can only be used as single-write or multiple read.
-    for (size_t i = 0; i < scope.bufferSyncInfos.size(); ++i) {
-        const wgpu::BufferUsage usage = scope.bufferSyncInfos[i].usage;
+    for (const auto& [buffer, bufferSyncInfo] : scope.buffers) {
+        const wgpu::BufferUsage usage = bufferSyncInfo.usage;
         bool readOnly = IsSubset(usage, kReadOnlyBufferUsages);
         bool singleUse = wgpu::HasZeroOrOneBits(usage);
 
         DAWN_INVALID_IF(!readOnly && !singleUse,
                         "%s usage (%s) includes writable usage and another usage in the same "
                         "synchronization scope.",
-                        scope.buffers[i], ToBufferSyncScopeResourceUsage(usage));
+                        buffer, ToBufferSyncScopeResourceUsage(usage));
     }
 
     // Check that every single subresource is used as either a single-write usage or a
     // combination of readonly usages.
-    for (size_t i = 0; i < scope.textureSyncInfos.size(); ++i) {
-        const TextureSubresourceSyncInfo& textureSyncInfo = scope.textureSyncInfos[i];
+    for (const auto& [texture, textureSyncInfo] : scope.textures) {
         DAWN_TRY(textureSyncInfo.Iterate(
             [&](const SubresourceRange&, const TextureSyncInfo& syncInfo) -> MaybeError {
                 bool readOnly = IsSubset(syncInfo.usage, kReadOnlyTextureUsages);
@@ -162,7 +161,7 @@ MaybeError ValidateSyncScopeResourceUsage(const SyncScopeResourceUsage& scope) {
                 return DAWN_VALIDATION_ERROR(
                     "%s usage (%s) includes writable usage and another usage in the same "
                     "synchronization scope.",
-                    scope.textures[i], ToTextureSyncScopeResourceUsage(syncInfo.usage));
+                    texture, ToTextureSyncScopeResourceUsage(syncInfo.usage));
             }));
     }
     return {};

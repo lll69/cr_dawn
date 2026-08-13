@@ -43,6 +43,7 @@ CommandBufferBase::CommandBufferBase(CommandEncoder* encoder,
                                      const CommandBufferDescriptor* descriptor)
     : ApiObjectBase(encoder->GetDevice(), descriptor->label),
       mCommands(encoder->AcquireCommands()),
+      mArenaAllocator(encoder->AcquireArenaAllocator()),
       mResourceUsages(encoder->AcquireResourceUsages()),
       mIndirectDrawMetadata(encoder->AcquireIndirectDrawMetadata()),
       mEncoderLabel(encoder->GetLabel()) {
@@ -51,6 +52,8 @@ CommandBufferBase::CommandBufferBase(CommandEncoder* encoder,
 
 CommandBufferBase::CommandBufferBase(DeviceBase* device, ObjectBase::ErrorTag tag, StringView label)
     : ApiObjectBase(device, tag, label) {}
+
+CommandBufferBase::~CommandBufferBase() = default;
 
 // static
 Ref<CommandBufferBase> CommandBufferBase::MakeError(DeviceBase* device, StringView label) {

@@ -44,7 +44,8 @@ RenderBundleBase::RenderBundleBase(RenderBundleEncoder* encoder,
                                    bool stencilReadOnly,
                                    bool usesResourceTable,
                                    RenderPassResourceUsage resourceUsage,
-                                   IndirectDrawMetadata indirectDrawMetadata)
+                                   IndirectDrawMetadata indirectDrawMetadata,
+                                   std::unique_ptr<ArenaAllocator> arenaAllocator)
     : ApiObjectBase(encoder->GetDevice(), kLabelNotImplemented),
       mCommands(encoder->AcquireCommands()),
       mIndirectDrawMetadata(std::move(indirectDrawMetadata)),
@@ -53,13 +54,17 @@ RenderBundleBase::RenderBundleBase(RenderBundleEncoder* encoder,
       mStencilReadOnly(stencilReadOnly),
       mUsesResourceTable(usesResourceTable),
       mDrawCount(encoder->GetDrawCount()),
+      mArenaAllocator(std::move(arenaAllocator)),
       mResourceUsage(std::move(resourceUsage)),
       mEncoderLabel(encoder->GetLabel()) {
     GetObjectTrackingList()->Track(this);
 }
 
+RenderBundleBase::~RenderBundleBase() = default;
+
 void RenderBundleBase::DestroyImpl(DestroyReason reason) {
     mIndirectDrawMetadata.ClearIndexedIndirectBufferValidationInfo();
+    mResourceUsage.reset();
     FreeCommands(&mCommands);
 
     // Remove reference to the attachment state so that we don't have lingering references to

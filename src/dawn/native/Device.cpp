@@ -2174,7 +2174,8 @@ ResultOrError<Ref<RenderBundleBase>> DeviceBase::CreateRenderBundle(
     return AcquireRef(new RenderBundleBase(
         encoder, descriptor, encoder->AcquireAttachmentState(), encoder->IsDepthReadOnly(),
         encoder->IsStencilReadOnly(), encoder->UsesResourceTable(),
-        encoder->AcquireRenderPassUsages(), encoder->AcquireIndirectDrawMetadata()));
+        encoder->AcquireRenderPassUsages(), encoder->AcquireIndirectDrawMetadata(),
+        encoder->AcquireArenaAllocator()));
 }
 
 ResultOrError<Ref<RenderPipelineBase>> DeviceBase::CreateRenderPipeline(

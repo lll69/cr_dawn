@@ -56,7 +56,9 @@ class RenderBundleBase : public ApiObjectBase {
                      bool stencilReadOnly,
                      bool usesResourceTable,
                      RenderPassResourceUsage resourceUsage,
-                     IndirectDrawMetadata indirectDrawMetadata);
+                     IndirectDrawMetadata indirectDrawMetadata,
+                     std::unique_ptr<ArenaAllocator> arenaAllocator);
+    ~RenderBundleBase() override;
 
     static Ref<RenderBundleBase> MakeError(DeviceBase* device, StringView label);
 
@@ -89,6 +91,7 @@ class RenderBundleBase : public ApiObjectBase {
     bool mStencilReadOnly = false;
     bool mUsesResourceTable = false;
     uint64_t mDrawCount = 0;
+    std::unique_ptr<ArenaAllocator> mArenaAllocator;
     std::optional<RenderPassResourceUsage> mResourceUsage;
     std::string mEncoderLabel;
 };

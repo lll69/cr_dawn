@@ -228,9 +228,8 @@ concept MTLEncoderType = std::is_same_v<T, id<MTLComputeCommandEncoder>> ||
                          std::is_same_v<T, id<MTLRenderCommandEncoder>>;
 template <MTLEncoderType Encoder>
 void MakeResourcesResident(Encoder encoder, const SyncScopeResourceUsage& resourceUsage) {
-    for (size_t i = 0; i < resourceUsage.buffers.size(); ++i) {
-        id<MTLBuffer> buffer = ToBackend(resourceUsage.buffers[i])->GetMTLBuffer();
-        const auto& info = resourceUsage.bufferSyncInfos[i];
+    for (const auto& [bufferBase, info] : resourceUsage.buffers) {
+        id<MTLBuffer> buffer = ToBackend(bufferBase)->GetMTLBuffer();
 
         if (info.shaderStages == wgpu::ShaderStage::None) {
             // This resource is not passed in an argument buffer, it's only used for something else
@@ -241,14 +240,14 @@ void MakeResourcesResident(Encoder encoder, const SyncScopeResourceUsage& resour
         MakeResourceResident(encoder, buffer, ToMTLResourceUsage(info.usage), info.shaderStages);
     }
 
-    for (size_t i = 0; i < resourceUsage.textures.size(); ++i) {
-        Texture* texture = ToBackend(resourceUsage.textures[i]);
+    for (const auto& [textureBase, textureSyncInfo] : resourceUsage.textures) {
+        Texture* texture = ToBackend(textureBase);
 
         // Collect all the aspects/usages/stages used for any subresource.
         Aspect aspects{};
         wgpu::TextureUsage usages{};
         wgpu::ShaderStage stages{};
-        resourceUsage.textureSyncInfos[i].Iterate(
+        textureSyncInfo.Iterate(
             [&](const SubresourceRange& range, const TextureSyncInfo& syncInfo) {
                 aspects |= range.aspects;
                 usages |= syncInfo.usage;

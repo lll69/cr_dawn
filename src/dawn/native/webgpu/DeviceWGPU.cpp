@@ -244,7 +244,8 @@ ResultOrError<Ref<RenderBundleBase>> Device::CreateRenderBundle(
     RenderBundleEncoderBase* encoder,
     const RenderBundleDescriptor* descriptor) {
     return RenderBundle::Create(encoder, descriptor, encoder->AcquireRenderPassUsages(),
-                                encoder->AcquireIndirectDrawMetadata());
+                                encoder->AcquireIndirectDrawMetadata(),
+                                encoder->AcquireArenaAllocator());
 }
 Ref<ComputePipelineBase> Device::CreateUninitializedComputePipelineImpl(
     const UnpackedPtr<ComputePipelineDescriptor>& descriptor) {

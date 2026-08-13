@@ -33,10 +33,7 @@ namespace dawn::native {
 
 absl::flat_hash_set<TextureBase*> GatherWritableTextures(const SyncScopeResourceUsage& scope) {
     absl::flat_hash_set<TextureBase*> writables;
-    for (size_t i = 0; i < scope.textures.size(); ++i) {
-        TextureBase* texture = scope.textures[i];
-        const TextureSubresourceSyncInfo& syncInfo = scope.textureSyncInfos[i];
-
+    for (const auto& [texture, syncInfo] : scope.textures) {
         bool isWritable = false;
         syncInfo.Iterate([&](const SubresourceRange&, const TextureSyncInfo& info) {
             if (isWritable) {
