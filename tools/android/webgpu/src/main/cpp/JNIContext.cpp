@@ -27,6 +27,10 @@
 
 #include "JNIContext.h"
 
+#include <cassert>
+
+#include "structures.h"
+
 namespace dawn::kotlin_api {
 
 JNIContext::JNIContext(JNIEnv* env) : env(env) {
@@ -49,6 +53,13 @@ JNIContext::~JNIContext() {
     }
     for (auto allocation : mArrayAllocationsToFree) {
         delete[] allocation;
+    }
+    // If recurringCallbacks is not empty here, it means a recurring callback was parsed
+    // but not registered to a device (e.g. if Dawn adds a new Instance-level recurring callback).
+    // This is a bug that will cause a use-after-free, so we assert to catch it early.
+    assert(recurringCallbacks.empty());
+    for (auto* ud : recurringCallbacks) {
+        delete ud;
     }
 }
 
