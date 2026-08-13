@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "9712166c_bfb71815",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-13T14:09:08Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by Spellchecker: \"initilizing\" is a possible misspelling of \"initializing\".\n\nTo bypass Spellcheck...\n\n\"initilizing\" is a possible misspelling of \"initializing\".\n\nTo bypass Spellchecker, add a footer with DISABLE_SPELLCHECKER",
+      "range": {
+        "startLine": 10,
+        "startChar": 35,
+        "endLine": 10,
+        "endChar": 46
+      },
+      "revId": "01d6ab71a93c505eee2c88e9dfd51cb28e2126de",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "08298b2b_a8fdc4c5",
