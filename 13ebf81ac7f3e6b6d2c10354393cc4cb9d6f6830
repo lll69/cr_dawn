@@ -18,6 +18,23 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "96ca555b_8e39012d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-08-13T21:55:24Z",
+      "side": 1,
+      "message": "ignored d3d for now, rest LGTM!",
+      "revId": "13ebf81ac7f3e6b6d2c10354393cc4cb9d6f6830",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ed30f84b_ed1759d9",
@@ -82,6 +99,23 @@
       "writtenOn": "2026-08-13T13:50:22Z",
       "side": 1,
       "message": "The Vulkan side and changes to ManualSurfaceTests.cpp seem ready to land, can we split-off the windows part to its own PR to lock-in the progress on the Vulkan part while we look at the Windows side? I have less expertise and will ask others to review as well so it will make the CL more focused on Windows. Added comments nonetheless to help with a first iteration.",
+      "revId": "13ebf81ac7f3e6b6d2c10354393cc4cb9d6f6830",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61667b55_87df99b6",
+        "filename": "src/dawn/samples/ManualSurfaceTest.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-08-13T21:55:24Z",
+      "side": 1,
+      "message": "nit: for clarity set this to `WGPUCompositeAlphaMode_Inherit` because that should be what alphaModes[0] is, at least, if we\u0027re following the spec: https://github.com/webgpu-native/webgpu-headers/blob/01addc4ba8a2915a061b7095a6768b512071ab96/webgpu.h#L3038\n\n(I was briefly confused why no change was needed to alphaMode before remembering this)",
       "revId": "13ebf81ac7f3e6b6d2c10354393cc4cb9d6f6830",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
