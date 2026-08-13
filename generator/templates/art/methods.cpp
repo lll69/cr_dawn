@@ -176,6 +176,10 @@ jobject toByteBuffer(JNIEnv *env, const void* address, jlong size) {
             }
         {% endif %}
     {% endif %}
+    {% if object and object.name.get() == 'device' %}
+        RegisterDeviceCallbacks(handle, c.recurringCallbacks);
+        c.recurringCallbacks.clear();
+    {% endif %}
     {% if _kotlin_return %}
         {% if _kotlin_return.type.name.get() in ['void const *', 'void *'] %}
             size_t size = args.size;
@@ -185,6 +189,12 @@ jobject toByteBuffer(JNIEnv *env, const void* address, jlong size) {
                   size = static_cast<size_t>(totalBufferSize) - args.offset;
                 }
             {% endif %}
+        {% endif %}
+        {% if object and method.name.get() == 'create device' %}
+            if (result != nullptr) {
+                RegisterDeviceCallbacks(result, c.recurringCallbacks);
+                c.recurringCallbacks.clear();
+            }
         {% endif %}
         {{ convert_to_kotlin("args." + as_varName(_kotlin_return.name) if _kotlin_return.annotation == '*' else 'result',
                              'result_kt',
