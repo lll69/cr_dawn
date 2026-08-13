@@ -16,6 +16,74 @@
       "message": "(rebased and fix renamings in new tests, should fix build, PTAL)",
       "revId": "d19bbccd745e6c452bc4a865cbcc1d8d0310f099",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40679c03_3f4d4431",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-08-13T00:35:04Z",
+      "side": 1,
+      "message": "I haven\u0027t gone through the Tint changes thoroughly but it seems like most of them are intended to shadow and probably have no need for virtual call overhead. Maybe they should be NOLINT followed potentially by renames to prevent shadowing? (clangd should be able to do renames like this, though it might require it to have finished caching all files, I\u0027m not sure)",
+      "revId": "d19bbccd745e6c452bc4a865cbcc1d8d0310f099",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "300ca0c1_ba946c1f",
+        "filename": "src/dawn/wire/server/ObjectStorage.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-08-13T00:35:04Z",
+      "side": 1,
+      "message": "maybe make these protected",
+      "revId": "d19bbccd745e6c452bc4a865cbcc1d8d0310f099",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99eaa5ff_f8fb21b0",
+        "filename": "src/dawn/wire/server/ObjectStorage.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-08-13T00:35:04Z",
+      "side": 1,
+      "message": "This one doesn\u0027t seem to do anything different, maybe it doesn\u0027t need an Impl?",
+      "revId": "d19bbccd745e6c452bc4a865cbcc1d8d0310f099",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9139ca8e_0e5b1471",
+        "filename": "src/tint/lang/wgsl/sem/struct.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-08-13T00:35:04Z",
+      "side": 1,
+      "message": "Can the comment explain what this enables? It seems like it wouldn\u0027t be valid because these methods have the same argument signature so they can\u0027t be overloads.",
+      "revId": "d19bbccd745e6c452bc4a865cbcc1d8d0310f099",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }

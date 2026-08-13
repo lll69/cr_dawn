@@ -33,6 +33,57 @@
       "message": "Burh...set as work in progress to fix run failures.",
       "revId": "fd207160cfe8653c919d17e320b0f057bb94d757",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0bcb942_1e66fc8c",
+        "filename": "src/dawn/common/RefCountedWithExternalCount.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-08-13T00:35:04Z",
+      "side": 1,
+      "message": "I believe this shadowing is intentional to avoid virtual call overhead. Try suppressing this with NOLINTNEXTLINE instead.\n\nMaybe there\u0027s a way we could include only one copy of APIAddRef/APIRelease in each class so we don\u0027t rely on shadowing - I think it would indeed make it a bit less bugprone. But this can be a TODO/followup.\n\nit\u0027s probably not that important but might be best in case we ever call one of them directly on a base class for some reason. This can be a TODO/followup.",
+      "revId": "fd207160cfe8653c919d17e320b0f057bb94d757",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a3273fd_2795790f",
+        "filename": "src/dawn/native/d3d/BackendD3D.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-08-13T00:35:04Z",
+      "side": 1,
+      "message": "I think you can just rename this one to GetFunctionsBase or something, and not make it virtual.",
+      "revId": "fd207160cfe8653c919d17e320b0f057bb94d757",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5858ed2a_a7a2d02e",
+        "filename": "src/dawn/native/d3d/PhysicalDeviceD3D.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-08-13T00:35:04Z",
+      "side": 1,
+      "message": "same here, GetBackendBase",
+      "revId": "fd207160cfe8653c919d17e320b0f057bb94d757",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
