@@ -28,6 +28,7 @@
 #include <limits>
 #include <memory>
 #include <span>
+#include <utility>
 
 #include "dawn/wire/WireCmd_autogen.h"
 #include "src/dawn/common/StringViewUtils.h"
@@ -132,15 +133,15 @@ WireResult Server::DoDeviceCreateBuffer(Known<WGPUDevice> device,
         descriptor->mappedAtCreation != 0u ||
         (descriptor->usage & (WGPUBufferUsage_MapRead | WGPUBufferUsage_MapWrite)) != 0u;
 
-    return buffer->mapState.Use([&](auto mapState) {
-        if (isMappable) {
-            // Deserialize metadata produced from the client to create a companion server handle.
-            mapState->memoryHandle =
-                mMemoryTransferService->DeserializeMemoryHandle(memoryHandleCreateInfo);
-            if (mapState->memoryHandle == nullptr) {
-                return WireResult::FatalError;
-            }
+    std::unique_ptr<MemoryTransferService::MemoryHandle> memoryHandle = nullptr;
+    if (isMappable) {
+        memoryHandle = mMemoryTransferService->DeserializeMemoryHandle(memoryHandleCreateInfo);
+        if (memoryHandle == nullptr) {
+            return WireResult::FatalError;
         }
+    }
+    return buffer->mapState.Use([&](auto mapState) {
+        mapState->memoryHandle = std::move(memoryHandle);
         return WireResult::Success;
     });
 }
@@ -149,26 +150,26 @@ WireResult Server::DoBufferUpdateMappedData(Known<WGPUBuffer> buffer,
                                             Span<const std::byte> writeDataUpdateInfo,
                                             size_t offset,
                                             size_t size) {
+    if (size == WGPU_WHOLE_MAP_SIZE) {
+        return WireResult::FatalError;
+    }
+    std::byte* mappedData =
+        static_cast<std::byte*>(mProcs->bufferGetMappedRange(buffer->handle, offset, size));
+
+    // There are a few valid reasons why getting the mapped range would fail here:
+    //  - The buffer was implicitly unmapped because of a device.Destroy() call.
+    //  - The buffer was an error buffer created just to replace an OOM mappedAtCreation buffer.
+    // Unfortunately validating exactly that the failure is due to a valid reason and not
+    // another is difficult, so we return WireResult::Success even for misuses of the wire
+    // protocol (like a size being larger than the buffer's size, etc).
+    if (mappedData == nullptr) {
+        return WireResult::Success;
+    }
+
+    // SAFETY: If GetMappedRange returns non-null, it points to at least `size` valid bytes.
+    Span<std::byte> DAWN_UNSAFE_BUFFERS(mappedRange{mappedData, size});
+
     return buffer->mapState.Use([&](auto mapState) {
-        if (size == WGPU_WHOLE_MAP_SIZE) {
-            return WireResult::FatalError;
-        }
-        std::byte* mappedData =
-            static_cast<std::byte*>(mProcs->bufferGetMappedRange(buffer->handle, offset, size));
-
-        // There are a few valid reasons why getting the mapped range would fail here:
-        //  - The buffer was implicitly unmapped because of a device.Destroy() call.
-        //  - The buffer was an error buffer created just to replace an OOM mappedAtCreation buffer.
-        // Unfortunately validating exactly that the failure is due to a valid reason and not
-        // another is difficult, so we return WireResult::Success even for misuses of the wire
-        // protocol (like a size being larger than the buffer's size, etc).
-        if (mappedData == nullptr) {
-            return WireResult::Success;
-        }
-
-        // SAFETY: If GetMappedRange returns non-null, it points to at least `size` valid bytes.
-        Span<std::byte> DAWN_UNSAFE_BUFFERS(mappedRange{mappedData, size});
-
         // However it is easy to check for misuses of the wire protocol to UpdateMappedData without
         // a MemoryHandle.
         if (!mapState->memoryHandle) {
@@ -209,15 +210,15 @@ void Server::OnBufferMapAsyncCallback(MapUserdata* data,
 
     switch (data->mode) {
         case WGPUMapMode_Read: {
+            DAWN_ASSERT(data->size != WGPU_WHOLE_MAP_SIZE);  // Validated in DoBufferMapAsync.
+            const std::byte* mappedData = static_cast<const std::byte*>(
+                mProcs->bufferGetConstMappedRange(data->bufferObj, data->offset, data->size));
+
+            // SAFETY: If GetConstMappedRange with size != WGPU_WHOLE_MAP_SIZE returns non-null,
+            // it points to at least `size` valid bytes.
+            Span<const std::byte> DAWN_UNSAFE_BUFFERS(mappedRange{mappedData, data->size});
+
             buffer->mapState.Use([&](auto mapState) {
-                DAWN_ASSERT(data->size != WGPU_WHOLE_MAP_SIZE);  // Validated in DoBufferMapAsync.
-                const std::byte* mappedData = static_cast<const std::byte*>(
-                    mProcs->bufferGetConstMappedRange(data->bufferObj, data->offset, data->size));
-
-                // SAFETY: If GetConstMappedRange with size != WGPU_WHOLE_MAP_SIZE returns non-null,
-                // it points to at least `size` valid bytes.
-                Span<const std::byte> DAWN_UNSAFE_BUFFERS(mappedRange{mappedData, data->size});
-
                 size_t dataUpdateInfoLength =
                     mapState->memoryHandle->GetSerializeDataUpdateSize(data->offset, data->size);
                 // SAFETY: This Span is NEVER supposed to be read/serialized, so nullptr is fine.
