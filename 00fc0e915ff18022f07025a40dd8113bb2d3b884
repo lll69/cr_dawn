@@ -16,6 +16,24 @@
       "message": "Was there a particular reason not to emit a LoadVectorElement for the `accessor_idx || collapsed.indices.Length() \u003d\u003d 1` case, to mirror what you did with stores?\n\nIt likely doesn\u0027t really impact codegen for most textual language so doesn\u0027t really matter TBH, just curious.",
       "revId": "00fc0e915ff18022f07025a40dd8113bb2d3b884",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92b2c5e6_f3347fd6",
+        "filename": "src/tint/lang/core/ir/transform/lower_swizzle_view.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 3460112
+      },
+      "writtenOn": "2026-08-13T19:09:45Z",
+      "side": 1,
+      "message": "It actually resulted in the exact same codegen for all backends for loads, so I went with simpler uniform code here. Could go either way though, I\u0027ll double check when/how it gets folded away since I just compared end to end tests.",
+      "parentUuid": "cd20cc39_7b803952",
+      "revId": "00fc0e915ff18022f07025a40dd8113bb2d3b884",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
