@@ -83,7 +83,7 @@ class ProgramBuilder : public ast::Builder {
     ProgramBuilder(ProgramBuilder&& rhs);
 
     /// Destructor
-    ~ProgramBuilder();
+    ~ProgramBuilder() override;
 
     /// Move assignment operator
     /// @param rhs the builder to move
@@ -115,7 +115,7 @@ class ProgramBuilder : public ast::Builder {
     }
 
     /// @returns a reference to the program's AST root Module
-    ast::Module& AST() {
+    ast::Module& AST() override {
         AssertNotMoved();
         return *ast_;
     }
@@ -190,7 +190,7 @@ class ProgramBuilder : public ast::Builder {
 
   protected:
     /// Asserts that the builder has not been moved.
-    void AssertNotMoved() const;
+    void AssertNotMoved() const override;
 
   private:
     SemNodeAllocator sem_nodes_;
