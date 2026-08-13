@@ -266,6 +266,7 @@ dawn_test("dawn_unittests") {
     "DawnNativeTest.h",
     "unittests/AlgebraTests.cpp",
     "unittests/ArenaAllocatorTests.cpp",
+    "unittests/ArenaListTests.cpp",
     "unittests/AsyncTaskTests.cpp",
     "unittests/BitSetRangeIteratorTests.cpp",
     "unittests/BuddyAllocatorTests.cpp",
