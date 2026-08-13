@@ -86,6 +86,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "afe07f4e_e5a4e0ab",
+        "filename": "src/dawn/native/vulkan/SwapChainVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 3498813
+      },
+      "writtenOn": "2026-08-13T09:44:34Z",
+      "side": 1,
+      "message": "Marked as resolved.",
+      "parentUuid": "a0e709f5_55702c65",
+      "revId": "f58dfb59bc008d8ae75707b1e76f939455d8ba29",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "97cbd112_7ed4dfc0",
@@ -99,6 +117,30 @@
       "writtenOn": "2026-07-20T06:51:58Z",
       "side": 1,
       "message": "u-nit: to avoid all the negations we could instead have `viewFormatsSupported \u003d .. || ..` then do `if (IsSubset() \u0026\u0026 viewFormatsSupported) { not blit case } else {blit case}`.\n\nLikewise the comment could focus on what it takes for viewFormats to be supported.",
+      "range": {
+        "startLine": 291,
+        "startChar": 15,
+        "endLine": 291,
+        "endChar": 37
+      },
+      "revId": "f58dfb59bc008d8ae75707b1e76f939455d8ba29",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb611830_a66cbc72",
+        "filename": "src/dawn/native/vulkan/SwapChainVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 3498813
+      },
+      "writtenOn": "2026-08-13T09:44:34Z",
+      "side": 1,
+      "message": "Marked as resolved.",
+      "parentUuid": "97cbd112_7ed4dfc0",
       "range": {
         "startLine": 291,
         "startChar": 15,
@@ -143,6 +185,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fc84e71_f88d709b",
+        "filename": "src/dawn/native/vulkan/SwapChainVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 3498813
+      },
+      "writtenOn": "2026-08-13T09:44:34Z",
+      "side": 1,
+      "message": "Marked as resolved.",
+      "parentUuid": "78dcc070_fc41365c",
+      "revId": "f58dfb59bc008d8ae75707b1e76f939455d8ba29",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "43b8cbca_eef3c434",
@@ -156,6 +216,24 @@
       "writtenOn": "2026-07-20T06:51:58Z",
       "side": 1,
       "message": "[2]",
+      "revId": "f58dfb59bc008d8ae75707b1e76f939455d8ba29",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04ce3d09_e33c8be7",
+        "filename": "src/dawn/native/vulkan/SwapChainVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 3498813
+      },
+      "writtenOn": "2026-08-13T09:44:34Z",
+      "side": 1,
+      "message": "Marked as resolved.",
+      "parentUuid": "43b8cbca_eef3c434",
       "revId": "f58dfb59bc008d8ae75707b1e76f939455d8ba29",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -177,6 +255,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7266918_71ca0af5",
+        "filename": "src/dawn/native/vulkan/SwapChainVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 579,
+      "author": {
+        "id": 3498813
+      },
+      "writtenOn": "2026-08-13T09:44:34Z",
+      "side": 1,
+      "message": "Marked as resolved.",
+      "parentUuid": "3cb2d9bd_63000df9",
+      "revId": "f58dfb59bc008d8ae75707b1e76f939455d8ba29",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d15eded1_6e4280db",
@@ -190,6 +286,24 @@
       "writtenOn": "2026-07-20T06:51:58Z",
       "side": 1,
       "message": "If at [2] we store wgpu formats and convert to VkFormats at [3], then here we can directly do `textureDesc.viewFormats \u003d mConfig.wgpuViewFormats` without a condition.",
+      "revId": "f58dfb59bc008d8ae75707b1e76f939455d8ba29",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6c492ef_5cd7b34f",
+        "filename": "src/dawn/native/vulkan/SwapChainVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 585,
+      "author": {
+        "id": 3498813
+      },
+      "writtenOn": "2026-08-13T09:44:34Z",
+      "side": 1,
+      "message": "Marked as resolved.",
+      "parentUuid": "d15eded1_6e4280db",
       "revId": "f58dfb59bc008d8ae75707b1e76f939455d8ba29",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -211,6 +325,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "da220d7d_0de606dc",
+        "filename": "src/dawn/native/vulkan/SwapChainVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 601,
+      "author": {
+        "id": 3498813
+      },
+      "writtenOn": "2026-08-13T09:44:34Z",
+      "side": 1,
+      "message": "GetSwapChainBaseTextureDescriptor() already includes them: SwapChain.cpp sets desc.viewFormats \u003d swapChain-\u003eGetViewFormats(), which is also what lets the blit path pass the viewFormats consistency DAWN_CHECK in GetCurrentTexture(). I extended the comment here to mention it.",
+      "parentUuid": "bfa3cd64_d1dff3ae",
+      "revId": "f58dfb59bc008d8ae75707b1e76f939455d8ba29",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8897fe79_3b694d85",
@@ -224,6 +356,24 @@
       "writtenOn": "2026-07-20T06:51:58Z",
       "side": 1,
       "message": "Could we add CopySrc to the texture and check that the reinterpretation of the values worked correctly with `EXPECT_PIXEL_EQ`? (it will require a clear to a value like `0.5, 0.5, 0.5, 1.0` to see a difference)",
+      "revId": "f58dfb59bc008d8ae75707b1e76f939455d8ba29",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dff03592_1b70cf91",
+        "filename": "src/dawn/tests/end2end/SurfaceTests.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 760,
+      "author": {
+        "id": 3498813
+      },
+      "writtenOn": "2026-08-13T09:44:34Z",
+      "side": 1,
+      "message": "Marked as resolved.",
+      "parentUuid": "8897fe79_3b694d85",
       "revId": "f58dfb59bc008d8ae75707b1e76f939455d8ba29",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
