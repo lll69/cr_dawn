@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c25c8ac0_e5ff0e44",
+        "filename": "src/dawn/tests/end2end/StorageTextureTests.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 1428,
+      "author": {
+        "id": 1002831
+      },
+      "writtenOn": "2026-08-13T21:38:02Z",
+      "side": 1,
+      "message": "nit. This is supposed to be a \"banned\" usage of `ReinterpretSpan` since we shouldn\u0027t be using it in conjunction with `SpanAsBytes` to arbitrarily cast types. I think the correct thing to do here is to make `expectedData` a `std::array\u003cstd::byte, sizeof(uint32_t) * kWidth * kHeight\u003e`, then do a `ReinterpretSpan` on that to fill with `uint32_t`s, then use `ReinterpretSpan` here to cast to `uint8_t` later. Same as below.",
+      "range": {
+        "startLine": 1427,
+        "startChar": 30,
+        "endLine": 1428,
+        "endChar": 96
+      },
+      "revId": "d466d68243faae74d4b0e96da71fc18a2f398fd0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
