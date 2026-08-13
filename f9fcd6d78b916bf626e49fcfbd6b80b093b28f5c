@@ -50,6 +50,24 @@
       "message": "I\u0027d suggest making this check for `MemoryView` instead of `Pointer`, otherwise non-pointer memory views will fall through to the else branch and be unconditionally checked, which might trigger for some plausible workloads that have large fixed-size storage buffers.",
       "revId": "f9fcd6d78b916bf626e49fcfbd6b80b093b28f5c",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a68acaf8_2f326724",
+        "filename": "src/tint/lang/core/ir/structural_validator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 505,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2026-08-13T17:10:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "353638aa_98148219",
+      "revId": "f9fcd6d78b916bf626e49fcfbd6b80b093b28f5c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
