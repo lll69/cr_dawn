@@ -75,6 +75,8 @@ class JNIContext : dawn::NonMovable {
         return alloc;
     }
 
+    std::vector<struct UserData*> recurringCallbacks;
+
   private:
     std::vector<std::pair<jstring, const char*>> mStringsToRelease;
     std::vector<std::pair<jintArray, jint*>> mIntArraysToRelease;

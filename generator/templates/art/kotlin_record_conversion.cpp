@@ -78,9 +78,22 @@
                                 {% set userdata = 'userdata1' %}
                             //* User data is used to carry the JNI context (env) for use by the
                             //* callback.
+                            {% if member.type.name.get() in ['uncaptured error callback', 'device lost callback', 'logging callback'] %}
+                            UserData* userData1 = static_cast<UserData *>({{ userdata }});
+                            {% else %}
                             std::unique_ptr<UserData> userData1{static_cast<UserData *>({{ userdata }})};
-                            JNIEnv *env = NULL;
+                            {% endif %}
+                            {% if member.type.name.get() == 'request device callback' %}
+                            // This implicitly relies on the descriptor (which contains the error/device loss callbacks)
+                            // being processed before the callback parameter in wgpuAdapterRequestDevice's arguments list.
+                            // Since ConvertInternal processes arguments in order, c->recurringCallbacks will be correctly populated before we reach here.
+                            if (status == WGPURequestDeviceStatus_Success && device != nullptr) {
+                                RegisterDeviceCallbacks(device, userData1->recurringCallbacks);
+                                userData1->recurringCallbacks.clear();
+                            }
+                            {% endif %}
                             JavaVM* jvm = userData1->jvm;
+                            JNIEnv *env = NULL;
                             //* Deal with difference in signatures between Oracle's jni.h and Android's.
                             #ifdef _JAVASOFT_JNI_H_  //* Oracle's jni.h violates the JNI spec.
                                 jvm->AttachCurrentThread(reinterpret_cast<void**>(&env), NULL);
@@ -178,11 +191,16 @@
                             env->CallVoidMethod(userData1->executor, executeMethodID, runnable);
                         };
                         //* The user data is owned by the callback and freed when it is called.
-                        callbackInfo.{{ userdata }} = std::unique_ptr<UserData>(new UserData({
+                        UserData* newUserData = new UserData({
                           .callback = env->NewGlobalRef(inStruct.{{member.name.camelCase()}}),
                           .executor = env->NewGlobalRef(inStruct.{{as_varName(member.name)}}Executor),
-                          .jvm = c->jvm
-                        })).release();
+                          .jvm = c->jvm,
+                          .recurringCallbacks = std::move(c->recurringCallbacks)
+                        });
+                        {% if member.type.name.get() in ['uncaptured error callback', 'device lost callback', 'logging callback'] %}
+                        c->recurringCallbacks.push_back(newUserData);
+                        {% endif %}
+                        callbackInfo.{{ userdata }} = newUserData;
                     }
                 {% elif member.type.category != 'kotlin type' %}
                     auto& in = inStruct.{{member.name.camelCase()}};
