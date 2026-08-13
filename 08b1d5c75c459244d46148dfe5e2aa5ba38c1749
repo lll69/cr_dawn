@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d05a108_a500844d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-13T13:54:58Z",
+      "side": 1,
+      "message": "LGTM!\n\nBrandon PTAL as well for second review.",
+      "revId": "08b1d5c75c459244d46148dfe5e2aa5ba38c1749",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
