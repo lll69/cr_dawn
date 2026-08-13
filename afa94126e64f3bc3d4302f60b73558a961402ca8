@@ -35,6 +35,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "20d21007_5fb4ac28",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-13T13:50:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "29d2a350_c7e13429",
+      "revId": "afa94126e64f3bc3d4302f60b73558a961402ca8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e41520b0_e4a483aa",
@@ -48,6 +66,24 @@
       "writtenOn": "2026-06-09T11:59:47Z",
       "side": 1,
       "message": "nit: avoid encoding the history of the code in the comment, that\u0027s what git is for. With the other simplifications, this could just be `// Choose the Vulkan alpha mode by directly converting from the WebGPU enum`.",
+      "revId": "afa94126e64f3bc3d4302f60b73558a961402ca8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d071a83_e9d083f2",
+        "filename": "src/dawn/native/vulkan/SwapChainVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-13T13:50:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e41520b0_e4a483aa",
       "revId": "afa94126e64f3bc3d4302f60b73558a961402ca8",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -69,6 +105,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c5a6f73_d495d7e7",
+        "filename": "src/dawn/native/vulkan/SwapChainVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-13T13:50:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c12e0407_14c5cdd0",
+      "revId": "afa94126e64f3bc3d4302f60b73558a961402ca8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bce1ec21_c8ca1e26",
@@ -86,6 +140,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3eea5512_fb203c26",
+        "filename": "src/dawn/native/vulkan/SwapChainVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-13T13:50:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bce1ec21_c8ca1e26",
+      "revId": "afa94126e64f3bc3d4302f60b73558a961402ca8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3c7d5b30_bf754788",
@@ -99,6 +171,24 @@
       "writtenOn": "2026-06-09T11:59:47Z",
       "side": 1,
       "message": "[1] [PhysicalDeviceVk](https://source.chromium.org/chromium/chromium/src/+/main:third_party/dawn/src/dawn/native/vulkan/PhysicalDeviceVk.cpp;drc\u003db36238462c111616b68937a3d8a1dc562b043478;l\u003d1591) should reflect the available alpha modes already, the auto alpha mode is handled [here]() and the rest of the alpha modes validated [here](https://source.chromium.org/chromium/chromium/src/+/main:third_party/dawn/src/dawn/native/Surface.cpp;drc\u003d23a05af69c4d8a53bde357eb16480d012b00d78b;l\u003d246).\n\nIt means that this condition should instead be a `DAWN_CHECK`.",
+      "revId": "afa94126e64f3bc3d4302f60b73558a961402ca8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4b999e4_09e405b8",
+        "filename": "src/dawn/native/vulkan/SwapChainVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-13T13:50:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3c7d5b30_bf754788",
       "revId": "afa94126e64f3bc3d4302f60b73558a961402ca8",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }

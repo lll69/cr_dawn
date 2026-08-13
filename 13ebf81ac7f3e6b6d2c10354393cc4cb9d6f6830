@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a378318_a3e65a83",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-13T13:50:22Z",
+      "side": 1,
+      "message": "ManualSurfaceTests changes and Vulkan backend changes LGTM. Kai PTAL as well assuming that the D3D part will be split off.",
+      "revId": "13ebf81ac7f3e6b6d2c10354393cc4cb9d6f6830",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed30f84b_ed1759d9",
+        "filename": "src/dawn/native/d3d/SwapChainD3D.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-13T13:50:22Z",
+      "side": 1,
+      "message": "Code history is in the comment again ^^\n\n`UsesComposition`\u0027s check for the type being HWND seems redundant with `dawn::native::d3d::PhysicalDevice::GetSurfaceCapabilities`: if the surface cannot support `Premultiplied`, then it shouldn\u0027t be advertised as supported. We might want to move the computation of the supported capabilities to this file (and make `GetSurfaceCapabilities` just a proxy), so that all the logic is local instead of spread out.",
+      "revId": "13ebf81ac7f3e6b6d2c10354393cc4cb9d6f6830",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "119474b0_9ef91728",
+        "filename": "src/dawn/native/d3d/SwapChainD3D.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-13T13:50:22Z",
+      "side": 1,
+      "message": "nit: the break skipping the code below is a bit surprising: prefer `if {} else {}`",
+      "revId": "13ebf81ac7f3e6b6d2c10354393cc4cb9d6f6830",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2ba2db8_b8654a50",
+        "filename": "src/dawn/native/d3d/SwapChainD3D.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-13T13:50:22Z",
+      "side": 1,
+      "message": "It seems like we should cache the device on the DeviceD3D object to avoid recreating all the time as it seems expensive (we can have per d3d backend virtual method overrides that create the DComp device, so the correct IUnknown is passed). I\u0027m also not sure if dcomp.lib is available in UWP.",
+      "revId": "13ebf81ac7f3e6b6d2c10354393cc4cb9d6f6830",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6188699c_f70eabde",
+        "filename": "src/dawn/native/d3d/SwapChainD3D.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-13T13:50:22Z",
+      "side": 1,
+      "message": "The Vulkan side and changes to ManualSurfaceTests.cpp seem ready to land, can we split-off the windows part to its own PR to lock-in the progress on the Vulkan part while we look at the Windows side? I have less expertise and will ask others to review as well so it will make the CL more focused on Windows. Added comments nonetheless to help with a first iteration.",
+      "revId": "13ebf81ac7f3e6b6d2c10354393cc4cb9d6f6830",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}

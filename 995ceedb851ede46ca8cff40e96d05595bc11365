@@ -16,6 +16,24 @@
       "message": "Thanks, and sorry for the slow turnaround — I wasn\u0027t CC\u0027d, so I missed these until Kai\u0027s ping.\n\nVulkan: direct enum conversion, DAWN_UNREACHABLE() for Auto/default, no intermediate variable, fallback loop dropped, remaining condition is a DAWN_CHECK. The Android path isn\u0027t a regression: PhysicalDeviceVk lists modes in the order the old loop preferred them (OPAQUE, PRE, POST, INHERIT) and Surface.cpp resolves Auto to alphaModes[0], so Auto reproduces the old behaviour exactly.\n\nTest: ManualSurfaceTest gains a T key that creates a window with GLFW_TRANSPARENT_FRAMEBUFFER, and on such a window the clear-cycle mode cycles a premultiplied alpha, so A has a visible effect. Writing it found a bug in the D3D half: canReuseSwapChain only looked at ALLOW_TEARING, so an alphaMode change recycled the old IDXGISwapChain whose AlphaMode is fixed at creation, and the request was silently dropped. Fixed here.\n\nOne honest limitation, now recorded in the sample\u0027s manual-test notes: on Windows this only exercises backends that present directly to the HWND. GLFW implements a transparent framebuffer with DwmEnableBlurBehindWindow, and the D3D composition path\u0027s visual composites above the window\u0027s redirection surface, which stays opaque — the window needs WS_EX_NOREDIRECTIONBITMAP, which GLFW doesn\u0027t set and which has no effect if applied after CreateWindowEx (tried it). The D3D path is verified by hand against an embedder that creates its own such window. I can add a Win32-native window to the sample if you\u0027d like it actually covered there, but the sample is built around GLFWwindow* throughout, so it\u0027s a fair amount of Windows-only code.\n\ndawn.node: thanks for the pointer, but it isn\u0027t a good fit here — the shape of those bindings means marshalling far more per-frame data than we want; we bind Dawn ourselves. The fix is in the backend either way, so dawn.node and other embedders (Mystral, for instance) inherit it regardless.\n\nNew since PS1: the change now carries the D3D side too. PhysicalDeviceD3D already advertises Premultiplied, so today configure() validates it and then ignores it. Fresh eyes on the DirectComposition visual\u0027s lifetime across swapchain recycling would be welcome. Commit message trimmed.",
       "revId": "995ceedb851ede46ca8cff40e96d05595bc11365",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "afff1ba2_4b71f649",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-13T13:50:22Z",
+      "side": 1,
+      "message": "No worries at all, I somehow thought that you were CCed automatically by Copybara, sorry about that.\n\nThanks for the detailed info throughout. It\u0027s a bit unfortunate that we cannot test D3D12 transparency with ManualSurfaceTests but we\u0027ll do without I guess.",
+      "parentUuid": "d213cd4b_4dd6a3f3",
+      "revId": "995ceedb851ede46ca8cff40e96d05595bc11365",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
