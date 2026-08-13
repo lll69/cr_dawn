@@ -34,6 +34,7 @@
 #include "src/tint/api/common/override_id.h"
 #include "src/tint/lang/core/enums.h"
 #include "src/tint/lang/core/type/type.h"
+#include "src/tint/lang/wgsl/ast/identifier_expression.h"
 #include "src/tint/lang/wgsl/ast/parameter.h"
 #include "src/tint/lang/wgsl/sem/value_expression.h"
 #include "src/tint/utils/containers/unique_vector.h"
@@ -206,6 +207,7 @@ class Parameter final : public Castable<Parameter, Variable> {
     ~Parameter() override;
 
     /// @returns the AST declaration node
+    // NOLINTNEXTLINE(bugprone-derived-method-shadowing-base-method)
     const ast::Parameter* Declaration() const {
         return static_cast<const ast::Parameter*>(Variable::Declaration());
     }
@@ -253,6 +255,7 @@ class VariableUser final : public Castable<VariableUser, ValueExpression> {
     ~VariableUser() override;
 
     /// @returns the AST node
+    // NOLINTNEXTLINE(bugprone-derived-method-shadowing-base-method)
     const ast::IdentifierExpression* Declaration() const;
 
     /// @returns the variable that this expression refers to

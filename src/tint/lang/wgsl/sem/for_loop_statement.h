@@ -28,6 +28,7 @@
 #ifndef SRC_TINT_LANG_WGSL_SEM_FOR_LOOP_STATEMENT_H_
 #define SRC_TINT_LANG_WGSL_SEM_FOR_LOOP_STATEMENT_H_
 
+#include "src/tint/lang/wgsl/ast/for_loop_statement.h"
 #include "src/tint/lang/wgsl/sem/statement.h"
 
 // Forward declarations
@@ -55,6 +56,7 @@ class ForLoopStatement final : public Castable<ForLoopStatement, CompoundStateme
     ~ForLoopStatement() override;
 
     /// @returns the AST node
+    // NOLINTNEXTLINE(bugprone-derived-method-shadowing-base-method)
     const ast::ForLoopStatement* Declaration() const;
 
     /// @returns the for-loop condition expression
