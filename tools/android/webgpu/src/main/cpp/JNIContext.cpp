@@ -27,6 +27,8 @@
 
 #include "JNIContext.h"
 
+#include "structures.h"
+
 namespace dawn::kotlin_api {
 
 JNIContext::JNIContext(JNIEnv* env) : env(env) {
@@ -49,6 +51,9 @@ JNIContext::~JNIContext() {
     }
     for (auto allocation : mArrayAllocationsToFree) {
         delete[] allocation;
+    }
+    for (auto* ud : recurringCallbacks) {
+        delete ud;
     }
 }
 
