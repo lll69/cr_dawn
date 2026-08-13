@@ -16,6 +16,23 @@
       "message": "LGTM!\n\nBrandon PTAL as well for second review.",
       "revId": "08b1d5c75c459244d46148dfe5e2aa5ba38c1749",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83a7583d_88c6aa77",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001591
+      },
+      "writtenOn": "2026-08-13T20:55:39Z",
+      "side": 1,
+      "message": "LGTM as well, thanks!",
+      "revId": "08b1d5c75c459244d46148dfe5e2aa5ba38c1749",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
