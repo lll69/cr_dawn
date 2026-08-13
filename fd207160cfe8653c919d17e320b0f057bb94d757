@@ -54,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "079722fa_a6111192",
+        "filename": "src/dawn/common/RefCountedWithExternalCount.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2026-08-13T18:32:45Z",
+      "side": 1,
+      "message": "Question: The base class already has virtual `DeleteThis`, `LockAndDeleteThis`, and virtual `WillDropLastExternalRef` for this class, is making the `APIAddRef` virtual adding extra overhead for calling it? My understand (likely insufficient) is it\u0027s already looking up a vtable (if it\u0027s a pointer). Is it for `RefCounted` and `RefCountedWithExternalCount` we never use pointer for them?",
+      "parentUuid": "f0bcb942_1e66fc8c",
+      "revId": "fd207160cfe8653c919d17e320b0f057bb94d757",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3a3273fd_2795790f",
         "filename": "src/dawn/native/d3d/BackendD3D.h",
         "patchSetId": 3
