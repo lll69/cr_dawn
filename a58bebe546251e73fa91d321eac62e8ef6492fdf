@@ -51,6 +51,24 @@
       "parentUuid": "479bad3b_e054c875",
       "revId": "a58bebe546251e73fa91d321eac62e8ef6492fdf",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa5bf6fa_0b926eab",
+        "filename": "src/dawn/native/vulkan/SwapChainVk.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 505,
+      "author": {
+        "id": 3498813
+      },
+      "writtenOn": "2026-08-13T09:26:06Z",
+      "side": 1,
+      "message": "Marked as resolved.",
+      "parentUuid": "caa0c348_e72ee22f",
+      "revId": "a58bebe546251e73fa91d321eac62e8ef6492fdf",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
