@@ -24,7 +24,7 @@ vars = {
   'dawn_tintd': False, # Also fetches dependencies required for building tintd.
   'dawn_cmake_version': 'version:2@3.23.3',
   'dawn_cmake_win32_sha1': 'b106d66bcdc8a71ea2cdf5446091327bfdb1bcd7',
-  'dawn_gn_version': 'git_revision:6b0190f746976a2e3b26ed529a9d487ae2587868',
+  'dawn_gn_version': 'git_revision:d5594ca84e69ea33223e41b49ac2736b27feae33',
   # ninja CIPD package version.
   # https://chrome-infra-packages.appspot.com/p/infra/3pp/tools/ninja
   'dawn_ninja_version': 'version:3@1.12.1.chromium.4',
@@ -77,7 +77,7 @@ vars = {
 
   # Version of Chromium the DEPS entries synced by scripts/roll_chromium_deps.py
   # were last synced to.
-  'chromium_revision': '20bffaab22c8db43221c66f85e517b4e5a8cea92',
+  'chromium_revision': 'aec0a974141151fa61c909f68cd61d84a82da005',
   # We never want to actually checkout Chromium, but we need a fake DEPS entry
   # in order for the Chromium -> Dawn DEPS autoroller to work.
   'checkout_placeholder_chromium': False,
@@ -138,7 +138,7 @@ deps = {
   },
 
   'third_party/depot_tools': {
-    'url': '{chromium_git}/chromium/tools/depot_tools.git@d6b339fcfd4670c2f7596872c081006716e9b802',
+    'url': '{chromium_git}/chromium/tools/depot_tools.git@c733c4a38fd67edd89e2c48dfc33d884e830ad79',
     'condition': 'dawn_standalone',
   },
 
@@ -148,7 +148,7 @@ deps = {
   },
 
   'third_party/libc++abi/src': {
-    'url': '{chromium_git}/external/github.com/llvm/llvm-project/libcxxabi.git@2647155ea2bb555879a6f60d83d9e0137284b5a4',
+    'url': '{chromium_git}/external/github.com/llvm/llvm-project/libcxxabi.git@4052ed6c715d30ffc0c192eb87021127f757f420',
     'condition': 'dawn_standalone',
   },
 
@@ -169,7 +169,7 @@ deps = {
   # The //build and //tools/* deps should all be updated in unison, as
   #  there are dependencies between them.
   'build': {
-  'url': '{chromium_git}/chromium/src/build@5e79723defd0638d8222dfe1d73c324586ccdc6d',
+  'url': '{chromium_git}/chromium/src/build@00390d2bea4b4a9086a77219ec10f0c9d1641f6a',
     'condition': 'dawn_standalone',
   },
   'tools/clang': {
@@ -195,7 +195,7 @@ deps = {
 
   # For run-tricium-clang-tidy.py
   'third_party/chromium-tools-build/src': {
-    'url': '{chromium_git}/chromium/tools/build@30c9a9a461920778a6dc06d90e64f6ca23e1751f',
+    'url': '{chromium_git}/chromium/tools/build@1e7569f85cadd7831d84c8a602e86d0b878643d0',
     'condition': 'dawn_standalone and checkout_clang_tidy',
   },
 
@@ -289,7 +289,7 @@ deps = {
 
   # Testing, GTest and GMock
   'testing': {
-    'url': '{chromium_git}/chromium/src/testing@876dec8675c9bf3e17cdd530d3d8292065e9c5e0',
+    'url': '{chromium_git}/chromium/src/testing@32c5f190a91b888267b39d31a6f6adf847e7c1fa',
     'condition': 'dawn_standalone',
   },
   'third_party/libFuzzer/src': {
@@ -310,7 +310,7 @@ deps = {
     'condition': 'dawn_standalone',
   },
   'third_party/perfetto': {
-    'url': '{chromium_git}/external/github.com/google/perfetto.git@502412dfb6c6a70d99faddd8783cdc6ae072d4f2',
+    'url': '{chromium_git}/external/github.com/google/perfetto.git@3c077f1eeba118bbebfd8a75952c83e3b089e302',
     'condition': 'dawn_standalone',
   },
 
@@ -421,7 +421,7 @@ deps = {
   },
 
   'third_party/abseil-cpp': {
-    'url': '{chromium_git}/chromium/src/third_party/abseil-cpp@dd67f5ca84f65ebb88ac0ea0fe2c1d58663e519f',
+    'url': '{chromium_git}/chromium/src/third_party/abseil-cpp@0bd598c3af41fff6c0593d4c7e7703a1ea739074',
     'condition': 'dawn_standalone',
   },
 
@@ -740,7 +740,7 @@ deps = {
     'dep_type': 'cipd',
   },
   'third_party/android_build_tools': {
-    'url': Var('chromium_git') + '/chromium/src/third_party/android_build_tools@9d75ed3d641b9482fb9816915fc45e428150b0a3',
+    'url': Var('chromium_git') + '/chromium/src/third_party/android_build_tools@92ec157f81da73642e4a921d67a8993d65f0f9a7',
     'condition': 'checkout_android and dawn_standalone',
   },
   'third_party/android_build_tools/aapt2/cipd': {
@@ -772,7 +772,7 @@ deps = {
     'condition': 'checkout_android and dawn_standalone',
   },
   'third_party/libunwind/src': {
-    'url': Var('chromium_git') + '/external/github.com/llvm/llvm-project/libunwind.git@871ec683fbad86cadffff0a749d9befedda01248',
+    'url': Var('chromium_git') + '/external/github.com/llvm/llvm-project/libunwind.git@0790de42df7835816d95ce62c598f9fef5ef4e6c',
     'condition': 'checkout_android and dawn_standalone',
   },
 
