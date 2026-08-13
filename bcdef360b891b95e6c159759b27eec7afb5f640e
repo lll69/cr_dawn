@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a039a851_62724592",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000193
+      },
+      "writtenOn": "2026-08-13T18:23:26Z",
+      "side": 1,
+      "message": "For posterity, I did confirm that this seems to fix the crashes we were seeing.",
+      "revId": "bcdef360b891b95e6c159759b27eec7afb5f640e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
