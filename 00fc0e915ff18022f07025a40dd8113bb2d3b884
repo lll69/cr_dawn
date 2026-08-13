@@ -52,6 +52,24 @@
       "parentUuid": "92b2c5e6_f3347fd6",
       "revId": "00fc0e915ff18022f07025a40dd8113bb2d3b884",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2daa6888_07153aa9",
+        "filename": "src/tint/lang/core/ir/transform/lower_swizzle_view.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2026-08-13T20:07:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ab7d2b3_64770f46",
+      "revId": "00fc0e915ff18022f07025a40dd8113bb2d3b884",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
