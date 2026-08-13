@@ -16,6 +16,23 @@
       "message": "Non-owner LGTM",
       "revId": "3da0e3d2338897b45ac4b63ba7a87b5c8c623182",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45b8dc76_85d8cbae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-08-13T17:53:30Z",
+      "side": 1,
+      "message": "I\u0027ll have to make sure this one would have been caught by the Clang-Tidy uninitialized fields/variables check. Not sure because of the templates.",
+      "revId": "3da0e3d2338897b45ac4b63ba7a87b5c8c623182",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
