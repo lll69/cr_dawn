@@ -26,10 +26,12 @@
 // OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 #include <iostream>
+#include <string_view>
 
 #include "src/tint/cmd/bench/bench.h"
 #include "src/tint/utils/text/string.h"
 #include "src/utils/compiler.h"
+#include "src/utils/span.h"
 
 namespace {
 
@@ -86,19 +88,18 @@ class ChromePerfReporter final : public benchmark::BenchmarkReporter {
     void Finalize() override {}
 };
 
-bool ParseExtraCommandLineArgs(int argc, char** argv) {
-    for (int i = 1; i < argc; i++) {
-        if (DAWN_UNSAFE_TODO(strcmp(argv[i], "--use-chrome-perf-format")) == 0) {
+bool ParseExtraCommandLineArgs(const dawn::Span<char*>& argv) {
+    for (char* arg : argv) {
+        std::string_view arg_sv(arg);
+        if (arg_sv == "--use-chrome-perf-format") {
             use_chrome_perf_format = true;
         } else {
             // Accept the flags that are passed by the Chromium perf waterfall, which treats this
             // executable as a GoogleTest binary.
-            if (DAWN_UNSAFE_TODO(strcmp(argv[i], "--verbose")) != 0 &&
-                DAWN_UNSAFE_TODO(strcmp(argv[i], "--test-launcher-print-test-stdio=always")) != 0 &&
-                DAWN_UNSAFE_TODO(strcmp(argv[i], "--test-launcher-total-shards=1")) != 0 &&
-                DAWN_UNSAFE_TODO(strcmp(argv[i], "--test-launcher-shard-index=0")) != 0) {
-                std::cerr << "Unrecognized command-line argument: " << DAWN_UNSAFE_TODO(argv[i])
-                          << "\n";
+            if (arg_sv != "--verbose" && arg_sv != "--test-launcher-print-test-stdio=always" &&
+                arg_sv != "--test-launcher-total-shards=1" &&
+                arg_sv != "--test-launcher-shard-index=0") {
+                std::cerr << "Unrecognized command-line argument: " << arg_sv << "\n";
                 return false;
             }
         }
@@ -110,7 +111,9 @@ bool ParseExtraCommandLineArgs(int argc, char** argv) {
 
 int main(int argc, char** argv) {
     benchmark::Initialize(&argc, argv);
-    if (!ParseExtraCommandLineArgs(argc, argv)) {
+    if (!ParseExtraCommandLineArgs(
+            // SAFETY: argv and argc are the standard command-line arguments
+            DAWN_UNSAFE_BUFFERS(dawn::Span<char*>(argv, static_cast<size_t>(argc))))) {
         return 1;
     }
     if (use_chrome_perf_format) {
