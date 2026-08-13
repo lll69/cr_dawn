@@ -33,6 +33,24 @@
       "message": "I\u0027ll have to make sure this one would have been caught by the Clang-Tidy uninitialized fields/variables check. Not sure because of the templates.",
       "revId": "3da0e3d2338897b45ac4b63ba7a87b5c8c623182",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8583852_0fe8df29",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-08-13T18:01:21Z",
+      "side": 1,
+      "message": "Listed that in https://crbug.com/501491694\n\nI also wonder if this would have been caught by MSan. I don\u0027t know if we run MSan on CI and if so what platforms. Filed https://crbug.com/546112020",
+      "parentUuid": "45b8dc76_85d8cbae",
+      "revId": "3da0e3d2338897b45ac4b63ba7a87b5c8c623182",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
