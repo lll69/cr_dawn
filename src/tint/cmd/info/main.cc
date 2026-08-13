@@ -34,6 +34,7 @@
 #include "src/tint/utils/command/args.h"
 #include "src/tint/utils/text/string.h"
 #include "src/tint/utils/text/styled_text_printer.h"
+#include "src/utils/span.h"
 
 namespace {
 
@@ -291,7 +292,7 @@ void EmitText(const tint::Program& program) {
 
 }  // namespace
 
-int main(int argc, const char** argv) {
+int main(int argc, dawn::Span<const char*> argv) {
     tint::Vector<std::string_view, 8> args = tint::args::Vectorize(argc, argv);
     Options options;
 

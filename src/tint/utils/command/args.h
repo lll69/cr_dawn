@@ -31,6 +31,7 @@
 #include <string>
 
 #include "src/tint/utils/containers/vector.h"
+#include "src/utils/span.h"
 
 namespace tint::args {
 
@@ -39,7 +40,7 @@ namespace tint::args {
 /// @param argc number of arguments supplied to program, |argc| in main()
 /// @param argv array of argument strings supplied to program, |argv| in main()
 /// @returns a vector of string_views containing the argument strings
-tint::Vector<std::string_view, 8> Vectorize(int argc, const char** argv);
+tint::Vector<std::string_view, 8> Vectorize(int argc, dawn::Span<const char*> argv);
 
 }  // namespace tint::args
 

@@ -48,6 +48,7 @@
 #include "src/tint/utils/text/string.h"
 #include "src/tint/utils/text/styled_text.h"
 #include "src/tint/utils/text/styled_text_printer.h"
+#include "src/utils/span.h"
 
 TINT_BEGIN_DISABLE_PROTOBUF_WARNINGS();
 #include "src/tint/utils/protos/ir_fuzz/ir_fuzz.pb.h"
@@ -485,7 +486,7 @@ bool Run(const Options& options) {
 
 }  // namespace
 
-int main(int argc, const char** argv) {
+int main(int argc, dawn::Span<const char*> argv) {
     tint::Vector<std::string_view, 8> arguments = tint::args::Vectorize(argc, argv);
     Options options;
 

@@ -36,6 +36,7 @@
 #include "src/dawn/common/MemoryBlockAllocator.h"
 #include "src/utils/assert.h"
 #include "src/utils/compiler.h"
+#include "src/utils/span.h"
 
 namespace dawn {
 
@@ -115,11 +116,12 @@ SlabAllocatorImpl::IndexLinkNode* SlabAllocatorImpl::OffsetFrom(
     IndexLinkNode* node,
     std::make_signed_t<Index> offset) const {
     return reinterpret_cast<IndexLinkNode*>(
-        DAWN_UNSAFE_TODO(reinterpret_cast<char*>(node) + static_cast<intptr_t>(mBlockStride)) *
+        DAWN_UNSAFE_TODO(DAWN_UNSAFE_TODO(reinterpret_cast<char*>(node.data()) +
+                                          static_cast<intptr_t>(mBlockStride))) *
         offset);
 }
 
-SlabAllocatorImpl::IndexLinkNode* SlabAllocatorImpl::NodeFromObject(void* object) const {
+dawn::Span<SlabAllocatorImpl::IndexLinkNode> SlabAllocatorImpl::NodeFromObject(void* object) const {
     return reinterpret_cast<SlabAllocatorImpl::IndexLinkNode*>(
         DAWN_UNSAFE_TODO(static_cast<char*>(object) + mIndexLinkNodeOffset));
 }
@@ -131,42 +133,42 @@ void* SlabAllocatorImpl::ObjectFromNode(IndexLinkNode* node) const {
 
 bool SlabAllocatorImpl::IsNodeInSlab(Slab* slab, IndexLinkNode* node) const {
     char* firstObjectPtr = DAWN_UNSAFE_TODO(reinterpret_cast<char*>(slab) + mSlabBlocksOffset);
-    IndexLinkNode* firstNode = NodeFromObject(firstObjectPtr);
-    IndexLinkNode* lastNode = OffsetFrom(firstNode, mBlocksPerSlab - 1);
+    dawn::Span<IndexLinkNode> firstNode = NodeFromObject(firstObjectPtr);
+    IndexLinkNode* lastNode = OffsetFrom(firstNode, mBlocksPerSlab - 1).data();
     return node >= firstNode && node <= lastNode && node->index < mBlocksPerSlab;
 }
 
-void SlabAllocatorImpl::PushFront(Slab* slab, IndexLinkNode* node) const {
-    DAWN_ASSERT(IsNodeInSlab(slab, node));
+void SlabAllocatorImpl::PushFront(Slab* slab, dawn::Span<IndexLinkNode> node) const {
+    DAWN_ASSERT(IsNodeInSlab(slab, node.data()));
 
-    IndexLinkNode* head = slab->freeList;
+    IndexLinkNode* head = slab->freeList.data();
     if (head == nullptr) {
         node->nextIndex = kInvalidIndex;
     } else {
         DAWN_ASSERT(IsNodeInSlab(slab, head));
         node->nextIndex = head->index;
     }
-    slab->freeList = node;
+    slab->freeList = node.data();
 
     DAWN_ASSERT(slab->blocksInUse != 0);
     slab->blocksInUse--;
 }
 
 SlabAllocatorImpl::IndexLinkNode* SlabAllocatorImpl::PopFront(Slab* slab) const {
-    DAWN_ASSERT(slab->freeList != nullptr);
+    DAWN_ASSERT(slab->freeList.data() != nullptr);
 
-    IndexLinkNode* head = slab->freeList;
+    dawn::Span<IndexLinkNode> head = slab->freeList;
     if (head->nextIndex == kInvalidIndex) {
-        slab->freeList = nullptr;
+        slab->freeList = {};
     } else {
-        DAWN_ASSERT(IsNodeInSlab(slab, head));
-        slab->freeList = OffsetFrom(head, head->nextIndex - head->index);
-        DAWN_ASSERT(IsNodeInSlab(slab, slab->freeList));
+        DAWN_ASSERT(IsNodeInSlab(slab, head.data()));
+        slab->freeList = OffsetFrom(head, head->nextIndex - head->index).data();
+        DAWN_ASSERT(IsNodeInSlab(slab, slab->freeList.data()));
     }
 
     DAWN_ASSERT(slab->blocksInUse < mBlocksPerSlab);
     slab->blocksInUse++;
-    return head;
+    return head.data();
 }
 
 void SlabAllocatorImpl::SentinelSlab::Prepend(SlabAllocatorImpl::Slab* slab) {
@@ -246,7 +248,7 @@ void* SlabAllocatorImpl::Allocate() {
 }
 
 void SlabAllocatorImpl::Deallocate(void* ptr) {
-    IndexLinkNode* node = NodeFromObject(ptr);
+    dawn::Span<IndexLinkNode> node = NodeFromObject(ptr);
 
     DAWN_ASSERT(node->index < mBlocksPerSlab);
     void* firstAllocation =
@@ -261,7 +263,7 @@ void SlabAllocatorImpl::Deallocate(void* ptr) {
 
     if (slabWasFull) {
         // Slab is in the full list. Move it to the recycled list.
-        DAWN_ASSERT(slab->freeList != nullptr);
+        DAWN_ASSERT(slab->freeList.data() != nullptr);
         slab->Splice();
         mRecycledSlabs.Prepend(slab);
     }
