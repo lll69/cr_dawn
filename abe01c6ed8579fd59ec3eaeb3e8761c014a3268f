@@ -86,6 +86,24 @@
       "message": "I don\u0027t have a \"Submit to CQ button\" available on my side, could that be?",
       "revId": "abe01c6ed8579fd59ec3eaeb3e8761c014a3268f",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e72eb71_d5bac6d3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-13T14:07:41Z",
+      "side": 1,
+      "message": "Ah you\u0027ll need a second +1 or +2 before it becomes available. Kai\u0027s review was reset for some reason. Added autosubmit so Kai\u0027s next +1 triggers the CQ.",
+      "parentUuid": "65ac2d39_e0d2a581",
+      "revId": "abe01c6ed8579fd59ec3eaeb3e8761c014a3268f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
