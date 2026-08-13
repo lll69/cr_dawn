@@ -30,6 +30,7 @@
 
 #include <webgpu/webgpu_cpp.h>
 
+#include <span>
 #include <string>
 #include <string_view>
 #include <vector>
@@ -116,7 +117,7 @@ enum BackendValidationLevel { Full, Partial, Disabled };
 struct DAWN_NATIVE_EXPORT DawnInstanceDescriptor : wgpu::ChainedStruct {
     DawnInstanceDescriptor();
     uint32_t additionalRuntimeSearchPathsCount = 0;
-    const char* const* additionalRuntimeSearchPaths = nullptr;
+    std::span<const char* const> additionalRuntimeSearchPaths = {};
     dawn::platform::Platform* platform = nullptr;
 
     BackendValidationLevel backendValidationLevel = BackendValidationLevel::Disabled;
