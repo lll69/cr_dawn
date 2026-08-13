@@ -30,6 +30,8 @@
 
 #include <cassert>
 #include <string>
+#include <mutex>
+#include <unordered_map>
 
 #include <jni.h>
 #include <webgpu/webgpu.h>
@@ -43,6 +45,27 @@
 // into the native Dawn API.
 
 namespace dawn::kotlin_api {
+
+static std::mutex gDeviceCallbacksMutex;
+static std::unordered_map<WGPUDevice, std::vector<UserData*>> gDeviceCallbacks;
+
+void RegisterDeviceCallbacks(WGPUDevice device, const std::vector<UserData*>& callbacks) {
+    if (callbacks.empty()) return;
+    std::lock_guard<std::mutex> lock(gDeviceCallbacksMutex);
+    auto& list = gDeviceCallbacks[device];
+    list.insert(list.end(), callbacks.begin(), callbacks.end());
+}
+
+void FreeDeviceCallbacks(WGPUDevice device) {
+    std::lock_guard<std::mutex> lock(gDeviceCallbacksMutex);
+    auto it = gDeviceCallbacks.find(device);
+    if (it != gDeviceCallbacks.end()) {
+        for (UserData* ud : it->second) {
+            delete ud;
+        }
+        gDeviceCallbacks.erase(it);
+    }
+}
 
 // Helper functions to call the correct JNIEnv::Call*Method depending on what return type we expect.
 void CallGetter(JNIEnv* env, jmethodID getter, jobject obj, jboolean* result) {

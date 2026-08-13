@@ -205,6 +205,9 @@ jobject toByteBuffer(JNIEnv *env, const void* address, jlong size) {
         jclass clz = classes->{{ obj.name.camelCase() }};
         const {{ as_cType(obj.name) }} handle = reinterpret_cast<{{ as_cType(obj.name) }}>(
                 env->CallLongMethod(obj, env->GetMethodID(clz, "getHandle", "()J")));
+        {% if obj.name.get() == 'device' %}
+        FreeDeviceCallbacks(handle);
+        {% endif %}
         wgpu{{ obj.name.CamelCase() }}Release(handle);
     }
 {% endfor %}
