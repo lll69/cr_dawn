@@ -454,6 +454,39 @@ class GPUHardwareBufferTest {
         }
     }
 
+    @Test
+    @MediumTest
+    @ApiRequirement(minApi = 29)
+    fun testAHBChainingAndDepth() {
+        runBlocking {
+            val unused = webGpu.execute {
+                val width = 64
+                val height = 64
+
+                val (rgbBuffer, wrapper) = createWrappedHardwareBuffer(
+                    width, height,
+                    textureUsage = TextureUsage.RenderAttachment or TextureUsage.CopySrc
+                )
+
+                assertNotNull(wrapper)
+                assertNotNull(wrapper.texture)
+
+                wrapper.beginAccess(null)
+                val fenceFd = wrapper.endAccess()
+
+                if (fenceFd != null) {
+                    wrapper.beginAccess(arrayOf(fenceFd))
+                    val fenceFd2 = wrapper.endAccess()
+                    fenceFd2?.close()
+                    fenceFd.close()
+                }
+
+                wrapper.close()
+                rgbBuffer.close()
+            }
+        }
+    }
+
     /**
      * Verifies GPU-to-CPU zero-copy memory visibility after rendering.
      */

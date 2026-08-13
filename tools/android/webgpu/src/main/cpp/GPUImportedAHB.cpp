@@ -178,7 +178,8 @@ Java_androidx_webgpu_helper_GPUAndroidHardwareBufferUtil_createTextureNative(JNI
     wgpu::TextureDescriptor texDesc = {};
     texDesc.usage = static_cast<wgpu::TextureUsage>(usage);
     texDesc.dimension = wgpu::TextureDimension::e2D;
-    texDesc.size = {props.size.width, props.size.height, props.size.depthOrArrayLayers};
+    uint32_t depth = props.size.depthOrArrayLayers == 0 ? 1 : props.size.depthOrArrayLayers;
+    texDesc.size = {props.size.width, props.size.height, depth};
     texDesc.format = props.format;
     texDesc.mipLevelCount = 1;
     texDesc.sampleCount = 1;
@@ -194,11 +195,12 @@ Java_androidx_webgpu_helper_GPUAndroidHardwareBufferUtil_createTextureNative(JNI
     // The Java wrapper and AhbTextureWrapper independently release references on close().
     // We explicitly add a reference here for the Java object to assume ownership of.
     wgpuTextureAddRef(texture.Get());
-    auto* wrapper = new AhbTextureWrapper{stm, texture, nullptr, nullptr, ahb, device};
+    auto* wrapper = new AhbTextureWrapper{
+        std::move(stm), std::move(texture), nullptr, nullptr, ahb, std::move(device)};
 
     jobject texture_kt =
         env->NewObject(classes->texture, env->GetMethodID(classes->texture, "<init>", "(J)V"),
-                       reinterpret_cast<jlong>(texture.Get()));
+                       reinterpret_cast<jlong>(wrapper->texture.Get()));
 
     jclass wrapperClz = classes->gpuHardwareBufferTexture;
     jmethodID wrapperInit =
@@ -364,11 +366,13 @@ Java_androidx_webgpu_helper_GPUAndroidHardwareBufferUtil_createExternalTextureNa
     // The Java wrapper and AhbTextureWrapper independently release references on close().
     // We explicitly add a reference here for the Java object to assume ownership of.
     wgpuExternalTextureAddRef(externalTexture.Get());
-    auto* wrapper = new AhbTextureWrapper{stm, texture, view, externalTexture, ahb, device};
+    auto* wrapper = new AhbTextureWrapper{
+        std::move(stm),   std::move(texture), std::move(view), std::move(externalTexture), ahb,
+        std::move(device)};
 
     jobject extTex_kt = env->NewObject(classes->externalTexture,
                                        env->GetMethodID(classes->externalTexture, "<init>", "(J)V"),
-                                       reinterpret_cast<jlong>(externalTexture.Get()));
+                                       reinterpret_cast<jlong>(wrapper->externalTexture.Get()));
 
     jclass wrapperClz = classes->gpuHardwareBufferExternalTexture;
     jmethodID wrapperInit =
@@ -397,11 +401,13 @@ Java_androidx_webgpu_GPUHardwareBufferWrapper_nativeBeginAccess(JNIEnv* env,
                     // Dawn's ImportSharedFence internally duplicates (dup) the file descriptor.
                     // This allows Java's ParcelFileDescriptor to retain ownership of the original
                     // FD and close it safely when it gets garbage collected, preventing leaks.
-                    wgpu::SharedFenceSyncFDDescriptor syncFdDesc = {};
+                    WGPUSharedFenceSyncFDDescriptor syncFdDesc = {};
+                    syncFdDesc.chain.sType = WGPUSType_SharedFenceSyncFDDescriptor;
                     syncFdDesc.handle = fd;
 
                     wgpu::SharedFenceDescriptor fenceDesc = {};
-                    fenceDesc.nextInChain = &syncFdDesc;
+                    fenceDesc.nextInChain =
+                        reinterpret_cast<const wgpu::ChainedStruct*>(&syncFdDesc);
 
                     wgpu::SharedFence fence = wrapper->device.ImportSharedFence(&fenceDesc);
                     if (fence) {
@@ -422,13 +428,14 @@ Java_androidx_webgpu_GPUHardwareBufferWrapper_nativeBeginAccess(JNIEnv* env,
     beginDesc.concurrentRead = false;
     beginDesc.initialized = true;
 
-    wgpu::SharedTextureMemoryVkImageLayoutBeginState beginLayout = {};
+    WGPUSharedTextureMemoryVkImageLayoutBeginState beginLayout = {};
     wgpu::AdapterInfo adapterInfo;
     wrapper->device.GetAdapterInfo(&adapterInfo);
     if (adapterInfo.backendType == wgpu::BackendType::Vulkan) {
+        beginLayout.chain.sType = WGPUSType_SharedTextureMemoryVkImageLayoutBeginState;
         beginLayout.oldLayout = VK_IMAGE_LAYOUT_GENERAL;
         beginLayout.newLayout = VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL;
-        beginDesc.nextInChain = &beginLayout;
+        beginDesc.nextInChain = reinterpret_cast<const wgpu::ChainedStruct*>(&beginLayout);
     }
 
     wrapper->stm.BeginAccess(wrapper->texture, &beginDesc);
@@ -441,13 +448,14 @@ JNIEXPORT jint JNICALL Java_androidx_webgpu_GPUHardwareBufferWrapper_nativeEndAc
     JNIClasses* classes = JNIClasses::getInstance(env);
 
     wgpu::SharedTextureMemoryEndAccessState endState = {};
-    wgpu::SharedTextureMemoryVkImageLayoutEndState endLayout = {};
+    WGPUSharedTextureMemoryVkImageLayoutEndState endLayout = {};
     wgpu::AdapterInfo adapterInfo;
     wrapper->device.GetAdapterInfo(&adapterInfo);
     if (adapterInfo.backendType == wgpu::BackendType::Vulkan) {
+        endLayout.chain.sType = WGPUSType_SharedTextureMemoryVkImageLayoutEndState;
         endLayout.oldLayout = VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL;
         endLayout.newLayout = VK_IMAGE_LAYOUT_GENERAL;
-        endState.nextInChain = &endLayout;
+        endState.nextInChain = reinterpret_cast<wgpu::ChainedStructOut*>(&endLayout);
     }
 
     wgpu::Status status = wrapper->stm.EndAccess(wrapper->texture, &endState);
@@ -464,8 +472,9 @@ JNIEXPORT jint JNICALL Java_androidx_webgpu_GPUHardwareBufferWrapper_nativeEndAc
             wgpu::SharedFence cFence = endState.fences[i];
 
             wgpu::SharedFenceExportInfo exportInfo = {};
-            wgpu::SharedFenceSyncFDExportInfo syncFdExportInfo = {};
-            exportInfo.nextInChain = &syncFdExportInfo;
+            WGPUSharedFenceSyncFDExportInfo syncFdExportInfo = {};
+            syncFdExportInfo.chain.sType = WGPUSType_SharedFenceSyncFDExportInfo;
+            exportInfo.nextInChain = reinterpret_cast<wgpu::ChainedStructOut*>(&syncFdExportInfo);
 
             cFence.ExportInfo(&exportInfo);
             int fd = syncFdExportInfo.handle;
