@@ -25,6 +25,8 @@
 // OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 // OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
+#include "src/utils/span.h"
+
 #ifdef UNSAFE_BUFFERS_BUILD
 // TODO(crbug.com/40285824): Remove this and convert code to safer constructs.
 #pragma allow_unsafe_buffers
@@ -855,24 +857,21 @@ fn IsEqualTo(pixel : vec4f, expected : vec4f) -> bool {
                                    wgpu::TextureFormat format,
                                    const wgpu::Extent3D& size) {
         const std::vector<uint8_t>& expectedData = GetExpectedData(format, size.depthOrArrayLayers);
-        CheckOutputStorageTexture(storageTexture, format, size, expectedData.data(),
-                                  expectedData.size());
+        CheckOutputStorageTexture(storageTexture, format, size, expectedData);
     }
 
     void CheckOutputStorageTexture(wgpu::Texture storageTexture,
                                    wgpu::TextureFormat format,
                                    const wgpu::Extent3D& size,
-                                   const uint8_t* expectedData,
-                                   size_t expectedDataSize) {
-        CheckOutputStorageTexture(storageTexture, format, 0, size, expectedData, expectedDataSize);
+                                   dawn::Span<const uint8_t> expectedData) {
+        CheckOutputStorageTexture(storageTexture, format, 0, size, expectedData);
     }
 
     void CheckOutputStorageTexture(wgpu::Texture storageTexture,
                                    wgpu::TextureFormat format,
                                    uint32_t mipLevel,
                                    const wgpu::Extent3D& size,
-                                   const uint8_t* expectedData,
-                                   size_t expectedDataSize) {
+                                   dawn::Span<const uint8_t> expectedData) {
         // Copy the content from the write-only storage texture to the result buffer.
         wgpu::BufferDescriptor descriptor;
         descriptor.size =
@@ -901,9 +900,9 @@ fn IsEqualTo(pixel : vec4f, expected : vec4f) -> bool {
                     kTextureBytesPerRowAlignment * (size.height * z + y);
                 const size_t expectedDataOffset =
                     static_cast<size_t>(texelSize) * size.width * (size.height * z + y);
-                EXPECT_BUFFER_U32_RANGE_EQ(
-                    reinterpret_cast<const uint32_t*>(expectedData + expectedDataOffset),
-                    resultBuffer, resultBufferOffset, texelSize);
+                EXPECT_BUFFER_U32_RANGE_EQ(reinterpret_cast<const uint32_t*>(
+                                               expectedData.subspan(expectedDataOffset).data()),
+                                           resultBuffer, resultBufferOffset, texelSize);
             }
         }
     }
@@ -1253,7 +1252,7 @@ TEST_P(StorageTextureZeroInitTests, WriteonlyStorageTextureClearsToZeroInRenderP
                                         kCommonWriteOnlyZeroInitTestCodeFragment);
     std::vector<uint8_t> expectedData = GetExpectedData();
     CheckOutputStorageTexture(writeonlyStorageTexture, wgpu::TextureFormat::R32Uint,
-                              {kWidth, kHeight}, expectedData.data(), expectedData.size());
+                              {kWidth, kHeight}, expectedData);
 }
 
 // Verify that the texture is correctly cleared to 0 before its first usage as a write-only storage
@@ -1270,7 +1269,7 @@ TEST_P(StorageTextureZeroInitTests, WriteonlyStorageTextureClearsToZeroInCompute
                                          kCommonWriteOnlyZeroInitTestCodeCompute);
     std::vector<uint8_t> expectedData = GetExpectedData();
     CheckOutputStorageTexture(writeonlyStorageTexture, wgpu::TextureFormat::R32Uint,
-                              {kWidth, kHeight}, expectedData.data(), expectedData.size());
+                              {kWidth, kHeight}, expectedData);
 }
 
 DAWN_INSTANTIATE_TEST(StorageTextureZeroInitTests,
@@ -1348,8 +1347,7 @@ fn main(@builtin(local_invocation_id) local_id: vec3<u32>) {
         }
 
         CheckOutputStorageTexture(readWriteStorageTexture, format, {kWidth, kHeight},
-                                  reinterpret_cast<const uint8_t*>(expectedModifiedData.data()),
-                                  expectedModifiedData.size() * sizeof(uint32_t));
+                                  expectedModifiedData);
     }
 };
 
@@ -1424,10 +1422,9 @@ TEST_P(ReadWriteStorageTextureTests, ReadWriteStorageTextureInFragmentShader) {
     wgpu::CommandBuffer commandBuffer = encoder.Finish();
     queue.Submit(1, &commandBuffer);
 
-    CheckOutputStorageTexture(readWriteStorageTexture, wgpu::TextureFormat::R32Uint,
-                              {kWidth, kHeight},
-                              reinterpret_cast<const uint8_t*>(expectedData.data()),
-                              expectedData.size() * sizeof(uint32_t));
+    CheckOutputStorageTexture(
+        readWriteStorageTexture, wgpu::TextureFormat::R32Uint, {kWidth, kHeight},
+        dawn::ReinterpretSpan<const uint8_t>(dawn::Span<const uint32_t>(expectedData)));
 }
 
 // Verify read-only storage texture can work correctly in compute shaders.
@@ -1615,9 +1612,9 @@ fn main(
     wgpu::CommandBuffer commandBuffer = encoder.Finish();
     queue.Submit(1, &commandBuffer);
 
-    CheckOutputStorageTexture(storageTexture, wgpu::TextureFormat::R32Uint, {kWidth, kHeight},
-                              reinterpret_cast<const uint8_t*>(expectedData.data()),
-                              expectedData.size() * sizeof(uint32_t));
+    CheckOutputStorageTexture(
+        storageTexture, wgpu::TextureFormat::R32Uint, {kWidth, kHeight},
+        dawn::ReinterpretSpan<const uint8_t>(dawn::Span<const uint32_t>(expectedData)));
 }
 
 // Tests reading from mip level 0 of a mipLevelCount = 3 texture using a TEXTURE_BINDING
