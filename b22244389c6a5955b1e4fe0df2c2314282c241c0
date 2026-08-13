@@ -34,6 +34,24 @@
       "parentUuid": "f335fd53_e0b4829a",
       "revId": "b22244389c6a5955b1e4fe0df2c2314282c241c0",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39e6d8c6_6ac73198",
+        "filename": "src/dawn/native/opengl/UtilsEGL.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 4889860
+      },
+      "writtenOn": "2026-08-13T18:51:15Z",
+      "side": 1,
+      "message": "tests are failing with the push_back(0) line, code without the null terminator is passing all tests. Usually spans doesn\u0027t need a null terminator, is there a reason why adding null-terminator is required here? I\u0027m not familiar with EGLAttribs, but I guess is not required here.",
+      "parentUuid": "f304657e_a2b0a6ad",
+      "revId": "b22244389c6a5955b1e4fe0df2c2314282c241c0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
