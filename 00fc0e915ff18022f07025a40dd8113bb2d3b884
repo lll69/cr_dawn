@@ -34,6 +34,24 @@
       "parentUuid": "cd20cc39_7b803952",
       "revId": "00fc0e915ff18022f07025a40dd8113bb2d3b884",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ab7d2b3_64770f46",
+        "filename": "src/tint/lang/core/ir/transform/lower_swizzle_view.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 3460112
+      },
+      "writtenOn": "2026-08-13T19:20:25Z",
+      "side": 1,
+      "message": "Hm, I must have made a mistake when I ran through it as an option before, it does result in slightly improved codegen. Fixing. Thanks!",
+      "parentUuid": "92b2c5e6_f3347fd6",
+      "revId": "00fc0e915ff18022f07025a40dd8113bb2d3b884",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
