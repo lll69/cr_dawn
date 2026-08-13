@@ -52,6 +52,24 @@
       "parentUuid": "f304657e_a2b0a6ad",
       "revId": "b22244389c6a5955b1e4fe0df2c2314282c241c0",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f5a0b1d_34b9eba9",
+        "filename": "src/dawn/native/opengl/UtilsEGL.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-08-13T19:04:38Z",
+      "side": 1,
+      "message": "Ohh I swear I looked at this the other day and one of these used an EGL_NONE terminator and the other used a 0 terminator. I was wrong, they both need EGL_NONE. Sorry for the confusion!!\n\nThe terminator is required by the [eglCreateSyncKHR](https://registry.khronos.org/EGL/extensions/KHR/EGL_KHR_fence_sync.txt#:~:text\u003dterminated%20by%20an%20attribute%20entry%20EGL_NONE) and [eglCreateSync](https://registry.khronos.org/EGL/sdk/docs/man/html/eglCreateSync.xhtml#:~:text\u003dterminated%20by%20an%20attribute%20entry%20EGL_NONE) APIs. It doesn\u0027t take a size, it scans the array until it finds a null terminator.\n\nIf the `attribs` array is empty it must still have a terminator OR we need to pass `nullptr` for the array pointer. Otherwise the driver will just read off the end.",
+      "parentUuid": "39e6d8c6_6ac73198",
+      "revId": "b22244389c6a5955b1e4fe0df2c2314282c241c0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
