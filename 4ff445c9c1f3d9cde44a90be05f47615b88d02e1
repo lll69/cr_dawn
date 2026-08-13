@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "611ec422_fba49618",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 31
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002831
+      },
+      "writtenOn": "2026-08-13T21:22:29Z",
+      "side": 1,
+      "message": "Only did a first pass on this change since I suggested some larger changes in the parent which would probably change this one. Sorry for the delay.",
+      "revId": "4ff445c9c1f3d9cde44a90be05f47615b88d02e1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30c9d00f_d86d52b2",
+        "filename": "include/dawn/wire/WireClient.h",
+        "patchSetId": 31
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1002831
+      },
+      "writtenOn": "2026-08-13T21:22:29Z",
+      "side": 1,
+      "message": "nit. Maybe `IsUsingTransferBuffer`?",
+      "range": {
+        "startLine": 97,
+        "startChar": 9,
+        "endLine": 97,
+        "endChar": 29
+      },
+      "revId": "4ff445c9c1f3d9cde44a90be05f47615b88d02e1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3039fb1a_4c7e3367",
+        "filename": "include/dawn/wire/WireServer.h",
+        "patchSetId": 31
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1002831
+      },
+      "writtenOn": "2026-08-13T21:22:29Z",
+      "side": 1,
+      "message": "nit. same here, maybe `IsUsingTransferBuffer()`?",
+      "range": {
+        "startLine": 107,
+        "startChar": 21,
+        "endLine": 107,
+        "endChar": 38
+      },
+      "revId": "4ff445c9c1f3d9cde44a90be05f47615b88d02e1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c607a97_00dfa8d4",
+        "filename": "src/dawn/tests/AdapterTestConfig.h",
+        "patchSetId": 31
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1002831
+      },
+      "writtenOn": "2026-08-13T21:22:29Z",
+      "side": 1,
+      "message": "nit. Does it even make sense to have an argument for this? It feels like it should only ever be used to turn on the transfer buffer right?",
+      "range": {
+        "startLine": 44,
+        "startChar": 41,
+        "endLine": 44,
+        "endChar": 58
+      },
+      "revId": "4ff445c9c1f3d9cde44a90be05f47615b88d02e1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1774579_1d53dafe",
+        "filename": "src/dawn/wire/client/Buffer.cpp",
+        "patchSetId": 31
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1002831
+      },
+      "writtenOn": "2026-08-13T21:22:29Z",
+      "side": 1,
+      "message": "nit. Maybe `ValidateCanUseTransferBuffer`?",
+      "range": {
+        "startLine": 59,
+        "startChar": 5,
+        "endLine": 59,
+        "endChar": 22
+      },
+      "revId": "4ff445c9c1f3d9cde44a90be05f47615b88d02e1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "894093a4_1e61bcb7",
+        "filename": "src/dawn/wire/client/Client.h",
+        "patchSetId": 31
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1002831
+      },
+      "writtenOn": "2026-08-13T21:22:29Z",
+      "side": 1,
+      "message": "nit. `IsUsingTransferBuffer()`",
+      "range": {
+        "startLine": 64,
+        "startChar": 9,
+        "endLine": 64,
+        "endChar": 29
+      },
+      "revId": "4ff445c9c1f3d9cde44a90be05f47615b88d02e1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5bcdb3c7_61ce96fc",
+        "filename": "src/dawn/wire/client/ClientInlineMemoryTransferService.cpp",
+        "patchSetId": 31
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1002831
+      },
+      "writtenOn": "2026-08-13T21:22:29Z",
+      "side": 1,
+      "message": "nit. Could probably pull this out to a helper, `SerializeMemoryHandleType(type, space)` and then also reusable below.",
+      "range": {
+        "startLine": 56,
+        "startChar": 12,
+        "endLine": 60,
+        "endChar": 13
+      },
+      "revId": "4ff445c9c1f3d9cde44a90be05f47615b88d02e1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}

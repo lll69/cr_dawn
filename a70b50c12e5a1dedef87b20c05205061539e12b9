@@ -393,6 +393,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1c7000bc_0fe1b191",
+        "filename": "src/dawn/wire/client/Buffer.cpp",
+        "patchSetId": 21
+      },
+      "lineNbr": 588,
+      "author": {
+        "id": 1002831
+      },
+      "writtenOn": "2026-08-13T21:22:29Z",
+      "side": 1,
+      "message": "Could we leave a TODO comment about this then? It feels like we should probably fix the `EXPECT_BUFFER_DATA` in this case, so some context on why we need the additional check for now would be helpful.",
+      "parentUuid": "74998437_464748df",
+      "range": {
+        "startLine": 588,
+        "startChar": 64,
+        "endLine": 588,
+        "endChar": 86
+      },
+      "revId": "a70b50c12e5a1dedef87b20c05205061539e12b9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "50bc1f70_74dd184d",
         "filename": "src/dawn/wire/server/ServerAdapter.cpp",
         "patchSetId": 21
