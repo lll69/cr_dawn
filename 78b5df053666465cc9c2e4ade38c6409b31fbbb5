@@ -1,0 +1,177 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b823242_c8575dbe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002831
+      },
+      "writtenOn": "2026-08-13T21:21:46Z",
+      "side": 1,
+      "message": "Sorry for the delay. Took me a while to catch up on the context for these changes.",
+      "revId": "78b5df053666465cc9c2e4ade38c6409b31fbbb5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e4e9881_b506dc45",
+        "filename": "src/dawn/wire/InlineSharedMemoryManager.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1002831
+      },
+      "writtenOn": "2026-08-13T21:21:46Z",
+      "side": 1,
+      "message": "nit. Instead of using ifdefs to gate the implementations, would it make sense to do something like what we do in `dawn/utils/Timer.h` where the implementations for different OSes is separated and then included appropriately by the BUILD definitions? It would allow us to have like `InlineSharedMemoryManager_win.cpp` to separate out the implementations.",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 29
+      },
+      "revId": "78b5df053666465cc9c2e4ade38c6409b31fbbb5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fdca68fc_6ce527a5",
+        "filename": "src/dawn/wire/InlineSharedMemoryManager.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1002831
+      },
+      "writtenOn": "2026-08-13T21:21:46Z",
+      "side": 1,
+      "message": "Hmm, maybe this should be a class on its own? I\u0027m imagining something like:\n\n```\nclass Buffer : public RefCounted, public WeakRefSupport\u003cBuffer\u003e {\n  private:\n    Ref\u003cSharedMemoryManager\u003e mManager;\n    ... \u003cthe fields\u003e ...\n  public:\n    Span GetData();\n    void DeleteThis() override;\n};\n```\n\nThen the shared memory\u0027s map would instead need to be a map from id to `WeakRef\u003cBuffer\u003e` so that we don\u0027t have a ref-cycle between the manager and the buffers.\n\nAnd then the different OS\u0027es can override `Buffer` or whatever we end up calling it? I think if we do that, then we can also get rid of `GetBufferHandle` and instead we could just down cast to the OS specific `BufferImpl` which could have `GetSystemHandle()` on Windows. That would keep the implementation details a bit more concise in case in the future we have other implementations of shared memory buffers that use something different than a system handle.\n\nThen with `Buffer` being refcounted, it might simplify the ref counting logic a bit also? Though you might have to experiment with that a bit to see if that would work?",
+      "range": {
+        "startLine": 161,
+        "startChar": 4,
+        "endLine": 161,
+        "endChar": 19
+      },
+      "revId": "78b5df053666465cc9c2e4ade38c6409b31fbbb5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d34867a_0377386d",
+        "filename": "src/dawn/wire/InlineSharedMemoryManager.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1002831
+      },
+      "writtenOn": "2026-08-13T21:21:46Z",
+      "side": 1,
+      "message": "Is there a reason not to keep this as a `dawn::Span`, maybe with a comment to use `RawSpan` when we have it instead of having a pointer and a size?",
+      "range": {
+        "startLine": 163,
+        "startChar": 8,
+        "endLine": 164,
+        "endChar": 24
+      },
+      "revId": "78b5df053666465cc9c2e4ade38c6409b31fbbb5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78cfdf5e_29f28a58",
+        "filename": "src/dawn/wire/InlineSharedMemoryManager.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1002831
+      },
+      "writtenOn": "2026-08-13T21:21:46Z",
+      "side": 1,
+      "message": "nit. We should probably use `MutexProtected` on the map.",
+      "range": {
+        "startLine": 168,
+        "startChar": 4,
+        "endLine": 169,
+        "endChar": 50
+      },
+      "revId": "78b5df053666465cc9c2e4ade38c6409b31fbbb5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ccc02ce_ab7023bf",
+        "filename": "src/dawn/wire/InlineSharedMemoryManager.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1002831
+      },
+      "writtenOn": "2026-08-13T21:21:46Z",
+      "side": 1,
+      "message": "nit. Maybe `GetBufferSpan()`?",
+      "range": {
+        "startLine": 59,
+        "startChar": 31,
+        "endLine": 59,
+        "endChar": 47
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "c4d753f8_320861da",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/dawn/wire/InlineSharedMemoryManager.h",
+              "range": {
+                "startLine": 59,
+                "startChar": 0,
+                "endLine": 60,
+                "endChar": 0
+              },
+              "replacement": "    virtual std::span\u003cuint8_t\u003e GetBuffer(uint64_t id) const \u003d 0;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "78b5df053666465cc9c2e4ade38c6409b31fbbb5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de065e50_4a92ceb1",
+        "filename": "src/dawn/wire/InlineSharedMemoryManager.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1002831
+      },
+      "writtenOn": "2026-08-13T21:21:46Z",
+      "side": 1,
+      "message": "nit. Maybe we don\u0027t need this since we can just get this from `GetBufferSpan/Pointer().size()`?",
+      "range": {
+        "startLine": 62,
+        "startChar": 4,
+        "endLine": 62,
+        "endChar": 56
+      },
+      "revId": "78b5df053666465cc9c2e4ade38c6409b31fbbb5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
