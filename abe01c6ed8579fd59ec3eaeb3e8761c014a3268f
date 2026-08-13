@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c7890ea_10f7635c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3498813
+      },
+      "writtenOn": "2026-08-13T09:46:34Z",
+      "side": 1,
+      "message": "it looks like the import failed, uploading now",
+      "revId": "abe01c6ed8579fd59ec3eaeb3e8761c014a3268f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
