@@ -159,6 +159,8 @@ if (is_win || is_linux || is_chromeos || is_mac || is_fuchsia || is_android ||
       "Algebra.h",
       "AlignedAlloc.cpp",
       "AlignedAlloc.h",
+      "ArenaAllocator.cpp",
+      "ArenaAllocator.h",
       "Atomic.h",
       "BitSetRangeIterator.h",
       "ColorSpace.h",
