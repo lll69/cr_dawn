@@ -34,6 +34,7 @@
 namespace dawn::native {
 struct BeginComputePassCmd;
 struct BeginRenderPassCmd;
+class IndirectDrawMetadata;
 }  // namespace dawn::native
 
 namespace dawn::native::d3d12 {
@@ -62,7 +63,7 @@ class CommandBuffer final : public CommandBufferBase {
     MaybeError RecordRenderPass(CommandRecordingContext* commandContext,
                                 BindGroupStateTracker<RenderPipeline>* bindingTracker,
                                 BeginRenderPassCmd* renderPass,
-                                PassIndex renderPassIndex,
+                                const IndirectDrawMetadata& metadata,
                                 bool passHasUAV);
     MaybeError SetupRenderPass(CommandRecordingContext* commandContext,
                                BeginRenderPassCmd* renderPass,

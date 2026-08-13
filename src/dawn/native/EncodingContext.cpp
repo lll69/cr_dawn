@@ -175,7 +175,7 @@ MaybeError EncodingContext::ExitRenderPass(const ApiObjectBase* passEncoder,
 
     mIndirectDrawMetadata.emplace_back(std::move(indirectDrawMetadata));
 
-    mRenderPassUsages.push_back(usageTracker.AcquireResourceUsage());
+    mRenderPassUsages.emplace_back(usageTracker.AcquireResourceUsage());
     return {};
 }
 
@@ -185,7 +185,7 @@ void EncodingContext::ExitComputePass(const ApiObjectBase* passEncoder,
     DAWN_CHECK(mCurrentEncoder == passEncoder);
 
     mCurrentEncoder = mTopLevelEncoder;
-    mComputePassUsages.push_back(std::move(usages));
+    mComputePassUsages.emplace_back(std::move(usages));
 }
 
 void EncodingContext::EnsurePassExited(const ApiObjectBase* passEncoder) {

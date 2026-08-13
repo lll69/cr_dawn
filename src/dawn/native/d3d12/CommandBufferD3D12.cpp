@@ -1013,8 +1013,9 @@ MaybeError CommandBuffer::RecordCommands(CommandRecordingContext* commandContext
     ID3D12GraphicsCommandList* commandList = commandContext->GetCommandList();
     descriptorHeapState.SetID3D12DescriptorHeaps(commandList);
 
-    PassIndex nextComputePassNumber{0u};
-    PassIndex nextRenderPassNumber{0u};
+    auto nextComputePass = GetResourceUsages().computePasses.begin();
+    auto nextRenderPass = GetResourceUsages().renderPasses.begin();
+    auto nextIndirectDrawMetadata = GetIndirectDrawMetadata().begin();
 
     Command type;
     while (mCommands.NextCommandId(&type)) {
@@ -1022,11 +1023,11 @@ MaybeError CommandBuffer::RecordCommands(CommandRecordingContext* commandContext
             case Command::BeginComputePass: {
                 BeginComputePassCmd* cmd = mCommands.NextCommand<BeginComputePassCmd>();
 
-                DAWN_TRY(RecordComputePass(
-                    commandContext, descriptorHeapState.GetComputeBindingTracker(), cmd,
-                    GetResourceUsages().computePasses[nextComputePassNumber]));
+                DAWN_TRY(RecordComputePass(commandContext,
+                                           descriptorHeapState.GetComputeBindingTracker(), cmd,
+                                           *nextComputePass));
 
-                nextComputePassNumber++;
+                ++nextComputePass;
                 break;
             }
 
@@ -1037,9 +1038,8 @@ MaybeError CommandBuffer::RecordCommands(CommandRecordingContext* commandContext
                 DAWN_TRY(EnsureResolveTargetInitialized(commandContext, beginRenderPassCmd));
 
                 bool passHasUAV;
-                DAWN_TRY(TransitionAndClearForSyncScope(
-                    commandContext, GetResourceUsages().renderPasses[nextRenderPassNumber],
-                    &passHasUAV));
+                DAWN_TRY(
+                    TransitionAndClearForSyncScope(commandContext, *nextRenderPass, &passHasUAV));
 
                 DAWN_TRY(LazyClearRenderPassAttachments(
                     device, beginRenderPassCmd,
@@ -1048,11 +1048,12 @@ MaybeError CommandBuffer::RecordCommands(CommandRecordingContext* commandContext
                             commandContext, range);
                     }));
 
-                DAWN_TRY(RecordRenderPass(commandContext,
-                                          descriptorHeapState.GetGraphicsBindingTracker(),
-                                          beginRenderPassCmd, nextRenderPassNumber, passHasUAV));
+                DAWN_TRY(RecordRenderPass(
+                    commandContext, descriptorHeapState.GetGraphicsBindingTracker(),
+                    beginRenderPassCmd, *nextIndirectDrawMetadata, passHasUAV));
 
-                nextRenderPassNumber++;
+                ++nextRenderPass;
+                ++nextIndirectDrawMetadata;
                 break;
             }
 
@@ -1441,7 +1442,6 @@ MaybeError CommandBuffer::RecordComputePass(CommandRecordingContext* commandCont
                                             BindGroupStateTracker<ComputePipeline>* bindingTracker,
                                             BeginComputePassCmd* computePass,
                                             const ComputePassResourceUsage& resourceUsages) {
-    size_t currentDispatch = 0;
     ID3D12GraphicsCommandList* commandList = commandContext->GetCommandList();
 
     // Write timestamp at the beginning of compute pass if it's set.
@@ -1450,6 +1450,7 @@ MaybeError CommandBuffer::RecordComputePass(CommandRecordingContext* commandCont
                                 computePass->timestampWrites.beginningOfPassWriteIndex);
     }
 
+    auto nextDispatch = resourceUsages.dispatchUsages.begin();
     Command type;
     ComputePipeline* lastPipeline = nullptr;
     ImmediateTracker<ComputeImmediatesTracker> immediates = {};
@@ -1458,8 +1459,8 @@ MaybeError CommandBuffer::RecordComputePass(CommandRecordingContext* commandCont
             case Command::Dispatch: {
                 DispatchCmd* dispatch = mCommands.NextCommand<DispatchCmd>();
 
-                const SyncScopeResourceUsage& scope =
-                    resourceUsages.dispatchUsages[currentDispatch++];
+                const SyncScopeResourceUsage& scope = *nextDispatch;
+                ++nextDispatch;
 
                 // Skip noop dispatches, it can cause D3D12 warning from validation layers and
                 // leads to device lost.
@@ -1479,8 +1480,8 @@ MaybeError CommandBuffer::RecordComputePass(CommandRecordingContext* commandCont
             case Command::DispatchIndirect: {
                 DispatchIndirectCmd* dispatch = mCommands.NextCommand<DispatchIndirectCmd>();
 
-                const SyncScopeResourceUsage& scope =
-                    resourceUsages.dispatchUsages[currentDispatch++];
+                const SyncScopeResourceUsage& scope = *nextDispatch;
+                ++nextDispatch;
 
                 DAWN_TRY(TransitionAndClearForSyncScope(commandContext, scope));
                 DAWN_TRY(bindingTracker->Apply(commandContext, &immediates));
@@ -1765,12 +1766,11 @@ void CommandBuffer::EmulateBeginRenderPass(CommandRecordingContext* commandConte
 MaybeError CommandBuffer::RecordRenderPass(CommandRecordingContext* commandContext,
                                            BindGroupStateTracker<RenderPipeline>* bindingTracker,
                                            BeginRenderPassCmd* renderPass,
-                                           PassIndex renderPassIndex,
+                                           const IndirectDrawMetadata& metadata,
                                            const bool passHasUAV) {
     Device* device = ToBackend(GetDevice());
     const bool useRenderPass = device->IsToggleEnabled(Toggle::UseD3D12RenderPass);
 
-    const IndirectDrawMetadata& metadata = GetIndirectDrawMetadata()[renderPassIndex];
     IndirectDrawIndex indirectDrawIndex{0u};
 
     // renderPassBuilder must be scoped to RecordRenderPass because any underlying

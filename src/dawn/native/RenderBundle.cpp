@@ -132,7 +132,7 @@ uint64_t RenderBundleBase::GetDrawCount() const {
 
 const RenderPassResourceUsage& RenderBundleBase::GetResourceUsage() const {
     DAWN_CHECK(!IsError());
-    return mResourceUsage;
+    return *mResourceUsage;
 }
 
 const IndirectDrawMetadata& RenderBundleBase::GetIndirectDrawMetadata() {

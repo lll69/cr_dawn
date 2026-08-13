@@ -28,6 +28,7 @@
 #ifndef SRC_DAWN_NATIVE_COMMANDBUFFER_H_
 #define SRC_DAWN_NATIVE_COMMANDBUFFER_H_
 
+#include <optional>
 #include <string>
 #include <type_traits>
 #include <vector>
@@ -79,7 +80,9 @@ class CommandBufferBase : public ApiObjectBase {
   private:
     CommandBufferBase(DeviceBase* device, ObjectBase::ErrorTag tag, StringView label);
 
-    CommandBufferResourceUsage mResourceUsages;
+    std::optional<CommandBufferResourceUsage> mResourceUsages;
+    // TODO(crbug.com/542502488): RenderPassResourceUsage and IndirectDrawMetadata have a 1:1
+    // mapping per render pass. Consider consolidating them into a single per-pass container.
     ityp::vector<PassIndex, IndirectDrawMetadata> mIndirectDrawMetadata;
     std::string mEncoderLabel;
 };

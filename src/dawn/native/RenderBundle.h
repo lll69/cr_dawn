@@ -29,6 +29,7 @@
 #define SRC_DAWN_NATIVE_RENDERBUNDLE_H_
 
 #include <bitset>
+#include <optional>
 #include <string>
 
 #include "src/dawn/common/Constants.h"
@@ -88,7 +89,7 @@ class RenderBundleBase : public ApiObjectBase {
     bool mStencilReadOnly = false;
     bool mUsesResourceTable = false;
     uint64_t mDrawCount = 0;
-    RenderPassResourceUsage mResourceUsage;
+    std::optional<RenderPassResourceUsage> mResourceUsage;
     std::string mEncoderLabel;
 };
 

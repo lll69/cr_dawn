@@ -1088,8 +1088,9 @@ CommandBuffer::CommandBuffer(CommandEncoder* enc, const CommandBufferDescriptor*
 CommandBuffer::~CommandBuffer() = default;
 
 MaybeError CommandBuffer::FillCommands(CommandRecordingContext* commandContext) {
-    PassIndex nextComputePassNumber{0u};
-    PassIndex nextRenderPassNumber{0u};
+    auto nextComputePass = GetResourceUsages().computePasses.begin();
+    auto nextRenderPass = GetResourceUsages().renderPasses.begin();
+    auto nextIndirectDrawMetadata = GetIndirectDrawMetadata().begin();
 
     auto LazyClearSyncScope = [](const SyncScopeResourceUsage& scope,
                                  CommandRecordingContext* commandContext) -> MaybeError {
@@ -1121,8 +1122,7 @@ MaybeError CommandBuffer::FillCommands(CommandRecordingContext* commandContext) 
             case Command::BeginComputePass: {
                 BeginComputePassCmd* cmd = mCommands.NextCommand<BeginComputePassCmd>();
 
-                const ComputePassResourceUsage& resourceUsage =
-                    GetResourceUsages().computePasses[nextComputePassNumber];
+                const ComputePassResourceUsage& resourceUsage = *nextComputePass;
                 for (TextureBase* texture : resourceUsage.referencedTextures) {
                     ToBackend(texture)->SynchronizeTextureBeforeUse(commandContext);
                 }
@@ -1133,15 +1133,14 @@ MaybeError CommandBuffer::FillCommands(CommandRecordingContext* commandContext) 
 
                 DAWN_TRY(EncodeComputePass(commandContext, cmd, resourceUsage));
 
-                nextComputePassNumber++;
+                ++nextComputePass;
                 break;
             }
 
             case Command::BeginRenderPass: {
                 BeginRenderPassCmd* cmd = mCommands.NextCommand<BeginRenderPassCmd>();
 
-                const RenderPassResourceUsage& resourceUsage =
-                    GetResourceUsages().renderPasses[nextRenderPassNumber];
+                const RenderPassResourceUsage& resourceUsage = *nextRenderPass;
                 for (TextureBase* texture : resourceUsage.textures) {
                     ToBackend(texture)->SynchronizeTextureBeforeUse(commandContext);
                 }
@@ -1158,8 +1157,7 @@ MaybeError CommandBuffer::FillCommands(CommandRecordingContext* commandContext) 
 
                 // Before beginning, we encode a compute pass that converts multi draws into an ICB
                 // if they exist.
-                auto& indirectMetadata = GetIndirectDrawMetadata();
-                const IndirectDrawMetadata& metadata = indirectMetadata[nextRenderPassNumber];
+                const IndirectDrawMetadata& metadata = *nextIndirectDrawMetadata;
                 const auto& multiDraws = metadata.GetIndirectMultiDraws();
 
                 std::vector<MultiDrawExecutionData> multiDrawExecutions;
@@ -1203,7 +1201,7 @@ MaybeError CommandBuffer::FillCommands(CommandRecordingContext* commandContext) 
                             device->IsToggleEnabled(Toggle::MetalFillEmptyOcclusionQueriesWithZero)
                                 ? &emptyOcclusionQueries
                                 : nullptr,
-                            multiDrawExecutions, nextRenderPassNumber);
+                            multiDrawExecutions, metadata);
                     },
                     cmd));
                 for (const auto& [querySet, queryIndex] : emptyOcclusionQueries) {
@@ -1213,7 +1211,8 @@ MaybeError CommandBuffer::FillCommands(CommandRecordingContext* commandContext) 
                                                kSingleQueryStorageSize)
                              value:0u];
                 }
-                nextRenderPassNumber++;
+                ++nextRenderPass;
+                ++nextIndirectDrawMetadata;
                 break;
             }
 
@@ -1578,7 +1577,7 @@ MaybeError CommandBuffer::FillCommands(CommandRecordingContext* commandContext) 
 MaybeError CommandBuffer::EncodeComputePass(CommandRecordingContext* commandContext,
                                             BeginComputePassCmd* computePassCmd,
                                             const ComputePassResourceUsage& resourceUsage) {
-    uint64_t currentDispatch = 0;
+    auto nextDispatch = resourceUsage.dispatchUsages.begin();
     ComputePipeline* lastPipeline = nullptr;
     StorageBufferLengthTracker storageBufferLengths{GetDevice()};
     BindGroupTracker bindGroups(&storageBufferLengths,
@@ -1617,11 +1616,9 @@ MaybeError CommandBuffer::EncodeComputePass(CommandRecordingContext* commandCont
             case Command::EndComputePass: {
                 mCommands.NextCommand<EndComputePassCmd>();
 
-                // Simulate timestamp write at the end of render pass if it does not support
-                // counter sampling at stage boundary.
-                if (ToBackend(GetDevice())->UseCounterSamplingAtCommandBoundary() &&
-                    computePassCmd->timestampWrites.endOfPassWriteIndex !=
-                        kQuerySetIndexUndefinedTyped) {
+                // Write timestamp at the end of compute pass if it's set.
+                if (computePassCmd->timestampWrites.endOfPassWriteIndex !=
+                    kQuerySetIndexUndefinedTyped) {
                     DAWN_ASSERT(!ToBackend(GetDevice())->UseCounterSamplingAtStageBoundary());
 
                     QuerySet* querySet = ToBackend(computePassCmd->timestampWrites.querySet.Get());
@@ -1648,12 +1645,11 @@ MaybeError CommandBuffer::EncodeComputePass(CommandRecordingContext* commandCont
                 bindGroups.Apply(encoder);
                 storageBufferLengths.Apply(lastPipeline);
                 immediates.Apply(encoder, &storageBufferLengths);
-                MetalComputePassMakeResourcesResident(
-                    GetDevice(), encoder, resourceUsage.dispatchUsages[currentDispatch]);
+                MetalComputePassMakeResourcesResident(GetDevice(), encoder, *nextDispatch);
 
                 [encoder dispatchThreadgroups:MTLSizeMake(dispatch->x, dispatch->y, dispatch->z)
                         threadsPerThreadgroup:lastPipeline->GetLocalWorkGroupSize()];
-                currentDispatch++;
+                ++nextDispatch;
                 break;
             }
 
@@ -1663,8 +1659,7 @@ MaybeError CommandBuffer::EncodeComputePass(CommandRecordingContext* commandCont
                 bindGroups.Apply(encoder);
                 storageBufferLengths.Apply(lastPipeline);
                 immediates.Apply(encoder, &storageBufferLengths);
-                MetalComputePassMakeResourcesResident(
-                    GetDevice(), encoder, resourceUsage.dispatchUsages[currentDispatch]);
+                MetalComputePassMakeResourcesResident(GetDevice(), encoder, *nextDispatch);
 
                 Buffer* buffer = ToBackend(dispatch->indirectBuffer.Get());
                 buffer->TrackUsage();
@@ -1673,7 +1668,7 @@ MaybeError CommandBuffer::EncodeComputePass(CommandRecordingContext* commandCont
                     dispatchThreadgroupsWithIndirectBuffer:indirectBuffer
                                       indirectBufferOffset:dispatch->indirectOffset
                                      threadsPerThreadgroup:lastPipeline->GetLocalWorkGroupSize()];
-                currentDispatch++;
+                ++nextDispatch;
                 break;
             }
 
@@ -1758,7 +1753,7 @@ MaybeError CommandBuffer::EncodeRenderPass(
     BeginRenderPassCmd* renderPassCmd,
     EmptyOcclusionQueries* emptyOcclusionQueries,
     const std::vector<MultiDrawExecutionData>& multiDrawExecutions,
-    PassIndex renderPassIndex) {
+    const IndirectDrawMetadata& metadata) {
     bool enableVertexPulling = GetDevice()->IsToggleEnabled(Toggle::MetalEnableVertexPulling);
     RenderPipeline* lastPipeline = nullptr;
     id<MTLBuffer> indexBuffer = nullptr;
@@ -1769,7 +1764,6 @@ MaybeError CommandBuffer::EncodeRenderPass(
 
     bool didDrawInCurrentOcclusionQuery = false;
 
-    const IndirectDrawMetadata& metadata = GetIndirectDrawMetadata()[renderPassIndex];
     IndirectDrawIndex indirectDrawIndex{0u};
 
     StorageBufferLengthTracker storageBufferLengths{GetDevice()};

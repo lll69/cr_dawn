@@ -28,6 +28,8 @@
 #ifndef SRC_DAWN_NATIVE_RENDERBUNDLEENCODER_H_
 #define SRC_DAWN_NATIVE_RENDERBUNDLEENCODER_H_
 
+#include <optional>
+
 #include "src/dawn/common/ArenaAllocator.h"
 #include "src/dawn/native/EncodingContext.h"
 #include "src/dawn/native/Error.h"
@@ -74,7 +76,7 @@ class RenderBundleEncoder final : public RenderEncoderBase {
     EncodingContext mBundleEncodingContext;
 
     // Temporarily store for validation and will be moved to RenderBundle afterwards.
-    RenderPassResourceUsage mUsages;
+    std::optional<RenderPassResourceUsage> mUsages;
 
     bool mUsesResourceTable = false;
     ArenaAllocator mArenaAllocator;

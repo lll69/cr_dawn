@@ -179,7 +179,7 @@ CommandIterator RenderBundleEncoder::AcquireCommands() {
 }
 
 RenderPassResourceUsage RenderBundleEncoder::AcquireRenderPassUsages() {
-    return std::move(mUsages);
+    return std::move(*mUsages);
 }
 
 IndirectDrawMetadata RenderBundleEncoder::AcquireIndirectDrawMetadata() {
@@ -213,7 +213,7 @@ ResultOrError<Ref<RenderBundleBase>> RenderBundleEncoder::Finish(
 
     mUsages = mUsageTracker.AcquireResourceUsage();
     if (IsValidationEnabled()) {
-        DAWN_TRY(ValidateFinish(mUsages));
+        DAWN_TRY(ValidateFinish(*mUsages));
     }
 
     return GetDevice()->CreateRenderBundle(this, descriptor);

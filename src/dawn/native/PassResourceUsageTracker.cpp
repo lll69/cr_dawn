@@ -239,35 +239,39 @@ void SyncScopeUsageTracker::SetUsedResourceTable(ResourceTableBase* table) {
 }
 
 SyncScopeResourceUsage SyncScopeUsageTracker::AcquireSyncScopeUsage() {
-    SyncScopeResourceUsage result;
-    result.buffers.reserve(mBufferSyncInfos.size());
-    result.bufferSyncInfos.reserve(mBufferSyncInfos.size());
-    result.textures.reserve(mTextureSyncInfos.size());
-    result.textureSyncInfos.reserve(mTextureSyncInfos.size());
+    std::vector<BufferBase*> buffers;
+    std::vector<BufferSyncInfo> bufferSyncInfos;
+    buffers.reserve(mBufferSyncInfos.size());
+    bufferSyncInfos.reserve(mBufferSyncInfos.size());
 
     for (auto& [buffer, syncInfo] : mBufferSyncInfos) {
-        result.buffers.push_back(buffer);
-        result.bufferSyncInfos.push_back(std::move(syncInfo));
+        buffers.push_back(buffer);
+        bufferSyncInfos.push_back(std::move(syncInfo));
     }
     mBufferSyncInfos.clear();
 
+    std::vector<TextureBase*> textures;
+    std::vector<TextureSubresourceSyncInfo> textureSyncInfos;
+    textures.reserve(mTextureSyncInfos.size());
+    textureSyncInfos.reserve(mTextureSyncInfos.size());
+
     for (auto& [texture, syncInfo] : mTextureSyncInfos) {
-        result.textures.push_back(texture);
-        result.textureSyncInfos.push_back(std::move(syncInfo));
+        textures.push_back(texture);
+        textureSyncInfos.push_back(std::move(syncInfo));
     }
     mTextureSyncInfos.clear();
 
+    std::vector<ExternalTextureBase*> externalTextures;
+    externalTextures.reserve(mExternalTextureUsages.size());
+
     for (auto* const it : mExternalTextureUsages) {
-        result.externalTextures.push_back(it);
+        externalTextures.push_back(it);
     }
     mExternalTextureUsages.clear();
 
-    if (auto table = mUsedResourceTable) {
-        result.resourceTable = table;
-    }
-    mUsedResourceTable = nullptr;
-
-    return result;
+    return SyncScopeResourceUsage(std::move(buffers), std::move(bufferSyncInfos),
+                                  std::move(textures), std::move(textureSyncInfos),
+                                  std::move(externalTextures), std::move(mUsedResourceTable));
 }
 
 ComputePassResourceUsageTracker::ComputePassResourceUsageTracker() = default;
@@ -275,7 +279,7 @@ ComputePassResourceUsageTracker::ComputePassResourceUsageTracker() = default;
 ComputePassResourceUsageTracker::~ComputePassResourceUsageTracker() = default;
 
 void ComputePassResourceUsageTracker::AddDispatch(SyncScopeResourceUsage scope) {
-    mUsage.dispatchUsages.push_back(std::move(scope));
+    mUsage.dispatchUsages.emplace_back(std::move(scope));
 }
 
 void ComputePassResourceUsageTracker::AddReferencedBuffer(BufferBase* buffer) {
@@ -329,22 +333,24 @@ void RenderPassResourceUsageTracker::MarkFramebufferFetchUsed() {
 }
 
 RenderPassResourceUsage RenderPassResourceUsageTracker::AcquireResourceUsage() {
-    RenderPassResourceUsage result;
-    static_cast<SyncScopeResourceUsage&>(result) = AcquireSyncScopeUsage();
+    SyncScopeResourceUsage syncScopeUsage = AcquireSyncScopeUsage();
 
-    result.querySets.reserve(mQueryAvailabilities.size());
-    result.queryAvailabilities.reserve(mQueryAvailabilities.size());
+    std::vector<QuerySetBase*> querySets;
+    std::vector<ityp::vector<QueryIndex, bool>> queryAvailabilities;
+    querySets.reserve(mQueryAvailabilities.size());
+    queryAvailabilities.reserve(mQueryAvailabilities.size());
 
     for (auto& it : mQueryAvailabilities) {
-        result.querySets.push_back(it.first);
-        result.queryAvailabilities.push_back(std::move(it.second));
+        querySets.push_back(it.first);
+        queryAvailabilities.push_back(std::move(it.second));
     }
-
     mQueryAvailabilities.clear();
 
-    result.usesFramebufferFetch = mFramebufferFetchUsed;
+    bool usesFramebufferFetch = mFramebufferFetchUsed;
+    mFramebufferFetchUsed = false;
 
-    return result;
+    return RenderPassResourceUsage(std::move(syncScopeUsage), std::move(querySets),
+                                   std::move(queryAvailabilities), usesFramebufferFetch);
 }
 
 void RenderPassResourceUsageTracker::TrackQueryAvailability(QuerySetBase* querySet,

@@ -109,7 +109,7 @@ void EncodeComputePass(const DawnProcTable& wgpu,
     WGPUComputePassEncoder passEncoder =
         wgpu.commandEncoderBeginComputePass(innerEncoder, &passDescriptor);
 
-    size_t nextDispatchNumber = 0;
+    auto nextDispatch = resourceUsages.dispatchUsages.begin();
     Command type;
     while (commands.NextCommandId(&type)) {
         switch (type) {
@@ -121,16 +121,16 @@ void EncodeComputePass(const DawnProcTable& wgpu,
 
             case Command::Dispatch: {
                 auto cmd = commands.NextCommand<DispatchCmd>();
-                PrepareResourcesForSyncScope(resourceUsages.dispatchUsages[nextDispatchNumber]);
-                ++nextDispatchNumber;
+                PrepareResourcesForSyncScope(*nextDispatch);
+                ++nextDispatch;
                 wgpu.computePassEncoderDispatchWorkgroups(passEncoder, cmd->x, cmd->y, cmd->z);
                 break;
             }
 
             case Command::DispatchIndirect: {
                 auto cmd = commands.NextCommand<DispatchIndirectCmd>();
-                PrepareResourcesForSyncScope(resourceUsages.dispatchUsages[nextDispatchNumber]);
-                ++nextDispatchNumber;
+                PrepareResourcesForSyncScope(*nextDispatch);
+                ++nextDispatch;
                 wgpu.computePassEncoderDispatchWorkgroupsIndirect(
                     passEncoder, ToBackend(cmd->indirectBuffer)->GetInnerHandle(),
                     cmd->indirectOffset);
@@ -1013,17 +1013,16 @@ ResultOrError<WGPUCommandBuffer> CommandBuffer::Encode() {
     WGPUCommandEncoder innerEncoder =
         wgpu.deviceCreateCommandEncoder(ToBackend(GetDevice())->GetInnerHandle(), nullptr);
 
-    PassIndex nextComputePassNumber{0u};
-    PassIndex nextRenderPassNumber{0u};
+    auto nextComputePass = GetResourceUsages().computePasses.begin();
+    auto nextRenderPass = GetResourceUsages().renderPasses.begin();
 
     Command type;
     while (mCommands.NextCommandId(&type)) {
         switch (type) {
             case Command::BeginComputePass: {
                 BeginComputePassCmd* cmd = mCommands.NextCommand<BeginComputePassCmd>();
-                EncodeComputePass(wgpu, innerEncoder, mCommands, cmd,
-                                  GetResourceUsages().computePasses[nextComputePassNumber]);
-                ++nextComputePassNumber;
+                EncodeComputePass(wgpu, innerEncoder, mCommands, cmd, *nextComputePass);
+                ++nextComputePass;
                 break;
             }
             case Command::BeginRenderPass: {
@@ -1032,8 +1031,7 @@ ResultOrError<WGPUCommandBuffer> CommandBuffer::Encode() {
                 // Call PrepareResourcesForSyncScope instead of manually set every texture with
                 // SetInitialized(true) to properly manage initialization state especially for
                 // imported shared texture.
-                PrepareResourcesForSyncScope(
-                    GetResourceUsages().renderPasses[nextRenderPassNumber]);
+                PrepareResourcesForSyncScope(*nextRenderPass);
 
                 DAWN_TRY(LazyClearRenderPassAttachments(
                     GetDevice(), cmd,
@@ -1045,7 +1043,7 @@ ResultOrError<WGPUCommandBuffer> CommandBuffer::Encode() {
                     }));
                 EncodeRenderPass(ToBackend(GetDevice()), innerEncoder, mCommands, cmd);
 
-                ++nextRenderPassNumber;
+                ++nextRenderPass;
                 break;
             }
             case Command::CopyBufferToBuffer: {

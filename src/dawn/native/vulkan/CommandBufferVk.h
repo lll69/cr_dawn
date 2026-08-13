@@ -38,6 +38,7 @@ namespace dawn::native {
 struct BeginComputePassCmd;
 struct BeginRenderPassCmd;
 struct TextureCopy;
+class IndirectDrawMetadata;
 }  // namespace dawn::native
 
 namespace dawn::native::vulkan {
@@ -68,7 +69,7 @@ class CommandBuffer final : public CommandBufferBase {
     MaybeError RecordRenderPass(CommandRecordingContext* recordingContext,
                                 BeginRenderPassCmd* renderPass,
                                 const RenderPassResourceUsage& usage,
-                                PassIndex renderPassIndex);
+                                const IndirectDrawMetadata& metadata);
     MaybeError RecordCopyImageWithTemporaryBuffer(CommandRecordingContext* recordingContext,
                                                   const TextureCopy& srcCopy,
                                                   const TextureCopy& dstCopy,

@@ -326,16 +326,16 @@ MaybeError CommandBuffer::Execute(const ScopedSwapStateCommandRecordingContext* 
     };
 
     PipelineStateTracker pipelineStateTracker(commandContext);
-    PassIndex nextComputePassNumber{0u};
-    PassIndex nextRenderPassNumber{0u};
+    auto nextComputePass = GetResourceUsages().computePasses.begin();
+    auto nextRenderPass = GetResourceUsages().renderPasses.begin();
+    auto nextIndirectDrawMetadata = GetIndirectDrawMetadata().begin();
 
     Command type;
     while (mCommands.NextCommandId(&type)) {
         switch (type) {
             case Command::BeginComputePass: {
                 mCommands.NextCommand<BeginComputePassCmd>();
-                for (const SyncScopeResourceUsage& scope :
-                     GetResourceUsages().computePasses[nextComputePassNumber].dispatchUsages) {
+                for (const SyncScopeResourceUsage& scope : nextComputePass->dispatchUsages) {
                     for (TextureBase* texture : scope.textures) {
                         DAWN_TRY(ToBackend(texture)->SynchronizeTextureBeforeUse(commandContext));
                     }
@@ -343,18 +343,16 @@ MaybeError CommandBuffer::Execute(const ScopedSwapStateCommandRecordingContext* 
                 }
                 DAWN_TRY(ExecuteComputePass(commandContext, &pipelineStateTracker));
 
-                nextComputePassNumber++;
+                ++nextComputePass;
                 break;
             }
 
             case Command::BeginRenderPass: {
                 auto* cmd = mCommands.NextCommand<BeginRenderPassCmd>();
-                for (TextureBase* texture :
-                     GetResourceUsages().renderPasses[nextRenderPassNumber].textures) {
+                for (TextureBase* texture : nextRenderPass->textures) {
                     DAWN_TRY(ToBackend(texture)->SynchronizeTextureBeforeUse(commandContext));
                 }
-                for (ExternalTextureBase* externalTexture :
-                     GetResourceUsages().renderPasses[nextRenderPassNumber].externalTextures) {
+                for (ExternalTextureBase* externalTexture : nextRenderPass->externalTextures) {
                     for (auto& view : externalTexture->GetTextureViews()) {
                         if (view.Get()) {
                             DAWN_TRY(ToBackend(view->GetTexture())
@@ -362,12 +360,12 @@ MaybeError CommandBuffer::Execute(const ScopedSwapStateCommandRecordingContext* 
                         }
                     }
                 }
-                DAWN_TRY(
-                    LazyClearSyncScope(GetResourceUsages().renderPasses[nextRenderPassNumber]));
+                DAWN_TRY(LazyClearSyncScope(*nextRenderPass));
                 DAWN_TRY(ExecuteRenderPass(cmd, commandContext, &pipelineStateTracker,
-                                           nextRenderPassNumber));
+                                           *nextIndirectDrawMetadata));
 
-                nextRenderPassNumber++;
+                ++nextRenderPass;
+                ++nextIndirectDrawMetadata;
                 break;
             }
 
@@ -667,8 +665,7 @@ MaybeError CommandBuffer::ExecuteRenderPass(
     BeginRenderPassCmd* renderPass,
     const ScopedSwapStateCommandRecordingContext* commandContext,
     PipelineStateTracker* pipelineStateTracker,
-    PassIndex renderPassIndex) {
-    const IndirectDrawMetadata& metadata = GetIndirectDrawMetadata()[renderPassIndex];
+    const IndirectDrawMetadata& metadata) {
     IndirectDrawIndex indirectDrawIndex{0u};
 
     // For the color attachments that the clear_color_with_draw workaround has applied, we can skip

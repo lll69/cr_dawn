@@ -43,6 +43,7 @@ namespace dawn::native {
 class CommandEncoder;
 struct BeginComputePassCmd;
 struct BeginRenderPassCmd;
+class IndirectDrawMetadata;
 }  // namespace dawn::native
 
 namespace dawn::native::metal {
@@ -90,7 +91,7 @@ class CommandBuffer final : public CommandBufferBase {
                                 BeginRenderPassCmd* renderPassCmd,
                                 EmptyOcclusionQueries* emptyOcclusionQueries,
                                 const std::vector<MultiDrawExecutionData>& multiDrawExecutions,
-                                PassIndex renderPassIndex);
+                                const IndirectDrawMetadata& metadata);
 };
 
 }  // namespace dawn::native::metal

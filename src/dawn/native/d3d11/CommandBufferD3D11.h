@@ -34,6 +34,7 @@ namespace dawn::native {
 enum class Command : uint32_t;
 struct BeginRenderPassCmd;
 struct DispatchCmd;
+class IndirectDrawMetadata;
 }  // namespace dawn::native
 
 namespace dawn::native::d3d11 {
@@ -57,7 +58,7 @@ class CommandBuffer final : public CommandBufferBase {
     MaybeError ExecuteRenderPass(BeginRenderPassCmd* renderPass,
                                  const ScopedSwapStateCommandRecordingContext* commandContext,
                                  PipelineStateTracker* pipelineStateTracker,
-                                 PassIndex renderPassIndex);
+                                 const IndirectDrawMetadata& metadata);
     void HandleDebugCommands(const ScopedSwapStateCommandRecordingContext* commandContext,
                              CommandIterator* iter,
                              Command command);

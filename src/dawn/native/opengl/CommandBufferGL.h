@@ -32,6 +32,7 @@
 
 namespace dawn::native {
 struct BeginRenderPassCmd;
+class IndirectDrawMetadata;
 }  // namespace dawn::native
 
 namespace dawn::native::opengl {
@@ -49,7 +50,7 @@ class CommandBuffer final : public CommandBufferBase {
     MaybeError ExecuteComputePass(const OpenGLFunctions& gl);
     MaybeError ExecuteRenderPass(BeginRenderPassCmd* renderPass,
                                  const OpenGLFunctions& gl,
-                                 PassIndex renderPassIndex);
+                                 const IndirectDrawMetadata& metadata);
 };
 
 // Like glTexSubImage*, the "data" argument is either a pointer to image data or

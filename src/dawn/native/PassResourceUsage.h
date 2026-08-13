@@ -35,6 +35,7 @@
 #include "src/dawn/native/IntegerTypes.h"
 #include "src/dawn/native/SubresourceStorage.h"
 #include "src/dawn/native/dawn_platform.h"
+#include "src/utils/non_copyable.h"
 
 namespace dawn::native {
 
@@ -68,7 +69,23 @@ using TextureSubresourceSyncInfo = SubresourceStorage<TextureSyncInfo>;
 // Which resources are used by a synchronization scope and how they are used. The command
 // buffer validation pre-computes this information so that backends with explicit barriers
 // don't have to re-compute it.
-struct SyncScopeResourceUsage {
+struct SyncScopeResourceUsage : public NonCopyable {
+    SyncScopeResourceUsage(std::vector<BufferBase*> buffers,
+                           std::vector<BufferSyncInfo> bufferSyncInfos,
+                           std::vector<TextureBase*> textures,
+                           std::vector<TextureSubresourceSyncInfo> textureSyncInfos,
+                           std::vector<ExternalTextureBase*> externalTextures,
+                           ResourceTableBase* resourceTable = nullptr)
+        : buffers(std::move(buffers)),
+          bufferSyncInfos(std::move(bufferSyncInfos)),
+          textures(std::move(textures)),
+          textureSyncInfos(std::move(textureSyncInfos)),
+          externalTextures(std::move(externalTextures)),
+          resourceTable(resourceTable) {}
+
+    SyncScopeResourceUsage(SyncScopeResourceUsage&&) = default;
+    SyncScopeResourceUsage& operator=(SyncScopeResourceUsage&&) = default;
+
     std::vector<BufferBase*> buffers;
     std::vector<BufferSyncInfo> bufferSyncInfos;
 
@@ -76,7 +93,7 @@ struct SyncScopeResourceUsage {
     std::vector<TextureSubresourceSyncInfo> textureSyncInfos;
 
     std::vector<ExternalTextureBase*> externalTextures;
-    raw_ptr<ResourceTableBase> resourceTable;
+    raw_ptr<ResourceTableBase> resourceTable = nullptr;
 };
 
 // Contains all the resource usage data for a compute pass.
@@ -101,6 +118,18 @@ struct ComputePassResourceUsage {
 // track additional data. It is stored for render passes used by a CommandBuffer, but also in
 // RenderBundle so they can be merged into the render passes' usage on ExecuteBundles().
 struct RenderPassResourceUsage : public SyncScopeResourceUsage {
+    RenderPassResourceUsage(SyncScopeResourceUsage syncScopeUsage,
+                            std::vector<QuerySetBase*> querySets,
+                            std::vector<ityp::vector<QueryIndex, bool>> queryAvailabilities,
+                            bool usesFramebufferFetch)
+        : SyncScopeResourceUsage(std::move(syncScopeUsage)),
+          querySets(std::move(querySets)),
+          queryAvailabilities(std::move(queryAvailabilities)),
+          usesFramebufferFetch(usesFramebufferFetch) {}
+
+    RenderPassResourceUsage(RenderPassResourceUsage&&) = default;
+    RenderPassResourceUsage& operator=(RenderPassResourceUsage&&) = default;
+
     // Storage to track the occlusion queries used during the pass.
     std::vector<QuerySetBase*> querySets;
     std::vector<ityp::vector<QueryIndex, bool>> queryAvailabilities;
@@ -112,7 +141,21 @@ using ComputePassUsages = ityp::vector<PassIndex, ComputePassResourceUsage>;
 
 // Contains a hierarchy of "ResourceUsage" that mirrors the hierarchy of the CommandBuffer and
 // is used for validation and to produce barriers and lazy clears in the backends.
-struct CommandBufferResourceUsage {
+struct CommandBufferResourceUsage : public NonCopyable {
+    CommandBufferResourceUsage(RenderPassUsages renderPasses,
+                               ComputePassUsages computePasses,
+                               absl::flat_hash_set<BufferBase*> topLevelBuffers,
+                               absl::flat_hash_set<TextureBase*> topLevelTextures,
+                               absl::flat_hash_set<QuerySetBase*> usedQuerySets)
+        : renderPasses(std::move(renderPasses)),
+          computePasses(std::move(computePasses)),
+          topLevelBuffers(std::move(topLevelBuffers)),
+          topLevelTextures(std::move(topLevelTextures)),
+          usedQuerySets(std::move(usedQuerySets)) {}
+
+    CommandBufferResourceUsage(CommandBufferResourceUsage&&) = default;
+    CommandBufferResourceUsage& operator=(CommandBufferResourceUsage&&) = default;
+
     RenderPassUsages renderPasses;
     ComputePassUsages computePasses;
 

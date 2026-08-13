@@ -833,43 +833,41 @@ MaybeError CommandBuffer::Execute(const OpenGLFunctions& gl) {
         return {};
     };
 
-    PassIndex nextComputePassNumber{0u};
-    PassIndex nextRenderPassNumber{0u};
+    auto nextComputePass = GetResourceUsages().computePasses.begin();
+    auto nextRenderPass = GetResourceUsages().renderPasses.begin();
+    auto nextIndirectDrawMetadata = GetIndirectDrawMetadata().begin();
 
     Command type;
     while (mCommands.NextCommandId(&type)) {
         switch (type) {
             case Command::BeginComputePass: {
                 mCommands.NextCommand<BeginComputePassCmd>();
-                for (TextureBase* texture :
-                     GetResourceUsages().computePasses[nextComputePassNumber].referencedTextures) {
+                for (TextureBase* texture : nextComputePass->referencedTextures) {
                     DAWN_TRY(ToBackend(texture)->SynchronizeTextureBeforeUse());
                 }
-                for (const SyncScopeResourceUsage& scope :
-                     GetResourceUsages().computePasses[nextComputePassNumber].dispatchUsages) {
+                for (const SyncScopeResourceUsage& scope : nextComputePass->dispatchUsages) {
                     DAWN_TRY(LazyClearSyncScope(scope));
                 }
                 DAWN_TRY(ExecuteComputePass(gl));
 
-                nextComputePassNumber++;
+                ++nextComputePass;
                 break;
             }
 
             case Command::BeginRenderPass: {
                 auto* cmd = mCommands.NextCommand<BeginRenderPassCmd>();
-                for (TextureBase* texture :
-                     this->GetResourceUsages().renderPasses[nextRenderPassNumber].textures) {
+                for (TextureBase* texture : nextRenderPass->textures) {
                     DAWN_TRY(ToBackend(texture)->SynchronizeTextureBeforeUse());
                 }
-                DAWN_TRY(
-                    LazyClearSyncScope(GetResourceUsages().renderPasses[nextRenderPassNumber]));
+                DAWN_TRY(LazyClearSyncScope(*nextRenderPass));
                 DAWN_TRY(LazyClearRenderPassAttachments(
                     GetDevice(), cmd, [&](TextureBase* texture, const SubresourceRange& range) {
                         return ToBackend(texture)->EnsureSubresourceContentInitialized(gl, range);
                     }));
-                DAWN_TRY(ExecuteRenderPass(cmd, gl, nextRenderPassNumber));
+                DAWN_TRY(ExecuteRenderPass(cmd, gl, *nextIndirectDrawMetadata));
 
-                nextRenderPassNumber++;
+                ++nextRenderPass;
+                ++nextIndirectDrawMetadata;
                 break;
             }
 
@@ -1313,10 +1311,9 @@ MaybeError CommandBuffer::ExecuteComputePass(const OpenGLFunctions& gl) {
 
 MaybeError CommandBuffer::ExecuteRenderPass(BeginRenderPassCmd* renderPass,
                                             const OpenGLFunctions& gl,
-                                            PassIndex renderPassIndex) {
+                                            const IndirectDrawMetadata& metadata) {
     GLuint fbo = 0;
 
-    const IndirectDrawMetadata& metadata = GetIndirectDrawMetadata()[renderPassIndex];
     IndirectDrawIndex indirectDrawIndex{0u};
 
     // Create the framebuffer used for this render pass and calls the correct glDrawBuffers

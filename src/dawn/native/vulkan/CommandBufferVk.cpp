@@ -1150,8 +1150,9 @@ MaybeError CommandBuffer::RecordCommands(CommandRecordingContext* recordingConte
         return {};
     };
 
-    PassIndex nextComputePassNumber{0u};
-    PassIndex nextRenderPassNumber{0u};
+    auto nextComputePass = GetResourceUsages().computePasses.begin();
+    auto nextRenderPass = GetResourceUsages().renderPasses.begin();
+    auto nextIndirectDrawMetadata = GetIndirectDrawMetadata().begin();
 
     Command type;
     while (mCommands.NextCommandId(&type)) {
@@ -1379,7 +1380,7 @@ MaybeError CommandBuffer::RecordCommands(CommandRecordingContext* recordingConte
             case Command::BeginRenderPass: {
                 BeginRenderPassCmd* cmd = mCommands.NextCommand<BeginRenderPassCmd>();
 
-                auto& usage = GetResourceUsages().renderPasses[nextRenderPassNumber];
+                const auto& usage = *nextRenderPass;
                 DAWN_TRY(PrepareResourcesForRenderPass(device, recordingContext, usage));
 
                 DAWN_TRY(LazyClearRenderPassAttachments(
@@ -1387,10 +1388,11 @@ MaybeError CommandBuffer::RecordCommands(CommandRecordingContext* recordingConte
                         return ToBackend(texture)->EnsureSubresourceContentInitialized(
                             recordingContext, range);
                     }));
-                DAWN_TRY(RecordRenderPass(recordingContext, cmd, usage, nextRenderPassNumber));
+                DAWN_TRY(RecordRenderPass(recordingContext, cmd, usage, *nextIndirectDrawMetadata));
 
                 recordingContext->hasRecordedRenderPass = true;
-                nextRenderPassNumber++;
+                ++nextRenderPass;
+                ++nextIndirectDrawMetadata;
                 break;
             }
 
@@ -1408,11 +1410,9 @@ MaybeError CommandBuffer::RecordCommands(CommandRecordingContext* recordingConte
                     commands = recordingContext->commandBuffer;
                 }
 
-                DAWN_TRY(
-                    RecordComputePass(recordingContext, cmd,
-                                      GetResourceUsages().computePasses[nextComputePassNumber]));
+                DAWN_TRY(RecordComputePass(recordingContext, cmd, *nextComputePass));
 
-                nextComputePassNumber++;
+                ++nextComputePass;
                 break;
             }
 
@@ -1571,7 +1571,7 @@ MaybeError CommandBuffer::RecordComputePass(CommandRecordingContext* recordingCo
 
     VkCommandBuffer commands = recordingContext->commandBuffer;
 
-    size_t currentDispatch = 0;
+    auto nextDispatch = resourceUsages.dispatchUsages.begin();
     ComputePassState state(device->fn, recordingContext);
 
     Command type;
@@ -1596,9 +1596,8 @@ MaybeError CommandBuffer::RecordComputePass(CommandRecordingContext* recordingCo
             case Command::Dispatch: {
                 DispatchCmd* dispatch = mCommands.NextCommand<DispatchCmd>();
 
-                DAWN_TRY(PrepareResourcesForSyncScope(
-                    device, recordingContext, resourceUsages.dispatchUsages[currentDispatch]));
-                currentDispatch++;
+                DAWN_TRY(PrepareResourcesForSyncScope(device, recordingContext, *nextDispatch));
+                ++nextDispatch;
 
                 DAWN_TRY(state.SyncAndRun([&](const VulkanFunctions& vk, VkCommandBuffer commands) {
                     vk.CmdDispatch(commands, dispatch->x, dispatch->y, dispatch->z);
@@ -1610,9 +1609,8 @@ MaybeError CommandBuffer::RecordComputePass(CommandRecordingContext* recordingCo
                 DispatchIndirectCmd* dispatch = mCommands.NextCommand<DispatchIndirectCmd>();
                 VkBuffer indirectBuffer = ToBackend(dispatch->indirectBuffer)->GetHandle();
 
-                DAWN_TRY(PrepareResourcesForSyncScope(
-                    device, recordingContext, resourceUsages.dispatchUsages[currentDispatch]));
-                currentDispatch++;
+                DAWN_TRY(PrepareResourcesForSyncScope(device, recordingContext, *nextDispatch));
+                ++nextDispatch;
 
                 DAWN_TRY(state.SyncAndRun([&](const VulkanFunctions& vk, VkCommandBuffer commands) {
                     vk.CmdDispatchIndirect(commands, indirectBuffer,
@@ -1725,11 +1723,10 @@ MaybeError CommandBuffer::RecordComputePass(CommandRecordingContext* recordingCo
 MaybeError CommandBuffer::RecordRenderPass(CommandRecordingContext* recordingContext,
                                            BeginRenderPassCmd* renderPassCmd,
                                            const RenderPassResourceUsage& usage,
-                                           PassIndex renderPassIndex) {
+                                           const IndirectDrawMetadata& metadata) {
     Device* device = ToBackend(GetDevice());
     VkCommandBuffer commands = recordingContext->commandBuffer;
 
-    const IndirectDrawMetadata& metadata = GetIndirectDrawMetadata()[renderPassIndex];
     IndirectDrawIndex indirectDrawIndex{0u};
 
     // Write timestamp at the beginning of render pass if it's set.
