@@ -51,7 +51,17 @@ def run_litert_lm() -> subprocess.CompletedProcess:
 
     print(f"Executing: {' '.join(cmd)}")
 
-    return subprocess.run(cmd, check=False)
+    import os
+    env = os.environ.copy()
+
+    # The .so files are isolated alongside the binary in the CWD.
+    # We must explicitly add the CWD to the library path so the OS linker
+    # can find them during execution on Linux bots.
+    cwd_str = str(Path.cwd())
+    env['LD_LIBRARY_PATH'] = cwd_str + os.pathsep + env.get(
+        'LD_LIBRARY_PATH', '')
+
+    return subprocess.run(cmd, env=env, check=False)
 
 
 def generate_results_for_resultdb_ingestion(success: bool,
