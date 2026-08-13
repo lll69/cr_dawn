@@ -26,6 +26,7 @@
 //* OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 #include <jni.h>
 #include <webgpu/webgpu.h>
+#include <vector>
 
 namespace dawn::kotlin_api {
 
@@ -35,7 +36,15 @@ struct UserData {
     jobject callback;
     jobject executor;
     JavaVM *jvm;
+    std::vector<UserData*> recurringCallbacks;
+
+    ~UserData();
 };
+
+void RegisterDeviceCallbacks(WGPUDevice device, const std::vector<UserData*>& callbacks);
+void FreeDeviceCallbacks(WGPUDevice device);
+void RegisterInstanceCallbacks(WGPUInstance instance, const std::vector<UserData*>& callbacks);
+void FreeInstanceCallbacks(WGPUInstance instance);
 
 // Converts Kotlin objects representing Dawn structures into native structures that can be passed
 // into the native Dawn API.
