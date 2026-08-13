@@ -51,6 +51,24 @@
       "message": "LGTM, you can press the \"Submit to CQ button\".\n\nIt would be nice to know which devices you found exhibiting this issue.",
       "revId": "abe01c6ed8579fd59ec3eaeb3e8761c014a3268f",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61470403_f11c4f7b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3498813
+      },
+      "writtenOn": "2026-08-13T14:04:40Z",
+      "side": 1,
+      "message": "I actually saw this error once on my pixel 8",
+      "parentUuid": "51720e10_da41b55f",
+      "revId": "abe01c6ed8579fd59ec3eaeb3e8761c014a3268f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
