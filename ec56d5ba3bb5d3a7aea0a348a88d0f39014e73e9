@@ -33,6 +33,24 @@
       "message": "I\u0027ll wait for Antonio\u0027s review on this. I don\u0027t remember if we are allowed to distribute the Agility SDK in Chromium builds automatically.",
       "revId": "ec56d5ba3bb5d3a7aea0a348a88d0f39014e73e9",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7d6f16a_f0c323a3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2026-08-14T08:09:23Z",
+      "side": 1,
+      "message": "Hi @amaiorano@google.com, could you take a look at this CL?",
+      "parentUuid": "79a207e5_9f10c554",
+      "revId": "ec56d5ba3bb5d3a7aea0a348a88d0f39014e73e9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
