@@ -16,6 +16,23 @@
       "message": "Sorry for leaving this open so long without update, but finally back on it, PTAL",
       "revId": "51880f14557cb6f36fb8fc0ed757694b491678b0",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1244a845_03cf8ea7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 23
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000277
+      },
+      "writtenOn": "2026-08-14T18:40:07Z",
+      "side": 1,
+      "message": "Cool, only 6 seconds in https://ci.chromium.org/ui/p/dawn/builders/try/dawn-cq-linux-x64-rel/10765/overview.\ninfra/config LGTM.",
+      "revId": "51880f14557cb6f36fb8fc0ed757694b491678b0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
