@@ -18,6 +18,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "53356bf1_e4dcd446",
+        "filename": "src/dawn/native/d3d/DeviceD3D.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2026-08-14T18:23:06Z",
+      "side": 1,
+      "message": "Add *Base suffix",
+      "parentUuid": "c3110235_393639b6",
+      "revId": "22501d871715698af95894208379b45ff33f4618",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3c994e03_d3dca34d",
@@ -31,6 +49,24 @@
       "writtenOn": "2026-08-14T04:41:07Z",
       "side": 1,
       "message": "same",
+      "revId": "22501d871715698af95894208379b45ff33f4618",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4008f84_40048494",
+        "filename": "src/dawn/native/d3d12/DeviceD3D12.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2026-08-14T18:23:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3c994e03_d3dca34d",
       "revId": "22501d871715698af95894208379b45ff33f4618",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
