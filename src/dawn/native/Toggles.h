@@ -192,6 +192,15 @@ enum class Toggle {
     D3D12UseHLSL2021,
     MetalFixU32DivMod,
     VulkanSleepAfterLostDeviceWait,
+<<<<<<< HEAD   (48d9737ff728e6211290d591b203a44cb77a2cc5 [M151] Suppress Vulkan Dynamic Rendering path on PowerVR)
+||||||| BASE   (c97dcddd8202c5d753945e06d4df01a964ac187c [ast] Remove the OverrideOptions struct.)
+    UseSpirvReconvergenceMode,
+    VulkanReplaceWorkgroupAtomicStoreWithExchange,
+=======
+    UseSpirvReconvergenceMode,
+    VulkanReplaceWorkgroupAtomicStoreWithExchange,
+    VulkanDisallowNPOTDepthStencilMipmaps,
+>>>>>>> CHANGE (178fb7048ad322e4ff797210358ed05254289e0c [dawn][vulkan] Disallow NPOT mipmapped depth/stencil texture)
 
     // Once all backends have been updated to be thread safe for waiting, we can remove this toggle.
     WaitIsThreadSafe,

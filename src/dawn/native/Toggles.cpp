@@ -808,6 +808,31 @@ static constexpr ToggleEnumAndInfoList kToggleNameAndInfoList = {{
      {"vulkan_sleep_after_lost_device_wait",
       "Insert an arbitrary sleep after WaitIdle functions on device loss.",
       "https://crbug.com/500417361", ToggleStage::Device}},
+<<<<<<< HEAD   (48d9737ff728e6211290d591b203a44cb77a2cc5 [M151] Suppress Vulkan Dynamic Rendering path on PowerVR)
+||||||| BASE   (c97dcddd8202c5d753945e06d4df01a964ac187c [ast] Remove the OverrideOptions struct.)
+    {Toggle::UseSpirvReconvergenceMode,
+     {"use_spirv_reconvergence_mode",
+      "Use SPIR-V reconvergence execution mode if supported by the device.",
+      "https://crbug.com/379673383", ToggleStage::Device}},
+    {Toggle::VulkanReplaceWorkgroupAtomicStoreWithExchange,
+     {"vulkan_replace_workgroup_atomic_store_with_exchange",
+      "Workaround for a driver bug that implements atomic store incorrectly.",
+      "https://crbug.com/487773864", ToggleStage::Device}},
+=======
+    {Toggle::UseSpirvReconvergenceMode,
+     {"use_spirv_reconvergence_mode",
+      "Use SPIR-V reconvergence execution mode if supported by the device.",
+      "https://crbug.com/379673383", ToggleStage::Device}},
+    {Toggle::VulkanReplaceWorkgroupAtomicStoreWithExchange,
+     {"vulkan_replace_workgroup_atomic_store_with_exchange",
+      "Workaround for a driver bug that implements atomic store incorrectly.",
+      "https://crbug.com/487773864", ToggleStage::Device}},
+    {Toggle::VulkanDisallowNPOTDepthStencilMipmaps,
+     {"vulkan_disallow_npot_depth_stencil_mipmaps",
+      "Reject NPOT depth/stencil textures with mipLevelCount > 1. Workaround for mip level "
+      "miscomputation in PowerVR proprietary driver.",
+      "https://crbug.com/540087398", ToggleStage::Device}},
+>>>>>>> CHANGE (178fb7048ad322e4ff797210358ed05254289e0c [dawn][vulkan] Disallow NPOT mipmapped depth/stencil texture)
     {Toggle::WaitIsThreadSafe,
      {"wait_is_thread_safe",
       "WaitFor* functions are thread-safe and can be called without the device-lock if implicit "
