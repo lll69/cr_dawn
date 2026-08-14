@@ -114,6 +114,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d174fe88_4d2db583",
+        "filename": "src/dawn/wire/InlineSharedMemoryManager.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-14T13:42:23Z",
+      "side": 1,
+      "message": "Looking in detail in the uses of buffer in the following CL, and acknowledging that we need to temporarily keep a ref around while the buffer is \"in the wire\", how about something similar to what Loko described:\n\n```\nclass Buffer : public RefCounted {\n  private:\n    Ref\u003cSharedMemoryManager\u003e mManager;\n\n  // No mutex needed!\n  // various members to get the size and the pointer.\n};\n\nclass InlineSharedMemoryManager {\n  public:\n    Ref\u003cSharedMemory\u003e CreateBuffer();\n\n    // Used to let the wire client transmit a shmem\n    // the u64 should be a TypedInteger?\n    uint64_t PutOnWireAndGetID(SharedMemory* s) {\n        mShmemsOnWire.Use([](b){b-\u003einsert(s, mCurrentID++)});\n    }\n    \n    Ref\u003cSharedMemory\u003e AcquireFromWire(u64 id) {\n        Ref\u003cSharedMemory\u003e shmem;\n    \tmBuffersOnWire.Use([](){\n    \t    shmem \u003d std::move(mShmemsOnWire[id]); // ofc nullptr if not there\n    \t    mShmemsOnWire.erase(id);\n    \t})\n    \treturn shmem;\n    }\n    \n  private:\n    MutexProtected\u003cmap\u003cid, Ref\u003cBuffer\u003e\u003e\u003e mShmemsOnWire;\n}\n```\n\nIt has no manual reference counting, explains the semantic of the referencing on the wire, require no mutexes in the buffers and keeps the platform specific part in the creation of the buffer and it\u0027s destructor.\n\nWhile doing your initial prototype I understand the value of copying the exact logic that Chromium uses, but now that we understand it, we can summarize it into something much simpler for use in Dawn.",
+      "parentUuid": "91b7d9eb_e9615fde",
+      "range": {
+        "startLine": 161,
+        "startChar": 4,
+        "endLine": 161,
+        "endChar": 19
+      },
+      "revId": "78b5df053666465cc9c2e4ade38c6409b31fbbb5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5d34867a_0377386d",
         "filename": "src/dawn/wire/InlineSharedMemoryManager.cpp",
         "patchSetId": 3
