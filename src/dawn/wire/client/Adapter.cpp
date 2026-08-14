@@ -56,16 +56,16 @@ class RequestDeviceEvent : public TrackedEvent {
     EventType GetType() override { return kType; }
 
     WireResult ReadyHook(FutureID futureID,
-                         WGPURequestDeviceStatus status,
-                         WGPUStringView message,
-                         const WGPULimits* limits,
-                         Span<const WGPUFeatureName> features) {
+                         wgpu::RequestDeviceStatus status,
+                         StringView message,
+                         const Limits* limits,
+                         Span<const wgpu::FeatureName> features) {
         DAWN_ASSERT(mDevice != nullptr);
-        mStatus = status;
-        mMessage = ToString(message);
-        if (status == WGPURequestDeviceStatus_Success) {
-            mDevice->SetLimits(FromAPI(limits));
-            mDevice->SetFeatures(FromAPI(features));
+        mStatus = ToAPI(status);
+        mMessage = ToString(ToAPI(message));
+        if (status == wgpu::RequestDeviceStatus::Success) {
+            mDevice->SetLimits(limits);
+            mDevice->SetFeatures(features);
         }
         return WireResult::Success;
     }
@@ -297,19 +297,19 @@ Future Adapter::APIRequestDevice(const DeviceDescriptor* descriptor,
     cmd.instanceId = GetInstance()->GetWireHandle(client).id;
     cmd.future = {futureIDInternal};
     cmd.deviceObjectHandle = device->GetWireHandle(client);
-    cmd.deviceLostFuture = ToAPI(device->APIGetLostFuture());
-    cmd.descriptor = ToAPI(&wireDescriptor);
+    cmd.deviceLostFuture = {device->APIGetLostFuture().id};
+    cmd.descriptor = dawn::wire::FromAPI(ToAPI(&wireDescriptor));
 
     client->SerializeCommand(cmd);
     return {futureIDInternal};
 }
 
 WireResult Client::DoAdapterRequestDeviceCallback(ObjectId instanceId,
-                                                  WGPUFuture future,
-                                                  WGPURequestDeviceStatus status,
-                                                  WGPUStringView message,
-                                                  const WGPULimits* limits,
-                                                  Span<const WGPUFeatureName> features) {
+                                                  Future future,
+                                                  wgpu::RequestDeviceStatus status,
+                                                  StringView message,
+                                                  const Limits* limits,
+                                                  Span<const wgpu::FeatureName> features) {
     return SetFutureReady<RequestDeviceEvent>(instanceId, future.id, status, message, limits,
                                               features);
 }
