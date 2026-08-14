@@ -18,6 +18,57 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0772ef0_60cb986d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 31
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-14T14:56:00Z",
+      "side": 1,
+      "message": "Hopefully most of the comments make sense, I reworded them multiple times but I\u0027m also underslept so I know my technical writing is a bit broken.",
+      "revId": "4ff445c9c1f3d9cde44a90be05f47615b88d02e1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79febb8e_bbbddef6",
+        "filename": "include/dawn/wire/Wire.h",
+        "patchSetId": 31
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-14T14:56:00Z",
+      "side": 1,
+      "message": "This enum encodes implementation detail that are the choice of the MemoryTransferService. Instead of describing \"how\" a memory handle type should be implemented, it should say \"what\" we will use the MemoryHandle.\n\n```\n// In client::MemoryTransferService\nenum class MemoryHandleUse : uint8_t {\n    BulkData,\n    MappedAtCreationData,\n    MappedBuffer,\n    ... ?\n};\n```\n\nIn terms of API this is only used in the client::MemoryTransferService. Can we put it in there? (I know it is used in the protocal between the inline client/servers, but again that\u0027s an implementation detail that shouldn\u0027t be part of the API. Instead the can have their own enum, or just a boolean).",
+      "revId": "4ff445c9c1f3d9cde44a90be05f47615b88d02e1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8069bbbc_56256e40",
+        "filename": "include/dawn/wire/WireClient.h",
+        "patchSetId": 31
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-14T14:56:00Z",
+      "side": 1,
+      "message": "nit: with other comments I believe that this would disappear.",
+      "revId": "4ff445c9c1f3d9cde44a90be05f47615b88d02e1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "30c9d00f_d86d52b2",
@@ -37,6 +88,47 @@
         "endLine": 97,
         "endChar": 29
       },
+      "revId": "4ff445c9c1f3d9cde44a90be05f47615b88d02e1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11412d30_b1552522",
+        "filename": "include/dawn/wire/WireClient.h",
+        "patchSetId": 31
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-14T14:56:00Z",
+      "side": 1,
+      "message": "But also unused?",
+      "parentUuid": "30c9d00f_d86d52b2",
+      "range": {
+        "startLine": 97,
+        "startChar": 9,
+        "endLine": 97,
+        "endChar": 29
+      },
+      "revId": "4ff445c9c1f3d9cde44a90be05f47615b88d02e1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6dd7c48c_b5fb5422",
+        "filename": "include/dawn/wire/WireClient.h",
+        "patchSetId": 31
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-14T14:56:00Z",
+      "side": 1,
+      "message": "I\u0027m still trying to figure out why this is needed, or more precisely why it wasn\u0027t before.",
       "revId": "4ff445c9c1f3d9cde44a90be05f47615b88d02e1",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -66,6 +158,47 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3b42295e_68c468d0",
+        "filename": "include/dawn/wire/WireServer.h",
+        "patchSetId": 31
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-14T14:56:00Z",
+      "side": 1,
+      "message": "Might not be needed if we always try to wrap (with a fallback) in `ServerBuffer`: success wrapping is the boolean we need to know which code paths to skip.",
+      "parentUuid": "3039fb1a_4c7e3367",
+      "range": {
+        "startLine": 107,
+        "startChar": 21,
+        "endLine": 107,
+        "endChar": 38
+      },
+      "revId": "4ff445c9c1f3d9cde44a90be05f47615b88d02e1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3c4e55f_01e512c3",
+        "filename": "include/dawn/wire/WireServer.h",
+        "patchSetId": 31
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-14T14:56:00Z",
+      "side": 1,
+      "message": "u-nit: this encodes implementation details in the comment. There could be a world where something other than SBM is used. Can we remove references to implementation details?",
+      "revId": "4ff445c9c1f3d9cde44a90be05f47615b88d02e1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6c607a97_00dfa8d4",
         "filename": "src/dawn/tests/AdapterTestConfig.h",
         "patchSetId": 31
@@ -83,6 +216,57 @@
         "endLine": 44,
         "endChar": 58
       },
+      "revId": "4ff445c9c1f3d9cde44a90be05f47615b88d02e1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f31fd90_74e5ed5b",
+        "filename": "src/dawn/wire/CMakeLists.txt",
+        "patchSetId": 31
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-14T14:56:00Z",
+      "side": 1,
+      "message": "FYI: changes in this file seem to be meant for the previous CL (which also has them it seems?)",
+      "revId": "4ff445c9c1f3d9cde44a90be05f47615b88d02e1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "760b1ca8_6f7d65e3",
+        "filename": "src/dawn/wire/WireClient.cpp",
+        "patchSetId": 31
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-14T14:56:00Z",
+      "side": 1,
+      "message": "nit: no longer used?",
+      "revId": "4ff445c9c1f3d9cde44a90be05f47615b88d02e1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ead7505_8f69c30c",
+        "filename": "src/dawn/wire/WireServer.cpp",
+        "patchSetId": 31
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-14T14:56:00Z",
+      "side": 1,
+      "message": "nit:no longer used?",
       "revId": "4ff445c9c1f3d9cde44a90be05f47615b88d02e1",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -112,6 +296,69 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f3f0ea46_0b9bdfef",
+        "filename": "src/dawn/wire/client/Buffer.cpp",
+        "patchSetId": 31
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-14T14:56:00Z",
+      "side": 1,
+      "message": "Why is this not supported with shmem? Won\u0027t we keep the descriptor chained in the BufferDescriptor and hit the fakeOOM support you added recently to SBM::CreateBuffer?",
+      "range": {
+        "startLine": 224,
+        "startChar": 38,
+        "endLine": 224,
+        "endChar": 59
+      },
+      "revId": "4ff445c9c1f3d9cde44a90be05f47615b88d02e1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec7be0db_17764e85",
+        "filename": "src/dawn/wire/client/Buffer.cpp",
+        "patchSetId": 31
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-14T14:56:00Z",
+      "side": 1,
+      "message": "This should be able to use `client-\u003eCanUseShmemForMappableBuffers` or something like that.",
+      "range": {
+        "startLine": 225,
+        "startChar": 38,
+        "endLine": 225,
+        "endChar": 82
+      },
+      "revId": "4ff445c9c1f3d9cde44a90be05f47615b88d02e1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a486cc79_abbb0317",
+        "filename": "src/dawn/wire/client/Buffer.cpp",
+        "patchSetId": 31
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-14T14:56:00Z",
+      "side": 1,
+      "message": "[1]",
+      "revId": "4ff445c9c1f3d9cde44a90be05f47615b88d02e1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "894093a4_1e61bcb7",
         "filename": "src/dawn/wire/client/Client.h",
         "patchSetId": 31
@@ -128,6 +375,53 @@
         "startChar": 9,
         "endLine": 64,
         "endChar": 29
+      },
+      "revId": "4ff445c9c1f3d9cde44a90be05f47615b88d02e1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db667915_e486ebe5",
+        "filename": "src/dawn/wire/client/Client.h",
+        "patchSetId": 31
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-14T14:56:00Z",
+      "side": 1,
+      "message": "This seems only used at [1]. Can\u0027t we let the buffer create the MemoryHandle with whatever MemoryHandleType that it wants, always succeed, but if it ends up using a shmem, then we\u0027ll know to write `0xCA` into it IsDataSharedWithServer.\n\nBasically the MemoryTransferService should always succeed in creating a MemoryHandle of any type because falling back to inline updates is always a valid path. This reduces the need for the wire-client to coordinate with the memory service as things always \"just work\".",
+      "parentUuid": "894093a4_1e61bcb7",
+      "range": {
+        "startLine": 64,
+        "startChar": 9,
+        "endLine": 64,
+        "endChar": 29
+      },
+      "revId": "4ff445c9c1f3d9cde44a90be05f47615b88d02e1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7dd3bff_d4f0147d",
+        "filename": "src/dawn/wire/client/ClientInlineMemoryTransferService.cpp",
+        "patchSetId": 31
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-14T14:56:00Z",
+      "side": 1,
+      "message": "We can put a whole `TransferBufferHandle` here for consistency with the shmem memory handle. It also makes deserialization simpler since we only need to cast to `TransferBufferHandle` once on the wire side and then pass that to each implementation as needed.",
+      "range": {
+        "startLine": 53,
+        "startChar": 71,
+        "endLine": 53,
+        "endChar": 87
       },
       "revId": "4ff445c9c1f3d9cde44a90be05f47615b88d02e1",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
@@ -152,6 +446,263 @@
         "endLine": 60,
         "endChar": 13
       },
+      "revId": "4ff445c9c1f3d9cde44a90be05f47615b88d02e1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98ee1dc7_ad9e39b9",
+        "filename": "src/dawn/wire/client/ClientInlineMemoryTransferService.cpp",
+        "patchSetId": 31
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-14T14:56:00Z",
+      "side": 1,
+      "message": "[2] But also it can be a one liner like:\n\n```\nSpan\u003cvolatile std::byte\u003e(span).CopyFrom(ByteSpanFromRef(type));\n```",
+      "parentUuid": "5bcdb3c7_61ce96fc",
+      "range": {
+        "startLine": 56,
+        "startChar": 12,
+        "endLine": 60,
+        "endChar": 13
+      },
+      "revId": "4ff445c9c1f3d9cde44a90be05f47615b88d02e1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "acd50306_ce0a89cf",
+        "filename": "src/dawn/wire/client/ClientInlineMemoryTransferService.cpp",
+        "patchSetId": 31
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-14T14:56:00Z",
+      "side": 1,
+      "message": "nit: TransferBuffer is a Chromium concept that\u0027s more than just Shmem. IMHO we should use Shmem terminology consistently in Dawn to avoid bringing the additional mental concept from Chromium\u0027s TransferBuffer that are unrelated to this code.",
+      "range": {
+        "startLine": 103,
+        "startChar": 73,
+        "endLine": 103,
+        "endChar": 87
+      },
+      "revId": "4ff445c9c1f3d9cde44a90be05f47615b88d02e1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47e346ff_27c4642b",
+        "filename": "src/dawn/wire/client/ClientInlineMemoryTransferService.cpp",
+        "patchSetId": 31
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-14T14:56:00Z",
+      "side": 1,
+      "message": "If `TransferBufferHandle` (or `InlineWireShmemHandle`?) gains the enum/boolean for the type, then this whole function becomes `InlineWireShmemHandle{.type \u003d ..., .id \u003d ..., .size \u003d ...}` and the one-liner like at [2].",
+      "revId": "4ff445c9c1f3d9cde44a90be05f47615b88d02e1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "072839f1_9ea5c60b",
+        "filename": "src/dawn/wire/client/Device.cpp",
+        "patchSetId": 31
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-14T14:56:00Z",
+      "side": 1,
+      "message": "No longer needed? It\u0027s the wire server that will decide if the underlying dawn::native has the features required to import the shmem as an SBM.",
+      "revId": "4ff445c9c1f3d9cde44a90be05f47615b88d02e1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2588ef0c_60f58568",
+        "filename": "src/dawn/wire/client/Device.h",
+        "patchSetId": 31
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-14T14:56:00Z",
+      "side": 1,
+      "message": "No longer needed?",
+      "revId": "4ff445c9c1f3d9cde44a90be05f47615b88d02e1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be2c6949_b474eb74",
+        "filename": "src/dawn/wire/server/ServerBuffer.cpp",
+        "patchSetId": 31
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-14T14:56:00Z",
+      "side": 1,
+      "message": "Somehow I also imagined that this would be a fallback, but validation could be ok, we\u0027ll see in practice.",
+      "revId": "4ff445c9c1f3d9cde44a90be05f47615b88d02e1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04a40071_c72d90b6",
+        "filename": "src/dawn/wire/server/ServerBuffer.cpp",
+        "patchSetId": 31
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-14T14:56:00Z",
+      "side": 1,
+      "message": "This can fail for any number of reason (like the memory transfer service happens to not support wrapping on that OS) but we can still fallback to the regular flow! This lets us have the client say \"I think you can use this shmem\", but the server realize that it can\u0027t an fallback.\n\nThere\u0027s both the handling of the mappedAtCreation failure and the handling of the validation that returns a WireResult. We should find a way to handle both orthogonally so that we never forget to set the state to `Reserved` if the buffer ends up being nullptr.\n\nAfter looking at it for 10 minutes to search for alternatives, the current version looks correct and with no easy clearer alternatives.",
+      "revId": "4ff445c9c1f3d9cde44a90be05f47615b88d02e1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90ca62fc_4a7fd136",
+        "filename": "src/dawn/wire/server/ServerBuffer.cpp",
+        "patchSetId": 31
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-14T14:56:00Z",
+      "side": 1,
+      "message": "WDYT of storing a boolean `isWrappingShmem` on the object data? Since it is set on creation of the buffer and never after, it is not necessary to lock the `mapState` to access it, and we can early out at the top of this function.",
+      "range": {
+        "startLine": 186,
+        "startChar": 0,
+        "endLine": 190,
+        "endChar": 0
+      },
+      "revId": "4ff445c9c1f3d9cde44a90be05f47615b88d02e1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8bbb18ff_6ccd6942",
+        "filename": "src/dawn/wire/server/ServerBuffer.cpp",
+        "patchSetId": 31
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-14T14:56:00Z",
+      "side": 1,
+      "message": "Ditto",
+      "revId": "4ff445c9c1f3d9cde44a90be05f47615b88d02e1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7776c0b1_d9f51f1d",
+        "filename": "src/dawn/wire/server/ServerInlineMemoryTransferService.cpp",
+        "patchSetId": 31
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-14T14:56:00Z",
+      "side": 1,
+      "message": "This will be done automatically with the rework of the previous CL and the ASSERT is no longer needed.",
+      "revId": "4ff445c9c1f3d9cde44a90be05f47615b88d02e1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f803acc4_e072178b",
+        "filename": "src/dawn/wire/server/ServerInlineMemoryTransferService.cpp",
+        "patchSetId": 31
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-14T14:56:00Z",
+      "side": 1,
+      "message": "Very nice to get to this culminating point!",
+      "revId": "4ff445c9c1f3d9cde44a90be05f47615b88d02e1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f69bc231_52f8f3fd",
+        "filename": "src/dawn/wire/server/ServerInlineMemoryTransferService.cpp",
+        "patchSetId": 31
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-14T14:56:00Z",
+      "side": 1,
+      "message": "Ugh, we cannot get the size from the HANDLE, I forgot. But also maybe we should validate (and return null on failure) that the size given to us is already aligned.",
+      "revId": "4ff445c9c1f3d9cde44a90be05f47615b88d02e1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be37b732_901d6008",
+        "filename": "src/dawn/wire/server/ServerInlineMemoryTransferService.cpp",
+        "patchSetId": 31
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-14T14:56:00Z",
+      "side": 1,
+      "message": "The `ByteSpanFromRef` and `CopyFrom` one-liner also works well here.",
+      "revId": "4ff445c9c1f3d9cde44a90be05f47615b88d02e1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8719f01d_bcedbe4d",
+        "filename": "src/dawn/wire/server/ServerInlineMemoryTransferService.cpp",
+        "patchSetId": 31
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-14T14:56:00Z",
+      "side": 1,
+      "message": "This and the memory handle should always be possible to support on all OSes, the only part that\u0027s platform-specific is the creation of the chained structure in `TryWrapInBuffer`. (and we can have a `#else` case that fails and returns nullptr).",
       "revId": "4ff445c9c1f3d9cde44a90be05f47615b88d02e1",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }

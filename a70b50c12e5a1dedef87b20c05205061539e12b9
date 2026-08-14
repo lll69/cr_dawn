@@ -417,6 +417,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ce4e1bb5_44abcbef",
+        "filename": "src/dawn/wire/client/Buffer.cpp",
+        "patchSetId": 21
+      },
+      "lineNbr": 588,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-14T14:56:00Z",
+      "side": 1,
+      "message": "I\u0027m pretty sure that this code is incorrect even without shmem-wrapping and should be delete:\n\nImagine that the client does Map, \u003cwrite data\u003e, Unmap, CopyB2B from the buffer, Destroy. Now the server is running in parallel so we could have an interleaving:\n\n```\n// Buffer starts mapped on the client and server at the same time.\n\nClient: write data\nClient: Unmap\nClient CopyB2B\n\nServer starts UpdateMappedRange\nClient Destroy, 0xCA everything\nServer finishes UpdateMappedRange, copied some of the 0xCA\n\n// servers continues and copies the 0xCA with the CopyB2B.\n```\n\nSo as useful as this is, it looks like it could produce flakes on debug builds and we should remove it.",
+      "parentUuid": "1c7000bc_0fe1b191",
+      "range": {
+        "startLine": 588,
+        "startChar": 64,
+        "endLine": 588,
+        "endChar": 86
+      },
+      "revId": "a70b50c12e5a1dedef87b20c05205061539e12b9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "50bc1f70_74dd184d",
         "filename": "src/dawn/wire/server/ServerAdapter.cpp",
         "patchSetId": 21
