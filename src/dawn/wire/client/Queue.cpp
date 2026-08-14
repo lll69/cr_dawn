@@ -56,11 +56,9 @@ class WorkDoneEvent : public TrackedEvent {
 
     EventType GetType() override { return kType; }
 
-    WireResult ReadyHook(FutureID futureID,
-                         WGPUQueueWorkDoneStatus status,
-                         WGPUStringView message) {
-        mStatus = status;
-        mMessage = ToString(message);
+    WireResult ReadyHook(FutureID futureID, wgpu::QueueWorkDoneStatus status, StringView message) {
+        mStatus = ToAPI(status);
+        mMessage = ToString(ToAPI(message));
         return WireResult::Success;
     }
 
@@ -136,9 +134,9 @@ void Queue::APISubmit(Span<CommandBuffer* const> commands) {
 }
 
 WireResult Client::DoQueueWorkDoneCallback(ObjectId instanceId,
-                                           WGPUFuture future,
-                                           WGPUQueueWorkDoneStatus status,
-                                           WGPUStringView message) {
+                                           Future future,
+                                           wgpu::QueueWorkDoneStatus status,
+                                           StringView message) {
     return SetFutureReady<WorkDoneEvent>(instanceId, future.id, status, message);
 }
 
@@ -235,10 +233,10 @@ void Queue::APIWriteTexture(const TexelCopyTextureInfo* destination,
 
     QueueWriteTextureCmd cmd;
     cmd.queueId = GetWireHandle(GetClient()).id;
-    cmd.destination = ToAPI(destination);
+    cmd.destination = dawn::wire::FromAPI(ToAPI(destination));
     cmd.data = data;
-    cmd.dataLayout = ToAPI(dataLayout);
-    cmd.writeSize = ToAPI(writeSize);
+    cmd.dataLayout = dawn::wire::FromAPI(ToAPI(dataLayout));
+    cmd.writeSize = dawn::wire::FromAPI(ToAPI(writeSize));
 
     GetClient()->SerializeCommand(cmd);
 }
@@ -266,10 +264,10 @@ void Queue::WriteTextureXL(const TexelCopyTextureInfo* destination,
 
     QueueWriteTextureXlCmd cmd;
     cmd.queueId = GetWireHandle(GetClient()).id;
-    cmd.destination = ToAPI(destination);
+    cmd.destination = dawn::wire::FromAPI(ToAPI(destination));
     cmd.dataSize = data.size();
-    cmd.dataLayout = ToAPI(dataLayout);
-    cmd.writeSize = ToAPI(writeSize);
+    cmd.dataLayout = dawn::wire::FromAPI(ToAPI(dataLayout));
+    cmd.writeSize = dawn::wire::FromAPI(ToAPI(writeSize));
     // SAFETY: These Spans are NEVER supposed to be read/serialized, so nullptr is fine.
     // The members are not serialized because skip_serialize, but are Spans so that on
     // the deserialization side we have well-formed members.

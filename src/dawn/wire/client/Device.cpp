@@ -57,12 +57,12 @@ class PopErrorScopeEvent final : public TrackedEvent {
     EventType GetType() override { return kType; }
 
     WireResult ReadyHook(FutureID futureID,
-                         WGPUPopErrorScopeStatus status,
-                         WGPUErrorType errorType,
-                         WGPUStringView message) {
-        mStatus = status;
-        mType = errorType;
-        mMessage = ToString(message);
+                         wgpu::PopErrorScopeStatus status,
+                         wgpu::ErrorType errorType,
+                         StringView message) {
+        mStatus = ToAPI(status);
+        mType = ToAPI(errorType);
+        mMessage = ToString(ToAPI(message));
         return WireResult::Success;
     }
 
@@ -114,11 +114,11 @@ class CreatePipelineEventBase : public TrackedEvent {
     EventType GetType() override { return kType; }
 
     WireResult ReadyHook(FutureID futureID,
-                         WGPUCreatePipelineAsyncStatus status,
-                         WGPUStringView message) {
+                         wgpu::CreatePipelineAsyncStatus status,
+                         StringView message) {
         DAWN_ASSERT(mPipeline != nullptr);
-        mStatus = status;
-        mMessage = ToString(message);
+        mStatus = ToAPI(status);
+        mMessage = ToString(ToAPI(message));
         return WireResult::Success;
     }
 
@@ -188,11 +188,11 @@ class Device::DeviceLostEvent : public TrackedEvent {
 
     EventType GetType() override { return kType; }
 
-    WireResult ReadyHook(FutureID futureID, WGPUDeviceLostReason reason, WGPUStringView message) {
+    WireResult ReadyHook(FutureID futureID, wgpu::DeviceLostReason reason, StringView message) {
         mState.Use([&](auto state) {
             if (state->message.empty()) {
-                state->reason = reason;
-                state->message = ToString(message);
+                state->reason = ToAPI(reason);
+                state->message = ToString(ToAPI(message));
             }
         });
         return WireResult::Success;
@@ -326,7 +326,8 @@ void Device::HandleLogging(WGPULoggingType loggingType, WGPUStringView message) 
 
 void Device::HandleDeviceLost(WGPUDeviceLostReason reason, WGPUStringView message) {
     FutureID futureID = APIGetLostFuture().id;
-    auto wireStatus = GetEventManager().SetFutureReady<DeviceLostEvent>(futureID, reason, message);
+    auto wireStatus = GetEventManager().SetFutureReady<DeviceLostEvent>(
+        futureID, FromAPI(reason), StringView{message.data, message.length});
     DAWN_CHECK(wireStatus == WireResult::Success);
 }
 
@@ -347,9 +348,9 @@ void Device::APISetLoggingCallback(const WGPULoggingCallbackInfo& callbackInfo) 
 }
 
 WireResult Client::DoDeviceLostCallback(ObjectId instanceId,
-                                        WGPUFuture future,
-                                        WGPUDeviceLostReason reason,
-                                        WGPUStringView message) {
+                                        Future future,
+                                        wgpu::DeviceLostReason reason,
+                                        StringView message) {
     return SetFutureReady<Device::DeviceLostEvent>(instanceId, future.id, reason, message);
 }
 
@@ -370,18 +371,18 @@ Future Device::APIPopErrorScope(const WGPUPopErrorScopeCallbackInfo& callbackInf
 }
 
 WireResult Client::DoDevicePopErrorScopeCallback(ObjectId instanceId,
-                                                 WGPUFuture future,
-                                                 WGPUPopErrorScopeStatus status,
-                                                 WGPUErrorType errorType,
-                                                 WGPUStringView message) {
+                                                 Future future,
+                                                 wgpu::PopErrorScopeStatus status,
+                                                 wgpu::ErrorType errorType,
+                                                 StringView message) {
     return SetFutureReady<PopErrorScopeEvent>(instanceId, future.id, status, errorType, message);
 }
 
 void Device::APIInjectError(wgpu::ErrorType type, StringView message) {
     DeviceInjectErrorCmd cmd;
     cmd.self = ToAPI(this);
-    cmd.type = ToAPI(type);
-    cmd.message = ToAPI(message);
+    cmd.type = type;
+    cmd.message = {message.data, message.length};
     GetClient()->SerializeCommand(cmd);
 }
 
@@ -429,7 +430,7 @@ Future Device::CreatePipelineAsync(Descriptor const* descriptor, const CallbackI
 
     Cmd cmd;
     cmd.deviceId = GetWireHandle(client).id;
-    cmd.descriptor = ToAPI(descriptor);
+    cmd.descriptor = dawn::wire::FromAPI(ToAPI(descriptor));
     cmd.instanceId = GetInstance()->GetWireHandle(client).id;
     cmd.future = {futureIDInternal};
     cmd.pipelineObjectHandle = pipeline->GetWireHandle(client);
@@ -445,10 +446,11 @@ Future Device::APICreateComputePipelineAsync(
         descriptor, callbackInfo);
 }
 
-WireResult Client::DoDeviceCreateComputePipelineAsyncCallback(ObjectId instanceId,
-                                                              WGPUFuture future,
-                                                              WGPUCreatePipelineAsyncStatus status,
-                                                              WGPUStringView message) {
+WireResult Client::DoDeviceCreateComputePipelineAsyncCallback(
+    ObjectId instanceId,
+    Future future,
+    wgpu::CreatePipelineAsyncStatus status,
+    StringView message) {
     return SetFutureReady<CreateComputePipelineEvent>(instanceId, future.id, status, message);
 }
 
@@ -460,9 +462,9 @@ Future Device::APICreateRenderPipelineAsync(
 }
 
 WireResult Client::DoDeviceCreateRenderPipelineAsyncCallback(ObjectId instanceId,
-                                                             WGPUFuture future,
-                                                             WGPUCreatePipelineAsyncStatus status,
-                                                             WGPUStringView message) {
+                                                             Future future,
+                                                             wgpu::CreatePipelineAsyncStatus status,
+                                                             StringView message) {
     return SetFutureReady<CreateRenderPipelineEvent>(instanceId, future.id, status, message);
 }
 
