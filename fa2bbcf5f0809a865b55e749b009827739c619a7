@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "259f22a4_47424427",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4303746
+      },
+      "writtenOn": "2026-08-14T00:13:03Z",
+      "side": 1,
+      "message": "I mean they are unsafe in that they are trusting the Vulkan API in theory they should have the DAWN_UNSAFE_BUFFERS around them. I think this CL is maybe not worth spending a lot of time on. You are probably going to have to leave this CL until the end of dawns spanification perhaps or never touch it and let owners have a crack at it. There doesn\u0027t seem to be an improvement at the moment moving to a function called ToSpan when effectively Iterable was doing the same thing as before. I wouldn\u0027t add a generically named function ToSpan that silences a warning like this. Feels to dangourous I\u0027d rather leave it as iterable.\n\n\nThe only other option to keep this CL alive would be to create an explicit helper for vulkan types.\n\nI.E. something like\n\n```\ntemplate\u003ctypename parent, typename field_type\u003e\nconcept IsSupportedVulkanField \u003d \n  (\n    std::is_same_v\u003cparent, VkGraphicsPipelineCreateInfo\u003e \u0026\u0026\n    std::is_same_v\u003cfield_type, VkPipelineShaderStageCreateInfo)\n  ) || (\n    ...\n  )\ntemplate \u003ctypename src, typename dst\u003e\nrequires IsSupportedVulkanField\u003csrc, dst\u003e\ndawn::Span\u003cdst\u003e VulkanFieldToSpan(const src\u0026 src) {\n  if constexpr (std::is_same_v\u003csrc, VkGraphicsPipelineCreateInfo\u003e \u0026\u0026 std::is_same_v\u003cdst, VkPipelineShaderStageCreateInfo)) {\n    // SAFETY: This is the vulkan struct contract.\n    return DAWN_UNSAFE_BUFFERS(dawn::Span\u003cVkPipelineShaderStageCreateInfo\u003e(src.pStages, src.stagesCount));\n  } else if constexpr (...) {\n  \n  }\n  // We should always handle all supported types explicitly.\n  static_assert(false);\n}\n```\n\nMy suggestion put together a doc and ask DAWN owners we have 3 options.\n\n1) Leave this as it currently is (the UNSAFE_TODO is hidden inside iterable)\n2) Leave this as it currently is (the UNSAFE_TODO is hidden inside iterable), but upgrade iterable to storing a span (iterators will track some things).\n2) Move the DAWN_UNSAFE_BUFFERS up one level to where we actually create the span, remove Iterable and just use spans from there.\n3) Create a complex function like I\u0027ve described above that gives a single location to switch vulcan fields into spans, and then use spans.",
+      "parentUuid": "27c59f61_2d92d420",
+      "revId": "fa2bbcf5f0809a865b55e749b009827739c619a7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "568c461d_5ae2cde6",
         "filename": "src/dawn/native/stream/Stream.h",
         "patchSetId": 2

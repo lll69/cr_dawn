@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c38d7722_df34d500",
+        "filename": "src/dawn/tests/unittests/native/StreamTests.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 4303746
+      },
+      "writtenOn": "2026-08-14T00:13:03Z",
+      "side": 1,
+      "message": "A span can just be created straight from a vector.\n\nSo\n\nIteratable(vec) would create a span.",
+      "range": {
+        "startLine": 124,
+        "startChar": 0,
+        "endLine": 125,
+        "endChar": 46
+      },
+      "revId": "6fbeebd7e3ef52d83514ff8f0bad9ea8caaed557",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
