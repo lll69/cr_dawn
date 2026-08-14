@@ -41,6 +41,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "016c5a05_3a58aeaf",
+        "filename": "src/dawn/wire/InlineSharedMemoryManager.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2026-08-14T07:35:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e4e9881_b506dc45",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 29
+      },
+      "revId": "78b5df053666465cc9c2e4ade38c6409b31fbbb5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fdca68fc_6ce527a5",
@@ -54,6 +78,30 @@
       "writtenOn": "2026-08-13T21:21:46Z",
       "side": 1,
       "message": "Hmm, maybe this should be a class on its own? I\u0027m imagining something like:\n\n```\nclass Buffer : public RefCounted, public WeakRefSupport\u003cBuffer\u003e {\n  private:\n    Ref\u003cSharedMemoryManager\u003e mManager;\n    ... \u003cthe fields\u003e ...\n  public:\n    Span GetData();\n    void DeleteThis() override;\n};\n```\n\nThen the shared memory\u0027s map would instead need to be a map from id to `WeakRef\u003cBuffer\u003e` so that we don\u0027t have a ref-cycle between the manager and the buffers.\n\nAnd then the different OS\u0027es can override `Buffer` or whatever we end up calling it? I think if we do that, then we can also get rid of `GetBufferHandle` and instead we could just down cast to the OS specific `BufferImpl` which could have `GetSystemHandle()` on Windows. That would keep the implementation details a bit more concise in case in the future we have other implementations of shared memory buffers that use something different than a system handle.\n\nThen with `Buffer` being refcounted, it might simplify the ref counting logic a bit also? Though you might have to experiment with that a bit to see if that would work?",
+      "range": {
+        "startLine": 161,
+        "startChar": 4,
+        "endLine": 161,
+        "endChar": 19
+      },
+      "revId": "78b5df053666465cc9c2e4ade38c6409b31fbbb5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91b7d9eb_e9615fde",
+        "filename": "src/dawn/wire/InlineSharedMemoryManager.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2026-08-14T07:35:29Z",
+      "side": 1,
+      "message": "I add `SharedMemoryManager` mainly because I need to emulate the behavior in Chromium. Your suggestion is quite different from what chromium is doing so I still prefer the way in this CL.\n\nIn Chromium the sharable memory is allocated in wire client and represented by `shm_id`[1], and in wire client it is fetched with the same `shm_id`[2] which is fetched from the `TransferBufferHandle`[3] structure serialized from wire client.\n\nIn Chromium a `TransferBuffer` is shared across multiple processes, so to emulate it we shouldn\u0027t make the `Buffer` refcounted by something like `Ref\u003cBuffer\u003e`. So we can only pass the id of the buffer between wire client and wire server.\n\n\u003e Then with Buffer being refcounted, it might simplify the ref counting logic a bit also?\n\nNo I don\u0027t think so. It is because in many dawn tests the client will be destroyed before the command is flushed to the server, and even the server is destroyed before the command is flushed into it. So if the reference of the buffer is only maintained by dawn wire and dawn server, there will be many tricky memory leaks.\n\nFor example, in client we create a buffer and add the information to the serializer, then destroy the client before the server handles the buffer creation command. If we don\u0027t increase the refcount of the buffer, then the buffer will be destroyed before the server gets the buffer. If we increase the refcount and put the handle to the server in the serializer command buffer, then when both the client and the server are destroyed, the handle won\u0027t be released as it is only saved in some bytes in the serializercommand buffer.\n\nMaintaining the buffer in one manager can make things much easier - I can always ensure the buffer is referenced be cleaned up in the third-party manager regardless of the lifecycle of the client and the server.\n\n\n[1] https://source.chromium.org/chromium/chromium/src/+/main:gpu/command_buffer/client/dawn_client_memory_transfer_service.cc;l\u003d120\n[2] https://source.chromium.org/chromium/chromium/src/+/main:gpu/command_buffer/service/dawn_service_memory_transfer_service.cc;l\u003d29\n[3] https://source.chromium.org/chromium/chromium/src/+/main:gpu/command_buffer/common/dawn_memory_transfer_handle.h",
+      "parentUuid": "fdca68fc_6ce527a5",
       "range": {
         "startLine": 161,
         "startChar": 4,
@@ -87,6 +135,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3ea4d2a_3ed5c137",
+        "filename": "src/dawn/wire/InlineSharedMemoryManager.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2026-08-14T07:35:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5d34867a_0377386d",
+      "range": {
+        "startLine": 163,
+        "startChar": 8,
+        "endLine": 164,
+        "endChar": 24
+      },
+      "revId": "78b5df053666465cc9c2e4ade38c6409b31fbbb5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "78cfdf5e_29f28a58",
@@ -100,6 +172,30 @@
       "writtenOn": "2026-08-13T21:21:46Z",
       "side": 1,
       "message": "nit. We should probably use `MutexProtected` on the map.",
+      "range": {
+        "startLine": 168,
+        "startChar": 4,
+        "endLine": 169,
+        "endChar": 50
+      },
+      "revId": "78b5df053666465cc9c2e4ade38c6409b31fbbb5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02e4aef4_0c4dca03",
+        "filename": "src/dawn/wire/InlineSharedMemoryManager.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2026-08-14T07:35:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "78cfdf5e_29f28a58",
       "range": {
         "startLine": 168,
         "startChar": 4,
@@ -151,6 +247,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d687766_f71e9237",
+        "filename": "src/dawn/wire/InlineSharedMemoryManager.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2026-08-14T07:35:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ccc02ce_ab7023bf",
+      "range": {
+        "startLine": 59,
+        "startChar": 31,
+        "endLine": 59,
+        "endChar": 47
+      },
+      "revId": "78b5df053666465cc9c2e4ade38c6409b31fbbb5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "de065e50_4a92ceb1",
@@ -164,6 +284,30 @@
       "writtenOn": "2026-08-13T21:21:46Z",
       "side": 1,
       "message": "nit. Maybe we don\u0027t need this since we can just get this from `GetBufferSpan/Pointer().size()`?",
+      "range": {
+        "startLine": 62,
+        "startChar": 4,
+        "endLine": 62,
+        "endChar": 56
+      },
+      "revId": "78b5df053666465cc9c2e4ade38c6409b31fbbb5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6ee39f7_8380d4c1",
+        "filename": "src/dawn/wire/InlineSharedMemoryManager.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2026-08-14T07:35:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de065e50_4a92ceb1",
       "range": {
         "startLine": 62,
         "startChar": 4,
