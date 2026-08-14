@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee852fbe_bab778da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-14T08:04:25Z",
+      "side": 1,
+      "message": "LGTM and we\u0027ll land after Kai\u0027s last nit is addressed. Thanks for the iteration on the Vulkan side!",
+      "revId": "96a21d84cc411c8be0b0fe26abcc8cc88a001112",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
