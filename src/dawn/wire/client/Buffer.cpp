@@ -74,8 +74,8 @@ class Buffer::MapAsyncEvent : public TrackedEvent {
     EventType GetType() override { return kType; }
 
     WireResult ReadyHook(FutureID futureID,
-                         WGPUMapAsyncStatus status,
-                         WGPUStringView message,
+                         wgpu::MapAsyncStatus status,
+                         StringView message,
                          Span<const std::byte> readDataUpdateInfo = {}) {
         auto FailRequest = [this](const char* message) -> WireResult {
             mStatus = static_cast<WGPUMapAsyncStatus>(0);
@@ -88,9 +88,9 @@ class Buffer::MapAsyncEvent : public TrackedEvent {
             // to some indeterministic results since the server and the user could race different
             // non-success results. That said, given that it's a non-success result, the race only
             // determines what the user sees as the error message and status.
-            if (status != WGPUMapAsyncStatus_Success) {
-                mStatus = status;
-                mMessage = ToString(message);
+            if (status != wgpu::MapAsyncStatus::Success) {
+                mStatus = ToAPI(status);
+                mMessage = ToString(ToAPI(message));
                 return WireResult::Success;
             }
 
@@ -234,7 +234,7 @@ Buffer* Buffer::Create(Device* device, const BufferDescriptor* descriptor) {
 
     DeviceCreateBufferCmd cmd;
     cmd.deviceId = device->GetWireHandle(wireClient).id;
-    cmd.descriptor = ToAPI(descriptor);
+    cmd.descriptor = dawn::wire::FromAPI(ToAPI(descriptor));
     // SAFETY: This Span is NEVER supposed to be read/serialized, so nullptr is fine.
     // The member is not serialized because skip_serialize, but is a Span so that on
     // the deserialization side we have a well-formed member.
@@ -290,7 +290,7 @@ Buffer* Buffer::CreateError(Device* device, const BufferDescriptor* descriptor) 
 
     DeviceCreateErrorBufferCmd cmd;
     cmd.self = ToAPI(device);
-    cmd.descriptor = ToAPI(descriptor);
+    cmd.descriptor = dawn::wire::FromAPI(ToAPI(descriptor));
     cmd.result = buffer->GetWireHandle(client);
     client->SerializeCommand(cmd);
 
@@ -338,8 +338,8 @@ void Buffer::SetFutureStatus(WGPUMapAsyncStatus status, std::string_view message
     if (!futureID) {
         return;
     }
-    auto wireStatus = GetEventManager().SetFutureReady<MapAsyncEvent>(*futureID, status,
-                                                                      ToOutputStringView(message));
+    auto wireStatus = GetEventManager().SetFutureReady<MapAsyncEvent>(
+        *futureID, FromAPI(status), StringView{message.data(), message.size()});
     DAWN_CHECK(wireStatus == WireResult::Success);
 }
 
@@ -381,8 +381,8 @@ Future Buffer::APIMapAsync(wgpu::MapMode mode,
     });
     if (!success) {
         [[maybe_unused]] auto id = GetEventManager().SetFutureReady<MapAsyncEvent>(
-            futureIDInternal, WGPUMapAsyncStatus_Error,
-            ToOutputStringView("Buffer already has an outstanding map pending."));
+            futureIDInternal, wgpu::MapAsyncStatus::Error,
+            StringView{"Buffer already has an outstanding map pending."});
         return {futureIDInternal};
     }
 
@@ -391,7 +391,7 @@ Future Buffer::APIMapAsync(wgpu::MapMode mode,
     cmd.bufferId = GetWireHandle(client).id;
     cmd.instanceId = GetInstance()->GetWireHandle(client).id;
     cmd.future = {futureIDInternal};
-    cmd.mode = ToAPI(mode);
+    cmd.mode = mode;
     cmd.offset = offset;
     cmd.size = size;
 
@@ -400,9 +400,9 @@ Future Buffer::APIMapAsync(wgpu::MapMode mode,
 }
 
 WireResult Client::DoBufferMapAsyncCallback(ObjectId instanceId,
-                                            WGPUFuture future,
-                                            WGPUMapAsyncStatus status,
-                                            WGPUStringView message,
+                                            Future future,
+                                            wgpu::MapAsyncStatus status,
+                                            StringView message,
                                             Span<const std::byte> readDataUpdateInfo) {
     return SetFutureReady<Buffer::MapAsyncEvent>(instanceId, future.id, status, message,
                                                  readDataUpdateInfo);

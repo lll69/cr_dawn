@@ -37,23 +37,12 @@
                 {%- if member.handle_type -%}
                     {{as_cType(member.handle_type.name)}}* {{as_varName(member.name)}}
                 {%- else -%}
-                    {{as_cType(member.type.name)}}* {{as_varName(member.name)}}
+                    {{as_dawnType(member.type)}}* {{as_varName(member.name)}}
                 {%- endif -%}
             {%- elif member.id_type != None -%}
                 Known<WGPU{{member.id_type.name.CamelCase()}}> {{member.name.camelCase()}}
-            {%- elif member.length and member.constant_length != 1 -%}
-                {% set length = "dawn::detail::DynamicExtent<size_t>" %}
-                {% if member.length == "constant" %}
-                    {% set length = member.constant_length %}
-                {% endif %}
-                {% set element_type = "std::remove_pointer_t<" + decorate(as_cType(member.type.name, True), member) + ">" %}
-                {% if is_wire_data_only(member) %}
-                    //* If the member is data only, we do not copy the data, so it will be volatile.
-                    {% set element_type = "volatile " + element_type %}
-                {% endif %}
-                ityp::span<size_t, {{element_type}}, {{length}}> {{as_varName(member.name)}}
             {%- else -%}
-                {{as_annotated_cType(member)}}
+                {{as_annotated_dawnType(member, is_volatile=is_wire_data_only(member))}}
             {%- endif -%}
         {%- endfor -%}
     );
