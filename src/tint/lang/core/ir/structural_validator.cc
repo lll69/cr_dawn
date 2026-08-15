@@ -3094,19 +3094,45 @@ void Structural::CheckExitLoop(const ExitLoop* l) {
 }
 
 void Structural::CheckLoad(const Load* l) {
-    CheckResultsAndOperands(l, Load::kNumResults, Load::kNumOperands);
+    if (!CheckResultsAndOperands(l, Load::kNumResults, Load::kNumOperands)) {
+        return;
+    }
+
+    if (!l->From()->Type()->Is<core::type::Pointer>()) {
+        AddError(l) << "from must have a pointer type";
+    }
 }
 
 void Structural::CheckStore(const Store* s) {
-    CheckResultsAndOperands(s, Store::kNumResults, Store::kNumOperands);
+    if (!CheckResultsAndOperands(s, Store::kNumResults, Store::kNumOperands)) {
+        return;
+    }
+
+    if (!s->To()->Type()->Is<core::type::Pointer>()) {
+        AddError(s) << "to must have a pointer type";
+    }
 }
 
 void Structural::CheckLoadVectorElement(const LoadVectorElement* l) {
-    CheckResultsAndOperands(l, LoadVectorElement::kNumResults, LoadVectorElement::kNumOperands);
+    if (!CheckResultsAndOperands(l, LoadVectorElement::kNumResults,
+                                 LoadVectorElement::kNumOperands)) {
+        return;
+    }
+
+    if (!l->From()->Type()->Is<core::type::Pointer>()) {
+        AddError(l) << "from must have a pointer type";
+    }
 }
 
 void Structural::CheckStoreVectorElement(const StoreVectorElement* s) {
-    CheckResultsAndOperands(s, StoreVectorElement::kNumResults, StoreVectorElement::kNumOperands);
+    if (!CheckResultsAndOperands(s, StoreVectorElement::kNumResults,
+                                 StoreVectorElement::kNumOperands)) {
+        return;
+    }
+
+    if (!s->To()->Type()->Is<core::type::Pointer>()) {
+        AddError(s) << "to must have a pointer type";
+    }
 }
 
 void Structural::CheckPhony(const Phony* p) {
