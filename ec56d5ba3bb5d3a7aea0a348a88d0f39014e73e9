@@ -51,6 +51,24 @@
       "parentUuid": "79a207e5_9f10c554",
       "revId": "ec56d5ba3bb5d3a7aea0a348a88d0f39014e73e9",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa934f19_ab7296ca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2026-08-17T20:34:33Z",
+      "side": 1,
+      "message": "Hi Jiawei. The impact of this change is that Chromium builds will *download* Agilty SDK from CIPD, but not *build* it since `dawn_use_agility_sdk \u003d false` by default in `scripts/dawn_features.gni`. This is probably fine, but can you clarify why you want to make this change?\n\nI assume it\u0027s because you wish to build Chromium locally with `dawn_use_agility_sdk \u003d true` so that WebGPU can use subgroup matrix on D3D12, right? If so, for now this will need to remain developer only (local builds).\n\nI know that Rafael wants to replace this build-time GN flag with a runtime Dawn toggle (https://g-issues.chromium.org/issues/519934394), but we need to resolve some questions around copying the Agility SDK dlls to the output folder.",
+      "parentUuid": "a7d6f16a_f0c323a3",
+      "revId": "ec56d5ba3bb5d3a7aea0a348a88d0f39014e73e9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
