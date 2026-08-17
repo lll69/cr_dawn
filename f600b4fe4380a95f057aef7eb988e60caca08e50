@@ -18,6 +18,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5984550_998b64dc",
+        "filename": "tools/src/cnf/optimize.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2026-08-17T14:06:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d4897363_d4ca6901",
+      "revId": "f600b4fe4380a95f057aef7eb988e60caca08e50",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fd4e8199_cd7b96cf",
@@ -31,6 +49,24 @@
       "writtenOn": "2026-08-17T13:29:38Z",
       "side": 1,
       "message": "Why is this removed as `Y` isn\u0027t covered, how does the `||` get evaluated?",
+      "revId": "f600b4fe4380a95f057aef7eb988e60caca08e50",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c447d07e_e702cc8a",
+        "filename": "tools/src/cnf/optimize_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2026-08-17T14:06:54Z",
+      "side": 1,
+      "message": "In order for the whole expression to be true, `X` must be true (since it is the LHS of the `\u0026\u0026`). If `X` is true for the LHS, then `(X || Y)` on the RHS is also true, and so the value of `Y` is irrelevant.",
+      "parentUuid": "fd4e8199_cd7b96cf",
       "revId": "f600b4fe4380a95f057aef7eb988e60caca08e50",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
