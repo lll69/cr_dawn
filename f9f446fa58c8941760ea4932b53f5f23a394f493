@@ -22,6 +22,30 @@
       },
       "revId": "f9f446fa58c8941760ea4932b53f5f23a394f493",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04a019d4_a77adafd",
+        "filename": "generator/templates/dawn/api_structs.h.tmpl",
+        "patchSetId": 4
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1002831
+      },
+      "writtenOn": "2026-08-17T20:57:36Z",
+      "side": 0,
+      "message": "See comment above.",
+      "parentUuid": "7853de78_52bdecbe",
+      "range": {
+        "startLine": 145,
+        "startChar": 0,
+        "endLine": 161,
+        "endChar": 27
+      },
+      "revId": "f9f446fa58c8941760ea4932b53f5f23a394f493",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }

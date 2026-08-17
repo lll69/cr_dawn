@@ -16,6 +16,24 @@
       "message": "I actually have concerns about that because the Python file is getting very complex with logic from many different generators criss-crossing. What does it give us to add the logic to the Python file instead of some template importing? (here or later down the stack)",
       "revId": "4d2c5a0c1d5deb91297a2d496afde58b9204e07e",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "039baa29_6ec1e455",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002831
+      },
+      "writtenOn": "2026-08-17T20:57:36Z",
+      "side": 1,
+      "message": "I don\u0027t disagree that the Python file is getting pretty nasty, but IMO, it is easier to maintain Python code across the team than some of the Jinja templates because Python is just a more common skill.\n\nI considered using a macro for this also, and you can see in https://dawn-review.git.corp.google.com/c/dawn/+/332736 which is still WIP (almost done I think?), that I did end up deciding to use a macro there for the `convert_arguments_and_call` there instead of the Python because I felt that it was a more specific usage whereas, these typing macros will be much more proliferate.\n\nThe other reason I decided to use a Python helper for these instead of a Jinja macro is because I felt like it was beneficial to fold in the `spanify` and `index_type` directly into the records for easier access anyways, instead of needing to query the maps or pass the maps to the macros. (Or I would need to do what you suggested and expose a `is_spanified` and/or a `get_index_type` helper from the Python anyways.) These macros are also directly analogous to the other ones already exposed from the Python side, i.e. `as_cType` and `as_cppType`, so I felt that it would make more sense to put them in here.\n\nIMO, for the issue of the complex logic in the generator code, I think that would be better addressed in a separate refactoring where the generator is split into sub-generators for each of the \"backend\" results that it is currently used to generate. I think that the generator also has a lot of over-engineering atm with the whole namespace stuff in the metadata which from what I can tell, isn\u0027t really that necessary since they almost always end up as static arguments per files anways?\n\nThat said, if you do feel strongly that you want me to move these helpers into a macro file, I could probably do it, but I think that the \"correct\" thing to do in the long run would really be to split up the generator Python file, which would be a fairly large undertaking. If we do eventually want to split the generator Python code, I feel that leaving these as Python helpers would be the way to go.",
+      "parentUuid": "e89a1db6_047f4421",
+      "revId": "4d2c5a0c1d5deb91297a2d496afde58b9204e07e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
