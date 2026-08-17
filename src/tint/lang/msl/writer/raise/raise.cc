@@ -106,6 +106,11 @@ Result<RaiseResult> Raise(core::ir::Module& module, const Options& options) {
     PopulateBindingRelatedOptions(options, remapper_data, multiplanar_map,
                                   array_length_from_constants);
 
+    if (!array_length_from_constants.bindpoint_to_size_index.empty() &&
+        !array_length_from_constants.buffer_sizes_offset) {
+        return Failure("array length from immediate requires a buffer sizes offset");
+    }
+
     uint32_t buffer_sizes_array_elements_num = 0;
 
     // PrepareImmediateData must come before any transform that needs internal immediates.
@@ -180,19 +185,7 @@ Result<RaiseResult> Raise(core::ir::Module& module, const Options& options) {
 
     TINT_CHECK_RESULT(core::ir::transform::MultiplanarExternalTexture(module, multiplanar_map));
 
-    // TODO(crbug.com/366291600): Replace ArrayLengthFromUniform with ArrayLengthFromImmediates
-    if (array_length_from_constants.ubo_binding) {
-        TINT_CHECK_RESULT_UNWRAP(
-            array_length_from_uniform_result,
-            core::ir::transform::ArrayLengthFromUniform(
-                module, BindingPoint{0u, array_length_from_constants.ubo_binding.value()},
-                array_length_from_constants.bindpoint_to_size_index));
-        raise_result.needs_storage_buffer_sizes =
-            array_length_from_uniform_result.needs_storage_buffer_sizes;
-    }
-
     if (array_length_from_constants.buffer_sizes_offset) {
-        TINT_IR_ASSERT(module, !array_length_from_constants.ubo_binding);
         TINT_CHECK_RESULT_UNWRAP(array_length_from_immediate_result,
                                  core::ir::transform::ArrayLengthFromImmediates(
                                      module, immediate_data_layout,
@@ -240,11 +233,6 @@ Result<RaiseResult> Raise(core::ir::Module& module, const Options& options) {
 
         if (options.immediate_binding_point) {
             cfg.skip_bindings.insert(options.immediate_binding_point.value());
-        }
-
-        if (array_length_from_constants.ubo_binding) {
-            cfg.skip_bindings.insert(
-                BindingPoint{0u, array_length_from_constants.ubo_binding.value()});
         }
 
         if (options.vertex_pulling_config) {
