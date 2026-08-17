@@ -39,6 +39,7 @@
 #include "src/dawn/native/opengl/BufferGL.h"
 #include "src/dawn/native/opengl/DeviceGL.h"
 #include "src/dawn/native/opengl/Forward.h"
+#include "src/dawn/native/opengl/ImmediatesLayoutGL.h"
 #include "src/dawn/native/opengl/OpenGLFunctions.h"
 #include "src/dawn/native/opengl/PipelineLayoutGL.h"
 #include "src/dawn/native/opengl/SamplerGL.h"
@@ -70,26 +71,41 @@ MaybeError PipelineGL::InitializeBase(const OpenGLFunctions& gl,
     }
 
     // Create an OpenGL shader for each stage and gather the list of combined samplers.
+    if (layout->GetDevice()->IsToggleEnabled(Toggle::GLUseArrayLengthFromImmediate)) {
+        uint32_t storageBufferCount = uint32_t(layout->GetNumSSBO());
+        if (activeStages & StageBit(SingleShaderStage::Compute)) {
+            DAWN_ASSERT(storageBufferCount <= ComputeImmediates{}.storageBufferSizes.size());
+            pipelineImmediateMask |=
+                GetImmediateBlockBits(offsetof(ComputeImmediates, storageBufferSizes),
+                                      storageBufferCount * kImmediateElementByteSize);
+        } else {
+            DAWN_ASSERT(storageBufferCount <= RenderImmediates{}.storageBufferSizes.size());
+            pipelineImmediateMask |=
+                GetImmediateBlockBits(offsetof(RenderImmediates, storageBufferSizes),
+                                      storageBufferCount * kImmediateElementByteSize);
+        }
+    }
+
     std::set<CombinedSampler> combinedSamplers;
-    mNeedsSSBOLengthUniformBuffer = false;
+    mUsesSSBOArrayLengthImmediates = false;
     std::vector<GLuint> glShaders;
     EmulatedTextureBuiltinRegistrar emulatedTextureBuiltins(layout);
     for (SingleShaderStage stage : IterateStages(activeStages)) {
         ShaderModule* module = ToBackend(stages[stage].module.Get());
-        bool needsSSBOLengthUniformBuffer = false;
+        bool usesSSBOArrayLengthImmediates = false;
         std::vector<CombinedSampler> stageCombinedSamplers;
         Extent3D localWorkgroupSize;
         GLuint shader;
         DAWN_TRY_ASSIGN(
             shader, module->CompileShader(gl, stages[stage], stage, pipelineImmediateMask,
                                           bgraSwizzleAttributes, &stageCombinedSamplers, layout,
-                                          &emulatedTextureBuiltins, &needsSSBOLengthUniformBuffer,
+                                          &emulatedTextureBuiltins, &usesSSBOArrayLengthImmediates,
                                           &localWorkgroupSize));
         if (stage == SingleShaderStage::Compute) {
             *workgroupSize = localWorkgroupSize;
         }
 
-        mNeedsSSBOLengthUniformBuffer |= needsSSBOLengthUniformBuffer;
+        mUsesSSBOArrayLengthImmediates |= usesSSBOArrayLengthImmediates;
         combinedSamplers.insert(stageCombinedSamplers.begin(), stageCombinedSamplers.end());
 
         DAWN_GL_TRY(gl, AttachShader(mProgram, shader));
@@ -215,8 +231,8 @@ bool PipelineGL::NeedsTextureBuiltinUniformBuffer() const {
     return !mEmulatedTextureBuiltinInfo.empty();
 }
 
-bool PipelineGL::NeedsSSBOLengthUniformBuffer() const {
-    return mNeedsSSBOLengthUniformBuffer;
+bool PipelineGL::UsesSSBOArrayLengthImmediates() const {
+    return mUsesSSBOArrayLengthImmediates;
 }
 
 // EmulatedTextureBuiltinRegistrar

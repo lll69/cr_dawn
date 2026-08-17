@@ -48,7 +48,7 @@ struct FuzzedOptions {
     bool enable_integer_range_analysis;
     bool disable_workgroup_init;
     bool disable_polyfill_integer_div_mod;
-    bool use_array_length_from_uniform;
+    bool use_array_length_from_immediate;
     std::unordered_set<uint32_t> bgra_swizzle_locations;
     SubstituteOverridesConfig substitute_overrides_config;
 
@@ -59,7 +59,7 @@ struct FuzzedOptions {
                  enable_integer_range_analysis,
                  disable_workgroup_init,
                  disable_polyfill_integer_div_mod,
-                 use_array_length_from_uniform,
+                 use_array_length_from_immediate,
                  bgra_swizzle_locations,
                  substitute_overrides_config);
     TINT_REFLECT_HASH_CODE(FuzzedOptions);
@@ -101,7 +101,6 @@ Result<SuccessType> IRFuzzer(core::ir::Module& module,
     options.disable_integer_range_analysis = !fuzzed_options.enable_integer_range_analysis;
     options.disable_workgroup_init = fuzzed_options.disable_workgroup_init;
     options.disable_polyfill_integer_div_mod = fuzzed_options.disable_polyfill_integer_div_mod;
-    options.use_array_length_from_uniform = fuzzed_options.use_array_length_from_uniform;
     options.entry_point_name = ep_name;
     options.bgra_swizzle_locations = fuzzed_options.bgra_swizzle_locations;
     options.substitute_overrides_config = fuzzed_options.substitute_overrides_config;
