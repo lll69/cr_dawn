@@ -16,6 +16,24 @@
       "message": "Hey James, I\u0027m working on clearing clang-tidy bugprone-derived-method-shadowing-base-method warnings.\n\nThere\u0027s the `Struct()`, `Members()` for `sem::Struct` that shadows the base method for `core::type::Struct` and trigger this warning. But I didn\u0027t fully understand the design here. I have the questions:\n- Is this shadowing intentional for the Castable\u003c,\u003e / sem / core::type architecture?\n- Are they meant to be statically typed at compile time so that it won\u0027t actually trigger the bug for any runtime polymorphism?\n- Is the NOLINT suppress good enough for them to work for clang-tidy while keep things clean and working for tint\u0027s design? Is renaming to say `SemMembers()` to avoid shadowing make any sense?\n\n(There are also `Declarations()` for various `*Statement` which I think is similar)\n\nThanks!",
       "revId": "fda44fddc907ba614ef867811f9fc04afae76d33",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aea3c899_8440611d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2026-08-17T19:14:02Z",
+      "side": 1,
+      "message": "The shadowing is intentional in these cases, and I think the NOLINT suppression is fine for now. I\u0027m hoping over time we will get rid of a lot of these sem:: classes which will clean this up too.",
+      "parentUuid": "47bc02cb_0e61ee7e",
+      "revId": "fda44fddc907ba614ef867811f9fc04afae76d33",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
