@@ -28,6 +28,8 @@
 #ifndef SRC_DAWN_NATIVE_OPENGL_PIPELINELAYOUTGL_H_
 #define SRC_DAWN_NATIVE_OPENGL_PIPELINELAYOUTGL_H_
 
+#include <vector>
+
 #include "src/dawn/common/ityp_array.h"
 #include "src/dawn/common/ityp_vector.h"
 #include "src/dawn/native/BindingInfo.h"
@@ -55,22 +57,32 @@ class PipelineLayout final : public PipelineLayoutBase {
     using BindingIndexInfo = PerBindGroup<ityp::vector<BindingIndex, FlatBindingIndex>>;
     const BindingIndexInfo& GetBindingIndexInfo() const;
 
+    struct StorageBufferBindingInfo {
+        BindingNumber binding;
+        uint32_t immediateIndex;
+    };
+    struct BindGroupStorageBufferInfo {
+        uint32_t firstImmediateIndex;
+        std::vector<StorageBufferBindingInfo> bindings;
+    };
+    using StorageBufferInfo = PerBindGroup<BindGroupStorageBufferInfo>;
+    const StorageBufferInfo& GetStorageBufferInfo() const;
+    uint32_t GetStorageBufferCount() const;
+
     FlatBindingIndex GetNumSamplers() const;
     FlatBindingIndex GetNumSampledTextures() const;
-    FlatBindingIndex GetNumSSBO() const;
 
     FlatBindingIndex GetInternalTextureBuiltinsUniformBinding() const;
-    FlatBindingIndex GetInternalArrayLengthUniformBinding() const;
 
   private:
     ~PipelineLayout() override = default;
     BindingIndexInfo mIndexInfo;
+    StorageBufferInfo mStorageBufferInfo;
     FlatBindingIndex mNumSamplers;
     FlatBindingIndex mNumSampledTextures;
-    FlatBindingIndex mNumSSBO;
+    uint32_t mStorageBufferCount = 0;
 
     FlatBindingIndex mInternalTextureBuiltinsUniformBinding;
-    FlatBindingIndex mInternalArrayLengthUniformBinding;
 };
 
 }  // namespace dawn::native::opengl

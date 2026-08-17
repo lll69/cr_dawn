@@ -92,7 +92,6 @@ class ShaderModule final : public ShaderModuleBase {
                                         std::vector<CombinedSampler>* combinedSamplers,
                                         const PipelineLayout* layout,
                                         EmulatedTextureBuiltinRegistrar* emulatedTextureBuiltings,
-                                        bool* needsSSBOLengthUniformBuffer,
                                         Extent3D* workgroupSize);
 
   private:
