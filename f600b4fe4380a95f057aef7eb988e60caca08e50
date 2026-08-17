@@ -87,6 +87,24 @@
       "parentUuid": "c447d07e_e702cc8a",
       "revId": "f600b4fe4380a95f057aef7eb988e60caca08e50",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb152299_62de3768",
+        "filename": "tools/src/cnf/optimize_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2026-08-17T14:33:33Z",
+      "side": 1,
+      "message": "The `isSubset` method is comparing two expressions which are both either `||` expressions or plain variables since we are in CNF. So in this case, that method is checking whether every literal on the LHS (`X`) is also present on the RHS (`{X, Y}`).\n\nThis returns true, so we know we have a superset, and therefore we can remove the RHS.\n\nThe key part here is that we are in CNF, so we are always checking `||` expressions (hence why the `isSubset` parameters are `Ors`).",
+      "parentUuid": "30f94e87_99c28aaa",
+      "revId": "f600b4fe4380a95f057aef7eb988e60caca08e50",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
