@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e89a1db6_047f4421",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-17T14:33:27Z",
+      "side": 1,
+      "message": "I actually have concerns about that because the Python file is getting very complex with logic from many different generators criss-crossing. What does it give us to add the logic to the Python file instead of some template importing? (here or later down the stack)",
+      "revId": "4d2c5a0c1d5deb91297a2d496afde58b9204e07e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}

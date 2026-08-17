@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7853de78_52bdecbe",
+        "filename": "generator/templates/dawn/api_structs.h.tmpl",
+        "patchSetId": 4
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-17T14:33:27Z",
+      "side": 0,
+      "message": "This block could be extracted to its own template file and imported see https://jinja.palletsprojects.com/en/stable/templates/#import we could have a function defined in the Python file, maybe `should_spanify` so that the code looks like\n\n```\n{% if should_spanify(record) %}\n    {{render_spanified_something(record)}}\n{% else %}\n```",
+      "range": {
+        "startLine": 145,
+        "startChar": 0,
+        "endLine": 161,
+        "endChar": 27
+      },
+      "revId": "f9f446fa58c8941760ea4932b53f5f23a394f493",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
