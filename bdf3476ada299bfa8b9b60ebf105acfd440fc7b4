@@ -16,6 +16,24 @@
       "message": "This was updated with `go get -u ./... \u0026\u0026 go mod tidy`, but I\u0027m not sure if that\u0027s how we want to update go dependencies in general. It also ups to go 1.26.",
       "revId": "bdf3476ada299bfa8b9b60ebf105acfd440fc7b4",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9508f33_3454043f",
+        "filename": "go.mod",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1000193
+      },
+      "writtenOn": "2026-08-17T17:06:29Z",
+      "side": 1,
+      "message": "Ryan might know better if that\u0027s the correct approach, but seems reasonable to me as a relative Go novice.\n\nI think you need to also update the Go version in [DEPS](https://source.chromium.org/chromium/chromium/src/+/main:third_party/dawn/DEPS;l\u003d31?q\u003d-file:%5Eout%20-file:%5Egen%20dawn%2Fdeps). It looks like the latest version available in CIPD is [1.26.6](https://chrome-infra-packages.appspot.com/p/infra/3pp/tools/go/linux-amd64/+/Mf0NcfJEiXdaREt9DByU9IP9spfElIU5qSPjm8QA_-cC)",
+      "parentUuid": "98668f1b_564c20c7",
+      "revId": "bdf3476ada299bfa8b9b60ebf105acfd440fc7b4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
