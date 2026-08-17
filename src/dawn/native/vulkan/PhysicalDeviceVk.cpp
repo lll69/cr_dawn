@@ -52,6 +52,9 @@
 #include "src/utils/compiler.h"
 #include "src/utils/numeric.h"
 
+#include "src/utils/log.h"
+#include "dawn/platform/DawnPlatform.h"
+
 #if DAWN_PLATFORM_IS(ANDROID)
 #include "src/dawn/native/AHBFunctions.h"
 #endif  // DAWN_PLATFORM_IS(ANDROID)
@@ -174,6 +177,8 @@ bool PhysicalDevice::IsTextureCompressionASTCSliced3DSupported(VkFormat format) 
 }
 
 MaybeError PhysicalDevice::InitializeImpl() {
+dawn::WarningLog() << "boliu PhysicalDevice::InitializeImpl VkPhysicalDevice:" << mVkPhysicalDevice;
+
     DAWN_TRY_ASSIGN(mDeviceInfo, GatherDeviceInfo(*this));
 
     mDriverVersion = DecodeVulkanDriverVersion(mDeviceInfo.properties.vendorID,
