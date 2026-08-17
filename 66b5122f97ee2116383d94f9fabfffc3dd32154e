@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f1a4717_8cd45e5d",
+        "filename": "src/dawn/tests/end2end/QueueTests.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 723,
+      "author": {
+        "id": 1001591
+      },
+      "writtenOn": "2026-08-17T21:52:16Z",
+      "side": 1,
+      "message": "Either the comment is wrong or the suppression is. Comment says Vulkan, suppression says GLES.",
+      "revId": "66b5122f97ee2116383d94f9fabfffc3dd32154e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
