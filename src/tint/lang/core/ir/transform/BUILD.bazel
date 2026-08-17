@@ -151,7 +151,6 @@ cc_library(
   alwayslink = True,
   srcs = [
     "array_length_from_immediate_test.cc",
-    "array_length_from_uniform_test.cc",
     "bgra8unorm_polyfill_test.cc",
     "binary_polyfill_test.cc",
     "binding_remapper_test.cc",
