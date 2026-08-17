@@ -465,6 +465,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7b5313fa_f33d9f1e",
+        "filename": "src/dawn/wire/client/Buffer.cpp",
+        "patchSetId": 21
+      },
+      "lineNbr": 588,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-17T09:26:27Z",
+      "side": 1,
+      "message": "Sorry my comment should have been more clear.\n\nI think the change in this CL is good and necessary for shmem, but even more than that, we need to remove the `0xCA`ing completely because I think it will cause issues even in the no-shmem path.",
+      "parentUuid": "9ae5a0ec_fe27ba5a",
+      "range": {
+        "startLine": 588,
+        "startChar": 64,
+        "endLine": 588,
+        "endChar": 86
+      },
+      "revId": "a70b50c12e5a1dedef87b20c05205061539e12b9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "50bc1f70_74dd184d",
         "filename": "src/dawn/wire/server/ServerAdapter.cpp",
         "patchSetId": 21
