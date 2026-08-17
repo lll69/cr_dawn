@@ -128,7 +128,7 @@ enum class Toggle {
     UseBlitForT2B,
     UseBlitForB2T,
     VulkanSplitBufferTextureCopyForArrayLayers,
-    GLUseArrayLengthFromUniform,
+    GLUseArrayLengthFromImmediate,
     D3D11DisableCPUUploadBuffers,
     UseT2B2TForSRGBTextureCopy,
     D3D12ReplaceAddWithMinusWhenDstFactorIsZeroAndSrcFactorIsDstAlpha,

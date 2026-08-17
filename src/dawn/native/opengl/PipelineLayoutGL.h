@@ -60,7 +60,6 @@ class PipelineLayout final : public PipelineLayoutBase {
     FlatBindingIndex GetNumSSBO() const;
 
     FlatBindingIndex GetInternalTextureBuiltinsUniformBinding() const;
-    FlatBindingIndex GetInternalArrayLengthUniformBinding() const;
 
   private:
     ~PipelineLayout() override = default;
@@ -70,7 +69,6 @@ class PipelineLayout final : public PipelineLayoutBase {
     FlatBindingIndex mNumSSBO;
 
     FlatBindingIndex mInternalTextureBuiltinsUniformBinding;
-    FlatBindingIndex mInternalArrayLengthUniformBinding;
 };
 
 }  // namespace dawn::native::opengl

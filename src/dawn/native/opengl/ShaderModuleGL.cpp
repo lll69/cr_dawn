@@ -271,11 +271,11 @@ void GenerateTextureBuiltinFromUniformData(
     }
 }
 
-bool GenerateArrayLengthFromuniformData(
+bool GenerateArrayLengthFromImmediateData(
     const BindingInfoArray& moduleBindingInfo,
     const PipelineLayout* layout,
     SingleShaderStage stage,
-    tint::glsl::writer::ArrayLengthFromUniformOptions& options) {
+    tint::glsl::writer::ArrayLengthFromImmediateOptions& options) {
     const PipelineLayout::BindingIndexInfo& indexInfo = layout->GetBindingIndexInfo();
 
     for (BindGroupIndex group : layout->GetBindGroupLayoutsMask()) {
@@ -295,7 +295,7 @@ bool GenerateArrayLengthFromuniformData(
                 case wgpu::BufferBindingType::ReadOnlyStorage:
                 case kInternalReadOnlyStorageBufferBinding: {
                     // Use ssbo index as the indices for the buffer size lookups
-                    // in the array length from uniform transform.
+                    // in the array length from immediate transform.
                     tint::BindingPoint srcBindingPoint = {uint32_t(group),
                                                           uint32_t(bindingInfo.binding)};
                     FlatBindingIndex ssboIndex = indexInfo[group][binding];
@@ -361,7 +361,7 @@ ResultOrError<GLuint> ShaderModule::CompileShader(
     std::vector<CombinedSampler>* combinedSamplersOut,
     const PipelineLayout* layout,
     EmulatedTextureBuiltinRegistrar* emulatedTextureBuiltins,
-    bool* needsSSBOLengthUniformBuffer,
+    bool* usesSSBOArrayLengthImmediates,
     Extent3D* workgroupSize) {
     TRACE_EVENT(DAWN_TRACE_CATEGORY(), "TranslateToGLSL");
 
@@ -414,21 +414,17 @@ ResultOrError<GLuint> ShaderModule::CompileShader(
     req.adapterSupportedLimits = UnsafeUnserializedValue(
         LimitsForCompilationRequest::Create(GetDevice()->GetAdapter()->GetLimits().v1));
 
-    if (GetDevice()->IsToggleEnabled(Toggle::GLUseArrayLengthFromUniform)) {
-        *needsSSBOLengthUniformBuffer = GenerateArrayLengthFromuniformData(
-            moduleBindingInfo, layout, stage, req.tintOptions.array_length_from_uniform);
-        if (*needsSSBOLengthUniformBuffer) {
-            req.tintOptions.use_array_length_from_uniform = true;
-            req.tintOptions.array_length_from_uniform.ubo_binding = {
-                .group = kMaxBindGroups + 2,
-                .binding = 0,
-            };
-            bindings.uniform.emplace(
-                req.tintOptions.array_length_from_uniform.ubo_binding,
-                tint::BindingPoint{
-                    .group = 0,
-                    .binding = uint32_t(layout->GetInternalArrayLengthUniformBinding()),
-                });
+    if (GetDevice()->IsToggleEnabled(Toggle::GLUseArrayLengthFromImmediate)) {
+        *usesSSBOArrayLengthImmediates = GenerateArrayLengthFromImmediateData(
+            moduleBindingInfo, layout, stage, req.tintOptions.array_length_from_immediate);
+        if (*usesSSBOArrayLengthImmediates) {
+            req.tintOptions.use_array_length_from_immediate = true;
+            req.tintOptions.array_length_from_immediate.buffer_sizes_offset =
+                stage == SingleShaderStage::Compute
+                    ? GetImmediateByteOffsetInPipeline(&ComputeImmediates::storageBufferSizes,
+                                                       pipelineImmediateMask)
+                    : GetImmediateByteOffsetInPipeline(&RenderImmediates::storageBufferSizes,
+                                                       pipelineImmediateMask);
         }
     }
 
@@ -455,21 +451,23 @@ ResultOrError<GLuint> ShaderModule::CompileShader(
 
     req.tintOptions.minimum_immediate_size =
         checked_cast<uint32_t>(immediateCount * kImmediateElementByteSize);
-    if (HasImmediates(&RenderImmediates::firstVertex, pipelineImmediateMask)) {
-        req.tintOptions.first_vertex_offset = GetImmediateByteOffsetInPipelineIfAny(
-            &RenderImmediates::firstVertex, pipelineImmediateMask);
-    }
+    if (stage != SingleShaderStage::Compute) {
+        if (HasImmediates(&RenderImmediates::firstVertex, pipelineImmediateMask)) {
+            req.tintOptions.first_vertex_offset = GetImmediateByteOffsetInPipelineIfAny(
+                &RenderImmediates::firstVertex, pipelineImmediateMask);
+        }
 
-    if (HasImmediates(&RenderImmediates::firstInstance, pipelineImmediateMask)) {
-        req.tintOptions.first_instance_offset = GetImmediateByteOffsetInPipelineIfAny(
-            &RenderImmediates::firstInstance, pipelineImmediateMask);
-    }
+        if (HasImmediates(&RenderImmediates::firstInstance, pipelineImmediateMask)) {
+            req.tintOptions.first_instance_offset = GetImmediateByteOffsetInPipelineIfAny(
+                &RenderImmediates::firstInstance, pipelineImmediateMask);
+        }
 
-    if (HasImmediates(&RenderImmediates::clampFragDepth, pipelineImmediateMask)) {
-        uint32_t offsetStartBytes = GetImmediateByteOffsetInPipeline(
-            &RenderImmediates::clampFragDepth, pipelineImmediateMask);
-        req.tintOptions.depth_range_offsets = {offsetStartBytes,
-                                               offsetStartBytes + kImmediateElementByteSize};
+        if (HasImmediates(&RenderImmediates::clampFragDepth, pipelineImmediateMask)) {
+            uint32_t offsetStartBytes = GetImmediateByteOffsetInPipeline(
+                &RenderImmediates::clampFragDepth, pipelineImmediateMask);
+            req.tintOptions.depth_range_offsets = {offsetStartBytes,
+                                                   offsetStartBytes + kImmediateElementByteSize};
+        }
     }
 
     if (stage == SingleShaderStage::Vertex) {

@@ -46,13 +46,20 @@ struct RenderImmediates {
     // first index offset
     uint32_t firstVertex;
     uint32_t firstInstance;
+
+    std::array<uint32_t, kMaxStorageBuffersPerShaderStage * 2> storageBufferSizes;
 };
 
 // Define compute pipeline immediates layout. Append members to expand the layout.
 struct ComputeImmediates {
     UserImmediates userImmediates;
+
+    std::array<uint32_t, kMaxStorageBuffersPerShaderStage> storageBufferSizes;
 };
 DAWN_DISABLE_STRUCT_PADDING_WARNINGS
+
+static_assert(sizeof(RenderImmediates) <= kMaxImmediateMaskBits * kImmediateElementByteSize);
+static_assert(sizeof(ComputeImmediates) <= kMaxImmediateMaskBits * kImmediateElementByteSize);
 
 }  // namespace dawn::native::opengl
 
