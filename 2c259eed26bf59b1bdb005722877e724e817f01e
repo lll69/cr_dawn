@@ -88,6 +88,24 @@
       "parentUuid": "f4915c7c_c4046a30",
       "revId": "2c259eed26bf59b1bdb005722877e724e817f01e",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a9d4ee3_0280a031",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-08-17T20:47:42Z",
+      "side": 1,
+      "message": "Seems UB to ignore the alignment issue. I know x86 can do unaligned loads but I think the compiler can still assume typed loads will be aligned (IDK what it would do with that, maybe could cause an incorrectly vectorized memcpy or something). OTOH I think we already had the issue so maybe just bypass it for now and try to fix it with a shadow copy (or somehow realigning the start of the resource) later?",
+      "parentUuid": "2ae484ce_072db9df",
+      "revId": "2c259eed26bf59b1bdb005722877e724e817f01e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
