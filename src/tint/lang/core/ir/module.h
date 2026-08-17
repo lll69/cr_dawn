@@ -312,6 +312,11 @@ class Module {
     /// If true, dump the IR whenever validation is performed.
     bool dump_ir_when_validating = false;
 
+    /// If true, validation messages will include a disassembly of the module.
+    /// Turning off significantly improves performance when just the validator boolean result is
+    /// being used and the log messages are dropped.
+    bool validator_emits_disassembly = true;
+
     /// An optional callback to receive an ICE generated while processing this module.
     InternalCompilerErrorCallback ice_callback;
 

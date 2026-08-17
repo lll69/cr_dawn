@@ -101,8 +101,10 @@ void Register(const IRFuzzer& fuzzer) {
             // there is a bug somewhere in the components run above. Those components have their own
             // IR fuzzers.
             if (!context.options.disable_ir_validator) {
-                if (auto val = core::ir::Validate(ir.Get(), "start " + std::string(fuzzer.name));
-                    val != Success) {
+                ir.Get().validator_emits_disassembly = false;
+                auto val = core::ir::Validate(ir.Get(), "start " + std::string(fuzzer.name));
+                ir.Get().validator_emits_disassembly = true;
+                if (val != Success) {
                     if (context.options.verbose) {
                         std::cout << "   Failed to validate against before running\n";
                     }
@@ -182,8 +184,10 @@ void Run(const std::function<tint::core::ir::Module()>& acquire_module,
         }
 
         if (!context.options.disable_ir_validator) {
-            if (tint::core::ir::Validate(mod, "start " + std::string(currently_running)) !=
-                tint::Success) {
+            mod.validator_emits_disassembly = false;
+            auto val = tint::core::ir::Validate(mod, "start " + std::string(currently_running));
+            mod.validator_emits_disassembly = true;
+            if (val != tint::Success) {
                 // Failing before running indicates that this input violates the pre-conditions
                 // for this pass, so should be skipped.
                 if (context.options.verbose) {

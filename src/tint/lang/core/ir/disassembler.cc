@@ -127,7 +127,9 @@ std::string Disassembler::Disassemble(const Module& mod, const Instruction* inst
 Disassembler::Disassembler(Disassembler&&) = default;
 
 Disassembler::Disassembler(const Module& mod) : mod_(mod) {
-    Disassemble();
+    if (mod_.validator_emits_disassembly) {
+        Disassemble();
+    }
     file_ = std::make_shared<Source::File>("", Plain());
 
     auto set_source_file = [&](auto& map) {

@@ -80,8 +80,10 @@ class Validator {
         }
 
         if (diagnostics_.ContainsErrors()) {
-            const StyledText disassembly = ir::Disassembler(mod_).Text();
-            diagnostics_.AddNote(Source{}) << "# Disassembly\n" << disassembly;
+            if (mod_.validator_emits_disassembly) {
+                const StyledText disassembly = ir::Disassembler(mod_).Text();
+                diagnostics_.AddNote(Source{}) << "# Disassembly\n" << disassembly;
+            }
             return Failure{diagnostics_.Str()};
         }
         return Success;
