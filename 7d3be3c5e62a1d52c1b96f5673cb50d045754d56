@@ -16,6 +16,24 @@
       "message": "Is this a range of characters (like, unicode characters) or bytes? I\u0027m assuming bytes?",
       "revId": "7d3be3c5e62a1d52c1b96f5673cb50d045754d56",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1461c311_72b205a4",
+        "filename": "src/tint/utils/diagnostic/source.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-17T14:34:05Z",
+      "side": 1,
+      "message": "Yeah it\u0027s bytes, do you need a follow-up for this?",
+      "parentUuid": "8a116925_cf7fffb3",
+      "revId": "7d3be3c5e62a1d52c1b96f5673cb50d045754d56",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
