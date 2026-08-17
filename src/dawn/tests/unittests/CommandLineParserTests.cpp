@@ -33,6 +33,7 @@
 #include "absl/strings/str_split.h"
 #include "gtest/gtest.h"
 #include "src/dawn/utils/CommandLineParser.h"
+#include "src/utils/span.h"
 
 namespace dawn {
 namespace {
@@ -146,7 +147,7 @@ TEST(CommandLineParserTest, BoolParsing) {
     {
         CLP opts;
         auto& opt = opts.AddBool("foo");
-        ExpectSuccess(opts.Parse(0, nullptr));
+        ExpectSuccess(opts.Parse({}));
 
         EXPECT_FALSE(opt.IsSet());
         EXPECT_FALSE(opt.GetValue());
@@ -194,7 +195,7 @@ TEST(CommandLineParserTest, StringParsing) {
     {
         CLP opts;
         auto& opt = opts.AddString("foo");
-        ExpectSuccess(opts.Parse(0, nullptr));
+        ExpectSuccess(opts.Parse({}));
 
         EXPECT_FALSE(opt.IsSet());
         EXPECT_TRUE(opt.GetValue().empty());
@@ -250,7 +251,7 @@ TEST(CommandLineParserTest, StringListParsing) {
     {
         CLP opts;
         auto& opt = opts.AddStringList("foo");
-        ExpectSuccess(opts.Parse(0, nullptr));
+        ExpectSuccess(opts.Parse({}));
 
         EXPECT_FALSE(opt.IsSet());
         EXPECT_TRUE(opt.GetValue().empty());
@@ -312,7 +313,7 @@ TEST(CommandLineParserTest, EnumParsing) {
     {
         CLP opts;
         auto& opt = opts.AddEnum<Cell>(conversions, "foo").Default(Cell::Uhuh);
-        ExpectSuccess(opts.Parse(0, nullptr));
+        ExpectSuccess(opts.Parse({}));
 
         EXPECT_FALSE(opt.IsSet());
         EXPECT_EQ(opt.GetValue(), Cell::Uhuh);
@@ -345,7 +346,7 @@ TEST(CommandLineParserTest, LongAndShortNames) {
         CLP opts;
         opts.AddStringList("foo");
         opts.AddStringList("bar");
-        ExpectSuccess(opts.Parse(0, nullptr));
+        ExpectSuccess(opts.Parse({}));
     }
 }
 
@@ -422,7 +423,7 @@ TEST(CommandLineParserTest, ArgvArgcSkipCommandName) {
     auto& optC = opts.AddBool("c");
 
     const char* argv[] = {"-a", "-b", "-c"};
-    ExpectSuccess(opts.Parse(3, argv));
+    ExpectSuccess(opts.Parse(dawn::Span<const char*>(argv)));
     ASSERT_FALSE(optA.IsSet());
     ASSERT_TRUE(optB.IsSet());
     ASSERT_TRUE(optC.IsSet());

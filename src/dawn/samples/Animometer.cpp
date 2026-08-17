@@ -34,6 +34,7 @@
 #include "src/dawn/utils/ComboRenderPipelineDescriptor.h"
 #include "src/dawn/utils/Timer.h"
 #include "src/dawn/utils/WGPUHelpers.h"
+#include "src/utils/span.h"
 
 constexpr size_t kNumTriangles = 10000;
 
@@ -195,7 +196,7 @@ class AnimometerSample : public SampleBase {
 };
 
 int main(int argc, const char* argv[]) {
-    if (!InitSample(argc, argv)) {
+    if (!InitSample(DAWN_UNSAFE_TODO(dawn::Span<const char*>(argv, static_cast<size_t>(argc))))) {
         return 1;
     }
 

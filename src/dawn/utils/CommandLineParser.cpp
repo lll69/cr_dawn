@@ -34,6 +34,7 @@
 #include "absl/strings/str_join.h"
 #include "absl/strings/str_split.h"
 #include "src/utils/compiler.h"
+#include "src/utils/span.h"
 
 namespace dawn::utils {
 
@@ -294,20 +295,16 @@ CommandLineParser::ParseResult CommandLineParser::Parse(absl::Span<const absl::s
 
 CommandLineParser::ParseResult CommandLineParser::Parse(const std::vector<std::string>& args,
                                                         const ParseOptions& parseOptions) {
-    std::vector<absl::string_view> viewArgs;
-    for (const auto& arg : args) {
-        viewArgs.push_back(arg);
-    }
-
+    std::vector<absl::string_view> viewArgs(args.begin(), args.end());
     return Parse(viewArgs, parseOptions);
 }
 
-CommandLineParser::ParseResult CommandLineParser::Parse(int argc,
-                                                        const char** argv,
+CommandLineParser::ParseResult CommandLineParser::Parse(dawn::Span<const char*> args_span,
                                                         const ParseOptions& parseOptions) {
     std::vector<absl::string_view> args;
-    for (int i = 1; i < argc; i++) {
-        args.push_back(DAWN_UNSAFE_TODO(argv[i]));
+    args.reserve(args_span.size());
+    for (const char* ptr : args_span) {
+        args.push_back(absl::NullSafeStringView(ptr));
     }
 
     return Parse(args, parseOptions);

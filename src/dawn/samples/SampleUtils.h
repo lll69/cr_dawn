@@ -28,6 +28,8 @@
 #ifndef SRC_DAWN_SAMPLES_SAMPLEUTILS_H_
 #define SRC_DAWN_SAMPLES_SAMPLEUTILS_H_
 
+#include "src/utils/span.h"
+
 #if defined(DAWN_SUPPORTS_GLFW_FOR_WINDOWING)
 #include "GLFW/glfw3.h"
 #endif  // DAWN_SUPPORTS_GLFW_FOR_WINDOWING
@@ -36,7 +38,7 @@
 
 #include "partition_alloc/pointers/raw_ptr.h"
 
-bool InitSample(int argc, const char** argv);
+bool InitSample(dawn::Span<const char*> args_span);
 
 class SampleBase {
   public:

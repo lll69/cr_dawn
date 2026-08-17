@@ -33,6 +33,7 @@
 #include "src/dawn/samples/SampleUtils.h"
 #include "src/dawn/utils/ComboRenderPipelineDescriptor.h"
 #include "src/dawn/utils/WGPUHelpers.h"
+#include "src/utils/span.h"
 
 static const uint32_t kNumParticles = 1024;
 
@@ -318,7 +319,7 @@ class ComputeBoidsSample : public SampleBase {
 };
 
 int main(int argc, const char* argv[]) {
-    if (!InitSample(argc, argv)) {
+    if (!InitSample(DAWN_UNSAFE_TODO(dawn::Span<const char*>(argv, static_cast<size_t>(argc))))) {
         return 1;
     }
 

@@ -38,6 +38,7 @@
 #include "absl/types/span.h"  // TODO(343500108): Use std::span when we have C++20.
 #include "src/utils/assert.h"
 #include "src/utils/non_movable.h"
+#include "src/utils/span.h"
 
 namespace dawn::utils {
 
@@ -218,8 +219,7 @@ class CommandLineParser {
     // Small wrappers around the previous Parse for ease of use.
     ParseResult Parse(const std::vector<std::string>& args,
                       const ParseOptions& parseOptions = kDefaultParseOptions);
-    ParseResult Parse(int argc,
-                      const char** argv,
+    ParseResult Parse(dawn::Span<const char*> argv,
                       const ParseOptions& parseOptions = kDefaultParseOptions);
 
     // Generate summary of options for a --help and add it to the stream.

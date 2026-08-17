@@ -44,6 +44,7 @@
 #include "src/utils/assert.h"
 #include "src/utils/log.h"
 #include "src/utils/platform.h"
+#include "src/utils/span.h"
 
 #if !DAWN_PLATFORM_IS(EMSCRIPTEN)
 #include "dawn/dawn_proc.h"  // nogncheck
@@ -73,7 +74,7 @@ void InsertExtensionStruct(T* base, wgpu::ChainedStruct* toInsert) {
     base->nextInChain = toInsert;
 }
 
-bool InitSample(int argc, const char** argv) {
+bool InitSample(dawn::Span<const char*> args_span) {
     dawn::utils::CommandLineParser opts;
     auto& helpOpt = opts.AddHelp();
     auto& enableTogglesOpt = opts.AddStringList("enable-toggles", "Toggles to enable in Dawn")
@@ -114,14 +115,14 @@ bool InitSample(int argc, const char** argv) {
             .Default(dawn::native::BackendValidationLevel::Disabled);
 #endif  // !DAWN_PLATFORM_IS(EMSCRIPTEN)
 
-    auto result = opts.Parse(argc, argv);
+    auto result = opts.Parse(args_span);
     if (!result.success) {
         std::cerr << result.errorMessage << "\n";
         return false;
     }
 
     if (helpOpt.GetValue()) {
-        std::cout << "Usage: " << argv[0] << " <options>\n\noptions\n";
+        std::cout << "Usage: " << args_span[0] << " <options>\n\noptions\n";
         opts.PrintHelp(std::cout);
         return false;
     }
