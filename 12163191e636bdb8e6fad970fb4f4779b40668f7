@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4bc21898_ba528940",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-17T15:28:12Z",
+      "side": 1,
+      "message": "Finally getting back to this one 😊",
+      "revId": "12163191e636bdb8e6fad970fb4f4779b40668f7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57d6ec75_ab95eb18",
+        "filename": "src/dawn/native/d3d12/PlatformFunctionsD3D12.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-17T15:28:12Z",
+      "side": 1,
+      "message": "Any chance this can be in [this file](https://source.chromium.org/chromium/chromium/src/+/main:third_party/dawn/src/dawn/common/SystemUtils.cpp;l\u003d264?q\u003df:dawn%20RegOpenKeyExW) and share some of its helpers?",
+      "revId": "12163191e636bdb8e6fad970fb4f4779b40668f7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
