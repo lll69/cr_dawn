@@ -13,9 +13,14 @@ struct tint_array {
   T elements[N];
 };
 
+struct tint_immediate_data_struct {
+  tint_array<uint, 1> tint_storage_buffer_sizes;
+};
+
 struct tint_module_vars_struct {
   threadgroup tint_array<uchar, 64>* v;
   device uint* out;
+  const constant tint_immediate_data_struct* tint_immediate_data;
 };
 
 struct tint_symbol_1 {

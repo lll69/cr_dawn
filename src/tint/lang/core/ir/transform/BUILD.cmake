@@ -148,7 +148,6 @@ tint_target_add_external_dependencies(tint_lang_core_ir_transform lib
 ################################################################################
 tint_add_target(tint_lang_core_ir_transform_test test
   lang/core/ir/transform/array_length_from_immediate_test.cc
-  lang/core/ir/transform/array_length_from_uniform_test.cc
   lang/core/ir/transform/bgra8unorm_polyfill_test.cc
   lang/core/ir/transform/binary_polyfill_test.cc
   lang/core/ir/transform/binding_remapper_test.cc
@@ -220,7 +219,6 @@ if(TINT_BUILD_FUZZERS)
 # Condition: TINT_BUILD_FUZZERS
 ################################################################################
 tint_add_target(tint_lang_core_ir_transform_fuzz fuzz
-  lang/core/ir/transform/array_length_from_uniform_fuzz.cc
   lang/core/ir/transform/bgra8unorm_polyfill_fuzz.cc
   lang/core/ir/transform/binary_polyfill_fuzz.cc
   lang/core/ir/transform/binding_remapper_fuzz.cc

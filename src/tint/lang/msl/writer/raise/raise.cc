@@ -31,6 +31,7 @@
 #include <utility>
 
 #include "src/tint/api/common/binding_point.h"
+#include "src/tint/lang/core/ir/core_builtin_call.h"
 #include "src/tint/lang/core/ir/module.h"
 #include "src/tint/lang/core/ir/transform/array_length_from.h"
 #include "src/tint/lang/core/ir/transform/binary_polyfill.h"
@@ -106,11 +107,40 @@ Result<RaiseResult> Raise(core::ir::Module& module, const Options& options) {
     PopulateBindingRelatedOptions(options, remapper_data, multiplanar_map,
                                   array_length_from_constants);
 
+    if (!array_length_from_constants.bindpoint_to_size_index.empty() &&
+        !array_length_from_constants.buffer_sizes_offset) {
+        return Failure("array length from immediate requires a buffer sizes offset");
+    }
+
+    TINT_CHECK_RESULT(core::ir::transform::BindingRemapper(module, remapper_data));
+
+    // Must come before robustness.
+    TINT_CHECK_RESULT(core::ir::transform::PropagateBufferSizes(module));
+
+    if (!options.disable_robustness) {
+        core::ir::transform::RobustnessConfig config{};
+        config.use_integer_range_analysis = !options.disable_integer_range_analysis;
+        TINT_CHECK_RESULT(core::ir::transform::Robustness(module, config));
+
+        TINT_CHECK_RESULT(core::ir::transform::PreventInfiniteLoops(module));
+    }
+
+    bool needs_storage_buffer_sizes = false;
+    for (auto* inst : module.Instructions()) {
+        if (auto* call = inst->As<core::ir::CoreBuiltinCall>()) {
+            if (call->Func() == core::BuiltinFn::kArrayLength ||
+                call->Func() == core::BuiltinFn::kBufferLength) {
+                needs_storage_buffer_sizes = true;
+                break;
+            }
+        }
+    }
+
     uint32_t buffer_sizes_array_elements_num = 0;
 
     // PrepareImmediateData must come before any transform that needs internal immediates.
     core::ir::transform::PrepareImmediateDataConfig immediate_data_config;
-    if (array_length_from_constants.buffer_sizes_offset) {
+    if (needs_storage_buffer_sizes && array_length_from_constants.buffer_sizes_offset) {
         uint32_t max_index = 0;
         for (auto& entry : array_length_from_constants.bindpoint_to_size_index) {
             max_index = std::max(max_index, entry.second);
@@ -133,18 +163,6 @@ Result<RaiseResult> Raise(core::ir::Module& module, const Options& options) {
 
     TINT_CHECK_RESULT_UNWRAP(immediate_data_layout, core::ir::transform::PrepareImmediateData(
                                                         module, immediate_data_config));
-    TINT_CHECK_RESULT(core::ir::transform::BindingRemapper(module, remapper_data));
-
-    // Must come before robustness.
-    TINT_CHECK_RESULT(core::ir::transform::PropagateBufferSizes(module));
-
-    if (!options.disable_robustness) {
-        core::ir::transform::RobustnessConfig config{};
-        config.use_integer_range_analysis = !options.disable_integer_range_analysis;
-        TINT_CHECK_RESULT(core::ir::transform::Robustness(module, config));
-
-        TINT_CHECK_RESULT(core::ir::transform::PreventInfiniteLoops(module));
-    }
 
     {
         core::ir::transform::BinaryPolyfillConfig binary_polyfills{};
@@ -180,19 +198,7 @@ Result<RaiseResult> Raise(core::ir::Module& module, const Options& options) {
 
     TINT_CHECK_RESULT(core::ir::transform::MultiplanarExternalTexture(module, multiplanar_map));
 
-    // TODO(crbug.com/366291600): Replace ArrayLengthFromUniform with ArrayLengthFromImmediates
-    if (array_length_from_constants.ubo_binding) {
-        TINT_CHECK_RESULT_UNWRAP(
-            array_length_from_uniform_result,
-            core::ir::transform::ArrayLengthFromUniform(
-                module, BindingPoint{0u, array_length_from_constants.ubo_binding.value()},
-                array_length_from_constants.bindpoint_to_size_index));
-        raise_result.needs_storage_buffer_sizes =
-            array_length_from_uniform_result.needs_storage_buffer_sizes;
-    }
-
-    if (array_length_from_constants.buffer_sizes_offset) {
-        TINT_IR_ASSERT(module, !array_length_from_constants.ubo_binding);
+    if (needs_storage_buffer_sizes && array_length_from_constants.buffer_sizes_offset) {
         TINT_CHECK_RESULT_UNWRAP(array_length_from_immediate_result,
                                  core::ir::transform::ArrayLengthFromImmediates(
                                      module, immediate_data_layout,
@@ -240,11 +246,6 @@ Result<RaiseResult> Raise(core::ir::Module& module, const Options& options) {
 
         if (options.immediate_binding_point) {
             cfg.skip_bindings.insert(options.immediate_binding_point.value());
-        }
-
-        if (array_length_from_constants.ubo_binding) {
-            cfg.skip_bindings.insert(
-                BindingPoint{0u, array_length_from_constants.ubo_binding.value()});
         }
 
         if (options.vertex_pulling_config) {
