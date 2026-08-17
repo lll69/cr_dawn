@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98668f1b_564c20c7",
+        "filename": "go.mod",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-17T08:44:30Z",
+      "side": 1,
+      "message": "This was updated with `go get -u ./... \u0026\u0026 go mod tidy`, but I\u0027m not sure if that\u0027s how we want to update go dependencies in general. It also ups to go 1.26.",
+      "revId": "bdf3476ada299bfa8b9b60ebf105acfd440fc7b4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
