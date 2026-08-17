@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ef9c0f5_df245366",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-17T13:01:20Z",
+      "side": 1,
+      "message": "PTAL! A follow-up will optimize dirtying a bit to not account for the textures transitioned during updates for the resource table.",
+      "revId": "2ce0bc05ce772c0f2e123c9ab00743dfc4052e0f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
