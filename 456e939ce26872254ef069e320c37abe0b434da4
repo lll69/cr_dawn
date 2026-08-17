@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e286edb8_38ad081d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3788053
+      },
+      "writtenOn": "2026-08-17T16:14:08Z",
+      "side": 1,
+      "message": "Rafael is on vacation. I think I have addressed his comment and let me CQ this.",
+      "revId": "456e939ce26872254ef069e320c37abe0b434da4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
