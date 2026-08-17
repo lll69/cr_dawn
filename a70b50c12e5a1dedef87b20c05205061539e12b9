@@ -441,6 +441,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9ae5a0ec_fe27ba5a",
+        "filename": "src/dawn/wire/client/Buffer.cpp",
+        "patchSetId": 21
+      },
+      "lineNbr": 588,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2026-08-17T08:50:53Z",
+      "side": 1,
+      "message": "With shmem, at the step of \"Client Destroy, 0xCA everything\", as the client mapped pointer is pointing to the GPU buffer memory,  the data in the destination buffer will be overwritten with 0xCA, causing the failure in the comparison of `EXPECT_BUFFER_DATA_xxx`.",
+      "parentUuid": "ce4e1bb5_44abcbef",
+      "range": {
+        "startLine": 588,
+        "startChar": 64,
+        "endLine": 588,
+        "endChar": 86
+      },
+      "revId": "a70b50c12e5a1dedef87b20c05205061539e12b9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "50bc1f70_74dd184d",
         "filename": "src/dawn/wire/server/ServerAdapter.cpp",
         "patchSetId": 21

@@ -35,6 +35,23 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3ebc5bc_23238467",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 31
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2026-08-17T08:50:53Z",
+      "side": 1,
+      "message": "I feel like you don\u0027t like to let the client tell the server if we should import a transfer buffer as a `GPUBuffer` instead of creating a new one with `device-\u003eCreateBuffer()`. Sorry I don\u0027t quite understand how to do it as in my mind the client should decide if we can use a transfer buffer or not as we always need to follow extra requirements when we want to import a transfer buffer into Dawn.\n\nFor example, on Windows we must allocate an individual piece of shared memory if we want to import it into Dawn, while we can always write the data to transfer on any offset of a piece of shared memory if we don\u0027t need to import it into Dawn.\n\nSo in my mind the whole process could be:\n\n1. The client decides if we should import the transfer buffer or not.\n   It is based on\n   (1) if we enable the import of the transfer buffer (controlled by a flag in Chromium as you don\u0027t like a toggle)\n   (2) if the backend supports importing the transfer buffer\n   (3) if the buffer usage is compatible\n   (4) if the creation of the importable transfer buffer is successful\n2. The client serializes the information of the creation of the buffer, including whether the server should import the transfer buffer or not.\n3. The server deserializes the information and creates the buffer accordingly (importing the transfer buffer or not).\n\nWhat\u0027s the process in your mind?",
+      "revId": "4ff445c9c1f3d9cde44a90be05f47615b88d02e1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "79febb8e_bbbddef6",
@@ -48,6 +65,24 @@
       "writtenOn": "2026-08-14T14:56:00Z",
       "side": 1,
       "message": "This enum encodes implementation detail that are the choice of the MemoryTransferService. Instead of describing \"how\" a memory handle type should be implemented, it should say \"what\" we will use the MemoryHandle.\n\n```\n// In client::MemoryTransferService\nenum class MemoryHandleUse : uint8_t {\n    BulkData,\n    MappedAtCreationData,\n    MappedBuffer,\n    ... ?\n};\n```\n\nIn terms of API this is only used in the client::MemoryTransferService. Can we put it in there? (I know it is used in the protocal between the inline client/servers, but again that\u0027s an implementation detail that shouldn\u0027t be part of the API. Instead the can have their own enum, or just a boolean).",
+      "revId": "4ff445c9c1f3d9cde44a90be05f47615b88d02e1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c30b70e5_1b3a7b3d",
+        "filename": "include/dawn/wire/Wire.h",
+        "patchSetId": 31
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2026-08-17T08:50:53Z",
+      "side": 1,
+      "message": "Since you just want to use ·MemoryHandleUse` on the client side instead of passing to the server. How to use it?",
+      "parentUuid": "79febb8e_bbbddef6",
       "revId": "4ff445c9c1f3d9cde44a90be05f47615b88d02e1",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -129,6 +164,24 @@
       "writtenOn": "2026-08-14T14:56:00Z",
       "side": 1,
       "message": "I\u0027m still trying to figure out why this is needed, or more precisely why it wasn\u0027t before.",
+      "revId": "4ff445c9c1f3d9cde44a90be05f47615b88d02e1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9acd71e_7fa687ea",
+        "filename": "include/dawn/wire/WireClient.h",
+        "patchSetId": 31
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2026-08-17T08:50:53Z",
+      "side": 1,
+      "message": "In end2end tests `EXPECT_BUFFER_EQ_xxx\" will copy and compare the buffer data at the end of the whole tests. At that time the wire client has already been destroyed.\n\nSo in debug mode when the wire client is destroyed the mapped pointer will be filled with 0xCA, and when we import the transfer buffer as the GPUBuffer, filling the mapped pointer with 0xCA means filling 0xCA into the destination buffer, overwriting the original expected values in the destination buffer.",
+      "parentUuid": "6dd7c48c_b5fb5422",
       "revId": "4ff445c9c1f3d9cde44a90be05f47615b88d02e1",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
