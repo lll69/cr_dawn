@@ -45,6 +45,7 @@ PipelineLayout::PipelineLayout(Device* device,
     for (BindGroupIndex group : GetBindGroupLayoutsMask()) {
         const BindGroupLayoutInternalBase* bgl = GetBindGroupLayout(group);
         mIndexInfo[group].resize(bgl->GetBindingCount());
+        mStorageBufferInfo[group].firstImmediateIndex = uint32_t(ssboIndex);
 
         for (BindingIndex bindingIndex{0u}; bindingIndex < bgl->GetBindingCount(); ++bindingIndex) {
             const BindingInfo& bindingInfo = bgl->GetBindingInfo(bindingIndex);
@@ -62,10 +63,15 @@ PipelineLayout::PipelineLayout(Device* device,
                         case wgpu::BufferBindingType::Storage:
                         case kInternalStorageBufferBinding:
                         case wgpu::BufferBindingType::ReadOnlyStorage:
-                        case kInternalReadOnlyStorageBufferBinding:
+                        case kInternalReadOnlyStorageBufferBinding: {
                             mIndexInfo[group][bindingIndex] = ssboIndex;
+                            mStorageBufferInfo[group].bindings.push_back(
+                                {bindingInfo.binding, uint32_t(ssboIndex)});
+                            DAWN_ASSERT(mStorageBufferInfo[group].bindings.back().immediateIndex ==
+                                        uint32_t(mIndexInfo[group][bindingIndex]));
                             ssboIndex++;
                             break;
+                        }
                         case wgpu::BufferBindingType::BindingNotUsed:
                         case wgpu::BufferBindingType::Undefined:
                             DAWN_UNREACHABLE();
@@ -99,16 +105,22 @@ PipelineLayout::PipelineLayout(Device* device,
 
     mNumSamplers = samplerIndex;
     mNumSampledTextures = sampledTextureIndex;
-    mNumSSBO = ssboIndex;
+    mStorageBufferCount = uint32_t(ssboIndex);
 
-    // Set internal uniform bindings as the next unused uboIndex.
+    // Set the internal uniform binding as the next unused uboIndex.
     mInternalTextureBuiltinsUniformBinding = uboIndex;
-    uboIndex++;
-    mInternalArrayLengthUniformBinding = uboIndex;
 }
 
 const PipelineLayout::BindingIndexInfo& PipelineLayout::GetBindingIndexInfo() const {
     return mIndexInfo;
+}
+
+const PipelineLayout::StorageBufferInfo& PipelineLayout::GetStorageBufferInfo() const {
+    return mStorageBufferInfo;
+}
+
+uint32_t PipelineLayout::GetStorageBufferCount() const {
+    return mStorageBufferCount;
 }
 
 FlatBindingIndex PipelineLayout::GetNumSamplers() const {
@@ -119,16 +131,8 @@ FlatBindingIndex PipelineLayout::GetNumSampledTextures() const {
     return mNumSampledTextures;
 }
 
-FlatBindingIndex PipelineLayout::GetNumSSBO() const {
-    return mNumSSBO;
-}
-
 FlatBindingIndex PipelineLayout::GetInternalTextureBuiltinsUniformBinding() const {
     return mInternalTextureBuiltinsUniformBinding;
-}
-
-FlatBindingIndex PipelineLayout::GetInternalArrayLengthUniformBinding() const {
-    return mInternalArrayLengthUniformBinding;
 }
 
 }  // namespace dawn::native::opengl

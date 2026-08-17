@@ -28,8 +28,11 @@
 #ifndef SRC_DAWN_NATIVE_OPENGL_BINDGROUPGL_H_
 #define SRC_DAWN_NATIVE_OPENGL_BINDGROUPGL_H_
 
+#include <vector>
+
 #include "src/dawn/common/PlacementAllocated.h"
 #include "src/dawn/native/BindGroup.h"
+#include "src/utils/span.h"
 
 namespace dawn::native::opengl {
 
@@ -42,12 +45,16 @@ class BindGroup final : public BindGroupBase, public PlacementAllocated {
 
     BindGroup(Device* device, const UnpackedPtr<BindGroupDescriptor>& descriptor);
 
+    Span<const uint32_t> GetStorageBufferSizes() const;
+
   private:
     ~BindGroup() override;
 
     MaybeError InitializeImpl() override;
 
     void DeleteThis() override;
+
+    std::vector<uint32_t> mStorageBufferSizes;
 };
 
 }  // namespace dawn::native::opengl
