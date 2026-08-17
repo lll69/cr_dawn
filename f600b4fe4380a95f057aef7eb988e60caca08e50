@@ -69,6 +69,24 @@
       "parentUuid": "fd4e8199_cd7b96cf",
       "revId": "f600b4fe4380a95f057aef7eb988e60caca08e50",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30f94e87_99c28aaa",
+        "filename": "tools/src/cnf/optimize_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2026-08-17T14:08:01Z",
+      "side": 1,
+      "message": "Yes, but I don\u0027t see how the superset rules cause it to be removed? Where do we actually check the || condition?",
+      "parentUuid": "c447d07e_e702cc8a",
+      "revId": "f600b4fe4380a95f057aef7eb988e60caca08e50",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
