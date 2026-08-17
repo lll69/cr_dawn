@@ -1,0 +1,163 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e024c5a_9c179f2f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-17T08:55:07Z",
+      "side": 1,
+      "message": "LGTM! Bunch of small comments but structure looks great!",
+      "revId": "71d8c0ea90ab6b5a2d17ba0897fc6c31b2228585",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e376322_036537d7",
+        "filename": "src/dawn/tests/unittests/wire/WireInlineSharedMemoryManagerTests.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-17T08:55:07Z",
+      "side": 1,
+      "message": "WDYT of compiling the tests unconditioanlly but adding a `GTEST_SKIP` when not on one of the supported platforms?",
+      "revId": "71d8c0ea90ab6b5a2d17ba0897fc6c31b2228585",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "540f228f_9fab617f",
+        "filename": "src/dawn/tests/unittests/wire/WireInlineSharedMemoryManagerTests.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-17T08:55:07Z",
+      "side": 1,
+      "message": "```suggestion\n    EXPECT_TRUE(memory-\u003eGetSystemHandle().IsValid());\n```",
+      "revId": "71d8c0ea90ab6b5a2d17ba0897fc6c31b2228585",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed5c8437_846b0315",
+        "filename": "src/dawn/tests/unittests/wire/WireInlineSharedMemoryManagerTests.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-17T08:55:07Z",
+      "side": 1,
+      "message": "nit: technically unnecessary in this test.",
+      "range": {
+        "startLine": 86,
+        "startChar": 24,
+        "endLine": 88,
+        "endChar": 35
+      },
+      "revId": "71d8c0ea90ab6b5a2d17ba0897fc6c31b2228585",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ec6a6fb_6bb3b1b2",
+        "filename": "src/dawn/tests/unittests/wire/WireInlineSharedMemoryManagerTests.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-17T08:55:07Z",
+      "side": 1,
+      "message": "I was expecting this to go through putting and retreiving through the wire, can we change it to do that? I think it would be more meaningful.",
+      "revId": "71d8c0ea90ab6b5a2d17ba0897fc6c31b2228585",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6dac6c8_1d72bf9c",
+        "filename": "src/dawn/wire/InlineSharedMemoryManager.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-17T08:55:07Z",
+      "side": 1,
+      "message": "This will return a duplicate of the handle, consider returning a `const\u0026`",
+      "revId": "71d8c0ea90ab6b5a2d17ba0897fc6c31b2228585",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4d170bc_8d76e1e3",
+        "filename": "src/dawn/wire/InlineSharedMemoryManager.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-17T08:55:07Z",
+      "side": 1,
+      "message": "nit: the comment talks a bit too much about implementation details, which hides the semantic of it: it emulates sharedmemory being sent via IPC.",
+      "revId": "71d8c0ea90ab6b5a2d17ba0897fc6c31b2228585",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af113e2a_dc64cae0",
+        "filename": "src/dawn/wire/InlineSharedMemoryManager.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-17T08:55:07Z",
+      "side": 1,
+      "message": "nit: does this need to be in the header? It seems to be an implementation detail.",
+      "revId": "71d8c0ea90ab6b5a2d17ba0897fc6c31b2228585",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9382d49_2cb71f20",
+        "filename": "src/dawn/wire/InlineSharedMemoryManager_win.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-17T08:55:07Z",
+      "side": 1,
+      "message": "```suggestion\n    // SAFETY: The pointer returned by a successful MapViewOfFile points to at least `size` valid bytes.\n```",
+      "revId": "71d8c0ea90ab6b5a2d17ba0897fc6c31b2228585",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
