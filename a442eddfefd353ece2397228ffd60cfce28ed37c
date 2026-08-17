@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1cdec83f_3aefbcbe",
+        "filename": "src/dawn/native/metal/SharedTextureMemoryMTL.mm",
+        "patchSetId": 5
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1004016
+      },
+      "writtenOn": "2026-08-17T18:35:50Z",
+      "side": 1,
+      "message": "This is on the wrong line... it should be up one.",
+      "revId": "a442eddfefd353ece2397228ffd60cfce28ed37c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
