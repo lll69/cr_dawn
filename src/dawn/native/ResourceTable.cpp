@@ -544,13 +544,14 @@ void ResourceTableBase::SetEntry(ResourceTableSlot slot, const BindingResource* 
     MarkStateDirty(slot);
 }
 
-absl::flat_hash_set<Ref<TextureBase>> ResourceTableBase::MakeResourcesVisibleExcept(
+std::pair<absl::flat_hash_set<TextureBase*>, std::vector<TextureBase*>>
+ResourceTableBase::MakeResourcesVisibleExcept(
     const absl::flat_hash_set<TextureBase*>& writableTextures) {
     // This function uses mDirtyStateTextures and writableTextures to figure out visibility for each
     // texture in the table. Along with returning the set of textures to transition, this function
     // also updates the visibility flag in mTextureState so that SetEntry can set the right
     // visibility on newly added textures.
-    absl::flat_hash_set<Ref<TextureBase>> texturesToTransition;
+    absl::flat_hash_set<TextureBase*> texturesToTransition;
 
     auto HandleDirtyTexture = [&](TextureBase* texture) {
         // The texture may not be in mTextureState if, for example, it was destroyed.
@@ -590,27 +591,29 @@ absl::flat_hash_set<Ref<TextureBase>> ResourceTableBase::MakeResourcesVisibleExc
     mDirtyStateTextures.clear();
 
     // Now process writable textures, hiding any that are in the table.
-    // We also make sure to add them to mDirtyStateTextures so that if they're not writable next
-    // call, we unhide them.
+    // We also make sure to add them to texturesDirtyAfterUpdate so that if they're not writable
+    // next call, we unhide them.
+    std::vector<TextureBase*> texturesDirtyAfterUpdate;
     for (TextureBase* texture : writableTextures) {
         if (mTextureState.contains(texture)) {
             // We may be recomputing visibility unnecessarily, but it will be possible to optimize,
             // and it will get more complex once we support resource state.
-            HandleDirtyTexture(texture);
+            texturesDirtyAfterUpdate.push_back(texture);
             mDirtyStateTextures.insert(texture);
         }
     }
 
-    return texturesToTransition;
+    return {std::move(texturesToTransition), std::move(texturesDirtyAfterUpdate)};
 }
 
-ResourceTableBase::Updates ResourceTableBase::AcquireDirtySlotUpdates(
+ResourceTableBase::UpdatesAndNextDirty ResourceTableBase::AcquireDirtySlotUpdates(
     const absl::flat_hash_set<TextureBase*>& writableTextures) {
     DAWN_CHECK(!mDestroyed);
 
-    Updates updates;
+    UpdatesAndNextDirty r;
 
-    updates.texturesToTransition = MakeResourcesVisibleExcept(writableTextures);
+    std::tie(r.updates.texturesToTransition, r.texturesDirtyAfterUpdate) =
+        MakeResourcesVisibleExcept(writableTextures);
 
     for (ResourceTableSlot dirtySlot : mDirtySlots) {
         SlotState& state = mSlots[dirtySlot];
@@ -627,7 +630,7 @@ ResourceTableBase::Updates ResourceTableBase::AcquireDirtySlotUpdates(
         // Add the update for the metadata buffer.
         // Add 1 because the 0th element holds the table size (APISize).
         size_t offset = sizeof(uint32_t) * (uint32_t(dirtySlot) + 1);
-        updates.metadataUpdates.push_back({
+        r.updates.metadataUpdates.push_back({
             .slot = dirtySlot,
             .offset = uint32_t(offset),
             .data = uint32_t(effectiveType),
@@ -649,14 +652,14 @@ ResourceTableBase::Updates ResourceTableBase::AcquireDirtySlotUpdates(
         DAWN_ASSERT(!(std::holds_alternative<std::monostate>(update.removed) &&
                       std::holds_alternative<std::monostate>(update.added)));
 
-        updates.resourceDiffs.push_back(update);
+        r.updates.resourceDiffs.push_back(update);
 
         // Update the last resource for future slot updates
         state.lastResource = state.resource;
     }
 
     mDirtySlots.clear();
-    return updates;
+    return r;
 }
 
 void ResourceTableBase::MarkStateDirty(ResourceTableSlot slot) {

@@ -133,9 +133,33 @@ class ResourceTableBase : public ApiObjectBase, public WeakRefSupport<ResourceTa
     struct Updates {
         std::vector<MetadataUpdate> metadataUpdates;
         std::vector<ResourceDiff> resourceDiffs;
-        absl::flat_hash_set<Ref<TextureBase>> texturesToTransition;
+        absl::flat_hash_set<TextureBase*> texturesToTransition;
     };
-    Updates AcquireDirtySlotUpdates(const absl::flat_hash_set<TextureBase*>& writableTextures);
+
+    // Wrapper for the code that handles dirty slot updates in the backend so we can run code right
+    // after it that ignores unnecessarily dirty textures added while transitioning them for this
+    // table.
+    template <typename F>
+        requires requires(const Updates& update, F f) { f(update); }
+    MaybeError ApplyDirtySlotUpdatesWith(const absl::flat_hash_set<TextureBase*>& writableTextures,
+                                         F&& f) {
+        UpdatesAndNextDirty updatesAndDirty = AcquireDirtySlotUpdates(writableTextures);
+
+        DAWN_TRY(f(updatesAndDirty.updates));
+
+        // The handling of updates.texturesToTransition may cause memory barriers that mark them
+        // dirty again, when they have just been put in the correct state. Ignore this fake dirtying
+        // by clearing mDirtyStateTextures.
+#if defined(DAWN_ENABLE_ASSERTS)
+        for (const auto& texture : mDirtyStateTextures) {
+            DAWN_ASSERT(updatesAndDirty.updates.texturesToTransition.contains(texture));
+        }
+#endif
+        mDirtyStateTextures.clear();
+        mDirtyStateTextures.insert(updatesAndDirty.texturesDirtyAfterUpdate.begin(),
+                                   updatesAndDirty.texturesDirtyAfterUpdate.end());
+        return {};
+    }
 
   private:
     ResourceTableBase(DeviceBase* device,
@@ -151,7 +175,15 @@ class ResourceTableBase : public ApiObjectBase, public WeakRefSupport<ResourceTa
     // `availableAfter`), so that the slot updates are included in the next batch of updates.
     void MarkStateDirty(ResourceTableSlot slot);
 
-    absl::flat_hash_set<Ref<TextureBase>> MakeResourcesVisibleExcept(
+    std::pair<absl::flat_hash_set<TextureBase*>, std::vector<TextureBase*>>
+    MakeResourcesVisibleExcept(const absl::flat_hash_set<TextureBase*>& writableTextures);
+
+    // Computes all the updates needed to apply the latest state for this table.
+    struct UpdatesAndNextDirty {
+        Updates updates;
+        std::vector<TextureBase*> texturesDirtyAfterUpdate;
+    };
+    UpdatesAndNextDirty AcquireDirtySlotUpdates(
         const absl::flat_hash_set<TextureBase*>& writableTextures);
 
     ResourceTableSlot mAPISize = ResourceTableSlot(0u);
