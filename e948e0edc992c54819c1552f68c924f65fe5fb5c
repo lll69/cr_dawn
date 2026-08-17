@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0cec449_5aaa6f9b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002266
+      },
+      "writtenOn": "2026-08-17T12:56:36Z",
+      "side": 1,
+      "message": "If we do this we can start removing all support from the core and backends for the old variants. So all the transforms, validation, etc. Remove the variants from core.def and it simplifies a bunch of code while we wait to move all the users.",
+      "revId": "e948e0edc992c54819c1552f68c924f65fe5fb5c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
