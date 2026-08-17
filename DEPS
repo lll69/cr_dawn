@@ -310,7 +310,7 @@ deps = {
     'condition': 'dawn_standalone',
   },
   'third_party/perfetto': {
-    'url': '{chromium_git}/external/github.com/google/perfetto.git@502412dfb6c6a70d99faddd8783cdc6ae072d4f2',
+    'url': '{chromium_git}/external/github.com/google/perfetto.git@3c077f1eeba118bbebfd8a75952c83e3b089e302',
     'condition': 'dawn_standalone',
   },
 
