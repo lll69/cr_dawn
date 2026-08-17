@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22c1e3ef_4ea59bde",
+        "filename": "generator/templates/art/structures.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2026-08-17T23:11:54Z",
+      "side": 1,
+      "message": "This is breaking on the roll into g3.\n\nsee https://fusion2.corp.google.com/presubmit/966232800/OCL:966232800:BASE:966231644:1787007849480:48994221/targets/invocations/75bcfb69-3a0f-41cb-9bfc-56091c454ca4/targets/%2F%2Fjavatests%2Fcom%2Fgoogle%2Fandroid%2Fapps%2Finternal%2Fgpuinsights%2Fwebgpu%2Fomicron%2Fapp:WebgpuValidationTest_generic_phone_slim_35_x86_64/history;cell\u003d966231644/75bcfb69-3a0f-41cb-9bfc-56091c454ca4/loguu",
+      "revId": "ddb5af5381c4702155d133028ac2985491148b94",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
