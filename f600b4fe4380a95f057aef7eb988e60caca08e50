@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4897363_d4ca6901",
+        "filename": "tools/src/cnf/optimize.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2026-08-17T13:29:38Z",
+      "side": 1,
+      "message": "```suggestion\n// ORs removed, and clauses that are supersets of other clauses are removed (aka the Absorption Law).\n```",
+      "revId": "f600b4fe4380a95f057aef7eb988e60caca08e50",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd4e8199_cd7b96cf",
+        "filename": "tools/src/cnf/optimize_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2026-08-17T13:29:38Z",
+      "side": 1,
+      "message": "Why is this removed as `Y` isn\u0027t covered, how does the `||` get evaluated?",
+      "revId": "f600b4fe4380a95f057aef7eb988e60caca08e50",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
