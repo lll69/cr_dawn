@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3965528_73305b38",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4549472
+      },
+      "writtenOn": "2026-08-17T19:15:51Z",
+      "side": 1,
+      "message": "Looks like I have to roll perfetto at the same time, updated to match version in https://dawn-review.googlesource.com/c/dawn/+/333035",
+      "revId": "02ce70de21d38761c9fb543154cb396a44af194b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
