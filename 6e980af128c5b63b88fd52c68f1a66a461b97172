@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3eb19b99_f0050378",
+        "filename": "src/tint/lang/wgsl/wgsl.def",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2026-08-17T13:09:30Z",
+      "side": 1,
+      "message": "This hasn\u0027t landed yet, but looks like it\u0027s getting approvals, so probably fine to move it.",
+      "revId": "6e980af128c5b63b88fd52c68f1a66a461b97172",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
