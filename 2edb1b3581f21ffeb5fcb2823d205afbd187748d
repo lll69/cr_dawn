@@ -16,6 +16,24 @@
       "message": "That\u0027s still TODO in this CL.",
       "revId": "2edb1b3581f21ffeb5fcb2823d205afbd187748d",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5c5fb03_24d5fb17",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-17T09:59:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a8cd4005_b5307d69",
+      "revId": "2edb1b3581f21ffeb5fcb2823d205afbd187748d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
