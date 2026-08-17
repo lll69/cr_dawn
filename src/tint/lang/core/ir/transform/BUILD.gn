@@ -148,7 +148,6 @@ if (tint_build_unittests) {
   tint_unittests_source_set("unittests") {
     sources = [
       "array_length_from_immediate_test.cc",
-      "array_length_from_uniform_test.cc",
       "bgra8unorm_polyfill_test.cc",
       "binary_polyfill_test.cc",
       "binding_remapper_test.cc",
@@ -213,7 +212,6 @@ if (tint_build_unittests) {
 if (tint_build_fuzzers) {
   tint_fuzz_source_set("fuzz") {
     sources = [
-      "array_length_from_uniform_fuzz.cc",
       "bgra8unorm_polyfill_fuzz.cc",
       "binary_polyfill_fuzz.cc",
       "binding_remapper_fuzz.cc",
