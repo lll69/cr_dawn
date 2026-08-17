@@ -343,5 +343,30 @@ void main() {
 )");
 }
 
+TEST_F(GlslWriterTest, ArrayLengthFromImmediate) {
+    auto* buffer = b.Var("buffer", ty.ptr<storage, array<u32>>());
+    buffer->SetBindingPoint(0, 0);
+    mod.root_block->Append(buffer);
+
+    auto* func = b.ComputeFunction("main");
+    b.Append(func->Block(), [&] {
+        auto* length = b.Call<u32>(core::BuiltinFn::kArrayLength, buffer);
+        b.Store(b.Access<ptr<storage, u32>>(buffer, 0_u), length);
+        b.Return(func);
+    });
+
+    Options options;
+    options.disable_robustness = true;
+    options.use_array_length_from_immediate = true;
+    options.array_length_from_immediate.buffer_sizes_offset = 0;
+    options.array_length_from_immediate.bindpoint_to_size_index[{0, 0}] = 0;
+
+    auto result = Generate(options);
+    ASSERT_EQ(result, Success) << result.Failure().reason << output_.glsl;
+    EXPECT_THAT(output_.glsl,
+                testing::HasSubstr("layout(location = 0) uniform uint tint_immediates[1]"));
+    EXPECT_THAT(output_.glsl, testing::Not(testing::HasSubstr("tint_storage_buffer_sizes_block")));
+}
+
 }  // namespace
 }  // namespace tint::glsl::writer

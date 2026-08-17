@@ -189,7 +189,7 @@ class OpArrayLengthTest : public DawnTest {
         setup(use_dynamic_offset);
         // TODO(crbug.com/408042465): investigate this failure on Pixel 6 OpenGLES
         DAWN_SUPPRESS_TEST_IF(IsOpenGLES() && IsAndroid() && IsARM() &&
-                              HasToggleEnabled("gl_use_array_length_from_uniform"));
+                              HasToggleEnabled("gl_use_array_length_from_immediate"));
 
         DAWN_TEST_UNSUPPORTED_IF(GetSupportedLimits().maxStorageBuffersInFragmentStage < 3);
 
@@ -359,13 +359,167 @@ TEST_P(OpArrayLengthTest, Vertex_DynamicOffset) {
     VertexTest(true);
 }
 
+TEST_P(OpArrayLengthTest, ComputeRebind) {
+    DAWN_TEST_UNSUPPORTED_IF(!HasToggleEnabled("gl_use_array_length_from_immediate"));
+    setup(false);
+
+    wgpu::BufferDescriptor resultDesc;
+    resultDesc.size = sizeof(uint32_t);
+    resultDesc.usage = wgpu::BufferUsage::Storage | wgpu::BufferUsage::CopySrc;
+    wgpu::Buffer resultBuffer = device.CreateBuffer(&resultDesc);
+
+    wgpu::BindGroupLayout dataLayout = utils::MakeBindGroupLayout(
+        device, {{0, wgpu::ShaderStage::Compute, wgpu::BufferBindingType::ReadOnlyStorage}});
+    wgpu::BindGroupLayout resultLayout = utils::MakeBindGroupLayout(
+        device, {{0, wgpu::ShaderStage::Compute, wgpu::BufferBindingType::Storage}});
+
+    wgpu::ComputePipelineDescriptor pipelineDesc;
+    pipelineDesc.layout = utils::MakePipelineLayout(device, {dataLayout, resultLayout});
+    pipelineDesc.compute.module = utils::CreateShaderModule(device, R"(
+        @group(0) @binding(0) var<storage, read> data : array<u32>;
+        @group(1) @binding(0) var<storage, read_write> result : array<u32>;
+
+        @compute @workgroup_size(1) fn main() {
+            result[0] = arrayLength(&data);
+        }
+    )");
+    wgpu::ComputePipeline pipeline = device.CreateComputePipeline(&pipelineDesc);
+
+    wgpu::BindGroup smallData =
+        utils::MakeBindGroup(device, dataLayout, {{0, mStorageBuffer4, 0, kBuffer1_size}});
+    wgpu::BindGroup largeData =
+        utils::MakeBindGroup(device, dataLayout, {{0, mStorageBuffer256, 0, kBuffer2_size}});
+    wgpu::BindGroup result =
+        utils::MakeBindGroup(device, resultLayout, {{0, resultBuffer, 0, wgpu::kWholeSize}});
+
+    wgpu::CommandEncoder encoder = device.CreateCommandEncoder();
+    wgpu::ComputePassEncoder pass = encoder.BeginComputePass();
+    pass.SetPipeline(pipeline);
+    pass.SetBindGroup(1, result);
+    pass.SetBindGroup(0, smallData);
+    pass.DispatchWorkgroups(1);
+    pass.SetBindGroup(0, largeData);
+    pass.DispatchWorkgroups(1);
+    pass.End();
+    wgpu::CommandBuffer commands = encoder.Finish();
+    queue.Submit(1, &commands);
+
+    EXPECT_BUFFER_U32_EQ(kBuffer2_size / sizeof(uint32_t), resultBuffer, 0);
+}
+
+TEST_P(OpArrayLengthTest, ComputePipelineSwitch) {
+    DAWN_TEST_UNSUPPORTED_IF(!HasToggleEnabled("gl_use_array_length_from_immediate"));
+    setup(false);
+
+    wgpu::BufferDescriptor resultDesc;
+    resultDesc.size = sizeof(uint32_t);
+    resultDesc.usage = wgpu::BufferUsage::Storage | wgpu::BufferUsage::CopySrc;
+    wgpu::Buffer resultBuffer = device.CreateBuffer(&resultDesc);
+
+    wgpu::BindGroupLayout dataLayout = utils::MakeBindGroupLayout(
+        device, {{0, wgpu::ShaderStage::Compute, wgpu::BufferBindingType::ReadOnlyStorage}});
+    wgpu::BindGroupLayout resultLayout = utils::MakeBindGroupLayout(
+        device, {{0, wgpu::ShaderStage::Compute, wgpu::BufferBindingType::Storage}});
+    wgpu::PipelineLayout pipelineLayout =
+        utils::MakePipelineLayout(device, {dataLayout, resultLayout});
+
+    wgpu::ComputePipelineDescriptor pipelineDesc;
+    pipelineDesc.layout = pipelineLayout;
+    pipelineDesc.compute.module = utils::CreateShaderModule(device, R"(
+        @group(0) @binding(0) var<storage, read> data : array<u32>;
+        @group(1) @binding(0) var<storage, read_write> result : array<u32>;
+
+        @compute @workgroup_size(1) fn main() {
+            result[0] = arrayLength(&data);
+        }
+    )");
+    wgpu::ComputePipeline lengthPipeline = device.CreateComputePipeline(&pipelineDesc);
+
+    pipelineDesc.compute.module = utils::CreateShaderModule(device, R"(
+        @group(0) @binding(0) var<storage, read> data : array<u32>;
+        @group(1) @binding(0) var<storage, read_write> result : array<u32>;
+
+        @compute @workgroup_size(1) fn main() {
+            result[0] = data[0];
+        }
+    )");
+    wgpu::ComputePipeline noLengthPipeline = device.CreateComputePipeline(&pipelineDesc);
+
+    wgpu::BindGroup data =
+        utils::MakeBindGroup(device, dataLayout, {{0, mStorageBuffer256, 0, kBuffer2_size}});
+    wgpu::BindGroup result =
+        utils::MakeBindGroup(device, resultLayout, {{0, resultBuffer, 0, wgpu::kWholeSize}});
+
+    wgpu::CommandEncoder encoder = device.CreateCommandEncoder();
+    wgpu::ComputePassEncoder pass = encoder.BeginComputePass();
+    pass.SetBindGroup(0, data);
+    pass.SetBindGroup(1, result);
+    pass.SetPipeline(noLengthPipeline);
+    pass.DispatchWorkgroups(1);
+    pass.SetPipeline(lengthPipeline);
+    pass.DispatchWorkgroups(1);
+    pass.End();
+    wgpu::CommandBuffer commands = encoder.Finish();
+    queue.Submit(1, &commands);
+
+    EXPECT_BUFFER_U32_EQ(kBuffer2_size / sizeof(uint32_t), resultBuffer, 0);
+}
+
+TEST_P(OpArrayLengthTest, RenderIndirectRebind) {
+    DAWN_TEST_UNSUPPORTED_IF(!HasToggleEnabled("gl_use_array_length_from_immediate"));
+    setup(false);
+
+    utils::BasicRenderPass renderPass = utils::CreateBasicRenderPass(device, 1, 1);
+    wgpu::BindGroupLayout dataLayout = utils::MakeBindGroupLayout(
+        device, {{0, wgpu::ShaderStage::Fragment, wgpu::BufferBindingType::ReadOnlyStorage}});
+
+    utils::ComboRenderPipelineDescriptor pipelineDesc;
+    pipelineDesc.layout = utils::MakeBasicPipelineLayout(device, &dataLayout);
+    pipelineDesc.vertex.module = utils::CreateShaderModule(device, R"(
+        @vertex fn main() -> @builtin(position) vec4f {
+            return vec4f(0.0, 0.0, 0.0, 1.0);
+        }
+    )");
+    pipelineDesc.cFragment.module = utils::CreateShaderModule(device, R"(
+        @group(0) @binding(0) var<storage, read> data : array<u32>;
+
+        @fragment fn main() -> @location(0) vec4f {
+            return vec4f(f32(arrayLength(&data)) / 255.0, 0.0, 0.0, 1.0);
+        }
+    )");
+    pipelineDesc.primitive.topology = wgpu::PrimitiveTopology::PointList;
+    pipelineDesc.cTargets[0].format = renderPass.colorFormat;
+    wgpu::RenderPipeline pipeline = device.CreateRenderPipeline(&pipelineDesc);
+
+    wgpu::BindGroup smallData =
+        utils::MakeBindGroup(device, dataLayout, {{0, mStorageBuffer4, 0, kBuffer1_size}});
+    wgpu::BindGroup largeData =
+        utils::MakeBindGroup(device, dataLayout, {{0, mStorageBuffer256, 0, kBuffer2_size}});
+    wgpu::Buffer indirect =
+        utils::CreateBufferFromData<uint32_t>(device, wgpu::BufferUsage::Indirect, {1, 1, 0, 0});
+
+    wgpu::CommandEncoder encoder = device.CreateCommandEncoder();
+    wgpu::RenderPassEncoder pass = encoder.BeginRenderPass(&renderPass.renderPassInfo);
+    pass.SetPipeline(pipeline);
+    pass.SetBindGroup(0, smallData);
+    pass.Draw(1);
+    pass.SetBindGroup(0, largeData);
+    pass.DrawIndirect(indirect, 0);
+    pass.End();
+    wgpu::CommandBuffer commands = encoder.Finish();
+    queue.Submit(1, &commands);
+
+    EXPECT_PIXEL_RGBA8_EQ(utils::RGBA8(kBuffer2_size / sizeof(uint32_t), 0, 0, 255),
+                          renderPass.color, 0, 0);
+}
+
 DAWN_INSTANTIATE_TEST(OpArrayLengthTest,
                       D3D11Backend(),
                       D3D12Backend(),
                       MetalBackend(),
                       OpenGLBackend(),
                       OpenGLESBackend(),
-                      OpenGLESBackend({"gl_use_array_length_from_uniform"}),
+                      OpenGLESBackend({"gl_use_array_length_from_immediate"}),
                       VulkanBackend(),
                       WebGPUBackend());
 
@@ -374,7 +528,7 @@ DAWN_INSTANTIATE_TEST(OpArrayLengthTest,
 // buffer in the layout that is *not* visible to the stage being
 // compiled should not be given an entry in Tint's
 // bindpoint_to_size_index nor in the remapper_data. Otherwise,
-// ArrayLengthFromUniform loads the wrong UBO slot for arrayLength(),
+// ArrayLengthFromImmediates loads the wrong UBO slot for arrayLength(),
 // defeating Robustness clamping.
 class OpArrayLengthVisibilityCollisionTest : public DawnTest {
   protected:
@@ -453,7 +607,7 @@ TEST_P(OpArrayLengthVisibilityCollisionTest, ComputeWithFragmentOnlyBufferInLayo
 
 DAWN_INSTANTIATE_TEST(OpArrayLengthVisibilityCollisionTest,
                       OpenGLESBackend(),
-                      OpenGLESBackend({"gl_use_array_length_from_uniform"}),
+                      OpenGLESBackend({"gl_use_array_length_from_immediate"}),
                       VulkanBackend());
 
 enum class TieredLimits {
@@ -581,7 +735,7 @@ TEST_P(MaxArrayLengthTest, Compute) {
 
 DAWN_INSTANTIATE_TEST_P(MaxArrayLengthTest,
                         {D3D11Backend(), D3D12Backend(), MetalBackend(), OpenGLBackend(),
-                         OpenGLESBackend(), OpenGLESBackend({"gl_use_array_length_from_uniform"}),
+                         OpenGLESBackend(), OpenGLESBackend({"gl_use_array_length_from_immediate"}),
                          VulkanBackend(), WebGPUBackend()},
                         {TieredLimits::No, TieredLimits::Yes});
 
@@ -702,7 +856,7 @@ DAWN_INSTANTIATE_TEST(GLArrayLengthOverflowTest,
                       MetalBackend(),
                       OpenGLBackend(),
                       OpenGLESBackend(),
-                      OpenGLESBackend({"gl_use_array_length_from_uniform"}),
+                      OpenGLESBackend({"gl_use_array_length_from_immediate"}),
                       VulkanBackend(),
                       WebGPUBackend());
 
