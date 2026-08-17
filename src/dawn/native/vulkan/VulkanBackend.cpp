@@ -56,6 +56,14 @@ DAWN_NATIVE_EXPORT PFN_vkVoidFunction GetInstanceProcAddr(WGPUDevice device, con
     return (*backendDevice->fn.GetInstanceProcAddr)(backendDevice->GetVkInstance(), pName);
 }
 
+RequestAdapterAndroidWebViewVulkanOptions::RequestAdapterAndroidWebViewVulkanOptions() {
+    sType = wgpu::SType::RequestAdapterAndroidWebViewVulkanOptions;
+}
+
+DeviceDescriptorAndroidWebViewVulkanOptions::DeviceDescriptorAndroidWebViewVulkanOptions() {
+    sType = wgpu::SType::DeviceDescriptorAndroidWebViewVulkanOptions;
+}
+
 #if DAWN_PLATFORM_IS(LINUX)
 ExternalImageDescriptorOpaqueFD::ExternalImageDescriptorOpaqueFD()
     : ExternalImageDescriptorFD(ExternalImageType::OpaqueFD) {}
@@ -135,6 +143,16 @@ bool ExportVulkanImage(WGPUTexture texture,
 
 bool ExportVulkanImage(WGPUTexture texture, ExternalImageExportInfoVk* info) {
     return ExportVulkanImage(texture, VK_IMAGE_LAYOUT_UNDEFINED, info);
+}
+
+WGPUTexture WrapVulkanSecondaryCommandBufferAndRenderPass(
+    WGPUDevice device,
+    const ExternalSecondaryCommandBufferAndRenderPassDescriptor* descriptor) {
+    Device* backendDevice = ToBackend(FromAPI(device));
+    auto deviceGuard = backendDevice->GetGuard();
+    Ref<TextureBase> texture =
+        backendDevice->CreateTextureWrappingSecondaryCommandBufferAndRenderPass(descriptor);
+    return ToAPI(ReturnToAPI(std::move(texture)));
 }
 
 }  // namespace dawn::native::vulkan

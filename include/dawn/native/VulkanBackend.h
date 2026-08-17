@@ -48,6 +48,29 @@ enum class NeedsDedicatedAllocation {
     Detect,
 };
 
+// Can be chained in RequestAdapterOptions
+struct RequestAdapterAndroidWebViewVulkanOptions : wgpu::ChainedStruct {
+    RequestAdapterAndroidWebViewVulkanOptions();
+
+    VkInstance instance;
+    VkPhysicalDevice physical_device;
+    uint32_t api_version;
+    const char* const* enabled_instance_extension_names;
+    uint32_t enabled_instance_extension_names_length;
+};
+
+// Can be chained in DeviceDescriptor.
+struct DeviceDescriptorAndroidWebViewVulkanOptions : wgpu::ChainedStruct {
+    DeviceDescriptorAndroidWebViewVulkanOptions();
+
+    VkDevice device;
+    VkQueue queue;
+    uint32_t graphics_queue_index;
+    const char* const* enabled_device_extension_names;
+    uint32_t enabled_device_extension_names_length;
+    VkPhysicalDeviceFeatures2* device_features_2;
+};
+
 struct DAWN_NATIVE_EXPORT ExternalImageDescriptorVk : ExternalImageDescriptor {
   public:
     // The following members may be ignored if |ExternalImageDescriptor::isInitialized| is false
@@ -177,6 +200,20 @@ DAWN_NATIVE_EXPORT bool ExportVulkanImage(WGPUTexture texture,
                                           ExternalImageExportInfoVk* info);
 // |ExportVulkanImage| with default desiredLayout of VK_IMAGE_LAYOUT_UNDEFINED.
 DAWN_NATIVE_EXPORT bool ExportVulkanImage(WGPUTexture texture, ExternalImageExportInfoVk* info);
+
+struct DAWN_NATIVE_EXPORT ExternalSecondaryCommandBufferAndRenderPassDescriptor {
+    const WGPUTextureDescriptor* cTextureDescriptor = nullptr;
+    VkCommandBuffer commandBuffer = VK_NULL_HANDLE;
+    VkRenderPass renderPass = VK_NULL_HANDLE;
+    VkFormat format = VK_FORMAT_UNDEFINED;
+};
+
+// Wraps an external secondary command buffer and render pass as a texture so that render commands
+// can be recorded directly into it.
+// On failure, returns a nullptr.
+DAWN_NATIVE_EXPORT WGPUTexture WrapVulkanSecondaryCommandBufferAndRenderPass(
+    WGPUDevice device,
+    const ExternalSecondaryCommandBufferAndRenderPassDescriptor* descriptor);
 
 }  // namespace dawn::native::vulkan
 

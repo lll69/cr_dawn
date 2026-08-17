@@ -66,6 +66,13 @@ VkSampleCountFlagBits VulkanSampleCount(uint32_t sampleCount);
 MaybeError ValidateVulkanImageCanBeWrapped(const DeviceBase* device,
                                            const UnpackedPtr<TextureDescriptor>& descriptor);
 
+struct ExternalSecondaryCommandBufferAndRenderPassDescriptor;
+
+MaybeError ValidateExternalSecondaryCommandBufferAndRenderPassDescriptor(
+    const Device* device,
+    const ExternalSecondaryCommandBufferAndRenderPassDescriptor* extDesc,
+    const UnpackedPtr<TextureDescriptor>& descriptor);
+
 bool IsSampleCountSupported(const dawn::native::vulkan::Device* device,
                             const VkImageCreateInfo& imageCreateInfo);
 
@@ -203,6 +210,26 @@ class SwapChainTexture final : public Texture {
   private:
     using Texture::Texture;
     void Initialize(VkImage nativeImage);
+};
+
+// A texture representing an external secondary command buffer and render pass.
+class SecondaryCommandBufferTexture final : public Texture {
+  public:
+    static Ref<SecondaryCommandBufferTexture> Create(
+        Device* device,
+        const UnpackedPtr<TextureDescriptor>& descriptor,
+        VkCommandBuffer commandBuffer,
+        VkRenderPass renderPass);
+
+    VkCommandBuffer GetCommandBuffer() const;
+    VkRenderPass GetRenderPass() const;
+
+  private:
+    using Texture::Texture;
+    void Initialize(VkCommandBuffer commandBuffer, VkRenderPass renderPass);
+
+    VkCommandBuffer mCommandBuffer = VK_NULL_HANDLE;
+    VkRenderPass mRenderPass = VK_NULL_HANDLE;
 };
 
 // TODO(330385376): Merge in SharedTexture once ExternalImageDescriptorVk is fully removed.
