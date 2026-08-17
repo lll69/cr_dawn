@@ -16,6 +16,24 @@
       "message": "Either the comment is wrong or the suppression is. Comment says Vulkan, suppression says GLES.",
       "revId": "66b5122f97ee2116383d94f9fabfffc3dd32154e",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b075046_c3273d96",
+        "filename": "src/dawn/tests/end2end/QueueTests.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 723,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2026-08-17T21:58:24Z",
+      "side": 1,
+      "message": "Changed to say GLES + ANGLE.\n\nI was trying to say that the failure is when using ANGLE\u0027s Vulkan backend, but that wasn\u0027t really clear.",
+      "parentUuid": "1f1a4717_8cd45e5d",
+      "revId": "66b5122f97ee2116383d94f9fabfffc3dd32154e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
