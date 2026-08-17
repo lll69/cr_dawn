@@ -201,6 +201,20 @@ DAWN_NATIVE_EXPORT bool ExportVulkanImage(WGPUTexture texture,
 // |ExportVulkanImage| with default desiredLayout of VK_IMAGE_LAYOUT_UNDEFINED.
 DAWN_NATIVE_EXPORT bool ExportVulkanImage(WGPUTexture texture, ExternalImageExportInfoVk* info);
 
+struct DAWN_NATIVE_EXPORT ExternalSecondaryCommandBufferAndRenderPassDescriptor {
+    const WGPUTextureDescriptor* cTextureDescriptor = nullptr;
+    VkCommandBuffer commandBuffer = VK_NULL_HANDLE;
+    VkRenderPass renderPass = VK_NULL_HANDLE;
+    VkFormat format = VK_FORMAT_UNDEFINED;
+};
+
+// Wraps an external secondary command buffer and render pass as a texture so that render commands
+// can be recorded directly into it.
+// On failure, returns a nullptr.
+DAWN_NATIVE_EXPORT WGPUTexture WrapVulkanSecondaryCommandBufferAndRenderPass(
+    WGPUDevice device,
+    const ExternalSecondaryCommandBufferAndRenderPassDescriptor* descriptor);
+
 }  // namespace dawn::native::vulkan
 
 #endif  // INCLUDE_DAWN_NATIVE_VULKANBACKEND_H_

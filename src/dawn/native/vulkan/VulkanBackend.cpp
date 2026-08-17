@@ -145,4 +145,14 @@ bool ExportVulkanImage(WGPUTexture texture, ExternalImageExportInfoVk* info) {
     return ExportVulkanImage(texture, VK_IMAGE_LAYOUT_UNDEFINED, info);
 }
 
+WGPUTexture WrapVulkanSecondaryCommandBufferAndRenderPass(
+    WGPUDevice device,
+    const ExternalSecondaryCommandBufferAndRenderPassDescriptor* descriptor) {
+    Device* backendDevice = ToBackend(FromAPI(device));
+    auto deviceGuard = backendDevice->GetGuard();
+    Ref<TextureBase> texture =
+        backendDevice->CreateTextureWrappingSecondaryCommandBufferAndRenderPass(descriptor);
+    return ToAPI(ReturnToAPI(std::move(texture)));
+}
+
 }  // namespace dawn::native::vulkan

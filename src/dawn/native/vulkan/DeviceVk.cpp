@@ -1007,6 +1007,35 @@ Ref<TextureBase> Device::CreateTextureWrappingVulkanImage(
     return result;
 }
 
+Ref<TextureBase> Device::CreateTextureWrappingSecondaryCommandBufferAndRenderPass(
+    const ExternalSecondaryCommandBufferAndRenderPassDescriptor* descriptor) {
+    if (ConsumedError(ValidateIsAlive())) {
+        return nullptr;
+    }
+    if (descriptor == nullptr || descriptor->cTextureDescriptor == nullptr) {
+        return nullptr;
+    }
+    TextureDescriptor reifiedDescriptor =
+        WithTrivialFrontendDefaults(*FromAPI(descriptor->cTextureDescriptor));
+    UnpackedPtr<TextureDescriptor> textureDescriptor;
+    if (ConsumedError(ValidateAndUnpack(&reifiedDescriptor), &textureDescriptor)) {
+        return nullptr;
+    }
+    if (ConsumedError(ValidateTextureDescriptor(this, textureDescriptor,
+                                                AllowMultiPlanarTextureFormat::No))) {
+        return nullptr;
+    }
+    if (ConsumedError(ValidateExternalSecondaryCommandBufferAndRenderPassDescriptor(
+            this, descriptor, textureDescriptor),
+                      "validating external secondary command buffer and render pass descriptor %s.",
+                      textureDescriptor)) {
+        return nullptr;
+    }
+    return SecondaryCommandBufferTexture::Create(this, textureDescriptor,
+                                                 descriptor->commandBuffer,
+                                                 descriptor->renderPass);
+}
+
 std::optional<uint32_t> Device::GetComputeSubgroupSize() const {
     return ToBackend(GetPhysicalDevice())->GetDefaultComputeSubgroupSize();
 }

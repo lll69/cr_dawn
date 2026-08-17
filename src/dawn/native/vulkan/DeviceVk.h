@@ -101,6 +101,8 @@ class Device final : public DeviceBase {
         const ExternalImageDescriptorVk* descriptor,
         ExternalMemoryHandle memoryHandle,
         const std::vector<ExternalSemaphoreHandle>& waitHandles);
+    Ref<TextureBase> CreateTextureWrappingSecondaryCommandBufferAndRenderPass(
+        const ExternalSecondaryCommandBufferAndRenderPassDescriptor* descriptor);
     bool SignalAndExportExternalTexture(Texture* texture,
                                         VkImageLayout desiredLayout,
                                         ExternalImageExportInfoVk* info,

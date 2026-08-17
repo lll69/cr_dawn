@@ -864,6 +864,53 @@ MaybeError ValidateVulkanImageCanBeWrapped(const DeviceBase*,
     return {};
 }
 
+MaybeError ValidateExternalSecondaryCommandBufferAndRenderPassDescriptor(
+    const Device* device,
+    const ExternalSecondaryCommandBufferAndRenderPassDescriptor* extDesc,
+    const UnpackedPtr<TextureDescriptor>& descriptor) {
+    DAWN_INVALID_IF(extDesc->commandBuffer == VK_NULL_HANDLE,
+                    "The commandBuffer is VK_NULL_HANDLE.");
+    DAWN_INVALID_IF(extDesc->renderPass == VK_NULL_HANDLE,
+                    "The renderPass is VK_NULL_HANDLE.");
+
+    const Format& format = device->GetValidInternalFormat(descriptor->format);
+    DAWN_INVALID_IF(!format.IsColor() || !format.IsRenderable(),
+                    "The texture format (%s) is not a renderable color format.",
+                    descriptor->format);
+
+    VkFormat expectedVkFormat = VulkanImageFormat(device, descriptor->format);
+    DAWN_INVALID_IF(
+        extDesc->format != expectedVkFormat,
+        "The VkFormat (%u) of the external secondary command buffer and render pass descriptor "
+        "does not match the texture format (%s, expected %u).",
+        extDesc->format, descriptor->format, expectedVkFormat);
+
+    wgpu::TextureUsage totalUsage = descriptor->usage;
+    if (auto* internalUsageDesc = descriptor.Get<DawnTextureInternalUsageDescriptor>()) {
+        totalUsage |= internalUsageDesc->internalUsage;
+    }
+    DAWN_INVALID_IF(
+        totalUsage != wgpu::TextureUsage::RenderAttachment,
+        "Texture with ExternalSecondaryCommandBufferAndRenderPassDescriptor must only be "
+        "configured with RenderAttachment usage (usage was %s, total usage was %s).",
+        descriptor->usage, totalUsage);
+
+    DAWN_INVALID_IF(descriptor->dimension != wgpu::TextureDimension::e2D,
+                    "Texture dimension (%s) is not %s.", descriptor->dimension,
+                    wgpu::TextureDimension::e2D);
+
+    DAWN_INVALID_IF(descriptor->mipLevelCount != 1, "Mip level count (%u) is not 1.",
+                    descriptor->mipLevelCount);
+
+    DAWN_INVALID_IF(descriptor->size.depthOrArrayLayers != 1, "Array layer count (%u) is not 1.",
+                    descriptor->size.depthOrArrayLayers);
+
+    DAWN_INVALID_IF(descriptor->sampleCount != 1, "Sample count (%u) is not 1.",
+                    descriptor->sampleCount);
+
+    return {};
+}
+
 bool IsSampleCountSupported(const dawn::native::vulkan::Device* device,
                             const VkImageCreateInfo& imageCreateInfo) {
     DAWN_ASSERT(device);
@@ -1619,6 +1666,38 @@ void SwapChainTexture::Initialize(VkImage nativeImage) {
     mHandle = nativeImage;
     mSubresourceLastSyncInfos.Fill({kPresentAcquireTextureUsage, wgpu::ShaderStage::None});
     SetLabelHelper("Dawn_SwapChainTexture");
+}
+
+//
+// SecondaryCommandBufferTexture
+//
+
+// static
+Ref<SecondaryCommandBufferTexture> SecondaryCommandBufferTexture::Create(
+    Device* device,
+    const UnpackedPtr<TextureDescriptor>& descriptor,
+    VkCommandBuffer commandBuffer,
+    VkRenderPass renderPass) {
+    Ref<SecondaryCommandBufferTexture> texture =
+        AcquireRef(new SecondaryCommandBufferTexture(device, descriptor));
+    texture->Initialize(commandBuffer, renderPass);
+    return texture;
+}
+
+void SecondaryCommandBufferTexture::Initialize(VkCommandBuffer commandBuffer,
+                                               VkRenderPass renderPass) {
+    mCommandBuffer = commandBuffer;
+    mRenderPass = renderPass;
+    mSubresourceLastSyncInfos.Fill({wgpu::TextureUsage::RenderAttachment, wgpu::ShaderStage::None});
+    SetLabelHelper("Dawn_SecondaryCommandBufferTexture");
+}
+
+VkCommandBuffer SecondaryCommandBufferTexture::GetCommandBuffer() const {
+    return mCommandBuffer;
+}
+
+VkRenderPass SecondaryCommandBufferTexture::GetRenderPass() const {
+    return mRenderPass;
 }
 
 //
