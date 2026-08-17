@@ -49,10 +49,12 @@ struct PipelineHandles {
 struct CommonPipelineSpecialization {
     PipelineLayout::Specialization layout;
     absl::flat_hash_set<APIBindPoint> ycbcrExternalTextures = {};
+    VkRenderPass renderPass = VK_NULL_HANDLE;
 
     template <typename H>
     friend H AbslHashValue(H h, const CommonPipelineSpecialization& s) {
-        return H::combine(std::move(h), s.layout, s.ycbcrExternalTextures);
+        return H::combine(std::move(h), s.layout, s.ycbcrExternalTextures,
+                          reinterpret_cast<uintptr_t>(s.renderPass.GetHandle()));
     }
     bool operator==(const CommonPipelineSpecialization& other) const = default;
 };

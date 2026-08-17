@@ -1000,6 +1000,14 @@ VkImage Texture::GetHandle() const {
     return mHandle;
 }
 
+VkCommandBuffer Texture::GetCommandBuffer() const {
+    return VK_NULL_HANDLE;
+}
+
+VkRenderPass Texture::GetRenderPass() const {
+    return VK_NULL_HANDLE;
+}
+
 bool Texture::CanReuseWithoutBarrier(wgpu::TextureUsage lastUsage,
                                      wgpu::TextureUsage usage,
                                      wgpu::ShaderStage lastShaderStage,
@@ -1698,6 +1706,23 @@ VkCommandBuffer SecondaryCommandBufferTexture::GetCommandBuffer() const {
 
 VkRenderPass SecondaryCommandBufferTexture::GetRenderPass() const {
     return mRenderPass;
+}
+
+bool SecondaryCommandBufferTexture::CanReuseWithoutBarrier(wgpu::TextureUsage lastUsage,
+                                                           wgpu::TextureUsage usage,
+                                                           wgpu::ShaderStage lastShaderStage,
+                                                           wgpu::ShaderStage shaderStage) {
+    // SecondaryCommandBufferTexture has no actual VkImage. It is only used as a target for
+    // rendering, and we should never attempt to record image memory barriers for it.
+    return true;
+}
+
+MaybeError SecondaryCommandBufferTexture::EnsureSubresourceContentInitialized(
+    CommandRecordingContext* recordingContext,
+    const SubresourceRange& range) {
+    // SecondaryCommandBufferTexture wraps an external command buffer and render pass without an
+    // underlying VkImage. Subresource lazy clears are skipped.
+    return {};
 }
 
 //

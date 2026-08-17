@@ -82,6 +82,8 @@ bool IsSampleCountSupported(const dawn::native::vulkan::Device* device,
 class Texture : public TextureBase {
   public:
     VkImage GetHandle() const;
+    virtual VkCommandBuffer GetCommandBuffer() const;
+    virtual VkRenderPass GetRenderPass() const;
     // Returns the aspects used for tracking of Vulkan state. These can be the combined aspects.
     Aspect GetDisjointVulkanAspects() const;
 
@@ -109,8 +111,9 @@ class Texture : public TextureBase {
                      wgpu::ShaderStage shaderStages,
                      const SubresourceRange& range);
 
-    MaybeError EnsureSubresourceContentInitialized(CommandRecordingContext* recordingContext,
-                                                   const SubresourceRange& range);
+    virtual MaybeError EnsureSubresourceContentInitialized(
+        CommandRecordingContext* recordingContext,
+        const SubresourceRange& range);
 
     // Adds any special synchronization once for the current submit.
     virtual MaybeError OnBeforeSubmit(CommandRecordingContext* context);
@@ -221,12 +224,20 @@ class SecondaryCommandBufferTexture final : public Texture {
         VkCommandBuffer commandBuffer,
         VkRenderPass renderPass);
 
-    VkCommandBuffer GetCommandBuffer() const;
-    VkRenderPass GetRenderPass() const;
+    VkCommandBuffer GetCommandBuffer() const override;
+    VkRenderPass GetRenderPass() const override;
 
   private:
     using Texture::Texture;
     void Initialize(VkCommandBuffer commandBuffer, VkRenderPass renderPass);
+
+    bool CanReuseWithoutBarrier(wgpu::TextureUsage lastUsage,
+                                wgpu::TextureUsage usage,
+                                wgpu::ShaderStage lastShaderStage,
+                                wgpu::ShaderStage shaderStage) override;
+    MaybeError EnsureSubresourceContentInitialized(
+        CommandRecordingContext* recordingContext,
+        const SubresourceRange& range) override;
 
     VkCommandBuffer mCommandBuffer = VK_NULL_HANDLE;
     VkRenderPass mRenderPass = VK_NULL_HANDLE;

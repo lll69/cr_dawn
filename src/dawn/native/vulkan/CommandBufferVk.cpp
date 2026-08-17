@@ -624,8 +624,14 @@ VkClearValue ToVkClearValue(dawn::native::Color clearColor, TextureComponentType
 // tracking logic of both Compute and Render passes.
 template <typename BaseImmediateTracker, typename Pipeline, VkPipelineBindPoint PipelineBindPoint>
 struct ProgrammablePassState : public StackAllocated {
-    ProgrammablePassState(const VulkanFunctions& vk, CommandRecordingContext* recordingContext)
-        : vk(vk), recordingContext(recordingContext) {}
+    ProgrammablePassState(const VulkanFunctions& vk,
+                          CommandRecordingContext* recordingContext,
+                          VkCommandBuffer commands = VK_NULL_HANDLE,
+                          VkRenderPass externalRenderPass = VK_NULL_HANDLE)
+        : vk(vk),
+          recordingContext(recordingContext),
+          commands(commands != VK_NULL_HANDLE ? commands : recordingContext->commandBuffer),
+          externalRenderPass(externalRenderPass) {}
 
     void OnSetPipeline(Pipeline* pipeline) {
         lastPipeline = pipeline;
@@ -636,10 +642,12 @@ struct ProgrammablePassState : public StackAllocated {
     // Synchronizes all the dirty state before doing the operation.
     template <typename F>
     MaybeError SyncAndRun(F&& DoOperation) {
-        VkCommandBuffer commands = recordingContext->commandBuffer;
-
         if (lastAppliedPipeline != lastPipeline) {
-            if (lastPipeline->RequiresSpecialization()) {
+            bool needsSpecialization =
+                lastPipeline->RequiresSpecialization() ||
+                (PipelineBindPoint == VK_PIPELINE_BIND_POINT_GRAPHICS &&
+                 externalRenderPass != VK_NULL_HANDLE);
+            if (needsSpecialization) {
                 return RunWithSpecialization(DoOperation);
             }
 
@@ -658,6 +666,10 @@ struct ProgrammablePassState : public StackAllocated {
     using PipelineSpecialization = Pipeline::Specialization;
     PipelineSpecialization ComputeSpecializationBaseOnState() const {
         PipelineSpecialization s;
+
+        if constexpr (std::is_same_v<Pipeline, RenderPipeline>) {
+            s.renderPass = externalRenderPass;
+        }
 
         // Add the specialization to use a static samplers for external textures that need them.
         PipelineBase::SamplerForExternalTextureMap samplerForET =
@@ -741,8 +753,6 @@ struct ProgrammablePassState : public StackAllocated {
                         lastPipeline->GetOrCreateSpecializedHandle(std::move(specialization)));
 
         // Reapply all the state and run the operation.
-        VkCommandBuffer commands = recordingContext->commandBuffer;
-
         vk.CmdBindPipeline(commands, PipelineBindPoint, pipelineHandles.pipeline);
         descriptorSets.Apply(vk, commands, PipelineBindPoint, pipelineHandles.layout,
                              [&](BindGroupIndex i) { return newDescriptorSets[i]->GetHandle(); });
@@ -764,6 +774,8 @@ struct ProgrammablePassState : public StackAllocated {
 
     const VulkanFunctions& vk;
     CommandRecordingContext* recordingContext;
+    VkCommandBuffer commands = VK_NULL_HANDLE;
+    VkRenderPass externalRenderPass = VK_NULL_HANDLE;
 
     DescriptorSetTracker descriptorSets;
     ImmediateTracker<BaseImmediateTracker> immediates;
@@ -921,9 +933,33 @@ MaybeError RecordBeginDynamicRenderPass(CommandRecordingContext* recordingContex
     return {};
 }
 
+Texture* GetSecondaryCommandBufferTexture(const BeginRenderPassCmd* renderPassCmd) {
+    for (auto i : renderPassCmd->attachmentState->GetColorAttachmentsMask()) {
+        auto& attachmentInfo = renderPassCmd->colorAttachments[i];
+        if (attachmentInfo.view != nullptr) {
+            TextureView* view = ToBackend(attachmentInfo.view.Get());
+            if (view != nullptr) {
+                Texture* texture = ToBackend(view->GetTexture());
+                if (texture->GetCommandBuffer() != VK_NULL_HANDLE) {
+                    return texture;
+                }
+            }
+        }
+    }
+    return nullptr;
+}
+
 MaybeError RecordBeginRenderPass(CommandRecordingContext* recordingContext,
                                  Device* device,
                                  BeginRenderPassCmd* renderPass) {
+    if (GetSecondaryCommandBufferTexture(renderPass) != nullptr) {
+        // Uncertainty: External secondary command buffers are recorded with
+        // VK_COMMAND_BUFFER_USAGE_RENDER_PASS_CONTINUE_BIT inside an external render pass. We skip
+        // calling vkCmdBeginRenderPass (or CmdBeginRenderingKHR) in Dawn because secondary command
+        // buffers cannot begin render passes.
+        return {};
+    }
+
     if (device->GetRenderPassType() == VulkanRenderPassType::DynamicRendering) {
         return RecordBeginDynamicRenderPass(recordingContext, device, renderPass);
     }
@@ -1727,7 +1763,9 @@ MaybeError CommandBuffer::RecordRenderPass(CommandRecordingContext* recordingCon
                                            const RenderPassResourceUsage& usage,
                                            PassIndex renderPassIndex) {
     Device* device = ToBackend(GetDevice());
-    VkCommandBuffer commands = recordingContext->commandBuffer;
+    Texture* secondaryTexture = GetSecondaryCommandBufferTexture(renderPassCmd);
+    VkCommandBuffer commands = secondaryTexture != nullptr ? secondaryTexture->GetCommandBuffer()
+                                                           : recordingContext->commandBuffer;
 
     const IndirectDrawMetadata& metadata = GetIndirectDrawMetadata()[renderPassIndex];
     IndirectDrawIndex indirectDrawIndex{0u};
@@ -1744,7 +1782,8 @@ MaybeError CommandBuffer::RecordRenderPass(CommandRecordingContext* recordingCon
 
     DAWN_TRY(RecordBeginRenderPass(recordingContext, device, renderPassCmd));
 
-    RenderPassState state(device->fn, recordingContext);
+    RenderPassState state(device->fn, recordingContext, commands,
+                          secondaryTexture ? secondaryTexture->GetRenderPass() : VK_NULL_HANDLE);
 
     if (usage.usesFramebufferFetch) {
         VkDescriptorSet set;
@@ -2035,7 +2074,13 @@ MaybeError CommandBuffer::RecordRenderPass(CommandRecordingContext* recordingCon
                     device->fn.CmdEndQuery(commands, ToBackend(emptyQuerySet)->GetHandle(), 0);
                 }
 
-                RecordEndRenderPass(recordingContext, device);
+                if (secondaryTexture == nullptr) {
+                    RecordEndRenderPass(recordingContext, device);
+                } else {
+                    // Uncertainty: Since the secondary command buffer is executed by an external
+                    // primary command buffer that manages the render pass boundaries, we do not
+                    // call vkCmdEndRenderPass.
+                }
 
                 // Write timestamp at the end of render pass if it's set.
                 // We've observed that this must be called after the render pass ends or the

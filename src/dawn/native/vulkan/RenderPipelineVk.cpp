@@ -774,7 +774,14 @@ ResultOrError<RenderPipeline::SpecializationResult> RenderPipeline::InitializeSp
     VkPipelineRenderingCreateInfoKHR pipelineRenderingCreateInfo;
     PerColorAttachment<VkFormat> colorAttachmentFormats;
 
-    if (device->GetRenderPassType() == VulkanRenderPassType::DynamicRendering) {
+    if (specialization.renderPass != VK_NULL_HANDLE) {
+        // Uncertainty: When using an external render pass (e.g. from SecondaryCommandBufferTexture),
+        // we use that exact VkRenderPass to create the VkGraphicsPipeline so they are guaranteed
+        // compatible. However, we assume subpass index 0 and do not know the exact subpass index
+        // of the external render pass if it is a multi-subpass render pass.
+        createInfo.renderPass = specialization.renderPass;
+        renderPassInfo.mainSubpass = 0;
+    } else if (device->GetRenderPassType() == VulkanRenderPassType::DynamicRendering) {
         // Dynamic rendering doesn't need a VkRenderPass object, just a description of the
         // attachments formats that will be used with this pipeline.
         VkRenderPass nullRenderPass = VK_NULL_HANDLE;
