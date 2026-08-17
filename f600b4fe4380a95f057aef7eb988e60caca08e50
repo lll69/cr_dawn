@@ -105,6 +105,24 @@
       "parentUuid": "30f94e87_99c28aaa",
       "revId": "f600b4fe4380a95f057aef7eb988e60caca08e50",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58c334de_211d9fa2",
+        "filename": "tools/src/cnf/optimize_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2026-08-17T14:36:24Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "cb152299_62de3768",
+      "revId": "f600b4fe4380a95f057aef7eb988e60caca08e50",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
