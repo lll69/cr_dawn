@@ -70,6 +70,24 @@
       "parentUuid": "62fc59b5_ebcc5180",
       "revId": "2c259eed26bf59b1bdb005722877e724e817f01e",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ae484ce_072db9df",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-17T17:23:36Z",
+      "side": 1,
+      "message": "I\u0027m waiting for the result of a test CL, but I believe this might be driver bugs (both old WARP and old Nvidia, which is why I can\u0027t repro) where D3D11 doesn\u0027t return aligned memory on x86 only? (the mapped pointer comes directly from the mapping, or from a HeapArray) What would be your preferred course of action? We could make a shadow copy, or ignore the issue by changing the use of `ReinterpretSpan` with a manual cast (or an extra ReinterpretSpan template argument to skip the alignment check)",
+      "parentUuid": "f4915c7c_c4046a30",
+      "revId": "2c259eed26bf59b1bdb005722877e724e817f01e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
