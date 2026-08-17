@@ -52,6 +52,24 @@
       "parentUuid": "ac7ab1bd_c3974c79",
       "revId": "94d44015ee37ab2f7d800b19b90eb680c1c0bad2",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55ba958d_8599e90d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2026-08-17T21:07:26Z",
+      "side": 1,
+      "message": "\u003e (We cannot just run it once at the beginning of fuzzing, since each fuzz pass can declare its own capabilities, so it is possible that is may pass validation only for some of the passes being run)\n\n\nActually now that we\u0027ve switched from validation capabilities to module properties, I think we /can/ just run validation once at the start. The check for each fuzz pass\u0027s supported properties is now separate from validating that the module.\n\nNot sure if that would fully solve your timeout issue or not.",
+      "parentUuid": "3453e6a8_c06cc8d8",
+      "revId": "94d44015ee37ab2f7d800b19b90eb680c1c0bad2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
