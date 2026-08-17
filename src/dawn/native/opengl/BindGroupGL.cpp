@@ -49,7 +49,21 @@ BindGroup::BindGroup(Device* device, const UnpackedPtr<BindGroupDescriptor>& des
 BindGroup::~BindGroup() = default;
 
 MaybeError BindGroup::InitializeImpl() {
+    const BindGroupLayoutInternalBase* bgl = GetLayout();
+    mStorageBufferSizes.reserve(uint32_t(bgl->GetBindingCount()));
+    for (BindingIndex bindingIndex : bgl->GetBufferIndices()) {
+        const BindingInfo& bindingInfo = bgl->GetBindingInfo(bindingIndex);
+        if (bindingInfo.visibility != wgpu::ShaderStage::None &&
+            bgl->IsStorageBufferBinding(bindingIndex)) {
+            mStorageBufferSizes.push_back(
+                checked_cast<uint32_t>(GetBindingAsBufferBinding(bindingIndex).size));
+        }
+    }
     return {};
+}
+
+Span<const uint32_t> BindGroup::GetStorageBufferSizes() const {
+    return mStorageBufferSizes;
 }
 
 void BindGroup::DeleteThis() {

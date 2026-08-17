@@ -42,6 +42,7 @@
 #include "src/dawn/native/ExternalTexture.h"
 #include "src/dawn/native/ImmediatesTracker.h"
 #include "src/dawn/native/RenderBundle.h"
+#include "src/dawn/native/opengl/BindGroupGL.h"
 #include "src/dawn/native/opengl/BufferGL.h"
 #include "src/dawn/native/opengl/ComputePipelineGL.h"
 #include "src/dawn/native/opengl/DeviceGL.h"
@@ -366,7 +367,12 @@ class BindGroupTracker : public BindGroupTrackerBase<false> {
                               BindGroupBase* group,
                               const ityp::span<BindingIndex, uint32_t>& dynamicOffsets,
                               Immediates& immediates) {
-        const auto& indices = ToBackend(mPipeline->GetLayout())->GetBindingIndexInfo()[groupIndex];
+        const PipelineLayout* pipelineLayout = ToBackend(mPipeline->GetLayout());
+        const auto& indices = pipelineLayout->GetBindingIndexInfo()[groupIndex];
+        const auto& storageBufferInfo = pipelineLayout->GetStorageBufferInfo()[groupIndex];
+        Span<const uint32_t> storageBufferSizes = ToBackend(group)->GetStorageBufferSizes();
+        DAWN_ASSERT(storageBufferSizes.size() == storageBufferInfo.bindings.size());
+        immediates.SetStorageBufferSizes(storageBufferInfo.firstImmediateIndex, storageBufferSizes);
 
         for (BindingIndex bindingIndex : Range(group->GetLayout()->GetBindingCount())) {
             const BindingInfo& bindingInfo = group->GetLayout()->GetBindingInfo(bindingIndex);
@@ -400,8 +406,6 @@ class BindGroupTracker : public BindGroupTrackerBase<false> {
                         case wgpu::BufferBindingType::ReadOnlyStorage:
                         case kInternalReadOnlyStorageBufferBinding:
                             target = GL_SHADER_STORAGE_BUFFER;
-                            UpdateSSBOSizeImmediate(binding.size, groupIndex, bindingIndex,
-                                                    immediates);
                             break;
                         case wgpu::BufferBindingType::BindingNotUsed:
                         case wgpu::BufferBindingType::Undefined:
@@ -603,34 +607,7 @@ class BindGroupTracker : public BindGroupTrackerBase<false> {
         return {};
     }
 
-    template <typename Immediates>
-    void UpdateSSBOSizeImmediate(uint64_t size,
-                                 BindGroupIndex groupIndex,
-                                 BindingIndex bindingIndex,
-                                 Immediates& immediates) {
-        if (!mPipelineGL->UsesSSBOArrayLengthImmediates()) {
-            return;
-        }
-
-        const auto& bindingIndexInfo = ToBackend(mPipeline->GetLayout())->GetBindingIndexInfo();
-        FlatBindingIndex ssboIndex = bindingIndexInfo[groupIndex][bindingIndex];
-        immediates.SetStorageBufferSize(uint32_t(ssboIndex), static_cast<uint32_t>(size));
-    }
-
     void ResetInternalUniformDataBindgroupAndDirtyRange() {
-        if (mPipelineGL->UsesSSBOArrayLengthImmediates()) {
-            const PipelineLayoutBase* layout = mPipeline->GetLayout();
-            for (BindGroupIndex group : layout->GetBindGroupLayoutsMask()) {
-                const BindGroupLayoutInternalBase* bgl = layout->GetBindGroupLayout(group);
-                for (BindingIndex binding : bgl->GetBufferIndices()) {
-                    if (bgl->IsStorageBufferBinding(binding)) {
-                        mDirtyBindGroupsObjectChangedOrIsDynamic.set(group);
-                        break;
-                    }
-                }
-            }
-        }
-
         // Mark bind groups that need emulated builtin uniforms dirty so that they can be updated
         // properly, even if the bind group is not updated.
         // TODO(crbug.com/408065421): This forces bindgroups with metadata to be completely set
@@ -739,20 +716,26 @@ class RenderImmediatesTracker
         UpdateImmediates(offsetof(RenderImmediates, firstInstance), firstInstance);
     }
 
-    void SetStorageBufferSize(uint32_t index, uint32_t size) {
-        UpdateImmediates(
-            offsetof(RenderImmediates, storageBufferSizes) + index * kImmediateElementByteSize,
-            size);
+    void SetStorageBufferSizes(uint32_t firstIndex, Span<const uint32_t> sizes) {
+        for (uint32_t size : sizes) {
+            UpdateImmediates(offsetof(RenderImmediates, storageBufferSizes) +
+                                 firstIndex * kImmediateElementByteSize,
+                             size);
+            firstIndex++;
+        }
     }
 };
 
 class ComputeImmediatesTracker
     : public UserImmediatesTrackerBase<ComputeImmediates, ComputePipelineBase> {
   public:
-    void SetStorageBufferSize(uint32_t index, uint32_t size) {
-        UpdateImmediates(
-            offsetof(ComputeImmediates, storageBufferSizes) + index * kImmediateElementByteSize,
-            size);
+    void SetStorageBufferSizes(uint32_t firstIndex, Span<const uint32_t> sizes) {
+        for (uint32_t size : sizes) {
+            UpdateImmediates(offsetof(ComputeImmediates, storageBufferSizes) +
+                                 firstIndex * kImmediateElementByteSize,
+                             size);
+            firstIndex++;
+        }
     }
 };
 

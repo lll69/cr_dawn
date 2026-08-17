@@ -357,7 +357,6 @@ TEST_F(GlslWriterTest, ArrayLengthFromImmediate) {
 
     Options options;
     options.disable_robustness = true;
-    options.use_array_length_from_immediate = true;
     options.array_length_from_immediate.buffer_sizes_offset = 4;
     options.array_length_from_immediate.bindpoint_to_size_index[{0, 0}] = 1;
 

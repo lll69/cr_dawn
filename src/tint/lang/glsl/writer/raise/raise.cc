@@ -93,10 +93,11 @@ Result<SuccessType> Raise(core::ir::Module& module, const Options& options) {
     // PrepareImmediateData must come before any transform that needs internal immediate data.
     core::ir::transform::PrepareImmediateDataConfig immediate_data_config;
     uint32_t buffer_sizes_array_elements_num = 0;
-    if (options.use_array_length_from_immediate) {
-        if (!options.array_length_from_immediate.buffer_sizes_offset) {
-            return Failure("array length from immediate requires a buffer sizes offset");
-        }
+    if (!options.array_length_from_immediate.bindpoint_to_size_index.empty() &&
+        !options.array_length_from_immediate.buffer_sizes_offset) {
+        return Failure("array length from immediate requires a buffer sizes offset");
+    }
+    if (options.array_length_from_immediate.buffer_sizes_offset) {
         for (auto& entry : options.array_length_from_immediate.bindpoint_to_size_index) {
             buffer_sizes_array_elements_num =
                 std::max(buffer_sizes_array_elements_num, entry.second + 1);
@@ -197,7 +198,7 @@ Result<SuccessType> Raise(core::ir::Module& module, const Options& options) {
     // This was moved after the remapper so we need to update the binding info since the options are
     // based on Dawn's _pre-remapping_ binding information. Since we have the remapping info, we
     // just remap it here.
-    if (options.use_array_length_from_immediate) {
+    if (options.array_length_from_immediate.buffer_sizes_offset) {
         std::unordered_map<BindingPoint, uint32_t> size_indices;
         for (auto& pair : options.array_length_from_immediate.bindpoint_to_size_index) {
             auto where = remapper_data.find(pair.first);

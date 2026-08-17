@@ -72,7 +72,7 @@ MaybeError PipelineGL::InitializeBase(const OpenGLFunctions& gl,
 
     // Create an OpenGL shader for each stage and gather the list of combined samplers.
     if (layout->GetDevice()->IsToggleEnabled(Toggle::GLUseArrayLengthFromImmediate)) {
-        uint32_t storageBufferCount = uint32_t(layout->GetNumSSBO());
+        uint32_t storageBufferCount = layout->GetStorageBufferCount();
         if (activeStages & StageBit(SingleShaderStage::Compute)) {
             DAWN_ASSERT(storageBufferCount <= ComputeImmediates{}.storageBufferSizes.size());
             pipelineImmediateMask |=
@@ -87,25 +87,21 @@ MaybeError PipelineGL::InitializeBase(const OpenGLFunctions& gl,
     }
 
     std::set<CombinedSampler> combinedSamplers;
-    mUsesSSBOArrayLengthImmediates = false;
     std::vector<GLuint> glShaders;
     EmulatedTextureBuiltinRegistrar emulatedTextureBuiltins(layout);
     for (SingleShaderStage stage : IterateStages(activeStages)) {
         ShaderModule* module = ToBackend(stages[stage].module.Get());
-        bool usesSSBOArrayLengthImmediates = false;
         std::vector<CombinedSampler> stageCombinedSamplers;
         Extent3D localWorkgroupSize;
         GLuint shader;
-        DAWN_TRY_ASSIGN(
-            shader, module->CompileShader(gl, stages[stage], stage, pipelineImmediateMask,
-                                          bgraSwizzleAttributes, &stageCombinedSamplers, layout,
-                                          &emulatedTextureBuiltins, &usesSSBOArrayLengthImmediates,
-                                          &localWorkgroupSize));
+        DAWN_TRY_ASSIGN(shader,
+                        module->CompileShader(gl, stages[stage], stage, pipelineImmediateMask,
+                                              bgraSwizzleAttributes, &stageCombinedSamplers, layout,
+                                              &emulatedTextureBuiltins, &localWorkgroupSize));
         if (stage == SingleShaderStage::Compute) {
             *workgroupSize = localWorkgroupSize;
         }
 
-        mUsesSSBOArrayLengthImmediates |= usesSSBOArrayLengthImmediates;
         combinedSamplers.insert(stageCombinedSamplers.begin(), stageCombinedSamplers.end());
 
         DAWN_GL_TRY(gl, AttachShader(mProgram, shader));
@@ -229,10 +225,6 @@ const EmulatedTextureBuiltinInfo& PipelineGL::GetEmulatedTextureBuiltinInfo() co
 
 bool PipelineGL::NeedsTextureBuiltinUniformBuffer() const {
     return !mEmulatedTextureBuiltinInfo.empty();
-}
-
-bool PipelineGL::UsesSSBOArrayLengthImmediates() const {
-    return mUsesSSBOArrayLengthImmediates;
 }
 
 // EmulatedTextureBuiltinRegistrar

@@ -121,7 +121,6 @@ Result<SuccessType> IRFuzzer(core::ir::Module& module,
     auto builtin_immediate = [&builtin_immediates] { return builtin_immediates(1); };
 
     if (fuzzed_options.use_array_length_from_immediate && !options.bindings.storage.empty()) {
-        options.use_array_length_from_immediate = true;
         options.array_length_from_immediate.buffer_sizes_offset =
             builtin_immediates(static_cast<uint32_t>(options.bindings.storage.size()));
         uint32_t size_index = 0;

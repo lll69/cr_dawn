@@ -170,9 +170,6 @@ struct Options {
     /// Set to `true` to disable the polyfills on integer division and modulo.
     bool disable_polyfill_integer_div_mod = false;
 
-    /// Set to `true` to lower arrayLength using immediate data.
-    bool use_array_length_from_immediate = false;
-
     /// Set to `true` to use the uniform buffer directly, `false` to decompose into array<vec4u,
     /// ...>.
     bool use_uniform_buffers = false;
@@ -226,7 +223,6 @@ struct Options {
                  disable_integer_range_analysis,
                  disable_workgroup_init,
                  disable_polyfill_integer_div_mod,
-                 use_array_length_from_immediate,
                  use_uniform_buffers,
                  entry_point_name,
                  version,

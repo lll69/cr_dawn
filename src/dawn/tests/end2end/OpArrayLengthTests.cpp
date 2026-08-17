@@ -454,6 +454,8 @@ TEST_P(OpArrayLengthTest, ComputePipelineSwitch) {
     wgpu::ComputePassEncoder pass = encoder.BeginComputePass();
     pass.SetBindGroup(0, data);
     pass.SetBindGroup(1, result);
+    pass.SetPipeline(lengthPipeline);
+    pass.DispatchWorkgroups(1);
     pass.SetPipeline(noLengthPipeline);
     pass.DispatchWorkgroups(1);
     pass.SetPipeline(lengthPipeline);

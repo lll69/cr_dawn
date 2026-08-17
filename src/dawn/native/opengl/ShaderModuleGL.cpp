@@ -271,44 +271,19 @@ void GenerateTextureBuiltinFromUniformData(
     }
 }
 
-bool GenerateArrayLengthFromImmediateData(
+void GenerateArrayLengthFromImmediateData(
     const BindingInfoArray& moduleBindingInfo,
     const PipelineLayout* layout,
-    SingleShaderStage stage,
     tint::glsl::writer::ArrayLengthFromImmediateOptions& options) {
-    const PipelineLayout::BindingIndexInfo& indexInfo = layout->GetBindingIndexInfo();
-
     for (BindGroupIndex group : layout->GetBindGroupLayoutsMask()) {
-        const BindGroupLayoutInternalBase* bgl = layout->GetBindGroupLayout(group);
-
-        for (BindingIndex binding : bgl->GetBufferIndices()) {
-            const BindingInfo& bindingInfo = bgl->GetBindingInfo(binding);
-
-            // Skip bindings that aren't visible to this stage.
-            if (!(bindingInfo.visibility & StageBit(stage))) {
+        for (const auto& bindingInfo : layout->GetStorageBufferInfo()[group].bindings) {
+            if (!moduleBindingInfo[group].contains(bindingInfo.binding)) {
                 continue;
             }
-
-            switch (std::get<BufferBindingInfo>(bindingInfo.bindingLayout).type) {
-                case wgpu::BufferBindingType::Storage:
-                case kInternalStorageBufferBinding:
-                case wgpu::BufferBindingType::ReadOnlyStorage:
-                case kInternalReadOnlyStorageBufferBinding: {
-                    // Use ssbo index as the indices for the buffer size lookups
-                    // in the array length from immediate transform.
-                    tint::BindingPoint srcBindingPoint = {uint32_t(group),
-                                                          uint32_t(bindingInfo.binding)};
-                    FlatBindingIndex ssboIndex = indexInfo[group][binding];
-                    options.bindpoint_to_size_index.emplace(srcBindingPoint, uint32_t(ssboIndex));
-                    break;
-                }
-                default:
-                    break;
-            }
+            tint::BindingPoint srcBindingPoint = {uint32_t(group), uint32_t(bindingInfo.binding)};
+            options.bindpoint_to_size_index.emplace(srcBindingPoint, bindingInfo.immediateIndex);
         }
     }
-
-    return options.bindpoint_to_size_index.size() > 0;
 }
 
 }  // namespace
@@ -361,7 +336,6 @@ ResultOrError<GLuint> ShaderModule::CompileShader(
     std::vector<CombinedSampler>* combinedSamplersOut,
     const PipelineLayout* layout,
     EmulatedTextureBuiltinRegistrar* emulatedTextureBuiltins,
-    bool* usesSSBOArrayLengthImmediates,
     Extent3D* workgroupSize) {
     TRACE_EVENT(DAWN_TRACE_CATEGORY(), "TranslateToGLSL");
 
@@ -415,10 +389,9 @@ ResultOrError<GLuint> ShaderModule::CompileShader(
         LimitsForCompilationRequest::Create(GetDevice()->GetAdapter()->GetLimits().v1));
 
     if (GetDevice()->IsToggleEnabled(Toggle::GLUseArrayLengthFromImmediate)) {
-        *usesSSBOArrayLengthImmediates = GenerateArrayLengthFromImmediateData(
-            moduleBindingInfo, layout, stage, req.tintOptions.array_length_from_immediate);
-        if (*usesSSBOArrayLengthImmediates) {
-            req.tintOptions.use_array_length_from_immediate = true;
+        GenerateArrayLengthFromImmediateData(moduleBindingInfo, layout,
+                                             req.tintOptions.array_length_from_immediate);
+        if (!req.tintOptions.array_length_from_immediate.bindpoint_to_size_index.empty()) {
             req.tintOptions.array_length_from_immediate.buffer_sizes_offset =
                 stage == SingleShaderStage::Compute
                     ? GetImmediateByteOffsetInPipeline(&ComputeImmediates::storageBufferSizes,

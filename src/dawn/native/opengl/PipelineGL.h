@@ -87,8 +87,6 @@ class PipelineGL {
     const EmulatedTextureBuiltinInfo& GetEmulatedTextureBuiltinInfo() const;
     bool NeedsTextureBuiltinUniformBuffer() const;
 
-    bool UsesSSBOArrayLengthImmediates() const;
-
   protected:
     MaybeError ApplyNow(const OpenGLFunctions& gl, const PipelineLayout* layout);
     MaybeError InitializeBase(const OpenGLFunctions& gl,
@@ -108,8 +106,6 @@ class PipelineGL {
     // TODO(enga): This could live on the Device, or elsewhere, but currently it makes Device
     // destruction complex as it requires the sampler to be destroyed before the sampler cache.
     Ref<Sampler> mPlaceholderSampler;
-
-    bool mUsesSSBOArrayLengthImmediates = false;
 
     // Reflect info from tint: a map from texture binding point to extra data need to push into the
     // internal uniform buffer.
