@@ -41,33 +41,11 @@ class Module;
 namespace tint::core::ir::transform {
 struct ImmediateDataLayout;
 
-/// The result of running the ArrayLengthFromUniform transform.
+/// The result of running the ArrayLengthFromImmediates transform.
 struct ArrayLengthResult {
-    /// `true` if the transformed module needs the storage buffer sizes UBO.
+    /// `true` if the transformed module needs storage buffer sizes.
     bool needs_storage_buffer_sizes = false;
 };
-
-/// ArrayLengthFromUniform is a transform that replaces calls to the arrayLength() builtin by
-/// calculating the array length from the total size of the storage buffer, which is received via a
-/// uniform buffer.
-///
-/// The generated uniform buffer will have the form:
-/// ```
-/// @group(0) @binding(30)
-/// var<uniform> buffer_size_ubo : array<vec4<u32>, 8>;
-/// ```
-/// The binding group and number used for this uniform buffer is provided via the transform config.
-/// The transform config also defines the mapping from a storage buffer's `BindingPoint` to the
-/// element index that will be used to get the size of that buffer.
-///
-/// @param module the module to transform
-/// @param ubo_binding the binding point to use for the uniform buffer
-/// @param bindpoint_to_size_index the map from binding point to an index which holds the size
-/// @returns the transform result or failure
-Result<ArrayLengthResult> ArrayLengthFromUniform(
-    Module& module,
-    BindingPoint ubo_binding,
-    const std::unordered_map<BindingPoint, uint32_t>& bindpoint_to_size_index);
 
 /// ArrayLengthFromImmediates is a transform that replaces calls to the arrayLength() builtin by
 /// calculating the array length from the total size of the storage buffer, which is received via
@@ -93,7 +71,6 @@ Result<ArrayLengthResult> ArrayLengthFromUniform(
 /// @param buffer_sizes_offset The offset in immediate block where buffer sizes start.
 /// @param buffer_sizes_array_elements_num number of u32 buffer-size elements in the immediate block
 /// @returns the transform result or failure
-/// TODO(crbug.com/366291600): Replace ArrayLengthFromUniform.
 Result<ArrayLengthResult> ArrayLengthFromImmediates(
     Module& module,
     const core::ir::transform::ImmediateDataLayout& immediate_data_layout,
