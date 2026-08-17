@@ -136,6 +136,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f7c4d85_e65cfe26",
+        "filename": "src/dawn/wire/InlineSharedMemoryManager.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2026-08-17T07:13:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d174fe88_4d2db583",
+      "range": {
+        "startLine": 161,
+        "startChar": 4,
+        "endLine": 161,
+        "endChar": 19
+      },
+      "revId": "78b5df053666465cc9c2e4ade38c6409b31fbbb5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5d34867a_0377386d",

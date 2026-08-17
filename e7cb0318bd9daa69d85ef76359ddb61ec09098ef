@@ -16,6 +16,24 @@
       "message": "Dawn uses Span\u003cstd::byte\u003e / std::span\u003cstd::byte\u003e (whichever is most convenient in the next CL) would better match the API of the inline memory service. (found while reviewing the next CL).",
       "revId": "e7cb0318bd9daa69d85ef76359ddb61ec09098ef",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b764bbf3_e83e4c07",
+        "filename": "src/dawn/wire/InlineSharedMemoryManager.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2026-08-17T07:13:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe691292_7a1d919b",
+      "revId": "e7cb0318bd9daa69d85ef76359ddb61ec09098ef",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
