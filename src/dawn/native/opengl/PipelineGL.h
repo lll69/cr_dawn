@@ -87,7 +87,7 @@ class PipelineGL {
     const EmulatedTextureBuiltinInfo& GetEmulatedTextureBuiltinInfo() const;
     bool NeedsTextureBuiltinUniformBuffer() const;
 
-    bool NeedsSSBOLengthUniformBuffer() const;
+    bool UsesSSBOArrayLengthImmediates() const;
 
   protected:
     MaybeError ApplyNow(const OpenGLFunctions& gl, const PipelineLayout* layout);
@@ -109,9 +109,7 @@ class PipelineGL {
     // destruction complex as it requires the sampler to be destroyed before the sampler cache.
     Ref<Sampler> mPlaceholderSampler;
 
-    // Flag indicates if this pipeline has ssbo.length and need to use the array length from uniform
-    // workaround.
-    bool mNeedsSSBOLengthUniformBuffer = false;
+    bool mUsesSSBOArrayLengthImmediates = false;
 
     // Reflect info from tint: a map from texture binding point to extra data need to push into the
     // internal uniform buffer.

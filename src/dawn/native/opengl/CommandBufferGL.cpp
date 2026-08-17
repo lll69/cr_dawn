@@ -335,13 +335,14 @@ class BindGroupTracker : public BindGroupTrackerBase<false> {
         ResetInternalUniformDataBindgroupAndDirtyRange();
     }
 
-    MaybeError Apply(const OpenGLFunctions& gl) {
+    template <typename Immediates>
+    MaybeError Apply(const OpenGLFunctions& gl, Immediates& immediates) {
         BeforeApply();
         for (BindGroupIndex index : mDirtyBindGroupsObjectChangedOrIsDynamic) {
-            DAWN_TRY(ApplyBindGroup(gl, index, mBindGroups[index], GetDynamicOffsets(index)));
+            DAWN_TRY(ApplyBindGroup(gl, index, mBindGroups[index], GetDynamicOffsets(index),
+                                    immediates));
         }
         DAWN_TRY(ApplyInternalUniforms(gl));
-        DAWN_TRY(ApplyInternalArrayLengthUniforms(gl));
         AfterApply();
         return {};
     }
@@ -359,10 +360,12 @@ class BindGroupTracker : public BindGroupTrackerBase<false> {
         return {};
     }
 
+    template <typename Immediates>
     MaybeError ApplyBindGroup(const OpenGLFunctions& gl,
                               BindGroupIndex groupIndex,
                               BindGroupBase* group,
-                              const ityp::span<BindingIndex, uint32_t>& dynamicOffsets) {
+                              const ityp::span<BindingIndex, uint32_t>& dynamicOffsets,
+                              Immediates& immediates) {
         const auto& indices = ToBackend(mPipeline->GetLayout())->GetBindingIndexInfo()[groupIndex];
 
         for (BindingIndex bindingIndex : Range(group->GetLayout()->GetBindingCount())) {
@@ -397,7 +400,8 @@ class BindGroupTracker : public BindGroupTrackerBase<false> {
                         case wgpu::BufferBindingType::ReadOnlyStorage:
                         case kInternalReadOnlyStorageBufferBinding:
                             target = GL_SHADER_STORAGE_BUFFER;
-                            UpdateSSBOLengthUniformData(gl, binding.size, groupIndex, bindingIndex);
+                            UpdateSSBOSizeImmediate(binding.size, groupIndex, bindingIndex,
+                                                    immediates);
                             break;
                         case wgpu::BufferBindingType::BindingNotUsed:
                         case wgpu::BufferBindingType::Undefined:
@@ -599,67 +603,26 @@ class BindGroupTracker : public BindGroupTrackerBase<false> {
         return {};
     }
 
-    MaybeError ApplyInternalArrayLengthUniforms(const OpenGLFunctions& gl) {
-        if (!mPipelineGL->NeedsSSBOLengthUniformBuffer()) {
-            return {};
-        }
-
-        if (mDirtyRangeArrayLength.begin >= mDirtyRangeArrayLength.end) {
-            // Early return if no dirty uniform range needs updating.
-            return {};
-        }
-
-        const Buffer* internalUniformBuffer =
-            ToBackend(mPipeline->GetLayout()->GetDevice())->GetInternalArrayLengthUniformBuffer();
-        DAWN_ASSERT(internalUniformBuffer);
-
-        GLuint internalUniformBufferHandle = internalUniformBuffer->GetHandle();
-        DAWN_GL_TRY(
-            gl,
-            BindBufferBase(
-                GL_UNIFORM_BUFFER,
-                GLuint(ToBackend(mPipeline->GetLayout())->GetInternalArrayLengthUniformBinding()),
-                internalUniformBufferHandle));
-
-        DAWN_GL_TRY(gl, BindBuffer(GL_UNIFORM_BUFFER, internalUniformBufferHandle));
-        DAWN_UNSAFE_TODO(DAWN_GL_TRY(
-            gl, BufferSubData(
-                    GL_UNIFORM_BUFFER, sizeof(uint32_t) * mDirtyRangeArrayLength.begin,
-                    sizeof(uint32_t) * (mDirtyRangeArrayLength.end - mDirtyRangeArrayLength.begin),
-                    mInternalArrayLengthBufferData.data() + mDirtyRangeArrayLength.begin)));
-        DAWN_GL_TRY(gl, BindBuffer(GL_UNIFORM_BUFFER, 0));
-
-        ResetInternalUniformDataDirtyRangeArrayLength();
-
-        return {};
-    }
-
-    void UpdateSSBOLengthUniformData(const OpenGLFunctions& gl,
-                                     uint64_t size,
-                                     BindGroupIndex groupIndex,
-                                     BindingIndex bindingIndex) {
-        if (!mPipelineGL->NeedsSSBOLengthUniformBuffer()) {
+    template <typename Immediates>
+    void UpdateSSBOSizeImmediate(uint64_t size,
+                                 BindGroupIndex groupIndex,
+                                 BindingIndex bindingIndex,
+                                 Immediates& immediates) {
+        if (!mPipelineGL->UsesSSBOArrayLengthImmediates()) {
             return;
         }
 
         const auto& bindingIndexInfo = ToBackend(mPipeline->GetLayout())->GetBindingIndexInfo();
         FlatBindingIndex ssboIndex = bindingIndexInfo[groupIndex][bindingIndex];
-
-        if (ssboIndex >= mInternalArrayLengthBufferData.size()) {
-            mInternalArrayLengthBufferData.resize(ssboIndex + FlatBindingIndex(4u));
-        }
-        mInternalArrayLengthBufferData[ssboIndex] = static_cast<uint32_t>(size);
-
-        // Updating dirty range of the data vector
-        mDirtyRangeArrayLength.begin = std::min(mDirtyRangeArrayLength.begin, size_t(ssboIndex));
-        mDirtyRangeArrayLength.end = std::max(mDirtyRangeArrayLength.end, size_t(ssboIndex) + 1);
-    }
-
-    void ResetInternalUniformDataDirtyRangeArrayLength() {
-        mDirtyRangeArrayLength = {size_t(mInternalArrayLengthBufferData.size()), 0};
+        immediates.SetStorageBufferSize(uint32_t(ssboIndex), static_cast<uint32_t>(size));
     }
 
     void ResetInternalUniformDataBindgroupAndDirtyRange() {
+        if (mPipelineGL->UsesSSBOArrayLengthImmediates()) {
+            mDirtyBindGroupsObjectChangedOrIsDynamic |=
+                mPipeline->GetLayout()->GetBindGroupLayoutsMask();
+        }
+
         // Mark bind groups that need emulated builtin uniforms dirty so that they can be updated
         // properly, even if the bind group is not updated.
         // TODO(crbug.com/408065421): This forces bindgroups with metadata to be completely set
@@ -670,7 +633,6 @@ class BindGroupTracker : public BindGroupTrackerBase<false> {
             mDirtyBindGroupsObjectChangedOrIsDynamic.set(BindGroupIndex(entry.second.group));
         }
         ResetInternalUniformDataDirtyRange();
-        ResetInternalUniformDataDirtyRangeArrayLength();
     }
 
     raw_ptr<PipelineGL> mPipelineGL = nullptr;
@@ -682,12 +644,6 @@ class BindGroupTracker : public BindGroupTrackerBase<false> {
     // Tracking dirty byte range of the mInternalUniformBufferData that needs to call bufferSubData
     // to update to the internal uniform buffer of mPipelineGL.
     VectorDirtyRangeInfo mDirtyRange;
-
-    // The data used for mPipelineGL's internal uniform buffer to store ssbo buffer sizes.
-    ityp::vector<FlatBindingIndex, uint32_t> mInternalArrayLengthBufferData;
-    // Tracking dirty byte range of the mInternalArrayLengthBufferData that needs to call
-    // bufferSubData to update to the internal uniform buffer of mPipelineGL.
-    VectorDirtyRangeInfo mDirtyRangeArrayLength;
 };
 
 MaybeError ResolveMultisampledRenderTargets(const OpenGLFunctions& gl,
@@ -774,9 +730,23 @@ class RenderImmediatesTracker
     void SetFirstInstance(uint32_t firstInstance) {
         UpdateImmediates(offsetof(RenderImmediates, firstInstance), firstInstance);
     }
+
+    void SetStorageBufferSize(uint32_t index, uint32_t size) {
+        UpdateImmediates(
+            offsetof(RenderImmediates, storageBufferSizes) + index * kImmediateElementByteSize,
+            size);
+    }
 };
 
-using ComputeImmediatesTracker = UserImmediatesTrackerBase<ComputeImmediates, ComputePipelineBase>;
+class ComputeImmediatesTracker
+    : public UserImmediatesTrackerBase<ComputeImmediates, ComputePipelineBase> {
+  public:
+    void SetStorageBufferSize(uint32_t index, uint32_t size) {
+        UpdateImmediates(
+            offsetof(ComputeImmediates, storageBufferSizes) + index * kImmediateElementByteSize,
+            size);
+    }
+};
 
 template <typename T>
 class ImmediateTracker : public T {
@@ -1235,7 +1205,7 @@ MaybeError CommandBuffer::ExecuteComputePass(const OpenGLFunctions& gl) {
 
             case Command::Dispatch: {
                 DispatchCmd* dispatch = mCommands.NextCommand<DispatchCmd>();
-                DAWN_TRY(bindGroupTracker.Apply(gl));
+                DAWN_TRY(bindGroupTracker.Apply(gl, immediates));
                 DAWN_TRY(immediates.Apply(gl));
 
                 DAWN_GL_TRY(gl, DispatchCompute(dispatch->x, dispatch->y, dispatch->z));
@@ -1245,7 +1215,7 @@ MaybeError CommandBuffer::ExecuteComputePass(const OpenGLFunctions& gl) {
 
             case Command::DispatchIndirect: {
                 DispatchIndirectCmd* dispatch = mCommands.NextCommand<DispatchIndirectCmd>();
-                DAWN_TRY(bindGroupTracker.Apply(gl));
+                DAWN_TRY(bindGroupTracker.Apply(gl, immediates));
                 DAWN_TRY(immediates.Apply(gl));
 
                 uint64_t indirectBufferOffset = dispatch->indirectOffset;
@@ -1456,7 +1426,7 @@ MaybeError CommandBuffer::ExecuteRenderPass(BeginRenderPassCmd* renderPass,
             case Command::Draw: {
                 DrawCmd* draw = iter->NextCommand<DrawCmd>();
                 DAWN_TRY(vertexStateBufferBindingTracker.Apply(gl, 0, draw->firstInstance));
-                DAWN_TRY(bindGroupTracker.Apply(gl));
+                DAWN_TRY(bindGroupTracker.Apply(gl, immediates));
 
                 immediates.SetFirstVertex(0);
                 immediates.SetFirstInstance(draw->firstInstance);
@@ -1471,7 +1441,7 @@ MaybeError CommandBuffer::ExecuteRenderPass(BeginRenderPassCmd* renderPass,
                 DrawIndexedCmd* draw = iter->NextCommand<DrawIndexedCmd>();
                 DAWN_TRY(vertexStateBufferBindingTracker.Apply(gl, draw->baseVertex,
                                                                draw->firstInstance));
-                DAWN_TRY(bindGroupTracker.Apply(gl));
+                DAWN_TRY(bindGroupTracker.Apply(gl, immediates));
 
                 const auto topology = lastPipeline->GetGLPrimitiveTopology();
                 if (topology == GL_LINE_STRIP || topology == GL_TRIANGLE_STRIP) {
@@ -1494,11 +1464,11 @@ MaybeError CommandBuffer::ExecuteRenderPass(BeginRenderPassCmd* renderPass,
 
             case Command::DrawIndirect: {
                 DrawIndirectCmd* draw = iter->NextCommand<DrawIndirectCmd>();
+                DAWN_TRY(vertexStateBufferBindingTracker.Apply(gl, 0, 0));
+                DAWN_TRY(bindGroupTracker.Apply(gl, immediates));
+
                 immediates.SetFirstInstance(0);
                 DAWN_TRY(immediates.Apply(gl));
-
-                DAWN_TRY(vertexStateBufferBindingTracker.Apply(gl, 0, 0));
-                DAWN_TRY(bindGroupTracker.Apply(gl));
 
                 IndirectDrawMetadata::ValidatedIndirectDraw validatedDraw =
                     metadata.GetValidatedIndirectDraw(draw, indirectDrawIndex++);
@@ -1517,11 +1487,11 @@ MaybeError CommandBuffer::ExecuteRenderPass(BeginRenderPassCmd* renderPass,
             case Command::DrawIndexedIndirect: {
                 DrawIndexedIndirectCmd* draw = iter->NextCommand<DrawIndexedIndirectCmd>();
 
+                DAWN_TRY(vertexStateBufferBindingTracker.Apply(gl, 0, 0));
+                DAWN_TRY(bindGroupTracker.Apply(gl, immediates));
+
                 immediates.SetFirstInstance(0);
                 DAWN_TRY(immediates.Apply(gl));
-
-                DAWN_TRY(vertexStateBufferBindingTracker.Apply(gl, 0, 0));
-                DAWN_TRY(bindGroupTracker.Apply(gl));
 
                 IndirectDrawMetadata::ValidatedIndirectDraw validatedDraw =
                     metadata.GetValidatedIndirectDraw(draw, indirectDrawIndex++);
