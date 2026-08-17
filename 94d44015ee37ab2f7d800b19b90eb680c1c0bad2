@@ -34,6 +34,24 @@
       "parentUuid": "e2bcec3b_5903460a",
       "revId": "94d44015ee37ab2f7d800b19b90eb680c1c0bad2",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3453e6a8_c06cc8d8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2026-08-17T20:58:36Z",
+      "side": 1,
+      "message": "I think where I\u0027m confused is, if the IR is invalid, why do we keep going? Shouldn\u0027t we be bailing out of the fuzzer at that point? Are we expecting it to become valid somehow?",
+      "parentUuid": "ac7ab1bd_c3974c79",
+      "revId": "94d44015ee37ab2f7d800b19b90eb680c1c0bad2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
