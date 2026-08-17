@@ -16,6 +16,24 @@
       "message": "Not really a fan of this, is this a single disassembly, how long does it take that it causes it to timeout?\n\nIf the test input is invalid due to missing preconditions, why does the test continue?",
       "revId": "94d44015ee37ab2f7d800b19b90eb680c1c0bad2",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac7ab1bd_c3974c79",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2026-08-17T20:56:58Z",
+      "side": 1,
+      "message": "It is the precondition check called per fuzz pass that is being a problem. It gets called ~50 times. And when the case is invalid it generates the error message, but that isn\u0027t used. Specifically for this case the IR is like 48kB, but fails validation, so it is spending all of its time generating disassembly messages that never get read.\n\nIt takes running the test case about ~15s to run on my workstation down without this change, but it drops to ~500mS with it (which is pretty standard for the overhead of running the fuzzer binary). On the bots it is timing out with a 60s limit because they are significantly less powerful.\n\n(We cannot just run it once at the beginning of fuzzing, since each fuzz pass can declare its own capabilities, so it is possible that is may pass validation only for some of the passes being run)",
+      "parentUuid": "e2bcec3b_5903460a",
+      "revId": "94d44015ee37ab2f7d800b19b90eb680c1c0bad2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
