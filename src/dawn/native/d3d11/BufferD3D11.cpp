@@ -214,12 +214,15 @@ class UploadBuffer final : public Buffer {
     // BufferBase implementations
     MaybeError MapAtCreationImpl() override {
         mMappedData = mUploadData.data();
+        DAWN_CHECK(IsPtrAligned(mMappedData, 16));
         // MapAtCreation does the zeroization on the front-end side.
         return {};
     }
 
     MaybeError MapAsyncImpl(wgpu::MapMode mode, size_t offset, size_t size) override {
         mMappedData = mUploadData.data();
+        DAWN_CHECK(IsPtrAligned(mMappedData, 16));
+
         return EnsureDataInitialized(nullptr);
     }
     void UnmapImpl(BufferState oldState, BufferState newState) override { mMappedData = nullptr; }
@@ -239,6 +242,8 @@ class UploadBuffer final : public Buffer {
 
     MaybeError MapInternal(const ScopedCommandRecordingContext*, wgpu::MapMode) override {
         mMappedData = mUploadData.data();
+        DAWN_CHECK(IsPtrAligned(mMappedData, 16));
+
         return {};
     }
 
@@ -434,6 +439,8 @@ MaybeError Buffer::MapAtCreationImpl() {
         DAWN_UNSAFE_BUFFERS(
             HeapArray<uint8_t>::Uninit(checked_cast<size_t>(GetAllocatedSize()), std::nothrow));
     mMappedData = mMapAtCreationData.data();
+    DAWN_CHECK(IsPtrAligned(mMappedData, 16));
+
     return {};
 }
 
@@ -1279,6 +1286,7 @@ MaybeError GPUUsableBuffer::MapInternal(const ScopedCommandRecordingContext* com
                                               /*MapFlags=*/0, &mappedResource),
                           "ID3D11DeviceContext::Map"));
     mMappedData = static_cast<uint8_t*>(mappedResource.pData);
+    DAWN_CHECK(IsPtrAligned(mMappedData, 16));
 
     return {};
 }
