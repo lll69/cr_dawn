@@ -27,15 +27,96 @@
 
 #include "src/dawn/wire/client/ShaderModule.h"
 
+#include <deque>
 #include <memory>
 #include <utility>
 
 #include "partition_alloc/pointers/raw_ptr.h"
 #include "src/dawn/common/StringViewUtils.h"
 #include "src/dawn/wire/client/Client.h"
+#include "src/dawn/wire/client/Device.h"
 #include "src/utils/compiler.h"
 
 namespace dawn::wire::client {
+
+// static
+ShaderModule* ShaderModule::Create(Device* device, const ShaderModuleDescriptor* descriptor) {
+    Client* client = device->GetClient();
+    Ref<ShaderModule> shaderModule = client->Make<ShaderModule>(device->GetInstance());
+
+    DeviceCreateShaderModuleCmd cmd;
+    cmd.self = ToAPI(device);
+    cmd.result = shaderModule->GetWireHandle(client);
+
+    if (descriptor == nullptr) {
+        cmd.descriptor = nullptr;
+        client->SerializeCommand(cmd);
+        return ReturnToAPI2(std::move(shaderModule));
+    }
+
+    ShaderModuleDescriptor desc = *descriptor;
+    desc.nextInChain = nullptr;
+
+    // In Dawn wire client, we serialize replace ShaderSourceSPIRV extensions with
+    // DawnShaderSourceSPIRV extensions. This requires us to potentially make a deep copy of the
+    // extensions to re-create the chain, replacing any ShaderSourceSPIRVs along the way. We could
+    // potentially optimize this and do two passes, the first one looking to see if we need any
+    // replacements, then another pass to actually re-build the chain as needed, but for
+    // simplicitly, we are currently just re-building the chain everytime. Since the extensions need
+    // to stay alive, we use deques to hold copies of the allowed structs, and then use opaque
+    // ChainedStructs to hold unknown structs without making the copy, deferring to the
+    // serialization code to handle unknown types. Note that if this sort of chain reconstruction
+    // becomes more common in Dawn wire, it might be worthwhile to create some sort of utility to
+    // handle the valid types.
+    std::deque<DawnShaderSourceSPIRV> dawnShaderSourceSPIRVs;
+    std::deque<ShaderSourceWGSL> shaderSourceWGSLs;
+    std::deque<DawnShaderModuleSPIRVOptionsDescriptor> dawnShaderModuleSPIRVOptionsDescriptors;
+    std::deque<ShaderModuleCompilationOptions> shaderModuleCompilationOptions;
+    std::deque<ChainedStruct> chainedStructs;
+
+    const ChainedStruct** last = &desc.nextInChain;
+    auto Append = [&](ChainedStruct* current) {
+        current->nextInChain = nullptr;
+        *last = current;
+        last = &current->nextInChain;
+    };
+    for (const ChainedStruct* chain = descriptor->nextInChain; chain != nullptr;
+         chain = chain->nextInChain) {
+        switch (chain->sType) {
+            case wgpu::SType::ShaderSourceSPIRV: {
+                const auto* spirv = reinterpret_cast<const wgpu::ShaderSourceSPIRV*>(chain);
+                DawnShaderSourceSPIRV dawnSpirv;
+                // SAFETY: The application must ensure that `code` points at `codeSize` uint32_ts.
+                DAWN_UNSAFE_BUFFERS(dawnSpirv.code = {spirv->code, spirv->codeSize});
+                Append(&dawnShaderSourceSPIRVs.emplace_back(dawnSpirv));
+                break;
+            }
+            case wgpu::SType::DawnShaderSourceSPIRV:
+                Append(&dawnShaderSourceSPIRVs.emplace_back(
+                    *reinterpret_cast<const DawnShaderSourceSPIRV*>(chain)));
+                break;
+            case wgpu::SType::ShaderSourceWGSL:
+                Append(&shaderSourceWGSLs.emplace_back(
+                    *reinterpret_cast<const ShaderSourceWGSL*>(chain)));
+                break;
+            case wgpu::SType::DawnShaderModuleSPIRVOptionsDescriptor:
+                Append(&dawnShaderModuleSPIRVOptionsDescriptors.emplace_back(
+                    *reinterpret_cast<const DawnShaderModuleSPIRVOptionsDescriptor*>(chain)));
+                break;
+            case wgpu::SType::ShaderModuleCompilationOptions:
+                Append(&shaderModuleCompilationOptions.emplace_back(
+                    *reinterpret_cast<const ShaderModuleCompilationOptions*>(chain)));
+                break;
+            default:
+                Append(&chainedStructs.emplace_back(*chain));
+                break;
+        }
+    }
+
+    cmd.descriptor = ToAPI(&desc);
+    client->SerializeCommand(cmd);
+    return ReturnToAPI2(std::move(shaderModule));
+}
 
 class ShaderModule::CompilationInfoEvent final : public TrackedEvent {
   public:
