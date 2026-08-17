@@ -40,6 +40,7 @@
 #include "src/dawn/native/vulkan/VulkanError.h"
 #include "src/utils/compiler.h"
 #include "src/utils/numeric.h"
+
 namespace dawn::native::vulkan {
 
 // static

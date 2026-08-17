@@ -121,6 +121,11 @@ MaybeError Sampler::Initialize(const SamplerDescriptor* descriptor) {
         // Metal debug device errors.
     }
 
+    // TODO XXXX
+    if (device->IsFeatureEnabled(Feature::ChromiumExperimentalResourceTable)) {
+        mtlDesc.supportArgumentBuffers = true;
+    }
+
     mMtlSamplerState = AcquireNSPRef(
         [ToBackend(GetDevice())->GetMTLDevice() newSamplerStateWithDescriptor:mtlDesc]);
 

@@ -679,9 +679,7 @@ void PhysicalDevice::InitializeSupportedFeaturesImpl() {
 
 // TODO(dawn:2249): Enable on iOS. Some XCode or SDK versions seem to not match the docs.
 #if DAWN_PLATFORM_IS(MACOS)
-
     EnableFeature(Feature::AdapterPropertiesMemoryHeaps);
-
 #endif
 
     EnableFeature(Feature::DawnMultiPlanarFormats);
@@ -730,6 +728,9 @@ void PhysicalDevice::InitializeSupportedFeaturesImpl() {
     EnableFeature(Feature::FlexibleTextureViews);
     EnableFeature(Feature::TextureFormatsTier1);
     EnableFeature(Feature::TextureCompressionUnaligned);
+
+    // XXX check the argument buffers tier? But it diseappeared from the metal limit pdf ...
+    EnableFeature(Feature::ChromiumExperimentalSamplingResourceTable);
 
     // SIMD-scoped permute operations is supported by GPU family Metal3, Apple6, Apple7, Apple8,
     // and Mac2.
