@@ -36,6 +36,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d52c1bc_bb02edef",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2026-08-18T18:42:07Z",
+      "side": 1,
+      "message": "I think setting to UNSUPPORTED_IF is the better option.",
+      "parentUuid": "cce7350e_2a891526",
+      "revId": "ae731956b82afc682452d8685323a09f1601edcb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "964f98e7_0b16d39f",
