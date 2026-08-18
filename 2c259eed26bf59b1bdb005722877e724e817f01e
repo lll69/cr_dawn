@@ -106,6 +106,24 @@
       "parentUuid": "2ae484ce_072db9df",
       "revId": "2c259eed26bf59b1bdb005722877e724e817f01e",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "761db319_faf9ce3f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-18T13:42:21Z",
+      "side": 1,
+      "message": "Figured out what the issue is: `operator new` doesn\u0027t have guarantees of alignment for `char` etc, except an implementation defined constant that could be less than 16. I made dawn-review.googlesource.com/c/dawn/+/333455 to fix this, but ran against partition_alloc lacking support for `operator new (std::align_val_t, std::nothrow)`. So while it is getting fixed,  I\u0027ll add a TODO and skip using `ReinterpretSpan`.",
+      "parentUuid": "8a9d4ee3_0280a031",
+      "revId": "2c259eed26bf59b1bdb005722877e724e817f01e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
