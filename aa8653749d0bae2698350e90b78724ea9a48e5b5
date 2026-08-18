@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f81d7da_3a4faf80",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-18T16:01:41Z",
+      "side": 1,
+      "message": "PTAL! I couldn\u0027t find super great names unfortunately.",
+      "revId": "aa8653749d0bae2698350e90b78724ea9a48e5b5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0258afc_955f759c",
+        "filename": "src/dawn/native/ResourceTable.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-18T16:01:41Z",
+      "side": 1,
+      "message": "```suggestion\n\n#include \u003cutility\u003e\n#include \u003cvector\u003e\n\n```",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 0
+      },
+      "revId": "aa8653749d0bae2698350e90b78724ea9a48e5b5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
