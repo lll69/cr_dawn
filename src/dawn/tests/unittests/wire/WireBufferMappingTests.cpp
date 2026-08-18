@@ -555,7 +555,7 @@ TEST_P(WireBufferMappingWriteTests, MappingErrorWhileAlreadyMapped) {
 class WireBufferMappedAtCreationTests : public WireBufferMappingTests {
   protected:
     void SetUp() override {
-        WireBufferMappingTestBase::SetUp();
+        dawn::wire::WireBufferMappingTests::SetUp();
         apiBuffer = api.GetNewBuffer();
     }
 };
