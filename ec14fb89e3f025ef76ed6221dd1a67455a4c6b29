@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86badd7e_1dbdb439",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2026-08-18T15:42:29Z",
+      "side": 1,
+      "message": "Very nice! Just a suggestion to improve the tests slightly.",
+      "revId": "ec14fb89e3f025ef76ed6221dd1a67455a4c6b29",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b45b54b5_07b4b64e",
+        "filename": "src/dawn/tests/end2end/ResourceTableTests.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 2999,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2026-08-18T15:42:29Z",
+      "side": 1,
+      "message": "I suggest creating a colored texture instead. You can use `CreateColorTexture(utils::RGBA8::kRed)` (existing utility). This makes the test a bit more robust: we make sure we\u0027re not sampling the default texture, nor a cleared texture.",
+      "range": {
+        "startLine": 2999,
+        "startChar": 32,
+        "endLine": 2999,
+        "endChar": 61
+      },
+      "revId": "ec14fb89e3f025ef76ed6221dd1a67455a4c6b29",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e2ec349_c568a8aa",
+        "filename": "src/dawn/tests/end2end/ResourceTableTests.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 3025,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2026-08-18T15:42:29Z",
+      "side": 1,
+      "message": "If we created a colored texture, we don\u0027t need this anymore.",
+      "range": {
+        "startLine": 3023,
+        "startChar": 16,
+        "endLine": 3025,
+        "endChar": 24
+      },
+      "revId": "ec14fb89e3f025ef76ed6221dd1a67455a4c6b29",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
