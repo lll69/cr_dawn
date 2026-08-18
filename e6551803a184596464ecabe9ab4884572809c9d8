@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "757c03fc_5d451bab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 21
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-18T14:41:24Z",
+      "side": 1,
+      "message": "Seems like the previously failing bots are now passing. Kai PTAL again!",
+      "revId": "e6551803a184596464ecabe9ab4884572809c9d8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
