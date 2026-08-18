@@ -594,7 +594,7 @@ class MultiDrawIndexedIndirectUsingInstanceIndexTest
     }
 
     void SetUp() override {
-        DawnTest::SetUp();
+        dawn::MultiDrawIndexedIndirectUsingFirstVertexTest::SetUp();
         DAWN_TEST_UNSUPPORTED_IF(!device.HasFeature(wgpu::FeatureName::MultiDrawIndirect));
         GeneralSetup();
     }
