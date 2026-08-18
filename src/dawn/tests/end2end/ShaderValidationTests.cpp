@@ -422,10 +422,6 @@ fn main() {
 // on Metal where a wrapper struct aggregates all workgroup variables).
 // https://crbug.com/dawn/536446354
 TEST_P(WorkgroupSizeValidationTest, WorkgroupAlignValidationDivergence) {
-    // The metal backend is the only one that combines the workgroup variables into a distinct
-    // structure which causes the padding issue.
-    DAWN_SUPPRESS_TEST_IF(!IsMetal());
-
     const auto& supportedLimits = GetSupportedLimits();
     uint32_t maxComputeWorkgroupStorageSize = supportedLimits.maxComputeWorkgroupStorageSize;
 
@@ -452,11 +448,14 @@ TEST_P(WorkgroupSizeValidationTest, WorkgroupAlignValidationDivergence) {
     wgpu::ComputePipelineDescriptor desc;
     desc.compute.module = utils::CreateShaderModule(device, ss.str().c_str());
 
-    // Because the padding makes the actual workgroup storage size (1.5 *
-    // maxComputeWorkgroupStorageSize) exceed maxComputeWorkgroupStorageSize, creating this pipeline
-    // should fail pipeline creation on Metal (the test is suppressed on other backends). This
-    // failure is an internal error due to the size of our buffer allocation
-    ASSERT_DEVICE_ERROR(device.CreateComputePipeline(&desc));
+    if (IsMetal()) {
+        // Metal combines the workgroup variables into a distinct structure. Its padding makes the
+        // actual allocation size (1.5 * maxComputeWorkgroupStorageSize) exceed the limit, so
+        // pipeline creation should fail with an internal error.
+        ASSERT_DEVICE_ERROR(device.CreateComputePipeline(&desc));
+    } else {
+        device.CreateComputePipeline(&desc);
+    }
 }
 
 // TODO(crbug.com/462151326): Fix pipeline creation error of the inner layer to surface up properly
