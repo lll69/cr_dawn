@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9863754_5118e25c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2026-08-18T13:42:18Z",
+      "side": 1,
+      "message": "This is a test for a metal specific issue we encountered, why enable it for all platforms?",
+      "revId": "ae731956b82afc682452d8685323a09f1601edcb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "964f98e7_0b16d39f",
