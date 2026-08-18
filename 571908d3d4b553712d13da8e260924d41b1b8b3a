@@ -41,6 +41,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ad35e31_07106644",
+        "filename": "tools/apply-clang-tidy-fixes.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2026-08-18T22:17:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f9af1a57_e6745ab1",
+      "range": {
+        "startLine": 48,
+        "startChar": 28,
+        "endLine": 48,
+        "endChar": 59
+      },
+      "revId": "571908d3d4b553712d13da8e260924d41b1b8b3a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a8448eaa_c52c8b50",
@@ -58,6 +82,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "276f6af7_2d8ebc2c",
+        "filename": "tools/apply-clang-tidy-fixes.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2026-08-18T22:17:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a8448eaa_c52c8b50",
+      "revId": "571908d3d4b553712d13da8e260924d41b1b8b3a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4d16998d_b64bd35e",
@@ -71,6 +113,24 @@
       "writtenOn": "2026-08-18T22:00:21Z",
       "side": 1,
       "message": "For simplicity unless there\u0027s a particular reason to have this argument, I\u0027d say just remove it (run-tricium-clang-tidy doesn\u0027t have it)",
+      "revId": "571908d3d4b553712d13da8e260924d41b1b8b3a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbed47ec_706e121c",
+        "filename": "tools/apply-clang-tidy-fixes.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2026-08-18T22:17:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4d16998d_b64bd35e",
       "revId": "571908d3d4b553712d13da8e260924d41b1b8b3a",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
