@@ -130,11 +130,25 @@ DawnInstanceDescriptor::DawnInstanceDescriptor() {
 }
 
 bool DawnInstanceDescriptor::operator==(const DawnInstanceDescriptor& rhs) const {
+<<<<<<<  5c75dcee "[fuzz] Reduce the amount of validation in IR fuzzer" (rebase destination)
     return nextInChain == rhs.nextInChain &&
            additionalRuntimeSearchPaths.size() == rhs.additionalRuntimeSearchPaths.size() &&
            additionalRuntimeSearchPaths.data() == rhs.additionalRuntimeSearchPaths.data() &&
            platform == rhs.platform && backendValidationLevel == rhs.backendValidationLevel &&
            beginCaptureOnStartup == rhs.beginCaptureOnStartup;
+|||||||  bfa14d96 "[val] Reject IR if array has undefined count" (parents of rebased revision)
+    return (nextInChain == rhs.nextInChain) &&
+           std::tie(additionalRuntimeSearchPathsCount, additionalRuntimeSearchPaths, platform,
+                    backendValidationLevel, beginCaptureOnStartup) ==
+               std::tie(rhs.additionalRuntimeSearchPathsCount, rhs.additionalRuntimeSearchPaths,
+                        rhs.platform, rhs.backendValidationLevel, rhs.beginCaptureOnStartup);
+=======
+    return (nextInChain == rhs.nextInChain) &&
+           (additionalRuntimeSearchPathsCount == rhs.additionalRuntimeSearchPathsCount) &&
+           (additionalRuntimeSearchPaths == rhs.additionalRuntimeSearchPaths) &&
+           std::tie(platform, backendValidationLevel, beginCaptureOnStartup) ==
+               std::tie(rhs.platform, rhs.backendValidationLevel, rhs.beginCaptureOnStartup);
+>>>>>>>  7b6ed8e8 "Spanification of include/dawn/native/DawnNative.h, etc." (rebased revision)
 }
 
 // Instance
