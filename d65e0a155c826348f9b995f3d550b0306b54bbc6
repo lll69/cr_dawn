@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2bc2bd35_0df0ff81",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001591
+      },
+      "writtenOn": "2026-08-18T21:28:37Z",
+      "side": 1,
+      "message": "PTAL! Really simple spanification change to get me feet wet. :)",
+      "revId": "d65e0a155c826348f9b995f3d550b0306b54bbc6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
