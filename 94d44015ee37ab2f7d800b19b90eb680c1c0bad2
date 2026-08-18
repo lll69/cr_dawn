@@ -70,6 +70,24 @@
       "parentUuid": "3453e6a8_c06cc8d8",
       "revId": "94d44015ee37ab2f7d800b19b90eb680c1c0bad2",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1eb5ae94_aba5fbe9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2026-08-18T14:06:25Z",
+      "side": 1,
+      "message": "I apparently didn\u0027t fully grok that the change to properties meant that they could be tested orthogonally to running validation, but re-reading the fuzzer code I can see where the module properties are being tested at the beginning of running a specific pass and causing an early exit if they are not allowed.\n\nSo I think you are correct that I can hoist the per-pass validation out to a single check at the beginning of the fuzz run and thus entirely avoid this churn. I will give that a try and confirm that prevents the timeout.",
+      "parentUuid": "55ba958d_8599e90d",
+      "revId": "94d44015ee37ab2f7d800b19b90eb680c1c0bad2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
