@@ -102,6 +102,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a3046b30_8358abf8",
+        "filename": "tools/apply-clang-tidy-fixes.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-08-18T22:17:32Z",
+      "side": 1,
+      "message": "Lost the original description",
+      "revId": "571908d3d4b553712d13da8e260924d41b1b8b3a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4d16998d_b64bd35e",
         "filename": "tools/apply-clang-tidy-fixes.py",
         "patchSetId": 1

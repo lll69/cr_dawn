@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8dd71cc_d53753f9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-08-18T22:17:32Z",
+      "side": 1,
+      "message": "FYI I\u0027m going to port back some of the logic from my script to yours (allow filtering on which paths get fixed)",
+      "revId": "957d3f03f9d9e2b1d4c4a90dd8b57b9f01b09edc",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
