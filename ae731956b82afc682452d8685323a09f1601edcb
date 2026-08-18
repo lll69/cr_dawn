@@ -18,6 +18,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "cce7350e_2a891526",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 3788053
+      },
+      "writtenOn": "2026-08-18T16:02:54Z",
+      "side": 1,
+      "message": "For HLK, we\u0027d like to pass --run-suppressed-tests to dawn_end2end_tests so that more driver issues can be exposed and fixed by IHVs. This case crashed if we pass --run-suppressed-tests on non-metal devices. If you prefer to keep it metal only, I may replace DAWN_SUPPRESS_TEST_IF with DAWN_TEST_UNSUPPORTED_IF.",
+      "parentUuid": "a9863754_5118e25c",
+      "revId": "ae731956b82afc682452d8685323a09f1601edcb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "964f98e7_0b16d39f",
