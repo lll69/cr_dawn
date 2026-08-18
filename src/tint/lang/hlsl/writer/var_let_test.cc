@@ -529,6 +529,90 @@ INSTANTIATE_TEST_SUITE_P(
 
         ));
 
+TEST_F(HlslWriterTest, VarFormatlessStorageTextures) {
+    auto* read = b.Var("read_tex", ty.ptr<handle>(ty.storage_texture(
+                                       core::type::TextureDimension::k2d,
+                                       core::TexelFormat::kFormatlessI32, core::Access::kRead)));
+    read->SetBindingPoint(0, 0);
+    auto* write = b.Var("write_tex", ty.ptr<handle>(ty.storage_texture(
+                                         core::type::TextureDimension::k2d,
+                                         core::TexelFormat::kFormatlessF32, core::Access::kWrite)));
+    write->SetBindingPoint(0, 1);
+    auto* read_write =
+        b.Var("read_write_tex", ty.ptr<handle>(ty.storage_texture(core::type::TextureDimension::k2d,
+                                                                  core::TexelFormat::kFormatlessU32,
+                                                                  core::Access::kReadWrite)));
+    read_write->SetBindingPoint(0, 2);
+    b.ir.root_block->Append(read);
+    b.ir.root_block->Append(write);
+    b.ir.root_block->Append(read_write);
+
+    auto* eb = b.ComputeFunction("main");
+    b.Append(eb->Block(), [&] {
+        b.Load(read);
+        b.Load(write);
+        b.Load(read_write);
+        b.Return(eb);
+    });
+
+    Options options;
+    options.bindings.storage_texture_formats = {
+        {{0, 0}, StorageTextureFormat::kR32Sint},
+        {{0, 1}, StorageTextureFormat::kRgba8Unorm},
+        {{0, 2}, StorageTextureFormat::kR32Uint},
+    };
+    auto result = Generate(options);
+    ASSERT_EQ(result, Success) << result.Failure().reason << output_.hlsl;
+    EXPECT_EQ(output_.hlsl, R"(
+Texture2D<int4> read_tex : register(t0);
+RWTexture2D<float4> write_tex : register(u1);
+RWTexture2D<uint4> read_write_tex : register(u2);
+[numthreads(1, 1, 1)]
+void main() {
+}
+
+)");
+}
+
+TEST_F(HlslWriterTest, VarFormatlessStorageTexture_MissingFormat) {
+    auto* texture = b.Var("texture", ty.ptr<handle>(ty.storage_texture(
+                                         core::type::TextureDimension::k2d,
+                                         core::TexelFormat::kFormatlessF32, core::Access::kWrite)));
+    texture->SetBindingPoint(0, 0);
+    b.ir.root_block->Append(texture);
+    auto* eb = b.ComputeFunction("main");
+    b.Append(eb->Block(), [&] {
+        b.Load(texture);
+        b.Return(eb);
+    });
+
+    auto result = Generate();
+    ASSERT_NE(result, Success);
+    EXPECT_NE(result.Failure().reason.find("missing exact format for formatless storage texture"),
+              std::string::npos);
+}
+
+TEST_F(HlslWriterTest, VarFormatlessStorageTexture_IncompatibleFormat) {
+    auto* texture = b.Var("texture", ty.ptr<handle>(ty.storage_texture(
+                                         core::type::TextureDimension::k2d,
+                                         core::TexelFormat::kFormatlessF32, core::Access::kWrite)));
+    texture->SetBindingPoint(0, 0);
+    b.ir.root_block->Append(texture);
+    auto* eb = b.ComputeFunction("main");
+    b.Append(eb->Block(), [&] {
+        b.Load(texture);
+        b.Return(eb);
+    });
+
+    Options options;
+    options.bindings.storage_texture_formats.emplace(BindingPoint{0, 0},
+                                                     StorageTextureFormat::kR32Uint);
+    auto result = Generate(options);
+    ASSERT_NE(result, Success);
+    EXPECT_NE(result.Failure().reason.find("is incompatible with texture_storage_2d<f32, write>"),
+              std::string::npos);
+}
+
 TEST_F(HlslWriterTest, VarUniform) {
     auto* s = b.Var("u", ty.ptr<uniform>(ty.vec4f()));
     s->SetBindingPoint(2, 1);

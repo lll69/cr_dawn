@@ -59,6 +59,8 @@ std::unordered_map<tint::OverrideId, double> BuildSubstituteOverridesTransformCo
     const EntryPointMetadata& metadata,
     const PipelineConstantEntries& constants);
 
+tint::StorageTextureFormat ToTintStorageTextureFormat(wgpu::TextureFormat format);
+
 namespace stream {
 // Uses tint::ForeachField when available to implement the stream::Stream trait for types.
 template <typename T>
@@ -155,6 +157,8 @@ tint::Bindings GenerateBindingRemapping(const PipelineLayoutBase* layout,
                     bindings.storage_texture.emplace(
                         srcBindingPoint,
                         BindingPointFor(group, bgl->AsBindingIndex(apiBindingIndex)));
+                    bindings.storage_texture_formats.emplace(
+                        srcBindingPoint, ToTintStorageTextureFormat(bindingInfo.format));
                 },
                 [&](const InputAttachmentBindingInfo&) {
                     bindings.input_attachment.emplace(

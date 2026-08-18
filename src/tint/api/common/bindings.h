@@ -31,6 +31,7 @@
 #include <unordered_map>
 
 #include "src/tint/api/common/binding_point.h"
+#include "src/tint/api/common/storage_texture_format.h"
 #include "src/tint/utils/reflection/reflection.h"
 
 namespace tint {
@@ -66,6 +67,7 @@ struct ExternalYCBCRTexture {
 };
 
 using BindingMap = std::unordered_map<BindingPoint, BindingPoint>;
+using StorageTextureFormatMap = std::unordered_map<BindingPoint, StorageTextureFormat>;
 using ExternalTextureBindings =
     std::unordered_map<BindingPoint,
                        std::variant<ExternalMultiplanarTexture, ExternalYCBCRTexture>>;
@@ -80,6 +82,8 @@ struct Bindings {
     BindingMap texture{};
     /// Storage texture bindings
     BindingMap storage_texture{};
+    /// Exact formats for formatless storage texture bindings
+    StorageTextureFormatMap storage_texture_formats{};
     /// Texel buffer bindings
     BindingMap texel_buffer{};
     /// Sampler bindings
@@ -95,6 +99,7 @@ struct Bindings {
                  storage,
                  texture,
                  storage_texture,
+                 storage_texture_formats,
                  texel_buffer,
                  sampler,
                  external_texture,

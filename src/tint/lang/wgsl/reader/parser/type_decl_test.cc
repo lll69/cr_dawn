@@ -538,6 +538,18 @@ TEST_F(WGSLParserTest, TypeDecl_Texture) {
     EXPECT_EQ(t.value->source.range, (Source::Range{{1u, 1u}, {1u, 18u}}));
 }
 
+TEST_F(WGSLParserTest, TypeDecl_FormatlessStorageTexture) {
+    auto p = parser("texture_storage_2d<f32, write>");
+
+    auto t = p->type_specifier();
+    EXPECT_TRUE(t.matched);
+    EXPECT_FALSE(t.errored);
+    ASSERT_NE(t.value, nullptr);
+
+    ast::CheckIdentifier(t.value, ast::Template("texture_storage_2d", "f32", "write"));
+    EXPECT_EQ(t.value->source.range, (Source::Range{{1u, 1u}, {1u, 31u}}));
+}
+
 TEST_F(WGSLParserTest, TypeDecl_Texture_Filterable) {
     auto p = parser("texture_cube<f32, filterable>");
 

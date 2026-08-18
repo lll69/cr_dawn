@@ -179,6 +179,9 @@ class State {
     /// Set of enable directives emitted.
     Hashset<wgsl::Extension, 4> enables_;
 
+    /// Set of requires directives emitted.
+    Hashset<wgsl::LanguageFeature, 4> requires_;
+
     /// Map of struct to output program name.
     Hashmap<const core::type::Struct*, Symbol, 8> structs_;
 
@@ -1006,6 +1009,12 @@ class State {
         }
     }
 
+    void Require(wgsl::LanguageFeature feature) {
+        if (requires_.Add(feature)) {
+            b.Require(feature);
+        }
+    }
+
     /// @param ty the type::Type
     /// @return an ast::Type from @p ty.
     /// @note May be a semantically-invalid placeholder type on error.
@@ -1060,6 +1069,10 @@ class State {
                 return b.ty.sampled_texture(t->Dim(), el);
             },
             [&](const core::type::StorageTexture* t) {
+                if (t->IsFormatless()) {
+                    Require(wgsl::LanguageFeature::kFormatlessStorageTextures);
+                    return b.ty.storage_texture(t->Dim(), Type(t->Type()), t->Access());
+                }
                 return b.ty.storage_texture(t->Dim(), t->TexelFormat(), t->Access());
             },
             [&](const core::type::Sampler* s) { return b.ty.sampler(s->Kind()); },

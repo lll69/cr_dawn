@@ -3416,6 +3416,40 @@ TEST_P(InspectorGetResourceBindingsTest_WithStorageTextureParams, Simple) {
     EXPECT_EQ(expected_kind, result[0].sampled_kind);
 }
 
+TEST_F(InspectorGetResourceBindingsTest, FormatlessStorageTextures) {
+    auto src = R"(
+requires formatless_storage_textures, readonly_and_readwrite_storage_textures;
+
+@group(0) @binding(0) var read_tex : texture_storage_2d<f32, read>;
+@group(0) @binding(1) var write_tex : texture_storage_2d<i32, write>;
+@group(0) @binding(2) var read_write_tex : texture_storage_2d<u32, read_write>;
+
+@compute @workgroup_size(1) fn ep() {
+  _ = textureLoad(read_tex, vec2i());
+  textureStore(write_tex, vec2i(), vec4i());
+  _ = textureLoad(read_write_tex, vec2i());
+  textureStore(read_write_tex, vec2i(), vec4u());
+}
+)";
+    Inspector& inspector = Initialize(src);
+
+    auto result = inspector.GetResourceBindings("ep");
+    ASSERT_FALSE(inspector.has_error()) << inspector.error();
+    ASSERT_EQ(3u, result.size());
+
+    EXPECT_EQ(ResourceBinding::ResourceType::kReadOnlyStorageTexture, result[0].resource_type);
+    EXPECT_EQ(ResourceBinding::TexelFormat::kNone, result[0].image_format);
+    EXPECT_EQ(ResourceBinding::SampledKind::kFloat, result[0].sampled_kind);
+
+    EXPECT_EQ(ResourceBinding::ResourceType::kWriteOnlyStorageTexture, result[1].resource_type);
+    EXPECT_EQ(ResourceBinding::TexelFormat::kNone, result[1].image_format);
+    EXPECT_EQ(ResourceBinding::SampledKind::kSInt, result[1].sampled_kind);
+
+    EXPECT_EQ(ResourceBinding::ResourceType::kReadWriteStorageTexture, result[2].resource_type);
+    EXPECT_EQ(ResourceBinding::TexelFormat::kNone, result[2].image_format);
+    EXPECT_EQ(ResourceBinding::SampledKind::kUInt, result[2].sampled_kind);
+}
+
 INSTANTIATE_TEST_SUITE_P(
     InspectorGetResourceBindingsTest,
     InspectorGetResourceBindingsTest_WithStorageTextureParams,

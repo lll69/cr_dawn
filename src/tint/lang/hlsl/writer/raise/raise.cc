@@ -54,6 +54,7 @@
 #include "src/tint/lang/core/ir/transform/signed_integer_polyfill.h"
 #include "src/tint/lang/core/ir/transform/single_entry_point.h"
 #include "src/tint/lang/core/ir/transform/substitute_overrides.h"
+#include "src/tint/lang/core/ir/transform/substitute_storage_texture_formats.h"
 #include "src/tint/lang/core/ir/transform/value_to_let.h"
 #include "src/tint/lang/core/ir/transform/vectorize_scalar_matrix_constructors.h"
 #include "src/tint/lang/core/ir/transform/zero_init_workgroup_memory.h"
@@ -86,6 +87,8 @@ Result<SuccessType> Raise(core::ir::Module& module, const Options& options) {
 
     TINT_CHECK_RESULT(
         core::ir::transform::SubstituteOverrides(module, options.substitute_overrides_config));
+    TINT_CHECK_RESULT(core::ir::transform::SubstituteStorageTextureFormats(
+        module, options.bindings.storage_texture_formats));
 
     TINT_CHECK_RESULT(core::ir::transform::PropagateBufferSizes(module));
 

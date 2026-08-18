@@ -321,6 +321,7 @@ using OverridesMap = absl::flat_hash_map<std::string, Override>;
     X(bool, usesWorkgroupIndex)                                                                   \
     X(bool, usesTextureLoadWithDepthTexture)                                                      \
     X(bool, usesDepthTextureWithNonComparisonSampler)                                             \
+    X(bool, usesFormatlessStorageTexture)                                                         \
     X(bool, usesSubgroupMatrix)                                                                   \
     X(bool, usesFineDerivativeBuiltin)                                                            \
     X(bool, usesResourceTable)                                                                    \

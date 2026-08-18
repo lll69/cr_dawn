@@ -178,6 +178,9 @@ ResourceBinding::TexelFormat TypeTexelFormatToResourceBindingTexelFormat(
             return ResourceBinding::TexelFormat::kRgba32Float;
         case core::TexelFormat::kR8Unorm:
             return ResourceBinding::TexelFormat::kR8Unorm;
+        case core::TexelFormat::kFormatlessF32:
+        case core::TexelFormat::kFormatlessI32:
+        case core::TexelFormat::kFormatlessU32:
         case core::TexelFormat::kUndefined:
             return ResourceBinding::TexelFormat::kNone;
     }

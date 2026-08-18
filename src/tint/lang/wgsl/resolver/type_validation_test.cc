@@ -1175,6 +1175,99 @@ INSTANTIATE_TEST_SUITE_P(ResolverTypeValidationTest,
                          StorageTextureFormatTest,
                          testing::ValuesIn(format_cases));
 
+TEST_F(ResolverTest, FormatlessStorageTexture_AllFamiliesAndAccessModes) {
+    Require(wgsl::LanguageFeature::kFormatlessStorageTextures);
+
+    struct Case {
+        ast::Type type;
+        core::TexelFormat format;
+        core::Access access;
+    };
+    Vector<Case, 9> cases{
+        {ty.f32(), core::TexelFormat::kFormatlessF32, core::Access::kRead},
+        {ty.f32(), core::TexelFormat::kFormatlessF32, core::Access::kWrite},
+        {ty.f32(), core::TexelFormat::kFormatlessF32, core::Access::kReadWrite},
+        {ty.i32(), core::TexelFormat::kFormatlessI32, core::Access::kRead},
+        {ty.i32(), core::TexelFormat::kFormatlessI32, core::Access::kWrite},
+        {ty.i32(), core::TexelFormat::kFormatlessI32, core::Access::kReadWrite},
+        {ty.u32(), core::TexelFormat::kFormatlessU32, core::Access::kRead},
+        {ty.u32(), core::TexelFormat::kFormatlessU32, core::Access::kWrite},
+        {ty.u32(), core::TexelFormat::kFormatlessU32, core::Access::kReadWrite},
+    };
+
+    Vector<const ast::Var*, 9> vars;
+    for (uint32_t i = 0; i < cases.Length(); i++) {
+        auto& c = cases[i];
+        vars.Push(GlobalVar("t" + std::to_string(i),
+                            ty.storage_texture(core::type::TextureDimension::k2d, c.type, c.access),
+                            Group(0_a), Binding(AInt(i))));
+    }
+
+    ASSERT_TRUE(r()->Resolve()) << r()->error();
+    for (uint32_t i = 0; i < cases.Length(); i++) {
+        auto* storage = TypeOf(vars[i])->UnwrapRef()->As<core::type::StorageTexture>();
+        ASSERT_NE(storage, nullptr);
+        EXPECT_TRUE(storage->IsFormatless());
+        EXPECT_EQ(storage->TexelFormat(), cases[i].format);
+        EXPECT_EQ(storage->Access(), cases[i].access);
+        EXPECT_EQ(storage->Dim(), core::type::TextureDimension::k2d);
+    }
+}
+
+TEST_F(ResolverTest, FormatlessStorageTexture_AllDimensions) {
+    Require(wgsl::LanguageFeature::kFormatlessStorageTextures);
+
+    auto* t1d = GlobalVar(
+        "t1d",
+        ty.storage_texture(core::type::TextureDimension::k1d, ty.f32(), core::Access::kWrite),
+        Group(0_a), Binding(0_a));
+    auto* t2d = GlobalVar(
+        "t2d",
+        ty.storage_texture(core::type::TextureDimension::k2d, ty.f32(), core::Access::kWrite),
+        Group(0_a), Binding(1_a));
+    auto* t2da = GlobalVar(
+        "t2da",
+        ty.storage_texture(core::type::TextureDimension::k2dArray, ty.f32(), core::Access::kWrite),
+        Group(0_a), Binding(2_a));
+    auto* t3d = GlobalVar(
+        "t3d",
+        ty.storage_texture(core::type::TextureDimension::k3d, ty.f32(), core::Access::kWrite),
+        Group(0_a), Binding(3_a));
+
+    ASSERT_TRUE(r()->Resolve()) << r()->error();
+    EXPECT_EQ(TypeOf(t1d)->UnwrapRef()->As<core::type::StorageTexture>()->Dim(),
+              core::type::TextureDimension::k1d);
+    EXPECT_EQ(TypeOf(t2d)->UnwrapRef()->As<core::type::StorageTexture>()->Dim(),
+              core::type::TextureDimension::k2d);
+    EXPECT_EQ(TypeOf(t2da)->UnwrapRef()->As<core::type::StorageTexture>()->Dim(),
+              core::type::TextureDimension::k2dArray);
+    EXPECT_EQ(TypeOf(t3d)->UnwrapRef()->As<core::type::StorageTexture>()->Dim(),
+              core::type::TextureDimension::k3d);
+}
+
+TEST_F(ResolverTest, FormatlessStorageTexture_RequiresGuard) {
+    GlobalVar("t",
+              ty.storage_texture(core::type::TextureDimension::k2d, ty.f32(), core::Access::kWrite),
+              Group(0_a), Binding(0_a));
+
+    EXPECT_FALSE(r()->Resolve());
+    EXPECT_THAT(r()->error(), testing::HasSubstr("formatless storage texture types require "
+                                                 "'requires formatless_storage_textures"));
+}
+
+TEST_F(ResolverTest, FormatlessStorageTexture_InvalidFamily) {
+    Require(wgsl::LanguageFeature::kFormatlessStorageTextures);
+    GlobalVar(
+        "t",
+        ty.storage_texture(core::type::TextureDimension::k2d, ty.bool_(), core::Access::kWrite),
+        Group(0_a), Binding(0_a));
+
+    EXPECT_FALSE(r()->Resolve());
+    EXPECT_THAT(
+        r()->error(),
+        testing::HasSubstr("formatless storage texture texel type must be 'f32', 'i32' or 'u32'"));
+}
+
 using StorageTextureAccessTest = ResolverTest;
 
 TEST_F(StorageTextureAccessTest, MissingTemplates) {

@@ -47,6 +47,28 @@ namespace tint::glsl::writer {
 
 namespace {
 
+bool IsSupportedReadWriteStorageTextureFormat(core::TexelFormat format) {
+    switch (format) {
+        case core::TexelFormat::kR32Float:
+        case core::TexelFormat::kR32Sint:
+        case core::TexelFormat::kR32Uint:
+            return true;
+        default:
+            return false;
+    }
+}
+
+bool IsSupportedReadWriteStorageTextureFormat(StorageTextureFormat format) {
+    switch (format) {
+        case StorageTextureFormat::kR32Float:
+        case StorageTextureFormat::kR32Sint:
+        case StorageTextureFormat::kR32Uint:
+            return true;
+        default:
+            return false;
+    }
+}
+
 Result<SuccessType> CanGenerate(const core::ir::Module& ir, const Options& options) {
     // Check for unsupported types.
     for (auto* ty : ir.Types()) {
@@ -121,13 +143,23 @@ Result<SuccessType> CanGenerate(const core::ir::Module& ir, const Options& optio
             if (options.version.IsES()) {
                 if (auto* st = handle_type->As<core::type::StorageTexture>()) {
                     if (st->Access() == core::Access::kReadWrite) {
-                        switch (st->TexelFormat()) {
-                            case core::TexelFormat::kR32Float:
-                            case core::TexelFormat::kR32Sint:
-                            case core::TexelFormat::kR32Uint:
-                                break;
-                            default:
-                                return Failure("unsupported read-write storage texture format");
+                        bool supported =
+                            IsSupportedReadWriteStorageTextureFormat(st->TexelFormat());
+                        if (st->IsFormatless()) {
+                            if (auto binding_point = var->BindingPoint()) {
+                                auto format =
+                                    options.bindings.storage_texture_formats.find(*binding_point);
+                                if (format == options.bindings.storage_texture_formats.end()) {
+                                    // SubstituteStorageTextureFormats will produce the missing
+                                    // format diagnostic during Raise.
+                                    continue;
+                                }
+                                supported =
+                                    IsSupportedReadWriteStorageTextureFormat(format->second);
+                            }
+                        }
+                        if (!supported) {
+                            return Failure("unsupported read-write storage texture format");
                         }
                     }
                 }

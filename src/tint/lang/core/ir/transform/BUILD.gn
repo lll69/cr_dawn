@@ -112,6 +112,8 @@ libtint_source_set("transform") {
     "std140.h",
     "substitute_overrides.cc",
     "substitute_overrides.h",
+    "substitute_storage_texture_formats.cc",
+    "substitute_storage_texture_formats.h",
     "value_to_let.cc",
     "value_to_let.h",
     "vectorize_scalar_matrix_constructors.cc",

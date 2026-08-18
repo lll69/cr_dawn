@@ -1847,6 +1847,9 @@ bool Converter::Convert(wgpu::WGSLLanguageFeatureName& out, interop::WGSLLanguag
         case interop::WGSLLanguageFeatureName::kReadonlyAndReadwriteStorageTextures:
             out = wgpu::WGSLLanguageFeatureName::ReadonlyAndReadwriteStorageTextures;
             return true;
+        case interop::WGSLLanguageFeatureName::kFormatlessStorageTextures:
+            out = wgpu::WGSLLanguageFeatureName::FormatlessStorageTextures;
+            return true;
         case interop::WGSLLanguageFeatureName::kPacked4X8IntegerDotProduct:
             out = wgpu::WGSLLanguageFeatureName::Packed4x8IntegerDotProduct;
             return true;
@@ -1903,6 +1906,9 @@ bool Converter::Convert(interop::WGSLLanguageFeatureName& out, wgpu::WGSLLanguag
     switch (in) {
         case wgpu::WGSLLanguageFeatureName::ReadonlyAndReadwriteStorageTextures:
             out = interop::WGSLLanguageFeatureName::kReadonlyAndReadwriteStorageTextures;
+            return true;
+        case wgpu::WGSLLanguageFeatureName::FormatlessStorageTextures:
+            out = interop::WGSLLanguageFeatureName::kFormatlessStorageTextures;
             return true;
         case wgpu::WGSLLanguageFeatureName::Packed4x8IntegerDotProduct:
             out = interop::WGSLLanguageFeatureName::kPacked4X8IntegerDotProduct;

@@ -33,6 +33,7 @@
     X(kPacked4X8IntegerDotProduct, Packed4x8IntegerDotProduct)                     \
     X(kPointerCompositeAccess, PointerCompositeAccess)                             \
     X(kReadonlyAndReadwriteStorageTextures, ReadonlyAndReadwriteStorageTextures)   \
+    X(kFormatlessStorageTextures, FormatlessStorageTextures)                       \
     X(kUnrestrictedPointerParameters, UnrestrictedPointerParameters)               \
     X(kSizedBindingArray, SizedBindingArray)                                       \
     X(kTexelBuffers, TexelBuffers)                                                 \

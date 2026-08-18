@@ -550,6 +550,10 @@ ResultOrError<Ref<PipelineLayoutBase>> PipelineLayoutBase::CreateDefault(
         DAWN_INVALID_IF(
             metadata.usesPixelLocal,
             "Implicit layouts are not supported for entry-points using `pixel_local` blocks.");
+        DAWN_INVALID_IF(metadata.usesFormatlessStorageTexture,
+                        "Implicit layouts are not supported for entry-points using formatless "
+                        "storage textures because an explicit bind group layout storage texture "
+                        "format is required.");
 
         for (auto [group, groupBindings] : Enumerate(metadata.bindings)) {
             for (const auto& [bindingNumber, shaderBinding] : groupBindings) {

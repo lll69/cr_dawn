@@ -3120,6 +3120,9 @@ class Printer {
             case core::TexelFormat::kRg11B10Ufloat:
                 module_.PushCapability(SpvCapabilityStorageImageExtendedFormats);
                 return SpvImageFormatR11fG11fB10f;
+            case core::TexelFormat::kFormatlessF32:
+            case core::TexelFormat::kFormatlessI32:
+            case core::TexelFormat::kFormatlessU32:
             case core::TexelFormat::kUndefined:
                 return SpvImageFormatUnknown;
         }

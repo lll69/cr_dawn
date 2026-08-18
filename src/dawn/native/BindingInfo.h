@@ -29,6 +29,7 @@
 #define SRC_DAWN_NATIVE_BINDINGINFO_H_
 
 #include <cstdint>
+#include <optional>
 #include <utility>
 #include <variant>
 #include <vector>
@@ -95,7 +96,8 @@ DAWN_SERIALIZABLE(struct, TextureBindingInfo, TEXTURE_BINDING_INFO_MEMBER) {
 #define STORAGE_TEXTURE_BINDING_INFO_MEMBER(X)   \
     X(wgpu::TextureFormat, format)               \
     X(wgpu::TextureViewDimension, viewDimension) \
-    X(wgpu::StorageTextureAccess, access)
+    X(wgpu::StorageTextureAccess, access)        \
+    X(std::optional<TextureComponentType>, formatlessComponentType)
 DAWN_SERIALIZABLE(struct, StorageTextureBindingInfo, STORAGE_TEXTURE_BINDING_INFO_MEMBER) {
     static StorageTextureBindingInfo From(const StorageTextureBindingLayout& layout);
 };

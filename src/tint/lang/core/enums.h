@@ -263,6 +263,9 @@ constexpr std::string_view kSubgroupMatrixKindStrings[] = {
 /// Enumerator of texel formats
 enum class TexelFormat : uint8_t {
     kUndefined,
+    kFormatlessF32,  // Tint-internal enum entry - not parsed
+    kFormatlessI32,  // Tint-internal enum entry - not parsed
+    kFormatlessU32,  // Tint-internal enum entry - not parsed
     kBgra8Unorm,
     kR16Float,
     kR16Sint,

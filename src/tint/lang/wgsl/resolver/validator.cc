@@ -389,7 +389,7 @@ bool Validator::StorageTexture(const core::type::StorageTexture* t, const Source
         return false;
     }
 
-    if (!IsValidStorageTextureTexelFormat(t->TexelFormat())) {
+    if (!t->IsFormatless() && !IsValidStorageTextureTexelFormat(t->TexelFormat())) {
         AddError(source) << "image format must be one of the texel formats specified for storage "
                             "textures in https://gpuweb.github.io/gpuweb/wgsl/#texel-formats";
         return false;

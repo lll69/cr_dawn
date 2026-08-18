@@ -105,6 +105,8 @@ TEST_F(WGSLFeatureValidationTest, HasFeatureDefaultInstance) {
         wgpu::WGSLLanguageFeatureName::ChromiumTestingExperimental));
     ASSERT_FALSE(instance.HasWGSLLanguageFeature(
         wgpu::WGSLLanguageFeatureName::ChromiumTestingUnsafeExperimental));
+    ASSERT_FALSE(
+        instance.HasWGSLLanguageFeature(wgpu::WGSLLanguageFeatureName::FormatlessStorageTextures));
     ASSERT_FALSE(instance.HasWGSLLanguageFeature(
         wgpu::WGSLLanguageFeatureName::ChromiumTestingUnimplemented));
 
@@ -127,6 +129,8 @@ TEST_F(WGSLFeatureValidationTest, HasFeatureExposeExperimental) {
     // Unsafe and unimplemented features are not present.
     ASSERT_FALSE(instance.HasWGSLLanguageFeature(
         wgpu::WGSLLanguageFeatureName::ChromiumTestingUnsafeExperimental));
+    ASSERT_FALSE(
+        instance.HasWGSLLanguageFeature(wgpu::WGSLLanguageFeatureName::FormatlessStorageTextures));
     ASSERT_FALSE(instance.HasWGSLLanguageFeature(
         wgpu::WGSLLanguageFeatureName::ChromiumTestingUnimplemented));
 
@@ -147,6 +151,8 @@ TEST_F(WGSLFeatureValidationTest, HasFeatureAllowUnsafeInstance) {
         wgpu::WGSLLanguageFeatureName::ChromiumTestingExperimental));
     ASSERT_TRUE(instance.HasWGSLLanguageFeature(
         wgpu::WGSLLanguageFeatureName::ChromiumTestingUnsafeExperimental));
+    ASSERT_TRUE(
+        instance.HasWGSLLanguageFeature(wgpu::WGSLLanguageFeatureName::FormatlessStorageTextures));
 
     // Unimplemented features are not present.
     ASSERT_FALSE(instance.HasWGSLLanguageFeature(

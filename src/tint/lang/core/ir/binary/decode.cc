@@ -1718,6 +1718,12 @@ struct Decoder {
         }
 
         switch (in) {
+            case pb::TexelFormat::formatless_f32:
+                return core::TexelFormat::kFormatlessF32;
+            case pb::TexelFormat::formatless_i32:
+                return core::TexelFormat::kFormatlessI32;
+            case pb::TexelFormat::formatless_u32:
+                return core::TexelFormat::kFormatlessU32;
             case pb::TexelFormat::bgra8_unorm:
                 return core::TexelFormat::kBgra8Unorm;
             case pb::TexelFormat::r8_unorm:

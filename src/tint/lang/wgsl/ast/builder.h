@@ -1154,6 +1154,24 @@ class Builder {
                              core::TexelFormat format,
                              core::Access access) const;
 
+        /// @param dims the dimensionality of the texture
+        /// @param subtype the generic texel value type
+        /// @param access the access control of the texture
+        /// @returns the formatless storage texture
+        Type storage_texture(core::type::TextureDimension dims,
+                             Type subtype,
+                             core::Access access) const;
+
+        /// @param source the Source of the node
+        /// @param dims the dimensionality of the texture
+        /// @param subtype the generic texel value type
+        /// @param access the access control of the texture
+        /// @returns the formatless storage texture
+        Type storage_texture(const Source& source,
+                             core::type::TextureDimension dims,
+                             Type subtype,
+                             core::Access access) const;
+
         /// @param format the texel format
         /// @param access the access control
         /// @returns the texel buffer

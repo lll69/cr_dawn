@@ -40,6 +40,7 @@ FeatureStatus GetLanguageFeatureStatus(LanguageFeature f) {
         case LanguageFeature::kTexelBuffers:
         case LanguageFeature::kFragmentDepth:
         case LanguageFeature::kSwizzleAssignment:
+        case LanguageFeature::kFormatlessStorageTextures:
             return FeatureStatus::kUnsafeExperimental;
 
             ////////////////////////////////////////////////////////////////////

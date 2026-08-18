@@ -142,6 +142,9 @@ struct State {
             // Unknown formats can only use relaxed precision if their usages allow for it.
             // This covers sampled textures, where we can use relaxed precision if all sample and
             // fetch results are immediately converted to f16 types before use.
+            case core::TexelFormat::kFormatlessF32:
+            case core::TexelFormat::kFormatlessI32:
+            case core::TexelFormat::kFormatlessU32:
             case core::TexelFormat::kUndefined:
                 if (all_usages_support_relaxed_precision) {
                     decorations.Add(value);

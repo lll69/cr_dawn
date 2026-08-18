@@ -4658,7 +4658,8 @@
             {"value": 6, "name": "texel buffers", "jsrepr": "'texel_buffers'", "tags": ["dawn"]},
             {"value": 7, "name": "chromium print", "jsrepr": "'chromium_print'", "tags": ["dawn"]},
             {"value": 8, "name": "fragment depth", "jsrepr": "'fragment_depth'", "tags": ["dawn"]},
-            {"value": 9, "name": "swizzle assignment", "jsrepr": "'swizzle_assignment'", "tags": ["dawn"]}
+            {"value": 9, "name": "swizzle assignment", "jsrepr": "'swizzle_assignment'", "tags": ["dawn"]},
+            {"value": 10, "name": "formatless storage textures", "jsrepr": "'formatless_storage_textures'", "tags": ["dawn"]}
         ]
     },
     "whole size" : {

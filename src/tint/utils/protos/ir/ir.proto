@@ -598,6 +598,9 @@ enum TexelFormat {
     rg16_snorm = 37;
     rgba16_unorm = 38;
     rgba16_snorm = 39;
+    formatless_f32 = 40;
+    formatless_i32 = 41;
+    formatless_u32 = 42;
 }
 
 enum SamplerKind {

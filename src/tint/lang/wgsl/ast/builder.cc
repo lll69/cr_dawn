@@ -563,6 +563,31 @@ Type Builder::TypesBuilder::storage_texture(const Source& source,
     TINT_ICE() << "invalid storage_texture  dimensions: " << dims;
 }
 
+Type Builder::TypesBuilder::storage_texture(core::type::TextureDimension dims,
+                                            Type subtype,
+                                            core::Access access) const {
+    return storage_texture(builder->source_, dims, subtype, access);
+}
+
+Type Builder::TypesBuilder::storage_texture(const Source& source,
+                                            core::type::TextureDimension dims,
+                                            Type subtype,
+                                            core::Access access) const {
+    switch (dims) {
+        case core::type::TextureDimension::k1d:
+            return AsType(source, "texture_storage_1d", subtype, access);
+        case core::type::TextureDimension::k2d:
+            return AsType(source, "texture_storage_2d", subtype, access);
+        case core::type::TextureDimension::k2dArray:
+            return AsType(source, "texture_storage_2d_array", subtype, access);
+        case core::type::TextureDimension::k3d:
+            return AsType(source, "texture_storage_3d", subtype, access);
+        default:
+            break;
+    }
+    TINT_ICE() << "invalid storage_texture dimensions: " << dims;
+}
+
 Type Builder::TypesBuilder::texel_buffer(core::TexelFormat format, core::Access access) const {
     return texel_buffer(builder->source_, format, access);
 }

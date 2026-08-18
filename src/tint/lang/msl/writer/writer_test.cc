@@ -27,6 +27,7 @@
 
 #include "gmock/gmock.h"
 #include "src/tint/lang/core/type/sampled_texture.h"
+#include "src/tint/lang/core/type/storage_texture.h"
 #include "src/tint/lang/core/type/struct.h"
 #include "src/tint/lang/msl/validate/validate.h"
 #include "src/tint/lang/msl/writer/helper_test.h"
@@ -37,6 +38,78 @@ namespace {
 
 using namespace tint::core::fluent_types;     // NOLINT
 using namespace tint::core::number_suffixes;  // NOLINT
+
+TEST_F(MslWriterTest, FormatlessStorageTexture_Write) {
+    auto* texture_type = ty.storage_texture(
+        core::type::TextureDimension::k2d, core::TexelFormat::kFormatlessF32, core::Access::kWrite);
+    auto* texture = b.Var("texture", ty.ptr<handle>(texture_type));
+    texture->SetBindingPoint(0, 0);
+    mod.root_block->Append(texture);
+
+    auto* entry = b.ComputeFunction("entry");
+    b.Append(entry->Block(), [&] {
+        b.Call<void>(core::BuiltinFn::kTextureStore, b.Load(texture), b.Zero<vec2<i32>>(),
+                     b.Splat<vec4<f32>>(1_f));
+        b.Return(entry);
+    });
+
+    Options options;
+    options.bindings.storage_texture_formats.emplace(BindingPoint{0, 0},
+                                                     StorageTextureFormat::kRgba8Unorm);
+    auto result = Generate(options);
+    ASSERT_EQ(result, Success) << result.Failure() << output_.msl;
+    EXPECT_THAT(output_.msl, testing::HasSubstr("texture2d<float, access::write>"));
+    EXPECT_THAT(output_.msl, testing::HasSubstr(".write("));
+}
+
+TEST_F(MslWriterTest, FormatlessStorageTexture_Read) {
+    auto* texture_type = ty.storage_texture(core::type::TextureDimension::k2d,
+                                            core::TexelFormat::kFormatlessI32, core::Access::kRead);
+    auto* texture = b.Var("texture", ty.ptr<handle>(texture_type));
+    texture->SetBindingPoint(0, 0);
+    mod.root_block->Append(texture);
+
+    auto* entry = b.ComputeFunction("entry");
+    b.Append(entry->Block(), [&] {
+        b.Let("value", b.Call<vec4<i32>>(core::BuiltinFn::kTextureLoad, b.Load(texture),
+                                         b.Zero<vec2<i32>>()));
+        b.Return(entry);
+    });
+
+    Options options;
+    options.bindings.storage_texture_formats.emplace(BindingPoint{0, 0},
+                                                     StorageTextureFormat::kR32Sint);
+    auto result = Generate(options);
+    ASSERT_EQ(result, Success) << result.Failure() << output_.msl;
+    EXPECT_THAT(output_.msl, testing::HasSubstr("texture2d<int, access::read>"));
+    EXPECT_THAT(output_.msl, testing::HasSubstr(".read("));
+}
+
+TEST_F(MslWriterTest, FormatlessStorageTexture_ReadWrite) {
+    auto* texture_type =
+        ty.storage_texture(core::type::TextureDimension::k2d, core::TexelFormat::kFormatlessU32,
+                           core::Access::kReadWrite);
+    auto* texture = b.Var("texture", ty.ptr<handle>(texture_type));
+    texture->SetBindingPoint(0, 0);
+    mod.root_block->Append(texture);
+
+    auto* entry = b.ComputeFunction("entry");
+    b.Append(entry->Block(), [&] {
+        auto* handle = b.Load(texture);
+        auto* value = b.Call<vec4<u32>>(core::BuiltinFn::kTextureLoad, handle, b.Zero<vec2<i32>>());
+        b.Call<void>(core::BuiltinFn::kTextureStore, handle, b.Zero<vec2<i32>>(), value);
+        b.Return(entry);
+    });
+
+    Options options;
+    options.bindings.storage_texture_formats.emplace(BindingPoint{0, 0},
+                                                     StorageTextureFormat::kR32Uint);
+    auto result = Generate(options);
+    ASSERT_EQ(result, Success) << result.Failure() << output_.msl;
+    EXPECT_THAT(output_.msl, testing::HasSubstr("texture2d<uint, access::read_write>"));
+    EXPECT_THAT(output_.msl, testing::HasSubstr(".read("));
+    EXPECT_THAT(output_.msl, testing::HasSubstr(".write("));
+}
 
 TEST_F(MslWriterTest, WorkgroupAllocations_NoAllocations) {
     auto* var_a = b.Var("a", ty.ptr<workgroup, i32>());

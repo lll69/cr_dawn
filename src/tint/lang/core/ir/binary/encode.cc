@@ -992,6 +992,12 @@ struct Encoder {
 
     pb::TexelFormat TexelFormat(core::TexelFormat in) {
         switch (in) {
+            case core::TexelFormat::kFormatlessF32:
+                return pb::TexelFormat::formatless_f32;
+            case core::TexelFormat::kFormatlessI32:
+                return pb::TexelFormat::formatless_i32;
+            case core::TexelFormat::kFormatlessU32:
+                return pb::TexelFormat::formatless_u32;
             case core::TexelFormat::kBgra8Unorm:
                 return pb::TexelFormat::bgra8_unorm;
             case core::TexelFormat::kR32Float:

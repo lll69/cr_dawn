@@ -3037,8 +3037,34 @@ const core::type::StorageTexture* Resolver::StorageTexture(const ast::Identifier
     auto* tmpl_ident = TemplatedIdentifier(ident, 2);
     TINT_RET_IF(DAWN_UNLIKELY(!tmpl_ident));
 
-    auto format = sem_.GetTexelFormat(tmpl_ident->arguments[0]);
-    TINT_RET_IF(DAWN_UNLIKELY(format == core::TexelFormat::kUndefined));
+    core::TexelFormat format = core::TexelFormat::kUndefined;
+    auto* format_arg = sem_.Get(tmpl_ident->arguments[0]);
+    TINT_RET_IF(DAWN_UNLIKELY(!format_arg));
+    if (auto* texel_format = format_arg->As<sem::BuiltinEnumExpression<core::TexelFormat>>()) {
+        format = texel_format->Value();
+    } else if (auto* type = format_arg->As<sem::TypeExpression>()) {
+        if (!required_features_.Contains(wgsl::LanguageFeature::kFormatlessStorageTextures)) {
+            AddError(tmpl_ident->arguments[0])
+                << "formatless storage texture types require "
+                << style::Code("requires formatless_storage_textures;");
+            return nullptr;
+        }
+        if (type->Type()->Is<core::type::F32>()) {
+            format = core::TexelFormat::kFormatlessF32;
+        } else if (type->Type()->Is<core::type::I32>()) {
+            format = core::TexelFormat::kFormatlessI32;
+        } else if (type->Type()->Is<core::type::U32>()) {
+            format = core::TexelFormat::kFormatlessU32;
+        } else {
+            AddError(tmpl_ident->arguments[0])
+                << "formatless storage texture texel type must be " << style::Type("f32") << ", "
+                << style::Type("i32") << " or " << style::Type("u32");
+            return nullptr;
+        }
+    } else {
+        sem_.AsTexelFormat(format_arg);
+        return nullptr;
+    }
 
     auto access = sem_.GetAccess(tmpl_ident->arguments[1]);
     TINT_RET_IF(DAWN_UNLIKELY(access == core::Access::kUndefined));
@@ -4108,6 +4134,7 @@ bool Resolver::Requires(const ast::Requires* req) {
                           << " is not allowed in the current environment";
             return false;
         }
+        required_features_.Add(feature);
     }
     return true;
 }

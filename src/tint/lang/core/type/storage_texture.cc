@@ -49,6 +49,17 @@ StorageTexture::StorageTexture(TextureDimension dim,
 
 StorageTexture::~StorageTexture() = default;
 
+bool StorageTexture::IsFormatless() const {
+    switch (texel_format_) {
+        case core::TexelFormat::kFormatlessF32:
+        case core::TexelFormat::kFormatlessI32:
+        case core::TexelFormat::kFormatlessU32:
+            return true;
+        default:
+            return false;
+    }
+}
+
 bool StorageTexture::Equals(const UniqueNode& other) const {
     if (auto* o = other.As<StorageTexture>()) {
         return o->Dim() == Dim() && o->texel_format_ == texel_format_ && o->access_ == access_;
@@ -58,7 +69,13 @@ bool StorageTexture::Equals(const UniqueNode& other) const {
 
 std::string StorageTexture::FriendlyName() const {
     StringStream out;
-    out << "texture_storage_" << Dim() << "<" << texel_format_ << ", " << access_ << ">";
+    out << "texture_storage_" << Dim() << "<";
+    if (IsFormatless()) {
+        out << subtype_->FriendlyName();
+    } else {
+        out << texel_format_;
+    }
+    out << ", " << access_ << ">";
     return out.str();
 }
 

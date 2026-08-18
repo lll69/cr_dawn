@@ -386,6 +386,35 @@ void main() {
 )");
 }
 
+TEST_F(GlslWriterTest, VarHandleFormatlessStorageTexture) {
+    core::ir::Var* v = nullptr;
+    b.Append(b.ir.root_block, [&] {
+        v = b.Var("v", ty.ptr(core::AddressSpace::kHandle,
+                              ty.storage_texture(core::type::TextureDimension::k2d,
+                                                 core::TexelFormat::kFormatlessI32,
+                                                 core::Access::kWrite)));
+        v->SetBindingPoint(0, 1);
+    });
+
+    auto* eb = b.ComputeFunction("main");
+    b.Append(eb->Block(), [&] {
+        b.Load(v);
+        b.Return(eb);
+    });
+
+    Options options;
+    options.bindings.storage_texture_formats.emplace(BindingPoint{0, 1},
+                                                     StorageTextureFormat::kRgba8Sint);
+    auto result = Generate(options);
+    ASSERT_EQ(result, Success) << result.Failure().reason << output_.glsl;
+    EXPECT_EQ(output_.glsl, GlslHeader() + R"(
+layout(binding = 1, rgba8i) uniform highp writeonly iimage2D v;
+layout(local_size_x = 1, local_size_y = 1, local_size_z = 1) in;
+void main() {
+}
+)");
+}
+
 TEST_F(GlslWriterTest, VarHandleDepthTexture) {
     core::ir::Var* v = nullptr;
     b.Append(b.ir.root_block, [&] {

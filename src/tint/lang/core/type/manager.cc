@@ -66,6 +66,7 @@ Manager::~Manager() = default;
 
 const Type* Manager::SubtypeFor(core::TexelFormat format) {
     switch (format) {
+        case core::TexelFormat::kFormatlessU32:
         case core::TexelFormat::kR8Uint:
         case core::TexelFormat::kRg8Uint:
         case core::TexelFormat::kRgba8Uint:
@@ -79,6 +80,7 @@ const Type* Manager::SubtypeFor(core::TexelFormat format) {
             return u32();
         }
 
+        case core::TexelFormat::kFormatlessI32:
         case core::TexelFormat::kR8Sint:
         case core::TexelFormat::kRg8Sint:
         case core::TexelFormat::kRgba8Sint:
@@ -91,6 +93,7 @@ const Type* Manager::SubtypeFor(core::TexelFormat format) {
             return i32();
         }
 
+        case core::TexelFormat::kFormatlessF32:
         case core::TexelFormat::kR8Unorm:
         case core::TexelFormat::kR8Snorm:
         case core::TexelFormat::kRg8Unorm:

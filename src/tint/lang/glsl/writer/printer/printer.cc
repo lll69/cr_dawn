@@ -1376,6 +1376,9 @@ class Printer : public tint::TextGenerator {
                 case core::TexelFormat::kRgba16Snorm:
                     out << "rgba16_snorm";
                     break;
+                case core::TexelFormat::kFormatlessF32:
+                case core::TexelFormat::kFormatlessI32:
+                case core::TexelFormat::kFormatlessU32:
                 case core::TexelFormat::kUndefined:
                     TINT_IR_UNREACHABLE(ir_) << "invalid texel format";
             }

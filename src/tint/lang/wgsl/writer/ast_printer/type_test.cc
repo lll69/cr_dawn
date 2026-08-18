@@ -458,6 +458,18 @@ INSTANTIATE_TEST_SUITE_P(
         StorageTextureData{core::TexelFormat::kRgba8Sint, core::type::TextureDimension::k3d,
                            core::Access::kWrite, "texture_storage_3d<rgba8sint, write>"}));
 
+TEST_F(WgslASTPrinterTest, EmitType_FormatlessStorageTexture) {
+    Require(wgsl::LanguageFeature::kFormatlessStorageTextures);
+    auto s = ty.storage_texture(core::type::TextureDimension::k2d, ty.f32(), core::Access::kWrite);
+    auto type = GlobalVar("g", s, Binding(1_a), Group(2_a))->type;
+
+    ASTPrinter& gen = Build();
+    StringStream out;
+    gen.EmitExpression(out, type);
+    EXPECT_THAT(gen.Diagnostics(), testing::IsEmpty());
+    EXPECT_EQ(out.str(), "texture_storage_2d<f32, write>");
+}
+
 struct ImageFormatData {
     core::TexelFormat fmt;
     const char* name;

@@ -357,6 +357,9 @@ void ASTPrinter::EmitFunction(const ast::Function* func) {
 
 void ASTPrinter::EmitImageFormat(StringStream& out, const core::TexelFormat fmt) {
     switch (fmt) {
+        case core::TexelFormat::kFormatlessF32:
+        case core::TexelFormat::kFormatlessI32:
+        case core::TexelFormat::kFormatlessU32:
         case core::TexelFormat::kUndefined:
             diagnostics_.AddError(Source{}) << "unknown image format";
             break;

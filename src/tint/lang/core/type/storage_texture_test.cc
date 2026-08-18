@@ -114,6 +114,26 @@ TEST_F(StorageTextureTest, FriendlyName) {
     EXPECT_EQ(s->FriendlyName(), "texture_storage_2d_array<rgba32float, read_write>");
 }
 
+TEST_F(StorageTextureTest, Formatless) {
+    Manager ty;
+    auto* f32 = ty.storage_texture(TextureDimension::k2d, core::TexelFormat::kFormatlessF32,
+                                   core::Access::kWrite);
+    auto* i32 = ty.storage_texture(TextureDimension::k2d, core::TexelFormat::kFormatlessI32,
+                                   core::Access::kRead);
+    auto* u32 = ty.storage_texture(TextureDimension::k2d, core::TexelFormat::kFormatlessU32,
+                                   core::Access::kReadWrite);
+
+    EXPECT_TRUE(f32->IsFormatless());
+    EXPECT_TRUE(i32->IsFormatless());
+    EXPECT_TRUE(u32->IsFormatless());
+    EXPECT_TRUE(f32->Type()->Is<core::type::F32>());
+    EXPECT_TRUE(i32->Type()->Is<core::type::I32>());
+    EXPECT_TRUE(u32->Type()->Is<core::type::U32>());
+    EXPECT_EQ(f32->FriendlyName(), "texture_storage_2d<f32, write>");
+    EXPECT_EQ(i32->FriendlyName(), "texture_storage_2d<i32, read>");
+    EXPECT_EQ(u32->FriendlyName(), "texture_storage_2d<u32, read_write>");
+}
+
 TEST_F(StorageTextureTest, F32) {
     Manager ty;
     auto* s = ty.storage_texture(TextureDimension::k2dArray, core::TexelFormat::kRgba32Float,

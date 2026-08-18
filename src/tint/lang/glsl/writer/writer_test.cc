@@ -27,6 +27,7 @@
 
 #include "gmock/gmock.h"
 #include "src/tint/lang/core/type/sampled_texture.h"
+#include "src/tint/lang/core/type/storage_texture.h"
 #include "src/tint/lang/core/type/struct.h"
 #include "src/tint/lang/glsl/writer/helper_test.h"
 #include "src/tint/utils/internal_limits.h"
@@ -191,6 +192,57 @@ TEST_F(GlslWriterTest, CanGenerate_TexelBufferUnsupported) {
     ASSERT_NE(result, Success);
     EXPECT_THAT(result.Failure().reason,
                 testing::HasSubstr("texel buffers are not supported by the GLSL backend"));
+}
+
+TEST_F(GlslWriterTest, CanGenerate_FormatlessReadWriteStorageTexture_R32Uint) {
+    auto* texture_type =
+        ty.storage_texture(core::type::TextureDimension::k2d, core::TexelFormat::kFormatlessU32,
+                           core::Access::kReadWrite);
+    auto* texture = b.Var("texture", ty.ptr<handle>(texture_type));
+    texture->SetBindingPoint(0, 0);
+    mod.root_block->Append(texture);
+
+    auto* entry = b.ComputeFunction("main");
+    b.Append(entry->Block(), [&] {
+        auto* handle = b.Load(texture);
+        auto* value = b.Call<vec4<u32>>(core::BuiltinFn::kTextureLoad, handle, b.Zero<vec2<i32>>());
+        b.Call<void>(core::BuiltinFn::kTextureStore, handle, b.Zero<vec2<i32>>(), value);
+        b.Return(entry);
+    });
+
+    Options options;
+    options.version = Version(Version::Standard::kES, 3, 1);
+    options.bindings.storage_texture_formats.emplace(BindingPoint{0, 0},
+                                                     StorageTextureFormat::kR32Uint);
+    auto result = Generate(options);
+    ASSERT_EQ(result, Success) << result.Failure().reason << output_.glsl;
+    EXPECT_THAT(output_.glsl, testing::HasSubstr("r32ui"));
+    EXPECT_THAT(output_.glsl, testing::HasSubstr("imageLoad"));
+    EXPECT_THAT(output_.glsl, testing::HasSubstr("imageStore"));
+}
+
+TEST_F(GlslWriterTest, CanGenerate_FormatlessReadWriteStorageTexture_NonR32) {
+    auto* texture_type =
+        ty.storage_texture(core::type::TextureDimension::k2d, core::TexelFormat::kFormatlessU32,
+                           core::Access::kReadWrite);
+    auto* texture = b.Var("texture", ty.ptr<handle>(texture_type));
+    texture->SetBindingPoint(0, 0);
+    mod.root_block->Append(texture);
+
+    auto* entry = b.ComputeFunction("main");
+    b.Append(entry->Block(), [&] {
+        b.Let("texture", texture);
+        b.Return(entry);
+    });
+
+    Options options;
+    options.version = Version(Version::Standard::kES, 3, 1);
+    options.bindings.storage_texture_formats.emplace(BindingPoint{0, 0},
+                                                     StorageTextureFormat::kRgba8Uint);
+    auto result = Generate(options);
+    ASSERT_NE(result, Success);
+    EXPECT_THAT(result.Failure().reason,
+                testing::HasSubstr("unsupported read-write storage texture format"));
 }
 
 TEST_F(GlslWriterTest, CanGenerate_AtomicStoreMax_Unsupported) {

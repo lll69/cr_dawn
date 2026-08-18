@@ -1454,6 +1454,26 @@ fn f(i : i32) {
 )");
 }
 
+TEST_F(IRToProgramTest, TypeConstruct_formatless_storage_texture) {
+    auto* storage = ty.storage_texture(core::type::TextureDimension::k2d,
+                                       core::TexelFormat::kFormatlessF32, core::Access::kWrite);
+    auto* var = Var(ty.ref(handle, storage, read));
+    var->SetBindingPoint(0, 0);
+    mod.root_block->Append(var);
+
+    auto* fn = b.Function("f", ty.void_());
+    b.Append(fn->Block(), [&] { b.Return(fn); });
+
+    EXPECT_WGSL(R"(
+requires formatless_storage_textures;
+
+@group(0u) @binding(0u) var v : texture_storage_2d<f32, write>;
+
+fn f() {
+}
+)");
+}
+
 TEST_F(IRToProgramTest, TypeConstruct_vec3i_Splat) {
     auto* fn = b.Function("f", ty.void_());
     auto* i = b.FunctionParam("i", ty.i32());

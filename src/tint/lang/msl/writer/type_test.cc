@@ -1461,6 +1461,7 @@ kernel void entry(texture2d_ms<uint, access::read> v [[texture(0)]]) {
 
 struct MslStorageTextureData {
     core::type::TextureDimension dim;
+    core::TexelFormat format;
     std::string result;
 };
 inline std::ostream& operator<<(std::ostream& out, MslStorageTextureData data) {
@@ -1472,7 +1473,7 @@ using MslWriterStorageTexturesTest = MslWriterTestWithParam<MslStorageTextureDat
 TEST_P(MslWriterStorageTexturesTest, Emit) {
     auto params = GetParam();
 
-    auto s = ty.storage_texture(params.dim, core::TexelFormat::kR32Float, core::Access::kWrite);
+    auto s = ty.storage_texture(params.dim, params.format, core::Access::kWrite);
 
     auto* var = b.Var("v", ty.ptr(handle, s, core::Access::kRead));
     var->SetBindingPoint(0, 0);
@@ -1510,17 +1511,18 @@ kernel void entry()" + params.result +
 }
 )");
 }
-INSTANTIATE_TEST_SUITE_P(MslWriterTest,
-                         MslWriterStorageTexturesTest,
-                         testing::Values(MslStorageTextureData{core::type::TextureDimension::k1d,
-                                                               "texture1d<float, access::write>"},
-                                         MslStorageTextureData{core::type::TextureDimension::k2d,
-                                                               "texture2d<float, access::write>"},
-                                         MslStorageTextureData{
-                                             core::type::TextureDimension::k2dArray,
-                                             "texture2d_array<float, access::write>"},
-                                         MslStorageTextureData{core::type::TextureDimension::k3d,
-                                                               "texture3d<float, access::write>"}));
+INSTANTIATE_TEST_SUITE_P(
+    MslWriterTest,
+    MslWriterStorageTexturesTest,
+    testing::Values(
+        MslStorageTextureData{core::type::TextureDimension::k1d, core::TexelFormat::kR32Float,
+                              "texture1d<float, access::write>"},
+        MslStorageTextureData{core::type::TextureDimension::k2d, core::TexelFormat::kR32Float,
+                              "texture2d<float, access::write>"},
+        MslStorageTextureData{core::type::TextureDimension::k2dArray, core::TexelFormat::kR32Float,
+                              "texture2d_array<float, access::write>"},
+        MslStorageTextureData{core::type::TextureDimension::k3d, core::TexelFormat::kR32Float,
+                              "texture3d<float, access::write>"}));
 
 // Metal only supports f{16, 32} at (8x8). Bfloat is also supported but isn't in WGSL.
 TEST_F(MslWriterTest, EmitType_SubgroupMatrixLeft) {

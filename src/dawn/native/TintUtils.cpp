@@ -142,6 +142,93 @@ tint::VertexStepMode ToTintVertexStepMode(wgpu::VertexStepMode mode) {
 
 }  // namespace
 
+tint::StorageTextureFormat ToTintStorageTextureFormat(wgpu::TextureFormat format) {
+    switch (format) {
+        case wgpu::TextureFormat::R8Unorm:
+            return tint::StorageTextureFormat::kR8Unorm;
+        case wgpu::TextureFormat::R8Snorm:
+            return tint::StorageTextureFormat::kR8Snorm;
+        case wgpu::TextureFormat::R8Uint:
+            return tint::StorageTextureFormat::kR8Uint;
+        case wgpu::TextureFormat::R8Sint:
+            return tint::StorageTextureFormat::kR8Sint;
+        case wgpu::TextureFormat::RG8Unorm:
+            return tint::StorageTextureFormat::kRg8Unorm;
+        case wgpu::TextureFormat::RG8Snorm:
+            return tint::StorageTextureFormat::kRg8Snorm;
+        case wgpu::TextureFormat::RG8Uint:
+            return tint::StorageTextureFormat::kRg8Uint;
+        case wgpu::TextureFormat::RG8Sint:
+            return tint::StorageTextureFormat::kRg8Sint;
+        case wgpu::TextureFormat::R16Unorm:
+            return tint::StorageTextureFormat::kR16Unorm;
+        case wgpu::TextureFormat::R16Snorm:
+            return tint::StorageTextureFormat::kR16Snorm;
+        case wgpu::TextureFormat::R16Uint:
+            return tint::StorageTextureFormat::kR16Uint;
+        case wgpu::TextureFormat::R16Sint:
+            return tint::StorageTextureFormat::kR16Sint;
+        case wgpu::TextureFormat::R16Float:
+            return tint::StorageTextureFormat::kR16Float;
+        case wgpu::TextureFormat::RG16Unorm:
+            return tint::StorageTextureFormat::kRg16Unorm;
+        case wgpu::TextureFormat::RG16Snorm:
+            return tint::StorageTextureFormat::kRg16Snorm;
+        case wgpu::TextureFormat::RG16Uint:
+            return tint::StorageTextureFormat::kRg16Uint;
+        case wgpu::TextureFormat::RG16Sint:
+            return tint::StorageTextureFormat::kRg16Sint;
+        case wgpu::TextureFormat::RG16Float:
+            return tint::StorageTextureFormat::kRg16Float;
+        case wgpu::TextureFormat::RGBA8Unorm:
+            return tint::StorageTextureFormat::kRgba8Unorm;
+        case wgpu::TextureFormat::RGBA8Snorm:
+            return tint::StorageTextureFormat::kRgba8Snorm;
+        case wgpu::TextureFormat::RGBA8Uint:
+            return tint::StorageTextureFormat::kRgba8Uint;
+        case wgpu::TextureFormat::RGBA8Sint:
+            return tint::StorageTextureFormat::kRgba8Sint;
+        case wgpu::TextureFormat::BGRA8Unorm:
+            return tint::StorageTextureFormat::kBgra8Unorm;
+        case wgpu::TextureFormat::RGB10A2Uint:
+            return tint::StorageTextureFormat::kRgb10A2Uint;
+        case wgpu::TextureFormat::RGB10A2Unorm:
+            return tint::StorageTextureFormat::kRgb10A2Unorm;
+        case wgpu::TextureFormat::RG11B10Ufloat:
+            return tint::StorageTextureFormat::kRg11B10Ufloat;
+        case wgpu::TextureFormat::R32Uint:
+            return tint::StorageTextureFormat::kR32Uint;
+        case wgpu::TextureFormat::R32Sint:
+            return tint::StorageTextureFormat::kR32Sint;
+        case wgpu::TextureFormat::R32Float:
+            return tint::StorageTextureFormat::kR32Float;
+        case wgpu::TextureFormat::RG32Uint:
+            return tint::StorageTextureFormat::kRg32Uint;
+        case wgpu::TextureFormat::RG32Sint:
+            return tint::StorageTextureFormat::kRg32Sint;
+        case wgpu::TextureFormat::RG32Float:
+            return tint::StorageTextureFormat::kRg32Float;
+        case wgpu::TextureFormat::RGBA16Unorm:
+            return tint::StorageTextureFormat::kRgba16Unorm;
+        case wgpu::TextureFormat::RGBA16Snorm:
+            return tint::StorageTextureFormat::kRgba16Snorm;
+        case wgpu::TextureFormat::RGBA16Uint:
+            return tint::StorageTextureFormat::kRgba16Uint;
+        case wgpu::TextureFormat::RGBA16Sint:
+            return tint::StorageTextureFormat::kRgba16Sint;
+        case wgpu::TextureFormat::RGBA16Float:
+            return tint::StorageTextureFormat::kRgba16Float;
+        case wgpu::TextureFormat::RGBA32Uint:
+            return tint::StorageTextureFormat::kRgba32Uint;
+        case wgpu::TextureFormat::RGBA32Sint:
+            return tint::StorageTextureFormat::kRgba32Sint;
+        case wgpu::TextureFormat::RGBA32Float:
+            return tint::StorageTextureFormat::kRgba32Float;
+        default:
+            DAWN_UNREACHABLE();
+    }
+}
+
 tint::VertexPullingConfig BuildVertexPullingTransformConfig(
     const RenderPipelineBase& renderPipeline,
     BindGroupIndex pullingBufferBindingSet) {

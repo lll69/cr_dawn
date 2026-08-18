@@ -888,5 +888,27 @@ TEST_F(SpirvWriterTest, WriteOnlyStorageTextureVar) {
 )");
 }
 
+TEST_F(SpirvWriterTest, FormatlessStorageTextureVar) {
+    auto* v = b.Var("v", ty.ptr(core::AddressSpace::kHandle,
+                                ty.storage_texture(core::type::TextureDimension::k2d,
+                                                   core::TexelFormat::kFormatlessF32, write),
+                                core::Access::kRead));
+    v->SetBindingPoint(0, 0);
+    mod.root_block->Append(v);
+
+    auto* eb = b.ComputeFunction("main");
+    b.Append(eb->Block(), [&] {
+        b.Load(v);
+        b.Return(eb);
+    });
+
+    Options options;
+    options.bindings.storage_texture_formats.emplace(BindingPoint{0, 0},
+                                                     StorageTextureFormat::kRgba8Unorm);
+    auto result = Generate(options);
+    ASSERT_EQ(result, Success) << result.Failure() << output_;
+    EXPECT_INST("%3 = OpTypeImage %float 2D 0 0 0 2 Rgba8");
+}
+
 }  // namespace
 }  // namespace tint::spirv::writer

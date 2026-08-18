@@ -674,7 +674,6 @@ MaybeError ValidateCompatibilityOfSingleBindingWithLayout(const DeviceBase* devi
             const StorageTextureBindingInfo& bindingLayout =
                 std::get<StorageTextureBindingInfo>(layoutInfo.bindingLayout);
             DAWN_CHECK(bindingLayout.format != wgpu::TextureFormat::Undefined);
-            DAWN_CHECK(shaderBindingInfo.format != wgpu::TextureFormat::Undefined);
 
             DAWN_INVALID_IF(!IsShaderCompatibleWithPipelineLayoutOnStorageTextureAccess(
                                 bindingLayout, shaderBindingInfo),
@@ -682,10 +681,24 @@ MaybeError ValidateCompatibilityOfSingleBindingWithLayout(const DeviceBase* devi
                             "binding access (%s).",
                             bindingLayout.access, shaderBindingInfo.access);
 
-            DAWN_INVALID_IF(bindingLayout.format != shaderBindingInfo.format,
-                            "The layout's binding format (%s) doesn't match the shader's binding "
-                            "format (%s).",
-                            bindingLayout.format, shaderBindingInfo.format);
+            if (shaderBindingInfo.format == wgpu::TextureFormat::Undefined) {
+                DAWN_CHECK(shaderBindingInfo.formatlessComponentType.has_value());
+                const Format* format = nullptr;
+                DAWN_TRY_ASSIGN(format, device->GetInternalFormat(bindingLayout.format));
+                DAWN_CHECK(format != nullptr);
+                DAWN_INVALID_IF(
+                    format->GetAspectInfo(wgpu::TextureAspect::All).baseType !=
+                        shaderBindingInfo.formatlessComponentType.value(),
+                    "The layout's binding format (%s) isn't compatible with the shader's "
+                    "formatless storage texture component type (%s).",
+                    bindingLayout.format, shaderBindingInfo.formatlessComponentType.value());
+            } else {
+                DAWN_INVALID_IF(
+                    bindingLayout.format != shaderBindingInfo.format,
+                    "The layout's binding format (%s) doesn't match the shader's binding "
+                    "format (%s).",
+                    bindingLayout.format, shaderBindingInfo.format);
+            }
 
             DAWN_INVALID_IF(bindingLayout.viewDimension != shaderBindingInfo.viewDimension,
                             "The layout's binding dimension (%s) doesn't match the "
@@ -1208,6 +1221,23 @@ ResultOrError<std::unique_ptr<EntryPointMetadata>> ReflectEntryPointUsingTint(
                 bindingInfo.format = TintImageFormatToTextureFormat(resource.image_format);
                 bindingInfo.viewDimension =
                     TintTextureDimensionToTextureViewDimension(resource.dim);
+                if (bindingInfo.format == wgpu::TextureFormat::Undefined) {
+                    switch (resource.sampled_kind) {
+                        case tint::inspector::ResourceBinding::SampledKind::kFloat:
+                        case tint::inspector::ResourceBinding::SampledKind::kUnfilterable:
+                        case tint::inspector::ResourceBinding::SampledKind::kFilterable:
+                        case tint::inspector::ResourceBinding::SampledKind::kUnknownFilterable:
+                            bindingInfo.formatlessComponentType = TextureComponentType::Float;
+                            break;
+                        case tint::inspector::ResourceBinding::SampledKind::kSInt:
+                            bindingInfo.formatlessComponentType = TextureComponentType::Sint;
+                            break;
+                        case tint::inspector::ResourceBinding::SampledKind::kUInt:
+                            bindingInfo.formatlessComponentType = TextureComponentType::Uint;
+                            break;
+                    }
+                    metadata->usesFormatlessStorageTexture = true;
+                }
 
                 info.bindingInfo = bindingInfo;
                 break;

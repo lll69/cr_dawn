@@ -1,5 +1,8 @@
 // https://gpuweb.github.io/gpuweb/wgsl/#texel-formats
 enum texel_format {
+  @internal __formatless_f32
+  @internal __formatless_i32
+  @internal __formatless_u32
   r8unorm
   r8snorm
   r8uint

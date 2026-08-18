@@ -694,6 +694,7 @@ class Resolver {
     Validator validator_;
     wgsl::AllowedFeatures allowed_features_;
     wgsl::Extensions enabled_extensions_;
+    Hashset<wgsl::LanguageFeature, 4> required_features_;
     Vector<sem::Function*, 8> entry_points_;
     Hashmap<const core::type::Type*, const Source*, 8> atomic_composite_info_;
     Hashset<const core::type::Type*, 8> subgroup_matrix_uses_;

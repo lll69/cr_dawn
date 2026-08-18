@@ -375,6 +375,12 @@ std::string_view ToString(TexelFormat value) {
     switch (value) {
         case TexelFormat::kUndefined:
             return "undefined";
+        case TexelFormat::kFormatlessF32:
+            return "__formatless_f32";
+        case TexelFormat::kFormatlessI32:
+            return "__formatless_i32";
+        case TexelFormat::kFormatlessU32:
+            return "__formatless_u32";
         case TexelFormat::kBgra8Unorm:
             return "bgra8unorm";
         case TexelFormat::kR16Float:

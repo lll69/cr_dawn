@@ -62,6 +62,9 @@ class StorageTexture final : public Castable<StorageTexture, Texture> {
     /// @returns the texel format
     core::TexelFormat TexelFormat() const { return texel_format_; }
 
+    /// @returns true if the storage texture has no specified texel format
+    bool IsFormatless() const;
+
     /// @returns the access control
     core::Access Access() const { return access_; }
 

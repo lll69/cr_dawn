@@ -81,6 +81,45 @@ class StorageTextureValidationTests : public ValidationTest {
                                               GetFloatImageTypeDeclaration(textureViewDimension));
     }
 
+    static std::string CreateFormatlessComputeShaderWithStorageTexture(
+        wgpu::StorageTextureAccess storageTextureBindingType,
+        const char* componentType,
+        wgpu::TextureViewDimension textureViewDimension = wgpu::TextureViewDimension::e2D,
+        bool includeFormatlessGuard = true) {
+        const char* access = "";
+        switch (storageTextureBindingType) {
+            case wgpu::StorageTextureAccess::WriteOnly:
+                access = "write";
+                break;
+            case wgpu::StorageTextureAccess::ReadOnly:
+                access = "read";
+                break;
+            case wgpu::StorageTextureAccess::ReadWrite:
+                access = "read_write";
+                break;
+            default:
+                DAWN_UNREACHABLE();
+        }
+
+        std::ostringstream ostream;
+        if (includeFormatlessGuard) {
+            ostream << "requires formatless_storage_textures";
+            if (storageTextureBindingType != wgpu::StorageTextureAccess::WriteOnly) {
+                ostream << ", readonly_and_readwrite_storage_textures";
+            }
+            ostream << ";\n";
+        } else if (storageTextureBindingType != wgpu::StorageTextureAccess::WriteOnly) {
+            ostream << "requires readonly_and_readwrite_storage_textures;\n";
+        }
+        ostream << "@group(0) @binding(0) var image0 : "
+                << GetFloatImageTypeDeclaration(textureViewDimension) << "<" << componentType
+                << ", " << access << ">;\n"
+                << "@compute @workgroup_size(1) fn main() {\n"
+                   "    _ = textureDimensions(image0);\n"
+                   "}\n";
+        return ostream.str();
+    }
+
     static std::string CreateShaderWithStorageTexture(
         wgpu::StorageTextureAccess storageTextureBindingType,
         wgpu::TextureFormat textureFormat,
@@ -562,6 +601,111 @@ TEST_F(StorageTextureValidationTests, BindGroupLayoutStorageTextureFormatMatches
             }
         }
     }
+}
+
+TEST_F(StorageTextureValidationTests, FormatlessStorageTextureRequiresGuard) {
+    constexpr std::array<wgpu::StorageTextureAccess, 3> kAccessModes = {
+        wgpu::StorageTextureAccess::ReadOnly,
+        wgpu::StorageTextureAccess::WriteOnly,
+        wgpu::StorageTextureAccess::ReadWrite,
+    };
+    for (wgpu::StorageTextureAccess access : kAccessModes) {
+        std::string unguarded = CreateFormatlessComputeShaderWithStorageTexture(
+            access, "f32", wgpu::TextureViewDimension::e2D, false);
+        ASSERT_DEVICE_ERROR(utils::CreateShaderModule(device, unguarded.c_str()),
+                            testing::HasSubstr("requires formatless_storage_textures"));
+
+        std::string guarded = CreateFormatlessComputeShaderWithStorageTexture(access, "f32");
+        utils::CreateShaderModule(device, guarded.c_str());
+    }
+}
+
+TEST_F(StorageTextureValidationTests, FormatlessStorageTextureExplicitLayout) {
+    struct Case {
+        wgpu::StorageTextureAccess access;
+        wgpu::TextureFormat format;
+        const char* componentType;
+    };
+    constexpr Case kCases[] = {
+        {wgpu::StorageTextureAccess::ReadOnly, wgpu::TextureFormat::R32Float, "f32"},
+        {wgpu::StorageTextureAccess::WriteOnly, wgpu::TextureFormat::RGBA8Unorm, "f32"},
+        {wgpu::StorageTextureAccess::ReadWrite, wgpu::TextureFormat::R32Uint, "u32"},
+        {wgpu::StorageTextureAccess::WriteOnly, wgpu::TextureFormat::R32Sint, "i32"},
+    };
+
+    for (const auto& test : kCases) {
+        std::string shader =
+            CreateFormatlessComputeShaderWithStorageTexture(test.access, test.componentType);
+        wgpu::ShaderModule module = utils::CreateShaderModule(device, shader.c_str());
+        wgpu::BindGroupLayout bgl = utils::MakeBindGroupLayout(
+            device, {{0, wgpu::ShaderStage::Compute, test.access, test.format}});
+
+        wgpu::ComputePipelineDescriptor desc;
+        desc.layout = utils::MakeBasicPipelineLayout(device, &bgl);
+        desc.compute.module = module;
+        device.CreateComputePipeline(&desc);
+    }
+}
+
+TEST_F(StorageTextureValidationTests, FormatlessStorageTextureComponentTypeMismatch) {
+    std::string shader = CreateFormatlessComputeShaderWithStorageTexture(
+        wgpu::StorageTextureAccess::WriteOnly, "f32");
+    wgpu::ShaderModule module = utils::CreateShaderModule(device, shader.c_str());
+    wgpu::BindGroupLayout bgl = utils::MakeBindGroupLayout(
+        device, {{0, wgpu::ShaderStage::Compute, wgpu::StorageTextureAccess::WriteOnly,
+                  wgpu::TextureFormat::R32Uint}});
+
+    wgpu::ComputePipelineDescriptor desc;
+    desc.layout = utils::MakeBasicPipelineLayout(device, &bgl);
+    desc.compute.module = module;
+    ASSERT_DEVICE_ERROR(device.CreateComputePipeline(&desc),
+                        testing::HasSubstr("formatless storage texture component type"));
+}
+
+TEST_F(StorageTextureValidationTests, FormatlessStorageTextureDimensions) {
+    constexpr std::array<wgpu::TextureViewDimension, 4> kDimensions = {
+        wgpu::TextureViewDimension::e1D,
+        wgpu::TextureViewDimension::e2D,
+        wgpu::TextureViewDimension::e2DArray,
+        wgpu::TextureViewDimension::e3D,
+    };
+    for (wgpu::TextureViewDimension dimension : kDimensions) {
+        std::string shader = CreateFormatlessComputeShaderWithStorageTexture(
+            wgpu::StorageTextureAccess::WriteOnly, "f32", dimension);
+        wgpu::ShaderModule module = utils::CreateShaderModule(device, shader.c_str());
+        wgpu::BindGroupLayout bgl = utils::MakeBindGroupLayout(
+            device, {{0, wgpu::ShaderStage::Compute, wgpu::StorageTextureAccess::WriteOnly,
+                      wgpu::TextureFormat::R32Float, dimension}});
+
+        wgpu::ComputePipelineDescriptor desc;
+        desc.layout = utils::MakeBasicPipelineLayout(device, &bgl);
+        desc.compute.module = module;
+        device.CreateComputePipeline(&desc);
+    }
+
+    std::string shader = CreateFormatlessComputeShaderWithStorageTexture(
+        wgpu::StorageTextureAccess::WriteOnly, "f32", wgpu::TextureViewDimension::e3D);
+    wgpu::ShaderModule module = utils::CreateShaderModule(device, shader.c_str());
+    wgpu::BindGroupLayout bgl = utils::MakeBindGroupLayout(
+        device, {{0, wgpu::ShaderStage::Compute, wgpu::StorageTextureAccess::WriteOnly,
+                  wgpu::TextureFormat::R32Float, wgpu::TextureViewDimension::e2D}});
+    wgpu::ComputePipelineDescriptor desc;
+    desc.layout = utils::MakeBasicPipelineLayout(device, &bgl);
+    desc.compute.module = module;
+    ASSERT_DEVICE_ERROR(device.CreateComputePipeline(&desc),
+                        testing::HasSubstr("binding dimension"));
+}
+
+TEST_F(StorageTextureValidationTests, FormatlessStorageTextureAutoLayoutRejected) {
+    std::string shader = CreateFormatlessComputeShaderWithStorageTexture(
+        wgpu::StorageTextureAccess::WriteOnly, "f32");
+    wgpu::ShaderModule module = utils::CreateShaderModule(device, shader.c_str());
+
+    wgpu::ComputePipelineDescriptor desc;
+    desc.compute.module = module;
+    ASSERT_DEVICE_ERROR(
+        device.CreateComputePipeline(&desc),
+        testing::HasSubstr("an explicit bind group layout storage texture format is required"));
 }
 
 // Verify the dimension of the bind group layout with storage textures must match the one declared

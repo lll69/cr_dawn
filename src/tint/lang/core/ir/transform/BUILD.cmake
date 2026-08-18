@@ -106,6 +106,8 @@ tint_add_target(tint_lang_core_ir_transform lib
   lang/core/ir/transform/std140.h
   lang/core/ir/transform/substitute_overrides.cc
   lang/core/ir/transform/substitute_overrides.h
+  lang/core/ir/transform/substitute_storage_texture_formats.cc
+  lang/core/ir/transform/substitute_storage_texture_formats.h
   lang/core/ir/transform/value_to_let.cc
   lang/core/ir/transform/value_to_let.h
   lang/core/ir/transform/vectorize_scalar_matrix_constructors.cc

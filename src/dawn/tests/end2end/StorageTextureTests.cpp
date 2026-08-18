@@ -30,6 +30,7 @@
 #pragma allow_unsafe_buffers
 #endif
 
+#include <cstring>
 #include <string>
 #include <vector>
 
@@ -1127,6 +1128,146 @@ DAWN_INSTANTIATE_TEST(StorageTextureTests,
                       OpenGLESBackend(),
                       VulkanBackend(),
                       WebGPUBackend());
+
+class FormatlessStorageTextureTests : public StorageTextureTests {
+  protected:
+    void SetUpImpl() override {
+        StorageTextureTests::SetUpImpl();
+        DAWN_TEST_UNSUPPORTED_IF(!GetInstance().HasWGSLLanguageFeature(
+            wgpu::WGSLLanguageFeatureName::FormatlessStorageTextures));
+    }
+};
+
+TEST_P(FormatlessStorageTextureTests, WriteOnly) {
+    constexpr wgpu::TextureFormat kFormat = wgpu::TextureFormat::RGBA8Unorm;
+    wgpu::Texture texture =
+        CreateTexture(kFormat, wgpu::TextureUsage::StorageBinding | wgpu::TextureUsage::CopySrc,
+                      {kWidth, kHeight});
+
+    wgpu::ShaderModule module = utils::CreateShaderModule(device, R"(
+requires formatless_storage_textures;
+
+@group(0) @binding(0) var output_tex : texture_storage_2d<f32, write>;
+
+fn write_green(tex : texture_storage_2d<f32, write>, coords : vec2i) {
+  textureStore(tex, coords, vec4f(0.0, 1.0, 0.0, 1.0));
+}
+
+@compute @workgroup_size(1)
+fn main(@builtin(global_invocation_id) id : vec3u) {
+  write_green(output_tex, vec2i(id.xy));
+}
+)");
+    wgpu::BindGroupLayout bgl = utils::MakeBindGroupLayout(
+        device, {{0, wgpu::ShaderStage::Compute, wgpu::StorageTextureAccess::WriteOnly, kFormat}});
+    wgpu::ComputePipelineDescriptor desc;
+    desc.layout = utils::MakeBasicPipelineLayout(device, &bgl);
+    desc.compute.module = module;
+    wgpu::ComputePipeline pipeline = device.CreateComputePipeline(&desc);
+
+    wgpu::BindGroup bindGroup = utils::MakeBindGroup(device, bgl, {{0, texture.CreateView()}});
+    wgpu::CommandEncoder encoder = device.CreateCommandEncoder();
+    wgpu::ComputePassEncoder pass = encoder.BeginComputePass();
+    pass.SetPipeline(pipeline);
+    pass.SetBindGroup(0, bindGroup);
+    pass.DispatchWorkgroups(kWidth, kHeight);
+    pass.End();
+    wgpu::CommandBuffer commands = encoder.Finish();
+    queue.Submit(1, &commands);
+
+    std::vector<utils::RGBA8> expected(kWidth * kHeight, utils::RGBA8::kGreen);
+    CheckOutputStorageTexture(texture, kFormat, {kWidth, kHeight},
+                              reinterpret_cast<const uint8_t*>(expected.data()),
+                              expected.size() * sizeof(utils::RGBA8));
+}
+
+TEST_P(FormatlessStorageTextureTests, ReadOnly) {
+    constexpr wgpu::TextureFormat kFormat = wgpu::TextureFormat::R32Uint;
+    std::vector<uint8_t> initialData = GetExpectedData(kFormat);
+    wgpu::Texture texture =
+        CreateTextureWithTestData(initialData.data(), initialData.size(), kFormat);
+    std::array<uint32_t, 1> zero = {0u};
+    wgpu::Buffer output = utils::CreateBufferFromData(
+        device, zero.data(), sizeof(zero), wgpu::BufferUsage::Storage | wgpu::BufferUsage::CopySrc);
+
+    wgpu::ShaderModule module = utils::CreateShaderModule(device, R"(
+requires formatless_storage_textures, readonly_and_readwrite_storage_textures;
+
+@group(0) @binding(0) var input_tex : texture_storage_2d<u32, read>;
+@group(0) @binding(1) var<storage, read_write> output : array<u32, 1>;
+
+@compute @workgroup_size(1)
+fn main() {
+  output[0] = textureLoad(input_tex, vec2i()).x;
+}
+)");
+    wgpu::BindGroupLayout bgl = utils::MakeBindGroupLayout(
+        device, {{0, wgpu::ShaderStage::Compute, wgpu::StorageTextureAccess::ReadOnly, kFormat},
+                 {1, wgpu::ShaderStage::Compute, wgpu::BufferBindingType::Storage}});
+    wgpu::ComputePipelineDescriptor desc;
+    desc.layout = utils::MakeBasicPipelineLayout(device, &bgl);
+    desc.compute.module = module;
+    wgpu::ComputePipeline pipeline = device.CreateComputePipeline(&desc);
+
+    wgpu::BindGroup bindGroup =
+        utils::MakeBindGroup(device, bgl, {{0, texture.CreateView()}, {1, output}});
+    wgpu::CommandEncoder encoder = device.CreateCommandEncoder();
+    wgpu::ComputePassEncoder pass = encoder.BeginComputePass();
+    pass.SetPipeline(pipeline);
+    pass.SetBindGroup(0, bindGroup);
+    pass.DispatchWorkgroups(1);
+    pass.End();
+    wgpu::CommandBuffer commands = encoder.Finish();
+    queue.Submit(1, &commands);
+
+    EXPECT_BUFFER_U32_EQ(1u, output, 0);
+}
+
+TEST_P(FormatlessStorageTextureTests, ReadWrite) {
+    constexpr wgpu::TextureFormat kFormat = wgpu::TextureFormat::R32Uint;
+    std::vector<uint8_t> initialData = GetExpectedData(kFormat);
+    wgpu::Texture texture =
+        CreateTextureWithTestData(initialData.data(), initialData.size(), kFormat);
+
+    wgpu::ShaderModule module = utils::CreateShaderModule(device, R"(
+requires formatless_storage_textures, readonly_and_readwrite_storage_textures;
+
+@group(0) @binding(0) var image : texture_storage_2d<u32, read_write>;
+
+@compute @workgroup_size(1)
+fn main(@builtin(global_invocation_id) id : vec3u) {
+  let coords = vec2i(id.xy);
+  textureStore(image, coords, textureLoad(image, coords) + vec4u(10u, 0u, 0u, 0u));
+}
+)");
+    wgpu::BindGroupLayout bgl = utils::MakeBindGroupLayout(
+        device, {{0, wgpu::ShaderStage::Compute, wgpu::StorageTextureAccess::ReadWrite, kFormat}});
+    wgpu::ComputePipelineDescriptor desc;
+    desc.layout = utils::MakeBasicPipelineLayout(device, &bgl);
+    desc.compute.module = module;
+    wgpu::ComputePipeline pipeline = device.CreateComputePipeline(&desc);
+
+    wgpu::BindGroup bindGroup = utils::MakeBindGroup(device, bgl, {{0, texture.CreateView()}});
+    wgpu::CommandEncoder encoder = device.CreateCommandEncoder();
+    wgpu::ComputePassEncoder pass = encoder.BeginComputePass();
+    pass.SetPipeline(pipeline);
+    pass.SetBindGroup(0, bindGroup);
+    pass.DispatchWorkgroups(kWidth, kHeight);
+    pass.End();
+    wgpu::CommandBuffer commands = encoder.Finish();
+    queue.Submit(1, &commands);
+
+    std::vector<uint32_t> expected(kWidth * kHeight);
+    std::memcpy(expected.data(), initialData.data(), initialData.size());
+    for (auto& value : expected) {
+        value += 10u;
+    }
+    CheckOutputStorageTexture(texture, kFormat, {kWidth, kHeight},
+                              reinterpret_cast<const uint8_t*>(expected.data()),
+                              expected.size() * sizeof(uint32_t));
+}
+
+DAWN_INSTANTIATE_TEST(FormatlessStorageTextureTests, D3D12Backend(), VulkanBackend());
 
 class BGRA8UnormStorageTextureTests : public StorageTextureTests {
   public:

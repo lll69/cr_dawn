@@ -108,6 +108,7 @@ enum extension {
 
 // https://gpuweb.github.io/gpuweb/wgsl/#language-extensions-sec
 enum language_feature {
+  formatless_storage_textures
   packed_4x8_integer_dot_product
   pointer_composite_access
   readonly_and_readwrite_storage_textures
@@ -254,7 +255,8 @@ match subgroup_matrix_kind_result : subgroup_matrix_kind.result
 
 // https://gpuweb.github.io/gpuweb/wgsl/#texel-formats
 match f32_texel_format
-  : texel_format.r8unorm
+  : texel_format.__formatless_f32
+  | texel_format.r8unorm
   | texel_format.r8snorm
   | texel_format.rg8unorm
   | texel_format.rg8snorm
@@ -276,7 +278,8 @@ match f32_texel_format
   | texel_format.rgb10a2unorm
   | texel_format.rg11b10ufloat
 match i32_texel_format
-  : texel_format.r8sint
+  : texel_format.__formatless_i32
+  | texel_format.r8sint
   | texel_format.rg8sint
   | texel_format.rgba8sint
   | texel_format.r16sint
@@ -286,7 +289,8 @@ match i32_texel_format
   | texel_format.rg32sint
   | texel_format.rgba32sint
 match u32_texel_format
-  : texel_format.r8uint
+  : texel_format.__formatless_u32
+  | texel_format.r8uint
   | texel_format.rg8uint
   | texel_format.r16uint
   | texel_format.rg16uint
