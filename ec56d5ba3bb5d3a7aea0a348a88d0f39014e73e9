@@ -69,6 +69,24 @@
       "parentUuid": "a7d6f16a_f0c323a3",
       "revId": "ec56d5ba3bb5d3a7aea0a348a88d0f39014e73e9",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4fcb619c_4159a6b2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2026-08-18T00:44:28Z",
+      "side": 1,
+      "message": "Yes we\u0027d like to build Chromium with the agility sdk to try Subgroup Matrix in browser with JS. Finally we will need to download the agility sdk with Chromium if we want to ship Chromium with agility sdk, but I am not sure now is the right time.",
+      "parentUuid": "fa934f19_ab7296ca",
+      "revId": "ec56d5ba3bb5d3a7aea0a348a88d0f39014e73e9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
