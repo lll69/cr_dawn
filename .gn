@@ -31,6 +31,7 @@ buildconfig = "//build/config/BUILDCONFIG.gn"
 script_executable = "python3"
 
 default_args = {
+  allow_unknown_warning_options = true
   clang_use_chrome_plugins = false
   clang_use_unsafe_buffers_plugin = true
   clang_unsafe_buffers_paths = "//unsafe_buffers_paths.txt"
