@@ -16,6 +16,29 @@
       "message": "PTAL, thanks!",
       "revId": "2030cd89496b8c567416605e24bf1f0c9b0dadc9",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d08c3834_8a8fcac7",
+        "filename": "docs/dawn/features/buffer_map_write_extended_usages.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-18T16:04:15Z",
+      "side": 1,
+      "message": "```suggestion\nThe feature works on GPUs with either **cache-coherent** or **non-cache-coherent** Unified Memory\n```",
+      "range": {
+        "startLine": 15,
+        "startChar": 30,
+        "endLine": 15,
+        "endChar": 83
+      },
+      "revId": "2030cd89496b8c567416605e24bf1f0c9b0dadc9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
