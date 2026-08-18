@@ -39,6 +39,121 @@
       },
       "revId": "aa8653749d0bae2698350e90b78724ea9a48e5b5",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "421e5872_62a1f172",
+        "filename": "src/dawn/native/ResourceTable.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2026-08-18T18:28:16Z",
+      "side": 1,
+      "message": "Can we use `absl::FunctionRef` instead of a template? It allows us to keep this impl in the cpp file, and makes debugging easier.",
+      "range": {
+        "startLine": 142,
+        "startChar": 4,
+        "endLine": 143,
+        "endChar": 68
+      },
+      "revId": "aa8653749d0bae2698350e90b78724ea9a48e5b5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4e1a209_f4ec6aad",
+        "filename": "src/dawn/native/ResourceTable.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2026-08-18T18:28:16Z",
+      "side": 1,
+      "message": "Alternatively, could we not set a flag on this table to ignore calls to `OnTextureStateChange` instead during the call to `f`? It would avoid needlessly adding then clearing `mDirtyStateTextures`.",
+      "range": {
+        "startLine": 150,
+        "startChar": 8,
+        "endLine": 152,
+        "endChar": 43
+      },
+      "revId": "aa8653749d0bae2698350e90b78724ea9a48e5b5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d40cebf9_25e19a70",
+        "filename": "src/dawn/native/ResourceTable.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2026-08-18T18:28:16Z",
+      "side": 1,
+      "message": "[1]",
+      "range": {
+        "startLine": 158,
+        "startChar": 0,
+        "endLine": 160,
+        "endChar": 83
+      },
+      "revId": "aa8653749d0bae2698350e90b78724ea9a48e5b5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc3b9f0e_76e6b098",
+        "filename": "src/dawn/native/ResourceTable.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2026-08-18T18:28:16Z",
+      "side": 1,
+      "message": "What do you think about moving `texturesDirtyAfterUpdate` into the `Updates` struct instead, and then explicitly passing the three members of `Updates` to `ApplyDirtySlotUpdatesWith`\u0027s callback? `Updates` would be just a private type for ResourceTable.",
+      "range": {
+        "startLine": 182,
+        "startChar": 4,
+        "endLine": 182,
+        "endChar": 32
+      },
+      "revId": "aa8653749d0bae2698350e90b78724ea9a48e5b5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f03c33f_207a805c",
+        "filename": "src/dawn/native/ResourceTable.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2026-08-18T18:28:16Z",
+      "side": 1,
+      "message": "I think we should make this a `absl::flat_hash_set\u003cTextureBase*\u003e` as well, since we ultimately end up inserting this vector into `mDirtyStateTextures`. We could simply move it into mDirtyStateTextures at [1].",
+      "range": {
+        "startLine": 184,
+        "startChar": 8,
+        "endLine": 184,
+        "endChar": 33
+      },
+      "revId": "aa8653749d0bae2698350e90b78724ea9a48e5b5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
