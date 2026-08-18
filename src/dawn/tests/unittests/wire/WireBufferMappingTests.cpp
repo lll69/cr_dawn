@@ -71,15 +71,13 @@ using WireBufferMappingTestBase =
     WireFutureTestWithParams<wgpu::BufferMapCallback<void>*, WireBufferParam>;
 
 // General mapping tests that either do not care about the specific mapping mode, or apply to both.
-class WireBufferMappingTests : public WireBufferMappingTestBase {
+// A shared base class for WireBufferMappingTests and WireBufferMappedAtCreationTests to avoid
+// calling GetParam() in TEST_F tests.
+class WireBufferMappingTestShared : public WireBufferMappingTestBase {
   protected:
     void SetUp() override {
         WireBufferMappingTestBase::SetUp();
         apiBuffer = api.GetNewBuffer();
-
-        if (GetParam().mMapMode) {
-            SetupBuffer(GetMapMode());
-        }
     }
 
     void TearDown() override {
@@ -269,6 +267,18 @@ class WireBufferMappingTests : public WireBufferMappingTestBase {
     // A successfully created buffer
     wgpu::Buffer buffer;
     WGPUBuffer apiBuffer;
+};
+
+// General mapping tests that either do not care about the specific mapping mode, or apply to both.
+class WireBufferMappingTests : public WireBufferMappingTestShared {
+  protected:
+    void SetUp() override {
+        WireBufferMappingTestShared::SetUp();
+
+        if (GetParam().mMapMode) {
+            SetupBuffer(GetMapMode());
+        }
+    }
 };
 
 DAWN_INSTANTIATE_WIRE_FUTURE_TEST_P(WireBufferMappingTests,
@@ -552,12 +562,9 @@ TEST_P(WireBufferMappingWriteTests, MappingErrorWhileAlreadyMapped) {
 }
 
 // Tests specific to mapped at creation.
-class WireBufferMappedAtCreationTests : public WireBufferMappingTests {
+class WireBufferMappedAtCreationTests : public WireBufferMappingTestShared {
   protected:
-    void SetUp() override {
-        WireBufferMappingTestBase::SetUp();
-        apiBuffer = api.GetNewBuffer();
-    }
+    void SetUp() override { WireBufferMappingTestShared::SetUp(); }
 };
 
 DAWN_INSTANTIATE_WIRE_FUTURE_TEST_P(WireBufferMappedAtCreationTests);
@@ -710,7 +717,7 @@ TEST_F(WireBufferMappedAtCreationTests, DisconnectThenCreateUnmap) {
 }
 
 // Check that trying to create a buffer of size MAX_SIZE_T won't get OOM error at the client side.
-TEST_F(WireBufferMappingTests, MaxSizeMappableBufferOOMDirectly) {
+TEST_F(WireBufferMappingTestShared, MaxSizeMappableBufferOOMDirectly) {
     size_t kOOMSize = std::numeric_limits<size_t>::max();
 
     // Check for mappedAtCreation.
