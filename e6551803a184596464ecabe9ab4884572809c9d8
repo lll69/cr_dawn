@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7e8f3090_1d51f1b4",
+        "filename": "src/dawn/native/Buffer.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-08-18T21:40:25Z",
+      "side": 1,
+      "message": "Note in the comment that currently this means we\u0027re returning T* that\u0027s not properly aligned which is UB?\n\nAlso maybe only allow this on x86_32, but on other platforms CHECK that it\u0027s actually properly aligned?",
+      "revId": "e6551803a184596464ecabe9ab4884572809c9d8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e6c5c949_bf727e87",
         "filename": "src/dawn/native/Buffer.h",
         "patchSetId": 21
