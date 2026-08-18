@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b41ea05d_95fa4e3d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2026-08-18T13:48:02Z",
+      "side": 1,
+      "message": "```suggestion\nAllows building Chromium locally with `dawn_use_agility_sdk \u003d true` so that                                             WebGPU can use subgroup matrix on D3D12 for testing.\n\nNote that Agility SDK is currently not approved for inclusion in the Chromium                                           build. This change simply makes it so that `gclient sync` downloads the SDK,                                            and requires GN arg `dawn_use_agility_sdk` to be explicitly set to true to\nbuild Dawn against it.\n```",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 0
+      },
+      "revId": "2615a0cbea20ca3befd4668ebb77886a9d770e6b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}

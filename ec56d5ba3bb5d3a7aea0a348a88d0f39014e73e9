@@ -87,6 +87,24 @@
       "parentUuid": "fa934f19_ab7296ca",
       "revId": "ec56d5ba3bb5d3a7aea0a348a88d0f39014e73e9",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0fc88640_991876b6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2026-08-18T13:48:02Z",
+      "side": 1,
+      "message": "Okay, am approving, but please apply my suggested edit to the commit message to make clear the purpose of the change. Shipping Chromium with the Agility SDK is a bigger conversation for the future.",
+      "parentUuid": "4fcb619c_4159a6b2",
+      "revId": "ec56d5ba3bb5d3a7aea0a348a88d0f39014e73e9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
