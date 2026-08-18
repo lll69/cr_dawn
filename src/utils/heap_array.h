@@ -175,12 +175,24 @@ class HeapArray :
         Uninit,
     };
 
+    // HeapArrays of byte types are used for allocations that can be reinterpreted as other kinds of
+    // data. Make sure that they are aligned to max_align_t such that the allocation is aligned
+    // enough for any reasonable type. Also ensure allocations are aligned to 16 as the WebGPU API
+    // guarantees that alignment for mapped buffers.
+    inline static constexpr bool kIsByteType = std::is_same_v<std::remove_cv_t<Value>, std::byte> ||
+                                               std::is_same_v<std::remove_cv_t<Value>, char> ||
+                                               std::is_same_v<std::remove_cv_t<Value>, uint8_t>;
+
+    using AlignType = std::conditional<kIsByteType, std::max_align_t, Value>::type;
+    inline static constexpr std::align_val_t kNewAlignment =
+        std::align_val_t{std::max(alignof(AlignType), size_t(16u))};
+
     static constexpr Value* Alloc(Index count, InitType initType) {
         switch (initType) {
             case InitType::Init:
-                return new Value[checked_cast<size_t>(count)]{};
+                return new (kNewAlignment) Value[checked_cast<size_t>(count)]{};
             case InitType::Uninit:
-                return new Value[checked_cast<size_t>(count)];
+                return new (kNewAlignment) Value[checked_cast<size_t>(count)];
         }
         DAWN_UNREACHABLE();
         return nullptr;
@@ -206,9 +218,9 @@ class HeapArray :
 
         switch (initType) {
             case InitType::Init:
-                return new (std::nothrow) Value[checked_cast<size_t>(count)]{};
+                return new (kNewAlignment, std::nothrow) Value[checked_cast<size_t>(count)]{};
             case InitType::Uninit:
-                return new (std::nothrow) Value[checked_cast<size_t>(count)];
+                return new (kNewAlignment, std::nothrow) Value[checked_cast<size_t>(count)];
         }
         DAWN_UNREACHABLE();
         return nullptr;

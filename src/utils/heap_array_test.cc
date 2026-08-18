@@ -30,6 +30,7 @@
 #include <array>
 #include <limits>
 #include <ranges>
+#include <vector>
 
 #include "src/utils/gtest.h"
 #include "src/utils/typed_integer.h"
@@ -331,17 +332,32 @@ TEST_F(HeapArrayDeathTest, SmallIndex) {
     }
 }
 
-// Checks that various byte types are always aligned to alignof(std::max_align_t).
+// Checks that various byte types are always aligned to alignof(std::max_align_t) and 16.
 template <typename HA>
 void CheckByteAllocation(const HA& ha) {
     EXPECT_EQ(reinterpret_cast<uintptr_t>(ha.data()) % alignof(std::max_align_t), 0u);
+    EXPECT_EQ(reinterpret_cast<uintptr_t>(ha.data()) % 16, 0u);
 }
 TEST_F(HeapArrayTest, ByteTypeAlignment) {
-    CheckByteAllocation(HeapArray<std::byte>(16));
-    CheckByteAllocation(HeapArray<char>(16));
-    // uint8_t is not technically guaranteed to be max-aligned, but in practice it will be.
-    // As of this writing, some Dawn code relies on it.
-    CheckByteAllocation(HeapArray<uint8_t>(16));
+    // Keep allocations alive at the same time to stress the allocator a bunch.
+    std::vector<HeapArray<std::byte>> byteAllocs;
+    std::vector<HeapArray<char>> charAllocs;
+    std::vector<HeapArray<uint8_t>> uint8Allocs;
+
+    // Try allocating various sizes, cycling all size between 1 and 31 since 13 and 31 and prime
+    // with each other (and starting the cycle right after 0).
+    for (size_t size = 31; size != 0; size = (size + 13) % 31) {
+        byteAllocs.push_back(HeapArray<std::byte>{size});
+        CheckByteAllocation(byteAllocs.back());
+
+        charAllocs.push_back(HeapArray<char>{size});
+        CheckByteAllocation(charAllocs.back());
+
+        // uint8_t is not technically guaranteed to be max-aligned, but in practice it will be.
+        // As of this writing, some Dawn code relies on it.
+        uint8Allocs.push_back(HeapArray<uint8_t>{size});
+        CheckByteAllocation(uint8Allocs.back());
+    }
 }
 
 // Check that various non-byte types are always aligned as expected.
