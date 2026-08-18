@@ -16,6 +16,46 @@
       "message": "LGTM!",
       "revId": "bd47b539909d5a861e9b16d5da71d580c765b019",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5a1a8e1_1ce138df",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002831
+      },
+      "writtenOn": "2026-08-18T18:56:37Z",
+      "side": 1,
+      "message": "LGTM for the most part. I was hoping to see the child CL\u0027s changes updated also just so I could see how the usage would look, but I guess we can always update anything else here as needed in that follow up.",
+      "revId": "bd47b539909d5a861e9b16d5da71d580c765b019",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ae0ba65_73caec12",
+        "filename": "src/dawn/wire/InlineSharedMemoryManager.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1002831
+      },
+      "writtenOn": "2026-08-18T18:56:37Z",
+      "side": 1,
+      "message": "nit. Could this be `dawn::Span\u003cstd::byte\u003e` instead of `std::span\u003cstd::byte\u003e`? (Same with the constructor above and the member below.)",
+      "range": {
+        "startLine": 55,
+        "startChar": 4,
+        "endLine": 55,
+        "endChar": 24
+      },
+      "revId": "bd47b539909d5a861e9b16d5da71d580c765b019",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
