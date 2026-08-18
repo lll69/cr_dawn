@@ -1136,12 +1136,13 @@ TEST_F(ResolverSubgroupMatrixTest, FragmentShader_Constructor) {
 
 TEST_F(ResolverSubgroupMatrixTest, FragmentShader_SubgroupMatrixLoad) {
     Enable(wgsl::Extension::kChromiumExperimentalSubgroupMatrix);
-    auto* buffer = GlobalVar("buffer", storage, ty.array(ty.f32(), Expr(8_a)),
+    auto* buffer = GlobalVar("buffer", storage, ty.array(ty.f32(), Expr(64_a)),
                              Vector{Group(0_u), Binding(0_u)});
     auto* call = Call(Source({12, 34}),
                       Ident(wgsl::BuiltinFn::kSubgroupMatrixLoad,
-                            ty.subgroup_matrix(core::SubgroupMatrixKind::kLeft, ty.f32(), 8u, 8u)),
-                      AddressOf(buffer), 0_u, false, 32_u);
+                            ty.subgroup_matrix(core::SubgroupMatrixKind::kLeft, ty.f32(), 8u, 8u),
+                            core::Majorness::kRowMajor),
+                      AddressOf(buffer), 0_u, 8_u);
     Func("foo", Empty, ty.void_(),
          Vector{
              Assign(Phony(), call),
@@ -1173,6 +1174,36 @@ TEST_F(ResolverSubgroupMatrixTest, VertexShader_IndirectUse) {
               R"(12:34 error: subgroup matrix type cannot be used in vertex pipeline stage
 note: called by function 'foo'
 note: called by entry point 'main')");
+}
+
+TEST_F(ResolverSubgroupMatrixTest, SubgroupMatrixLoad_Deprecated) {
+    ExpectError(
+        R"(
+enable chromium_experimental_subgroup_matrix;
+@group(0) @binding(0) var<storage> v : array<f32>;
+@compute @workgroup_size(64)
+fn main() {
+  _ = subgroupMatrixLoad<subgroup_matrix_left<f32, 8, 8>(&v, 0, false, 8);
+})",
+        R"(input.wgsl:6:26 error: subgroup_matrix constructor can only have zero or one elements
+  _ = subgroupMatrixLoad<subgroup_matrix_left<f32, 8, 8>(&v, 0, false, 8);
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+)");
+}
+
+TEST_F(ResolverSubgroupMatrixTest, SubgroupMatrixStore_Deprecated) {
+    ExpectError(
+        R"(
+enable chromium_experimental_subgroup_matrix;
+@group(0) @binding(0) var<storage, read_write> v : array<f32>;
+@compute @workgroup_size(64)
+fn main() {
+  _ = subgroupMatrixStore<subgroup_matrix_left<f32, 8, 8>(&v, 0, subgroup_matrix_left<f32, 8, 8>(), false, 8);
+})",
+        R"(input.wgsl:6:27 error: subgroup_matrix constructor can only have zero or one elements
+  _ = subgroupMatrixStore<subgroup_matrix_left<f32, 8, 8>(&v, 0, subgroup_matrix_left<f32, 8, 8>(), false, 8);
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+)");
 }
 
 TEST_F(ResolverSubgroupMatrixTest, SubgroupMatrixLoad_TemplateMajorness) {
