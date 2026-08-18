@@ -16,6 +16,46 @@
       "message": "PTAL.",
       "revId": "d1a212df8566f6416e9c57df39046f2c6192574c",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86f3cde7_f355bf4f",
+        "filename": "src/tint/lang/spirv/writer/raise/builtin_polyfill.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 437,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2026-08-18T20:30:24Z",
+      "side": 1,
+      "message": "Could we not just do `subgroupAdd(1)`, since that only operates on active invocations?",
+      "range": {
+        "startLine": 429,
+        "startChar": 0,
+        "endLine": 437,
+        "endChar": 82
+      },
+      "revId": "d1a212df8566f6416e9c57df39046f2c6192574c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5f007e3_0cf152ca",
+        "filename": "src/tint/lang/spirv/writer/raise/builtin_polyfill.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 438,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2026-08-18T20:30:24Z",
+      "side": 1,
+      "message": "Missing a `- 1` I think since we are clamping an index not a size.",
+      "revId": "d1a212df8566f6416e9c57df39046f2c6192574c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
