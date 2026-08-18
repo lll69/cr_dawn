@@ -4192,18 +4192,26 @@ TEST_F(SpirvWriter_BuiltinPolyfillTest, SubgroupShuffle) {
 
     auto* expect = R"(
 $B1: {  # root
-  %tint_subgroup_size_mask:ptr<private, u32, read_write> = var undef
+  %tint_subgroup_ballot_count:ptr<private, u32, read_write> = var undef
 }
 
-%foo = @fragment func(%tint_subgroup_size:u32 [@subgroup_size]):void {
+%foo = @fragment func():void {
   $B2: {
-    %4:u32 = sub %tint_subgroup_size, 1u
-    store %tint_subgroup_size_mask, %4
-    %5:u32 = bitcast<u32> 1i
-    %6:u32 = load %tint_subgroup_size_mask
-    %7:u32 = and %5, %6
-    %8:i32 = subgroupShuffle 1i, %7
-    %a:i32 = let %8
+    %3:vec4<u32> = subgroupBallot true
+    %4:vec4<u32> = countOneBits %3
+    %5:u32 = access %4, 0u
+    %6:u32 = access %4, 1u
+    %7:u32 = add %5, %6
+    %8:u32 = access %4, 2u
+    %9:u32 = add %7, %8
+    %10:u32 = access %4, 3u
+    %11:u32 = add %9, %10
+    store %tint_subgroup_ballot_count, %11
+    %12:u32 = bitcast<u32> 1i
+    %13:u32 = load %tint_subgroup_ballot_count
+    %14:u32 = min %12, %13
+    %15:i32 = subgroupShuffle 1i, %14
+    %a:i32 = let %15
     ret
   }
 }
@@ -4239,18 +4247,26 @@ TEST_F(SpirvWriter_BuiltinPolyfillTest, SubgroupShuffle_ExistingBuiltin) {
 
     auto* expect = R"(
 $B1: {  # root
-  %tint_subgroup_size_mask:ptr<private, u32, read_write> = var undef
+  %tint_subgroup_ballot_count:ptr<private, u32, read_write> = var undef
 }
 
 %foo = @fragment func(%my_subgroup_size:u32 [@subgroup_size]):void {
   $B2: {
-    %4:u32 = sub %my_subgroup_size, 1u
-    store %tint_subgroup_size_mask, %4
-    %5:u32 = bitcast<u32> 1i
-    %6:u32 = load %tint_subgroup_size_mask
-    %7:u32 = and %5, %6
-    %8:i32 = subgroupShuffle 1i, %7
-    %a:i32 = let %8
+    %4:vec4<u32> = subgroupBallot true
+    %5:vec4<u32> = countOneBits %4
+    %6:u32 = access %5, 0u
+    %7:u32 = access %5, 1u
+    %8:u32 = add %6, %7
+    %9:u32 = access %5, 2u
+    %10:u32 = add %8, %9
+    %11:u32 = access %5, 3u
+    %12:u32 = add %10, %11
+    store %tint_subgroup_ballot_count, %12
+    %13:u32 = bitcast<u32> 1i
+    %14:u32 = load %tint_subgroup_ballot_count
+    %15:u32 = min %13, %14
+    %16:i32 = subgroupShuffle 1i, %15
+    %a:i32 = let %16
     ret
   }
 }
@@ -4303,19 +4319,26 @@ S = struct @align(4) {
 }
 
 $B1: {  # root
-  %tint_subgroup_size_mask:ptr<private, u32, read_write> = var undef
+  %tint_subgroup_ballot_count:ptr<private, u32, read_write> = var undef
 }
 
 %foo = @fragment func(%inputs:S):void {
   $B2: {
-    %4:u32 = access %inputs, 0u
-    %5:u32 = sub %4, 1u
-    store %tint_subgroup_size_mask, %5
-    %6:u32 = bitcast<u32> 1i
-    %7:u32 = load %tint_subgroup_size_mask
-    %8:u32 = and %6, %7
-    %9:i32 = subgroupShuffle 1i, %8
-    %a:i32 = let %9
+    %4:vec4<u32> = subgroupBallot true
+    %5:vec4<u32> = countOneBits %4
+    %6:u32 = access %5, 0u
+    %7:u32 = access %5, 1u
+    %8:u32 = add %6, %7
+    %9:u32 = access %5, 2u
+    %10:u32 = add %8, %9
+    %11:u32 = access %5, 3u
+    %12:u32 = add %10, %11
+    store %tint_subgroup_ballot_count, %12
+    %13:u32 = bitcast<u32> 1i
+    %14:u32 = load %tint_subgroup_ballot_count
+    %15:u32 = min %13, %14
+    %16:i32 = subgroupShuffle 1i, %15
+    %a:i32 = let %16
     ret
   }
 }
@@ -5523,20 +5546,28 @@ TEST_F(SpirvWriter_BuiltinPolyfillTest, SubgroupShuffleClamped_I32) {
 )";
     auto* expect = R"(
 $B1: {  # root
-  %tint_subgroup_size_mask:ptr<private, u32, read_write> = var undef
+  %tint_subgroup_ballot_count:ptr<private, u32, read_write> = var undef
 }
 
-%foo = @fragment func(%tint_subgroup_size:u32 [@subgroup_size]):void {
+%foo = @fragment func():void {
   $B2: {
-    %4:u32 = sub %tint_subgroup_size, 1u
-    store %tint_subgroup_size_mask, %4
+    %3:vec4<u32> = subgroupBallot true
+    %4:vec4<u32> = countOneBits %3
+    %5:u32 = access %4, 0u
+    %6:u32 = access %4, 1u
+    %7:u32 = add %5, %6
+    %8:u32 = access %4, 2u
+    %9:u32 = add %7, %8
+    %10:u32 = access %4, 3u
+    %11:u32 = add %9, %10
+    store %tint_subgroup_ballot_count, %11
     %arg1:i32 = let 1i
     %arg2:i32 = let 1i
-    %7:u32 = bitcast<u32> %arg2
-    %8:u32 = load %tint_subgroup_size_mask
-    %9:u32 = and %7, %8
-    %10:i32 = subgroupShuffle %arg1, %9
-    %a:i32 = let %10
+    %14:u32 = bitcast<u32> %arg2
+    %15:u32 = load %tint_subgroup_ballot_count
+    %16:u32 = min %14, %15
+    %17:i32 = subgroupShuffle %arg1, %16
+    %a:i32 = let %17
     ret
   }
 }
@@ -5571,19 +5602,27 @@ TEST_F(SpirvWriter_BuiltinPolyfillTest, SubgroupShuffleClamped_U32) {
 )";
     auto* expect = R"(
 $B1: {  # root
-  %tint_subgroup_size_mask:ptr<private, u32, read_write> = var undef
+  %tint_subgroup_ballot_count:ptr<private, u32, read_write> = var undef
 }
 
-%foo = @fragment func(%tint_subgroup_size:u32 [@subgroup_size]):void {
+%foo = @fragment func():void {
   $B2: {
-    %4:u32 = sub %tint_subgroup_size, 1u
-    store %tint_subgroup_size_mask, %4
+    %3:vec4<u32> = subgroupBallot true
+    %4:vec4<u32> = countOneBits %3
+    %5:u32 = access %4, 0u
+    %6:u32 = access %4, 1u
+    %7:u32 = add %5, %6
+    %8:u32 = access %4, 2u
+    %9:u32 = add %7, %8
+    %10:u32 = access %4, 3u
+    %11:u32 = add %9, %10
+    store %tint_subgroup_ballot_count, %11
     %arg1:u32 = let 1u
     %arg2:u32 = let 1u
-    %7:u32 = load %tint_subgroup_size_mask
-    %8:u32 = and %arg2, %7
-    %9:u32 = subgroupShuffle %arg1, %8
-    %a:u32 = let %9
+    %14:u32 = load %tint_subgroup_ballot_count
+    %15:u32 = min %arg2, %14
+    %16:u32 = subgroupShuffle %arg1, %15
+    %a:u32 = let %16
     ret
   }
 }
@@ -5618,19 +5657,27 @@ TEST_F(SpirvWriter_BuiltinPolyfillTest, SubgroupShuffleClamped_F32) {
 )";
     auto* expect = R"(
 $B1: {  # root
-  %tint_subgroup_size_mask:ptr<private, u32, read_write> = var undef
+  %tint_subgroup_ballot_count:ptr<private, u32, read_write> = var undef
 }
 
-%foo = @fragment func(%tint_subgroup_size:u32 [@subgroup_size]):void {
+%foo = @fragment func():void {
   $B2: {
-    %4:u32 = sub %tint_subgroup_size, 1u
-    store %tint_subgroup_size_mask, %4
+    %3:vec4<u32> = subgroupBallot true
+    %4:vec4<u32> = countOneBits %3
+    %5:u32 = access %4, 0u
+    %6:u32 = access %4, 1u
+    %7:u32 = add %5, %6
+    %8:u32 = access %4, 2u
+    %9:u32 = add %7, %8
+    %10:u32 = access %4, 3u
+    %11:u32 = add %9, %10
+    store %tint_subgroup_ballot_count, %11
     %arg1:f32 = let 1.0f
     %arg2:u32 = let 1u
-    %7:u32 = load %tint_subgroup_size_mask
-    %8:u32 = and %arg2, %7
-    %9:f32 = subgroupShuffle %arg1, %8
-    %a:f32 = let %9
+    %14:u32 = load %tint_subgroup_ballot_count
+    %15:u32 = min %arg2, %14
+    %16:f32 = subgroupShuffle %arg1, %15
+    %a:f32 = let %16
     ret
   }
 }
@@ -5665,19 +5712,27 @@ TEST_F(SpirvWriter_BuiltinPolyfillTest, SubgroupShuffleClamped_Vec2F32) {
 )";
     auto* expect = R"(
 $B1: {  # root
-  %tint_subgroup_size_mask:ptr<private, u32, read_write> = var undef
+  %tint_subgroup_ballot_count:ptr<private, u32, read_write> = var undef
 }
 
-%foo = @fragment func(%tint_subgroup_size:u32 [@subgroup_size]):void {
+%foo = @fragment func():void {
   $B2: {
-    %4:u32 = sub %tint_subgroup_size, 1u
-    store %tint_subgroup_size_mask, %4
+    %3:vec4<u32> = subgroupBallot true
+    %4:vec4<u32> = countOneBits %3
+    %5:u32 = access %4, 0u
+    %6:u32 = access %4, 1u
+    %7:u32 = add %5, %6
+    %8:u32 = access %4, 2u
+    %9:u32 = add %7, %8
+    %10:u32 = access %4, 3u
+    %11:u32 = add %9, %10
+    store %tint_subgroup_ballot_count, %11
     %arg1:vec2<f32> = let vec2<f32>(1.0f)
     %arg2:u32 = let 1u
-    %7:u32 = load %tint_subgroup_size_mask
-    %8:u32 = and %arg2, %7
-    %9:vec2<f32> = subgroupShuffle %arg1, %8
-    %a:vec2<f32> = let %9
+    %14:u32 = load %tint_subgroup_ballot_count
+    %15:u32 = min %arg2, %14
+    %16:vec2<f32> = subgroupShuffle %arg1, %15
+    %a:vec2<f32> = let %16
     ret
   }
 }
