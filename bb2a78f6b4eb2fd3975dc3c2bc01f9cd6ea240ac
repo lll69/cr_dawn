@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a414ca6_364b26c7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2026-08-18T21:35:35Z",
+      "side": 1,
+      "message": "sending out too soon. autofix expose a bug",
+      "revId": "bb2a78f6b4eb2fd3975dc3c2bc01f9cd6ea240ac",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
