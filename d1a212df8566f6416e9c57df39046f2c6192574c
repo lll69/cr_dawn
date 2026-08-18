@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fc9fe1e2_41cf8a52",
+        "filename": "src/tint/lang/spirv/writer/raise/builtin_polyfill.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 437,
+      "author": {
+        "id": 1002266
+      },
+      "writtenOn": "2026-08-18T20:38:45Z",
+      "side": 1,
+      "message": "I think that\u0027s reasonable.",
+      "parentUuid": "86f3cde7_f355bf4f",
+      "range": {
+        "startLine": 429,
+        "startChar": 0,
+        "endLine": 437,
+        "endChar": 82
+      },
+      "revId": "d1a212df8566f6416e9c57df39046f2c6192574c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b5f007e3_0cf152ca",
         "filename": "src/tint/lang/spirv/writer/raise/builtin_polyfill.cc",
         "patchSetId": 1
