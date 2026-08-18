@@ -71,8 +71,8 @@ namespace dawn::native {
 
 namespace {
 
-void CopyTextureData(uint8_t* dstPointer,
-                     const uint8_t* srcPointer,
+void CopyTextureData(Span<std::byte> dstData,
+                     Span<const std::byte> srcData,
                      uint32_t depth,
                      uint32_t dstRowsPerImage,
                      uint64_t srcRowsPerImage,
@@ -83,26 +83,32 @@ void CopyTextureData(uint8_t* dstPointer,
     bool copyWholeLayer = actualBytesPerRow == dstBytesPerRow && dstBytesPerRow == srcBytesPerRow;
     bool copyWholeData = copyWholeLayer && imageAdditionalStride == 0;
 
+    uint64_t dstOffset = 0;
+    uint64_t srcOffset = 0;
     if (!copyWholeLayer) {  // copy row by row
         for (uint32_t d = 0; d < depth; ++d) {
             for (uint32_t h = 0; h < dstRowsPerImage; ++h) {
-                DAWN_UNSAFE_TODO(memcpy(dstPointer, srcPointer, actualBytesPerRow));
-                DAWN_UNSAFE_TODO(dstPointer += dstBytesPerRow);
-                DAWN_UNSAFE_TODO(srcPointer += srcBytesPerRow);
+                dstData.subspan(checked_cast<size_t>(dstOffset), actualBytesPerRow)
+                    .CopyFrom(srcData.subspan(checked_cast<size_t>(srcOffset), actualBytesPerRow));
+                dstOffset += dstBytesPerRow;
+                srcOffset += srcBytesPerRow;
             }
-            DAWN_UNSAFE_TODO(srcPointer += imageAdditionalStride);
+            srcOffset += imageAdditionalStride;
         }
     } else {
         uint64_t layerSize = uint64_t(dstRowsPerImage) * actualBytesPerRow;
         if (!copyWholeData) {  // copy layer by layer
             for (uint32_t d = 0; d < depth; ++d) {
-                DAWN_UNSAFE_TODO(memcpy(dstPointer, srcPointer, checked_cast<size_t>(layerSize)));
-                DAWN_UNSAFE_TODO(dstPointer += layerSize);
-                DAWN_UNSAFE_TODO(srcPointer += layerSize + imageAdditionalStride);
+                dstData.subspan(checked_cast<size_t>(dstOffset), checked_cast<size_t>(layerSize))
+                    .CopyFrom(srcData.subspan(srcOffset, checked_cast<size_t>(layerSize)));
+                dstOffset += layerSize;
+                srcOffset += layerSize + imageAdditionalStride;
             }
         } else {  // do a single copy
-            DAWN_UNSAFE_TODO(
-                memcpy(dstPointer, srcPointer, checked_cast<size_t>(layerSize * depth)));
+            dstData
+                .subspan(checked_cast<size_t>(dstOffset), checked_cast<size_t>(layerSize * depth))
+                .CopyFrom(srcData.subspan(checked_cast<size_t>(srcOffset),
+                                          checked_cast<size_t>(layerSize * depth)));
         }
     }
 }
@@ -405,10 +411,12 @@ MaybeError QueueBase::WriteTextureImpl(const TexelCopyTextureInfo& destination,
 
     return GetDevice()->GetDynamicUploader()->WithUploadReservation(
         packedDataSize, offsetAlignment, [&](UploadReservation reservation) -> MaybeError {
-            const uint8_t* srcPointer =
-                DAWN_UNSAFE_TODO(reinterpret_cast<const uint8_t*>(data.data()) + dataLayout.offset);
-            uint8_t* dstPointer = reinterpret_cast<uint8_t*>(reservation.mappedPointer.get());
-            CopyTextureData(dstPointer, srcPointer, writeSizePixel.depthOrArrayLayers,
+            Span<const std::byte> srcData = data.subspan(dataLayout.offset);
+            // TODO(https://crbug.com/534203108): Spanify WithUploadReservation.
+            Span<std::byte> dstData = DAWN_UNSAFE_TODO(
+                Span<std::byte>(reinterpret_cast<std::byte*>(reservation.mappedPointer.get()),
+                                reservation.buffer->GetSize() - reservation.offsetInBuffer));
+            CopyTextureData(dstData, srcData, writeSizePixel.depthOrArrayLayers,
                             dchecked_cast<uint32_t>(rowsPerImage), dataLayout.rowsPerImage,
                             bytesPerRow, alignedBytesPerRow, dataLayout.bytesPerRow);
 
