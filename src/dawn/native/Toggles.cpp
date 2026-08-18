@@ -910,6 +910,12 @@ static constexpr ToggleEnumAndInfoList kToggleNameAndInfoList = {{
       "Workaround a driver bug on some Intel GPUs on macOS where dynamic component stores on "
       "boolean vectors fail.",
       "https://crbug.com/540789158", ToggleStage::Device}},
+    {Toggle::VulkanIgnoreDebugUtils,
+     {"vulkan_ignore_debug_utils",
+      "Ignore VK_EXT_debug_utils even if advertised by the Vulkan driver. Works around driver bugs "
+      "where vkEnumerateInstanceExtensionProperties advertises the extension but entrypoints "
+      "such as vkCmdBeginDebugUtilsLabelEXT return nullptr.",
+      "https://issues.chromium.org/issues/538692591", ToggleStage::Instance}},
 
     // Comment to separate the }} so it is clearer what to copy-paste to add a toggle.
 }};

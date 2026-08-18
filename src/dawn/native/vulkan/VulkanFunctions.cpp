@@ -118,9 +118,9 @@ MaybeError VulkanFunctions::LoadGlobalProcs(const DynamicLib& vulkanLib) {
 #define GET_INSTANCE_PROC_NO_ERROR(name) GET_INSTANCE_PROC_NO_ERROR_BASE(name, name)
 
 MaybeError VulkanFunctions::LoadInstanceProcs(VkInstance instance,
-                                              const VulkanGlobalInfo& globalInfo) {
+                                              VulkanGlobalInfo* globalInfo) {
     // Dawn requires at least Vulkan 1.1
-    DAWN_ASSERT(globalInfo.apiVersion >= VK_API_VERSION_1_1);
+    DAWN_ASSERT(globalInfo->apiVersion >= VK_API_VERSION_1_1);
 
     // Load this proc first so that we can destroy the instance even if some other
     // GET_INSTANCE_PROC fails
@@ -153,21 +153,33 @@ MaybeError VulkanFunctions::LoadInstanceProcs(VkInstance instance,
     GET_INSTANCE_PROC(GetPhysicalDeviceQueueFamilyProperties2);
     GET_INSTANCE_PROC(GetPhysicalDeviceSparseImageFormatProperties2);
 
-    if (globalInfo.HasExt(InstanceExt::DebugUtils)) {
-        GET_INSTANCE_PROC(CmdBeginDebugUtilsLabelEXT);
-        GET_INSTANCE_PROC(CmdEndDebugUtilsLabelEXT);
-        GET_INSTANCE_PROC(CmdInsertDebugUtilsLabelEXT);
-        GET_INSTANCE_PROC(CreateDebugUtilsMessengerEXT);
-        GET_INSTANCE_PROC(DestroyDebugUtilsMessengerEXT);
-        GET_INSTANCE_PROC(QueueBeginDebugUtilsLabelEXT);
-        GET_INSTANCE_PROC(QueueEndDebugUtilsLabelEXT);
-        GET_INSTANCE_PROC(QueueInsertDebugUtilsLabelEXT);
-        GET_INSTANCE_PROC(SetDebugUtilsObjectNameEXT);
-        GET_INSTANCE_PROC(SetDebugUtilsObjectTagEXT);
-        GET_INSTANCE_PROC(SubmitDebugUtilsMessageEXT);
+    if (globalInfo->HasExt(InstanceExt::DebugUtils)) {
+        GET_INSTANCE_PROC_NO_ERROR(CmdBeginDebugUtilsLabelEXT);
+        GET_INSTANCE_PROC_NO_ERROR(CmdEndDebugUtilsLabelEXT);
+        GET_INSTANCE_PROC_NO_ERROR(CmdInsertDebugUtilsLabelEXT);
+        GET_INSTANCE_PROC_NO_ERROR(CreateDebugUtilsMessengerEXT);
+        GET_INSTANCE_PROC_NO_ERROR(DestroyDebugUtilsMessengerEXT);
+        GET_INSTANCE_PROC_NO_ERROR(QueueBeginDebugUtilsLabelEXT);
+        GET_INSTANCE_PROC_NO_ERROR(QueueEndDebugUtilsLabelEXT);
+        GET_INSTANCE_PROC_NO_ERROR(QueueInsertDebugUtilsLabelEXT);
+        GET_INSTANCE_PROC_NO_ERROR(SetDebugUtilsObjectNameEXT);
+        GET_INSTANCE_PROC_NO_ERROR(SetDebugUtilsObjectTagEXT);
+        GET_INSTANCE_PROC_NO_ERROR(SubmitDebugUtilsMessageEXT);
+
+        // Workaround for buggy drivers (e.g. Adreno 610/619) that advertise VK_EXT_debug_utils
+        // but return nullptr for one or more entrypoints (such as vkCmdBeginDebugUtilsLabelEXT).
+        // If any entrypoint is missing, ignore VK_EXT_debug_utils so initialization can succeed.
+        if (CmdBeginDebugUtilsLabelEXT == nullptr || CmdEndDebugUtilsLabelEXT == nullptr ||
+            CmdInsertDebugUtilsLabelEXT == nullptr || CreateDebugUtilsMessengerEXT == nullptr ||
+            DestroyDebugUtilsMessengerEXT == nullptr || QueueBeginDebugUtilsLabelEXT == nullptr ||
+            QueueEndDebugUtilsLabelEXT == nullptr || QueueInsertDebugUtilsLabelEXT == nullptr ||
+            SetDebugUtilsObjectNameEXT == nullptr || SetDebugUtilsObjectTagEXT == nullptr ||
+            SubmitDebugUtilsMessageEXT == nullptr) {
+            globalInfo->extensions.set(InstanceExt::DebugUtils, false);
+        }
     }
 
-    if (globalInfo.HasExt(InstanceExt::Surface)) {
+    if (globalInfo->HasExt(InstanceExt::Surface)) {
         GET_INSTANCE_PROC(DestroySurfaceKHR);
         GET_INSTANCE_PROC(GetPhysicalDeviceSurfaceSupportKHR);
         GET_INSTANCE_PROC(GetPhysicalDeviceSurfaceCapabilitiesKHR);
@@ -176,43 +188,43 @@ MaybeError VulkanFunctions::LoadInstanceProcs(VkInstance instance,
     }
 
 #if defined(VK_USE_PLATFORM_FUCHSIA)
-    if (globalInfo.HasExt(InstanceExt::FuchsiaImagePipeSurface)) {
+    if (globalInfo->HasExt(InstanceExt::FuchsiaImagePipeSurface)) {
         GET_INSTANCE_PROC(CreateImagePipeSurfaceFUCHSIA);
     }
 #endif  // defined(VK_USE_PLATFORM_FUCHSIA)
 
 #if defined(DAWN_ENABLE_BACKEND_METAL)
-    if (globalInfo.HasExt(InstanceExt::MetalSurface)) {
+    if (globalInfo->HasExt(InstanceExt::MetalSurface)) {
         GET_INSTANCE_PROC(CreateMetalSurfaceEXT);
     }
 #endif  // defined(DAWN_ENABLE_BACKEND_METAL)
 
 #if defined(DAWN_USE_WAYLAND)
-    if (globalInfo.HasExt(InstanceExt::WaylandSurface)) {
+    if (globalInfo->HasExt(InstanceExt::WaylandSurface)) {
         GET_INSTANCE_PROC(CreateWaylandSurfaceKHR);
         GET_INSTANCE_PROC(GetPhysicalDeviceWaylandPresentationSupportKHR);
     }
 #endif  // defined(DAWN_USE_WAYLAND)
 
 #if DAWN_PLATFORM_IS(WINDOWS)
-    if (globalInfo.HasExt(InstanceExt::Win32Surface)) {
+    if (globalInfo->HasExt(InstanceExt::Win32Surface)) {
         GET_INSTANCE_PROC(CreateWin32SurfaceKHR);
         GET_INSTANCE_PROC(GetPhysicalDeviceWin32PresentationSupportKHR);
     }
 #endif  // DAWN_PLATFORM_IS(WINDOWS)
 
 #if DAWN_PLATFORM_IS(ANDROID)
-    if (globalInfo.HasExt(InstanceExt::AndroidSurface)) {
+    if (globalInfo->HasExt(InstanceExt::AndroidSurface)) {
         GET_INSTANCE_PROC(CreateAndroidSurfaceKHR);
     }
 #endif  // DAWN_PLATFORM_IS(ANDROID)
 
 #if defined(DAWN_USE_X11)
-    if (globalInfo.HasExt(InstanceExt::XlibSurface)) {
+    if (globalInfo->HasExt(InstanceExt::XlibSurface)) {
         GET_INSTANCE_PROC(CreateXlibSurfaceKHR);
         GET_INSTANCE_PROC(GetPhysicalDeviceXlibPresentationSupportKHR);
     }
-    if (globalInfo.HasExt(InstanceExt::XcbSurface)) {
+    if (globalInfo->HasExt(InstanceExt::XcbSurface)) {
         GET_INSTANCE_PROC(CreateXcbSurfaceKHR);
         GET_INSTANCE_PROC(GetPhysicalDeviceXcbPresentationSupportKHR);
     }

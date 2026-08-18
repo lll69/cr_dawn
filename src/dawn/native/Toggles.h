@@ -222,6 +222,7 @@ enum class Toggle {
     DisableTransientAttachment,
     AutoMapBackendBuffer,
     MetalPolyfillBoolVecDynamicStore,
+    VulkanIgnoreDebugUtils,
 
     EnumCount,
     InvalidEnum = EnumCount,
