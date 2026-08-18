@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5511d334_905c1eb2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-08-18T21:21:35Z",
+      "side": 1,
+      "message": "When I was originally implementing HeapArray I tried to manually force alignment to max_align_t, and ran into that PartitionAlloc bug: https://crbug.com/507484971.\n\nThen I realized that [AFAICT](https://stackoverflow.com/q/10587879), since C++17 `new char[]` is guaranteed to be aligned to `max_align_t` anyway, so I took out the manual alignment so that bug didn\u0027t matter anymore (and added the test, which apparently wasn\u0027t good enough). I forgot to leave a comment about PartitionAlloc behind for when we wanted to add back overalignment, whoops.\n\nBut sounds like you found that guarantee isn\u0027t true? Is this an MSVC bug or something?",
+      "revId": "46f13a209acffcf97f430f9b9fd6b72551c77f8d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
