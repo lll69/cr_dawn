@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6de87508_d8ec53f4",
+        "filename": "src/dawn/native/Queue.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1002831
+      },
+      "writtenOn": "2026-08-18T22:08:03Z",
+      "side": 1,
+      "message": "nit. I think you can use `CopyPrefixFrom` instead of `subspan` + `CopyFrom`.\n\nOr maybe more accurately, you could do something like ```dstSpan.TakeFirst(dstBytesPerRow).CopyPrefixFrom(srcData.TakeFirst(srcBytesPerRow).first(actualBytesPerRow))```\n\nAnd then do an additional `srcData.TakeFirst(imageAdditionalStride)` below.\n\nThat said... I\u0027m not actually sure which one is easier to read lol, so I could be convinced that what we have currently is better?\n\nAlso, is it safe to assume in this case that `imageAdditionalStride` needs to fit in a `size_t`? Maybe we could do the `checked_cast` on it earlier then we might not need any additional `checked_cast`s anymore? This change might be more relevant regardless of which way we do the `Copy*From`s since it could maybe remove some checked_casts, or do them earlier?",
+      "range": {
+        "startLine": 92,
+        "startChar": 21,
+        "endLine": 92,
+        "endChar": 29
+      },
+      "revId": "8111c4cf5388a3a34cfdb6b7d1c346e46e41ac9d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
