@@ -117,6 +117,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "412006ef_973d982c",
+        "filename": "tools/apply-clang-tidy-fixes.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2026-08-18T22:23:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a3046b30_8358abf8",
+      "revId": "571908d3d4b553712d13da8e260924d41b1b8b3a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4d16998d_b64bd35e",
