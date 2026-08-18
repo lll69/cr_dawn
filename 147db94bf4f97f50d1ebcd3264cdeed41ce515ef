@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "318b9a30_3e2f1334",
+        "filename": "src/dawn/tests/end2end/DrawIndirectTests.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-08-18T22:28:02Z",
+      "side": 1,
+      "message": "seems to now be redundant",
+      "revId": "147db94bf4f97f50d1ebcd3264cdeed41ce515ef",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e50f35e1_3be03900",
+        "filename": "src/dawn/tests/end2end/MultiDrawIndexedIndirectTests.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 599,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-08-18T22:28:02Z",
+      "side": 1,
+      "message": "probably same",
+      "revId": "147db94bf4f97f50d1ebcd3264cdeed41ce515ef",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d839b83_77805a53",
+        "filename": "src/dawn/tests/end2end/MultiDrawIndirectTests.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-08-18T22:28:02Z",
+      "side": 1,
+      "message": "probably same",
+      "revId": "147db94bf4f97f50d1ebcd3264cdeed41ce515ef",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1340aa6_64d104ea",
+        "filename": "src/dawn/tests/end2end/TextureZeroInitTests.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 2481,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-08-18T22:28:02Z",
+      "side": 1,
+      "message": "seems to now be redundant",
+      "revId": "147db94bf4f97f50d1ebcd3264cdeed41ce515ef",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b431d4b_fe827e2d",
+        "filename": "src/dawn/tests/unittests/wire/WireBufferMappingTests.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 719,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-08-18T22:28:02Z",
+      "side": 1,
+      "message": "nit: Weird for `Shared` to end up in the test name, why does this need to be Shared and not WireBufferMappingTests? Maybe the \"Shared\" name should be something more descriptive...?",
+      "range": {
+        "startLine": 719,
+        "startChar": 7,
+        "endLine": 719,
+        "endChar": 34
+      },
+      "revId": "147db94bf4f97f50d1ebcd3264cdeed41ce515ef",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
