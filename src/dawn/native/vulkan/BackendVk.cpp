@@ -413,9 +413,9 @@ MaybeError VulkanInstance::Initialize(const InstanceBase* instance, ICD icd) {
     DAWN_TRY_ASSIGN(usedGlobalKnobs, CreateVkInstance(instance));
     *static_cast<VulkanGlobalKnobs*>(&mGlobalInfo) = usedGlobalKnobs;
 
-    DAWN_TRY(mFunctions.LoadInstanceProcs(mInstance, mGlobalInfo));
+    DAWN_TRY(mFunctions.LoadInstanceProcs(mInstance, &mGlobalInfo));
 
-    if (usedGlobalKnobs.HasExt(InstanceExt::DebugUtils)) {
+    if (mGlobalInfo.HasExt(InstanceExt::DebugUtils)) {
         DAWN_TRY(RegisterDebugUtils());
     }
 
@@ -460,6 +460,10 @@ ResultOrError<VulkanGlobalKnobs> VulkanInstance::CreateVkInstance(const Instance
 
     // Available and known instance extensions default to being requested, but some special
     // cases are removed.
+    if (instance->GetTogglesState().IsEnabled(Toggle::VulkanIgnoreDebugUtils)) {
+        extensionsToRequest.set(InstanceExt::DebugUtils, false);
+    }
+
     usedKnobs.extensions = extensionsToRequest;
 
     std::vector<const char*> extensionNames;

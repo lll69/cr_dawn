@@ -69,7 +69,7 @@ using VkFn = typename VkFnImpl<F>::type;
 // and the vkGet*ProcAddress entry points.
 struct VulkanFunctions {
     MaybeError LoadGlobalProcs(const DynamicLib& vulkanLib);
-    MaybeError LoadInstanceProcs(VkInstance instance, const VulkanGlobalInfo& globalInfo);
+    MaybeError LoadInstanceProcs(VkInstance instance, VulkanGlobalInfo* globalInfo);
     MaybeError LoadDeviceProcs(VkInstance instance,
                                VkDevice device,
                                const VulkanDeviceInfo& deviceInfo);
