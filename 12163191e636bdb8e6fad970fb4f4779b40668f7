@@ -33,6 +33,24 @@
       "message": "Any chance this can be in [this file](https://source.chromium.org/chromium/chromium/src/+/main:third_party/dawn/src/dawn/common/SystemUtils.cpp;l\u003d264?q\u003df:dawn%20RegOpenKeyExW) and share some of its helpers?",
       "revId": "12163191e636bdb8e6fad970fb4f4779b40668f7",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac4e5555_5ab53342",
+        "filename": "src/dawn/native/d3d12/PlatformFunctionsD3D12.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2026-08-18T14:10:21Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "57d6ec75_ab95eb18",
+      "revId": "12163191e636bdb8e6fad970fb4f4779b40668f7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
