@@ -321,6 +321,10 @@ MaybeError MergeEntries(BindGroupLayoutEntry* modifiedEntry,
                 modifiedEntry->storageTexture.format != mergedEntry.storageTexture.format,
                 "Storage texture formats differs (%s vs. %s).",
                 modifiedEntry->storageTexture.format, mergedEntry.storageTexture.format);
+            DAWN_INVALID_IF(
+                modifiedEntry->storageTexture.texelType != mergedEntry.storageTexture.texelType,
+                "Storage texture texel types differs (%s vs. %s).",
+                modifiedEntry->storageTexture.texelType, mergedEntry.storageTexture.texelType);
             DAWN_INVALID_IF(modifiedEntry->storageTexture.viewDimension !=
                                 mergedEntry.storageTexture.viewDimension,
                             "Storage texture dimensions differs (%s vs. %s).",
@@ -370,6 +374,7 @@ BindGroupLayoutEntry ConvertMetadataToEntry(
         [&](const StorageTextureBindingInfo& bindingInfo) {
             entry.storageTexture.access = bindingInfo.access;
             entry.storageTexture.format = bindingInfo.format;
+            entry.storageTexture.texelType = bindingInfo.texelType;
             entry.storageTexture.viewDimension = bindingInfo.viewDimension;
         },
         [&](const TexelBufferBindingInfo& bindingInfo) {
@@ -550,10 +555,10 @@ ResultOrError<Ref<PipelineLayoutBase>> PipelineLayoutBase::CreateDefault(
         DAWN_INVALID_IF(
             metadata.usesPixelLocal,
             "Implicit layouts are not supported for entry-points using `pixel_local` blocks.");
-        DAWN_INVALID_IF(metadata.usesFormatlessStorageTexture,
-                        "Implicit layouts are not supported for entry-points using formatless "
-                        "storage textures because an explicit bind group layout storage texture "
-                        "format is required.");
+        DAWN_INVALID_IF(metadata.usesFormatlessStorageTexture &&
+                            !device->HasFeature(Feature::GenericStorageTextureBindingLayout),
+                        "Implicit layouts for formatless storage textures require the %s feature.",
+                        wgpu::FeatureName::GenericStorageTextureBindingLayout);
 
         for (auto [group, groupBindings] : Enumerate(metadata.bindings)) {
             for (const auto& [bindingNumber, shaderBinding] : groupBindings) {
@@ -710,6 +715,23 @@ bool PipelineLayoutBase::HasAPIStaticSamplers() const {
     for (BindGroupIndex g : mMask) {
         if (mBindGroupLayouts[g]->GetInternalBindGroupLayout()->GetAPIStaticSamplerCount() != 0) {
             return true;
+        }
+    }
+    return false;
+}
+
+bool PipelineLayoutBase::HasGenericStorageTextureBindings() const {
+    DAWN_CHECK(!IsError());
+
+    for (BindGroupIndex group : mMask) {
+        const BindGroupLayoutInternalBase* bgl =
+            mBindGroupLayouts[group]->GetInternalBindGroupLayout();
+        for (BindingIndex binding : bgl->GetStorageTextureIndices()) {
+            const auto& info =
+                std::get<StorageTextureBindingInfo>(bgl->GetBindingInfo(binding).bindingLayout);
+            if (info.texelType != wgpu::StorageTextureTexelType::Undefined) {
+                return true;
+            }
         }
     }
     return false;

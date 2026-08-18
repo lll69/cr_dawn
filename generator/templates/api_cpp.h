@@ -587,7 +587,7 @@ static_assert(offsetof(ChainedStruct, sType) == offsetof({{c_prefix}}ChainedStru
             {% elif member.name.canonical_case() == "texture" %}
                 {% set forced_default_value = "{ nullptr, TextureSampleType::BindingNotUsed, TextureViewDimension::e2D, false }" %}
             {% elif member.name.canonical_case() == "storage texture" %}
-                {% set forced_default_value = "{ nullptr, StorageTextureAccess::BindingNotUsed, TextureFormat::Undefined, TextureViewDimension::e2D }" %}
+                {% set forced_default_value = "{ nullptr, StorageTextureAccess::BindingNotUsed, TextureFormat::Undefined, TextureViewDimension::e2D, StorageTextureTexelType::Undefined }" %}
             {% endif %}
         {% endif %}
         //* Special handling for callback info types where we default it to the C init macro.

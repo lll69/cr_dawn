@@ -29,6 +29,7 @@
 #define SRC_DAWN_NATIVE_BINDINGINFO_H_
 
 #include <cstdint>
+#include <map>
 #include <optional>
 #include <utility>
 #include <variant>
@@ -95,13 +96,17 @@ DAWN_SERIALIZABLE(struct, TextureBindingInfo, TEXTURE_BINDING_INFO_MEMBER) {
 // A mirror of wgpu::StorageTextureBindingLayout for use inside dawn::native.
 #define STORAGE_TEXTURE_BINDING_INFO_MEMBER(X)   \
     X(wgpu::TextureFormat, format)               \
+    X(wgpu::StorageTextureTexelType, texelType)  \
     X(wgpu::TextureViewDimension, viewDimension) \
-    X(wgpu::StorageTextureAccess, access)        \
-    X(std::optional<TextureComponentType>, formatlessComponentType)
+    X(wgpu::StorageTextureAccess, access)
 DAWN_SERIALIZABLE(struct, StorageTextureBindingInfo, STORAGE_TEXTURE_BINDING_INFO_MEMBER) {
     static StorageTextureBindingInfo From(const StorageTextureBindingLayout& layout);
 };
 #undef STORAGE_TEXTURE_BINDING_INFO_MEMBER
+
+wgpu::StorageTextureTexelType StorageTextureTexelTypeFromComponentType(
+    TextureComponentType componentType);
+bool TextureFormatSupportsStorageAccess(const Format& format, wgpu::StorageTextureAccess access);
 
 // A mirror of wgpu::TexelBufferBindingLayout for use inside dawn::native.
 #define TEXEL_BUFFER_BINDING_INFO_MEMBER(X) \
@@ -215,6 +220,14 @@ DAWN_SERIALIZABLE(struct, WGSLBindPoint, WGSL_BIND_POINT_MEMBER){
 };
 // clang-format on
 #undef BINDING_SLOT_MEMBER
+
+struct GenericStorageTextureBinding {
+    WGSLBindPoint shaderBinding;
+    BindingIndex layoutBinding;
+};
+
+using StorageTextureFormatKey = std::vector<wgpu::TextureFormat>;
+using StorageTextureFormatOverrides = std::map<WGSLBindPoint, wgpu::TextureFormat>;
 
 // Represents a single binding in a pipeline.
 struct BindPoint {

@@ -257,8 +257,10 @@ class DescriptorSetTracker : public BindGroupTrackerBase<true> {
     const BindGroupBase* GetBindGroup(BindGroupIndex index) const { return mBindGroups[index]; }
 
     void DirtyAll() {
-        mDirtyBindGroupsObjectChangedOrIsDynamic.set();
-        mDirtyBindGroups.set();
+        // Only dirty groups used by the current pipeline. Setting every bit would try to bind
+        // descriptor sets for unused, unbound groups on the next specialization.
+        mDirtyBindGroupsObjectChangedOrIsDynamic |= mBindGroupLayoutsMask;
+        mDirtyBindGroups |= mBindGroupLayoutsMask;
         mLastResourceTable = nullptr;
     }
 
@@ -656,7 +658,7 @@ struct ProgrammablePassState : public StackAllocated {
     }
 
     using PipelineSpecialization = Pipeline::Specialization;
-    PipelineSpecialization ComputeSpecializationBaseOnState() const {
+    ResultOrError<PipelineSpecialization> ComputeSpecializationBaseOnState() const {
         PipelineSpecialization s;
 
         // Add the specialization to use a static samplers for external textures that need them.
@@ -708,6 +710,13 @@ struct ProgrammablePassState : public StackAllocated {
                 StaticSamplerSpecialization::From(view, sampler);
         }
 
+        if (lastPipeline->HasGenericStorageTextureBindings()) {
+            DAWN_TRY_ASSIGN(s.storageTextureFormats,
+                            lastPipeline->ComputeStorageTextureFormatKey([&](BindGroupIndex group) {
+                                return descriptorSets.GetBindGroup(group);
+                            }));
+        }
+
         return s;
     }
 
@@ -720,19 +729,23 @@ struct ProgrammablePassState : public StackAllocated {
         // the state should be applied (for example with the VkPipelineLayout).
         DirtyAll();
 
-        // At the moment the only specialization is for using static samplers in ExternalTextures.
-        DAWN_ASSERT(lastPipeline->GetDevice()->NeedsStaticSamplerForExternalTexture() &&
-                    lastPipeline->GetLayout()->HasExternalTextures());
-        PipelineSpecialization specialization = ComputeSpecializationBaseOnState();
+        DAWN_ASSERT((lastPipeline->GetDevice()->NeedsStaticSamplerForExternalTexture() &&
+                     lastPipeline->GetLayout()->HasExternalTextures()) ||
+                    lastPipeline->HasGenericStorageTextureBindings());
+        PipelineSpecialization specialization;
+        DAWN_TRY_ASSIGN(specialization, ComputeSpecializationBaseOnState());
 
         // Recreate the descriptor sets using the specialized VkDescriptorSetLayout.
         PerBindGroup<std::unique_ptr<OwnedDescriptorSet>> newDescriptorSets;
-        for (BindGroupIndex group : lastPipeline->GetLayout()->GetBindGroupLayoutsMask()) {
-            auto bgl = ToBackend(lastPipeline->GetLayout()->GetBindGroupLayout(group));
-            auto boundBG = ToBackend(descriptorSets.GetBindGroup(group));
-            DAWN_TRY_ASSIGN(
-                newDescriptorSets[group],
-                bgl->GetSpecializedSetFor(boundBG, specialization.layout.bindGroups[group]));
+        const bool usesSpecializedDescriptorSets = !specialization.ycbcrExternalTextures.empty();
+        if (usesSpecializedDescriptorSets) {
+            for (BindGroupIndex group : lastPipeline->GetLayout()->GetBindGroupLayoutsMask()) {
+                auto bgl = ToBackend(lastPipeline->GetLayout()->GetBindGroupLayout(group));
+                auto boundBG = ToBackend(descriptorSets.GetBindGroup(group));
+                DAWN_TRY_ASSIGN(
+                    newDescriptorSets[group],
+                    bgl->GetSpecializedSetFor(boundBG, specialization.layout.bindGroups[group]));
+            }
         }
 
         // Get the specialized pipeline.
@@ -744,8 +757,16 @@ struct ProgrammablePassState : public StackAllocated {
         VkCommandBuffer commands = recordingContext->commandBuffer;
 
         vk.CmdBindPipeline(commands, PipelineBindPoint, pipelineHandles.pipeline);
-        descriptorSets.Apply(vk, commands, PipelineBindPoint, pipelineHandles.layout,
-                             [&](BindGroupIndex i) { return newDescriptorSets[i]->GetHandle(); });
+        if (usesSpecializedDescriptorSets) {
+            descriptorSets.Apply(
+                vk, commands, PipelineBindPoint, pipelineHandles.layout,
+                [&](BindGroupIndex i) { return newDescriptorSets[i]->GetHandle(); });
+        } else {
+            descriptorSets.Apply(vk, commands, PipelineBindPoint, pipelineHandles.layout,
+                                 [&](BindGroupIndex i) {
+                                     return ToBackend(descriptorSets.GetBindGroup(i))->GetHandle();
+                                 });
+        }
         immediates.Apply(vk, commands, pipelineHandles.layout, lastPipeline->GetImmediateMask());
 
         DoOperation(vk, commands);

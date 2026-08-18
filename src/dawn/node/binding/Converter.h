@@ -269,6 +269,9 @@ class Converter {
     [[nodiscard]] bool Convert(wgpu::StorageTextureAccess& out,
                                const interop::GPUStorageTextureAccess& in);
 
+    [[nodiscard]] bool Convert(wgpu::StorageTextureTexelType& out,
+                               const interop::GPUStorageTextureTexelType& in);
+
     [[nodiscard]] bool Convert(wgpu::QueryType& out, const interop::GPUQueryType& in);
 
     [[nodiscard]] bool Convert(wgpu::AddressMode& out, const interop::GPUAddressMode& in);

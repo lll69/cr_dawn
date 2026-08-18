@@ -673,7 +673,8 @@ MaybeError ValidateCompatibilityOfSingleBindingWithLayout(const DeviceBase* devi
         [&](const StorageTextureBindingInfo& shaderBindingInfo) -> MaybeError {
             const StorageTextureBindingInfo& bindingLayout =
                 std::get<StorageTextureBindingInfo>(layoutInfo.bindingLayout);
-            DAWN_CHECK(bindingLayout.format != wgpu::TextureFormat::Undefined);
+            DAWN_CHECK((bindingLayout.format != wgpu::TextureFormat::Undefined) !=
+                       (bindingLayout.texelType != wgpu::StorageTextureTexelType::Undefined));
 
             DAWN_INVALID_IF(!IsShaderCompatibleWithPipelineLayoutOnStorageTextureAccess(
                                 bindingLayout, shaderBindingInfo),
@@ -681,17 +682,29 @@ MaybeError ValidateCompatibilityOfSingleBindingWithLayout(const DeviceBase* devi
                             "binding access (%s).",
                             bindingLayout.access, shaderBindingInfo.access);
 
-            if (shaderBindingInfo.format == wgpu::TextureFormat::Undefined) {
-                DAWN_CHECK(shaderBindingInfo.formatlessComponentType.has_value());
+            if (bindingLayout.texelType != wgpu::StorageTextureTexelType::Undefined) {
+                DAWN_INVALID_IF(
+                    shaderBindingInfo.format != wgpu::TextureFormat::Undefined,
+                    "Formatted storage texture shaders cannot be used with generic storage "
+                    "texture binding layouts in this experimental implementation.");
+                DAWN_INVALID_IF(
+                    bindingLayout.texelType != shaderBindingInfo.texelType,
+                    "The layout's generic texel type (%s) isn't compatible with the shader's "
+                    "formatless storage texture texel type (%s).",
+                    bindingLayout.texelType, shaderBindingInfo.texelType);
+            } else if (shaderBindingInfo.format == wgpu::TextureFormat::Undefined) {
+                DAWN_CHECK(shaderBindingInfo.texelType != wgpu::StorageTextureTexelType::Undefined);
                 const Format* format = nullptr;
                 DAWN_TRY_ASSIGN(format, device->GetInternalFormat(bindingLayout.format));
                 DAWN_CHECK(format != nullptr);
+                wgpu::StorageTextureTexelType layoutTexelType =
+                    StorageTextureTexelTypeFromComponentType(
+                        format->GetAspectInfo(wgpu::TextureAspect::All).baseType);
                 DAWN_INVALID_IF(
-                    format->GetAspectInfo(wgpu::TextureAspect::All).baseType !=
-                        shaderBindingInfo.formatlessComponentType.value(),
+                    layoutTexelType != shaderBindingInfo.texelType,
                     "The layout's binding format (%s) isn't compatible with the shader's "
-                    "formatless storage texture component type (%s).",
-                    bindingLayout.format, shaderBindingInfo.formatlessComponentType.value());
+                    "formatless storage texture texel type (%s).",
+                    bindingLayout.format, shaderBindingInfo.texelType);
             } else {
                 DAWN_INVALID_IF(
                     bindingLayout.format != shaderBindingInfo.format,
@@ -1227,13 +1240,13 @@ ResultOrError<std::unique_ptr<EntryPointMetadata>> ReflectEntryPointUsingTint(
                         case tint::inspector::ResourceBinding::SampledKind::kUnfilterable:
                         case tint::inspector::ResourceBinding::SampledKind::kFilterable:
                         case tint::inspector::ResourceBinding::SampledKind::kUnknownFilterable:
-                            bindingInfo.formatlessComponentType = TextureComponentType::Float;
+                            bindingInfo.texelType = wgpu::StorageTextureTexelType::Float;
                             break;
                         case tint::inspector::ResourceBinding::SampledKind::kSInt:
-                            bindingInfo.formatlessComponentType = TextureComponentType::Sint;
+                            bindingInfo.texelType = wgpu::StorageTextureTexelType::Sint;
                             break;
                         case tint::inspector::ResourceBinding::SampledKind::kUInt:
-                            bindingInfo.formatlessComponentType = TextureComponentType::Uint;
+                            bindingInfo.texelType = wgpu::StorageTextureTexelType::Uint;
                             break;
                     }
                     metadata->usesFormatlessStorageTexture = true;

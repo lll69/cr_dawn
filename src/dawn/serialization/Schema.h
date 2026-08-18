@@ -429,6 +429,7 @@ DAWN_REPLAY_MAKE_BINDGROUP_LAYOUT_VARIANT(SamplerBinding, SAMPLER_BIND_GROUP_LAY
 
 #define STORAGE_TEXTURE_BIND_GROUP_LAYOUT_MEMBER(X) \
     X(wgpu::TextureFormat, format)                  \
+    X(wgpu::StorageTextureTexelType, texelType)     \
     X(wgpu::TextureViewDimension, viewDimension)    \
     X(wgpu::StorageTextureAccess, access)
 

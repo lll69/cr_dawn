@@ -71,6 +71,24 @@ ResultOrError<Extent3D> ComputePipeline::InitializeImpl() {
     DAWN_TRY_ASSIGN(mPipelineLayoutHandle,
                     ToBackend(GetLayout())->GetOrCreatePipelineLayoutHandle(GetImmediateMask()));
 
+    if (HasGenericStorageTextureBindings()) {
+        mRequiresSpecialization = true;
+        StorageTextureFormatKey canonicalFormats = GetCanonicalStorageTextureFormatKey();
+        SpecializationResult validationResult;
+        DAWN_TRY_ASSIGN(validationResult, InitializeSpecialization(&canonicalFormats,
+                                                                   /*createPipelineState=*/false));
+        return validationResult.workgroupSize;
+    }
+
+    SpecializationResult result;
+    DAWN_TRY_ASSIGN(result, InitializeSpecialization(nullptr, /*createPipelineState=*/true));
+    mPipelineState = std::move(result.pipelineState);
+    return result.workgroupSize;
+}
+
+ResultOrError<ComputePipeline::SpecializationResult> ComputePipeline::InitializeSpecialization(
+    const StorageTextureFormatKey* formatKey,
+    bool createPipelineState) {
     Device* device = ToBackend(GetDevice());
     uint32_t compileFlags = 0;
 
@@ -108,17 +126,39 @@ ResultOrError<Extent3D> ComputePipeline::InitializeImpl() {
     D3D12_COMPUTE_PIPELINE_STATE_DESC d3dDesc = {};
     d3dDesc.pRootSignature = mPipelineLayoutHandle->GetRootSignature();
 
+    StorageTextureFormatOverrides overrides;
+    const StorageTextureFormatOverrides* overridesPtr = nullptr;
+    if (formatKey != nullptr) {
+        overrides = GetStorageTextureFormatOverrides(*formatKey);
+        overridesPtr = &overrides;
+    }
+
     d3d::CompiledShader compiledShader;
     DAWN_TRY_ASSIGN(compiledShader,
                     module->Compile(computeStage, SingleShaderStage::Compute,
                                     ToBackend(GetLayout()), compileFlags, GetImmediateMask(),
-                                    /* usedInterstageVariables */ {}));
+                                    /* usedInterstageVariables */ {},
+                                    /* snorm10_10_10_2_locations */ {}, overridesPtr));
+
+    SpecializationResult specializationResult;
+    specializationResult.workgroupSize = compiledShader.workgroupSize;
+    if (!createPipelineState) {
+        return specializationResult;
+    }
+
     d3dDesc.CS = {compiledShader.shaderBlob.DataPtr(), compiledShader.shaderBlob.Size()};
 
-    StreamIn(&mCacheKey, d3dDesc, *mPipelineLayoutHandle->GetRootSignatureBlob());
+    CacheKey variantCacheKey;
+    CacheKey* cacheKey = &mCacheKey;
+    if (formatKey != nullptr) {
+        variantCacheKey = mCacheKey;
+        StreamIn(&variantCacheKey, *formatKey);
+        cacheKey = &variantCacheKey;
+    }
+    StreamIn(cacheKey, d3dDesc, *mPipelineLayoutHandle->GetRootSignatureBlob());
 
     // Try to see if we have anything in the blob cache.
-    Blob blob = device->LoadCachedBlob(GetCacheKey());
+    Blob blob = device->LoadCachedBlob(*cacheKey);
     bool cacheHit = !blob.Empty();
     if (cacheHit) {
         // Cache hits, attach cached blob to descriptor.
@@ -130,15 +170,16 @@ ResultOrError<Extent3D> ComputePipeline::InitializeImpl() {
     // condition on whether it fails appropriately.
     auto* d3d12Device = device->GetD3D12Device();
     platform::metrics::DawnHistogramTimer cacheTimer(device->GetPlatform());
-    HRESULT result =
-        d3d12Device->CreateComputePipelineState(&d3dDesc, IID_PPV_ARGS(&mPipelineState));
+    HRESULT result = d3d12Device->CreateComputePipelineState(
+        &d3dDesc, IID_PPV_ARGS(&specializationResult.pipelineState));
     if (cacheHit && result == D3D12_ERROR_DRIVER_VERSION_MISMATCH) {
         // See dawn:1878 where it is possible for the PSO creation to fail with this error.
         cacheHit = false;
         d3dDesc.CachedPSO.pCachedBlob = nullptr;
         d3dDesc.CachedPSO.CachedBlobSizeInBytes = 0;
         cacheTimer.Reset();
-        result = d3d12Device->CreateComputePipelineState(&d3dDesc, IID_PPV_ARGS(&mPipelineState));
+        result = d3d12Device->CreateComputePipelineState(
+            &d3dDesc, IID_PPV_ARGS(&specializationResult.pipelineState));
     }
     DAWN_TRY(CheckHRESULT(result, "D3D12 creating pipeline state"));
 
@@ -147,33 +188,81 @@ ResultOrError<Extent3D> ComputePipeline::InitializeImpl() {
         cacheTimer.RecordMicroseconds("D3D12.CreateComputePipelineState.CacheMiss");
         ComPtr<ID3DBlob> d3dBlob;
         if (!device->GetInstance()->ConsumedError(
-                CheckHRESULT(GetPipelineState()->GetCachedBlob(&d3dBlob),
+                CheckHRESULT(specializationResult.pipelineState->GetCachedBlob(&d3dBlob),
                              "D3D12 compute pipeline state get cached blob"))) {
-            device->StoreCachedBlob(GetCacheKey(), CreateBlob(std::move(d3dBlob)));
+            device->StoreCachedBlob(*cacheKey, CreateBlob(std::move(d3dBlob)));
         }
     } else {
         cacheTimer.RecordMicroseconds("D3D12.CreateComputePipelineState.CacheHit");
     }
 
-    SetLabelImpl();
+    SetDebugName(device, specializationResult.pipelineState.Get(), "Dawn_ComputePipeline",
+                 GetLabel());
+    if (mRequiresSpecialization) {
+        mSpecializationCreationCount.fetch_add(1, std::memory_order_relaxed);
+    }
 
-    return {compiledShader.workgroupSize};
+    return specializationResult;
 }
 
 ComputePipeline::~ComputePipeline() = default;
 
 void ComputePipeline::DestroyImpl(DestroyReason reason) {
     ComputePipelineBase::DestroyImpl(reason);
-    ToBackend(GetDevice())->ReferenceUntilUnused(mPipelineState);
+    Device* device = ToBackend(GetDevice());
+    device->ReferenceUntilUnused(mPipelineState);
+    mSpecializations.Use([&](auto specializations) {
+        for (auto& [_, pipelineState] : *specializations) {
+            device->ReferenceUntilUnused(pipelineState);
+        }
+        specializations->clear();
+    });
     mPipelineLayoutHandle = nullptr;
 }
 
 ID3D12PipelineState* ComputePipeline::GetPipelineState() const {
+    DAWN_ASSERT(!mRequiresSpecialization);
     return mPipelineState.Get();
 }
 
 void ComputePipeline::SetLabelImpl() {
-    SetDebugName(ToBackend(GetDevice()), GetPipelineState(), "Dawn_ComputePipeline", GetLabel());
+    Device* device = ToBackend(GetDevice());
+    if (mPipelineState != nullptr) {
+        SetDebugName(device, mPipelineState.Get(), "Dawn_ComputePipeline", GetLabel());
+    }
+    mSpecializations.Use([&](auto specializations) {
+        for (auto& [_, pipelineState] : *specializations) {
+            SetDebugName(device, pipelineState.Get(), "Dawn_ComputePipeline", GetLabel());
+        }
+    });
+}
+
+bool ComputePipeline::RequiresSpecialization() const {
+    return mRequiresSpecialization;
+}
+
+size_t ComputePipeline::GetBackendSpecializationCountForTesting() const {
+    return mSpecializationCreationCount.load(std::memory_order_relaxed);
+}
+
+ResultOrError<ID3D12PipelineState*> ComputePipeline::GetOrCreateSpecializedPipelineState(
+    absl::FunctionRef<const BindGroupBase*(BindGroupIndex)> getBindGroup) {
+    DAWN_ASSERT(mRequiresSpecialization);
+    StorageTextureFormatKey formatKey;
+    DAWN_TRY_ASSIGN(formatKey, ComputeStorageTextureFormatKey(getBindGroup));
+
+    return mSpecializations.Use([&](auto specializations) -> ResultOrError<ID3D12PipelineState*> {
+        if (auto it = specializations->find(formatKey); it != specializations->end()) {
+            return it->second.Get();
+        }
+
+        SpecializationResult result;
+        DAWN_TRY_ASSIGN(result, InitializeSpecialization(&formatKey,
+                                                         /*createPipelineState=*/true));
+        auto [it, _] =
+            specializations->emplace(std::move(formatKey), std::move(result.pipelineState));
+        return it->second.Get();
+    });
 }
 
 bool ComputePipeline::UsesNumWorkgroups() const {

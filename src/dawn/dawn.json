@@ -534,6 +534,16 @@
             {"value": 4, "name": "read write"}
         ]
     },
+    "storage texture texel type": {
+        "category": "enum",
+        "tags": ["dawn"],
+        "values": [
+            {"value": 0, "name": "undefined", "jsrepr": "undefined"},
+            {"value": 1, "name": "float"},
+            {"value": 2, "name": "sint"},
+            {"value": 3, "name": "uint"}
+        ]
+    },
     "texel buffer access": {
         "category": "enum",
         "tags": ["dawn"],
@@ -548,8 +558,9 @@
         "extensible": "in",
         "members": [
             {"name": "access", "type": "storage texture access", "default": "write only"},
-            {"name": "format", "type": "texture format"},
-            {"name": "view dimension", "type": "texture view dimension", "default": "2D"}
+            {"name": "format", "type": "texture format", "default": "undefined"},
+            {"name": "view dimension", "type": "texture view dimension", "default": "2D"},
+            {"name": "texel type", "type": "storage texture texel type", "default": "undefined", "tags": ["dawn"]}
         ]
     },
     "texel buffer binding layout": {
@@ -2567,7 +2578,8 @@
             {"value": 63, "name": "render pass render area", "tags": ["dawn"]},
             {"value": 64, "name": "adapter properties drm", "tags": ["dawn", "native"]},
             {"value": 65, "name": "texture compression unaligned", "tags": ["dawn"]},
-            {"value": 66, "name": "dawn allow undefined load store op", "tags": ["dawn", "native"]}
+            {"value": 66, "name": "dawn allow undefined load store op", "tags": ["dawn", "native"]},
+            {"value": 67, "name": "generic storage texture binding layout", "tags": ["dawn"]}
         ]
     },
     "filter mode": {

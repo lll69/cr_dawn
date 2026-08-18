@@ -208,6 +208,10 @@ size_t GetLazyClearCountForTesting(WGPUDevice device) {
     return FromAPI(device)->GetLazyClearCountForTesting();
 }
 
+size_t GetComputePipelineSpecializationCountForTesting(WGPUComputePipeline pipeline) {
+    return FromAPI(pipeline)->GetBackendSpecializationCountForTesting();
+}
+
 bool IsTextureSubresourceInitialized(WGPUTexture texture,
                                      uint32_t baseMipLevel,
                                      uint32_t levelCount,

@@ -99,16 +99,19 @@ concept ConvertsBindingIndexToBindingPoint = requires(F f, BindGroupIndex group,
 };
 
 template <ConvertsBindingIndexToBindingPoint F>
-tint::Bindings GenerateBindingRemapping(const PipelineLayoutBase* layout,
-                                        SingleShaderStage stage,
-                                        F&& BindingPointFor) {
+ResultOrError<tint::Bindings> GenerateBindingRemapping(
+    const PipelineLayoutBase* layout,
+    const EntryPointMetadata& entryPoint,
+    F&& BindingPointFor,
+    const StorageTextureFormatOverrides* storageTextureFormatOverrides = nullptr) {
     tint::Bindings bindings;
 
     for (BindGroupIndex group : layout->GetBindGroupLayoutsMask()) {
         const BindGroupLayoutInternalBase* bgl = layout->GetBindGroupLayout(group);
 
         for (const auto& [bindingNumber, apiBindingIndex] : bgl->GetBindingMap()) {
-            if (!(bgl->GetAPIBindingInfo(apiBindingIndex).visibility & StageBit(stage))) {
+            if (!(bgl->GetAPIBindingInfo(apiBindingIndex).visibility &
+                  StageBit(entryPoint.stage))) {
                 continue;
             }
 
@@ -117,6 +120,7 @@ tint::Bindings GenerateBindingRemapping(const PipelineLayoutBase* layout,
                 .binding = uint32_t(bindingNumber),
             };
 
+            MaybeError formatError;
             MatchVariant(
                 bgl->GetAPIBindingInfo(apiBindingIndex).bindingLayout,
                 [&](const BufferBindingInfo& bindingInfo) {
@@ -157,8 +161,41 @@ tint::Bindings GenerateBindingRemapping(const PipelineLayoutBase* layout,
                     bindings.storage_texture.emplace(
                         srcBindingPoint,
                         BindingPointFor(group, bgl->AsBindingIndex(apiBindingIndex)));
-                    bindings.storage_texture_formats.emplace(
-                        srcBindingPoint, ToTintStorageTextureFormat(bindingInfo.format));
+                    wgpu::TextureFormat format = bindingInfo.format;
+                    if (format == wgpu::TextureFormat::Undefined) {
+                        const auto& shaderBindings = entryPoint.bindings[group];
+                        auto shaderBinding = shaderBindings.find(bindingNumber);
+                        if (shaderBinding == shaderBindings.end()) {
+                            return;
+                        }
+                        if (!std::holds_alternative<StorageTextureBindingInfo>(
+                                shaderBinding->second.bindingInfo)) {
+                            formatError = DAWN_FORMAT_INTERNAL_ERROR(
+                                "Generic storage texture layout binding @group(%u) @binding(%u) "
+                                "does not match the shader binding type.",
+                                group, bindingNumber);
+                            return;
+                        }
+                        if (storageTextureFormatOverrides == nullptr) {
+                            formatError = DAWN_FORMAT_INTERNAL_ERROR(
+                                "Missing format overrides for used generic storage texture "
+                                "@group(%u) @binding(%u).",
+                                group, bindingNumber);
+                            return;
+                        }
+                        auto it = storageTextureFormatOverrides->find(
+                            WGSLBindPoint{group, bindingNumber});
+                        if (it == storageTextureFormatOverrides->end()) {
+                            formatError = DAWN_FORMAT_INTERNAL_ERROR(
+                                "Missing format override for used generic storage texture "
+                                "@group(%u) @binding(%u).",
+                                group, bindingNumber);
+                            return;
+                        }
+                        format = it->second;
+                    }
+                    bindings.storage_texture_formats.emplace(srcBindingPoint,
+                                                             ToTintStorageTextureFormat(format));
                 },
                 [&](const InputAttachmentBindingInfo&) {
                     bindings.input_attachment.emplace(
@@ -181,6 +218,9 @@ tint::Bindings GenerateBindingRemapping(const PipelineLayoutBase* layout,
                             .plane0 = BindingPointFor(group, bindingInfo.plane0),
                             .plane1 = BindingPointFor(group, bindingInfo.plane1)});
                 });
+            if (formatError.IsError()) {
+                DAWN_TRY(std::move(formatError));
+            }
         }
     }
 

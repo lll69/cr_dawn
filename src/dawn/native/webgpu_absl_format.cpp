@@ -171,8 +171,8 @@ absl::FormatConvertResult<absl::FormatConversionCharSet::kString> AbslFormatConv
     const StorageTextureBindingInfo& value,
     const absl::FormatConversionSpec& spec,
     absl::FormatSink* s) {
-    s->Append(absl::StrFormat("{format: %s, viewDimension: %s, access: %s}", value.format,
-                              value.viewDimension, value.access));
+    s->Append(absl::StrFormat("{format: %s, texelType: %s, viewDimension: %s, access: %s}",
+                              value.format, value.texelType, value.viewDimension, value.access));
     return {true};
 }
 

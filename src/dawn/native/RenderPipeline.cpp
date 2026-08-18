@@ -1088,6 +1088,10 @@ RenderPipelineBase::RenderPipelineBase(DeviceBase* device,
 }
 
 MaybeError RenderPipelineBase::InitializeWithShaders() {
+    DAWN_INVALID_IF(
+        HasGenericStorageTextureBindings(),
+        "Generic storage texture binding layouts are not supported in render pipelines in this "
+        "experimental implementation.");
     return InitializeImpl();
 }
 

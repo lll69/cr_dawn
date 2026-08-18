@@ -484,6 +484,11 @@ static constexpr auto kFeatureInfo = std::to_array<FeatureEnumAndInfo>({
       "https://dawn.googlesource.com/dawn/+/refs/heads/main/docs/dawn/features/"
       "dawn_allow_undefined_load_store_op.md",
       FeatureInfo::FeatureState::Stable}},
+    {Feature::GenericStorageTextureBindingLayout,
+     {"Experimental generic storage texture binding layouts for formatless WGSL storage textures.",
+      "https://dawn.googlesource.com/dawn/+/refs/heads/main/docs/tint/extensions/"
+      "formatless_storage_textures.md",
+      FeatureInfo::FeatureState::Experimental}},
 
     // Comment to separate the } so it is clearer what to copy-paste to add a feature.
 });

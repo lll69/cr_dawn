@@ -138,7 +138,7 @@ struct StringView {
                 {% elif member.name.canonical_case() == "texture" %}
                     {% set forced_default_value = "{ nullptr, wgpu::TextureSampleType::BindingNotUsed, wgpu::TextureViewDimension::e2D, false }" %}
                 {% elif member.name.canonical_case() == "storage texture" %}
-                    {% set forced_default_value = "{ nullptr, wgpu::StorageTextureAccess::BindingNotUsed, wgpu::TextureFormat::Undefined, wgpu::TextureViewDimension::e2D }" %}
+                    {% set forced_default_value = "{ nullptr, wgpu::StorageTextureAccess::BindingNotUsed, wgpu::TextureFormat::Undefined, wgpu::TextureViewDimension::e2D, wgpu::StorageTextureTexelType::Undefined }" %}
                 {% endif %}
             {% endif %}
             {%- if spanify %}

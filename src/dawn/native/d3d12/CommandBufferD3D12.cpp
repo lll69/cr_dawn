@@ -601,6 +601,7 @@ class BindGroupStateTracker : public BindGroupTrackerBase<false> {
     void SetResourceTable(ResourceTable* resourceTable) { mResourceTable = resourceTable; }
 
     ResourceTable* GetResourceTable() { return mResourceTable; }
+    const BindGroupBase* GetBindGroup(BindGroupIndex index) const { return mBindGroups[index]; }
 
   private:
     enum class RootBufferViewType { CBV, SRV, UAV };
@@ -1471,6 +1472,15 @@ MaybeError CommandBuffer::RecordComputePass(CommandRecordingContext* commandCont
                 DAWN_TRY(bindingTracker->Apply(commandContext, &immediates));
                 immediates.SetNumWorkgroups(dispatch->x, dispatch->y, dispatch->z);
                 immediates.Apply(commandContext);
+                if (lastPipeline->RequiresSpecialization()) {
+                    ID3D12PipelineState* pipelineState;
+                    DAWN_TRY_ASSIGN(pipelineState,
+                                    lastPipeline->GetOrCreateSpecializedPipelineState(
+                                        [&](BindGroupIndex group) {
+                                            return bindingTracker->GetBindGroup(group);
+                                        }));
+                    commandList->SetPipelineState(pipelineState);
+                }
 
                 commandList->Dispatch(dispatch->x, dispatch->y, dispatch->z);
                 break;
@@ -1485,6 +1495,15 @@ MaybeError CommandBuffer::RecordComputePass(CommandRecordingContext* commandCont
                 DAWN_TRY(TransitionAndClearForSyncScope(commandContext, scope));
                 DAWN_TRY(bindingTracker->Apply(commandContext, &immediates));
                 immediates.Apply(commandContext);
+                if (lastPipeline->RequiresSpecialization()) {
+                    ID3D12PipelineState* pipelineState;
+                    DAWN_TRY_ASSIGN(pipelineState,
+                                    lastPipeline->GetOrCreateSpecializedPipelineState(
+                                        [&](BindGroupIndex group) {
+                                            return bindingTracker->GetBindGroup(group);
+                                        }));
+                    commandList->SetPipelineState(pipelineState);
+                }
 
                 ComPtr<ID3D12CommandSignature> signature =
                     lastPipeline->GetDispatchIndirectCommandSignature();
@@ -1514,7 +1533,9 @@ MaybeError CommandBuffer::RecordComputePass(CommandRecordingContext* commandCont
                 SetComputePipelineCmd* cmd = mCommands.NextCommand<SetComputePipelineCmd>();
                 ComputePipeline* pipeline = ToBackend(cmd->pipeline.Get());
 
-                commandList->SetPipelineState(pipeline->GetPipelineState());
+                if (!pipeline->RequiresSpecialization()) {
+                    commandList->SetPipelineState(pipeline->GetPipelineState());
+                }
 
                 bindingTracker->OnSetPipeline(pipeline);
                 immediates.OnSetPipeline(pipeline);

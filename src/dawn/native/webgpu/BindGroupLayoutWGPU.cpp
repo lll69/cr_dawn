@@ -176,6 +176,7 @@ MaybeError BindGroupLayout::CaptureCreationParameters(CaptureContext& captureCon
                     .binding = binding,
                     .data{{
                         .format = info.format,
+                        .texelType = info.texelType,
                         .viewDimension = info.viewDimension,
                         .access = info.access,
                     }},

@@ -378,13 +378,15 @@ ResultOrError<GLuint> ShaderModule::CompileShader(
     const EntryPointMetadata& entryPointMetaData = GetEntryPoint(programmableStage.entryPoint);
     const BindingInfoArray& moduleBindingInfo = entryPointMetaData.bindings;
 
-    tint::Bindings bindings =
-        GenerateBindingRemapping(layout, stage, [&](BindGroupIndex group, BindingIndex index) {
-            return tint::BindingPoint{
-                .group = 0,
-                .binding = uint32_t(layout->GetBindingIndexInfo()[group][index]),
-            };
-        });
+    tint::Bindings bindings;
+    DAWN_TRY_ASSIGN(bindings,
+                    GenerateBindingRemapping(
+                        layout, entryPointMetaData, [&](BindGroupIndex group, BindingIndex index) {
+                            return tint::BindingPoint{
+                                .group = 0,
+                                .binding = uint32_t(layout->GetBindingIndexInfo()[group][index]),
+                            };
+                        }));
 
     // When textures are accessed without a sampler (e.g., textureLoad()), returned
     // CombinedSamplerInfo should use this sentinel value as sampler binding point.

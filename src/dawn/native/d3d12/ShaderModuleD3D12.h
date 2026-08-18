@@ -63,7 +63,8 @@ class ShaderModule final : public ShaderModuleBase {
         const ImmediateMask& pipelineImmediateMask,
         const std::optional<dawn::native::d3d::InterStageShaderVariablesMask>&
             usedInterstageVariables = {},
-        std::vector<uint32_t> snorm10_10_10_2_locations = {});
+        std::vector<uint32_t> snorm10_10_10_2_locations = {},
+        const StorageTextureFormatOverrides* storageTextureFormatOverrides = nullptr);
 
   private:
     ShaderModule(Device* device,

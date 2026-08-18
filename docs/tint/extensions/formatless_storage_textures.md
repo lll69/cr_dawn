@@ -14,7 +14,23 @@ The generic texel type must be `f32`, `i32`, or `u32`. Storage texture dimension
 are otherwise unchanged. Read-only and read-write declarations remain subject to
 `readonly_and_readwrite_storage_textures`.
 
-In Dawn, a pipeline using this syntax must provide an explicit pipeline layout whose storage
-texture binding specifies an exact format with the same texel value family, access, and view
-dimension. Auto pipeline layout is not supported. The exact bind group layout format is supplied to
-Tint during backend shader generation.
+With the Dawn experimental device feature `generic-storage-texture-binding-layout`, an explicit
+storage texture binding layout may set `texelType` to `Float`, `Sint`, or `Uint` instead of setting
+an exact `format`. Exactly one of `format` and `texelType` must be specified. The texel family,
+access, and view dimension must match the formatless shader declaration. Auto pipeline layouts for
+formatless shaders produce the same generic binding layout.
+
+On D3D12 and Vulkan, generic compute pipelines are validated shells. Dawn selects and caches a
+native shader/pipeline variant from the exact formats of the bound texture views at each dispatch;
+the pipeline is not locked to the first format. Pipeline creation compiles a canonical R32-family
+shader solely to preserve format-independent backend validation timing, without creating or
+selecting a runtime native pipeline variant. Exact-format layouts keep the existing eager pipeline
+creation path.
+
+This proof of concept has the following limitations:
+
+* The device feature is advertised only by D3D12 and Vulkan.
+* Generic render pipelines, binding arrays, eviction, prewarming, and format-class
+  canonicalization are not implemented.
+* A formatted shader declaration cannot be paired with a generic binding layout.
+* Other backends continue to require exact-format layouts.

@@ -218,6 +218,10 @@ DAWN_NATIVE_EXPORT std::vector<const char*> GetTogglesUsed(WGPUDevice device);
 // Backdoor to get the number of lazy clears for testing
 DAWN_NATIVE_EXPORT size_t GetLazyClearCountForTesting(WGPUDevice device);
 
+// Backdoor to get the number of lazily-created backend compute pipeline variants for testing.
+DAWN_NATIVE_EXPORT size_t
+GetComputePipelineSpecializationCountForTesting(WGPUComputePipeline pipeline);
+
 //  Query if texture has been initialized
 DAWN_NATIVE_EXPORT bool IsTextureSubresourceInitialized(
     WGPUTexture texture,

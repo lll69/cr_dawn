@@ -49,10 +49,11 @@ struct PipelineHandles {
 struct CommonPipelineSpecialization {
     PipelineLayout::Specialization layout;
     absl::flat_hash_set<APIBindPoint> ycbcrExternalTextures = {};
+    StorageTextureFormatKey storageTextureFormats = {};
 
     template <typename H>
     friend H AbslHashValue(H h, const CommonPipelineSpecialization& s) {
-        return H::combine(std::move(h), s.layout, s.ycbcrExternalTextures);
+        return H::combine(std::move(h), s.layout, s.ycbcrExternalTextures, s.storageTextureFormats);
     }
     bool operator==(const CommonPipelineSpecialization& other) const = default;
 };

@@ -65,6 +65,7 @@ class ComputePipelineBase : public PipelineBase,
     Extent3D GetWorkgroupSize() const;
     bool UsesLinearIndexing() const;
     bool UsesGlobalInvocationIndex() const;
+    virtual size_t GetBackendSpecializationCountForTesting() const;
 
   protected:
     void DestroyImpl(DestroyReason reason) override;

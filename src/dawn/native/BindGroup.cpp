@@ -303,11 +303,25 @@ MaybeError ValidateStorageTextureBinding(DeviceBase* device,
 
     DAWN_TRY(ValidateCanUseAs(view, wgpu::TextureUsage::StorageBinding, mode));
 
-    DAWN_CHECK(!texture->IsMultisampledTexture());
+    DAWN_INVALID_IF(texture->GetSampleCount() != 1, "%s sample count (%u) is not 1.", texture,
+                    texture->GetSampleCount());
 
-    DAWN_INVALID_IF(texture->GetFormat().format != layout.format,
-                    "Format (%s) of %s expected to be (%s).", texture->GetFormat().format, texture,
-                    layout.format);
+    const Format& viewFormat = view->GetFormat();
+    if (layout.format != wgpu::TextureFormat::Undefined) {
+        DAWN_INVALID_IF(viewFormat.format != layout.format,
+                        "Format (%s) of %s expected to be (%s).", viewFormat.format, view,
+                        layout.format);
+    } else {
+        DAWN_CHECK(layout.texelType != wgpu::StorageTextureTexelType::Undefined);
+        wgpu::StorageTextureTexelType viewTexelType = StorageTextureTexelTypeFromComponentType(
+            viewFormat.GetAspectInfo(view->GetAspects()).baseType);
+        DAWN_INVALID_IF(viewTexelType != layout.texelType,
+                        "Texel type (%s) of %s doesn't match the expected generic texel type (%s).",
+                        viewTexelType, view, layout.texelType);
+        DAWN_INVALID_IF(!TextureFormatSupportsStorageAccess(viewFormat, layout.access),
+                        "Texture view format %s does not support storage texture access %s.",
+                        viewFormat.format, layout.access);
+    }
 
     DAWN_INVALID_IF(view->GetDimension() != layout.viewDimension,
                     "Dimension (%s) of %s doesn't match the expected dimension (%s).",

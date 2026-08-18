@@ -102,6 +102,10 @@ bool ComputePipelineBase::UsesGlobalInvocationIndex() const {
     return mUsesGlobalInvocationIndex;
 }
 
+size_t ComputePipelineBase::GetBackendSpecializationCountForTesting() const {
+    return 0;
+}
+
 // static
 Ref<ComputePipelineBase> ComputePipelineBase::MakeError(DeviceBase* device, StringView label) {
     class ErrorComputePipeline final : public ComputePipelineBase {

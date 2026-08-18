@@ -1557,7 +1557,7 @@ bool Converter::Convert(wgpu::TextureBindingLayout& out,
 bool Converter::Convert(wgpu::StorageTextureBindingLayout& out,
                         const interop::GPUStorageTextureBindingLayout& in) {
     return Convert(out.access, in.access) && Convert(out.format, in.format) &&
-           Convert(out.viewDimension, in.viewDimension);
+           Convert(out.texelType, in.texelType) && Convert(out.viewDimension, in.viewDimension);
 }
 
 bool Converter::Convert(wgpu::BufferBindingType& out, const interop::GPUBufferBindingType& in) {
@@ -1629,6 +1629,23 @@ bool Converter::Convert(wgpu::StorageTextureAccess& out,
             return true;
     }
     return Throw("invalid value for GPUStorageTextureAccess");
+}
+
+bool Converter::Convert(wgpu::StorageTextureTexelType& out,
+                        const interop::GPUStorageTextureTexelType& in) {
+    out = wgpu::StorageTextureTexelType::Undefined;
+    switch (in) {
+        case interop::GPUStorageTextureTexelType::kFloat:
+            out = wgpu::StorageTextureTexelType::Float;
+            return true;
+        case interop::GPUStorageTextureTexelType::kSint:
+            out = wgpu::StorageTextureTexelType::Sint;
+            return true;
+        case interop::GPUStorageTextureTexelType::kUint:
+            out = wgpu::StorageTextureTexelType::Uint;
+            return true;
+    }
+    return Throw("invalid value for GPUStorageTextureTexelType");
 }
 
 bool Converter::Convert(wgpu::QueryType& out, const interop::GPUQueryType& in) {
@@ -1734,6 +1751,9 @@ bool Converter::Convert(wgpu::FeatureName& out, interop::GPUFeatureName in) {
         case interop::GPUFeatureName::kTextureCompressionUnaligned:
             out = wgpu::FeatureName::TextureCompressionUnaligned;
             return true;
+        case interop::GPUFeatureName::kGenericStorageTextureBindingLayout:
+            out = wgpu::FeatureName::GenericStorageTextureBindingLayout;
+            return true;
     }
     return false;
 }
@@ -1773,6 +1793,7 @@ bool Converter::Convert(interop::GPUFeatureName& out, wgpu::FeatureName in) {
         CASE(ChromiumExperimentalSamplingResourceTable, kChromiumExperimentalSamplingResourceTable);
         CASE(AtomicVec2uMinMax, kAtomicVec2UMinMax);
         CASE(TextureCompressionUnaligned, kTextureCompressionUnaligned);
+        CASE(GenericStorageTextureBindingLayout, kGenericStorageTextureBindingLayout);
 
 #undef CASE
 

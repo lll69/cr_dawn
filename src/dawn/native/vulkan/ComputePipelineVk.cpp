@@ -56,6 +56,9 @@ ResultOrError<Extent3D> ComputePipeline::InitializeImpl() {
         DAWN_ASSERT(!GetLayout()->HasAPIStaticSamplers());
         mRequiresSpecialization = true;
     }
+    if (HasGenericStorageTextureBindings()) {
+        mRequiresSpecialization = true;
+    }
 
     // The cache key is only used for storing VkPipelineCache objects in BlobStore. That's not
     // done with the monolithic pipeline cache so it's unnecessary work and memory usage.
@@ -65,6 +68,33 @@ ResultOrError<Extent3D> ComputePipeline::InitializeImpl() {
     Specialization specialization = {
         .layout = {.pushConstantBytes = ToPushConstantBytes(mImmediateMask)},
     };
+
+    if (HasGenericStorageTextureBindings()) {
+        DAWN_TRY_ASSIGN(mBaseLayout,
+                        ToBackend(GetLayout())->GetOrCreateVkLayoutObject(specialization.layout));
+        mHandles.layout = mBaseLayout->Get();
+
+        const ProgrammableStage& computeStage = GetStage(SingleShaderStage::Compute);
+        ShaderModule* module = ToBackend(computeStage.module.Get());
+        StorageTextureFormatKey canonicalFormats = GetCanonicalStorageTextureFormatKey();
+        StorageTextureFormatOverrides overrides =
+            GetStorageTextureFormatOverrides(canonicalFormats);
+        absl::flat_hash_set<APIBindPoint> ycbcrExternalTextures;
+
+        ShaderModule::ModuleAndSpirv moduleAndSpirv;
+        DAWN_TRY_ASSIGN(moduleAndSpirv, module->GetHandleAndSpirv({
+                                            .stage = &computeStage,
+                                            .layout = ToBackend(GetLayout()),
+                                            .immediateMask = GetImmediateMask(),
+                                            .ycbcrExternalTextures = &ycbcrExternalTextures,
+                                            .storageTextureFormatOverrides = &overrides,
+                                        }));
+        Extent3D workgroupSize = moduleAndSpirv.workgroupSize;
+        ToBackend(GetDevice())
+            ->fn.DestroyShaderModule(ToBackend(GetDevice())->GetVkDevice(), moduleAndSpirv.module,
+                                     nullptr);
+        return workgroupSize;
+    }
 
     SpecializationResult r;
     DAWN_TRY_ASSIGN(r, InitializeSpecialization(specialization, buildCacheKey));
@@ -81,6 +111,23 @@ ResultOrError<PipelineHandles> ComputePipeline::GetOrCreateSpecializedHandle(
     Specialization specialization = specializationIn;
     specialization.layout.pushConstantBytes = ToPushConstantBytes(mImmediateMask);
 
+    if (HasGenericStorageTextureBindings()) {
+        return mSpecializations.Use([&](auto specializations) -> ResultOrError<PipelineHandles> {
+            if (auto it = specializations->find(specialization); it != specializations->end()) {
+                return PipelineHandles{.pipeline = it->second.pipeline->Get(),
+                                       .layout = it->second.layout->Get()};
+            }
+
+            SpecializationResult result;
+            DAWN_TRY_ASSIGN(result,
+                            InitializeSpecialization(specialization, /*buildCacheKey=*/true));
+            auto handles =
+                PipelineHandles{.pipeline = result.pipeline->Get(), .layout = result.layout->Get()};
+            specializations->emplace(std::move(specialization), std::move(result));
+            return handles;
+        });
+    }
+
     if (auto specialized =
             mSpecializations.ConstUse([&](auto specializations) -> std::optional<PipelineHandles> {
                 if (auto it = specializations->find(specialization); it != specializations->end()) {
@@ -93,8 +140,6 @@ ResultOrError<PipelineHandles> ComputePipeline::GetOrCreateSpecializedHandle(
         return *specialized;
     }
 
-    // Do no make a new cache key, so that the VkPipelineCache from InitializeImpl is used for all
-    // specializations.
     SpecializationResult r;
     DAWN_TRY_ASSIGN(r, InitializeSpecialization(specialization, /*buildCacheKey=*/false));
 
@@ -116,9 +161,17 @@ ResultOrError<ComputePipeline::SpecializationResult> ComputePipeline::Initialize
     Device* device = ToBackend(GetDevice());
     PipelineLayout* layout = ToBackend(GetLayout());
 
+    CacheKey variantCacheKey;
+    CacheKey* cacheKey = &mCacheKey;
+    if (buildCacheKey && HasGenericStorageTextureBindings()) {
+        variantCacheKey = mCacheKey;
+        StreamIn(&variantCacheKey, specialization.storageTextureFormats);
+        cacheKey = &variantCacheKey;
+    }
+
     if (buildCacheKey) {
         // Vulkan devices need cache UUID field to be serialized into pipeline cache keys.
-        StreamIn(&mCacheKey, device->GetDeviceInfo().properties.pipelineCacheUUID);
+        StreamIn(cacheKey, device->GetDeviceInfo().properties.pipelineCacheUUID);
     }
 
     SpecializationResult result;
@@ -141,6 +194,13 @@ ResultOrError<ComputePipeline::SpecializationResult> ComputePipeline::Initialize
     const ProgrammableStage& computeStage = GetStage(SingleShaderStage::Compute);
     ShaderModule* module = ToBackend(computeStage.module.Get());
 
+    StorageTextureFormatOverrides overrides;
+    const StorageTextureFormatOverrides* overridesPtr = nullptr;
+    if (HasGenericStorageTextureBindings()) {
+        overrides = GetStorageTextureFormatOverrides(specialization.storageTextureFormats);
+        overridesPtr = &overrides;
+    }
+
     ShaderModule::ModuleAndSpirv moduleAndSpirv;
     DAWN_TRY_ASSIGN(moduleAndSpirv,
                     module->GetHandleAndSpirv({
@@ -148,6 +208,7 @@ ResultOrError<ComputePipeline::SpecializationResult> ComputePipeline::Initialize
                         .layout = layout,
                         .immediateMask = GetImmediateMask(),
                         .ycbcrExternalTextures = &specialization.ycbcrExternalTextures,
+                        .storageTextureFormatOverrides = overridesPtr,
                     }));
     result.workgroupSize = moduleAndSpirv.workgroupSize;
 
@@ -195,24 +256,27 @@ ResultOrError<ComputePipeline::SpecializationResult> ComputePipeline::Initialize
     // specialization created in InitializeImpl so that future specializations use the same pipeline
     // cache, and may reuse the VkPipeline when they happen to be the same on the driver side.
     if (buildCacheKey) {
-        StreamIn(&mCacheKey, createInfo, layout, moduleAndSpirv.spirv);
+        StreamIn(cacheKey, createInfo, layout, moduleAndSpirv.spirv);
     }
 
     // Try to see if we have anything in the blob cache.
     platform::metrics::DawnHistogramTimer cacheTimer(GetDevice()->GetPlatform());
-    Ref<PipelineCache> cache = ToBackend(GetDevice()->GetOrCreatePipelineCache(GetCacheKey()));
+    Ref<PipelineCache> cache = ToBackend(GetDevice()->GetOrCreatePipelineCache(*cacheKey));
     VkPipeline pipeline;
     DAWN_TRY(
         CheckVkSuccess(device->fn.CreateComputePipelines(device->GetVkDevice(), cache->GetHandle(),
                                                          1, &createInfo, nullptr, &*pipeline),
                        "CreateComputePipelines"));
     result.pipeline = AcquireRef(new RefCountedVkHandle<VkPipeline>(device, pipeline));
+    if (HasGenericStorageTextureBindings()) {
+        mSpecializationCreationCount.fetch_add(1, std::memory_order_relaxed);
+    }
     cacheTimer.RecordMicroseconds(cache->CacheHit() ? "Vulkan.CreateComputePipelines.CacheHit"
                                                     : "Vulkan.CreateComputePipelines.CacheMiss");
 
     DAWN_TRY(cache->DidCompilePipeline());
 
-    SetLabelImpl();
+    SetDebugName(device, result.pipeline->Get(), "Dawn_ComputePipeline", GetLabel());
 
     device->fn.DestroyShaderModule(device->GetVkDevice(), moduleAndSpirv.module, nullptr);
 
@@ -220,7 +284,16 @@ ResultOrError<ComputePipeline::SpecializationResult> ComputePipeline::Initialize
 }
 
 void ComputePipeline::SetLabelImpl() {
-    SetDebugName(ToBackend(GetDevice()), mHandles.pipeline, "Dawn_ComputePipeline", GetLabel());
+    Device* device = ToBackend(GetDevice());
+    if (mHandles.pipeline != VK_NULL_HANDLE) {
+        SetDebugName(device, mHandles.pipeline, "Dawn_ComputePipeline", GetLabel());
+    }
+    mSpecializations.Use([&](auto specializations) {
+        for (auto& [_, specialization] : *specializations) {
+            SetDebugName(device, specialization.pipeline->Get(), "Dawn_ComputePipeline",
+                         GetLabel());
+        }
+    });
 }
 
 ComputePipeline::~ComputePipeline() = default;
@@ -229,6 +302,7 @@ void ComputePipeline::DestroyImpl(DestroyReason reason) {
     ComputePipelineBase::DestroyImpl(reason);
 
     mSpecializations->clear();
+    mBaseLayout = nullptr;
 
     // Handles were owned by refs in mSpecializations that were just deleted.
     mHandles = {};
@@ -236,6 +310,10 @@ void ComputePipeline::DestroyImpl(DestroyReason reason) {
 
 bool ComputePipeline::RequiresSpecialization() const {
     return mRequiresSpecialization;
+}
+
+size_t ComputePipeline::GetBackendSpecializationCountForTesting() const {
+    return mSpecializationCreationCount.load(std::memory_order_relaxed);
 }
 
 VkPipeline ComputePipeline::GetHandle() const {

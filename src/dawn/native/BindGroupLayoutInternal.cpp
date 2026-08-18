@@ -56,19 +56,6 @@ namespace dawn::native {
 
 namespace {
 
-bool TextureFormatSupportStorageAccess(const Format& format, wgpu::StorageTextureAccess access) {
-    switch (access) {
-        case wgpu::StorageTextureAccess::ReadOnly:
-            return format.SupportsReadOnlyStorageUsage();
-        case wgpu::StorageTextureAccess::WriteOnly:
-            return format.SupportsWriteOnlyStorageUsage();
-        case wgpu::StorageTextureAccess::ReadWrite:
-            return format.SupportsReadWriteStorageUsage();
-        default:
-            DAWN_UNREACHABLE();
-    }
-}
-
 MaybeError ValidateStorageTextureFormat(DeviceBase* device,
                                         wgpu::TextureFormat storageTextureFormat,
                                         wgpu::StorageTextureAccess access) {
@@ -76,7 +63,7 @@ MaybeError ValidateStorageTextureFormat(DeviceBase* device,
     DAWN_TRY_ASSIGN(format, device->GetInternalFormat(storageTextureFormat));
     DAWN_CHECK(format != nullptr);
 
-    DAWN_INVALID_IF(!TextureFormatSupportStorageAccess(*format, access),
+    DAWN_INVALID_IF(!TextureFormatSupportsStorageAccess(*format, access),
                     "Texture format %s does not support storage texture access %s.",
                     storageTextureFormat, access);
 
@@ -195,8 +182,25 @@ MaybeError ValidateBindGroupLayoutEntry(DeviceBase* device,
         bindingMemberCount++;
         const StorageTextureBindingLayout& storageTexture = entry->storageTexture;
         DAWN_TRY(ValidateStorageTextureAccess(storageTexture.access));
-        DAWN_TRY(
-            ValidateStorageTextureFormat(device, storageTexture.format, storageTexture.access));
+        DAWN_TRY(ValidateStorageTextureTexelType(storageTexture.texelType));
+
+        const bool hasExactFormat = storageTexture.format != wgpu::TextureFormat::Undefined;
+        const bool hasGenericTexelType =
+            storageTexture.texelType != wgpu::StorageTextureTexelType::Undefined;
+        DAWN_INVALID_IF(
+            hasExactFormat == hasGenericTexelType,
+            "Exactly one of storage texture format (%s) or texelType (%s) must be specified.",
+            storageTexture.format, storageTexture.texelType);
+
+        if (hasExactFormat) {
+            DAWN_TRY(
+                ValidateStorageTextureFormat(device, storageTexture.format, storageTexture.access));
+        } else {
+            DAWN_INVALID_IF(
+                !device->HasFeature(Feature::GenericStorageTextureBindingLayout),
+                "A generic storage texture binding layout was used without the %s feature enabled.",
+                wgpu::FeatureName::GenericStorageTextureBindingLayout);
+        }
 
         // viewDimension defaults to 2D if left undefined, needs validation otherwise.
         if (storageTexture.viewDimension != wgpu::TextureViewDimension::Undefined) {
@@ -861,7 +865,7 @@ size_t BindGroupLayoutInternalBase::ComputeContentHash() {
             },
             [&](const StorageTextureBindingInfo& layout) {
                 recorder.Record(BindingInfoType::StorageTexture, layout.access, layout.format,
-                                layout.viewDimension);
+                                layout.texelType, layout.viewDimension);
             },
             [&](const TexelBufferBindingInfo& layout) {
                 recorder.Record(BindingInfoType::TexelBuffer, layout.format, layout.access);

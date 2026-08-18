@@ -110,15 +110,18 @@ ResultOrError<d3d::CompiledShader> ShaderModule::Compile(
             break;
     }
 
-    tint::Bindings bindings =
-        GenerateBindingRemapping(layout, stage, [&](BindGroupIndex group, BindingIndex index) {
-            tint::BindingPoint dstBindingPoint = tint::BindingPoint{
-                .group = 0,
-                .binding = layout->GetBindingTableIndexMap()[group][index][stage],
-            };
-            DAWN_ASSERT(dstBindingPoint.binding != PipelineLayout::kInvalidSlot);
-            return dstBindingPoint;
-        });
+    tint::Bindings bindings;
+    DAWN_TRY_ASSIGN(
+        bindings,
+        GenerateBindingRemapping(
+            layout, *programmableStage.metadata, [&](BindGroupIndex group, BindingIndex index) {
+                tint::BindingPoint dstBindingPoint = tint::BindingPoint{
+                    .group = 0,
+                    .binding = layout->GetBindingTableIndexMap()[group][index][stage],
+                };
+                DAWN_ASSERT(dstBindingPoint.binding != PipelineLayout::kInvalidSlot);
+                return dstBindingPoint;
+            }));
 
     req.hlsl.shaderModuleHash = GetHash();
     req.hlsl.inputProgram = UnsafeUnserializedValue(UseTintProgram());

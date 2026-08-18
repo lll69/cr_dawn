@@ -440,6 +440,19 @@ func patch(idl *ast.File, decl declarations) {
 			m.Annotations = append(m.Annotations, annotation)
 		}
 	}
+
+	// Dawn's generic storage texture binding layout extension allows texelType to be
+	// specified instead of the upstream-required exact format.
+	if _, ok := decl["GPUStorageTextureTexelType"]; ok {
+		if dictionary, ok := decl["GPUStorageTextureBindingLayout"].(*ast.Dictionary); ok {
+			for _, member := range dictionary.Members {
+				if member.Name == "format" {
+					member.Required = false
+					break
+				}
+			}
+		}
+	}
 }
 
 // generator holds the template generator state

@@ -34,6 +34,7 @@
 #include <string>
 #include <vector>
 
+#include "dawn/native/DawnNative.h"
 #include "src/dawn/common/Constants.h"
 #include "src/dawn/common/Math.h"
 #include "src/dawn/tests/DawnTest.h"
@@ -1131,11 +1132,22 @@ DAWN_INSTANTIATE_TEST(StorageTextureTests,
 
 class FormatlessStorageTextureTests : public StorageTextureTests {
   protected:
-    void SetUpImpl() override {
-        StorageTextureTests::SetUpImpl();
+    std::vector<wgpu::FeatureName> GetRequiredFeatures() override {
+        if (SupportsFeatures({wgpu::FeatureName::GenericStorageTextureBindingLayout})) {
+            mSupportsGenericLayouts = true;
+            return {wgpu::FeatureName::GenericStorageTextureBindingLayout};
+        }
+        return {};
+    }
+
+    void SetUp() override {
+        DawnTest::SetUp();
         DAWN_TEST_UNSUPPORTED_IF(!GetInstance().HasWGSLLanguageFeature(
             wgpu::WGSLLanguageFeatureName::FormatlessStorageTextures));
+        DAWN_TEST_UNSUPPORTED_IF(!mSupportsGenericLayouts);
     }
+
+    bool mSupportsGenericLayouts = false;
 };
 
 TEST_P(FormatlessStorageTextureTests, WriteOnly) {
@@ -1261,6 +1273,292 @@ fn main(@builtin(global_invocation_id) id : vec3u) {
     std::memcpy(expected.data(), initialData.data(), initialData.size());
     for (auto& value : expected) {
         value += 10u;
+    }
+    CheckOutputStorageTexture(texture, kFormat, {kWidth, kHeight},
+                              reinterpret_cast<const uint8_t*>(expected.data()),
+                              expected.size() * sizeof(uint32_t));
+}
+
+TEST_P(FormatlessStorageTextureTests, ManualGenericWriteOnlyMultipleFormatsABA) {
+    DAWN_TEST_UNSUPPORTED_IF(UsesWire());
+
+    constexpr wgpu::TextureFormat kFormatA = wgpu::TextureFormat::R32Uint;
+    constexpr wgpu::TextureFormat kFormatB = wgpu::TextureFormat::RG32Uint;
+    wgpu::Texture textureA =
+        CreateTexture(kFormatA, wgpu::TextureUsage::StorageBinding | wgpu::TextureUsage::CopySrc,
+                      {kWidth, kHeight});
+    wgpu::Texture textureB =
+        CreateTexture(kFormatB, wgpu::TextureUsage::StorageBinding | wgpu::TextureUsage::CopySrc,
+                      {kWidth, kHeight});
+
+    wgpu::ShaderModule module = utils::CreateShaderModule(device, R"(
+requires formatless_storage_textures;
+
+@group(0) @binding(0) var output_tex : texture_storage_2d<u32, write>;
+
+@compute @workgroup_size(1)
+fn main(@builtin(global_invocation_id) id : vec3u) {
+  textureStore(output_tex, vec2i(id.xy), vec4u(7u, 11u, 0u, 0u));
+}
+)");
+
+    wgpu::BindGroupLayoutEntry entry;
+    entry.binding = 0;
+    entry.visibility = wgpu::ShaderStage::Compute;
+    entry.storageTexture.access = wgpu::StorageTextureAccess::WriteOnly;
+    entry.storageTexture.texelType = wgpu::StorageTextureTexelType::Uint;
+    wgpu::BindGroupLayoutDescriptor bglDescriptor;
+    bglDescriptor.entryCount = 1;
+    bglDescriptor.entries = &entry;
+    wgpu::BindGroupLayout bgl = device.CreateBindGroupLayout(&bglDescriptor);
+
+    wgpu::ComputePipelineDescriptor descriptor;
+    descriptor.layout = utils::MakeBasicPipelineLayout(device, &bgl);
+    descriptor.compute.module = module;
+    wgpu::ComputePipeline pipeline = device.CreateComputePipeline(&descriptor);
+    EXPECT_EQ(0u, native::GetComputePipelineSpecializationCountForTesting(pipeline.Get()));
+
+    wgpu::BindGroup bindGroupA = utils::MakeBindGroup(device, bgl, {{0, textureA.CreateView()}});
+    wgpu::BindGroup bindGroupB = utils::MakeBindGroup(device, bgl, {{0, textureB.CreateView()}});
+
+    wgpu::CommandEncoder encoder = device.CreateCommandEncoder();
+    wgpu::ComputePassEncoder pass = encoder.BeginComputePass();
+    pass.SetPipeline(pipeline);
+    pass.SetBindGroup(0, bindGroupA);
+    pass.DispatchWorkgroups(kWidth, kHeight);
+    pass.SetBindGroup(0, bindGroupB);
+    pass.DispatchWorkgroups(kWidth, kHeight);
+    pass.SetBindGroup(0, bindGroupA);
+    pass.DispatchWorkgroups(kWidth, kHeight);
+    pass.End();
+    wgpu::CommandBuffer commands = encoder.Finish();
+    queue.Submit(1, &commands);
+    EXPECT_EQ(2u, native::GetComputePipelineSpecializationCountForTesting(pipeline.Get()));
+
+    std::vector<uint32_t> expectedA(kWidth * kHeight, 7u);
+    CheckOutputStorageTexture(textureA, kFormatA, {kWidth, kHeight},
+                              reinterpret_cast<const uint8_t*>(expectedA.data()),
+                              expectedA.size() * sizeof(uint32_t));
+
+    std::vector<uint32_t> expectedB(kWidth * kHeight * 2);
+    for (size_t i = 0; i < expectedB.size(); i += 2) {
+        expectedB[i] = 7u;
+        expectedB[i + 1] = 11u;
+    }
+    CheckOutputStorageTexture(textureB, kFormatB, {kWidth, kHeight},
+                              reinterpret_cast<const uint8_t*>(expectedB.data()),
+                              expectedB.size() * sizeof(uint32_t));
+
+    wgpu::Texture incompatible = CreateTexture(
+        wgpu::TextureFormat::R32Float, wgpu::TextureUsage::StorageBinding, {kWidth, kHeight});
+    ASSERT_DEVICE_ERROR(utils::MakeBindGroup(device, bgl, {{0, incompatible.CreateView()}}));
+}
+
+TEST_P(FormatlessStorageTextureTests, UnusedGenericLayoutBinding) {
+    DAWN_TEST_UNSUPPORTED_IF(UsesWire());
+
+    constexpr wgpu::TextureFormat kOutputFormat = wgpu::TextureFormat::R32Uint;
+    wgpu::Texture outputTexture = CreateTexture(
+        kOutputFormat, wgpu::TextureUsage::StorageBinding | wgpu::TextureUsage::CopySrc,
+        {kWidth, kHeight});
+    wgpu::Texture unusedTexture = CreateTexture(
+        wgpu::TextureFormat::R32Float, wgpu::TextureUsage::StorageBinding, {kWidth, kHeight});
+
+    wgpu::ShaderModule module = utils::CreateShaderModule(device, R"(
+requires formatless_storage_textures;
+
+@group(0) @binding(0) var output_tex : texture_storage_2d<u32, write>;
+
+@compute @workgroup_size(1)
+fn main(@builtin(global_invocation_id) id : vec3u) {
+  textureStore(output_tex, vec2i(id.xy), vec4u(13u));
+}
+)");
+
+    std::array<wgpu::BindGroupLayoutEntry, 2> entries;
+    entries[0].binding = 0;
+    entries[0].visibility = wgpu::ShaderStage::Compute;
+    entries[0].storageTexture.access = wgpu::StorageTextureAccess::WriteOnly;
+    entries[0].storageTexture.texelType = wgpu::StorageTextureTexelType::Uint;
+    entries[1].binding = 1;
+    entries[1].visibility = wgpu::ShaderStage::Compute;
+    entries[1].storageTexture.access = wgpu::StorageTextureAccess::WriteOnly;
+    entries[1].storageTexture.texelType = wgpu::StorageTextureTexelType::Float;
+
+    wgpu::BindGroupLayoutDescriptor bglDescriptor;
+    bglDescriptor.entryCount = entries.size();
+    bglDescriptor.entries = entries.data();
+    wgpu::BindGroupLayout bgl = device.CreateBindGroupLayout(&bglDescriptor);
+
+    wgpu::ComputePipelineDescriptor descriptor;
+    descriptor.layout = utils::MakeBasicPipelineLayout(device, &bgl);
+    descriptor.compute.module = module;
+    wgpu::ComputePipeline pipeline = device.CreateComputePipeline(&descriptor);
+    wgpu::BindGroup bindGroup = utils::MakeBindGroup(
+        device, bgl, {{0, outputTexture.CreateView()}, {1, unusedTexture.CreateView()}});
+
+    wgpu::CommandEncoder encoder = device.CreateCommandEncoder();
+    wgpu::ComputePassEncoder pass = encoder.BeginComputePass();
+    pass.SetPipeline(pipeline);
+    pass.SetBindGroup(0, bindGroup);
+    pass.DispatchWorkgroups(kWidth, kHeight);
+    pass.End();
+    wgpu::CommandBuffer commands = encoder.Finish();
+    queue.Submit(1, &commands);
+
+    EXPECT_EQ(1u, native::GetComputePipelineSpecializationCountForTesting(pipeline.Get()));
+    std::vector<uint32_t> expected(kWidth * kHeight, 13u);
+    CheckOutputStorageTexture(outputTexture, kOutputFormat, {kWidth, kHeight},
+                              reinterpret_cast<const uint8_t*>(expected.data()),
+                              expected.size() * sizeof(uint32_t));
+}
+
+TEST_P(FormatlessStorageTextureTests, InvalidWorkgroupFailsPipelineCreation) {
+    uint32_t invalidWorkgroupSize = GetSupportedLimits().maxComputeWorkgroupSizeX + 1;
+    std::string shader = absl::StrFormat(R"(
+requires formatless_storage_textures;
+
+@group(0) @binding(0) var output_tex : texture_storage_2d<u32, write>;
+
+@compute @workgroup_size(%u)
+fn main() {
+}
+)",
+                                         invalidWorkgroupSize);
+    wgpu::ShaderModule module = utils::CreateShaderModule(device, shader.c_str());
+
+    wgpu::BindGroupLayoutEntry entry;
+    entry.binding = 0;
+    entry.visibility = wgpu::ShaderStage::Compute;
+    entry.storageTexture.access = wgpu::StorageTextureAccess::WriteOnly;
+    entry.storageTexture.texelType = wgpu::StorageTextureTexelType::Uint;
+    wgpu::BindGroupLayoutDescriptor bglDescriptor;
+    bglDescriptor.entryCount = 1;
+    bglDescriptor.entries = &entry;
+    wgpu::BindGroupLayout bgl = device.CreateBindGroupLayout(&bglDescriptor);
+
+    wgpu::ComputePipelineDescriptor descriptor;
+    descriptor.layout = utils::MakeBasicPipelineLayout(device, &bgl);
+    descriptor.compute.module = module;
+    ASSERT_DEVICE_ERROR_MSG(device.CreateComputePipeline(&descriptor),
+                            testing::HasSubstr("workgroup_size"));
+
+    bool asyncDone = false;
+    device.CreateComputePipelineAsync(
+        &descriptor, wgpu::CallbackMode::AllowProcessEvents,
+        [&](wgpu::CreatePipelineAsyncStatus status, wgpu::ComputePipeline pipeline,
+            wgpu::StringView message) {
+            EXPECT_EQ(wgpu::CreatePipelineAsyncStatus::ValidationError, status);
+            EXPECT_EQ(nullptr, pipeline.Get());
+            EXPECT_THAT(message, testing::HasSubstr("workgroup_size"));
+            asyncDone = true;
+        });
+    while (!asyncDone) {
+        WaitABit();
+    }
+}
+
+TEST_P(FormatlessStorageTextureTests, AutoGenericReadOnlyMultipleFormatsABA) {
+    constexpr wgpu::TextureFormat kFormatA = wgpu::TextureFormat::R32Uint;
+    constexpr wgpu::TextureFormat kFormatB = wgpu::TextureFormat::RG32Uint;
+    std::vector<uint8_t> initialDataA = GetExpectedData(kFormatA);
+    std::vector<uint8_t> initialDataB = GetExpectedData(kFormatB);
+    wgpu::Texture textureA =
+        CreateTextureWithTestData(initialDataA.data(), initialDataA.size(), kFormatA);
+    wgpu::Texture textureB =
+        CreateTextureWithTestData(initialDataB.data(), initialDataB.size(), kFormatB);
+
+    std::array<uint32_t, 1> zero = {0u};
+    wgpu::Buffer output = utils::CreateBufferFromData(
+        device, zero.data(), sizeof(zero), wgpu::BufferUsage::Storage | wgpu::BufferUsage::CopySrc);
+
+    wgpu::ShaderModule module = utils::CreateShaderModule(device, R"(
+requires formatless_storage_textures, readonly_and_readwrite_storage_textures;
+
+@group(0) @binding(0) var input_tex : texture_storage_2d<u32, read>;
+@group(0) @binding(1) var<storage, read_write> output : array<u32, 1>;
+
+@compute @workgroup_size(1)
+fn main() {
+  let value = textureLoad(input_tex, vec2i());
+  output[0] = value.x + value.y;
+}
+)");
+    wgpu::ComputePipelineDescriptor descriptor;
+    descriptor.compute.module = module;
+    wgpu::ComputePipeline pipeline = device.CreateComputePipeline(&descriptor);
+    wgpu::BindGroupLayout bgl = pipeline.GetBindGroupLayout(0);
+    wgpu::BindGroup bindGroupA =
+        utils::MakeBindGroup(device, bgl, {{0, textureA.CreateView()}, {1, output}});
+    wgpu::BindGroup bindGroupB =
+        utils::MakeBindGroup(device, bgl, {{0, textureB.CreateView()}, {1, output}});
+
+    auto dispatch = [&](const wgpu::BindGroup& bindGroup) {
+        wgpu::CommandEncoder encoder = device.CreateCommandEncoder();
+        wgpu::ComputePassEncoder pass = encoder.BeginComputePass();
+        pass.SetPipeline(pipeline);
+        pass.SetBindGroup(0, bindGroup);
+        pass.DispatchWorkgroups(1);
+        pass.End();
+        wgpu::CommandBuffer commands = encoder.Finish();
+        queue.Submit(1, &commands);
+    };
+
+    dispatch(bindGroupA);
+    EXPECT_BUFFER_U32_EQ(1u, output, 0);
+    dispatch(bindGroupB);
+    EXPECT_BUFFER_U32_EQ(3u, output, 0);
+    dispatch(bindGroupA);
+    EXPECT_BUFFER_U32_EQ(1u, output, 0);
+}
+
+TEST_P(FormatlessStorageTextureTests, ManualGenericReadWrite) {
+    constexpr wgpu::TextureFormat kFormat = wgpu::TextureFormat::R32Uint;
+    std::vector<uint8_t> initialData = GetExpectedData(kFormat);
+    wgpu::Texture texture =
+        CreateTextureWithTestData(initialData.data(), initialData.size(), kFormat);
+
+    wgpu::ShaderModule module = utils::CreateShaderModule(device, R"(
+requires formatless_storage_textures, readonly_and_readwrite_storage_textures;
+
+@group(0) @binding(0) var image : texture_storage_2d<u32, read_write>;
+
+@compute @workgroup_size(1)
+fn main(@builtin(global_invocation_id) id : vec3u) {
+  let coords = vec2i(id.xy);
+  textureStore(image, coords, textureLoad(image, coords) + vec4u(5u));
+}
+)");
+
+    wgpu::BindGroupLayoutEntry entry;
+    entry.binding = 0;
+    entry.visibility = wgpu::ShaderStage::Compute;
+    entry.storageTexture.access = wgpu::StorageTextureAccess::ReadWrite;
+    entry.storageTexture.texelType = wgpu::StorageTextureTexelType::Uint;
+    wgpu::BindGroupLayoutDescriptor bglDescriptor;
+    bglDescriptor.entryCount = 1;
+    bglDescriptor.entries = &entry;
+    wgpu::BindGroupLayout bgl = device.CreateBindGroupLayout(&bglDescriptor);
+
+    wgpu::ComputePipelineDescriptor descriptor;
+    descriptor.layout = utils::MakeBasicPipelineLayout(device, &bgl);
+    descriptor.compute.module = module;
+    wgpu::ComputePipeline pipeline = device.CreateComputePipeline(&descriptor);
+    wgpu::BindGroup bindGroup = utils::MakeBindGroup(device, bgl, {{0, texture.CreateView()}});
+
+    wgpu::CommandEncoder encoder = device.CreateCommandEncoder();
+    wgpu::ComputePassEncoder pass = encoder.BeginComputePass();
+    pass.SetPipeline(pipeline);
+    pass.SetBindGroup(0, bindGroup);
+    pass.DispatchWorkgroups(kWidth, kHeight);
+    pass.End();
+    wgpu::CommandBuffer commands = encoder.Finish();
+    queue.Submit(1, &commands);
+
+    std::vector<uint32_t> expected(kWidth * kHeight);
+    std::memcpy(expected.data(), initialData.data(), initialData.size());
+    for (auto& value : expected) {
+        value += 5u;
     }
     CheckOutputStorageTexture(texture, kFormat, {kWidth, kHeight},
                               reinterpret_cast<const uint8_t*>(expected.data()),

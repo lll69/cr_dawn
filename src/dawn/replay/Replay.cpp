@@ -625,6 +625,7 @@ struct BindGroupLayoutEntryVisitor {
             .access = data.access,
             .format = data.format,
             .viewDimension = data.viewDimension,
+            .texelType = data.texelType,
         };
         return {};
     }

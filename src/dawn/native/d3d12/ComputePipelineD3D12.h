@@ -28,6 +28,10 @@
 #ifndef SRC_DAWN_NATIVE_D3D12_COMPUTEPIPELINED3D12_H_
 #define SRC_DAWN_NATIVE_D3D12_COMPUTEPIPELINED3D12_H_
 
+#include <atomic>
+#include <map>
+
+#include "src/dawn/common/MutexProtected.h"
 #include "src/dawn/native/ComputePipeline.h"
 #include "src/dawn/native/CreatePipelineAsyncEvent.h"
 #include "src/dawn/native/d3d12/PipelineLayoutHandle.h"
@@ -45,6 +49,10 @@ class ComputePipeline final : public ComputePipelineBase {
     ComputePipeline() = delete;
 
     ID3D12PipelineState* GetPipelineState() const;
+    bool RequiresSpecialization() const;
+    ResultOrError<ID3D12PipelineState*> GetOrCreateSpecializedPipelineState(
+        absl::FunctionRef<const BindGroupBase*(BindGroupIndex)> getBindGroup);
+    size_t GetBackendSpecializationCountForTesting() const override;
 
     // Dawn API
     void SetLabelImpl() override;
@@ -61,9 +69,20 @@ class ComputePipeline final : public ComputePipelineBase {
     ResultOrError<Extent3D> InitializeImpl() override;
     void DestroyImpl(DestroyReason reason) override;
 
+    struct SpecializationResult {
+        Extent3D workgroupSize;
+        ComPtr<ID3D12PipelineState> pipelineState;
+    };
+    ResultOrError<SpecializationResult> InitializeSpecialization(
+        const StorageTextureFormatKey* formatKey,
+        bool createPipelineState);
+
     Ref<PipelineLayoutHandle> mPipelineLayoutHandle;
     using ComputePipelineBase::ComputePipelineBase;
     ComPtr<ID3D12PipelineState> mPipelineState;
+    bool mRequiresSpecialization = false;
+    std::atomic_size_t mSpecializationCreationCount = 0;
+    MutexProtected<std::map<StorageTextureFormatKey, ComPtr<ID3D12PipelineState>>> mSpecializations;
 };
 
 }  // namespace dawn::native::d3d12

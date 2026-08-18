@@ -189,6 +189,23 @@ class StorageTextureValidationTests : public ValidationTest {
         return device.CreateTexture(&descriptor);
     }
 
+    wgpu::BindGroupLayout CreateGenericStorageTextureBindGroupLayout(
+        wgpu::StorageTextureAccess access,
+        wgpu::StorageTextureTexelType texelType,
+        wgpu::TextureViewDimension viewDimension = wgpu::TextureViewDimension::e2D) {
+        wgpu::BindGroupLayoutEntry entry;
+        entry.binding = 0;
+        entry.visibility = wgpu::ShaderStage::Compute;
+        entry.storageTexture.access = access;
+        entry.storageTexture.texelType = texelType;
+        entry.storageTexture.viewDimension = viewDimension;
+
+        wgpu::BindGroupLayoutDescriptor descriptor;
+        descriptor.entryCount = 1;
+        descriptor.entries = &entry;
+        return device.CreateBindGroupLayout(&descriptor);
+    }
+
     struct BindGroupLayoutTestSpec {
         wgpu::ShaderStage stage = wgpu::ShaderStage::Compute;
         wgpu::StorageTextureAccess type;
@@ -659,7 +676,7 @@ TEST_F(StorageTextureValidationTests, FormatlessStorageTextureComponentTypeMisma
     desc.layout = utils::MakeBasicPipelineLayout(device, &bgl);
     desc.compute.module = module;
     ASSERT_DEVICE_ERROR(device.CreateComputePipeline(&desc),
-                        testing::HasSubstr("formatless storage texture component type"));
+                        testing::HasSubstr("formatless storage texture texel type"));
 }
 
 TEST_F(StorageTextureValidationTests, FormatlessStorageTextureDimensions) {
@@ -696,16 +713,228 @@ TEST_F(StorageTextureValidationTests, FormatlessStorageTextureDimensions) {
                         testing::HasSubstr("binding dimension"));
 }
 
-TEST_F(StorageTextureValidationTests, FormatlessStorageTextureAutoLayoutRejected) {
+TEST_F(StorageTextureValidationTests, GenericStorageTextureBindGroupLayoutRequiresFeature) {
+    ASSERT_DEVICE_ERROR(
+        CreateGenericStorageTextureBindGroupLayout(wgpu::StorageTextureAccess::WriteOnly,
+                                                   wgpu::StorageTextureTexelType::Float),
+        testing::HasSubstr("GenericStorageTextureBindingLayout"));
+}
+
+TEST_F(StorageTextureValidationTests, FormatlessStorageTextureAutoLayoutRequiresFeature) {
     std::string shader = CreateFormatlessComputeShaderWithStorageTexture(
         wgpu::StorageTextureAccess::WriteOnly, "f32");
     wgpu::ShaderModule module = utils::CreateShaderModule(device, shader.c_str());
 
     wgpu::ComputePipelineDescriptor desc;
     desc.compute.module = module;
+    ASSERT_DEVICE_ERROR(device.CreateComputePipeline(&desc),
+                        testing::HasSubstr("GenericStorageTextureBindingLayout"));
+}
+
+class GenericStorageTextureValidationTests : public StorageTextureValidationTests {
+  protected:
+    std::vector<wgpu::FeatureName> GetRequiredFeatures() override {
+        return {wgpu::FeatureName::GenericStorageTextureBindingLayout};
+    }
+};
+
+TEST_F(GenericStorageTextureValidationTests, ExactlyOneFormatOrTexelType) {
+    wgpu::BindGroupLayoutEntry entry;
+    entry.binding = 0;
+    entry.visibility = wgpu::ShaderStage::Compute;
+    entry.storageTexture.access = wgpu::StorageTextureAccess::WriteOnly;
+
+    wgpu::BindGroupLayoutDescriptor descriptor;
+    descriptor.entryCount = 1;
+    descriptor.entries = &entry;
+
+    ASSERT_DEVICE_ERROR(device.CreateBindGroupLayout(&descriptor),
+                        testing::HasSubstr("Exactly one"));
+
+    entry.storageTexture.format = wgpu::TextureFormat::R32Float;
+    device.CreateBindGroupLayout(&descriptor);
+
+    entry.storageTexture.texelType = wgpu::StorageTextureTexelType::Float;
+    ASSERT_DEVICE_ERROR(device.CreateBindGroupLayout(&descriptor),
+                        testing::HasSubstr("Exactly one"));
+
+    entry.storageTexture.format = wgpu::TextureFormat::Undefined;
+    device.CreateBindGroupLayout(&descriptor);
+}
+
+TEST_F(GenericStorageTextureValidationTests, ShaderTexelTypeCompatibility) {
+    struct Case {
+        const char* shaderType;
+        wgpu::StorageTextureTexelType layoutType;
+        bool valid;
+    };
+    constexpr Case kCases[] = {
+        {"f32", wgpu::StorageTextureTexelType::Float, true},
+        {"i32", wgpu::StorageTextureTexelType::Sint, true},
+        {"u32", wgpu::StorageTextureTexelType::Uint, true},
+        {"f32", wgpu::StorageTextureTexelType::Sint, false},
+        {"i32", wgpu::StorageTextureTexelType::Uint, false},
+        {"u32", wgpu::StorageTextureTexelType::Float, false},
+    };
+
+    for (const auto& test : kCases) {
+        std::string shader = CreateFormatlessComputeShaderWithStorageTexture(
+            wgpu::StorageTextureAccess::WriteOnly, test.shaderType);
+        wgpu::ShaderModule module = utils::CreateShaderModule(device, shader.c_str());
+        wgpu::BindGroupLayout bgl = CreateGenericStorageTextureBindGroupLayout(
+            wgpu::StorageTextureAccess::WriteOnly, test.layoutType);
+
+        wgpu::ComputePipelineDescriptor descriptor;
+        descriptor.layout = utils::MakeBasicPipelineLayout(device, &bgl);
+        descriptor.compute.module = module;
+        if (test.valid) {
+            device.CreateComputePipeline(&descriptor);
+        } else {
+            ASSERT_DEVICE_ERROR(device.CreateComputePipeline(&descriptor),
+                                testing::HasSubstr("generic texel type"));
+        }
+    }
+}
+
+TEST_F(GenericStorageTextureValidationTests, FormattedShaderRejected) {
+    std::string shader = CreateComputeShaderWithStorageTexture(
+        wgpu::StorageTextureAccess::WriteOnly, wgpu::TextureFormat::R32Float);
+    wgpu::ShaderModule module = utils::CreateShaderModule(device, shader.c_str());
+    wgpu::BindGroupLayout bgl = CreateGenericStorageTextureBindGroupLayout(
+        wgpu::StorageTextureAccess::WriteOnly, wgpu::StorageTextureTexelType::Float);
+
+    wgpu::ComputePipelineDescriptor descriptor;
+    descriptor.layout = utils::MakeBasicPipelineLayout(device, &bgl);
+    descriptor.compute.module = module;
+    ASSERT_DEVICE_ERROR(device.CreateComputePipeline(&descriptor),
+                        testing::HasSubstr("Formatted storage texture shaders"));
+}
+
+TEST_F(GenericStorageTextureValidationTests, GenericRenderPipelineRejected) {
+    wgpu::ShaderModule fragmentModule = utils::CreateShaderModule(device, R"(
+requires formatless_storage_textures;
+
+@group(0) @binding(0) var image : texture_storage_2d<f32, write>;
+
+@fragment
+fn main() {
+  textureStore(image, vec2i(), vec4f());
+}
+)");
+
+    wgpu::BindGroupLayoutEntry entry;
+    entry.binding = 0;
+    entry.visibility = wgpu::ShaderStage::Fragment;
+    entry.storageTexture.access = wgpu::StorageTextureAccess::WriteOnly;
+    entry.storageTexture.texelType = wgpu::StorageTextureTexelType::Float;
+    wgpu::BindGroupLayoutDescriptor bglDescriptor;
+    bglDescriptor.entryCount = 1;
+    bglDescriptor.entries = &entry;
+    wgpu::BindGroupLayout bgl = device.CreateBindGroupLayout(&bglDescriptor);
+
+    utils::ComboRenderPipelineDescriptor descriptor;
+    descriptor.layout = utils::MakeBasicPipelineLayout(device, &bgl);
+    descriptor.vertex.module = mDefaultVSModule;
+    descriptor.cFragment.module = fragmentModule;
+    descriptor.cTargets[0].writeMask = wgpu::ColorWriteMask::None;
+    ASSERT_DEVICE_ERROR(device.CreateRenderPipeline(&descriptor),
+                        testing::HasSubstr("not supported in render pipelines"));
+}
+
+TEST_F(GenericStorageTextureValidationTests, AutoLayout) {
+    std::string shader = CreateFormatlessComputeShaderWithStorageTexture(
+        wgpu::StorageTextureAccess::WriteOnly, "f32");
+    wgpu::ShaderModule module = utils::CreateShaderModule(device, shader.c_str());
+    wgpu::ComputePipelineDescriptor descriptor;
+    descriptor.compute.module = module;
+    wgpu::ComputePipeline pipeline = device.CreateComputePipeline(&descriptor);
+    wgpu::BindGroupLayout bgl = pipeline.GetBindGroupLayout(0);
+
+    wgpu::Texture floatTexture =
+        CreateTexture(wgpu::TextureUsage::StorageBinding, wgpu::TextureFormat::R32Float);
+    utils::MakeBindGroup(device, bgl, {{0, floatTexture.CreateView()}});
+
+    wgpu::Texture uintTexture =
+        CreateTexture(wgpu::TextureUsage::StorageBinding, wgpu::TextureFormat::R32Uint);
+    ASSERT_DEVICE_ERROR(utils::MakeBindGroup(device, bgl, {{0, uintTexture.CreateView()}}),
+                        testing::HasSubstr("generic texel type"));
+}
+
+TEST_F(GenericStorageTextureValidationTests, MultipleFormatsInOneCommandBuffer) {
+    std::string shader = CreateFormatlessComputeShaderWithStorageTexture(
+        wgpu::StorageTextureAccess::WriteOnly, "u32");
+    wgpu::ShaderModule module = utils::CreateShaderModule(device, shader.c_str());
+    wgpu::BindGroupLayout bgl = CreateGenericStorageTextureBindGroupLayout(
+        wgpu::StorageTextureAccess::WriteOnly, wgpu::StorageTextureTexelType::Uint);
+
+    wgpu::ComputePipelineDescriptor pipelineDescriptor;
+    pipelineDescriptor.layout = utils::MakeBasicPipelineLayout(device, &bgl);
+    pipelineDescriptor.compute.module = module;
+    wgpu::ComputePipeline pipeline = device.CreateComputePipeline(&pipelineDescriptor);
+
+    wgpu::Texture textureA =
+        CreateTexture(wgpu::TextureUsage::StorageBinding, wgpu::TextureFormat::R32Uint);
+    wgpu::Texture textureB =
+        CreateTexture(wgpu::TextureUsage::StorageBinding, wgpu::TextureFormat::RG32Uint);
+    wgpu::BindGroup bindGroupA = utils::MakeBindGroup(device, bgl, {{0, textureA.CreateView()}});
+    wgpu::BindGroup bindGroupB = utils::MakeBindGroup(device, bgl, {{0, textureB.CreateView()}});
+
+    wgpu::CommandEncoder encoder = device.CreateCommandEncoder();
+    wgpu::ComputePassEncoder pass = encoder.BeginComputePass();
+    pass.SetPipeline(pipeline);
+    pass.SetBindGroup(0, bindGroupA);
+    pass.DispatchWorkgroups(1);
+    pass.SetBindGroup(0, bindGroupB);
+    pass.DispatchWorkgroups(1);
+    pass.SetBindGroup(0, bindGroupA);
+    pass.DispatchWorkgroups(1);
+    pass.End();
+    encoder.Finish();
+}
+
+TEST_F(GenericStorageTextureValidationTests, BindGroupAccessAndViewProperties) {
+    constexpr std::array<wgpu::StorageTextureAccess, 3> kAccesses = {
+        wgpu::StorageTextureAccess::ReadOnly,
+        wgpu::StorageTextureAccess::WriteOnly,
+        wgpu::StorageTextureAccess::ReadWrite,
+    };
+    for (wgpu::StorageTextureAccess access : kAccesses) {
+        wgpu::BindGroupLayout bgl = CreateGenericStorageTextureBindGroupLayout(
+            access, wgpu::StorageTextureTexelType::Float);
+        wgpu::Texture texture =
+            CreateTexture(wgpu::TextureUsage::StorageBinding, wgpu::TextureFormat::R32Float);
+        utils::MakeBindGroup(device, bgl, {{0, texture.CreateView()}});
+    }
+
+    wgpu::BindGroupLayout readWriteBGL = CreateGenericStorageTextureBindGroupLayout(
+        wgpu::StorageTextureAccess::ReadWrite, wgpu::StorageTextureTexelType::Float);
+    wgpu::Texture writeOnlyTexture =
+        CreateTexture(wgpu::TextureUsage::StorageBinding, wgpu::TextureFormat::RGBA8Unorm);
     ASSERT_DEVICE_ERROR(
-        device.CreateComputePipeline(&desc),
-        testing::HasSubstr("an explicit bind group layout storage texture format is required"));
+        utils::MakeBindGroup(device, readWriteBGL, {{0, writeOnlyTexture.CreateView()}}),
+        testing::HasSubstr("does not support storage texture access"));
+
+    wgpu::BindGroupLayout arrayBGL = CreateGenericStorageTextureBindGroupLayout(
+        wgpu::StorageTextureAccess::WriteOnly, wgpu::StorageTextureTexelType::Float,
+        wgpu::TextureViewDimension::e2DArray);
+    wgpu::Texture texture =
+        CreateTexture(wgpu::TextureUsage::StorageBinding, wgpu::TextureFormat::R32Float);
+    ASSERT_DEVICE_ERROR(utils::MakeBindGroup(device, arrayBGL, {{0, texture.CreateView()}}),
+                        testing::HasSubstr("Dimension"));
+
+    wgpu::TextureDescriptor mipTextureDescriptor;
+    mipTextureDescriptor.size = {16, 16, 1};
+    mipTextureDescriptor.mipLevelCount = 2;
+    mipTextureDescriptor.format = wgpu::TextureFormat::R32Float;
+    mipTextureDescriptor.usage = wgpu::TextureUsage::StorageBinding;
+    wgpu::Texture mipTexture = device.CreateTexture(&mipTextureDescriptor);
+    wgpu::TextureViewDescriptor mipViewDescriptor;
+    mipViewDescriptor.mipLevelCount = 2;
+    wgpu::BindGroupLayout bgl = CreateGenericStorageTextureBindGroupLayout(
+        wgpu::StorageTextureAccess::WriteOnly, wgpu::StorageTextureTexelType::Float);
+    ASSERT_DEVICE_ERROR(
+        utils::MakeBindGroup(device, bgl, {{0, mipTexture.CreateView(&mipViewDescriptor)}}),
+        testing::HasSubstr("mipLevelCount"));
 }
 
 // Verify the dimension of the bind group layout with storage textures must match the one declared

@@ -100,6 +100,7 @@ class PipelineLayoutBase : public ApiObjectBase,
 
     bool HasExternalTextures() const;
     bool HasAPIStaticSamplers() const;
+    bool HasGenericStorageTextureBindings() const;
 
     // Utility functions to compute inherited bind groups.
     // Returns the inherited bind groups as a mask.

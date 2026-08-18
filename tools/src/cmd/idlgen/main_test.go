@@ -482,9 +482,18 @@ func TestPatch(t *testing.T) {
 		Name:    "GPUDevice",
 		Members: []ast.InterfaceMember{lostMember, otherMember},
 	}
+	formatMember := &ast.Member{Name: "format", Required: true}
+	viewDimensionMember := &ast.Member{Name: "viewDimension", Required: true}
+	storageTextureLayout := &ast.Dictionary{
+		Name:    "GPUStorageTextureBindingLayout",
+		Members: []*ast.Member{formatMember, viewDimensionMember},
+	}
+	storageTextureTexelType := &ast.Enum{Name: "GPUStorageTextureTexelType"}
 
 	decls := declarations{
-		"GPUDevice": gpuDevice,
+		"GPUDevice":                      gpuDevice,
+		"GPUStorageTextureBindingLayout": storageTextureLayout,
+		"GPUStorageTextureTexelType":     storageTextureTexelType,
 	}
 
 	// Execute patch
@@ -495,6 +504,10 @@ func TestPatch(t *testing.T) {
 
 	// Verify 'other' was not touched
 	require.False(t, hasAnnotation(otherMember, "SameObject"))
+
+	// Verify Dawn's generic storage texture extension makes the exact format optional.
+	require.False(t, formatMember.Required)
+	require.True(t, viewDimensionMember.Required)
 }
 
 func TestGeneratorEval(t *testing.T) {

@@ -71,6 +71,7 @@ class ShaderModule final : public ShaderModuleBase {
         raw_ptr<const PipelineLayout> layout;
         ImmediateMask immediateMask;
         raw_ptr<const absl::flat_hash_set<APIBindPoint>> ycbcrExternalTextures;
+        raw_ptr<const StorageTextureFormatOverrides> storageTextureFormatOverrides = nullptr;
 
         std::optional<uint32_t> polyfillPixelCenter = std::nullopt;
         bool emitPointSize = false;

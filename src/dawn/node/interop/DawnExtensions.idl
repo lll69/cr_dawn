@@ -58,9 +58,20 @@ enum WGSLLanguageFeatureName {
 
 enum GPUFeatureName {
     "atomic-vec2u-min-max",
+    "generic-storage-texture-binding-layout",
     "subgroup-size-control",
     "texture-compression-unaligned",
 }
+
+enum GPUStorageTextureTexelType {
+    "float",
+    "sint",
+    "uint",
+};
+
+dictionary GPUStorageTextureBindingLayout {
+    GPUStorageTextureTexelType texelType;
+};
 
 // ============================================================================
 // Subgroup matrices

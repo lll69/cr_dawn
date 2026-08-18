@@ -178,8 +178,10 @@ ResultOrError<ShaderModule::ModuleAndSpirv> ShaderModule::GetHandleAndSpirv(
         };
     }
 
-    tint::Bindings bindings =
-        GenerateBindingRemapping(in.layout, in.stage->metadata->stage, ToSPIRVBindPoint);
+    tint::Bindings bindings;
+    DAWN_TRY_ASSIGN(bindings,
+                    GenerateBindingRemapping(in.layout, *in.stage->metadata, ToSPIRVBindPoint,
+                                             in.storageTextureFormatOverrides));
 
     // Tint checks that bindings don't overlap and uses this map to allow-list some mappings.
     std::unordered_set<tint::BindingPoint> staticallyPairedTextureBindingPoints;

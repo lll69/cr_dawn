@@ -28,6 +28,8 @@
 #ifndef SRC_DAWN_NATIVE_VULKAN_COMPUTEPIPELINEVK_H_
 #define SRC_DAWN_NATIVE_VULKAN_COMPUTEPIPELINEVK_H_
 
+#include <atomic>
+
 #include "src/dawn/common/vulkan_platform.h"
 #include "src/dawn/native/ComputePipeline.h"
 #include "src/dawn/native/CreatePipelineAsyncEvent.h"
@@ -54,6 +56,7 @@ class ComputePipeline final : public ComputePipelineBase {
     using Specialization = CommonPipelineSpecialization;
     ResultOrError<PipelineHandles> GetOrCreateSpecializedHandle(Specialization&& specialization);
     bool RequiresSpecialization() const;
+    size_t GetBackendSpecializationCountForTesting() const override;
 
     void ApplyDynamicState(VkCommandBuffer& commands, const ComputePipeline* prevPipeline) const {}
 
@@ -78,11 +81,13 @@ class ComputePipeline final : public ComputePipelineBase {
 
     // The handles are owned by a ref in mSpecializations.
     PipelineHandles mHandles = {};
+    Ref<RefCountedVkHandle<VkPipelineLayout>> mBaseLayout;
 
     // Caches the specializations as we are most likely to reuse the overtime. Note that noop
     // specialization has mHandle cached directly but mHandle is also kept separately for
     // efficiency.
     bool mRequiresSpecialization = false;
+    std::atomic_size_t mSpecializationCreationCount = 0;
     MutexProtected<absl::flat_hash_map<Specialization, SpecializationResult>> mSpecializations;
 };
 

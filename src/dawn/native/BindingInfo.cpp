@@ -379,9 +379,36 @@ StorageTextureBindingInfo StorageTextureBindingInfo::From(
     StorageTextureBindingLayout defaultedLayout = WithTrivialFrontendDefaults(layout);
     return {{
         .format = defaultedLayout.format,
+        .texelType = defaultedLayout.texelType,
         .viewDimension = defaultedLayout.viewDimension,
         .access = defaultedLayout.access,
     }};
+}
+
+wgpu::StorageTextureTexelType StorageTextureTexelTypeFromComponentType(
+    TextureComponentType componentType) {
+    switch (componentType) {
+        case TextureComponentType::Float:
+            return wgpu::StorageTextureTexelType::Float;
+        case TextureComponentType::Sint:
+            return wgpu::StorageTextureTexelType::Sint;
+        case TextureComponentType::Uint:
+            return wgpu::StorageTextureTexelType::Uint;
+    }
+    DAWN_UNREACHABLE();
+}
+
+bool TextureFormatSupportsStorageAccess(const Format& format, wgpu::StorageTextureAccess access) {
+    switch (access) {
+        case wgpu::StorageTextureAccess::ReadOnly:
+            return format.SupportsReadOnlyStorageUsage();
+        case wgpu::StorageTextureAccess::WriteOnly:
+            return format.SupportsWriteOnlyStorageUsage();
+        case wgpu::StorageTextureAccess::ReadWrite:
+            return format.SupportsReadWriteStorageUsage();
+        default:
+            DAWN_UNREACHABLE();
+    }
 }
 
 // SamplerBindingInfo

@@ -36,6 +36,7 @@
 #include "absl/strings/string_view.h"
 #include "src/dawn/common/Constants.h"
 #include "src/dawn/common/Enumerator.h"
+#include "src/dawn/native/BindGroup.h"
 #include "src/dawn/native/BindGroupLayout.h"
 #include "src/dawn/native/Device.h"
 #include "src/dawn/native/ImmediatesLayout.h"
@@ -43,6 +44,7 @@
 #include "src/dawn/native/ObjectContentHasher.h"
 #include "src/dawn/native/PipelineLayout.h"
 #include "src/dawn/native/ShaderModule.h"
+#include "src/dawn/native/Texture.h"
 #include "src/utils/compiler.h"
 #include "src/utils/numeric.h"
 
@@ -263,6 +265,7 @@ PipelineBase::PipelineBase(DeviceBase* device,
     : ApiObjectBase(device, label), mLayout(layout) {
     DAWN_CHECK(!stages.empty());
 
+    std::map<WGSLBindPoint, GenericStorageTextureBinding> genericStorageTextureBindings;
     for (const StageAndDescriptor& stage : stages) {
         // Extract argument for this stage.
         SingleShaderStage shaderStage = stage.shaderStage;
@@ -276,6 +279,27 @@ PipelineBase::PipelineBase(DeviceBase* device,
         bool isFirstStage = mStageMask == wgpu::ShaderStage::None;
         mStageMask |= StageBit(shaderStage);
         mStages[shaderStage] = {module, entryPointName, &metadata, {}};
+
+        for (auto [group, bindings] : Enumerate(metadata.bindings)) {
+            const BindGroupLayoutInternalBase* bgl = layout->GetBindGroupLayout(group);
+            for (const auto& [bindingNumber, shaderBinding] : bindings) {
+                if (!std::holds_alternative<StorageTextureBindingInfo>(shaderBinding.bindingInfo)) {
+                    continue;
+                }
+
+                APIBindingIndex apiBinding = bgl->GetAPIBindingIndex(bindingNumber);
+                BindingIndex layoutBinding = bgl->AsBindingIndex(apiBinding);
+                const auto& layoutInfo = std::get<StorageTextureBindingInfo>(
+                    bgl->GetBindingInfo(layoutBinding).bindingLayout);
+                if (layoutInfo.texelType == wgpu::StorageTextureTexelType::Undefined) {
+                    continue;
+                }
+
+                WGSLBindPoint shaderBindPoint{group, bindingNumber};
+                genericStorageTextureBindings.emplace(
+                    shaderBindPoint, GenericStorageTextureBinding{shaderBindPoint, layoutBinding});
+            }
+        }
 
         auto& constants = mStages[shaderStage].constants;
         for (const ConstantEntry& constant : stage.constants) {
@@ -299,6 +323,11 @@ PipelineBase::PipelineBase(DeviceBase* device,
         }
 
         mUserImmdiateSlots |= metadata.immediateDataUsedSlots;
+    }
+
+    mGenericStorageTextureBindings.reserve(genericStorageTextureBindings.size());
+    for (const auto& [_, binding] : genericStorageTextureBindings) {
+        mGenericStorageTextureBindings.push_back(binding);
     }
 }
 
@@ -509,6 +538,68 @@ PipelineBase::SamplerForExternalTextureMap PipelineBase::ComputeSamplerForExtern
     }
 
     return map;
+}
+
+bool PipelineBase::HasGenericStorageTextureBindings() const {
+    return !mGenericStorageTextureBindings.empty();
+}
+
+const std::vector<GenericStorageTextureBinding>& PipelineBase::GetGenericStorageTextureBindings()
+    const {
+    return mGenericStorageTextureBindings;
+}
+
+ResultOrError<StorageTextureFormatKey> PipelineBase::ComputeStorageTextureFormatKey(
+    absl::FunctionRef<const BindGroupBase*(BindGroupIndex)> getBindGroup) const {
+    StorageTextureFormatKey key;
+    key.reserve(mGenericStorageTextureBindings.size());
+    for (const GenericStorageTextureBinding& binding : mGenericStorageTextureBindings) {
+        const BindGroupBase* bindGroup = getBindGroup(binding.shaderBinding.group);
+        DAWN_INVALID_IF(
+            bindGroup == nullptr,
+            "No bind group is bound at group %u for generic storage texture binding %u.",
+            binding.shaderBinding.group, binding.shaderBinding.binding);
+        const TextureViewBase* view = bindGroup->GetBindingAsTextureView(binding.layoutBinding);
+        DAWN_INVALID_IF(view == nullptr, "No texture view is bound at @group(%u) @binding(%u).",
+                        binding.shaderBinding.group, binding.shaderBinding.binding);
+        key.push_back(view->GetFormat().format);
+    }
+    return key;
+}
+
+StorageTextureFormatKey PipelineBase::GetCanonicalStorageTextureFormatKey() const {
+    StorageTextureFormatKey key;
+    key.reserve(mGenericStorageTextureBindings.size());
+    for (const GenericStorageTextureBinding& binding : mGenericStorageTextureBindings) {
+        const BindGroupLayoutInternalBase* bgl =
+            GetLayout()->GetBindGroupLayout(binding.shaderBinding.group);
+        const auto& layout = std::get<StorageTextureBindingInfo>(
+            bgl->GetBindingInfo(binding.layoutBinding).bindingLayout);
+        switch (layout.texelType) {
+            case wgpu::StorageTextureTexelType::Float:
+                key.push_back(wgpu::TextureFormat::R32Float);
+                break;
+            case wgpu::StorageTextureTexelType::Sint:
+                key.push_back(wgpu::TextureFormat::R32Sint);
+                break;
+            case wgpu::StorageTextureTexelType::Uint:
+                key.push_back(wgpu::TextureFormat::R32Uint);
+                break;
+            case wgpu::StorageTextureTexelType::Undefined:
+                DAWN_UNREACHABLE();
+        }
+    }
+    return key;
+}
+
+StorageTextureFormatOverrides PipelineBase::GetStorageTextureFormatOverrides(
+    const StorageTextureFormatKey& key) const {
+    DAWN_CHECK(key.size() == mGenericStorageTextureBindings.size());
+    StorageTextureFormatOverrides overrides;
+    for (size_t i = 0; i < key.size(); ++i) {
+        overrides.emplace(mGenericStorageTextureBindings[i].shaderBinding, key[i]);
+    }
+    return overrides;
 }
 
 }  // namespace dawn::native

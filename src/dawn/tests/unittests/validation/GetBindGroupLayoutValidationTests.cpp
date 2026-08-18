@@ -55,6 +55,69 @@ class GetBindGroupLayoutTests : public ValidationTest {
     }
 };
 
+class GenericStorageTextureGetBindGroupLayoutTests : public ValidationTest {
+  protected:
+    std::vector<wgpu::FeatureName> GetRequiredFeatures() override {
+        return {wgpu::FeatureName::GenericStorageTextureBindingLayout};
+    }
+
+    wgpu::BindGroupLayout MakeGenericLayout(wgpu::StorageTextureTexelType texelType,
+                                            wgpu::StorageTextureAccess access,
+                                            wgpu::TextureViewDimension dimension) {
+        wgpu::BindGroupLayoutEntry entry;
+        entry.binding = 0;
+        entry.visibility = wgpu::ShaderStage::Compute;
+        entry.storageTexture.texelType = texelType;
+        entry.storageTexture.access = access;
+        entry.storageTexture.viewDimension = dimension;
+
+        wgpu::BindGroupLayoutDescriptor descriptor;
+        descriptor.entryCount = 1;
+        descriptor.entries = &entry;
+        return device.CreateBindGroupLayout(&descriptor);
+    }
+};
+
+TEST_F(GenericStorageTextureGetBindGroupLayoutTests, AutoLayoutAndCacheEquality) {
+    DAWN_SKIP_TEST_IF(UsesWire());
+
+    wgpu::ShaderModule module = utils::CreateShaderModule(device, R"(
+requires formatless_storage_textures, readonly_and_readwrite_storage_textures;
+
+@group(0) @binding(0)
+var image : texture_storage_2d_array<i32, read_write>;
+
+@compute @workgroup_size(1)
+fn main() {
+  _ = textureDimensions(image);
+}
+)");
+    wgpu::ComputePipelineDescriptor descriptor;
+    descriptor.compute.module = module;
+    wgpu::ComputePipeline pipeline = device.CreateComputePipeline(&descriptor);
+    wgpu::BindGroupLayout autoLayout = pipeline.GetBindGroupLayout(0);
+
+    wgpu::BindGroupLayout matching = MakeGenericLayout(wgpu::StorageTextureTexelType::Sint,
+                                                       wgpu::StorageTextureAccess::ReadWrite,
+                                                       wgpu::TextureViewDimension::e2DArray);
+    EXPECT_THAT(matching, BindGroupLayoutCacheEq(autoLayout));
+
+    wgpu::BindGroupLayout differentFamily = MakeGenericLayout(wgpu::StorageTextureTexelType::Uint,
+                                                              wgpu::StorageTextureAccess::ReadWrite,
+                                                              wgpu::TextureViewDimension::e2DArray);
+    EXPECT_THAT(differentFamily, Not(BindGroupLayoutCacheEq(autoLayout)));
+
+    wgpu::BindGroupLayout differentAccess = MakeGenericLayout(wgpu::StorageTextureTexelType::Sint,
+                                                              wgpu::StorageTextureAccess::WriteOnly,
+                                                              wgpu::TextureViewDimension::e2DArray);
+    EXPECT_THAT(differentAccess, Not(BindGroupLayoutCacheEq(autoLayout)));
+
+    wgpu::BindGroupLayout differentDimension =
+        MakeGenericLayout(wgpu::StorageTextureTexelType::Sint,
+                          wgpu::StorageTextureAccess::ReadWrite, wgpu::TextureViewDimension::e2D);
+    EXPECT_THAT(differentDimension, Not(BindGroupLayoutCacheEq(autoLayout)));
+}
+
 // Test that GetBindGroupLayout returns the same object for the same index
 // and for matching layouts.
 TEST_F(GetBindGroupLayoutTests, EquivalentBGLs) {

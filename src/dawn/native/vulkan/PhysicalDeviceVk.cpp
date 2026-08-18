@@ -281,6 +281,7 @@ MaybeError PhysicalDevice::InitializeImpl() {
 void PhysicalDevice::InitializeSupportedFeaturesImpl() {
     EnableFeature(Feature::AdapterPropertiesMemoryHeaps);
     EnableFeature(Feature::StaticSamplers);
+    EnableFeature(Feature::GenericStorageTextureBindingLayout);
     EnableFeature(Feature::FlexibleTextureViews);
     EnableFeature(Feature::DawnDeviceAllocatorControl);
     EnableFeature(Feature::TextureCompressionUnaligned);

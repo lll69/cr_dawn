@@ -34,6 +34,7 @@
 #include <string>
 #include <vector>
 
+#include "absl/functional/function_ref.h"
 #include "partition_alloc/pointers/raw_ptr.h"
 #include "src/dawn/native/CachedObject.h"
 #include "src/dawn/native/Forward.h"
@@ -113,6 +114,14 @@ class PipelineBase : public ApiObjectBase, public CachedObject {
         absl::flat_hash_map<APIBindPoint, std::optional<BindPoint>>;
     SamplerForExternalTextureMap ComputeSamplerForExternalTextureMap() const;
 
+    bool HasGenericStorageTextureBindings() const;
+    const std::vector<GenericStorageTextureBinding>& GetGenericStorageTextureBindings() const;
+    ResultOrError<StorageTextureFormatKey> ComputeStorageTextureFormatKey(
+        absl::FunctionRef<const BindGroupBase*(BindGroupIndex)> getBindGroup) const;
+    StorageTextureFormatKey GetCanonicalStorageTextureFormatKey() const;
+    StorageTextureFormatOverrides GetStorageTextureFormatOverrides(
+        const StorageTextureFormatKey& key) const;
+
   protected:
     PipelineBase(DeviceBase* device,
                  PipelineLayoutBase* layout,
@@ -134,6 +143,7 @@ class PipelineBase : public ApiObjectBase, public CachedObject {
 
     Ref<PipelineLayoutBase> mLayout;
     RequiredBufferSizes mMinBufferSizes;
+    std::vector<GenericStorageTextureBinding> mGenericStorageTextureBindings;
 };
 
 }  // namespace dawn::native

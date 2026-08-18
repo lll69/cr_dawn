@@ -120,7 +120,8 @@ ResultOrError<d3d::CompiledShader> ShaderModule::Compile(
     uint32_t compileFlags,
     const ImmediateMask& pipelineImmediateMask,
     const std::optional<dawn::native::d3d::InterStageShaderVariablesMask>& usedInterstageVariables,
-    std::vector<uint32_t> snorm10_10_10_2_locations) {
+    std::vector<uint32_t> snorm10_10_10_2_locations,
+    const StorageTextureFormatOverrides* storageTextureFormatOverrides) {
     Device* device = ToBackend(GetDevice());
     TRACE_EVENT(DAWN_TRACE_CATEGORY(), "ShaderModuleD3D12::Compile");
     DAWN_ASSERT(!IsError());
@@ -204,7 +205,10 @@ ResultOrError<d3d::CompiledShader> ShaderModule::Compile(
             .binding_to_resource_type = binding_to_resource_type,
         };
     }
-    tint::Bindings bindings = GenerateBindingRemapping(layout, stage, ToHLSLBindPoint);
+    tint::Bindings bindings;
+    DAWN_TRY_ASSIGN(bindings,
+                    GenerateBindingRemapping(layout, *programmableStage.metadata, ToHLSLBindPoint,
+                                             storageTextureFormatOverrides));
 
     std::vector<tint::BindingPoint> ignored_by_robustness;
     for (BindGroupIndex group : layout->GetBindGroupLayoutsMask()) {
