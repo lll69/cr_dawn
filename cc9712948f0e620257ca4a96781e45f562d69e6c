@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "861f862d_d7759bdd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-18T12:12:08Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "cc9712948f0e620257ca4a96781e45f562d69e6c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbdd7e67_cfcc11f3",
+        "filename": "src/dawn/dawn.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 3849,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-18T12:12:08Z",
+      "side": 1,
+      "message": "```suggestion\n            {\"name\": \"code\", \"type\": \"uint32_t\", \"annotation\": \"const*\"}\n```\n\nSo we can remove the structure from the spanification blocklist.",
+      "revId": "cc9712948f0e620257ca4a96781e45f562d69e6c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8edb37ee_a27d3eb8",
+        "filename": "src/dawn/native/ShaderModule.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1482,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-18T12:12:08Z",
+      "side": 1,
+      "message": "May we have one test somewhere that exercises that structure for dawn::native (for example next to the other SPIRV test)",
+      "revId": "cc9712948f0e620257ca4a96781e45f562d69e6c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "988cb3d0_e970d023",
+        "filename": "src/dawn/wire/client/ShaderModule.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-18T12:12:08Z",
+      "side": 1,
+      "message": "That should never happen since the descriptor is not marked optional in dawn.json.",
+      "revId": "cc9712948f0e620257ca4a96781e45f562d69e6c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5796a66_2f35cbda",
+        "filename": "src/dawn/wire/client/ShaderModule.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-18T12:12:08Z",
+      "side": 1,
+      "message": "WDYT of validating here that elements of the chain appear only once, and if they don\u0027t, call `CreateErrorShaderModule` instead? It avoids the whole complexity of the deques etc.",
+      "revId": "cc9712948f0e620257ca4a96781e45f562d69e6c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
