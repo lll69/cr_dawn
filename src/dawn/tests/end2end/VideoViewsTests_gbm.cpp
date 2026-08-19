@@ -25,11 +25,8 @@
 // OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 // OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
-#include <fcntl.h>
-
 #include <cstring>
 #include <memory>
-#include <string>
 #include <utility>
 #include <vector>
 
@@ -42,6 +39,7 @@
 // Comment to prevent reordering.
 
 #include "dawn/native/VulkanBackend.h"
+#include "src/dawn/tests/DRMUtils.h"
 #include "src/dawn/tests/end2end/VideoViewsTests.h"
 #include "src/utils/assert.h"
 
@@ -60,76 +58,68 @@ namespace {
 #define DRM_FORMAT_MOD_LINEAR 0
 #endif
 
+struct GbmBoDeleter {
+    void operator()(gbm_bo* bo) const { gbm_bo_destroy(bo); }
+};
+
 class PlatformTextureGbm : public VideoViewsTestBackend::PlatformTexture {
   public:
-    PlatformTextureGbm(wgpu::Texture&& texture, gbm_bo* gbmBo)
-        : PlatformTexture(std::move(texture)), mGbmBo(gbmBo) {}
+    PlatformTextureGbm(wgpu::Texture&& texture, std::unique_ptr<gbm_bo, GbmBoDeleter> gbmBo)
+        : PlatformTexture(std::move(texture)), mGbmBo(std::move(gbmBo)) {}
     ~PlatformTextureGbm() override = default;
 
     // TODO(chromium:1258986): Add DISJOINT vkImage support for multi-plannar formats.
     bool CanWrapAsWGPUTexture() override {
         DAWN_ASSERT(mGbmBo != nullptr);
+        if (!wgpuTexture) {
+            return false;
+        }
         // Checks if all plane handles of a multi-planar gbm_bo are same.
-        gbm_bo_handle plane0Handle = gbm_bo_get_handle_for_plane(mGbmBo, 0);
-        for (int plane = 1; plane < gbm_bo_get_plane_count(mGbmBo); ++plane) {
-            if (gbm_bo_get_handle_for_plane(mGbmBo, plane).u32 != plane0Handle.u32) {
+        gbm_bo_handle plane0Handle = gbm_bo_get_handle_for_plane(mGbmBo.get(), 0);
+        for (int plane = 1; plane < gbm_bo_get_plane_count(mGbmBo.get()); ++plane) {
+            if (gbm_bo_get_handle_for_plane(mGbmBo.get(), plane).u32 != plane0Handle.u32) {
                 return false;
             }
         }
         return true;
     }
 
-    gbm_bo* GetGbmBo() { return mGbmBo; }
-
   private:
-    gbm_bo* mGbmBo = nullptr;
+    std::unique_ptr<gbm_bo, GbmBoDeleter> mGbmBo;
 };
 
 class VideoViewsTestBackendGbm : public VideoViewsTestBackend {
   public:
-    void OnSetUp(const wgpu::Device& device) override {
+    void OnSetUp(const wgpu::Adapter& adapter, const wgpu::Device& device) override {
         mWGPUDevice = device.Get();
-        mGbmDevice = CreateGbmDevice();
+        wgpu::AdapterPropertiesDrm drmProperties;
+        wgpu::AdapterInfo adapterInfo;
+        adapterInfo.nextInChain = &drmProperties;
+        if (adapter.GetInfo(&adapterInfo) != wgpu::Status::Success || !drmProperties.hasRender) {
+            return;
+        }
+
+        mRenderNode = OpenDRMRenderNode(drmProperties.renderMajor, drmProperties.renderMinor);
+        if (!mRenderNode.IsValid()) {
+            return;
+        }
+
+        mGbmDevice = gbm_create_device(mRenderNode.Get());
     }
+
+    bool IsInitialized() const override { return mGbmDevice != nullptr; }
 
     void OnTearDown() override {
         if (mGbmDevice != nullptr) {
             gbm_device_destroy(mGbmDevice);
+            mGbmDevice = nullptr;
         }
-        if (mRenderNodeFd >= 0) {
-            close(mRenderNodeFd);
+        if (mRenderNode.IsValid()) {
+            mRenderNode.Close();
         }
     }
 
   private:
-    gbm_device* CreateGbmDevice() {
-        // Render nodes [1] are the primary interface for communicating with the GPU on
-        // devices that support DRM. The actual filename of the render node is
-        // implementation-specific, so we must scan through all possible filenames to find
-        // one that we can use [2].
-        //
-        // [1] https://dri.freedesktop.org/docs/drm/gpu/drm-uapi.html#render-nodes
-        // [2]
-        // https://cs.chromium.org/chromium/src/ui/ozone/platform/wayland/gpu/drm_render_node_path_finder.cc
-        const uint32_t kRenderNodeStart = 128;
-        const uint32_t kRenderNodeEnd = kRenderNodeStart + 16;
-        const std::string kRenderNodeTemplate = "/dev/dri/renderD";
-
-        mRenderNodeFd = -1;
-        for (uint32_t i = kRenderNodeStart; i < kRenderNodeEnd; i++) {
-            std::string renderNode = kRenderNodeTemplate + std::to_string(i);
-            mRenderNodeFd = open(renderNode.c_str(), O_RDWR);
-            if (mRenderNodeFd >= 0) {
-                break;
-            }
-        }
-        DAWN_ASSERT(mRenderNodeFd > 0);
-
-        gbm_device* gbmDevice = gbm_create_device(mRenderNodeFd);
-        DAWN_ASSERT(gbmDevice != nullptr);
-        return gbmDevice;
-    }
-
     static uint32_t GetGbmBoFormat(wgpu::TextureFormat format) {
         switch (format) {
             case wgpu::TextureFormat::R8BG8Biplanar420Unorm:
@@ -171,20 +161,30 @@ class VideoViewsTestBackendGbm : public VideoViewsTestBackend {
             // of I915_FORMAT_MOD_Y_TILED.
             flags |= GBM_BO_USE_SW_WRITE_RARELY;
         }
-        gbm_bo* gbmBo = gbm_bo_create(mGbmDevice, VideoViewsTestsBase::kYUVAImageDataWidthInTexels,
-                                      VideoViewsTestsBase::kYUVAImageDataHeightInTexels,
-                                      GetGbmBoFormat(format), flags);
+        std::unique_ptr<gbm_bo, GbmBoDeleter> gbmBo(gbm_bo_create(
+            mGbmDevice, VideoViewsTestsBase::kYUVAImageDataWidthInTexels,
+            VideoViewsTestsBase::kYUVAImageDataHeightInTexels, GetGbmBoFormat(format), flags));
         if (gbmBo == nullptr) {
+            ADD_FAILURE() << "Failed to create GBM buffer object";
             return nullptr;
         }
 
         if (initialized) {
             void* mapHandle = nullptr;
             uint32_t strideBytes = 0;
-            void* addr = gbm_bo_map(gbmBo, 0, 0, VideoViewsTestsBase::kYUVAImageDataWidthInTexels,
-                                    VideoViewsTestsBase::kYUVAImageDataHeightInTexels,
-                                    GBM_BO_TRANSFER_WRITE, &strideBytes, &mapHandle);
-            EXPECT_NE(addr, nullptr);
+            void* addr =
+                gbm_bo_map(gbmBo.get(), 0, 0, VideoViewsTestsBase::kYUVAImageDataWidthInTexels,
+                           VideoViewsTestsBase::kYUVAImageDataHeightInTexels, GBM_BO_TRANSFER_WRITE,
+                           &strideBytes, &mapHandle);
+            if (addr == nullptr) {
+                ADD_FAILURE() << "Failed to map GBM buffer object";
+                return nullptr;
+            }
+            if (strideBytes < VideoViewsTestsBase::kYUVAImageDataWidthInTexels) {
+                ADD_FAILURE() << "GBM buffer stride is smaller than the test image width";
+                gbm_bo_unmap(gbmBo.get(), mapHandle);
+                return nullptr;
+            }
             std::vector<uint8_t> initialData =
                 VideoViewsTestsBase::GetTestTextureData<uint8_t>(format, isCheckerboard,
                                                                  /*hasAlpha=*/false);
@@ -196,7 +196,7 @@ class VideoViewsTestBackendGbm : public VideoViewsTestBackend {
                 std::memcpy(dstBegin, srcBegin, VideoViewsTestsBase::kYUVAImageDataWidthInTexels);
             }
 
-            gbm_bo_unmap(gbmBo, mapHandle);
+            gbm_bo_unmap(gbmBo.get(), mapHandle);
         }
 
         wgpu::TextureDescriptor textureDesc;
@@ -215,16 +215,26 @@ class VideoViewsTestBackendGbm : public VideoViewsTestBackend {
             reinterpret_cast<const WGPUTextureDescriptor*>(&textureDesc);
         descriptor.isInitialized = initialized;
 
-        descriptor.memoryFD = gbm_bo_get_fd(gbmBo);
-        for (int plane = 0; plane < gbm_bo_get_plane_count(gbmBo); ++plane) {
-            descriptor.planeLayouts[plane].stride = gbm_bo_get_stride_for_plane(gbmBo, plane);
-            descriptor.planeLayouts[plane].offset = gbm_bo_get_offset(gbmBo, plane);
+        const int planeCount = gbm_bo_get_plane_count(gbmBo.get());
+        if (planeCount <= 0 || static_cast<size_t>(planeCount) > descriptor.planeLayouts.size()) {
+            ADD_FAILURE() << "Invalid GBM buffer plane count: " << planeCount;
+            return nullptr;
         }
-        descriptor.drmModifier = gbm_bo_get_modifier(gbmBo);
+
+        descriptor.memoryFD = gbm_bo_get_fd(gbmBo.get());
+        if (descriptor.memoryFD < 0) {
+            ADD_FAILURE() << "Failed to get file descriptor for GBM buffer object";
+            return nullptr;
+        }
+        for (int plane = 0; plane < planeCount; ++plane) {
+            descriptor.planeLayouts[plane].stride = gbm_bo_get_stride_for_plane(gbmBo.get(), plane);
+            descriptor.planeLayouts[plane].offset = gbm_bo_get_offset(gbmBo.get(), plane);
+        }
+        descriptor.drmModifier = gbm_bo_get_modifier(gbmBo.get());
         descriptor.waitFDs = {};
 
         auto texture = std::make_unique<PlatformTextureGbm>(
-            native::vulkan::WrapVulkanImage(mWGPUDevice, &descriptor), gbmBo);
+            native::vulkan::WrapVulkanImage(mWGPUDevice, &descriptor), std::move(gbmBo));
         // The ownership of FD is only transferred in case of a success import. Otherwise cleanup
         // is still needed to avoid FD leak.
         if (!texture->wgpuTexture && descriptor.memoryFD >= 0) {
@@ -235,6 +245,10 @@ class VideoViewsTestBackendGbm : public VideoViewsTestBackend {
 
     void DestroyVideoTextureForTest(
         std::unique_ptr<VideoViewsTestBackend::PlatformTexture>&& platformTexture) override {
+        ASSERT_NE(platformTexture, nullptr);
+        if (!platformTexture->wgpuTexture) {
+            return;
+        }
         // Exports the signal and ignores it.
         native::vulkan::ExternalImageExportInfoDmaBuf exportInfo;
         native::vulkan::ExportVulkanImage(platformTexture->wgpuTexture.Get(),
@@ -243,14 +257,11 @@ class VideoViewsTestBackendGbm : public VideoViewsTestBackend {
             ASSERT_NE(fd, -1);
             close(fd);
         }
-        gbm_bo* gbmBo = static_cast<PlatformTextureGbm*>(platformTexture.get())->GetGbmBo();
-        ASSERT_NE(gbmBo, nullptr);
-        gbm_bo_destroy(gbmBo);
     }
 
     WGPUDevice mWGPUDevice = nullptr;
+    SystemHandle mRenderNode;
     gbm_device* mGbmDevice = nullptr;
-    int mRenderNodeFd = -1;
 };
 
 }  // anonymous namespace

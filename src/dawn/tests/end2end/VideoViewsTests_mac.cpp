@@ -56,7 +56,9 @@ class PlatformTextureIOSurface : public VideoViewsTestBackend::PlatformTexture {
 
 class VideoViewsTestBackendIOSurface : public VideoViewsTestBackend {
   public:
-    void OnSetUp(const wgpu::Device& device) override { mWGPUDevice = device; }
+    void OnSetUp(const wgpu::Adapter&, const wgpu::Device& device) override {
+        mWGPUDevice = device;
+    }
 
   private:
     std::unique_ptr<VideoViewsTestBackend::PlatformTexture> CreateVideoTextureForTest(
