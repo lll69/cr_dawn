@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab984aa0_4129a529",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-08-19T18:55:35Z",
+      "side": 1,
+      "message": "PTAL, apologies for slightly large pile of code, I tried to trim down on the AI verbosity.",
+      "revId": "ffc7c86820957470870f581b199406b3285d8c28",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
