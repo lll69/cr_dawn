@@ -33,6 +33,24 @@
       "message": "Haven\u0027t fully looked at the script (will do a scan later)\n\nI tried the new scripts on my end with `cppcoreguidelines-init-variables` and fixes are applied. (If you are not working on this one, I can continue on this autofix. Let me know)\n\n(other pitfalls:\n- Somehow remoteexec is blocking me and I set `use_remoteexec \u003d false` again\n- Tried `bugprone-implicit-widening-of-multiplication-result` first, this one had fixes but multiple fix alternatives are provided so in practice clang-tidy cannot apply the fix. This one might need checked_cast anyway)",
       "revId": "ffc7c86820957470870f581b199406b3285d8c28",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d6588e3_e4fe4106",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-08-19T23:28:07Z",
+      "side": 1,
+      "message": "There\u0027s a remoteexec issue with building windows on a mac host, is it that? If so you can do an initial build with autoninja --offline and then remoteexec should mostly work after that. I\u0027ve been doing all of my cross-compilation on Linux since it can do all platforms (win, mac, android).\n\nHadn\u0027t considered the multiple fixes thing, that\u0027s another thing we fortunately don\u0027t have to handle anymore since we make clang-tidy responsible for applying the fixes instead of doing it ourselves.",
+      "parentUuid": "eb1fdbe0_63a9c26d",
+      "revId": "ffc7c86820957470870f581b199406b3285d8c28",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
