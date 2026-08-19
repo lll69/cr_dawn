@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99cd3964_050e761f",
+        "filename": "src/dawn/native/Queue.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1002831
+      },
+      "writtenOn": "2026-08-19T20:51:01Z",
+      "side": 1,
+      "message": "nit. You might need to do a cast before the multiplication since both `dstRowsPerImage` and `actualBytesPerRow` are uint32_t, so in theory they could overflow if we don\u0027t use a 64-bit integer type? And I\u0027m not sure if the checked_cast would catch the overflow since it\u0027s happening after it? I think it was fine without for `imageAdditionalStride` because `srcRowsPerImage` is already a uint64_t.",
+      "range": {
+        "startLine": 99,
+        "startChar": 48,
+        "endLine": 99,
+        "endChar": 83
+      },
+      "revId": "6f0067f7c1f22b95b9e53638693ba078a6c47ecf",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
