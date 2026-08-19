@@ -35,6 +35,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9c64100_4ca876cd",
+        "filename": "src/dawn/dawn.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 3849,
+      "author": {
+        "id": 1002831
+      },
+      "writtenOn": "2026-08-19T02:00:53Z",
+      "side": 1,
+      "message": "I can\u0027t do this yet. When I tried I got some errors from the Kotlin stuff. Can take a look into this in a follow up though.",
+      "parentUuid": "fbdd7e67_cfcc11f3",
+      "revId": "cc9712948f0e620257ca4a96781e45f562d69e6c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8edb37ee_a27d3eb8",
@@ -48,6 +66,24 @@
       "writtenOn": "2026-08-18T12:12:08Z",
       "side": 1,
       "message": "May we have one test somewhere that exercises that structure for dawn::native (for example next to the other SPIRV test)",
+      "revId": "cc9712948f0e620257ca4a96781e45f562d69e6c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "052ab8de_3feb1b4c",
+        "filename": "src/dawn/native/ShaderModule.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1482,
+      "author": {
+        "id": 1002831
+      },
+      "writtenOn": "2026-08-19T02:00:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8edb37ee_a27d3eb8",
       "revId": "cc9712948f0e620257ca4a96781e45f562d69e6c",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -69,6 +105,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e73ed07d_070b7e2c",
+        "filename": "src/dawn/wire/client/ShaderModule.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1002831
+      },
+      "writtenOn": "2026-08-19T02:00:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "988cb3d0_e970d023",
+      "revId": "cc9712948f0e620257ca4a96781e45f562d69e6c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a5796a66_2f35cbda",
@@ -82,6 +136,24 @@
       "writtenOn": "2026-08-18T12:12:08Z",
       "side": 1,
       "message": "WDYT of validating here that elements of the chain appear only once, and if they don\u0027t, call `CreateErrorShaderModule` instead? It avoids the whole complexity of the deques etc.",
+      "revId": "cc9712948f0e620257ca4a96781e45f562d69e6c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24a73421_82ed1143",
+        "filename": "src/dawn/wire/client/ShaderModule.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1002831
+      },
+      "writtenOn": "2026-08-19T02:00:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a5796a66_2f35cbda",
       "revId": "cc9712948f0e620257ca4a96781e45f562d69e6c",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
