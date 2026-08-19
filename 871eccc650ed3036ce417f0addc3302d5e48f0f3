@@ -16,6 +16,24 @@
       "message": "Were these supposed to be testing the deprecation warning?",
       "revId": "871eccc650ed3036ce417f0addc3302d5e48f0f3",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "188d5f0f_db44272e",
+        "filename": "src/tint/lang/wgsl/resolver/subgroup_matrix_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1188,
+      "author": {
+        "id": 1002266
+      },
+      "writtenOn": "2026-08-19T15:21:22Z",
+      "side": 1,
+      "message": "Yes, fixed.",
+      "parentUuid": "68116a89_f2a1ebae",
+      "revId": "871eccc650ed3036ce417f0addc3302d5e48f0f3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
