@@ -239,6 +239,9 @@ struct Options {
     /// Offsets of the minDepth and maxDepth push constants.
     std::optional<RangeOffsets> depth_range_offsets = std::nullopt;
 
+    /// Offset of the non-constant zero immediate.
+    uint32_t non_constant_zero_offset = UINT32_MAX;
+
     /// The bindings.
     Bindings bindings;
 
