@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "229d9d18_f81fe371",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2026-08-19T16:12:54Z",
+      "side": 1,
+      "message": "I don\u0027t know if this is much better, but if we just use the common/ one directly from tests we have to wrap suppressions in #ifdef guards, so I decided to keep the tests/ one and just have it call the common/ one.",
+      "revId": "17324fd05b39eff3e512c8cde1aa4c92445963c9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
