@@ -1376,6 +1376,12 @@ MaybeError CommandBuffer::RecordCommands(CommandRecordingContext* recordingConte
                 break;
             }
 
+            case Command::SetBufferInitialized: {
+                SetBufferInitializedCmd* cmd = mCommands.NextCommand<SetBufferInitializedCmd>();
+                cmd->buffer->SetInitialized(true);
+                break;
+            }
+
             case Command::BeginRenderPass: {
                 BeginRenderPassCmd* cmd = mCommands.NextCommand<BeginRenderPassCmd>();
 

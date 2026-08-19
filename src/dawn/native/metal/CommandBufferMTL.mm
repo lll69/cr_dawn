@@ -1450,6 +1450,12 @@ MaybeError CommandBuffer::FillCommands(CommandRecordingContext* commandContext) 
                 break;
             }
 
+            case Command::SetBufferInitialized: {
+                SetBufferInitializedCmd* cmd = mCommands.NextCommand<SetBufferInitializedCmd>();
+                cmd->buffer->SetInitialized(true);
+                break;
+            }
+
             case Command::ResolveQuerySet: {
                 ResolveQuerySetCmd* cmd = mCommands.NextCommand<ResolveQuerySetCmd>();
                 if (cmd->queryCount == QueryIndex{0u}) {

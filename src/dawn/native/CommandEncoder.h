@@ -64,6 +64,7 @@ class CommandEncoder final : public ApiObjectBase {
     ityp::vector<PassIndex, IndirectDrawMetadata> AcquireIndirectDrawMetadata();
 
     void TrackUsedQuerySet(QuerySetBase* querySet);
+    void SetBufferInitialized(BufferBase* buffer);
 
     // Dawn API
     ComputePassEncoder* APIBeginComputePass(const ComputePassDescriptor* descriptor);

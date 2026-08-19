@@ -764,6 +764,7 @@ MaybeError CommandBuffer::AddReferenced(CaptureContext& captureContext) {
             }
             case Command::WriteBuffer:
             case Command::ClearBuffer:
+            case Command::SetBufferInitialized:
             case Command::CopyBufferToBuffer:
             case Command::CopyBufferToTexture:
             case Command::CopyTextureToBuffer:
@@ -998,6 +999,10 @@ MaybeError CommandBuffer::CaptureCreationParameters(CaptureContext& captureConte
             case Command::InsertDebugMarker:
                 CaptureDebugCommand(captureContext, commands, type);
                 break;
+            case Command::SetBufferInitialized:
+                // TODO(b/513631768): handle SetBufferInitialized in capture
+                commands.NextCommand<SetBufferInitializedCmd>();
+                break;
             default:
                 return DAWN_UNIMPLEMENTED_ERROR("Unimplemented command");
         }
@@ -1088,6 +1093,11 @@ ResultOrError<WGPUCommandBuffer> CommandBuffer::Encode() {
                 wgpu.commandEncoderCopyTextureToTexture(innerEncoder, &source, &destination, &size);
                 cmd->destination.texture.Get()->SetIsSubresourceContentInitialized(
                     true, GetSubresourcesAffectedByCopy(cmd->destination, cmd->copySize));
+                break;
+            }
+            case Command::SetBufferInitialized: {
+                // TODO(b/513631768): handle SetBufferInitialized in capture & replay
+                mCommands.NextCommand<SetBufferInitializedCmd>();
                 break;
             }
             case Command::ClearBuffer: {

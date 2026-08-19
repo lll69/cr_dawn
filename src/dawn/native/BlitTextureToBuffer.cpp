@@ -1353,12 +1353,6 @@ MaybeError BlitTextureToBuffer(DeviceBase* device,
                                                          UsageValidationMode::Internal));
     }
 
-    // TODO(b/513631768): Skip clearing the buffer if this is full size copy.
-    // dst.buffer->SetInitialized(fullSizeCopy || dst.buffer->IsResourceInitialized());
-    //
-    // This optimization is temporarily removed because we cannot mark the buffer as initialized
-    // until the command buffer is submitted.
-
     Ref<ComputePassEncoder> pass = commandEncoder->BeginComputePass();
     pass->APISetPipeline(pipeline.Get());
     pass->APISetBindGroup(0, bindGroup0.Get());
@@ -1373,6 +1367,10 @@ MaybeError BlitTextureToBuffer(DeviceBase* device,
         commandEncoder->InternalCopyBufferToBufferWithAllocatedSize(
             destinationBuffer.Get(), /*srcOffset=*/0, dst.buffer.Get(),
             /*dstOffset=*/offsetInOriginalBuf, shaderBindingSize);
+    }
+
+    if (fullSizeCopy && !dst.buffer->IsResourceInitialized()) {
+        commandEncoder->SetBufferInitialized(dst.buffer.Get());
     }
 
     return {};

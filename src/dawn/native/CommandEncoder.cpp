@@ -1792,6 +1792,21 @@ void CommandEncoder::InternalCopyBufferToBufferWithAllocatedSize(BufferBase* sou
         destination, destinationOffset, size);
 }
 
+void CommandEncoder::SetBufferInitialized(BufferBase* buffer) {
+    mEncodingContext.TryEncode(
+        this,
+        [&](CommandAllocator* allocator) -> MaybeError {
+            mTopLevelBuffers.insert(buffer);
+
+            SetBufferInitializedCmd* cmd =
+                allocator->Allocate<SetBufferInitializedCmd>(Command::SetBufferInitialized);
+            cmd->buffer = buffer;
+
+            return {};
+        },
+        "encoding internal %s.SetBufferInitialized(%s).", this, buffer);
+}
+
 void CommandEncoder::APICopyBufferToTexture(const TexelCopyBufferInfo* source,
                                             const TexelCopyTextureInfo* destinationOrig,
                                             const Extent3D* copySize) {
