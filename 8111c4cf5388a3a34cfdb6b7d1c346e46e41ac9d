@@ -46,6 +46,30 @@
       },
       "revId": "8111c4cf5388a3a34cfdb6b7d1c346e46e41ac9d",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6bfc353_a500e40d",
+        "filename": "src/dawn/native/Queue.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1001591
+      },
+      "writtenOn": "2026-08-19T17:48:36Z",
+      "side": 1,
+      "message": "Done, though I\u0027d appreciate a re-review to ensure we\u0027re all on the same page re: using size_t.",
+      "parentUuid": "ce74a1c4_c739b900",
+      "range": {
+        "startLine": 92,
+        "startChar": 21,
+        "endLine": 92,
+        "endChar": 29
+      },
+      "revId": "8111c4cf5388a3a34cfdb6b7d1c346e46e41ac9d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
