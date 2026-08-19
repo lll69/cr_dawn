@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b96237b7_77d73fe1",
+        "filename": "src/dawn/native/Queue.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-19T11:36:02Z",
+      "side": 1,
+      "message": "FYI for later: If we return the remaining at the end of the function, I believe that this will allow reusing this helper for https://source.chromium.org/chromium/chromium/src/+/main:third_party/dawn/src/dawn/native/d3d11/TextureD3D11.cpp;drc\u003d4bf0bd9ecbff7248a8f0cc5540209e6080f3419e;l\u003d840 and the other similar spot in D3D11.",
+      "revId": "3ba72833fd5af6a989419f4216d4646c334a1420",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}

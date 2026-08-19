@@ -16,6 +16,24 @@
       "message": "PTAL! Really simple spanification change to get me feet wet. :)",
       "revId": "d65e0a155c826348f9b995f3d550b0306b54bbc6",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d04c78a_b673e7f7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-19T11:36:02Z",
+      "side": 1,
+      "message": "Sorry, for the conflict with https://dawn-review.git.corp.google.com/c/dawn/+/333595 ^^\u0027 It should be an easy fix.",
+      "parentUuid": "2bc2bd35_0df0ff81",
+      "revId": "d65e0a155c826348f9b995f3d550b0306b54bbc6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }

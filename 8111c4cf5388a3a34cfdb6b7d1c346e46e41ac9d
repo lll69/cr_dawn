@@ -22,6 +22,30 @@
       },
       "revId": "8111c4cf5388a3a34cfdb6b7d1c346e46e41ac9d",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce74a1c4_c739b900",
+        "filename": "src/dawn/native/Queue.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-19T11:36:02Z",
+      "side": 1,
+      "message": "Yeah I think we can keep everything in a size_t since validation ensures that the data to be copied fits in `WriteTexture\u0027s` `data` argument.\n\nI was also imagining something with `TakeFirst` but it doesn\u0027t seem like it can be that much cleaner unfortunately. But the CopyPrefixFrom calls will definitely help on the other hand.",
+      "parentUuid": "6de87508_d8ec53f4",
+      "range": {
+        "startLine": 92,
+        "startChar": 21,
+        "endLine": 92,
+        "endChar": 29
+      },
+      "revId": "8111c4cf5388a3a34cfdb6b7d1c346e46e41ac9d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
