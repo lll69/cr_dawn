@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "57a5f3f5_db97a421",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2026-08-19T15:55:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "42ac2421_2515af5c",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 67
+      },
+      "revId": "dbc558f1fc8f3e54c15454a8e0eb8896839ced27",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "a9f7fa5c_1db0e633",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -72,6 +96,24 @@
           ]
         }
       ],
+      "revId": "dbc558f1fc8f3e54c15454a8e0eb8896839ced27",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2be7a089_d9bbdfa0",
+        "filename": "src/tint/lang/spirv/writer/raise/builtin_polyfill.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1368,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2026-08-19T15:55:41Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "43e223f3_9332c731",
       "revId": "dbc558f1fc8f3e54c15454a8e0eb8896839ced27",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
