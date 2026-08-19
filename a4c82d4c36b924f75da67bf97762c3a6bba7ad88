@@ -16,6 +16,24 @@
       "message": "accidental replace? `void CommandEncoder::APIPushDebugGroup(StringView groupLabelIn)`\n```suggestion\n    void APIPushDebugGroup(StringView groupLabel);\n```",
       "revId": "a4c82d4c36b924f75da67bf97762c3a6bba7ad88",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b96c44d_7a7632da",
+        "filename": "src/dawn/native/CommandEncoder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-08-19T20:30:08Z",
+      "side": 1,
+      "message": "Oops yes, edited the wrong line at some point. Dunno why that slipped past and didn\u0027t trigger the warning again.",
+      "parentUuid": "eb51f7a6_6a4990e4",
+      "revId": "a4c82d4c36b924f75da67bf97762c3a6bba7ad88",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
