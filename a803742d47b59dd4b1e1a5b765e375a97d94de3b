@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e90190b2_f23236e1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3788053
+      },
+      "writtenOn": "2026-08-19T16:43:04Z",
+      "side": 1,
+      "message": "I\u0027m evaluating subgroup matrix support with AMD 7900 XTX. Please help to review this change. Thanks!",
+      "revId": "a803742d47b59dd4b1e1a5b765e375a97d94de3b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
