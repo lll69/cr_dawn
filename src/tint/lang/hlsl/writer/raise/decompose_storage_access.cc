@@ -371,6 +371,7 @@ struct State {
                             OffsetData offset) {
         const bool template_majorness = call->ExplicitTemplateParams().Length() == 2;
         auto args = call->Args();
+        auto* ptr = args[0];
         auto* call_offset = args[1];
         auto* stride = args[template_majorness ? 2 : 3];
 
@@ -378,12 +379,16 @@ struct State {
         TINT_IR_ASSERT(ir, sm);
 
         b.InsertBefore(call, [&] {
-            // Majorness template variant has offset and stride sized in scalar type size.
-            uint32_t offset_size = sm->Type()->Size();
+            // For the majorness template variant, offset and stride are in units of the storage
+            // array's element type; the deprecated variant uses the matrix's scalar type.
+            uint32_t bytes_per_element = sm->Type()->Size();
             if (template_majorness) {
-                offset_size = ty.ShaderScalarType(sm)->Size();
+                auto* arr_ty =
+                    ptr->Type()->As<core::type::Pointer>()->StoreType()->As<core::type::Array>();
+                TINT_IR_ASSERT(ir, arr_ty);
+                bytes_per_element = arr_ty->ImplicitStride();
             }
-            UpdateOffsetData(call_offset, offset_size, &offset);
+            UpdateOffsetData(call_offset, bytes_per_element, &offset);
 
             core::ir::Value* col_major = nullptr;
             if (template_majorness) {
@@ -396,11 +401,6 @@ struct State {
                 col_major = args[2];
             }
             auto* layout = ColMajorToMatrixLayout(col_major);
-            // TODO(crbug.com/490062439): This will need to be updated if we change stride.
-            uint32_t bytes_per_element = sm->Type()->Size();
-            if (template_majorness) {
-                bytes_per_element = ty.ShaderScalarType(sm)->Size();
-            }
             if (auto* cnst = stride->As<core::ir::Constant>()) {
                 stride = b.Constant(u32(cnst->Value()->ValueAs<uint32_t>() * bytes_per_element));
             } else {
@@ -420,6 +420,7 @@ struct State {
                              OffsetData offset) {
         const bool template_majorness = call->ExplicitTemplateParams().Length() == 1;
         auto args = call->Args();
+        auto* ptr = args[0];
         auto* call_offset = args[1];
         auto* value = args[2];
         auto* stride = args[template_majorness ? 3 : 4];
@@ -428,12 +429,16 @@ struct State {
         TINT_IR_ASSERT(ir, sm);
 
         b.InsertBefore(call, [&] {
-            // Majorness template variant has offset and stride sized in scalar type size.
-            uint32_t offset_size = sm->Type()->Size();
+            // For the majorness template variant, offset and stride are in units of the storage
+            // array's element type; the deprecated variant uses the matrix's scalar type.
+            uint32_t bytes_per_element = sm->Type()->Size();
             if (template_majorness) {
-                offset_size = ty.ShaderScalarType(sm)->Size();
+                auto* arr_ty =
+                    ptr->Type()->As<core::type::Pointer>()->StoreType()->As<core::type::Array>();
+                TINT_IR_ASSERT(ir, arr_ty);
+                bytes_per_element = arr_ty->ImplicitStride();
             }
-            UpdateOffsetData(call_offset, offset_size, &offset);
+            UpdateOffsetData(call_offset, bytes_per_element, &offset);
 
             core::ir::Value* col_major = nullptr;
             if (template_majorness) {
@@ -447,11 +452,6 @@ struct State {
             }
             auto* layout = ColMajorToMatrixLayout(col_major);
 
-            // TODO(crbug.com/490062439): This will need to be updated if we change stride.
-            uint32_t bytes_per_element = sm->Type()->Size();
-            if (template_majorness) {
-                bytes_per_element = ty.ShaderScalarType(sm)->Size();
-            }
             if (auto* cnst = stride->As<core::ir::Constant>()) {
                 stride = b.Constant(u32(cnst->Value()->ValueAs<uint32_t>() * bytes_per_element));
             } else {
