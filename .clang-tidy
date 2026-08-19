@@ -1,4 +1,9 @@
+# Follow .clang-format for formatting
 FormatStyle: file
+# GN doesn't support -isystem so Clang-Tidy doesn't know which headers belong
+# to us when applying checks/fixes. Set that here.
+HeaderFilterRegex: '^(src|third_party/emdawnwebgpu)/.*)'
+
 Checks:
   # List of checks: https://clang.llvm.org/extra/clang-tidy/checks/list.html
   # Checks can be locally disabled with NOLINT/NOLINTNEXTLINE.
