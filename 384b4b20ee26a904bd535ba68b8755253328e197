@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "361ff7bf_923cdcb9",
+        "filename": "generator/dawn_json_generator.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 686,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-19T12:04:05Z",
+      "side": 1,
+      "message": "Can we take `types` directly instead of `by_category` such that we can get the object in constant time?\n\nThe code could look like:\n\n```\ndef get_override_target(types, path_str):\n  search_map \u003d types\n  path \u003d key.split(\u0027::\u0027)\n\n  while !empty(path):\n    if !search_map[path[0]]:\n      error\n      \n    obj \u003d search_map[path[0]]\n    path \u003d path[1:]\n\n    if empty(path):\n      return obj\n      \n    // This needs implementing for fn, method, etc. It get us closer to a generic AST of sorts.\n    search_map \u003d obj.get_child_map();\n    \ndef apply_overrides(types, overrides):\n  for key, prop_dict:\n    obj \u003d get_override_target(types, path)\n    // Maybe check that we don\u0027t overwrite something existing.\n    setattr(...)\n```",
+      "revId": "384b4b20ee26a904bd535ba68b8755253328e197",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bde5b007_b61e9716",
+        "filename": "generator/dawn_json_generator.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 2027,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-19T12:04:05Z",
+      "side": 1,
+      "message": "We can crash if wire_json is not passed imho. Ditto for native above.",
+      "revId": "384b4b20ee26a904bd535ba68b8755253328e197",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a880232a_80bc446c",
+        "filename": "generator/templates/dawn/cpp_macros.tmpl",
+        "patchSetId": 6
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-19T12:04:05Z",
+      "side": 1,
+      "message": "Interesting, is the type inspection needed in this CL or only later? We\u0027ll need to find a more proper mechanism in the future to avoid tying the Python class name in the templates.\n\nAh it\u0027s needed because we are replacing `as_dawnType` entirely. Sounds good to have like this for now and to figure out later how to make it less coupled with the name of classes.",
+      "revId": "384b4b20ee26a904bd535ba68b8755253328e197",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e5b0ad3_460fbc6a",
+        "filename": "generator/templates/dawn/native/ProcTable.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-19T12:04:05Z",
+      "side": 1,
+      "message": "How do you feel about adding this to the overrides map itself with a special key like `\"_defaults\": {\"spanify\": true, \"index_type\": \"size_t\"}` so that the insertion of the override takes care of the defaulting? (I\u0027m on the fence whether that\u0027s a good idea)",
+      "range": {
+        "startLine": 85,
+        "startChar": 51,
+        "endLine": 85,
+        "endChar": 78
+      },
+      "revId": "384b4b20ee26a904bd535ba68b8755253328e197",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be9ae999_6b5cd6e1",
+        "filename": "src/dawn/dawn_wire.json",
+        "patchSetId": 6
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-19T12:04:05Z",
+      "side": 1,
+      "message": "nit: overrides is a bit weird because it sounds like it\u0027s overwriting something that already exists when instead it is adding something that isn\u0027t already there. \"extras\" or \"addins\" maybe (or any other name that suggests a strict addition)?",
+      "range": {
+        "startLine": 34,
+        "startChar": 9,
+        "endLine": 34,
+        "endChar": 18
+      },
+      "revId": "384b4b20ee26a904bd535ba68b8755253328e197",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}

@@ -52,6 +52,24 @@
       "parentUuid": "039baa29_6ec1e455",
       "revId": "4d2c5a0c1d5deb91297a2d496afde58b9204e07e",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c10fa306_d997cdd4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-19T12:04:05Z",
+      "side": 1,
+      "message": "I feel like I\u0027m missing something because maybe I\u0027m super used to templates, but the less helpers we have in the Python file, the simpler I find it to reason about what\u0027s produced, since it is all text produced from a datamodel. Having a:\n\n`is_spanified(member, metadata)` and `index_type(member, metadata)` is not too onerous and `as_dawnType` can be done entirely as a macro as far as I can tell. For as `as_cType` and friends, we didn\u0027t know / have the setup for template imports at the time. I don\u0027t know what we\u0027d choose to do if we set it up now.\n\n(we should really get rid of the namespace stuff and \"api\" stuff etc, that\u0027s a remnant from when Intel tried to reuse the Dawn templates to set up WebNN)",
+      "parentUuid": "039baa29_6ec1e455",
+      "revId": "4d2c5a0c1d5deb91297a2d496afde58b9204e07e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
