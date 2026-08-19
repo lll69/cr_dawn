@@ -34,6 +34,24 @@
       "parentUuid": "ffc47c8d_4306aa84",
       "revId": "d711912e2436170ca5a07e38783356899f022808",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c408e4ac_9771a3b9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2026-08-19T17:00:51Z",
+      "side": 1,
+      "message": "Ah yes header, the autofix I used for bugprone-parent-virtual-call yesterday seems to all be .cpp. So it could bypass the problem at all.\n\nI remember `--header-filter\u003dsome-header.h some-cpp.cpp` is needed to run clang-tidy for diagnose. If that\u0027s also the pattern needed to run with `--fix` then the `tools/apply-clang-tidy-fixes.py` would have more work to match headers and cpps.\n\nBut that\u0027s what I\u0027m aware of. Haven\u0027t tried the `--header-prefix` or `-w` and actually see problems",
+      "parentUuid": "0fbeace7_dadba98d",
+      "revId": "d711912e2436170ca5a07e38783356899f022808",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
