@@ -33,6 +33,23 @@
       "message": "LGTM",
       "revId": "2c1c9210576dbc825b2fcf385d2b7ab5fcb314f2",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80c9218e_d35933a4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2026-08-19T20:03:56Z",
+      "side": 1,
+      "message": "I intentionall chose the _TODO version of the macros, since I have not performed significant analysis of the specific violations, so they will need another pass to remove them. This CL is just to unblock the Chromium -\u003e Dawn roll.",
+      "revId": "2c1c9210576dbc825b2fcf385d2b7ab5fcb314f2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
