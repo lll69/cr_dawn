@@ -16,6 +16,24 @@
       "message": "This is the workaround provided by Samsung. I tested the E2E test on my device and it indeed resolves the problem. I have not yet tested the original demo that failed.",
       "revId": "f5973bb2bc1f5c562aa151c6464903436d0509b1",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33bf4a78_0d007a16",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2026-08-19T15:08:54Z",
+      "side": 1,
+      "message": "Confirmed that this fixes the original demo via a local Chromium build.",
+      "parentUuid": "c5319cf8_7132be43",
+      "revId": "f5973bb2bc1f5c562aa151c6464903436d0509b1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
