@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47af5fa3_4bd9c883",
+        "filename": ".clang-tidy",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2026-08-19T21:42:53Z",
+      "side": 1,
+      "message": "Not really making a difference since they are just comment, but I believe there are more P0 P1 checks with fixits? (https://clang.llvm.org/extra/clang-tidy/checks/list.html)\ndouble check I\u0027m getting this correctly (those with fixsits are thoses checks with Yes in the list)\n(Marked with `# has fixits` in the following)",
+      "revId": "baefd7784dab55904fa1828050115b76c9ac72eb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb5b426e_ae589908",
+        "filename": ".clang-tidy",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2026-08-19T21:42:53Z",
+      "side": 1,
+      "message": "```suggestion\n  #- -bugprone-implicit-widening-of-multiplication-result  # has fixits (but has multiple alternatives so autofix won\u0027t apply)\n```",
+      "revId": "baefd7784dab55904fa1828050115b76c9ac72eb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3811c29c_6feb0528",
+        "filename": ".clang-tidy",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2026-08-19T21:42:53Z",
+      "side": 1,
+      "message": "```suggestion\n  #- -cppcoreguidelines-pro-type-cstyle-cast  # has fixits\n```",
+      "revId": "baefd7784dab55904fa1828050115b76c9ac72eb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "641ea808_ed38f532",
+        "filename": ".clang-tidy",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2026-08-19T21:42:53Z",
+      "side": 1,
+      "message": "```suggestion\n  #- -bugprone-argument-comment  # has fixits\n```",
+      "revId": "baefd7784dab55904fa1828050115b76c9ac72eb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a305996d_d8f848e3",
+        "filename": ".clang-tidy",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2026-08-19T21:42:53Z",
+      "side": 1,
+      "message": "```suggestion\n  #- -bugprone-swapped-arguments  # has fixits\n```",
+      "revId": "baefd7784dab55904fa1828050115b76c9ac72eb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8837fa52_b075ae85",
+        "filename": ".clang-tidy",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2026-08-19T21:42:53Z",
+      "side": 1,
+      "message": "```suggestion\n  #- -cppcoreguidelines-virtual-class-destructor  # has fixits\n```",
+      "revId": "baefd7784dab55904fa1828050115b76c9ac72eb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
