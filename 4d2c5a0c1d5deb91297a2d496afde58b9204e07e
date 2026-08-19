@@ -34,6 +34,24 @@
       "parentUuid": "e89a1db6_047f4421",
       "revId": "4d2c5a0c1d5deb91297a2d496afde58b9204e07e",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9c5a403_d119be4c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002831
+      },
+      "writtenOn": "2026-08-19T02:01:19Z",
+      "side": 1,
+      "message": "Updated this to what we talked about offline.",
+      "parentUuid": "039baa29_6ec1e455",
+      "revId": "4d2c5a0c1d5deb91297a2d496afde58b9204e07e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
