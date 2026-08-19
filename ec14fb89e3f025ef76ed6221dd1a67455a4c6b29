@@ -35,6 +35,23 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7550e165_123fed35",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-19T11:16:26Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "ec14fb89e3f025ef76ed6221dd1a67455a4c6b29",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b45b54b5_07b4b64e",
@@ -58,6 +75,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "59a89082_fd24a00c",
+        "filename": "src/dawn/tests/end2end/ResourceTableTests.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 2999,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-19T11:16:26Z",
+      "side": 1,
+      "message": "That utility is in a different fixture, but instead I added an initialValue parameter to this function and the trivial call to `WriteTexture`.",
+      "parentUuid": "b45b54b5_07b4b64e",
+      "range": {
+        "startLine": 2999,
+        "startChar": 32,
+        "endLine": 2999,
+        "endChar": 61
+      },
+      "revId": "ec14fb89e3f025ef76ed6221dd1a67455a4c6b29",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3e2ec349_c568a8aa",
@@ -71,6 +112,30 @@
       "writtenOn": "2026-08-18T15:42:29Z",
       "side": 1,
       "message": "If we created a colored texture, we don\u0027t need this anymore.",
+      "range": {
+        "startLine": 3023,
+        "startChar": 16,
+        "endLine": 3025,
+        "endChar": 24
+      },
+      "revId": "ec14fb89e3f025ef76ed6221dd1a67455a4c6b29",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7aa9e07_21c276ea",
+        "filename": "src/dawn/tests/end2end/ResourceTableTests.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 3025,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-19T11:16:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e2ec349_c568a8aa",
       "range": {
         "startLine": 3023,
         "startChar": 16,
