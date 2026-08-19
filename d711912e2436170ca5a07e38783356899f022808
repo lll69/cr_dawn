@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffc47c8d_4306aa84",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-08-19T03:41:21Z",
+      "side": 1,
+      "message": "@shrekshao@google.com I tried to verify these changes, but I wasn\u0027t able to make this script work because clang-tidy fails whenever it tries to look at a header file (it doesn\u0027t have proper context on how to build the header, and it also complains about the include guard being an \"unused macro\").\n\nNow I\u0027m remembering, I think this was why I didn\u0027t end up trying to use `clang-tidy --fix` at all. Did you find a workaround for this, or did the fixes you were looking at just not touch any header files?",
+      "revId": "d711912e2436170ca5a07e38783356899f022808",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
