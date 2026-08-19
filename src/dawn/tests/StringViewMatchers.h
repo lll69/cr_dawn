@@ -44,7 +44,8 @@ MATCHER(NonEmptySizedString, "") {
 }
 
 MATCHER_P(SizedString, expected, "") {
-    return arg.length != WGPU_STRLEN && std::string_view(arg.data, arg.length) == expected;
+    return arg.length != WGPU_STRLEN &&
+           DAWN_UNSAFE_TODO(std::string_view(arg.data, arg.length)) == expected;
 }
 
 MATCHER_P(SizedStringMatches, matcher, "") {
