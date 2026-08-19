@@ -16,6 +16,24 @@
       "message": "nit: In future, could you please CC me whenever there is a change that affects D3D11 backend? I\u0027m debugging a scenario when the buffer is not marked as initialized even though it\u0027s copied here and didn\u0027t realize the behavior was changed.",
       "revId": "6ea97833a636247bc137ee6d24efd0ac7a68111d",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c17fdab1_4180df8e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2026-08-19T16:36:41Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "bf2f6516_493c4f83",
+      "revId": "6ea97833a636247bc137ee6d24efd0ac7a68111d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
