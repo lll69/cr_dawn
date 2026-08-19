@@ -145,14 +145,7 @@ class BufferZeroInitTest : public DawnTest {
         wgpu::CommandEncoder encoder = device.CreateCommandEncoder();
         encoder.CopyTextureToBuffer(&texelCopyTextureInfo, &texelCopyBufferInfo, &spec.textureSize);
         wgpu::CommandBuffer commandBuffer = encoder.Finish();
-
-        // TODO(b/513631768): SetInitialized is now skipped for use_blit_for_t2b path.
-        uint32_t expectedLazyClearCount = spec.lazyClearCount;
-        if (expectedLazyClearCount == 0u && (HasToggleEnabled("use_blit_for_t2b"))) {
-            expectedLazyClearCount = 1u;
-        }
-
-        EXPECT_LAZY_CLEAR(expectedLazyClearCount, queue.Submit(1, &commandBuffer));
+        EXPECT_LAZY_CLEAR(spec.lazyClearCount, queue.Submit(1, &commandBuffer));
 
         const uint64_t expectedValueCount = bufferSize / sizeof(float);
         std::vector<float> expectedValues(expectedValueCount, 0.f);
@@ -1229,10 +1222,6 @@ TEST_P(BufferZeroInitTest, PaddingInitialized) {
     // TODO(crbug.com/473593119): [Capture] size not multiple of 4.
     DAWN_SUPPRESS_TEST_IF(IsCaptureReplayCheckingEnabled());
 
-    // TODO(crbug.com/513631768): Skip D3D11 as they may use intermediate buffer for blit
-    // path and fail for EXPECT_LAZY_CLEAR.
-    DAWN_SUPPRESS_TEST_IF(IsD3D11());
-
     // Fails on Xclipse with Vulkan.
     DAWN_SUPPRESS_TEST_IF(IsSamsung() && IsVulkan());
 
@@ -1305,13 +1294,7 @@ TEST_P(BufferZeroInitTest, PaddingInitialized) {
                     encoder.CopyTextureToBuffer(&zeroTextureSrc, &dst, &extent);
 
                     wgpu::CommandBuffer commandBuffer = encoder.Finish();
-
-                    // TODO(b/513631768): SetInitialized is now skipped for use_blit_for_t2b path.
-                    uint32_t expectedLazyClearCount = 0u;
-                    if (HasToggleEnabled("use_blit_for_t2b")) {
-                        expectedLazyClearCount = 1u;
-                    }
-                    EXPECT_LAZY_CLEAR(expectedLazyClearCount, queue.Submit(1, &commandBuffer));
+                    EXPECT_LAZY_CLEAR(0u, queue.Submit(1, &commandBuffer));
                 }
 
                 wgpu::CommandEncoder encoder = device.CreateCommandEncoder();

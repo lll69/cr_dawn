@@ -518,6 +518,12 @@ MaybeError CommandBuffer::Execute(const ScopedSwapStateCommandRecordingContext* 
                 break;
             }
 
+            case Command::SetBufferInitialized: {
+                SetBufferInitializedCmd* cmd = mCommands.NextCommand<SetBufferInitializedCmd>();
+                cmd->buffer->SetInitialized(true);
+                break;
+            }
+
             case Command::ResolveQuerySet: {
                 ResolveQuerySetCmd* cmd = mCommands.NextCommand<ResolveQuerySetCmd>();
                 QuerySet* querySet = ToBackend(cmd->querySet.Get());

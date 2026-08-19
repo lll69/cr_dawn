@@ -57,6 +57,7 @@ enum class Command : uint32_t {
     BeginOcclusionQuery,
     BeginRenderPass,
     ClearBuffer,
+    SetBufferInitialized,
     CopyBufferToBuffer,
     CopyBufferToTexture,
     CopyTextureToBuffer,
@@ -343,6 +344,13 @@ struct ClearBufferCmd {
     Ref<BufferBase> buffer;
     uint64_t offset = 0;
     uint64_t size = 0;
+};
+
+struct SetBufferInitializedCmd {
+    SetBufferInitializedCmd();
+    ~SetBufferInitializedCmd();
+
+    Ref<BufferBase> buffer;
 };
 
 struct InsertDebugMarkerCmd {
