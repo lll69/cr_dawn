@@ -752,7 +752,6 @@ TEST_P(VulkanImageWrappingUsageTests, ChainTextureCopy) {
         mBackend->CreateTexture(1, 1, wgpu::TextureFormat::RGBA8Unorm, defaultDescriptor.usage);
     std::unique_ptr<ExternalTexture> textureC =
         mBackend->CreateTexture(1, 1, wgpu::TextureFormat::RGBA8Unorm, defaultDescriptor.usage);
-
     // Import TexA, TexB on device 3
     wgpu::Texture wrappedTexADevice3 =
         WrapVulkanImage(thirdDevice, &defaultDescriptor, textureA.get(), {},
@@ -836,7 +835,6 @@ TEST_P(VulkanImageWrappingUsageTests, LargerImage) {
     // Make an image on |secondDevice|
     std::unique_ptr<ExternalTexture> texture = mBackend->CreateTexture(
         descriptor.size.width, descriptor.size.height, descriptor.format, descriptor.usage);
-
     // Import the image on |secondDevice|
     wgpu::Texture wrappedTexture =
         WrapVulkanImage(secondDevice, &descriptor, texture.get(), {}, VK_IMAGE_LAYOUT_UNDEFINED,
@@ -929,7 +927,6 @@ TEST_P(VulkanImageWrappingUsageTests, SRGBReinterpretation) {
 
     std::unique_ptr<ExternalTexture> backendTexture = mBackend->CreateTexture(
         textureDesc.size.width, textureDesc.size.height, textureDesc.format, textureDesc.usage);
-
     // Import the image on |device|
     wgpu::Texture texture =
         WrapVulkanImage(device, &textureDesc, backendTexture.get(), {}, VK_IMAGE_LAYOUT_UNDEFINED,

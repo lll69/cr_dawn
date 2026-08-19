@@ -122,6 +122,9 @@ std::vector<wgpu::FeatureName> VideoViewsTestsBase::GetRequiredFeatures() {
     if (SupportsFeatures({wgpu::FeatureName::FlexibleTextureViews})) {
         requiredFeatures.push_back(wgpu::FeatureName::FlexibleTextureViews);
     }
+    if (SupportsFeatures({wgpu::FeatureName::AdapterPropertiesDrm})) {
+        requiredFeatures.push_back(wgpu::FeatureName::AdapterPropertiesDrm);
+    }
 
     requiredFeatures.push_back(wgpu::FeatureName::DawnInternalUsages);
     return requiredFeatures;
@@ -517,12 +520,11 @@ class VideoViewsTests : public VideoViewsTestsBase {
         DAWN_TEST_UNSUPPORTED_IF(!IsFormatSupported());
 
         mBackend = VideoViewsTestBackend::Create();
-        mBackend->OnSetUp(device);
+        DAWN_TEST_UNSUPPORTED_IF(!mBackend->Initialize(device));
     }
 
     void TearDown() override {
         if (mBackend) {
-            mBackend->OnTearDown();
             mBackend = nullptr;
         }
         VideoViewsTestsBase::TearDown();
@@ -1281,7 +1283,6 @@ TEST_P(VideoViewsValidationTests, T2TCopyAllAspectsFails) {
         mBackend->CreateVideoTextureForTest(GetFormat(), wgpu::TextureUsage::TextureBinding,
                                             /*isCheckerboard*/ true,
                                             /*initialized*/ true);
-
     wgpu::Texture srcTexture = platformTexture1->wgpuTexture;
     wgpu::Texture dstTexture = platformTexture2->wgpuTexture;
 
@@ -1312,7 +1313,6 @@ TEST_P(VideoViewsValidationTests, T2TCopyPlaneAspectFails) {
         mBackend->CreateVideoTextureForTest(GetFormat(), wgpu::TextureUsage::TextureBinding,
                                             /*isCheckerboard*/ true,
                                             /*initialized*/ true);
-
     wgpu::Texture srcTexture = platformTexture1->wgpuTexture;
     wgpu::Texture dstTexture = platformTexture2->wgpuTexture;
 
@@ -1482,7 +1482,6 @@ TEST_P(VideoViewsValidationTests, SamplingMultiPlanarTexture) {
         mBackend->CreateVideoTextureForTest(GetFormat(), wgpu::TextureUsage::TextureBinding,
                                             /*isCheckerboard*/ true,
                                             /*initialized*/ true);
-
     wgpu::TextureViewDescriptor desc = {};
 
     desc.aspect = wgpu::TextureAspect::Plane0Only;
@@ -1519,7 +1518,6 @@ TEST_P(VideoViewsValidationTests, WriteTextureAllAspectsFails) {
         mBackend->CreateVideoTextureForTest(GetFormat(), wgpu::TextureUsage::TextureBinding,
                                             /*isCheckerboard*/ true,
                                             /*initialized*/ true);
-
     wgpu::TexelCopyBufferLayout texelCopyBufferLayout = utils::CreateTexelCopyBufferLayout(0, 4, 4);
 
     wgpu::TexelCopyTextureInfo texelCopyTextureInfo =
@@ -1542,7 +1540,6 @@ TEST_P(VideoViewsValidationTests, WriteTexturePlaneAspectsFails) {
         mBackend->CreateVideoTextureForTest(GetFormat(), wgpu::TextureUsage::TextureBinding,
                                             /*isCheckerboard*/ true,
                                             /*initialized*/ true);
-
     wgpu::TexelCopyBufferLayout texelCopyBufferLayout =
         utils::CreateTexelCopyBufferLayout(0, 12, 4);
     wgpu::TexelCopyTextureInfo texelCopyTextureInfo = utils::CreateTexelCopyTextureInfo(
