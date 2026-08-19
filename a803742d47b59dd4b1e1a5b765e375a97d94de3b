@@ -16,6 +16,98 @@
       "message": "I\u0027m evaluating subgroup matrix support with AMD 7900 XTX. Please help to review this change. Thanks!",
       "revId": "a803742d47b59dd4b1e1a5b765e375a97d94de3b",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd63e3f9_474bc102",
+        "filename": "src/dawn/native/ShaderModule.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1423,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2026-08-19T17:06:19Z",
+      "side": 1,
+      "message": "Let\u0027s add a comment here like:\n```\n// If no explicit subgroup size is specified, validate against the adapter maximum.\n```",
+      "range": {
+        "startLine": 1423,
+        "startChar": 0,
+        "endLine": 1423,
+        "endChar": 8
+      },
+      "revId": "a803742d47b59dd4b1e1a5b765e375a97d94de3b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c8a5eca_7b37f116",
+        "filename": "src/dawn/native/d3d12/PhysicalDeviceD3D12.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2026-08-19T17:06:19Z",
+      "side": 1,
+      "message": "Let\u0027s add a TODO with a new bug to remove the `!mDeviceInfo.linAlgWaveMatrixMultiplySupports.empty()` check once the API is no longer experimental.",
+      "range": {
+        "startLine": 223,
+        "startChar": 59,
+        "endLine": 224,
+        "endChar": 86
+      },
+      "revId": "a803742d47b59dd4b1e1a5b765e375a97d94de3b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d70596db_8f944bd5",
+        "filename": "src/dawn/tests/end2end/SubgroupMatrixTests.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2026-08-19T17:06:19Z",
+      "side": 1,
+      "message": "Can just derive from `SubgroupMatrixText` and remove `GetRequiredFeatures`.",
+      "range": {
+        "startLine": 422,
+        "startChar": 53,
+        "endLine": 422,
+        "endChar": 62
+      },
+      "revId": "a803742d47b59dd4b1e1a5b765e375a97d94de3b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f436c77_c96bec0f",
+        "filename": "src/dawn/tests/end2end/SubgroupMatrixTests.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 469,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2026-08-19T17:06:19Z",
+      "side": 1,
+      "message": "Should we not test all possibly valid configurations, rather than only the first match?",
+      "range": {
+        "startLine": 468,
+        "startChar": 7,
+        "endLine": 469,
+        "endChar": 14
+      },
+      "revId": "a803742d47b59dd4b1e1a5b765e375a97d94de3b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
