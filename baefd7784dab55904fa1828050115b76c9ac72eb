@@ -18,6 +18,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1693fe23_daf6e05e",
+        "filename": ".clang-tidy",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-08-19T23:49:37Z",
+      "side": 1,
+      "message": "I only marked the ones where we actually get fixits from tricium_clang_tidy_script. Looks like there\u0027s two situations where we don\u0027t get them:\n- Clang-tidy has multiple fixit options so findings.json reports only \"notes\" and not \"replacements\".\n- Some checks don\u0027t have fixits in all situations.",
+      "parentUuid": "47af5fa3_4bd9c883",
+      "revId": "baefd7784dab55904fa1828050115b76c9ac72eb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fb5b426e_ae589908",
@@ -31,6 +49,24 @@
       "writtenOn": "2026-08-19T21:42:53Z",
       "side": 1,
       "message": "```suggestion\n  #- -bugprone-implicit-widening-of-multiplication-result  # has fixits (but has multiple alternatives so autofix won\u0027t apply)\n```",
+      "revId": "baefd7784dab55904fa1828050115b76c9ac72eb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e97cd2f_a3ace5e7",
+        "filename": ".clang-tidy",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-08-19T23:49:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb5b426e_ae589908",
       "revId": "baefd7784dab55904fa1828050115b76c9ac72eb",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -52,6 +88,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf09154a_4235a74d",
+        "filename": ".clang-tidy",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-08-19T23:49:37Z",
+      "side": 1,
+      "message": "There\u0027s only one instance of this and it\u0027s not interesting, I\u0027m going to just remove it from the list",
+      "parentUuid": "3811c29c_6feb0528",
+      "revId": "baefd7784dab55904fa1828050115b76c9ac72eb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "641ea808_ed38f532",
@@ -65,6 +119,24 @@
       "writtenOn": "2026-08-19T21:42:53Z",
       "side": 1,
       "message": "```suggestion\n  #- -bugprone-argument-comment  # has fixits\n```",
+      "revId": "baefd7784dab55904fa1828050115b76c9ac72eb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ace31ee_08e62a90",
+        "filename": ".clang-tidy",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-08-19T23:49:37Z",
+      "side": 1,
+      "message": "Oops this is fixed and I forgot to remove it",
+      "parentUuid": "641ea808_ed38f532",
       "revId": "baefd7784dab55904fa1828050115b76c9ac72eb",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -86,6 +158,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0e4984e_46776de4",
+        "filename": ".clang-tidy",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-08-19T23:49:37Z",
+      "side": 1,
+      "message": "Actually not seeing this anymore for some reason",
+      "parentUuid": "a305996d_d8f848e3",
+      "revId": "baefd7784dab55904fa1828050115b76c9ac72eb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8837fa52_b075ae85",
@@ -99,6 +189,24 @@
       "writtenOn": "2026-08-19T21:42:53Z",
       "side": 1,
       "message": "```suggestion\n  #- -cppcoreguidelines-virtual-class-destructor  # has fixits\n```",
+      "revId": "baefd7784dab55904fa1828050115b76c9ac72eb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3379ab49_165e3e52",
+        "filename": ".clang-tidy",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-08-19T23:49:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8837fa52_b075ae85",
       "revId": "baefd7784dab55904fa1828050115b76c9ac72eb",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
