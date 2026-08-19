@@ -51,6 +51,24 @@
       "parentUuid": "98668f1b_564c20c7",
       "revId": "bdf3476ada299bfa8b9b60ebf105acfd440fc7b4",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4b51297_087f31f3",
+        "filename": "go.mod",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-19T07:54:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e9508f33_3454043f",
+      "revId": "bdf3476ada299bfa8b9b60ebf105acfd440fc7b4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
