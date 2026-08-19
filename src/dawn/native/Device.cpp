@@ -1732,6 +1732,10 @@ void DeviceBase::ApplyFeatures(const UnpackedPtr<DeviceDescriptor>& deviceDescri
                                                                        mToggles));
         mEnabledFeatures.EnableFeature(Feature::Subgroups);
     }
+    if (mEnabledFeatures.IsEnabled(Feature::BufferMapExtendedUsages)) {
+        // BufferMapExtendedUsages is a superset of BufferMapWriteExtendedUsages.
+        mEnabledFeatures.EnableFeature(Feature::BufferMapWriteExtendedUsages);
+    }
 
     if (level == wgpu::FeatureLevel::Core) {
         // Core-defaulting adapters always support the "core-features-and-limits" feature.
