@@ -152,6 +152,11 @@ void FreeCommands(CommandIterator* commands) {
                 cmd->~ClearBufferCmd();
                 break;
             }
+            case Command::SetBufferInitialized: {
+                SetBufferInitializedCmd* cmd = commands->NextCommand<SetBufferInitializedCmd>();
+                cmd->~SetBufferInitializedCmd();
+                break;
+            }
             case Command::PixelLocalStorageBarrier: {
                 PixelLocalStorageBarrierCmd* cmd =
                     commands->NextCommand<PixelLocalStorageBarrierCmd>();
@@ -340,6 +345,10 @@ void SkipCommand(CommandIterator* commands, Command type) {
             commands->NextCommand<ClearBufferCmd>();
             break;
 
+        case Command::SetBufferInitialized:
+            commands->NextCommand<SetBufferInitializedCmd>();
+            break;
+
         case Command::PixelLocalStorageBarrier:
             commands->NextCommand<PixelLocalStorageBarrierCmd>();
             break;
@@ -513,6 +522,9 @@ EndRenderPassCmd::~EndRenderPassCmd() = default;
 
 ClearBufferCmd::ClearBufferCmd() = default;
 ClearBufferCmd::~ClearBufferCmd() = default;
+
+SetBufferInitializedCmd::SetBufferInitializedCmd() = default;
+SetBufferInitializedCmd::~SetBufferInitializedCmd() = default;
 
 ResolveQuerySetCmd::ResolveQuerySetCmd() = default;
 ResolveQuerySetCmd::~ResolveQuerySetCmd() = default;
