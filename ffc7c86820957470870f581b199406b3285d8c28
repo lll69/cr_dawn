@@ -16,6 +16,23 @@
       "message": "PTAL, apologies for slightly large pile of code, I tried to trim down on the AI verbosity.",
       "revId": "ffc7c86820957470870f581b199406b3285d8c28",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb1fdbe0_63a9c26d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2026-08-19T21:42:44Z",
+      "side": 1,
+      "message": "Haven\u0027t fully looked at the script (will do a scan later)\n\nI tried the new scripts on my end with `cppcoreguidelines-init-variables` and fixes are applied. (If you are not working on this one, I can continue on this autofix. Let me know)\n\n(other pitfalls:\n- Somehow remoteexec is blocking me and I set `use_remoteexec \u003d false` again\n- Tried `bugprone-implicit-widening-of-multiplication-result` first, this one had fixes but multiple fix alternatives are provided so in practice clang-tidy cannot apply the fix. This one might need checked_cast anyway)",
+      "revId": "ffc7c86820957470870f581b199406b3285d8c28",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
