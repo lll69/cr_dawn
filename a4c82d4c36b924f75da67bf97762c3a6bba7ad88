@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb51f7a6_6a4990e4",
+        "filename": "src/dawn/native/CommandEncoder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2026-08-19T19:43:25Z",
+      "side": 1,
+      "message": "accidental replace? `void CommandEncoder::APIPushDebugGroup(StringView groupLabelIn)`\n```suggestion\n    void APIPushDebugGroup(StringView groupLabel);\n```",
+      "revId": "a4c82d4c36b924f75da67bf97762c3a6bba7ad88",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
