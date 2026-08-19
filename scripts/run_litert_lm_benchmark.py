@@ -36,9 +36,10 @@ import json
 import os
 from pathlib import Path
 import subprocess
+import time
 
 
-def run_litert_lm() -> subprocess.CompletedProcess:
+def run_litert_lm(metric_proto_file_path: Path) -> subprocess.CompletedProcess:
     repo_root = Path(__file__).resolve().parent.parent
     binary_path = Path.cwd() / 'litert_lm_advanced_main'
     model_path = repo_root / 'third_party' / 'litert-lm' / 'data' / 'model.litertlm'
@@ -48,10 +49,10 @@ def run_litert_lm() -> subprocess.CompletedProcess:
         '--benchmark',
         '--backend=gpu',
         f'--model_path={model_path}',
+        f'--metric_proto_file_path={metric_proto_file_path}',
     ]
 
     print(f"Executing: {' '.join(cmd)}")
-
 
     # The .so files are isolated alongside the binary in the current build out directory,
     # so explicitly add them to the library path for execution on Linux bots.
@@ -59,6 +60,41 @@ def run_litert_lm() -> subprocess.CompletedProcess:
     env['LD_LIBRARY_PATH'] = f"{Path.cwd()}{os.pathsep}{env.get('LD_LIBRARY_PATH', '')}"
 
     return subprocess.run(cmd, env=env, check=False)
+
+
+def generate_metadata(metadata_file_path: Path, timestamp: int,
+                      task_id: str) -> None:
+    git_commit = 'unknown'
+    repo_root = Path(__file__).resolve().parent.parent
+    try:
+        res = subprocess.run(['git', 'rev-parse', 'HEAD'],
+                             cwd=repo_root,
+                             capture_output=True,
+                             text=True,
+                             check=True)
+        git_commit = res.stdout.strip()
+    except Exception:
+        pass
+
+    metadata = {
+        # LUCI/CI build context.
+        'builder_name': os.environ.get('BUILDBUCKET_BUILDER', 'none'),
+        'build_number': os.environ.get('BUILDBUCKET_BUILD_NUMBER', 'none'),
+        'bot_id': os.environ.get('SWARMING_BOT_ID', 'none'),
+        'task_id': task_id,
+        'buildbucket_id': os.environ.get('BUILDBUCKET_BUILD_ID', 'none'),
+
+        # Source control context.
+        'git_commit': git_commit,
+        'gerrit_change': os.environ.get('GERRIT_CHANGE_NUMBER', 'none'),
+        'gerrit_patch_set': os.environ.get('GERRIT_PATCHSET_NUMBER', 'none'),
+
+        # Runtime environment.
+        'timestamp': timestamp,
+    }
+
+    with open(metadata_file_path, 'w', encoding='utf-8') as f:
+        json.dump(metadata, f, indent=2)
 
 
 def generate_results_for_resultdb_ingestion(success: bool,
@@ -89,11 +125,25 @@ def main() -> None:
                         help='Currently unused, needed for bot support.')
     args = parser.parse_args()
 
-    proc = run_litert_lm()
+    # Determine output directory for results.
+    if args.isolated_script_test_output:
+        output_dir = Path(args.isolated_script_test_output).parent
+    else:
+        output_dir = Path.cwd()
+
+    # Run the benchmark and generate metric results file.
+    metric_file = output_dir / 'litert_lm_metrics.pb'
+    proc = run_litert_lm(metric_file)
     if args.isolated_script_test_output:
         generate_results_for_resultdb_ingestion(
             not proc.returncode, args.isolated_script_test_output)
     proc.check_returncode()
+
+    # Generate metadata file.
+    timestamp = int(time.time())
+    task_id = os.environ.get('SWARMING_TASK_ID', 'local')
+    metadata_file = output_dir / 'metadata.json'
+    generate_metadata(metadata_file, timestamp, task_id)
 
 
 if __name__ == '__main__':
