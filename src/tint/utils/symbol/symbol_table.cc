@@ -98,7 +98,9 @@ std::string_view SymbolTable::Allocate(std::string_view name) {
     TINT_ASSERT(name_mem != nullptr) << "failed to allocate memory for symbol's string";
 
     DAWN_UNSAFE_TODO(memcpy(name_mem, name.data(), name.length() + 1));
+    TINT_BEGIN_DISABLE_WARNING(UNSAFE_BUFFER_USAGE_IN_CONTAINER);
     return {name_mem, name.length()};
+    TINT_END_DISABLE_WARNING(UNSAFE_BUFFER_USAGE_IN_CONTAINER);
 }
 
 }  // namespace tint
