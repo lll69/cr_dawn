@@ -118,6 +118,7 @@ class VulkanImageWrappingTestBase : public DawnTestWithParams<ImageWrappingParam
         for (int i = 0; i < kTestTexturesCount; ++i) {
             testTextures[i] =
                 mBackend->CreateTexture(1, 1, defaultDescriptor.format, defaultDescriptor.usage);
+            ASSERT_NE(testTextures[i], nullptr);
         }
         defaultTexture = testTextures[0].get();
     }
@@ -752,6 +753,9 @@ TEST_P(VulkanImageWrappingUsageTests, ChainTextureCopy) {
         mBackend->CreateTexture(1, 1, wgpu::TextureFormat::RGBA8Unorm, defaultDescriptor.usage);
     std::unique_ptr<ExternalTexture> textureC =
         mBackend->CreateTexture(1, 1, wgpu::TextureFormat::RGBA8Unorm, defaultDescriptor.usage);
+    ASSERT_NE(textureA, nullptr);
+    ASSERT_NE(textureB, nullptr);
+    ASSERT_NE(textureC, nullptr);
 
     // Import TexA, TexB on device 3
     wgpu::Texture wrappedTexADevice3 =
@@ -836,6 +840,7 @@ TEST_P(VulkanImageWrappingUsageTests, LargerImage) {
     // Make an image on |secondDevice|
     std::unique_ptr<ExternalTexture> texture = mBackend->CreateTexture(
         descriptor.size.width, descriptor.size.height, descriptor.format, descriptor.usage);
+    ASSERT_NE(texture, nullptr);
 
     // Import the image on |secondDevice|
     wgpu::Texture wrappedTexture =
@@ -929,6 +934,7 @@ TEST_P(VulkanImageWrappingUsageTests, SRGBReinterpretation) {
 
     std::unique_ptr<ExternalTexture> backendTexture = mBackend->CreateTexture(
         textureDesc.size.width, textureDesc.size.height, textureDesc.format, textureDesc.usage);
+    ASSERT_NE(backendTexture, nullptr);
 
     // Import the image on |device|
     wgpu::Texture texture =
@@ -1042,6 +1048,7 @@ TEST_P(VulkanImageWrappingMultithreadTests, WrapAndClear_OnMultipleThreads) {
     for (auto& testTexture : testTextures) {
         testTexture =
             mBackend->CreateTexture(1, 1, defaultDescriptor.format, defaultDescriptor.usage);
+        ASSERT_NE(testTexture, nullptr);
     }
 
     wgpu::Device writeDevice = CreateDevice();

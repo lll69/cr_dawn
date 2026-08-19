@@ -59,7 +59,7 @@ class VideoViewsTestBackendWin : public VideoViewsTestBackend {
   public:
     ~VideoViewsTestBackendWin() override = default;
 
-    void OnSetUp(const wgpu::Device& device) override {
+    void OnSetUp(const wgpu::Adapter&, const wgpu::Device& device) override {
         mWGPUDevice = device;
 
         // Create the D3D11 device/contexts that will be used in subsequent tests

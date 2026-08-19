@@ -25,7 +25,6 @@
 // OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 // OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
-#include <fcntl.h>
 #include <gbm.h>
 #include <unistd.h>
 #include <webgpu/webgpu_cpp.h>
@@ -33,6 +32,7 @@
 #include <array>
 #include <memory>
 #include <string>
+#include <type_traits>
 #include <utility>
 #include <vector>
 
@@ -41,6 +41,8 @@
 // This must be included instead of vulkan.h so that we can wrap it with vulkan_platform.h.
 #include "partition_alloc/pointers/raw_ptr.h"
 #include "src/dawn/common/vulkan_platform.h"
+#include "src/dawn/native/vulkan/DeviceVk.h"
+#include "src/dawn/tests/DRMUtils.h"
 #include "src/dawn/tests/white_box/SharedTextureMemoryTests.h"
 
 namespace dawn {
@@ -84,21 +86,38 @@ class Backend : public SharedTextureMemoryTestVulkanBackend {
                                          uint32_t format,
                                          uint32_t usage,
                                          CreateFn createFn) {
+        using ReturnType =
+            std::invoke_result_t<CreateFn, const wgpu::SharedTextureMemoryDescriptor&>;
         gbm_bo* bo = gbm_bo_create(mGbmDevice, size, size, format, usage);
-        EXPECT_NE(bo, nullptr) << "Failed to create GBM buffer object";
+        if (bo == nullptr) {
+            ADD_FAILURE() << "Failed to create GBM buffer object";
+            return ReturnType{};
+        }
 
         wgpu::SharedTextureMemoryDmaBufDescriptor dmaBufDesc;
         dmaBufDesc.size = {size, size};
         dmaBufDesc.drmFormat = format;
         dmaBufDesc.drmModifier = gbm_bo_get_modifier(bo);
 
-        std::array<wgpu::SharedTextureMemoryDmaBufPlane, GBM_MAX_PLANES> planes;
+        std::array<wgpu::SharedTextureMemoryDmaBufPlane, GBM_MAX_PLANES> planes = {};
         dmaBufDesc.planeCount = gbm_bo_get_plane_count(bo);
+        if (dmaBufDesc.planeCount == 0 || dmaBufDesc.planeCount > planes.size()) {
+            ADD_FAILURE() << "Invalid GBM buffer plane count: " << dmaBufDesc.planeCount;
+            gbm_bo_destroy(bo);
+            return ReturnType{};
+        }
         dmaBufDesc.planes = planes.data();
-        DAWN_ASSERT(dmaBufDesc.planeCount <= GBM_MAX_PLANES);
 
         for (uint32_t plane = 0; plane < dmaBufDesc.planeCount; ++plane) {
             planes[plane].fd = gbm_bo_get_fd(bo);
+            if (planes[plane].fd < 0) {
+                ADD_FAILURE() << "Failed to get file descriptor for GBM buffer plane " << plane;
+                for (uint32_t previousPlane = 0; previousPlane < plane; ++previousPlane) {
+                    close(planes[previousPlane].fd);
+                }
+                gbm_bo_destroy(bo);
+                return ReturnType{};
+            }
             planes[plane].stride = gbm_bo_get_stride_for_plane(bo, plane);
             planes[plane].offset = gbm_bo_get_offset(bo, plane);
         }
@@ -174,30 +193,15 @@ class Backend : public SharedTextureMemoryTestVulkanBackend {
 
   private:
     void SetUp(const wgpu::Device& device) override {
-        // Render nodes [1] are the primary interface for communicating with the GPU on
-        // devices that support DRM. The actual filename of the render node is
-        // implementation-specific, so we must scan through all possible filenames to find
-        // one that we can use [2].
-        //
-        // [1] https://dri.freedesktop.org/docs/drm/gpu/drm-uapi.html#render-nodes
-        // [2]
-        // https://cs.chromium.org/chromium/src/ui/ozone/platform/wayland/gpu/drm_render_node_path_finder.cc
-        const uint32_t kRenderNodeStart = 128;
-        const uint32_t kRenderNodeEnd = kRenderNodeStart + 16;
-        const std::string kRenderNodeTemplate = "/dev/dri/renderD";
+        auto* deviceVk = native::vulkan::ToBackend(native::FromAPI(device.Get()));
+        const native::vulkan::VulkanDeviceInfo& deviceInfo = deviceVk->GetDeviceInfo();
+        DAWN_TEST_UNSUPPORTED_IF(!deviceInfo.HasExt(native::vulkan::DeviceExt::PhysicalDeviceDrm) ||
+                                 deviceInfo.drmProperties.hasRender != VK_TRUE);
+        mRenderNode = OpenDRMRenderNode(deviceInfo.drmProperties.renderMajor,
+                                        deviceInfo.drmProperties.renderMinor);
+        DAWN_TEST_UNSUPPORTED_IF(!mRenderNode.IsValid());
 
-        for (uint32_t i = kRenderNodeStart; i < kRenderNodeEnd; i++) {
-            std::string renderNode = kRenderNodeTemplate + std::to_string(i);
-            mRenderNodeFd = open(renderNode.c_str(), O_RDWR);
-            if (mRenderNodeFd >= 0) {
-                break;
-            }
-        }
-
-        // Failed to get file descriptor for render node and mGbmDevice is nullptr.
-        DAWN_TEST_UNSUPPORTED_IF(mRenderNodeFd < 0);
-
-        mGbmDevice = gbm_create_device(mRenderNodeFd);
+        mGbmDevice = gbm_create_device(mRenderNode.Get());
         DAWN_TEST_UNSUPPORTED_IF(mGbmDevice == nullptr);
 
         // Make sure we can successfully create a basic buffer object.
@@ -213,12 +217,12 @@ class Backend : public SharedTextureMemoryTestVulkanBackend {
             gbm_device_destroy(mGbmDevice);
             mGbmDevice = nullptr;
         }
-        if (mRenderNodeFd >= 0) {
-            close(mRenderNodeFd);
+        if (mRenderNode.IsValid()) {
+            mRenderNode.Close();
         }
     }
 
-    int mRenderNodeFd = -1;
+    SystemHandle mRenderNode;
     // TODO(crbug.com/485825675): Investigate why this pointer is dangling.
     raw_ptr<gbm_device, DanglingUntriaged> mGbmDevice = nullptr;
 };

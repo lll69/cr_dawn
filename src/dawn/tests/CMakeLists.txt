@@ -52,6 +52,13 @@ target_link_libraries(dawn_test_infra PRIVATE
     gmock
 )
 
+if (DAWN_ENABLE_VULKAN AND UNIX AND NOT ANDROID AND NOT APPLE)
+    target_sources(dawn_test_infra PRIVATE
+        "DRMUtils.cpp"
+        "DRMUtils.h"
+    )
+endif()
+
 if (DAWN_SUPPORTS_GLFW_FOR_WINDOWING)
     target_link_libraries(dawn_test_infra PRIVATE glfw)
 endif()
@@ -390,6 +397,7 @@ if (DAWN_ENABLE_VULKAN)
 
     if (UNIX AND NOT ANDROID AND NOT APPLE)
         list(APPEND whitebox_sources
+            "white_box/DRMUtilsTests.cpp"
             "white_box/SharedTextureMemoryTests_dmabuf.cpp"
             "white_box/SharedTextureMemoryTests_opaquefd.cpp"
             "white_box/VulkanImageWrappingTests.cpp"

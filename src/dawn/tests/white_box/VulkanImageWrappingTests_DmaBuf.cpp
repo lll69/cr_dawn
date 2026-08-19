@@ -27,18 +27,17 @@
 
 #include "src/dawn/tests/white_box/VulkanImageWrappingTests_DmaBuf.h"
 
-#include <fcntl.h>
 #include <gbm.h>
 #include <gtest/gtest.h>
 #include <unistd.h>
 
 #include <memory>
-#include <string>
 #include <utility>
 #include <vector>
 
 #include "partition_alloc/pointers/raw_ptr.h"
 #include "src/dawn/native/vulkan/DeviceVk.h"
+#include "src/dawn/tests/DRMUtils.h"
 
 namespace dawn::native::vulkan {
 
@@ -101,7 +100,15 @@ class VulkanImageWrappingTestBackendDmaBuf : public VulkanImageWrappingTestBacke
   public:
     explicit VulkanImageWrappingTestBackendDmaBuf(const wgpu::Device& device) {
         mDeviceVk = native::vulkan::ToBackend(native::FromAPI(device.Get()));
-        CreateGbmDevice();
+        const VulkanDeviceInfo& deviceInfo = mDeviceVk->GetDeviceInfo();
+        if (deviceInfo.HasExt(DeviceExt::PhysicalDeviceDrm) &&
+            deviceInfo.drmProperties.hasRender == VK_TRUE) {
+            mRenderNode = OpenDRMRenderNode(deviceInfo.drmProperties.renderMajor,
+                                            deviceInfo.drmProperties.renderMinor);
+            if (mRenderNode.IsValid()) {
+                mGbmDevice.reset(gbm_create_device(mRenderNode.Get()));
+            }
+        }
     }
 
     bool SupportsTestParams(const TestParams& params) const override {
@@ -120,13 +127,28 @@ class VulkanImageWrappingTestBackendDmaBuf : public VulkanImageWrappingTestBacke
         EXPECT_EQ(format, wgpu::TextureFormat::RGBA8Unorm);
 
         gbm_bo* bo = CreateGbmBo(width, height, true);
+        if (bo == nullptr) {
+            return nullptr;
+        }
 
-        std::array<PlaneLayout, ExternalImageDescriptorDmaBuf::kMaxPlanes> planeLayouts;
-        for (int plane = 0; plane < gbm_bo_get_plane_count(bo); ++plane) {
+        std::array<PlaneLayout, ExternalImageDescriptorDmaBuf::kMaxPlanes> planeLayouts = {};
+        const int planeCount = gbm_bo_get_plane_count(bo);
+        if (planeCount <= 0 || static_cast<size_t>(planeCount) > planeLayouts.size()) {
+            ADD_FAILURE() << "Invalid GBM buffer plane count: " << planeCount;
+            gbm_bo_destroy(bo);
+            return nullptr;
+        }
+        for (int plane = 0; plane < planeCount; ++plane) {
             planeLayouts[plane].stride = gbm_bo_get_stride_for_plane(bo, plane);
             planeLayouts[plane].offset = gbm_bo_get_offset(bo, plane);
         }
-        return std::make_unique<ExternalTextureDmaBuf>(bo, gbm_bo_get_fd(bo), planeLayouts,
+        int fd = gbm_bo_get_fd(bo);
+        if (fd < 0) {
+            ADD_FAILURE() << "Failed to get file descriptor for GBM buffer object";
+            gbm_bo_destroy(bo);
+            return nullptr;
+        }
+        return std::make_unique<ExternalTextureDmaBuf>(bo, fd, planeLayouts,
                                                        gbm_bo_get_modifier(bo));
     }
 
@@ -169,37 +191,6 @@ class VulkanImageWrappingTestBackendDmaBuf : public VulkanImageWrappingTestBacke
         return success;
     }
 
-    void CreateGbmDevice() {
-        // Render nodes [1] are the primary interface for communicating with the GPU on
-        // devices that support DRM. The actual filename of the render node is
-        // implementation-specific, so we must scan through all possible filenames to find
-        // one that we can use [2].
-        //
-        // [1] https://dri.freedesktop.org/docs/drm/gpu/drm-uapi.html#render-nodes
-        // [2]
-        // https://cs.chromium.org/chromium/src/ui/ozone/platform/wayland/gpu/drm_render_node_path_finder.cc
-        const uint32_t kRenderNodeStart = 128;
-        const uint32_t kRenderNodeEnd = kRenderNodeStart + 16;
-        const std::string kRenderNodeTemplate = "/dev/dri/renderD";
-
-        int renderNodeFd = -1;
-        for (uint32_t i = kRenderNodeStart; i < kRenderNodeEnd; i++) {
-            std::string renderNode = kRenderNodeTemplate + std::to_string(i);
-            renderNodeFd = open(renderNode.c_str(), O_RDWR);
-            if (renderNodeFd >= 0) {
-                break;
-            }
-        }
-
-        // Failed to get file descriptor for render node and mGbmDevice is nullptr.
-        if (renderNodeFd < 0) {
-            return;
-        }
-
-        // Might be failed to create GBM device and mGbmDevice is nullptr.
-        mGbmDevice.reset(gbm_create_device(renderNodeFd));
-    }
-
   private:
     gbm_bo* CreateGbmBo(uint32_t width, uint32_t height, bool linear) {
         uint32_t flags = GBM_BO_USE_RENDERING;
@@ -211,6 +202,9 @@ class VulkanImageWrappingTestBackendDmaBuf : public VulkanImageWrappingTestBacke
         return gbmBo;
     }
 
+    // The render node must outlive the GBM device, so it is declared first and
+    // destroyed last.
+    SystemHandle mRenderNode;
     std::unique_ptr<gbm_device, GbmDeviceDeleter> mGbmDevice;
     raw_ptr<native::vulkan::Device> mDeviceVk;
 };

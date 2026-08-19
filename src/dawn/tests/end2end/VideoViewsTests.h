@@ -47,7 +47,8 @@ class VideoViewsTestBackend {
 
     virtual ~VideoViewsTestBackend();
 
-    virtual void OnSetUp(const wgpu::Device& device) = 0;
+    virtual void OnSetUp(const wgpu::Adapter& adapter, const wgpu::Device& device) = 0;
+    virtual bool IsInitialized() const { return true; }
     virtual void OnTearDown() {}
 
     class PlatformTexture {

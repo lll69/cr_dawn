@@ -516,6 +516,11 @@ source_set("test_infra_sources") {
     "DawnTest.cpp",
     "ToggleParser.cpp",
   ]
+
+  if (dawn_enable_vulkan && (is_chromeos || is_linux)) {
+    public += [ "DRMUtils.h" ]
+    sources += [ "DRMUtils.cpp" ]
+  }
 }
 
 ###############################################################################
@@ -817,6 +822,7 @@ source_set("white_box_tests_sources") {
 
     if (is_chromeos || is_linux) {
       sources += [
+        "white_box/DRMUtilsTests.cpp",
         "white_box/VulkanImageWrappingTests.cpp",
         "white_box/VulkanImageWrappingTests.h",
         "white_box/VulkanImageWrappingTests_DmaBuf.cpp",
