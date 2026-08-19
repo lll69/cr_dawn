@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "42ac2421_2515af5c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2026-08-19T15:39:35Z",
+      "side": 1,
+      "message": "Nit:\n\"clamp to the full subgroup size\"\n\"calculate the actual subgroup size\"",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 67
+      },
+      "revId": "dbc558f1fc8f3e54c15454a8e0eb8896839ced27",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "a9f7fa5c_1db0e633",
@@ -14,6 +37,41 @@
       "writtenOn": "2026-08-19T15:14:25Z",
       "side": 1,
       "message": "PTAL.",
+      "revId": "dbc558f1fc8f3e54c15454a8e0eb8896839ced27",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43e223f3_9332c731",
+        "filename": "src/tint/lang/spirv/writer/raise/builtin_polyfill.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1368,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2026-08-19T15:39:35Z",
+      "side": 1,
+      "message": "Remove TODO",
+      "fixSuggestions": [
+        {
+          "fixId": "9bf32633_682125aa",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/tint/lang/spirv/writer/raise/builtin_polyfill.cc",
+              "range": {
+                "startLine": 1368,
+                "startChar": 0,
+                "endLine": 1370,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
       "revId": "dbc558f1fc8f3e54c15454a8e0eb8896839ced27",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
