@@ -39,6 +39,30 @@
       },
       "revId": "31d89edcb07fecff0cf2e826d13fd83db8362e68",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c971658c_a0549d03",
+        "filename": "src/dawn/native/Queue.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-19T07:41:57Z",
+      "side": 1,
+      "message": "Marking as resolved with no changes since Brandon has a CL in flight for this.",
+      "parentUuid": "04ac3223_85cce456",
+      "range": {
+        "startLine": 82,
+        "startChar": 4,
+        "endLine": 84,
+        "endChar": 0
+      },
+      "revId": "31d89edcb07fecff0cf2e826d13fd83db8362e68",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
