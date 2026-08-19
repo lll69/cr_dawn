@@ -46,6 +46,30 @@
       },
       "revId": "ea05e0f36e9dddf8d89a4e2e025a143d3fb1a733",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f04b974f_d68a7e82",
+        "filename": "scripts/roll_chromium_deps.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 5085699
+      },
+      "writtenOn": "2026-08-19T00:34:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a5aaf0ce_b6e8edff",
+      "range": {
+        "startLine": 94,
+        "startChar": 0,
+        "endLine": 95,
+        "endChar": 39
+      },
+      "revId": "ea05e0f36e9dddf8d89a4e2e025a143d3fb1a733",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
