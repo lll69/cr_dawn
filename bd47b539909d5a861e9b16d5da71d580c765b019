@@ -56,6 +56,30 @@
       },
       "revId": "bd47b539909d5a861e9b16d5da71d580c765b019",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56fefdef_68913dfa",
+        "filename": "src/dawn/wire/InlineSharedMemoryManager.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2026-08-19T02:05:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ae0ba65_73caec12",
+      "range": {
+        "startLine": 55,
+        "startChar": 4,
+        "endLine": 55,
+        "endChar": 24
+      },
+      "revId": "bd47b539909d5a861e9b16d5da71d580c765b019",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
