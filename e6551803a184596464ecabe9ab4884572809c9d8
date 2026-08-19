@@ -35,6 +35,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a35c2550_7df6c833",
+        "filename": "src/dawn/native/Buffer.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-19T07:41:10Z",
+      "side": 1,
+      "message": "Done, but chose to not gate on x86 because we have no guarantee that this is the only platform that had the alignment problem. (that\u0027s what we caught on CI but they may be other configurations).",
+      "parentUuid": "7e8f3090_1d51f1b4",
+      "revId": "e6551803a184596464ecabe9ab4884572809c9d8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e6c5c949_bf727e87",
@@ -48,6 +66,24 @@
       "writtenOn": "2026-08-18T14:42:19Z",
       "side": 1,
       "message": "```suggestion\n        return DAWN_UNSAFE_TODO(Span\u003cT\u003e{ptr, s.size_bytes() / sizeof(T)});\n```",
+      "revId": "e6551803a184596464ecabe9ab4884572809c9d8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e8c492e_d3bab36d",
+        "filename": "src/dawn/native/Buffer.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-19T07:41:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e6c5c949_bf727e87",
       "revId": "e6551803a184596464ecabe9ab4884572809c9d8",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
