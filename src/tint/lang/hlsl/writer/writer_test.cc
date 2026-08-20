@@ -199,7 +199,7 @@ RWByteAddressBuffer sb : register(u0);
 void main() {
   uint64_t v = uint64_t((1u).xx.x);
   uint64_t v_1 = uint64_t((1u).xx.y);
-  sb.InterlockedMax64(0u, ((v_1 << uint64_t(32u)) | v));
+  sb.InterlockedMax64(0u, ((v_1 << uint64_t{32u}) | v));
 }
 
 )");
@@ -233,7 +233,7 @@ RWByteAddressBuffer sb : register(u0);
 void main() {
   uint64_t v = uint64_t((1u).xx.x);
   uint64_t v_1 = uint64_t((1u).xx.y);
-  sb.InterlockedMin64(0u, ((v_1 << uint64_t(32u)) | v));
+  sb.InterlockedMin64(0u, ((v_1 << uint64_t{32u}) | v));
 }
 
 )");

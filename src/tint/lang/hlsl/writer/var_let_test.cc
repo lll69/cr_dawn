@@ -678,7 +678,7 @@ TEST_F(HlslWriterTest, VarWorkgroupU16) {
 groupshared uint16_t u;
 void main_inner(uint tint_local_index) {
   if ((tint_local_index < 1u)) {
-    u = uint16_t(0u);
+    u = uint16_t{0u};
   }
   GroupMemoryBarrierWithGroupSync();
   uint16_t x = u;
@@ -707,7 +707,7 @@ TEST_F(HlslWriterTest, VarPrivateU16) {
     auto result = Generate();
     ASSERT_EQ(result, Success) << result.Failure().reason << output_.hlsl;
     EXPECT_EQ(output_.hlsl, R"(
-static uint16_t u = uint16_t(0u);
+static uint16_t u = uint16_t{0u};
 [numthreads(1, 1, 1)]
 void main() {
   uint16_t x = u;
@@ -782,7 +782,7 @@ TEST_F(HlslWriterTest, VarStorageWriteU16) {
     EXPECT_EQ(output_.hlsl, R"(
 RWByteAddressBuffer u : register(u0);
 void main() {
-  u.Store<uint16_t>(0u, uint16_t(1u));
+  u.Store<uint16_t>(0u, uint16_t{1u});
 }
 
 )");
@@ -806,7 +806,7 @@ TEST_F(HlslWriterTest, VarStorageWriteVec4U16) {
     EXPECT_EQ(output_.hlsl, R"(
 RWByteAddressBuffer u : register(u0);
 void main() {
-  u.Store<vector<uint16_t, 4> >(0u, (uint16_t(0u)).xxxx);
+  u.Store<vector<uint16_t, 4> >(0u, (uint16_t{0u}).xxxx);
 }
 
 )");
