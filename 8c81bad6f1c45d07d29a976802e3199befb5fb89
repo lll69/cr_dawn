@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "010eb562_64c7eb70",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2026-08-20T01:32:28Z",
+      "side": 1,
+      "message": "PTAL, I\u0027m not familiar with the Dawn-side code for setting up immediates but this worked in all the testing I\u0027ve done.",
+      "revId": "8c81bad6f1c45d07d29a976802e3199befb5fb89",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abe96253_9348af4c",
+        "filename": "src/dawn/native/ImmediatesLayout.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2026-08-20T01:32:28Z",
+      "side": 1,
+      "message": "Q: Is this sufficient to actually set the value that we write to the buffer to zero, or do we need to do something else?",
+      "revId": "8c81bad6f1c45d07d29a976802e3199befb5fb89",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
