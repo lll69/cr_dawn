@@ -16,6 +16,24 @@
       "message": "Is there a way to gate this on being on an RBE worker? As is, it means the linux toolchain will get pulled down for all devs on mac and windows?",
       "revId": "87faddd5b93489cbc1c57be3948fadff8670c2aa",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b18ea413_d6b912ab",
+        "filename": "DEPS",
+        "patchSetId": 2
+      },
+      "lineNbr": 649,
+      "author": {
+        "id": 5085699
+      },
+      "writtenOn": "2026-08-20T02:38:51Z",
+      "side": 1,
+      "message": "We are planning to do this next, but we need to test it out first. So please bear with everyone downloading it for now, the gatekeeping will come next after we apply it for Chromium.",
+      "parentUuid": "daefe4c0_97bb6904",
+      "revId": "87faddd5b93489cbc1c57be3948fadff8670c2aa",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
