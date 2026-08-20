@@ -1831,18 +1831,18 @@ TEST_F(SpirvReader_BuiltinsTest, SClamp_SignedToSigned) {
     b.Append(ep->Block(), [&] {  //
         b.CallExplicit<spirv::ir::BuiltinCall>(ty.i32(), spirv::BuiltinFn::kSClamp,
                                                Vector<core::ir::TemplateParameter, 1>{ty.i32()},
-                                               10_i, 15_i, 10_i);
+                                               10_i, 10_i, 15_i);
         b.CallExplicit<spirv::ir::BuiltinCall>(
             ty.vec2i(), spirv::BuiltinFn::kSClamp, Vector<core::ir::TemplateParameter, 1>{ty.i32()},
-            b.Splat(ty.vec2i(), 10_i), b.Splat(ty.vec2i(), 15_i), b.Splat(ty.vec2i(), 10_i));
+            b.Splat(ty.vec2i(), 10_i), b.Splat(ty.vec2i(), 10_i), b.Splat(ty.vec2i(), 15_i));
         b.Return(ep);
     });
 
     auto src = R"(
 %foo = @compute @workgroup_size(1u, 1u, 1u) func():void {
   $B1: {
-    %2:i32 = spirv.s_clamp<i32> 10i, 15i, 10i
-    %3:vec2<i32> = spirv.s_clamp<i32> vec2<i32>(10i), vec2<i32>(15i), vec2<i32>(10i)
+    %2:i32 = spirv.s_clamp<i32> 10i, 10i, 15i
+    %3:vec2<i32> = spirv.s_clamp<i32> vec2<i32>(10i), vec2<i32>(10i), vec2<i32>(15i)
     ret
   }
 }
@@ -1854,8 +1854,8 @@ TEST_F(SpirvReader_BuiltinsTest, SClamp_SignedToSigned) {
     auto expect = R"(
 %foo = @compute @workgroup_size(1u, 1u, 1u) func():void {
   $B1: {
-    %2:i32 = clamp 10i, 15i, 10i
-    %3:vec2<i32> = clamp vec2<i32>(10i), vec2<i32>(15i), vec2<i32>(10i)
+    %2:i32 = clamp 10i, 10i, 15i
+    %3:vec2<i32> = clamp vec2<i32>(10i), vec2<i32>(10i), vec2<i32>(15i)
     ret
   }
 }
@@ -1953,18 +1953,18 @@ TEST_F(SpirvReader_BuiltinsTest, UClamp_UnsignedToUnsigned) {
     b.Append(ep->Block(), [&] {  //
         b.CallExplicit<spirv::ir::BuiltinCall>(ty.u32(), spirv::BuiltinFn::kUClamp,
                                                Vector<core::ir::TemplateParameter, 1>{ty.u32()},
-                                               10_u, 15_u, 10_u);
+                                               10_u, 10_u, 15_u);
         b.CallExplicit<spirv::ir::BuiltinCall>(
             ty.vec2u(), spirv::BuiltinFn::kUClamp, Vector<core::ir::TemplateParameter, 1>{ty.u32()},
-            b.Splat(ty.vec2u(), 10_u), b.Splat(ty.vec2u(), 15_u), b.Splat(ty.vec2u(), 10_u));
+            b.Splat(ty.vec2u(), 10_u), b.Splat(ty.vec2u(), 10_u), b.Splat(ty.vec2u(), 15_u));
         b.Return(ep);
     });
 
     auto src = R"(
 %foo = @compute @workgroup_size(1u, 1u, 1u) func():void {
   $B1: {
-    %2:u32 = spirv.u_clamp<u32> 10u, 15u, 10u
-    %3:vec2<u32> = spirv.u_clamp<u32> vec2<u32>(10u), vec2<u32>(15u), vec2<u32>(10u)
+    %2:u32 = spirv.u_clamp<u32> 10u, 10u, 15u
+    %3:vec2<u32> = spirv.u_clamp<u32> vec2<u32>(10u), vec2<u32>(10u), vec2<u32>(15u)
     ret
   }
 }
@@ -1976,8 +1976,8 @@ TEST_F(SpirvReader_BuiltinsTest, UClamp_UnsignedToUnsigned) {
     auto expect = R"(
 %foo = @compute @workgroup_size(1u, 1u, 1u) func():void {
   $B1: {
-    %2:u32 = clamp 10u, 15u, 10u
-    %3:vec2<u32> = clamp vec2<u32>(10u), vec2<u32>(15u), vec2<u32>(10u)
+    %2:u32 = clamp 10u, 10u, 15u
+    %3:vec2<u32> = clamp vec2<u32>(10u), vec2<u32>(10u), vec2<u32>(15u)
     ret
   }
 }

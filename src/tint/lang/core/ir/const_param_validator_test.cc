@@ -28,6 +28,7 @@
 #include "src/tint/lang/core/ir/const_param_validator.h"
 
 #include <string>
+#include <string_view>
 
 #include "gtest/gtest.h"
 #include "src/tint/lang/core/binary_op.h"
@@ -37,8 +38,6 @@
 #include "src/tint/lang/core/ir/validator.h"
 #include "src/tint/lang/core/number.h"
 #include "src/tint/lang/core/type/manager.h"
-#include "src/tint/lang/core/type/storage_texture.h"
-#include "src/tint/lang/core/type/struct.h"
 
 // These unit tests are used for internal development. CTS validation does a more complete job of
 // testing all expectations for const and override parameters.
@@ -49,9 +48,30 @@ namespace {
 using namespace tint::core::fluent_types;     // NOLINT
 using namespace tint::core::number_suffixes;  // NOLINT
 
+#define EXPECT_SUCCESS(x)             \
+    SCOPED_TRACE("called from here"); \
+    ExpectSuccess((x))
+
+#define EXPECT_ERROR(check, err)      \
+    SCOPED_TRACE("called from here"); \
+    ExpectError((check), (err))
+
 class IR_ConstParamValidatorTest : public IRTestHelper {
   protected:
     void SetUp() override { mod.properties.Add(Property::kAllow16BitFloats); }
+
+    void ExpectSuccess(std::string_view check) {
+        EXPECT_EQ(check, str());
+        ASSERT_EQ(ir::Validate(mod), Success);
+    }
+
+    void ExpectError(std::string_view check, std::string_view err) {
+        EXPECT_EQ(check, str());
+
+        auto res = ir::Validate(mod);
+        ASSERT_NE(res, Success);
+        EXPECT_EQ(res.Failure().reason, err);
+    }
 };
 
 TEST_F(IR_ConstParamValidatorTest, CorrectDomainQuantizeF16) {
@@ -62,18 +82,14 @@ TEST_F(IR_ConstParamValidatorTest, CorrectDomainQuantizeF16) {
         b.Return(func, call_func->Result());
     });
 
-    auto* src = R"(
+    EXPECT_SUCCESS(R"(
 %foo = func():f32 {
   $B1: {
     %2:f32 = quantizeToF16 65504.0f
     ret %2
   }
 }
-)";
-    EXPECT_EQ(src, str());
-
-    auto res = ir::ValidateConstParam(mod);
-    ASSERT_EQ(res, Success);
+)");
 }
 
 TEST_F(IR_ConstParamValidatorTest, IncorrectDomainQuantizeF16) {
@@ -84,19 +100,23 @@ TEST_F(IR_ConstParamValidatorTest, IncorrectDomainQuantizeF16) {
         b.Return(func, call_func->Result());
     });
 
-    auto* src = R"(
+    EXPECT_ERROR(R"(
 %foo = func():f32 {
   $B1: {
     %2:f32 = quantizeToF16 65505.0f
     ret %2
   }
 }
-)";
-    EXPECT_EQ(src, str());
-
-    auto res = ir::ValidateConstParam(mod);
-    ASSERT_NE(res, Success);
-    EXPECT_EQ(res.Failure().reason, "5:7 error: value 65505.0 cannot be represented as 'f16'");
+)",
+                 R"(5:7 error: value 65505.0 cannot be represented as 'f16'
+note: # Disassembly
+%foo = func():f32 {
+  $B1: {
+    %2:f32 = quantizeToF16 65505.0f
+    ret %2
+  }
+}
+)");
 }
 
 TEST_F(IR_ConstParamValidatorTest, CorrectDomainSubgroupsShuffleXor) {
@@ -108,7 +128,7 @@ TEST_F(IR_ConstParamValidatorTest, CorrectDomainSubgroupsShuffleXor) {
         b.Return(func, call_func->Result());
     });
 
-    auto* src = R"(
+    EXPECT_SUCCESS(R"(
 %foo = func():f32 {
   $B1: {
     %a:f32 = let 777.0f
@@ -116,11 +136,7 @@ TEST_F(IR_ConstParamValidatorTest, CorrectDomainSubgroupsShuffleXor) {
     ret %3
   }
 }
-)";
-    EXPECT_EQ(src, str());
-
-    auto res = ir::ValidateConstParam(mod);
-    ASSERT_EQ(res, Success);
+)");
 }
 
 TEST_F(IR_ConstParamValidatorTest, IncorrectDomainSubgroupsShuffleXor) {
@@ -132,7 +148,7 @@ TEST_F(IR_ConstParamValidatorTest, IncorrectDomainSubgroupsShuffleXor) {
         b.Return(func, call_func->Result());
     });
 
-    auto* src = R"(
+    EXPECT_ERROR(R"(
 %foo = func():f32 {
   $B1: {
     %a:f32 = let 777.0f
@@ -140,13 +156,17 @@ TEST_F(IR_ConstParamValidatorTest, IncorrectDomainSubgroupsShuffleXor) {
     ret %3
   }
 }
-)";
-    EXPECT_EQ(src, str());
-
-    auto res = ir::ValidateConstParam(mod);
-    ASSERT_NE(res, Success);
-    EXPECT_EQ(res.Failure().reason,
-              R"(5:7 error: The mask argument of subgroupShuffleXor must be less than 128)");
+)",
+                 R"(5:7 error: The mask argument of subgroupShuffleXor must be less than 128
+note: # Disassembly
+%foo = func():f32 {
+  $B1: {
+    %a:f32 = let 777.0f
+    %3:f32 = subgroupShuffleXor %a, 128u
+    ret %3
+  }
+}
+)");
 }
 
 TEST_F(IR_ConstParamValidatorTest, IncorrectDomainSubgroupsShuffleDown) {
@@ -158,7 +178,7 @@ TEST_F(IR_ConstParamValidatorTest, IncorrectDomainSubgroupsShuffleDown) {
         b.Return(func, call_func->Result());
     });
 
-    auto* src = R"(
+    EXPECT_ERROR(R"(
 %foo = func():f32 {
   $B1: {
     %a:f32 = let 777.0f
@@ -166,13 +186,17 @@ TEST_F(IR_ConstParamValidatorTest, IncorrectDomainSubgroupsShuffleDown) {
     ret %3
   }
 }
-)";
-    EXPECT_EQ(src, str());
-
-    auto res = ir::ValidateConstParam(mod);
-    ASSERT_NE(res, Success);
-    EXPECT_EQ(res.Failure().reason,
-              R"(5:7 error: The delta argument of subgroupShuffleDown must be less than 128)");
+)",
+                 R"(5:7 error: The delta argument of subgroupShuffleDown must be less than 128
+note: # Disassembly
+%foo = func():f32 {
+  $B1: {
+    %a:f32 = let 777.0f
+    %3:f32 = subgroupShuffleDown %a, 128u
+    ret %3
+  }
+}
+)");
 }
 
 TEST_F(IR_ConstParamValidatorTest, IncorrectDomainSubgroupsShuffle) {
@@ -184,7 +208,8 @@ TEST_F(IR_ConstParamValidatorTest, IncorrectDomainSubgroupsShuffle) {
         b.Return(func, call_func->Result());
     });
 
-    auto* src = R"(
+    EXPECT_ERROR(
+        R"(
 %foo = func():f32 {
   $B1: {
     %a:f32 = let 777.0f
@@ -192,14 +217,17 @@ TEST_F(IR_ConstParamValidatorTest, IncorrectDomainSubgroupsShuffle) {
     ret %3
   }
 }
-)";
-    EXPECT_EQ(src, str());
-
-    auto res = ir::ValidateConstParam(mod);
-    ASSERT_NE(res, Success);
-    EXPECT_EQ(
-        res.Failure().reason,
-        R"(5:7 error: The sourceLaneIndex argument of subgroupShuffle must be less than 128)");
+)",
+        R"(5:7 error: The sourceLaneIndex argument of subgroupShuffle must be less than 128
+note: # Disassembly
+%foo = func():f32 {
+  $B1: {
+    %a:f32 = let 777.0f
+    %3:f32 = subgroupShuffle %a, 128u
+    ret %3
+  }
+}
+)");
 }
 
 TEST_F(IR_ConstParamValidatorTest, IncorrectDomainSubgroupsShuffle_SignedHigh) {
@@ -211,7 +239,8 @@ TEST_F(IR_ConstParamValidatorTest, IncorrectDomainSubgroupsShuffle_SignedHigh) {
         b.Return(func, call_func->Result());
     });
 
-    auto* src = R"(
+    EXPECT_ERROR(
+        R"(
 %foo = func():f32 {
   $B1: {
     %a:f32 = let 777.0f
@@ -219,14 +248,17 @@ TEST_F(IR_ConstParamValidatorTest, IncorrectDomainSubgroupsShuffle_SignedHigh) {
     ret %3
   }
 }
-)";
-    EXPECT_EQ(src, str());
-
-    auto res = ir::ValidateConstParam(mod);
-    ASSERT_NE(res, Success);
-    EXPECT_EQ(
-        res.Failure().reason,
-        R"(5:7 error: The sourceLaneIndex argument of subgroupShuffle must be less than 128)");
+)",
+        R"(5:7 error: The sourceLaneIndex argument of subgroupShuffle must be less than 128
+note: # Disassembly
+%foo = func():f32 {
+  $B1: {
+    %a:f32 = let 777.0f
+    %3:f32 = subgroupShuffle %a, 128i
+    ret %3
+  }
+}
+)");
 }
 
 TEST_F(IR_ConstParamValidatorTest, IncorrectDomainSubgroupsShuffle_SignedLow) {
@@ -237,9 +269,9 @@ TEST_F(IR_ConstParamValidatorTest, IncorrectDomainSubgroupsShuffle_SignedLow) {
         b.ir.SetSource(call_func, Source{{5, 7}});
         b.Return(func, call_func->Result());
     });
-    ASSERT_EQ(ir::Validate(mod), Success);
 
-    auto* src = R"(
+    EXPECT_ERROR(
+        R"(
 %foo = func():f32 {
   $B1: {
     %a:f32 = let 777.0f
@@ -247,14 +279,17 @@ TEST_F(IR_ConstParamValidatorTest, IncorrectDomainSubgroupsShuffle_SignedLow) {
     ret %3
   }
 }
-)";
-    EXPECT_EQ(src, str());
-
-    auto res = ir::ValidateConstParam(mod);
-    ASSERT_NE(res, Success);
-    EXPECT_EQ(
-        res.Failure().reason,
-        R"(5:7 error: The sourceLaneIndex argument of subgroupShuffle must be greater than or equal to zero)");
+)",
+        R"(5:7 error: The sourceLaneIndex argument of subgroupShuffle must be greater than or equal to zero
+note: # Disassembly
+%foo = func():f32 {
+  $B1: {
+    %a:f32 = let 777.0f
+    %3:f32 = subgroupShuffle %a, -128i
+    ret %3
+  }
+}
+)");
 }
 
 TEST_F(IR_ConstParamValidatorTest, IncorrectDomainkExtractBits) {
@@ -265,9 +300,9 @@ TEST_F(IR_ConstParamValidatorTest, IncorrectDomainkExtractBits) {
         b.ir.SetSource(call_func, Source{{5, 7}});
         b.Return(func, call_func->Result());
     });
-    ASSERT_EQ(ir::Validate(mod), Success);
 
-    auto* src = R"(
+    EXPECT_ERROR(
+        R"(
 %foo = func():u32 {
   $B1: {
     %a:u32 = let 123u
@@ -275,13 +310,17 @@ TEST_F(IR_ConstParamValidatorTest, IncorrectDomainkExtractBits) {
     ret %3
   }
 }
-)";
-    EXPECT_EQ(src, str());
-
-    auto res = ir::ValidateConstParam(mod);
-    ASSERT_NE(res, Success);
-    EXPECT_EQ(res.Failure().reason,
-              "5:7 error: 'offset' + 'count' must be less than or equal to the bit width of 'e'");
+)",
+        R"(5:7 error: 'offset' + 'count' must be less than or equal to the bit width of 'e'
+note: # Disassembly
+%foo = func():u32 {
+  $B1: {
+    %a:u32 = let 123u
+    %3:u32 = extractBits %a, 13u, 23u
+    ret %3
+  }
+}
+)");
 }
 
 TEST_F(IR_ConstParamValidatorTest, CorrectDomainkExtractBits) {
@@ -292,9 +331,8 @@ TEST_F(IR_ConstParamValidatorTest, CorrectDomainkExtractBits) {
         b.ir.SetSource(call_func, Source{{5, 7}});
         b.Return(func, call_func->Result());
     });
-    ASSERT_EQ(ir::Validate(mod), Success);
 
-    auto* src = R"(
+    EXPECT_SUCCESS(R"(
 %foo = func():u32 {
   $B1: {
     %a:u32 = let 123u
@@ -302,11 +340,7 @@ TEST_F(IR_ConstParamValidatorTest, CorrectDomainkExtractBits) {
     ret %3
   }
 }
-)";
-    EXPECT_EQ(src, str());
-
-    auto res = ir::ValidateConstParam(mod);
-    ASSERT_EQ(res, Success);
+)");
 }
 
 TEST_F(IR_ConstParamValidatorTest, IncorrectDomainkExtractBits_Vec) {
@@ -317,9 +351,9 @@ TEST_F(IR_ConstParamValidatorTest, IncorrectDomainkExtractBits_Vec) {
         b.ir.SetSource(call_func, Source{{5, 7}});
         b.Return(func, call_func->Result());
     });
-    ASSERT_EQ(ir::Validate(mod), Success);
 
-    auto* src = R"(
+    EXPECT_ERROR(
+        R"(
 %foo = func():vec4<i32> {
   $B1: {
     %a:vec4<i32> = let vec4<i32>(-3i)
@@ -327,13 +361,17 @@ TEST_F(IR_ConstParamValidatorTest, IncorrectDomainkExtractBits_Vec) {
     ret %3
   }
 }
-)";
-    EXPECT_EQ(src, str());
-
-    auto res = ir::ValidateConstParam(mod);
-    ASSERT_NE(res, Success);
-    EXPECT_EQ(res.Failure().reason,
-              "5:7 error: 'offset' + 'count' must be less than or equal to the bit width of 'e'");
+)",
+        R"(5:7 error: 'offset' + 'count' must be less than or equal to the bit width of 'e'
+note: # Disassembly
+%foo = func():vec4<i32> {
+  $B1: {
+    %a:vec4<i32> = let vec4<i32>(-3i)
+    %3:vec4<i32> = extractBits %a, 13u, 23u
+    ret %3
+  }
+}
+)");
 }
 
 TEST_F(IR_ConstParamValidatorTest, IncorrectDomainkInsertBits_Vec) {
@@ -345,9 +383,9 @@ TEST_F(IR_ConstParamValidatorTest, IncorrectDomainkInsertBits_Vec) {
         b.ir.SetSource(call_func, Source{{5, 7}});
         b.Return(func, call_func->Result());
     });
-    ASSERT_EQ(ir::Validate(mod), Success);
 
-    auto* src = R"(
+    EXPECT_ERROR(
+        R"(
 %foo = func():vec4<u32> {
   $B1: {
     %a:vec4<u32> = let vec4<u32>(3u)
@@ -356,13 +394,18 @@ TEST_F(IR_ConstParamValidatorTest, IncorrectDomainkInsertBits_Vec) {
     ret %4
   }
 }
-)";
-    EXPECT_EQ(src, str());
-
-    auto res = ir::ValidateConstParam(mod);
-    ASSERT_NE(res, Success);
-    EXPECT_EQ(res.Failure().reason,
-              "5:7 error: 'offset' + 'count' must be less than or equal to the bit width of 'e'");
+)",
+        R"(5:7 error: 'offset' + 'count' must be less than or equal to the bit width of 'e'
+note: # Disassembly
+%foo = func():vec4<u32> {
+  $B1: {
+    %a:vec4<u32> = let vec4<u32>(3u)
+    %b:vec4<u32> = let vec4<u32>(4u)
+    %4:vec4<u32> = insertBits %a, %b, 13u, 23u
+    ret %4
+  }
+}
+)");
 }
 
 TEST_F(IR_ConstParamValidatorTest, IncorrectDomainkInsertBits) {
@@ -374,9 +417,9 @@ TEST_F(IR_ConstParamValidatorTest, IncorrectDomainkInsertBits) {
         b.ir.SetSource(call_func, Source{{5, 7}});
         b.Return(func, call_func->Result());
     });
-    ASSERT_EQ(ir::Validate(mod), Success);
 
-    auto* src = R"(
+    EXPECT_ERROR(
+        R"(
 %foo = func():u32 {
   $B1: {
     %a:u32 = let 3u
@@ -385,13 +428,18 @@ TEST_F(IR_ConstParamValidatorTest, IncorrectDomainkInsertBits) {
     ret %4
   }
 }
-)";
-    EXPECT_EQ(src, str());
-
-    auto res = ir::ValidateConstParam(mod);
-    ASSERT_NE(res, Success);
-    EXPECT_EQ(res.Failure().reason,
-              "5:7 error: 'offset' + 'count' must be less than or equal to the bit width of 'e'");
+)",
+        R"(5:7 error: 'offset' + 'count' must be less than or equal to the bit width of 'e'
+note: # Disassembly
+%foo = func():u32 {
+  $B1: {
+    %a:u32 = let 3u
+    %b:u32 = let 4u
+    %4:u32 = insertBits %a, %b, 13u, 23u
+    ret %4
+  }
+}
+)");
 }
 
 TEST_F(IR_ConstParamValidatorTest, CorrectDomainkInsertBits) {
@@ -403,9 +451,8 @@ TEST_F(IR_ConstParamValidatorTest, CorrectDomainkInsertBits) {
         b.ir.SetSource(call_func, Source{{5, 7}});
         b.Return(func, call_func->Result());
     });
-    ASSERT_EQ(ir::Validate(mod), Success);
 
-    auto* src = R"(
+    EXPECT_SUCCESS(R"(
 %foo = func():u32 {
   $B1: {
     %a:u32 = let 3u
@@ -414,11 +461,7 @@ TEST_F(IR_ConstParamValidatorTest, CorrectDomainkInsertBits) {
     ret %4
   }
 }
-)";
-    EXPECT_EQ(src, str());
-
-    auto res = ir::ValidateConstParam(mod);
-    ASSERT_EQ(res, Success);
+)");
 }
 
 TEST_F(IR_ConstParamValidatorTest, IncorrectDomainClamp) {
@@ -429,9 +472,8 @@ TEST_F(IR_ConstParamValidatorTest, IncorrectDomainClamp) {
         b.ir.SetSource(call_func, Source{{5, 7}});
         b.Return(func, call_func->Result());
     });
-    ASSERT_EQ(ir::Validate(mod), Success);
 
-    auto* src = R"(
+    EXPECT_ERROR(R"(
 %foo = func():f32 {
   $B1: {
     %a:f32 = let 3.0f
@@ -439,13 +481,17 @@ TEST_F(IR_ConstParamValidatorTest, IncorrectDomainClamp) {
     ret %3
   }
 }
-)";
-    EXPECT_EQ(src, str());
-
-    auto res = ir::ValidateConstParam(mod);
-    ASSERT_NE(res, Success);
-    EXPECT_EQ(res.Failure().reason,
-              "5:7 error: clamp called with 'low' (2.0) greater than 'high' (1.0)");
+)",
+                 R"(5:7 error: clamp called with 'low' (2.0) greater than 'high' (1.0)
+note: # Disassembly
+%foo = func():f32 {
+  $B1: {
+    %a:f32 = let 3.0f
+    %3:f32 = clamp %a, 2.0f, 1.0f
+    ret %3
+  }
+}
+)");
 }
 
 TEST_F(IR_ConstParamValidatorTest, CorrectDomainClamp) {
@@ -456,9 +502,8 @@ TEST_F(IR_ConstParamValidatorTest, CorrectDomainClamp) {
         b.ir.SetSource(call_func, Source{{5, 7}});
         b.Return(func, call_func->Result());
     });
-    ASSERT_EQ(ir::Validate(mod), Success);
 
-    auto* src = R"(
+    EXPECT_SUCCESS(R"(
 %foo = func():f32 {
   $B1: {
     %a:f32 = let 3.0f
@@ -466,11 +511,7 @@ TEST_F(IR_ConstParamValidatorTest, CorrectDomainClamp) {
     ret %3
   }
 }
-)";
-    EXPECT_EQ(src, str());
-
-    auto res = ir::ValidateConstParam(mod);
-    ASSERT_EQ(res, Success);
+)");
 }
 
 TEST_F(IR_ConstParamValidatorTest, IncorrectDomainClamp_Vec) {
@@ -483,9 +524,8 @@ TEST_F(IR_ConstParamValidatorTest, IncorrectDomainClamp_Vec) {
         b.ir.SetSource(call_func, Source{{5, 7}});
         b.Return(func, call_func->Result());
     });
-    ASSERT_EQ(ir::Validate(mod), Success);
 
-    auto* src = R"(
+    EXPECT_ERROR(R"(
 %foo = func():vec4<f16> {
   $B1: {
     %b:vec4<f16> = let vec4<f16>(4.0h)
@@ -493,13 +533,17 @@ TEST_F(IR_ConstParamValidatorTest, IncorrectDomainClamp_Vec) {
     ret %3
   }
 }
-)";
-    EXPECT_EQ(src, str());
-
-    auto res = ir::ValidateConstParam(mod);
-    ASSERT_NE(res, Success);
-    EXPECT_EQ(res.Failure().reason,
-              "5:7 error: clamp called with 'low' (4.0) greater than 'high' (2.0)");
+)",
+                 R"(5:7 error: clamp called with 'low' (4.0) greater than 'high' (2.0)
+note: # Disassembly
+%foo = func():vec4<f16> {
+  $B1: {
+    %b:vec4<f16> = let vec4<f16>(4.0h)
+    %3:vec4<f16> = clamp %b, vec4<f16>(4.0h), vec4<f16>(2.0h)
+    ret %3
+  }
+}
+)");
 }
 
 TEST_F(IR_ConstParamValidatorTest, CorrectDomainSmoothstep) {
@@ -510,9 +554,8 @@ TEST_F(IR_ConstParamValidatorTest, CorrectDomainSmoothstep) {
         b.ir.SetSource(call_func, Source{{5, 7}});
         b.Return(func, call_func->Result());
     });
-    ASSERT_EQ(ir::Validate(mod), Success);
 
-    auto* src = R"(
+    EXPECT_SUCCESS(R"(
 %foo = func():f32 {
   $B1: {
     %a:f32 = let 3.0f
@@ -520,11 +563,7 @@ TEST_F(IR_ConstParamValidatorTest, CorrectDomainSmoothstep) {
     ret %3
   }
 }
-)";
-    EXPECT_EQ(src, str());
-
-    auto res = ir::ValidateConstParam(mod);
-    ASSERT_EQ(res, Success);
+)");
 }
 
 TEST_F(IR_ConstParamValidatorTest, IncorrectDomainSmoothstep_Vec) {
@@ -537,9 +576,8 @@ TEST_F(IR_ConstParamValidatorTest, IncorrectDomainSmoothstep_Vec) {
         b.ir.SetSource(call_func, Source{{5, 7}});
         b.Return(func, call_func->Result());
     });
-    ASSERT_EQ(ir::Validate(mod), Success);
 
-    auto* src = R"(
+    EXPECT_ERROR(R"(
 %foo = func():vec4<f16> {
   $B1: {
     %b:vec4<f16> = let vec4<f16>(4.0h)
@@ -547,13 +585,17 @@ TEST_F(IR_ConstParamValidatorTest, IncorrectDomainSmoothstep_Vec) {
     ret %3
   }
 }
-)";
-    EXPECT_EQ(src, str());
-
-    auto res = ir::ValidateConstParam(mod);
-    ASSERT_NE(res, Success);
-    EXPECT_EQ(res.Failure().reason,
-              "5:7 error: smoothstep called with 'low' (3.0) equal to 'high' (3.0)");
+)",
+                 R"(5:7 error: smoothstep called with 'low' (3.0) equal to 'high' (3.0)
+note: # Disassembly
+%foo = func():vec4<f16> {
+  $B1: {
+    %b:vec4<f16> = let vec4<f16>(4.0h)
+    %3:vec4<f16> = smoothstep vec4<f16>(3.0h), vec4<f16>(3.0h), %b
+    ret %3
+  }
+}
+)");
 }
 
 TEST_F(IR_ConstParamValidatorTest, IncorrectDomainLdexp_Vec) {
@@ -565,9 +607,8 @@ TEST_F(IR_ConstParamValidatorTest, IncorrectDomainLdexp_Vec) {
         b.ir.SetSource(call_func, Source{{5, 7}});
         b.Return(func, call_func->Result());
     });
-    ASSERT_EQ(ir::Validate(mod), Success);
 
-    auto* src = R"(
+    EXPECT_ERROR(R"(
 %foo = func():vec4<f32> {
   $B1: {
     %b:vec4<f32> = let vec4<f32>(4.0f)
@@ -575,12 +616,17 @@ TEST_F(IR_ConstParamValidatorTest, IncorrectDomainLdexp_Vec) {
     ret %3
   }
 }
-)";
-    EXPECT_EQ(src, str());
-
-    auto res = ir::ValidateConstParam(mod);
-    ASSERT_NE(res, Success);
-    EXPECT_EQ(res.Failure().reason, "5:7 error: e2 must be less than or equal to 128");
+)",
+                 R"(5:7 error: e2 must be less than or equal to 128
+note: # Disassembly
+%foo = func():vec4<f32> {
+  $B1: {
+    %b:vec4<f32> = let vec4<f32>(4.0f)
+    %3:vec4<f32> = ldexp %b, vec4<i32>(267i)
+    ret %3
+  }
+}
+)");
 }
 
 TEST_F(IR_ConstParamValidatorTest, CorrectDomainLdexp_Vec) {
@@ -592,9 +638,8 @@ TEST_F(IR_ConstParamValidatorTest, CorrectDomainLdexp_Vec) {
         b.ir.SetSource(call_func, Source{{5, 7}});
         b.Return(func, call_func->Result());
     });
-    ASSERT_EQ(ir::Validate(mod), Success);
 
-    auto* src = R"(
+    EXPECT_SUCCESS(R"(
 %foo = func():vec4<f16> {
   $B1: {
     %b:vec4<f16> = let vec4<f16>(4.0h)
@@ -602,11 +647,7 @@ TEST_F(IR_ConstParamValidatorTest, CorrectDomainLdexp_Vec) {
     ret %3
   }
 }
-)";
-    EXPECT_EQ(src, str());
-
-    auto res = ir::ValidateConstParam(mod);
-    ASSERT_EQ(res, Success);
+)");
 }
 
 TEST_F(IR_ConstParamValidatorTest, IncorrectDomainLdexp) {
@@ -617,9 +658,8 @@ TEST_F(IR_ConstParamValidatorTest, IncorrectDomainLdexp) {
         b.ir.SetSource(call_func, Source{{5, 7}});
         b.Return(func, call_func->Result());
     });
-    ASSERT_EQ(ir::Validate(mod), Success);
 
-    auto* src = R"(
+    EXPECT_ERROR(R"(
 %foo = func():f16 {
   $B1: {
     %b:f16 = let 16.0h
@@ -627,12 +667,17 @@ TEST_F(IR_ConstParamValidatorTest, IncorrectDomainLdexp) {
     ret %3
   }
 }
-)";
-    EXPECT_EQ(src, str());
-
-    auto res = ir::ValidateConstParam(mod);
-    ASSERT_NE(res, Success);
-    EXPECT_EQ(res.Failure().reason, "5:7 error: e2 must be less than or equal to 16");
+)",
+                 R"(5:7 error: e2 must be less than or equal to 16
+note: # Disassembly
+%foo = func():f16 {
+  $B1: {
+    %b:f16 = let 16.0h
+    %3:f16 = ldexp %b, 17i
+    ret %3
+  }
+}
+)");
 }
 
 TEST_F(IR_ConstParamValidatorTest, CorrectDomainLdexp) {
@@ -643,9 +688,8 @@ TEST_F(IR_ConstParamValidatorTest, CorrectDomainLdexp) {
         b.ir.SetSource(call_func, Source{{5, 7}});
         b.Return(func, call_func->Result());
     });
-    ASSERT_EQ(ir::Validate(mod), Success);
 
-    auto* src = R"(
+    EXPECT_SUCCESS(R"(
 %foo = func():f32 {
   $B1: {
     %b:f32 = let 16.0f
@@ -653,11 +697,7 @@ TEST_F(IR_ConstParamValidatorTest, CorrectDomainLdexp) {
     ret %3
   }
 }
-)";
-    EXPECT_EQ(src, str());
-
-    auto res = ir::ValidateConstParam(mod);
-    ASSERT_EQ(res, Success);
+)");
 }
 
 TEST_F(IR_ConstParamValidatorTest, IncorrectPack2x16Float) {
@@ -668,21 +708,24 @@ TEST_F(IR_ConstParamValidatorTest, IncorrectPack2x16Float) {
         b.ir.SetSource(call_func, Source{{5, 7}});
         b.Return(func, call_func->Result());
     });
-    ASSERT_EQ(ir::Validate(mod), Success);
 
-    auto* src = R"(
+    EXPECT_ERROR(R"(
 %foo = func():u32 {
   $B1: {
     %2:u32 = pack2x16float vec2<f32>(65505.0f)
     ret %2
   }
 }
-)";
-    EXPECT_EQ(src, str());
-
-    auto res = ir::ValidateConstParam(mod);
-    ASSERT_NE(res, Success);
-    EXPECT_EQ(res.Failure().reason, "5:7 error: value 65505.0 cannot be represented as 'f16'");
+)",
+                 R"(5:7 error: value 65505.0 cannot be represented as 'f16'
+note: # Disassembly
+%foo = func():u32 {
+  $B1: {
+    %2:u32 = pack2x16float vec2<f32>(65505.0f)
+    ret %2
+  }
+}
+)");
 }
 
 TEST_F(IR_ConstParamValidatorTest, CorrectPack2x16Float) {
@@ -693,20 +736,15 @@ TEST_F(IR_ConstParamValidatorTest, CorrectPack2x16Float) {
         b.ir.SetSource(call_func, Source{{5, 7}});
         b.Return(func, call_func->Result());
     });
-    ASSERT_EQ(ir::Validate(mod), Success);
 
-    auto* src = R"(
+    EXPECT_SUCCESS(R"(
 %foo = func():u32 {
   $B1: {
     %2:u32 = pack2x16float vec2<f32>(4.0f)
     ret %2
   }
 }
-)";
-    EXPECT_EQ(src, str());
-
-    auto res = ir::ValidateConstParam(mod);
-    ASSERT_EQ(res, Success);
+)");
 }
 
 TEST_F(IR_ConstParamValidatorTest, CorrectDomainShiftLeft) {
@@ -717,9 +755,8 @@ TEST_F(IR_ConstParamValidatorTest, CorrectDomainShiftLeft) {
         b.ir.SetSource(call_func, Source{{5, 7}});
         b.Return(func, call_func->Result());
     });
-    ASSERT_EQ(ir::Validate(mod), Success);
 
-    auto* src = R"(
+    EXPECT_SUCCESS(R"(
 %foo = func():u32 {
   $B1: {
     %b:u32 = let 16u
@@ -727,11 +764,7 @@ TEST_F(IR_ConstParamValidatorTest, CorrectDomainShiftLeft) {
     ret %3
   }
 }
-)";
-    EXPECT_EQ(src, str());
-
-    auto res = ir::ValidateConstParam(mod);
-    ASSERT_EQ(res, Success);
+)");
 }
 
 TEST_F(IR_ConstParamValidatorTest, IncorrectDomainShiftLeft) {
@@ -742,9 +775,9 @@ TEST_F(IR_ConstParamValidatorTest, IncorrectDomainShiftLeft) {
         b.ir.SetSource(call_func, Source{{5, 7}});
         b.Return(func, call_func->Result());
     });
-    ASSERT_EQ(ir::Validate(mod), Success);
 
-    auto* src = R"(
+    EXPECT_ERROR(
+        R"(
 %foo = func():u32 {
   $B1: {
     %b:u32 = let 16u
@@ -752,14 +785,17 @@ TEST_F(IR_ConstParamValidatorTest, IncorrectDomainShiftLeft) {
     ret %3
   }
 }
-)";
-    EXPECT_EQ(src, str());
-
-    auto res = ir::ValidateConstParam(mod);
-    ASSERT_NE(res, Success);
-    EXPECT_EQ(
-        res.Failure().reason,
-        "5:7 error: shift left value must be less than the bit width of the lhs, which is 32");
+)",
+        R"(5:7 error: shift left value must be less than the bit width of the lhs, which is 32
+note: # Disassembly
+%foo = func():u32 {
+  $B1: {
+    %b:u32 = let 16u
+    %3:u32 = shl %b, 32u
+    ret %3
+  }
+}
+)");
 }
 
 TEST_F(IR_ConstParamValidatorTest, IncorrectDomainShiftRight_Vec) {
@@ -771,9 +807,9 @@ TEST_F(IR_ConstParamValidatorTest, IncorrectDomainShiftRight_Vec) {
         b.ir.SetSource(call_func, Source{{5, 7}});
         b.Return(func, call_func->Result());
     });
-    ASSERT_EQ(ir::Validate(mod), Success);
 
-    auto* src = R"(
+    EXPECT_ERROR(
+        R"(
 %foo = func():vec4<i32> {
   $B1: {
     %b:vec4<i32> = let vec4<i32>(4i)
@@ -781,14 +817,17 @@ TEST_F(IR_ConstParamValidatorTest, IncorrectDomainShiftRight_Vec) {
     ret %3
   }
 }
-)";
-    EXPECT_EQ(src, str());
-
-    auto res = ir::ValidateConstParam(mod);
-    ASSERT_NE(res, Success);
-    EXPECT_EQ(
-        res.Failure().reason,
-        "5:7 error: shift left value must be less than the bit width of the lhs, which is 32");
+)",
+        R"(5:7 error: shift left value must be less than the bit width of the lhs, which is 32
+note: # Disassembly
+%foo = func():vec4<i32> {
+  $B1: {
+    %b:vec4<i32> = let vec4<i32>(4i)
+    %3:vec4<i32> = shl %b, vec4<u32>(33u)
+    ret %3
+  }
+}
+)");
 }
 
 TEST_F(IR_ConstParamValidatorTest, CorrectDomainDiv) {
@@ -799,9 +838,8 @@ TEST_F(IR_ConstParamValidatorTest, CorrectDomainDiv) {
         b.ir.SetSource(call_func, Source{{5, 7}});
         b.Return(func, call_func->Result());
     });
-    ASSERT_EQ(ir::Validate(mod), Success);
 
-    auto* src = R"(
+    EXPECT_SUCCESS(R"(
 %foo = func():u32 {
   $B1: {
     %b:u32 = let 16u
@@ -809,11 +847,7 @@ TEST_F(IR_ConstParamValidatorTest, CorrectDomainDiv) {
     ret %3
   }
 }
-)";
-    EXPECT_EQ(src, str());
-
-    auto res = ir::ValidateConstParam(mod);
-    ASSERT_EQ(res, Success);
+)");
 }
 
 TEST_F(IR_ConstParamValidatorTest, IncorrectDomainDiv) {
@@ -824,9 +858,8 @@ TEST_F(IR_ConstParamValidatorTest, IncorrectDomainDiv) {
         b.ir.SetSource(call_func, Source{{5, 7}});
         b.Return(func, call_func->Result());
     });
-    ASSERT_EQ(ir::Validate(mod), Success);
 
-    auto* src = R"(
+    EXPECT_ERROR(R"(
 %foo = func():u32 {
   $B1: {
     %b:u32 = let 16u
@@ -834,12 +867,17 @@ TEST_F(IR_ConstParamValidatorTest, IncorrectDomainDiv) {
     ret %3
   }
 }
-)";
-    EXPECT_EQ(src, str());
-
-    auto res = ir::ValidateConstParam(mod);
-    ASSERT_NE(res, Success);
-    EXPECT_EQ(res.Failure().reason, "5:7 error: integer division by zero is invalid");
+)",
+                 R"(5:7 error: integer division by zero is invalid
+note: # Disassembly
+%foo = func():u32 {
+  $B1: {
+    %b:u32 = let 16u
+    %3:u32 = div %b, 0u
+    ret %3
+  }
+}
+)");
 }
 
 TEST_F(IR_ConstParamValidatorTest, IncorrectDomainModulo_Vec) {
@@ -851,9 +889,8 @@ TEST_F(IR_ConstParamValidatorTest, IncorrectDomainModulo_Vec) {
         b.ir.SetSource(call_func, Source{{5, 7}});
         b.Return(func, call_func->Result());
     });
-    ASSERT_EQ(ir::Validate(mod), Success);
 
-    auto* src = R"(
+    EXPECT_ERROR(R"(
 %foo = func():vec4<i32> {
   $B1: {
     %b:vec4<i32> = let vec4<i32>(4i)
@@ -861,12 +898,17 @@ TEST_F(IR_ConstParamValidatorTest, IncorrectDomainModulo_Vec) {
     ret %3
   }
 }
-)";
-    EXPECT_EQ(src, str());
-
-    auto res = ir::ValidateConstParam(mod);
-    ASSERT_NE(res, Success);
-    EXPECT_EQ(res.Failure().reason, "5:7 error: integer division by zero is invalid");
+)",
+                 R"(5:7 error: integer division by zero is invalid
+note: # Disassembly
+%foo = func():vec4<i32> {
+  $B1: {
+    %b:vec4<i32> = let vec4<i32>(4i)
+    %3:vec4<i32> = mod %b, vec4<i32>(0i)
+    ret %3
+  }
+}
+)");
 }
 
 }  // namespace

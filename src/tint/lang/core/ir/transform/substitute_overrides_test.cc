@@ -1724,7 +1724,7 @@ TEST_F(IR_SubstituteOverridesTest, ConstExpIfDuplicateUsage) {
         auto* constexpr_if = b.ConstExprIf(y);
         constexpr_if->SetResult(b.InstructionResult(ty.bool_()));
         b.Append(constexpr_if->True(), [&] {
-            auto* k4 = b.Divide(10_u, 0_u);
+            auto* k4 = b.Divide(10_u, 2_u);
             auto* k = b.Add(k4, k4);
             auto* k2 = b.Equal(k, 10_u);
             b.ExitIf(constexpr_if, k2);
@@ -1743,7 +1743,7 @@ $B1: {  # root
   $B2: {
     %3:bool = constexpr_if %y [t: $B3, f: $B4] {  # constexpr_if_1
       $B3: {  # true
-        %4:u32 = div 10u, 0u
+        %4:u32 = div 10u, 2u
         %5:u32 = add %4, %4
         %6:bool = eq %5, 10u
         exit_if %6  # constexpr_if_1

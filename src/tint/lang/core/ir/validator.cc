@@ -27,6 +27,8 @@
 
 #include "src/tint/lang/core/ir/validator.h"
 
+#include "src/tint/lang/core/ir/const_param_validator.h"
+
 #if TINT_ENABLE_IR_DUMPING
 #include <iostream>
 #endif
@@ -61,7 +63,7 @@ class Validator {
   public:
     /// Create a core validator
     /// @param mod the module to be validated
-    explicit Validator(const Module& mod) : mod_(mod) {}
+    explicit Validator(Module& mod) : mod_(mod) {}
 
     /// Destructor
     ~Validator() = default;
@@ -72,6 +74,11 @@ class Validator {
     Result<SuccessType> Run() {
         validator::Structural s(mod_, diagnostics_);
         s.Validate();
+
+        // Only run the functional validation if we are structurally valid
+        if (!diagnostics_.ContainsErrors()) {
+            ValidateConstParam(mod_, diagnostics_);
+        }
 
         // Only run the functional validation if we are structurally valid
         if (!diagnostics_.ContainsErrors()) {
@@ -88,19 +95,19 @@ class Validator {
     }
 
   private:
-    const Module& mod_;
+    Module& mod_;
     diag::List diagnostics_;
 };
 
 }  // namespace
 
-Result<SuccessType> Validate(const Module& mod, std::string_view msg) {
+Result<SuccessType> Validate(Module& mod, std::string_view msg) {
     DumpIRIfEnabled(mod, msg);
     Validator v(mod);
     return v.Run();
 }
 
-void AssertValid(const Module& mod, std::string_view msg) {
+void AssertValid(Module& mod, std::string_view msg) {
     DumpIRIfEnabled(mod, msg);
 
 #if TINT_ENABLE_IR_VALIDATION_ASSERTS

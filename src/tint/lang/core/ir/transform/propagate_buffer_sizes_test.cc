@@ -758,7 +758,7 @@ TEST_F(IR_PropagateBufferSizesTest, BufferView_AdjustOffset_Const) {
     auto* foo = b.Function("foo", ty.void_());
     b.Append(foo->Block(), [&] {
         b.CallExplicit(ty.ptr(storage, ty.u32()), BuiltinFn::kBufferView,
-                       Vector<TemplateParameter, 1>{ty.u32()}, v, 5_u);
+                       Vector<TemplateParameter, 1>{ty.u32()}, v, 4_u);
         b.Return(foo);
     });
 
@@ -769,7 +769,7 @@ $B1: {  # root
 
 %foo = func():void {
   $B2: {
-    %3:ptr<storage, u32, read_write> = bufferView<u32> %v, 5u
+    %3:ptr<storage, u32, read_write> = bufferView<u32> %v, 4u
     ret
   }
 }
@@ -850,7 +850,7 @@ TEST_F(IR_PropagateBufferSizesTest, BufferArrayView_AdjustOffset_Const) {
     auto* foo = b.Function("foo", ty.void_());
     b.Append(foo->Block(), [&] {
         b.CallExplicit(ty.ptr(storage, ty.runtime_array(ty.u32())), BuiltinFn::kBufferArrayView,
-                       Vector<TemplateParameter, 1>{ty.runtime_array(ty.u32())}, v, 5_u, 16_u);
+                       Vector<TemplateParameter, 1>{ty.runtime_array(ty.u32())}, v, 4_u, 16_u);
         b.Return(foo);
     });
 
@@ -861,7 +861,7 @@ $B1: {  # root
 
 %foo = func():void {
   $B2: {
-    %3:ptr<storage, array<u32>, read_write> = bufferArrayView<array<u32>> %v, 5u, 16u
+    %3:ptr<storage, array<u32>, read_write> = bufferArrayView<array<u32>> %v, 4u, 16u
     ret
   }
 }
@@ -947,7 +947,7 @@ TEST_F(IR_PropagateBufferSizesTest, BufferArrayView_AdjustSize_Const) {
     auto* foo = b.Function("foo", ty.void_());
     b.Append(foo->Block(), [&] {
         b.CallExplicit(ty.ptr(storage, S), BuiltinFn::kBufferArrayView,
-                       Vector<TemplateParameter, 1>{S}, v, 0_u, 11_u);
+                       Vector<TemplateParameter, 1>{S}, v, 0_u, 8_u);
         b.Return(foo);
     });
 
@@ -963,7 +963,7 @@ $B1: {  # root
 
 %foo = func():void {
   $B2: {
-    %3:ptr<storage, S, read_write> = bufferArrayView<S> %v, 0u, 11u
+    %3:ptr<storage, S, read_write> = bufferArrayView<S> %v, 0u, 8u
     ret
   }
 }

@@ -6656,7 +6656,7 @@ TEST_F(IR_DecomposeAccessTest, BufferArrayView_Basic_Vec4f) {
         auto* arr_ty = ty.runtime_array(ty.vec4(ty.f32()));
         auto* call = b.CallExplicit<core::ir::CoreBuiltinCall>(
             ty.ptr(storage, arr_ty, core::Access::kReadWrite), core::BuiltinFn::kBufferArrayView,
-            Vector<TemplateParameter, 1>{arr_ty}, var, 16_u, 100_u);
+            Vector<TemplateParameter, 1>{arr_ty}, var, 16_u, 160_u);
         auto* access =
             b.Access(ty.ptr(storage, ty.vec4(ty.f32()), core::Access::kReadWrite), call, 5_u);
         b.Load(access);
@@ -6670,7 +6670,7 @@ $B1: {  # root
 
 %foo = func():void {
   $B2: {
-    %3:ptr<storage, array<vec4<f32>>, read_write> = bufferArrayView<array<vec4<f32>>> %v, 16u, 100u
+    %3:ptr<storage, array<vec4<f32>>, read_write> = bufferArrayView<array<vec4<f32>>> %v, 16u, 160u
     %4:ptr<storage, vec4<f32>, read_write> = access %3, 5u
     %5:vec4<f32> = load %4
     ret
@@ -6715,7 +6715,7 @@ TEST_F(IR_DecomposeAccessTest, BufferArrayView_Basic_Struct) {
         auto* arr_ty = ty.runtime_array(str_);
         auto* call = b.CallExplicit<core::ir::CoreBuiltinCall>(
             ty.ptr(storage, arr_ty, core::Access::kReadWrite), core::BuiltinFn::kBufferArrayView,
-            Vector<TemplateParameter, 1>{arr_ty}, var, 16_u, 100_u);
+            Vector<TemplateParameter, 1>{arr_ty}, var, 16_u, 160_u);
         auto* access = b.Access(ty.ptr(storage, str_, core::Access::kReadWrite), call, 5_u);
         b.Load(access);
         b.Return(func);
@@ -6733,7 +6733,7 @@ $B1: {  # root
 
 %foo = func():void {
   $B2: {
-    %3:ptr<storage, array<S>, read_write> = bufferArrayView<array<S>> %v, 16u, 100u
+    %3:ptr<storage, array<S>, read_write> = bufferArrayView<array<S>> %v, 16u, 160u
     %4:ptr<storage, S, read_write> = access %3, 5u
     %5:S = load %4
     ret
@@ -6843,7 +6843,7 @@ TEST_F(IR_DecomposeAccessTest, ArrayLength_BufferArrayView_Size_Vec4f) {
         auto* arr_ty = ty.runtime_array(ty.vec4(ty.f32()));
         auto* call = b.CallExplicit<core::ir::CoreBuiltinCall>(
             ty.ptr(storage, arr_ty, core::Access::kReadWrite), core::BuiltinFn::kBufferArrayView,
-            Vector<TemplateParameter, 1>{arr_ty}, var, 16_u, 100_u);
+            Vector<TemplateParameter, 1>{arr_ty}, var, 16_u, 160_u);
         auto* len = b.Call(ty.u32(), core::BuiltinFn::kArrayLength, call);
         b.Let("a", len->Result());
         b.Return(func);
@@ -6856,7 +6856,7 @@ $B1: {  # root
 
 %foo = func():void {
   $B2: {
-    %3:ptr<storage, array<vec4<f32>>, read_write> = bufferArrayView<array<vec4<f32>>> %v, 16u, 100u
+    %3:ptr<storage, array<vec4<f32>>, read_write> = bufferArrayView<array<vec4<f32>>> %v, 16u, 160u
     %4:u32 = arrayLength %3
     %a:u32 = let %4
     ret
@@ -6873,7 +6873,7 @@ $B1: {  # root
 
 %foo = func():void {
   $B2: {
-    %3:u32 = div 100u, 16u
+    %3:u32 = div 160u, 16u
     %a:u32 = let %3
     ret
   }
@@ -6900,7 +6900,7 @@ TEST_F(IR_DecomposeAccessTest, ArrayLength_BufferArrayView_Size_Struct) {
         auto* arr_ty = ty.runtime_array(str_);
         auto* call = b.CallExplicit<core::ir::CoreBuiltinCall>(
             ty.ptr(storage, arr_ty, core::Access::kReadWrite), core::BuiltinFn::kBufferArrayView,
-            Vector<TemplateParameter, 1>{arr_ty}, var, 16_u, 100_u);
+            Vector<TemplateParameter, 1>{arr_ty}, var, 16_u, 160_u);
         auto* len = b.Call(ty.u32(), core::BuiltinFn::kArrayLength, call);
         b.Let("a", len->Result());
         b.Return(func);
@@ -6918,7 +6918,7 @@ $B1: {  # root
 
 %foo = func():void {
   $B2: {
-    %3:ptr<storage, array<S>, read_write> = bufferArrayView<array<S>> %v, 16u, 100u
+    %3:ptr<storage, array<S>, read_write> = bufferArrayView<array<S>> %v, 16u, 160u
     %4:u32 = arrayLength %3
     %a:u32 = let %4
     ret
@@ -6940,7 +6940,7 @@ $B1: {  # root
 
 %foo = func():void {
   $B2: {
-    %3:u32 = div 100u, 32u
+    %3:u32 = div 160u, 32u
     %a:u32 = let %3
     ret
   }

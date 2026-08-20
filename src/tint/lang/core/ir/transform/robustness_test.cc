@@ -3303,7 +3303,7 @@ TEST_P(IR_RobustnessTest, SubgroupMatrixLoad_StorageRuntimeArray_ConstStride_Col
         // Constant stride of 1 should be clamped to 4 even when predication is disabled.
         auto* load =
             b.CallExplicit(mat, BuiltinFn::kSubgroupMatrixLoad,
-                           Vector<TemplateParameter, 2>{mat, Majorness::kColMajor}, arr, 0_u, 1_u);
+                           Vector<TemplateParameter, 2>{mat, Majorness::kColMajor}, arr, 0_u, 4_u);
         b.Return(func, load);
     });
 
@@ -3314,7 +3314,7 @@ $B1: {  # root
 
 %foo = func():subgroup_matrix_result<f32, 8, 4> {
   $B2: {
-    %3:subgroup_matrix_result<f32, 8, 4> = subgroupMatrixLoad<subgroup_matrix_result<f32, 8, 4>, col_major> %arr, 0u, 1u
+    %3:subgroup_matrix_result<f32, 8, 4> = subgroupMatrixLoad<subgroup_matrix_result<f32, 8, 4>, col_major> %arr, 0u, 4u
     ret %3
   }
 }
@@ -3450,7 +3450,7 @@ TEST_P(IR_RobustnessTest, SubgroupMatrixLoad_StorageRuntimeArray_ConstStride_Col
         // Constant stride of 1 should be clamped to 4 even when clamping is disabled.
         auto* load = b.CallExplicit(mat, BuiltinFn::kSubgroupMatrixLoad,
                                     Vector<TemplateParameter, 2>{mat, core::Majorness::kColMajor},
-                                    arr, 16_u, 1_u);
+                                    arr, 16_u, 4_u);
         b.Return(func, load);
     });
 
@@ -3461,7 +3461,7 @@ $B1: {  # root
 
 %foo = func():subgroup_matrix_result<f32, 8, 4> {
   $B2: {
-    %3:subgroup_matrix_result<f32, 8, 4> = subgroupMatrixLoad<subgroup_matrix_result<f32, 8, 4>, col_major> %arr, 16u, 1u
+    %3:subgroup_matrix_result<f32, 8, 4> = subgroupMatrixLoad<subgroup_matrix_result<f32, 8, 4>, col_major> %arr, 16u, 4u
     ret %3
   }
 }
@@ -3522,7 +3522,7 @@ TEST_P(IR_RobustnessTest, SubgroupMatrixLoad_i8_StorageRuntimeArray_ConstStride_
         // Constant stride of 1 should be clamped to 1 even when clamping is disabled.
         auto* load =
             b.CallExplicit(mat, BuiltinFn::kSubgroupMatrixLoad,
-                           Vector<TemplateParameter, 2>{mat, Majorness::kColMajor}, arr, 0_u, 1_u);
+                           Vector<TemplateParameter, 2>{mat, Majorness::kColMajor}, arr, 0_u, 4_u);
         b.Return(func, load);
     });
 
@@ -3533,7 +3533,7 @@ $B1: {  # root
 
 %foo = func():subgroup_matrix_result<i8, 8, 4> {
   $B2: {
-    %3:subgroup_matrix_result<i8, 8, 4> = subgroupMatrixLoad<subgroup_matrix_result<i8, 8, 4>, col_major> %arr, 0u, 1u
+    %3:subgroup_matrix_result<i8, 8, 4> = subgroupMatrixLoad<subgroup_matrix_result<i8, 8, 4>, col_major> %arr, 0u, 4u
     ret %3
   }
 }
@@ -3548,12 +3548,12 @@ $B1: {  # root
 %foo = func():subgroup_matrix_result<i8, 8, 4> {
   $B2: {
     %3:u32 = arrayLength %arr
-    %4:u32 = mul 1u, 7u
+    %4:u32 = mul 4u, 7u
     %5:u32 = add 0u, %4
     %6:u32 = add %5, 1u
     %7:bool = lte %6, %3
     %8:u32 = select 0u, 0u, %7
-    %9:u32 = select 1u, 1u, %7
+    %9:u32 = select 1u, 4u, %7
     %10:subgroup_matrix_result<i8, 8, 4> = subgroupMatrixLoad<subgroup_matrix_result<i8, 8, 4>, col_major> %arr, %8, %9
     ret %10
   }
@@ -3567,7 +3567,7 @@ $B1: {  # root
 
 %foo = func():subgroup_matrix_result<i8, 8, 4> {
   $B2: {
-    %3:subgroup_matrix_result<i8, 8, 4> = subgroupMatrixLoad<subgroup_matrix_result<i8, 8, 4>, col_major> %arr, 0u, 1u
+    %3:subgroup_matrix_result<i8, 8, 4> = subgroupMatrixLoad<subgroup_matrix_result<i8, 8, 4>, col_major> %arr, 0u, 4u
     ret %3
   }
 }
@@ -4687,7 +4687,7 @@ TEST_P(IR_RobustnessTest, SubgroupMatrixStore_StorageRuntimeArray_ConstStride_Co
     b.Append(func->Block(), [&] {
         // Constant stride of 1 should be clamped to 4 even when predication is disabled.
         b.CallExplicit(ty.void_(), BuiltinFn::kSubgroupMatrixStore,
-                       Vector<TemplateParameter, 1>{Majorness::kColMajor}, arr, 0_u, value, 1_u);
+                       Vector<TemplateParameter, 1>{Majorness::kColMajor}, arr, 0_u, value, 4_u);
         b.Return(func);
     });
 
@@ -4698,7 +4698,7 @@ $B1: {  # root
 
 %foo = func(%value:subgroup_matrix_result<f32, 8, 4>):void {
   $B2: {
-    %4:void = subgroupMatrixStore<col_major> %arr, 0u, %value, 1u
+    %4:void = subgroupMatrixStore<col_major> %arr, 0u, %value, 4u
     ret
   }
 }
@@ -4837,7 +4837,7 @@ TEST_P(IR_RobustnessTest, SubgroupMatrixStore_StorageRuntimeArray_ConstStride_Co
         // Constant stride of 1 should be clamped to 4 even when predication is disabled.
         b.CallExplicit(ty.void_(), BuiltinFn::kSubgroupMatrixStore,
                        Vector<TemplateParameter, 1>{core::Majorness::kColMajor}, arr, 0_u, value,
-                       1_u);
+                       4_u);
         b.Return(func);
     });
 
@@ -4848,7 +4848,7 @@ $B1: {  # root
 
 %foo = func(%value:subgroup_matrix_result<f32, 8, 4>):void {
   $B2: {
-    %4:void = subgroupMatrixStore<col_major> %arr, 0u, %value, 1u
+    %4:void = subgroupMatrixStore<col_major> %arr, 0u, %value, 4u
     ret
   }
 }

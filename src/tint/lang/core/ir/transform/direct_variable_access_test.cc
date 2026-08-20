@@ -8762,7 +8762,7 @@ $B1: {  # root
 }
 
 TEST_F(IR_DirectVariableAccessTest_BufferView, BufferView_MultiChain) {
-    auto* v = b.Var("v", ty.ptr(workgroup, ty.buffer(128)));
+    auto* v = b.Var("v", ty.ptr(workgroup, ty.buffer(256)));
     mod.root_block->Append(v);
 
     auto* sub_arr_ty = ty.array(ty.vec4(ty.u32()), 4_u);
@@ -8797,7 +8797,7 @@ TEST_F(IR_DirectVariableAccessTest_BufferView, BufferView_MultiChain) {
 
     auto* src = R"(
 $B1: {  # root
-  %v:ptr<workgroup, buffer<128>, read_write> = var undef
+  %v:ptr<workgroup, buffer<256>, read_write> = var undef
 }
 
 %bar = func(%p:ptr<workgroup, array<vec4<u32>, 4>, read_write>):void {
@@ -8827,7 +8827,7 @@ $B1: {  # root
 
     auto* expect = R"(
 $B1: {  # root
-  %v:ptr<workgroup, buffer<128>, read_write> = var undef
+  %v:ptr<workgroup, buffer<256>, read_write> = var undef
 }
 
 %bar = func(%p_view_args:array<u32, 1>, %p_indices:array<u32, 1>):void {
@@ -8989,7 +8989,7 @@ TEST_F(IR_DirectVariableAccessTest_BufferView, Disambiguate_Fn) {
         b.Call(ty.void_(), bar, v1);
 
         auto* v2 = b.CallExplicit(ty.ptr(storage, arr_ty), BuiltinFn::kBufferArrayView,
-                                  Vector<TemplateParameter, 1>{arr_ty}, v, 0_u, 10_u);
+                                  Vector<TemplateParameter, 1>{arr_ty}, v, 0_u, 16_u);
         b.Call(ty.void_(), bar, v2);
 
         b.Return(main);
@@ -9009,7 +9009,7 @@ $B1: {  # root
   $B3: {
     %5:ptr<storage, array<u32>, read_write> = bufferView<array<u32>> %v, 0u
     %6:void = call %bar, %5
-    %7:ptr<storage, array<u32>, read_write> = bufferArrayView<array<u32>> %v, 0u, 10u
+    %7:ptr<storage, array<u32>, read_write> = bufferArrayView<array<u32>> %v, 0u, 16u
     %8:void = call %bar, %7
     ret
   }
@@ -9042,7 +9042,7 @@ $B1: {  # root
   $B4: {
     %12:array<u32, 1> = construct 0u
     %13:void = call %bar, %12
-    %14:array<u32, 2> = construct 0u, 10u
+    %14:array<u32, 2> = construct 0u, 16u
     %15:void = call %bar_1, %14
     ret
   }

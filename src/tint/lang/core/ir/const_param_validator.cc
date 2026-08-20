@@ -70,14 +70,14 @@ class ConstParamValidator {
   public:
     /// Create a core const param validator
     /// @param mod the module to be validated
-    explicit ConstParamValidator(Module& mod);
+    explicit ConstParamValidator(Module& mod, diag::List& diagnostics);
 
     /// Destructor
     ~ConstParamValidator();
 
     /// Runs the const param validator over the module provided during construction
     /// @returns success or failure
-    Result<SuccessType> Run();
+    void Run();
 
     void CheckSubgroupCall(const CoreBuiltinCall* call);
     void CheckBuiltinCall(const BuiltinCall* call);
@@ -113,12 +113,12 @@ class ConstParamValidator {
 
   private:
     Module& mod_;
+    diag::List& diagnostics_;
     constant::Eval const_eval_;
-    diag::List diagnostics_;
 };
 
-ConstParamValidator::ConstParamValidator(Module& mod)
-    : mod_(mod), const_eval_(mod.constant_values, diagnostics_) {}
+ConstParamValidator::ConstParamValidator(Module& mod, diag::List& diagnostics)
+    : mod_(mod), diagnostics_(diagnostics), const_eval_(mod.constant_values, diagnostics_) {}
 
 ConstParamValidator::~ConstParamValidator() = default;
 
@@ -642,7 +642,7 @@ void ConstParamValidator::CheckBuffersAndMatrices(const Var* var) {
     }
 }
 
-Result<SuccessType> ConstParamValidator::Run() {
+void ConstParamValidator::Run() {
     auto instructions = this->mod_.Instructions();
 
     for (auto inst : instructions) {
@@ -658,19 +658,13 @@ Result<SuccessType> ConstParamValidator::Run() {
             CheckBuffersAndMatrices(var);
         }
     }
-
-    if (diagnostics_.ContainsErrors()) {
-        return Failure{diagnostics_.Str()};
-    }
-
-    return Success;
 }
 
 }  // namespace
 
-Result<SuccessType> ValidateConstParam(Module& mod) {
-    ConstParamValidator v(mod);
-    return v.Run();
+void ValidateConstParam(Module& mod, diag::List& diagnostics) {
+    ConstParamValidator v(mod, diagnostics);
+    v.Run();
 }
 
 }  // namespace tint::core::ir

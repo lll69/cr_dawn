@@ -28,6 +28,7 @@
 #include <utility>
 
 #include "src/tint/lang/core/intrinsic/dialect.h"
+#include "src/tint/lang/core/ir/const_param_validator.h"
 #include "src/tint/lang/core/ir/discard.h"
 #include "src/tint/lang/core/ir/exit_if.h"
 #include "src/tint/lang/core/ir/exit_switch.h"
