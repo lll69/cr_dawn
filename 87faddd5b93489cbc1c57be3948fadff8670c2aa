@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "daefe4c0_97bb6904",
+        "filename": "DEPS",
+        "patchSetId": 2
+      },
+      "lineNbr": 649,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2026-08-20T02:37:59Z",
+      "side": 1,
+      "message": "Is there a way to gate this on being on an RBE worker? As is, it means the linux toolchain will get pulled down for all devs on mac and windows?",
+      "revId": "87faddd5b93489cbc1c57be3948fadff8670c2aa",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
