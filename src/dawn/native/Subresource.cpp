@@ -65,7 +65,7 @@ Aspect ConvertViewAspect(const Format& format, wgpu::TextureAspect aspect) {
 }
 
 Aspect GetPlaneAspect(const Format& format, uint32_t planeIndex) {
-    wgpu::TextureAspect textureAspect;
+    wgpu::TextureAspect textureAspect{};
     switch (planeIndex) {
         case 0:
             textureAspect = wgpu::TextureAspect::Plane0Only;

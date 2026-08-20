@@ -914,7 +914,7 @@ struct State {
             auto* ddy = args[grad_idx + 1];
 
             // Wrap the ddx and ddy arguments in a constructor for the MSL `gradient` builtin type.
-            enum type::Gradient::Dim dim;
+            enum type::Gradient::Dim dim{};
             switch (tex_type->Dim()) {
                 case core::type::TextureDimension::k2d:
                 case core::type::TextureDimension::k2dArray:

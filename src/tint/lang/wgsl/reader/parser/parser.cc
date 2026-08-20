@@ -2533,7 +2533,7 @@ Maybe<const ast::Expression*> Parser::expression() {
 
         auto& t = peek();
         if (t.Is(Token::Type::kAndAnd) || t.Is(Token::Type::kOrOr)) {
-            core::BinaryOp op;
+            core::BinaryOp op{};
             if (t.Is(Token::Type::kAndAnd)) {
                 op = core::BinaryOp::kLogicalAnd;
             } else if (t.Is(Token::Type::kOrOr)) {
@@ -2619,7 +2619,7 @@ Maybe<const ast::Expression*> Parser::unary_expression() {
                         "prefix increment and decrement operators are not supported");
     }
 
-    core::UnaryOp op;
+    core::UnaryOp op{};
     if (t.Is(Token::Type::kMinusMinus)) {
         // Split the kMinusMinus token into two kMinus tokens.
         next();

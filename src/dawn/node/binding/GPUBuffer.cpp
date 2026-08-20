@@ -57,7 +57,7 @@ interop::Promise<void> GPUBuffer::mapAsync(Napi::Env env,
                                            std::optional<interop::GPUSize64> size) {
     // Convert the mapMode and reject with the TypeError if it happens.
     Converter conv(env, device_);
-    wgpu::MapMode mode;
+    wgpu::MapMode mode{};
     if (!conv(mode, modeIn)) {
         return {env, interop::kUnusedPromise};
     }

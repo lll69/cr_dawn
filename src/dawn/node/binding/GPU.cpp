@@ -286,7 +286,7 @@ interop::Interface<interop::WGSLLanguageFeatures> GPU::getWgslLanguageFeatures(N
         ~Features() override = default;
 
         bool has(Napi::Env env, std::string name) override {
-            interop::WGSLLanguageFeatureName feature;
+            interop::WGSLLanguageFeatureName feature{};
             if (!interop::Converter<interop::WGSLLanguageFeatureName>::FromString(name, feature)) {
                 return false;
             }
@@ -319,7 +319,7 @@ interop::Interface<interop::WGSLLanguageFeatures> GPU::getWgslLanguageFeatures(N
     Converter conv(env);
     for (size_t i = 0; i < supportedFeatures.featureCount; i++) {
         wgpu::WGSLLanguageFeatureName feature = DAWN_UNSAFE_TODO(supportedFeatures.features[i]);
-        interop::WGSLLanguageFeatureName wgslFeature;
+        interop::WGSLLanguageFeatureName wgslFeature{};
         if (conv(wgslFeature, feature)) {
             featureSet.emplace(wgslFeature);
         } else {

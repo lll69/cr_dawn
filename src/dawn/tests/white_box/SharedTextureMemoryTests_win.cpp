@@ -153,7 +153,7 @@ class Backend : public SharedTextureMemoryTestBackend {
                     native::d3d::GetDXGIAdapter(device.GetAdapter().Get());
 
                 ComPtr<ID3D11Device> d3d11Device;
-                D3D_FEATURE_LEVEL d3dFeatureLevel;
+                D3D_FEATURE_LEVEL d3dFeatureLevel = D3D_FEATURE_LEVEL_1_0_GENERIC;
                 ComPtr<ID3D11DeviceContext> d3d11DeviceContext;
                 HRESULT hr = ::D3D11CreateDevice(
                     dxgiAdapter.Get(), D3D_DRIVER_TYPE_UNKNOWN, nullptr, 0, nullptr, 0,

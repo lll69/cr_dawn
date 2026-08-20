@@ -658,7 +658,7 @@ ResultOrError<wgpu::BindGroup> CreateResource(const DawnRootCommandVisitor& repl
     std::vector<std::unique_ptr<wgpu::ExternalTextureBindingEntry>> externalTextureBindingEntries;
 
     for (const auto& entry : data.entries) {
-        VisitStatus status;
+        VisitStatus status{};
         DAWN_TRY_ASSIGN(status, std::visit(BindGroupEntryVisitor{replay, entries,
                                                                  externalTextureBindingEntries},
                                            entry));
@@ -691,7 +691,7 @@ ResultOrError<wgpu::BindGroupLayout> CreateResource(const DawnRootCommandVisitor
 
     for (const auto& entryVariant : data.entries) {
         wgpu::BindGroupLayoutEntry entry;
-        VisitStatus status;
+        VisitStatus status{};
         DAWN_TRY_ASSIGN(status,
                         std::visit(BindGroupLayoutEntryVisitor{entry, externalTextureBindingLayout},
                                    entryVariant));
@@ -914,7 +914,7 @@ ResultOrError<wgpu::RenderBundle> CreateResource(const DawnRootCommandVisitor& r
     };
     wgpu::RenderBundleEncoder encoder = device.CreateRenderBundleEncoder(&desc);
     DawnRenderBundleVisitor visitor{replay, encoder};
-    VisitStatus status;
+    VisitStatus status{};
     DAWN_TRY_ASSIGN(status, ProcessRenderBundleCommands(data.readHead, &visitor));
     DAWN_ASSERT(status == VisitStatus::Continue);
 
@@ -1398,7 +1398,7 @@ ResultOrError<wgpu::CommandBuffer> CreateResource(const DawnRootCommandVisitor& 
     };
     wgpu::CommandEncoder encoder = device.CreateCommandEncoder(&desc);
     DawnEncoderVisitor visitor{replay, encoder, device};
-    VisitStatus status;
+    VisitStatus status{};
     DAWN_TRY_ASSIGN(status, ProcessEncoderCommands(data.readHead, &visitor));
     DAWN_ASSERT(status == VisitStatus::Continue);
     return {encoder.Finish()};

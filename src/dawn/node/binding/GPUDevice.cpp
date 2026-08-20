@@ -357,7 +357,7 @@ interop::Interface<interop::GPUTexture> GPUDevice::createTexture(
     }
 
     wgpu::TextureBindingViewDimension texture_binding_view_dimension_desc{};
-    wgpu::TextureViewDimension texture_binding_view_dimension;
+    wgpu::TextureViewDimension texture_binding_view_dimension{};
     if (descriptor.textureBindingViewDimension.has_value() &&
         conv(texture_binding_view_dimension, descriptor.textureBindingViewDimension)) {
         texture_binding_view_dimension_desc.textureBindingViewDimension =
@@ -648,7 +648,7 @@ interop::Promise<interop::Interface<interop::GPUDeviceLostInfo>> GPUDevice::getL
 }
 
 void GPUDevice::pushErrorScope(Napi::Env env, interop::GPUErrorFilter filter) {
-    wgpu::ErrorFilter f;
+    wgpu::ErrorFilter f{};
     switch (filter) {
         case interop::GPUErrorFilter::kOutOfMemory:
             f = wgpu::ErrorFilter::OutOfMemory;

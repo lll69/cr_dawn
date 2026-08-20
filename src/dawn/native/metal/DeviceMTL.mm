@@ -275,7 +275,7 @@ ResultOrError<Ref<SharedTextureMemoryBase>> Device::ImportSharedTextureMemoryImp
     UnpackedPtr<SharedTextureMemoryDescriptor> unpacked;
     DAWN_TRY_ASSIGN(unpacked, ValidateAndUnpack(baseDescriptor));
 
-    wgpu::SType type;
+    wgpu::SType type = wgpu::SType::SharedTextureMemoryIOSurfaceDescriptor;
     DAWN_TRY_ASSIGN(type,
                     (unpacked.ValidateBranches<Branch<SharedTextureMemoryIOSurfaceDescriptor>>()));
     DAWN_ASSERT(type == wgpu::SType::SharedTextureMemoryIOSurfaceDescriptor);
@@ -293,7 +293,7 @@ ResultOrError<Ref<SharedFenceBase>> Device::ImportSharedFenceImpl(
     UnpackedPtr<SharedFenceDescriptor> unpacked;
     DAWN_TRY_ASSIGN(unpacked, ValidateAndUnpack(baseDescriptor));
 
-    wgpu::SType type;
+    wgpu::SType type = wgpu::SType::SharedFenceMTLSharedEventDescriptor;
     DAWN_TRY_ASSIGN(type,
                     (unpacked.ValidateBranches<Branch<SharedFenceMTLSharedEventDescriptor>>()));
     DAWN_ASSERT(type == wgpu::SType::SharedFenceMTLSharedEventDescriptor);

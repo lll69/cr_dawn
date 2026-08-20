@@ -1168,7 +1168,7 @@ struct State {
         function_args.Push(texture);
 
         // Determine which SPIR-V function to use, and add the Lod argument if needed.
-        enum spirv::BuiltinFn function;
+        enum spirv::BuiltinFn function{};
         if (texture_ty->GetMultisampled() == type::Multisampled::kMultisampled ||
             texture_ty->GetTexelFormat() != core::TexelFormat::kUndefined) {
             function = spirv::BuiltinFn::kImageQuerySize;
@@ -1246,7 +1246,7 @@ struct State {
         function_args.Push(texture);
 
         // Determine which SPIR-V function to use, and add the Lod argument if needed.
-        enum spirv::BuiltinFn function;
+        enum spirv::BuiltinFn function{};
         if (texture_ty->GetMultisampled() == type::Multisampled::kMultisampled ||
             texture_ty->GetTexelFormat() != core::TexelFormat::kUndefined) {
             function = spirv::BuiltinFn::kImageQuerySize;

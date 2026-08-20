@@ -240,7 +240,7 @@ TEST_P(MaxLimitTests, MaxBufferBindingSize) {
         bufDesc.usage = usage | wgpu::BufferUsage::CopyDst;
         wgpu::Buffer buffer = device.CreateBuffer(&bufDesc);
 
-        wgpu::ErrorType oomResult;
+        wgpu::ErrorType oomResult = wgpu::ErrorType::NoError;
         device.PopErrorScope(wgpu::CallbackMode::AllowProcessEvents,
                              [&oomResult](wgpu::PopErrorScopeStatus, wgpu::ErrorType type,
                                           wgpu::StringView) { oomResult = type; });

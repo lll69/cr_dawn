@@ -111,7 +111,7 @@ bool TraverseExpressions(const Expression* root, CALLBACK&& callback) {
         const Expression* expr = p.expr;
 
         if (auto* filtered = expr->template As<EXPR_TYPE>()) {
-            TraverseAction result;
+            TraverseAction result{};
             if constexpr (kHasDepthArg) {
                 result = callback(filtered, p.depth);
             } else {

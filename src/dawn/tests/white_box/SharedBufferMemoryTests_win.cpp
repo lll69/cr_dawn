@@ -107,7 +107,7 @@ class ExistingD3D12ResourceBackend : public SharedBufferMemoryTestBackend {
                                                       uint32_t initializationData = 0) override {
         ComPtr<ID3D12Device> d3d12Device = CreateD3D12Device(device);
 
-        D3D12_HEAP_TYPE d3d12HeapType;
+        D3D12_HEAP_TYPE d3d12HeapType = D3D12_HEAP_TYPE_DEFAULT;
 
         if (usages & wgpu::BufferUsage::MapWrite) {
             d3d12HeapType = D3D12_HEAP_TYPE_UPLOAD;
@@ -182,7 +182,7 @@ class ExistingD3D12ResourceBackend : public SharedBufferMemoryTestBackend {
     ComPtr<ID3D12Resource> CreateD3D12Buffer(ID3D12Device* device,
                                              D3D12_HEAP_PROPERTIES heapProperties,
                                              uint32_t bufferSize = kBufferSize) {
-        D3D12_RESOURCE_STATES initialResourceState;
+        D3D12_RESOURCE_STATES initialResourceState{};
         D3D12_RESOURCE_FLAGS resourceFlags = D3D12_RESOURCE_FLAG_NONE;
         switch (heapProperties.Type) {
             case D3D12_HEAP_TYPE_UPLOAD:

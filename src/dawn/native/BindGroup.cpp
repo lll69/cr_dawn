@@ -94,7 +94,7 @@ MaybeError ValidateBufferBinding(const DeviceBase* device,
                     "Binding range (offset: %u, size: %u) doesn't fit in the size (%u) of %s.",
                     entry.offset, bufferSize, bindingSize, entry.buffer);
 
-    wgpu::BufferUsage requiredUsage;
+    wgpu::BufferUsage requiredUsage{};
     uint64_t requiredBindingAlignment = 0;
     switch (layout.type) {
         case wgpu::BufferBindingType::Uniform:
@@ -237,7 +237,7 @@ MaybeError ValidateSampledTextureBinding(DeviceBase* device,
                     "Sample count (%u) of %s doesn't match expectation (multisampled: %d).",
                     texture->GetSampleCount(), texture, layout.multisampled);
 
-    SampleTypeBit requiredType;
+    SampleTypeBit requiredType{};
     if (layout.sampleType == kInternalResolveAttachmentSampleType) {
         // If the binding's sample type is kInternalResolveAttachmentSampleType,
         // then the supported types must contain float.

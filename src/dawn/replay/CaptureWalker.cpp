@@ -64,7 +64,7 @@ namespace {
     }
 
 MaybeError Deserialize(ReadHead& readHead, BindGroupLayoutEntryVariant* out) {
-    schema::BindGroupLayoutEntryType type;
+    schema::BindGroupLayoutEntryType type{};
     DAWN_TRY(Deserialize(readHead, &type));
     switch (type) {
         DAWN_REPLAY_BINDING_GROUP_LAYOUT_ENTRY_TYPES(DAWN_REPLAY_BINDGROUPLAYOUT_DESERIALIZE_CASE)
@@ -300,7 +300,7 @@ VisitResult SkipRenderBundleCommands(ReadHead* readHead) {
 
 VisitResult ProcessEncoderCommands(ReadHead* readHead, EncoderVisitor* visitor) {
     while (!readHead->IsDone()) {
-        schema::CommandBufferCommand cmd;
+        schema::CommandBufferCommand cmd{};
         DAWN_TRY(Deserialize(*readHead, &cmd));
 
         switch (cmd) {
@@ -380,12 +380,12 @@ MaybeError CaptureWalker::Walk(RootCommandVisitor& visitor,
     visitor.SetContentReadHead(contentReadHead);
 
     while (!readHead->IsDone()) {
-        schema::RootCommand cmd;
+        schema::RootCommand cmd{};
         DAWN_TRY(Deserialize(*readHead, &cmd));
 
         RootCommandVariant v;
         DAWN_TRY(DeserializeRootCommand(*readHead, cmd, &v));
-        VisitStatus status;
+        VisitStatus status{};
         DAWN_TRY_ASSIGN(status, std::visit(visitor, v));
         if (status == VisitStatus::Stop) {
             break;

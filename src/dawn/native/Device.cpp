@@ -820,7 +820,7 @@ Future DeviceBase::APIPopErrorScope(const WGPUPopErrorScopeCallbackInfo& callbac
             WGPUPopErrorScopeStatus status = completionType == EventCompletionType::Ready
                                                  ? WGPUPopErrorScopeStatus_Success
                                                  : WGPUPopErrorScopeStatus_CallbackCancelled;
-            WGPUErrorType type;
+            WGPUErrorType type = WGPUErrorType_NoError;
             WGPUStringView message = kEmptyOutputStringView;
             if (mScope) {
                 // Resolve errors from async tasks
@@ -1946,7 +1946,7 @@ void DeviceBase::APIInjectError(wgpu::ErrorType type, StringView message) {
 }
 
 void DeviceBase::APIValidateTextureDescriptor(const TextureDescriptor* descriptorOrig) {
-    AllowMultiPlanarTextureFormat allowMultiPlanar;
+    AllowMultiPlanarTextureFormat allowMultiPlanar{};
     if (HasFeature(Feature::MultiPlanarFormatExtendedUsages)) {
         allowMultiPlanar = AllowMultiPlanarTextureFormat::Yes;
     } else {
@@ -2348,7 +2348,7 @@ ResultOrError<Ref<TextureBase>> DeviceBase::CreateTexture(const TextureDescripto
 
     UnpackedPtr<TextureDescriptor> descriptor;
     if (IsValidationEnabled()) {
-        AllowMultiPlanarTextureFormat allowMultiPlanar;
+        AllowMultiPlanarTextureFormat allowMultiPlanar{};
         if (HasFeature(Feature::MultiPlanarFormatExtendedUsages)) {
             allowMultiPlanar = AllowMultiPlanarTextureFormat::SingleLayerOnly;
         } else {

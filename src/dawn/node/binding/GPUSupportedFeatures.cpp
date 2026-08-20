@@ -45,7 +45,7 @@ GPUSupportedFeatures::GPUSupportedFeatures(Napi::Env env,
     // may be native-only extension, Dawn-specific or other special cases.
     for (uint32_t i = 0; i < supportedFeatures.featureCount; ++i) {
         wgpu::FeatureName feature = DAWN_UNSAFE_TODO(supportedFeatures.features[i]);
-        interop::GPUFeatureName gpuFeature;
+        interop::GPUFeatureName gpuFeature{};
         if (conv(gpuFeature, feature)) {
             enabled_.emplace(gpuFeature);
         }
@@ -53,7 +53,7 @@ GPUSupportedFeatures::GPUSupportedFeatures(Napi::Env env,
 }
 
 bool GPUSupportedFeatures::has(Napi::Env, std::string name) {
-    interop::GPUFeatureName feature;
+    interop::GPUFeatureName feature{};
     if (!interop::Converter<interop::GPUFeatureName>::FromString(name, feature)) {
         return false;
     }

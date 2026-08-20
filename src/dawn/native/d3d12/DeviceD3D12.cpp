@@ -247,7 +247,7 @@ ComPtr<ID3D12CommandQueue> Device::GetD3D12CommandQueue() const {
 ResultOrError<ComPtr<ID3D11On12Device>> Device::GetOrCreateD3D11On12DeviceInternal() {
     if (mD3d11On12Device == nullptr) {
         ComPtr<ID3D11Device> d3d11Device;
-        D3D_FEATURE_LEVEL d3dFeatureLevel;
+        D3D_FEATURE_LEVEL d3dFeatureLevel = D3D_FEATURE_LEVEL_1_0_GENERIC;
         IUnknown* const iUnknownQueue = ToBackend(GetQueue())->GetCommandQueue();
         DAWN_TRY(CheckHRESULT(
             GetFunctions()->d3d11on12CreateDevice(mD3d12Device.Get(), 0, nullptr, 0, &iUnknownQueue,
@@ -472,7 +472,7 @@ ResultOrError<Ref<SharedBufferMemoryBase>> Device::ImportSharedBufferMemoryImpl(
     UnpackedPtr<SharedBufferMemoryDescriptor> unpacked;
     DAWN_TRY_ASSIGN(unpacked, ValidateAndUnpack(descriptor));
 
-    wgpu::SType type;
+    wgpu::SType type = wgpu::SType::SharedBufferMemoryD3D12ResourceDescriptor;
     DAWN_TRY_ASSIGN(
         type, (unpacked.ValidateBranches<Branch<SharedBufferMemoryD3D12ResourceDescriptor>,
                                          Branch<SharedBufferMemoryFromWindowsHandleDescriptor>>()));
@@ -501,7 +501,7 @@ ResultOrError<Ref<SharedTextureMemoryBase>> Device::ImportSharedTextureMemoryImp
     UnpackedPtr<SharedTextureMemoryDescriptor> unpacked;
     DAWN_TRY_ASSIGN(unpacked, ValidateAndUnpack(descriptor));
 
-    wgpu::SType type;
+    wgpu::SType type = wgpu::SType::SharedTextureMemoryDXGISharedHandleDescriptor;
     DAWN_TRY_ASSIGN(
         type, (unpacked.ValidateBranches<Branch<SharedTextureMemoryDXGISharedHandleDescriptor>,
                                          Branch<SharedTextureMemoryD3D12ResourceDescriptor>>()));
@@ -531,7 +531,7 @@ ResultOrError<Ref<SharedFenceBase>> Device::ImportSharedFenceImpl(
     UnpackedPtr<SharedFenceDescriptor> unpacked;
     DAWN_TRY_ASSIGN(unpacked, ValidateAndUnpack(descriptor));
 
-    wgpu::SType type;
+    wgpu::SType type = wgpu::SType::SharedFenceDXGISharedHandleDescriptor;
     DAWN_TRY_ASSIGN(type,
                     (unpacked.ValidateBranches<Branch<SharedFenceDXGISharedHandleDescriptor>>()));
 

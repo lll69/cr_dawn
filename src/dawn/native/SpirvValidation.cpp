@@ -39,7 +39,7 @@ MaybeError ValidateSpirv(LogEmitter* logEmitter, Span<const uint32_t> spirv, boo
     spirvTools.SetMessageConsumer([logEmitter](spv_message_level_t level, const char*,
                                                const spv_position_t& position,
                                                const char* message) {
-        wgpu::LoggingType wgpuLogLevel;
+        wgpu::LoggingType wgpuLogLevel{};
         switch (level) {
             case SPV_MSG_FATAL:
             case SPV_MSG_INTERNAL_ERROR:

@@ -94,7 +94,7 @@ std::tuple<ComponentType, CompositionType> CalculateComponentAndComposition(
         [&](const core::type::U32*) { return ComponentType::kU32; },  //
         TINT_ICE_ON_NO_MATCH);
 
-    CompositionType compositionType;
+    CompositionType compositionType{};
     if (auto* vec = type->As<core::type::Vector>()) {
         switch (vec->Width()) {
             case 2: {

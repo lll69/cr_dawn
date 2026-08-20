@@ -243,7 +243,7 @@ void GenerateTextureBuiltinFromUniformData(
 
         // Register that the query needs to be emulated and get the offset in the UBO where the data
         // will be passed.
-        TextureQuery textureQuery;
+        TextureQuery textureQuery{};
         switch (query.type) {
             case EntryPointMetadata::TextureMetadataQuery::TextureQueryType::TextureNumLevels:
                 textureQuery = TextureQuery::NumLevels;

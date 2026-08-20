@@ -127,7 +127,7 @@ MaybeError BlitBufferToDepthTexture::Blit(wgpu::Device device,
 
     wgpu::BindGroupLayout bgl = pipeline.GetBindGroupLayout(0);
 
-    wgpu::TextureViewDimension viewDimension;
+    wgpu::TextureViewDimension viewDimension{};
     uint32_t baseDepth = 0;
     uint32_t baseArray = 0;
     uint32_t depthStep = 0;

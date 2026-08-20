@@ -150,7 +150,7 @@ class ResourceTableValidationTest : public ValidationTest {
 
         switch (mutator) {
             case Mutator::Update: {
-                wgpu::Status status;
+                wgpu::Status status{};
                 if (success) {
                     status = table.Update(0, resource);
                 } else {

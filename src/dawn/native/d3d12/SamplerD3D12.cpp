@@ -57,7 +57,7 @@ Ref<Sampler> Sampler::Create(Device* device, const SamplerDescriptor* descriptor
 
 Sampler::Sampler(Device* device, const SamplerDescriptor* descriptor)
     : SamplerBase(device, descriptor) {
-    D3D12_FILTER_TYPE minFilter;
+    D3D12_FILTER_TYPE minFilter{};
     switch (descriptor->minFilter) {
         case wgpu::FilterMode::Nearest:
             minFilter = D3D12_FILTER_TYPE_POINT;
@@ -69,7 +69,7 @@ Sampler::Sampler(Device* device, const SamplerDescriptor* descriptor)
             DAWN_UNREACHABLE();
     }
 
-    D3D12_FILTER_TYPE magFilter;
+    D3D12_FILTER_TYPE magFilter{};
     switch (descriptor->magFilter) {
         case wgpu::FilterMode::Nearest:
             magFilter = D3D12_FILTER_TYPE_POINT;
@@ -81,7 +81,7 @@ Sampler::Sampler(Device* device, const SamplerDescriptor* descriptor)
             DAWN_UNREACHABLE();
     }
 
-    D3D12_FILTER_TYPE mipmapFilter;
+    D3D12_FILTER_TYPE mipmapFilter{};
     switch (descriptor->mipmapFilter) {
         case wgpu::MipmapFilterMode::Nearest:
             mipmapFilter = D3D12_FILTER_TYPE_POINT;

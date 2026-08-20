@@ -110,7 +110,7 @@ void EncodeComputePass(const DawnProcTable& wgpu,
         wgpu.commandEncoderBeginComputePass(innerEncoder, &passDescriptor);
 
     size_t nextDispatchNumber = 0;
-    Command type;
+    Command type{};
     while (commands.NextCommandId(&type)) {
         switch (type) {
             case Command::EndComputePass: {
@@ -255,7 +255,7 @@ void EncodeRenderPass(const Device* device,
     WGPURenderPassEncoder passEncoder =
         wgpu.commandEncoderBeginRenderPass(innerEncoder, &passDescriptor);
 
-    Command type;
+    Command type{};
     while (commands.NextCommandId(&type)) {
         switch (type) {
             case Command::EndRenderPass: {
@@ -447,7 +447,7 @@ void EncodeRenderPass(const Device* device,
 MaybeError GatherReferencedResourcesFromComputePass(CaptureContext& captureContext,
                                                     CommandIterator& commands,
                                                     CommandBufferResourceUsages& usedResources) {
-    Command type;
+    Command type{};
     while (commands.NextCommandId(&type)) {
         switch (type) {
             case Command::EndComputePass: {
@@ -490,7 +490,7 @@ MaybeError GatherReferencedResourcesFromComputePass(CaptureContext& captureConte
 MaybeError GatherReferencedResourcesFromRenderPass(CaptureContext& captureContext,
                                                    CommandIterator& commands,
                                                    CommandBufferResourceUsages& usedResources) {
-    Command type;
+    Command type{};
     while (commands.NextCommandId(&type)) {
         switch (type) {
             case Command::EndRenderPass: {
@@ -529,7 +529,7 @@ void CaptureTimestampWriteCommand(CaptureContext& captureContext, CommandIterato
 }
 
 MaybeError CaptureComputePass(CaptureContext& captureContext, CommandIterator& commands) {
-    Command type;
+    Command type{};
     while (commands.NextCommandId(&type)) {
         switch (type) {
             case Command::EndComputePass: {
@@ -590,7 +590,7 @@ MaybeError CaptureComputePass(CaptureContext& captureContext, CommandIterator& c
 }
 
 MaybeError CaptureRenderPass(CaptureContext& captureContext, CommandIterator& commands) {
-    Command type;
+    Command type{};
     while (commands.NextCommandId(&type)) {
         switch (type) {
             case Command::EndRenderPass: {
@@ -723,7 +723,7 @@ MaybeError CommandBuffer::AddReferenced(CaptureContext& captureContext) {
     CommandBufferResourceUsages usedResources;
 
     CommandIterator& commands = mCommands;
-    Command type;
+    Command type{};
     while (commands.NextCommandId(&type)) {
         switch (type) {
             case Command::BeginComputePass: {
@@ -840,7 +840,7 @@ schema::RenderPassDepthStencilAttachment ToSchema(
 
 MaybeError CommandBuffer::CaptureCreationParameters(CaptureContext& captureContext) {
     CommandIterator& commands = mCommands;
-    Command type;
+    Command type{};
     while (commands.NextCommandId(&type)) {
         switch (type) {
             case Command::CopyBufferToBuffer: {
@@ -1016,7 +1016,7 @@ ResultOrError<WGPUCommandBuffer> CommandBuffer::Encode() {
     PassIndex nextComputePassNumber{0u};
     PassIndex nextRenderPassNumber{0u};
 
-    Command type;
+    Command type{};
     while (mCommands.NextCommandId(&type)) {
         switch (type) {
             case Command::BeginComputePass: {

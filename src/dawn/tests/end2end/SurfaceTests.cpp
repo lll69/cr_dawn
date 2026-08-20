@@ -569,7 +569,7 @@ TEST_P(SurfaceTests, PresentWithoutGet) {
 
     surface.Configure(&config);
 
-    wgpu::Status presentStatus;
+    wgpu::Status presentStatus{};
     ASSERT_DEVICE_ERROR(presentStatus = surface.Present());
     ASSERT_EQ(wgpu::Status::Success, presentStatus);
 }

@@ -126,7 +126,7 @@ class TextureBuiltinTest : public SpirvWriterTestWithParam<TextureBuiltinTestCas
             case kDepthMultisampledTexture:
                 return ty.depth_multisampled_texture(dim);
             case kStorageTexture:
-                core::TexelFormat format;
+                core::TexelFormat format{};
                 switch (texel_type) {
                     case kF32:
                         format = core::TexelFormat::kR32Float;

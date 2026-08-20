@@ -764,7 +764,7 @@ ResultOrError<Ref<ComputePipelineBase>> GetOrCreateTextureToBufferPipeline(
     ShaderModuleDescriptor shaderModuleDesc = {};
     shaderModuleDesc.nextInChain = &wgslDesc;
 
-    wgpu::TextureSampleType textureSampleType;
+    wgpu::TextureSampleType textureSampleType{};
     std::string shader;
 
     auto AppendFloatTextureHead = [&]() {
@@ -1084,7 +1084,7 @@ MaybeError BlitTextureToBuffer(DeviceBase* device,
                                const BlockExtent3D& copyExtent) {
     DAWN_ASSERT(!src.texture->GetFormat().isCompressed);
 
-    wgpu::TextureViewDimension textureViewDimension;
+    wgpu::TextureViewDimension textureViewDimension{};
     {
         if (!device->HasFlexibleTextureViews()) {
             textureViewDimension = src.texture->GetCompatibilityTextureBindingViewDimension();

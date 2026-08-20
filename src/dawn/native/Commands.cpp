@@ -43,7 +43,7 @@ namespace dawn::native {
 void FreeCommands(CommandIterator* commands) {
     commands->Reset();
 
-    Command type;
+    Command type{};
     while (commands->NextCommandId(&type)) {
         switch (type) {
             case Command::BeginComputePass: {

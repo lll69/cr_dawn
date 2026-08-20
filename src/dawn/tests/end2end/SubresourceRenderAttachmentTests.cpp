@@ -125,7 +125,7 @@ class SubresourceRenderAttachmentTest : public DawnTest {
         constexpr uint32_t kArrayLayerCount = 5;
         constexpr uint32_t kMipLevelCount = 4;
 
-        wgpu::TextureFormat format;
+        wgpu::TextureFormat format{};
         switch (type) {
             case Type::Color:
                 format = wgpu::TextureFormat::RGBA8Unorm;

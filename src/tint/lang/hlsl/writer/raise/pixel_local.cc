@@ -74,7 +74,7 @@ struct State {
             if (iter == options.attachments.end()) {
                 TINT_IR_ICE(ir) << "missing options for member at index " << mem->Index();
             }
-            core::TexelFormat texel_format;
+            core::TexelFormat texel_format{};
             switch (iter->second.format) {
                 case PixelLocalAttachment::TexelFormat::kR32Sint:
                     texel_format = core::TexelFormat::kR32Sint;
