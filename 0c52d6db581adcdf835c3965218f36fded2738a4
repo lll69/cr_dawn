@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "806e0d63_3d8aacbf",
+        "filename": ".gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2026-08-20T02:32:09Z",
+      "side": 1,
+      "message": "This path does not appear in the Dawn DEPS file?",
+      "revId": "0c52d6db581adcdf835c3965218f36fded2738a4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
