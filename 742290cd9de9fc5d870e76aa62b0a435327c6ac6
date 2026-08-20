@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01d2692d_807b50ae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-20T11:58:34Z",
+      "side": 1,
+      "message": "LGTM. Loko PTAL as well!",
+      "revId": "742290cd9de9fc5d870e76aa62b0a435327c6ac6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e2e694e_cdb51d4f",
+        "filename": "generator/dawn_json_generator.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1781,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-20T11:58:34Z",
+      "side": 1,
+      "message": "[1]",
+      "revId": "742290cd9de9fc5d870e76aa62b0a435327c6ac6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b57d53e_c24a2acc",
+        "filename": "generator/dawn_json_generator.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1788,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-20T11:58:34Z",
+      "side": 1,
+      "message": "nit: this can be moved to [1] now.",
+      "revId": "742290cd9de9fc5d870e76aa62b0a435327c6ac6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
