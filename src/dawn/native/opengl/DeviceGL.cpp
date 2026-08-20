@@ -68,7 +68,7 @@ void KHRONOS_APIENTRY OnGLDebugMessage(GLenum source,
                                        GLsizei length,
                                        const GLchar* message,
                                        const void* userParam) {
-    const char* sourceText;
+    const char* sourceText = nullptr;
     switch (source) {
         case GL_DEBUG_SOURCE_API:
             sourceText = "OpenGL";
@@ -93,7 +93,7 @@ void KHRONOS_APIENTRY OnGLDebugMessage(GLenum source,
             break;
     }
 
-    const char* severityText;
+    const char* severityText = nullptr;
     switch (severity) {
         case GL_DEBUG_SEVERITY_HIGH:
             severityText = "High";
@@ -403,13 +403,13 @@ ResultOrError<Ref<TextureBase>> Device::CreateTextureWrappingEGLImageImpl(
     // EGL_KHR_image_base.
     DAWN_ASSERT(GetEGL(false).HasExt(EGLExt::ImageBase));
 
-    GLuint tex;
+    GLuint tex = 0;
     DAWN_GL_TRY(gl, GenTextures(1, &tex));
     DAWN_GL_TRY(gl, BindTexture(GL_TEXTURE_2D, tex));
     DAWN_GL_TRY(gl, EGLImageTargetTexture2DOES(GL_TEXTURE_2D, image));
     DAWN_GL_TRY(gl, TexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAX_LEVEL, 0));
 
-    GLint width, height;
+    GLint width = 0, height = 0;
     DAWN_GL_TRY(gl, GetTexLevelParameteriv(GL_TEXTURE_2D, 0, GL_TEXTURE_WIDTH, &width));
     DAWN_GL_TRY(gl, GetTexLevelParameteriv(GL_TEXTURE_2D, 0, GL_TEXTURE_HEIGHT, &height));
 
@@ -466,7 +466,7 @@ ResultOrError<Ref<TextureBase>> Device::CreateTextureWrappingGLTextureImpl(
 
     DAWN_GL_TRY(gl, BindTexture(GL_TEXTURE_2D, texture));
 
-    GLint width, height;
+    GLint width = 0, height = 0;
     DAWN_GL_TRY(gl, GetTexLevelParameteriv(GL_TEXTURE_2D, 0, GL_TEXTURE_WIDTH, &width));
     DAWN_GL_TRY(gl, GetTexLevelParameteriv(GL_TEXTURE_2D, 0, GL_TEXTURE_HEIGHT, &height));
 

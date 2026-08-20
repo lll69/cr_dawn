@@ -241,8 +241,8 @@ void IndirectDrawMetadata::AddIndexedIndirectDraw(wgpu::IndexFormat indexFormat,
                                                   uint64_t indirectOffset,
                                                   bool duplicateBaseVertexInstance,
                                                   DrawIndexedIndirectCmd* cmd) {
-    uint64_t numIndexBufferElements;
-    uint64_t indexBufferOffsetInElements;
+    uint64_t numIndexBufferElements = 0;
+    uint64_t indexBufferOffsetInElements = 0;
     switch (indexFormat) {
         case wgpu::IndexFormat::Uint16:
             numIndexBufferElements = indexBufferSize / 2;

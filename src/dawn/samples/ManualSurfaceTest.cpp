@@ -192,8 +192,8 @@ bool IsSameConfig(const wgpu::SurfaceConfiguration& a, const wgpu::SurfaceConfig
 void OnKeyPress(GLFWwindow* window, int key, int, int action, int);
 
 void SyncFromWindow(WindowData* data) {
-    int width;
-    int height;
+    int width = 0;
+    int height = 0;
     glfwGetFramebufferSize(data->window, &width, &height);
 
     data->targetConfig.width = std::max(1u, static_cast<uint32_t>(width) / data->divisor);

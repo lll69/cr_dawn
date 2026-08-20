@@ -83,7 +83,7 @@ MaybeError PipelineCache::SerializeToBlobImpl(Blob* blob) {
         return {};
     }
 
-    size_t bufferSize;
+    size_t bufferSize = 0;
     DAWN_TRY(CheckVkSuccess(
         mDevice->fn.GetPipelineCacheData(mDevice->GetVkDevice(), mHandle, &bufferSize, nullptr),
         "GetPipelineCacheData"));

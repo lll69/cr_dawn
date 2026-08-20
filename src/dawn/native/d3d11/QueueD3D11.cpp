@@ -720,7 +720,7 @@ MaybeError DelayFlushQueue::CheckPendingQueries(
     // TODO(416736350): Consider using a binary search.
     size_t completedQueriesCount = 0;
     for (size_t i = 0; i < mPendingQueries.size(); ++i) {
-        bool done;
+        bool done = false;
         DAWN_TRY_ASSIGN(
             done, IsQueryCompleted(commandContext, /*requireFlush=*/false, &mPendingQueries[i]));
         if (!done) {
@@ -800,7 +800,7 @@ ResultOrError<ExecutionSerial> DelayFlushQueue::WaitForQueueSerialImpl(Execution
     DAWN_ASSERT(it != mPendingQueries.end());
     DAWN_ASSERT(it->Serial() == waitSerial);
 
-    bool done;
+    bool done = false;
     DAWN_TRY_ASSIGN(done, IsQueryCompleted(&commandContext, /*requireFlush=*/false, &(*it)));
     if (timeout == Nanoseconds(0u)) {
         if (!done) {
@@ -863,7 +863,7 @@ ResultOrError<bool> DelayFlushQueue::IsQueryCompleted(
     const ScopedCommandRecordingContext* commandContext,
     bool requireFlush,
     EventQuery* eventQuery) {
-    BOOL done;
+    BOOL done = 0;
 
     // If the GetData() calls count is 100 we will flush the commands. This is to avoid infinity
     // loop when the application uses device.Tick() in a busy wait. The number 100 is arbitrarily

@@ -448,7 +448,7 @@ MaybeError ReadContentIntoBuffer(ReadHead& readHead,
                                  wgpu::Buffer buffer,
                                  uint64_t bufferOffset,
                                  uint64_t size) {
-    const uint32_t* data;
+    const uint32_t* data = nullptr;
     DAWN_TRY_ASSIGN(data, readHead.GetData(checked_cast<size_t>(size)));
 
     device.GetQueue().WriteBuffer(buffer, bufferOffset, data, checked_cast<size_t>(size));
@@ -461,7 +461,7 @@ MaybeError ReadContentIntoTexture(const DawnRootCommandVisitor& replay,
                                   const schema::RootCommandWriteTextureCmdData& cmdData) {
     const uint64_t dataSize = (cmdData.dataSize + 3) & ~3u;
 
-    const uint32_t* data;
+    const uint32_t* data = nullptr;
     DAWN_TRY_ASSIGN(data, readHead.GetData(checked_cast<size_t>(dataSize)));
 
     wgpu::TexelCopyTextureInfo dst = ToWGPU(replay, cmdData.destination);
@@ -493,7 +493,7 @@ MaybeError InitializeTexture(const DawnRootCommandVisitor& replay,
                              const schema::RootCommandInitTextureCmdData& cmdData) {
     const uint64_t dataSize = (cmdData.dataSize + 3) & ~3u;
 
-    const uint32_t* data;
+    const uint32_t* data = nullptr;
     DAWN_TRY_ASSIGN(data, readHead.GetData(checked_cast<size_t>(dataSize)));
 
     wgpu::TexelCopyTextureInfo dst = ToWGPU(replay, cmdData.destination);

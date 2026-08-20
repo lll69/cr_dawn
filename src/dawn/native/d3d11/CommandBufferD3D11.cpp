@@ -606,7 +606,7 @@ MaybeError CommandBuffer::ExecuteComputePass(
                                           commandContext->GetInternalUniformBuffer(), 0));
                 }
 
-                ID3D11Buffer* d3dBuffer;
+                ID3D11Buffer* d3dBuffer = nullptr;
                 DAWN_TRY_ASSIGN(d3dBuffer,
                                 indirectBuffer->GetD3D11NonConstantBuffer(commandContext));
                 commandContext->GetD3D11DeviceContext3()->DispatchIndirect(
@@ -827,7 +827,7 @@ MaybeError CommandBuffer::ExecuteRenderPass(
                                           immediates.GetFirstIndexContentStartOffset()));
                 }
 
-                ID3D11Buffer* d3dBuffer;
+                ID3D11Buffer* d3dBuffer = nullptr;
                 DAWN_TRY_ASSIGN(d3dBuffer,
                                 indirectBuffer->GetD3D11NonConstantBuffer(commandContext));
                 commandContext->GetD3D11DeviceContext3()->DrawInstancedIndirect(
@@ -861,7 +861,7 @@ MaybeError CommandBuffer::ExecuteRenderPass(
                                           immediates.GetFirstIndexContentStartOffset()));
                 }
 
-                ID3D11Buffer* d3dBuffer;
+                ID3D11Buffer* d3dBuffer = nullptr;
                 DAWN_TRY_ASSIGN(d3dBuffer,
                                 indirectBuffer->GetD3D11NonConstantBuffer(commandContext));
                 commandContext->GetD3D11DeviceContext3()->DrawIndexedInstancedIndirect(
@@ -899,7 +899,7 @@ MaybeError CommandBuffer::ExecuteRenderPass(
                 UINT indexBufferBaseOffset = checked_cast<UINT>(cmd->offset);
                 DXGI_FORMAT indexBufferFormat = DXGIIndexFormat(cmd->format);
 
-                ID3D11Buffer* d3dBuffer;
+                ID3D11Buffer* d3dBuffer = nullptr;
                 DAWN_TRY_ASSIGN(d3dBuffer, ToGPUUsableBuffer(cmd->buffer.Get())
                                                ->GetD3D11NonConstantBuffer(commandContext));
                 commandContext->GetD3D11DeviceContext3()->IASetIndexBuffer(
@@ -910,7 +910,7 @@ MaybeError CommandBuffer::ExecuteRenderPass(
 
             case Command::SetVertexBuffer: {
                 SetVertexBufferCmd* cmd = iter->NextCommand<SetVertexBufferCmd>();
-                ID3D11Buffer* d3dBuffer;
+                ID3D11Buffer* d3dBuffer = nullptr;
                 DAWN_TRY_ASSIGN(d3dBuffer, ToGPUUsableBuffer(cmd->buffer.Get())
                                                ->GetD3D11NonConstantBuffer(commandContext));
                 vertexBufferTracker.OnSetVertexBuffer(cmd->slot, d3dBuffer, cmd->offset);

@@ -163,7 +163,7 @@ MaybeError EGLFunctions::LoadDisplayProcs(EGLDisplay display) {
 
     // Get the EGL version and extensions.
     {
-        EGLint major, minor;
+        EGLint major = 0, minor = 0;
         DAWN_TRY(CheckEGL(*this, Initialize(display, &major, &minor), "eglInitialize"));
         DAWN_INVALID_IF(major != 1, "EGL version (%u) is not 1.", major);
         mMajorVersion = major;

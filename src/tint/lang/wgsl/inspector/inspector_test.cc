@@ -333,7 +333,7 @@ std::string GetType(ComponentType component, CompositionType composition) {
             TINT_UNREACHABLE();
     }
 
-    uint32_t n;
+    uint32_t n = 0;
     switch (composition) {
         case CompositionType::kScalar:
             return comp;

@@ -504,7 +504,7 @@ bool operator!=(A a, Number<B> b) {
 /// @param b the RHS number
 /// @returns a + b, or an empty optional if the resulting value overflowed the AInt
 inline std::optional<AInt> CheckedAdd(AInt a, AInt b) {
-    int64_t result;
+    int64_t result = 0;
 #ifdef TINT_HAS_OVERFLOW_BUILTINS
     if (__builtin_add_overflow(a.value, b.value, &result)) {
         return {};
@@ -541,7 +541,7 @@ inline std::optional<FloatingPointT> CheckedAdd(FloatingPointT a, FloatingPointT
 /// @param b the RHS number
 /// @returns a - b, or an empty optional if the resulting value overflowed the AInt
 inline std::optional<AInt> CheckedSub(AInt a, AInt b) {
-    int64_t result;
+    int64_t result = 0;
 #ifdef TINT_HAS_OVERFLOW_BUILTINS
     if (__builtin_sub_overflow(a.value, b.value, &result)) {
         return {};
@@ -578,7 +578,7 @@ inline std::optional<FloatingPointT> CheckedSub(FloatingPointT a, FloatingPointT
 /// @param b the RHS number
 /// @returns a * b, or an empty optional if the resulting value overflowed the AInt
 inline std::optional<AInt> CheckedMul(AInt a, AInt b) {
-    int64_t result;
+    int64_t result = 0;
 #ifdef TINT_HAS_OVERFLOW_BUILTINS
     if (__builtin_mul_overflow(a.value, b.value, &result)) {
         return {};

@@ -69,7 +69,7 @@ class VideoViewsTestBackendWin : public VideoViewsTestBackend {
         ComPtr<ID3D11Device> d3d11Device;
         D3D_FEATURE_LEVEL d3dFeatureLevel;
         ComPtr<ID3D11DeviceContext> d3d11DeviceContext;
-        HRESULT hr;
+        HRESULT hr = 0;
         hr = ::D3D11CreateDevice(dxgiAdapter.Get(), D3D_DRIVER_TYPE_UNKNOWN, nullptr, 0, nullptr, 0,
                                  D3D11_SDK_VERSION, &d3d11Device, &d3dFeatureLevel,
                                  &d3d11DeviceContext);
@@ -87,7 +87,7 @@ class VideoViewsTestBackendWin : public VideoViewsTestBackend {
         ASSERT_GE(featureOptions5.SharedResourceTier, D3D11_SHARED_RESOURCE_TIER_2);
 
         // Not all D3D11 devices support NV12 textures.
-        UINT formatSupport;
+        UINT formatSupport = 0;
         hr = d3d11Device->CheckFormatSupport(DXGI_FORMAT_NV12, &formatSupport);
         ASSERT_EQ(hr, S_OK);
 

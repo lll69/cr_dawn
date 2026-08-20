@@ -687,8 +687,8 @@ TEST_P(ClampedOOBDynamicBufferOffsetTests, CheckOOBAccess) {
     // Buffers are padded so we can check that bytes after the bound range are not changed.
     static constexpr uint32_t kEndPadding = 16;
 
-    uint64_t srcBufferSize;
-    uint32_t srcBufferByteOffset;
+    uint64_t srcBufferSize = 0;
+    uint32_t srcBufferByteOffset = 0;
     uint32_t dstBufferByteOffset = storageBufferOffset;
     uint64_t dstBufferSize = storageBufferSize + kEndPadding;
     switch (GetParam().mReadBufferUsage) {

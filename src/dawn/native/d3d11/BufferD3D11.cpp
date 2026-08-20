@@ -1177,7 +1177,7 @@ MaybeError GPUUsableBuffer::SyncStorage(const ScopedCommandRecordingContext* com
     // TODO(42241146): This is a slow path. It's usually used by uncommon use cases:
     // - GPU writes a CPU writable buffer.
     DAWN_ASSERT(dstStorage->IsCPUWritable());
-    Storage* stagingStorage;
+    Storage* stagingStorage = nullptr;
     DAWN_TRY_ASSIGN(stagingStorage, GetOrCreateStorage(StorageType::Staging));
     DAWN_TRY(SyncStorage(commandContext, stagingStorage));
     D3D11_MAPPED_SUBRESOURCE mappedSrcResource;
@@ -1239,7 +1239,7 @@ MaybeError GPUUsableBuffer::SyncGPUWritesToStaging(
     // copying from staging storage with Map(MAP_WRITE_DISCARD) which won't stall the CPU.
     // Otherwise, since CPU writable storages don't support CopyDst, it would require a CPU
     // stall in order to sync them here.
-    Storage* stagingStorage;
+    Storage* stagingStorage = nullptr;
     DAWN_TRY_ASSIGN(stagingStorage, GetOrCreateStorage(StorageType::Staging));
 
     return SyncStorage(commandContext, stagingStorage);
@@ -1334,7 +1334,7 @@ ID3D11Buffer* GPUUsableBuffer::GetD3D11ConstantBufferForTesting() {
     }
     auto tempCommandContext = ToBackend(GetDevice()->GetQueue())
                                   ->GetScopedPendingCommandContext(QueueBase::SubmitMode::Normal);
-    ID3D11Buffer* buffer;
+    ID3D11Buffer* buffer = nullptr;
     if (GetDevice()->ConsumedError(GetD3D11ConstantBuffer(&tempCommandContext), &buffer)) {
         return nullptr;
     }
@@ -1349,7 +1349,7 @@ ID3D11Buffer* GPUUsableBuffer::GetD3D11NonConstantBufferForTesting() {
     }
     auto tempCommandContext = ToBackend(GetDevice()->GetQueue())
                                   ->GetScopedPendingCommandContext(QueueBase::SubmitMode::Normal);
-    ID3D11Buffer* buffer;
+    ID3D11Buffer* buffer = nullptr;
     if (GetDevice()->ConsumedError(GetD3D11NonConstantBuffer(&tempCommandContext), &buffer)) {
         return nullptr;
     }
@@ -1413,7 +1413,7 @@ ResultOrError<ID3D11ShaderResourceView*> GPUUsableBuffer::UseAsSRV(
     const ScopedCommandRecordingContext* commandContext,
     uint64_t offset,
     uint64_t size) {
-    ID3D11Buffer* d3dBuffer;
+    ID3D11Buffer* d3dBuffer = nullptr;
 
     DAWN_TRY_ASSIGN(d3dBuffer, GetD3D11NonConstantBuffer(commandContext));
 
@@ -1440,7 +1440,7 @@ ResultOrError<ID3D11UnorderedAccessView*> GPUUsableBuffer::UseAsUAV(
     DAWN_TRY_ASSIGN(storage, GetOrCreateStorage(StorageType::GPUWritableNonConstantBuffer));
     DAWN_TRY(SyncStorage(commandContext, storage));
 
-    ID3D11UnorderedAccessView1* uav;
+    ID3D11UnorderedAccessView1* uav = nullptr;
     {
         auto key = std::make_tuple(storage->GetD3D11Buffer(), offset, size);
         auto ite = mUAVCache.find(key);
@@ -1482,7 +1482,7 @@ MaybeError GPUUsableBuffer::UpdateD3D11ConstantBuffer(
 
         // Offset and size must be aligned with 16 for using UpdateSubresource1() on constant
         // buffer.
-        size_t alignedOffset;
+        size_t alignedOffset = 0;
         if (offset < kConstantBufferUpdateAlignment - 1) {
             alignedOffset = 0;
         } else {
@@ -1491,7 +1491,7 @@ MaybeError GPUUsableBuffer::UpdateD3D11ConstantBuffer(
             alignedOffset = checked_cast<size_t>(Align(
                 offset - (kConstantBufferUpdateAlignment - 1), kConstantBufferUpdateAlignment));
         }
-        size_t alignedEnd;
+        size_t alignedEnd = 0;
         if (requiresFullAllocatedSizeWrite) {
             alignedEnd = checked_cast<size_t>(GetAllocatedSize());
         } else {
@@ -1671,7 +1671,7 @@ MaybeError GPUUsableBuffer::CopyFromD3DInternal(const ScopedCommandRecordingCont
     srcBox.bottom = 1;
     srcBox.back = 1;
 
-    Storage* gpuCopyableStorage;
+    Storage* gpuCopyableStorage = nullptr;
     if (mLastUpdatedStorage->SupportsCopyDst()) {
         gpuCopyableStorage = mLastUpdatedStorage;
     } else {
@@ -1701,7 +1701,7 @@ MaybeError GPUUsableBuffer::PredicatedClear(
     // Don't use mapping, mapping is not affected by ID3D11Predicate.
     // Allocate GPU writable storage and sync it. Note: we don't SetPredication() yet otherwise
     // it would affect the syncing.
-    Storage* gpuWritableStorage;
+    Storage* gpuWritableStorage = nullptr;
     DAWN_TRY_ASSIGN(gpuWritableStorage,
                     GetOrCreateStorage(StorageType::GPUWritableNonConstantBuffer));
     DAWN_TRY(SyncStorage(commandContext, gpuWritableStorage));

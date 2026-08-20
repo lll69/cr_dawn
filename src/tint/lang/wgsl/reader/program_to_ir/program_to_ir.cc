@@ -918,7 +918,7 @@ class Impl {
                             return impl.builder_.Constant(u32(indices[0]));
                         }
 
-                        core::ir::Swizzle* val;
+                        core::ir::Swizzle* val = nullptr;
                         val = impl.builder_.Swizzle(ty, obj, std::move(indices));
 
                         impl.current_block_->Append(val);

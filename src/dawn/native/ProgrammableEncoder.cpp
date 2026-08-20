@@ -174,7 +174,7 @@ MaybeError ProgrammableEncoder::ValidateSetBindGroup(
             std::get<BufferBindingInfo>(bindingInfo.bindingLayout);
         DAWN_ASSERT(bindingLayout.hasDynamicOffset);
 
-        uint64_t requiredAlignment;
+        uint64_t requiredAlignment = 0;
         switch (bindingLayout.type) {
             case wgpu::BufferBindingType::Uniform:
                 requiredAlignment = GetDevice()->GetLimits().v1.minUniformBufferOffsetAlignment;

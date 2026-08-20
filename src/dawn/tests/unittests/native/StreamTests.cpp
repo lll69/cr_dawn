@@ -463,8 +463,8 @@ TEST(StreamTests, SerializeDeserializeParamPack) {
     StreamIn(&sink, a, b, c);
 
     BlobSource source(Blob::Create(std::move(sink)));
-    int aOut;
-    float bOut;
+    int aOut = 0;
+    float bOut = std::numeric_limits<float>::quiet_NaN();
     std::pair<std::string, double> cOut;
     auto err = StreamOut(&source, &aOut, &bOut, &cOut);
     if (err.IsError()) {

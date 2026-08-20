@@ -96,8 +96,8 @@ class Pipe {
         sa.bInheritHandle = TRUE;
         sa.lpSecurityDescriptor = nullptr;
 
-        HANDLE hread;
-        HANDLE hwrite;
+        HANDLE hread = nullptr;
+        HANDLE hwrite = nullptr;
         if (CreatePipe(&hread, &hwrite, &sa, 0)) {
             read = Handle(hread);
             write = Handle(hwrite);
