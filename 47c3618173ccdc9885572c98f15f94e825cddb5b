@@ -158,6 +158,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb015ce7_b8400281",
+        "filename": "src/dawn/tests/DRMUtils.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 3418012
+      },
+      "writtenOn": "2026-08-20T16:12:21Z",
+      "side": 1,
+      "message": "`/dev/dri` may contain non-device entries such as `by-path`, but the name filter excludes them. Valid `renderD\u003cnumber\u003e` nodes are character devices; `S_ISCHR` defensively rejects a matching name with the wrong file type.",
+      "parentUuid": "64f47ca4_ebaba2b7",
+      "range": {
+        "startLine": 103,
+        "startChar": 47,
+        "endLine": 103,
+        "endChar": 72
+      },
+      "revId": "47c3618173ccdc9885572c98f15f94e825cddb5b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d008e49a_7998a277",
@@ -558,6 +582,24 @@
       "side": 1,
       "message": "That\u0027s ok and expected, thanks for the update.",
       "parentUuid": "f94c6cf7_84b4de31",
+      "revId": "47c3618173ccdc9885572c98f15f94e825cddb5b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f09fd60_2b658292",
+        "filename": "src/dawn/tests/white_box/DRMUtilsTests.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3418012
+      },
+      "writtenOn": "2026-08-20T16:12:21Z",
+      "side": 1,
+      "message": "Since I haven\u0027t worked with Dawn\u0027s code for a while, I\u0027d like to ask if the Dawn team plans to enable CMake to compile unit tests as well. If so, I might be able to offer some assistance.",
+      "parentUuid": "1e77c326_2459c4ba",
       "revId": "47c3618173ccdc9885572c98f15f94e825cddb5b",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },

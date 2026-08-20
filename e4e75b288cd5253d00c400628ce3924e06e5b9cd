@@ -67,6 +67,24 @@
       "message": "nit: that\u0027s never the case at the moment. We can return `true` like on mac.",
       "revId": "e4e75b288cd5253d00c400628ce3924e06e5b9cd",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9bd92e18_1882cf6b",
+        "filename": "src/dawn/tests/end2end/VideoViewsTests_win.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 3418012
+      },
+      "writtenOn": "2026-08-20T16:12:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a4f054f2_e0c43ff1",
+      "revId": "e4e75b288cd5253d00c400628ce3924e06e5b9cd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
