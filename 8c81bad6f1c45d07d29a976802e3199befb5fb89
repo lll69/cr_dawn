@@ -87,6 +87,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "821dffd9_92791d46",
+        "filename": "src/dawn/native/ImmediatesLayout.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2026-08-20T14:25:25Z",
+      "side": 1,
+      "message": "Acknowledged, thanks for confirming.",
+      "parentUuid": "87c28b96_50af30ce",
+      "revId": "8c81bad6f1c45d07d29a976802e3199befb5fb89",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0048cfcd_1fb43d8d",
@@ -100,6 +118,24 @@
       "writtenOn": "2026-08-20T11:51:01Z",
       "side": 1,
       "message": "Wasn\u0027t the issue fixed in macOS 26.6 so we can gate the addition to the mask to OSes that don\u0027t have the fix?",
+      "revId": "8c81bad6f1c45d07d29a976802e3199befb5fb89",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "033205fb_46bb775e",
+        "filename": "src/dawn/native/metal/ComputePipelineMTL.mm",
+        "patchSetId": 5
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2026-08-20T14:25:25Z",
+      "side": 1,
+      "message": "We could do, but there is at least one more workaround that I want to transition to using this non-constant zero and there\u0027s probably more in the future too, so I don\u0027t really want Dawn to hold the logic for knowing when it needs to provide the value.\n\nIf this is valuable optimization I can try and follow up with a change to have Tint tell Dawn whether or not it generated code that uses the value? That said there\u0027s a chicken-and-egg problem there since this mask it set before invoking Tint.",
+      "parentUuid": "0048cfcd_1fb43d8d",
       "revId": "8c81bad6f1c45d07d29a976802e3199befb5fb89",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
