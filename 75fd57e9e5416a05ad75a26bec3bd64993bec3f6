@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e2629dd_9ebef5dc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2026-08-20T14:58:35Z",
+      "side": 1,
+      "message": "PTAAL, I needed to touch a new file to fix dawn.node, so approvals got cleared",
+      "revId": "75fd57e9e5416a05ad75a26bec3bd64993bec3f6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
