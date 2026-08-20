@@ -16,6 +16,24 @@
       "message": "LGTM\n\nKai PTAL as well, we\u0027re tentatively shipping this without a feature flag or I2S because of how minor it is.",
       "revId": "6e123f04d1fd39f6c609a8714ee49de46e30c49f",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5da5b637_75c9f866",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-08-20T18:19:41Z",
+      "side": 1,
+      "message": "Looks like we still need to add it to\n`third_party/blink/renderer/modules/webgpu/gpu_vertex_attribute.idl` and\n`third_party/blink/renderer/modules/webgpu/dawn_enum_conversions.cc` though, for it to actually ship",
+      "parentUuid": "5ba59a77_e91cfb69",
+      "revId": "6e123f04d1fd39f6c609a8714ee49de46e30c49f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
