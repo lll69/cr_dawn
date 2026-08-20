@@ -147,7 +147,7 @@ def main():
             str(bazelisk_path),
             'build',
             '--compilation_mode=opt',
-            '--define=litert_link_capi_so=true',
+            '--define=litert_runtime_link_mode=dynamic',
             '--define=resolve_symbols_in_exec=false',
             BAZEL_TARGET,
         ]
