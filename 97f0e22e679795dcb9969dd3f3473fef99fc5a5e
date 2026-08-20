@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d26b124a_ac8ee0b1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-20T12:55:26Z",
+      "side": 1,
+      "message": "Dawn LGTM",
+      "revId": "97f0e22e679795dcb9969dd3f3473fef99fc5a5e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ad06c32_9db1fc68",
+        "filename": "src/dawn/native/TintUtils.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-20T12:55:26Z",
+      "side": 1,
+      "message": "Dan, this seems used in setting up the resource table transform, just checking: is it still needed after the removal of filterability annotations? Or is it maybe needed exactly because there are no filterability annotations?",
+      "revId": "97f0e22e679795dcb9969dd3f3473fef99fc5a5e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6cd6ebb7_0d5569a5",
+        "filename": "src/dawn/native/metal/ShaderModuleMTL.mm",
+        "patchSetId": 18
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-20T12:55:26Z",
+      "side": 1,
+      "message": "I which we could do something like this in C++\n\n```suggestion\n        bgl-\u003eFillTintArgumentBufferInfo(\u0026mut argumentBufferInfo);\n```",
+      "revId": "97f0e22e679795dcb9969dd3f3473fef99fc5a5e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
