@@ -156,6 +156,24 @@
       "parentUuid": "033205fb_46bb775e",
       "revId": "8c81bad6f1c45d07d29a976802e3199befb5fb89",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6eb5fcb7_54dde5a6",
+        "filename": "src/dawn/native/metal/ComputePipelineMTL.mm",
+        "patchSetId": 5
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2026-08-20T14:43:33Z",
+      "side": 1,
+      "message": "SGTM, thanks!",
+      "parentUuid": "99deef3a_d1d19fa3",
+      "revId": "8c81bad6f1c45d07d29a976802e3199befb5fb89",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
