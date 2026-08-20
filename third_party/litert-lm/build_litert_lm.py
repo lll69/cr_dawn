@@ -154,15 +154,33 @@ def main():
 
         env = dict(os.environ)
 
-        # Prepend the hermetic LLVM toolchain bin directory to PATH and set CC/CXX.
+        # Create a directory with hermetic LLVM toolchain symlinks so standard tool
+        # names (e.g. install_name_tool -> llvm-install-name-tool) are resolved from
+        # the hermetic toolchain instead of host/system wrappers that rely on Xcode.
+        tools_bin_dir = litert_lm_dir / '.toolchain_bin'
+        if tools_bin_dir.exists():
+            shutil.rmtree(tools_bin_dir)
+        tools_bin_dir.mkdir()
+
         llvm_bin_dir = project_root / 'third_party' / 'llvm-build' / 'Release+Asserts' / 'bin'
         if llvm_bin_dir.exists():
-            env['PATH'] = f"{llvm_bin_dir}:{env.get('PATH', '')}"
+            for tool in llvm_bin_dir.iterdir():
+                if tool.name.startswith('llvm-'):
+                    alias = tool.name[len('llvm-'):]
+                    (tools_bin_dir / alias).symlink_to(tool)
 
-            # Explicitly set CC and CXX to the hermetic compilers so Bazel's
-            # cc_configure selects them.
+            env['PATH'] = f"{tools_bin_dir}:{llvm_bin_dir}:{env.get('PATH', '')}"
             env['CC'] = str(llvm_bin_dir / 'clang')
             env['CXX'] = str(llvm_bin_dir / 'clang++')
+
+            build_cmd.extend([
+                f'--action_env=PATH={env["PATH"]}',
+                f'--repo_env=PATH={env["PATH"]}',
+                f'--action_env=CC={env["CC"]}',
+                f'--action_env=CXX={env["CXX"]}',
+                f'--repo_env=CC={env["CC"]}',
+                f'--repo_env=CXX={env["CXX"]}',
+            ])
 
         proc = subprocess.run(build_cmd, cwd=litert_lm_dir, env=env)
         if proc.returncode != 0:
@@ -170,6 +188,10 @@ def main():
             sys.exit(proc.returncode)
 
     finally:
+        # Clean up temporary toolchain symlinks.
+        if (litert_lm_dir / '.toolchain_bin').exists():
+            shutil.rmtree(litert_lm_dir / '.toolchain_bin')
+
         # Restore the original Git-tracked prebuilt directory regardless of
         # success or failure. This keeps the Git tree clean for gclient sync.
         print("Restoring original Git-tracked prebuilt directory...")
