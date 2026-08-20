@@ -118,7 +118,7 @@ std::optional<bool> TerminalIsDarkImpl(FILE* out) {
                 return std::nullopt;
             }
 
-            char c;
+            char c = 0;
             if (DAWN_UNSAFE_TODO(fread(&c, 1, 1, in_file)) == 1) {
                 return c;
             }

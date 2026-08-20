@@ -154,7 +154,7 @@ TEST_P(CacheRequestTests, MakesCacheKey) {
 TEST_P(CacheRequestTests, CacheKeyIgnoresUnsafeIgnoredValue) {
     // Make two requests with different UnsafeUnserializedValue (UnsafeUnkeyed is declared on the
     // struct definition).
-    int v1, v2;
+    int v1 = 0, v2 = 0;
     CacheRequestForTesting req1;
     req1.d = UnsafeUnserializedValue(&v1);
     req1.e = UnsafeUnserializedValue(Foo{42});

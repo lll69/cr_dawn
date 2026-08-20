@@ -181,7 +181,7 @@ class EGLImageTestBase : public DawnTest {
         native::opengl::Device* openglDevice =
             native::opengl::ToBackend(native::FromAPI(device.Get()));
         const native::opengl::OpenGLFunctions& gl = openglDevice->GetGL();
-        GLuint tex;
+        GLuint tex = 0;
         gl.GenTextures(1, &tex);
         gl.BindTexture(GL_TEXTURE_2D, tex);
         gl.TexImage2D(GL_TEXTURE_2D, 0, internalFormat, width, height, 0, format, type, data);
@@ -367,7 +367,7 @@ class EGLImageUsageTests : public EGLImageTestBase {
             [texture, &result, glFormat,
              glType](const native::opengl::OpenGLFunctions& gl) -> native::MaybeError {
                 // Check the correct data was written
-                GLuint fbo;
+                GLuint fbo = 0;
                 gl.GenFramebuffers(1, &fbo);
                 gl.BindFramebuffer(GL_FRAMEBUFFER, fbo);
                 gl.FramebufferTexture2D(GL_READ_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D,

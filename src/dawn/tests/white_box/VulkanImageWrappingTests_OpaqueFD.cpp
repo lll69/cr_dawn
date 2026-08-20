@@ -122,8 +122,8 @@ class VulkanImageWrappingTestBackendOpaqueFD : public VulkanImageWrappingTestBac
         EXPECT_EQ(result, VK_SUCCESS) << "Failed to create external image";
 
         VkDeviceMemory allocation;
-        VkDeviceSize allocationSize;
-        uint32_t memoryTypeIndex;
+        VkDeviceSize allocationSize = 0;
+        uint32_t memoryTypeIndex = 0;
         ::VkResult resultBool =
             AllocateMemory(mDeviceVk, handle, &allocation, &allocationSize, &memoryTypeIndex);
         EXPECT_EQ(resultBool, VK_SUCCESS) << "Failed to allocate external memory";

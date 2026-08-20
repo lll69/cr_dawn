@@ -79,7 +79,7 @@ MaybeError PipelineGL::InitializeBase(const OpenGLFunctions& gl,
         bool needsSSBOLengthUniformBuffer = false;
         std::vector<CombinedSampler> stageCombinedSamplers;
         Extent3D localWorkgroupSize;
-        GLuint shader;
+        GLuint shader = 0;
         DAWN_TRY_ASSIGN(
             shader, module->CompileShader(gl, stages[stage], stage, pipelineImmediateMask,
                                           bgraSwizzleAttributes, &stageCombinedSamplers, layout,

@@ -111,7 +111,7 @@ MaybeError Device::Initialize(const UnpackedPtr<DeviceDescriptor>& descriptor) {
         // command queue doesn't support timestamps. D3D12_COMMAND_LIST_TYPE_DIRECT queues
         // always support timestamps except where there are bugs in Windows container and vGPU
         // implementations.
-        uint64_t frequency;
+        uint64_t frequency = 0;
         DAWN_TRY(CheckHRESULT(queue->GetCommandQueue()->GetTimestampFrequency(&frequency),
                               "D3D12 get timestamp frequency"));
         // Calculate the period in nanoseconds by the frequency.
@@ -556,7 +556,7 @@ MaybeError Device::CopyFromStagingToBuffer(BufferBase* source,
 
     Buffer* dstBuffer = ToBackend(destination);
 
-    [[maybe_unused]] bool cleared;
+    [[maybe_unused]] bool cleared = false;
     DAWN_TRY_ASSIGN(cleared, dstBuffer->EnsureDataInitializedAsDestination(
                                  commandRecordingContext, destinationOffset, size));
 

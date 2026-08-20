@@ -472,7 +472,7 @@ struct State {
     core::ir::Value* GetNewTexture(core::ir::Value* tex, core::ir::Value* sampler = nullptr) {
         auto texture_path = PathForHandle(tex);
 
-        core::ir::Var* replacement_var;
+        core::ir::Var* replacement_var = nullptr;
         if (sampler) {
             auto sampler_path = PathForHandle(sampler);
             // TODO(411573957): Support binding_array<sampler> by combining the sampler's index in
