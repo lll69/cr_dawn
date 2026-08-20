@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f49df1b_d5b353d3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-08-20T21:17:53Z",
+      "side": 1,
+      "message": "add*",
+      "range": {
+        "startLine": 22,
+        "startChar": 5,
+        "endLine": 22,
+        "endChar": 7
+      },
+      "revId": "9084dd78613f6a286b9b827e85221fc8c853adbf",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "c8583ce9_9e1c90cf",
@@ -14,6 +37,115 @@
       "writtenOn": "2026-08-20T15:41:34Z",
       "side": 1,
       "message": "PTAL!",
+      "revId": "9084dd78613f6a286b9b827e85221fc8c853adbf",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82a0b8ee_64c46183",
+        "filename": "src/dawn/native/Buffer.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 612,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-08-20T21:17:53Z",
+      "side": 1,
+      "message": "nit: If you remember, comment why this span needs to be size 4 instead of just an empty span `{}`",
+      "revId": "9084dd78613f6a286b9b827e85221fc8c853adbf",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7d96a1e_b42565ca",
+        "filename": "src/dawn/native/Buffer.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 862,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-08-20T21:17:53Z",
+      "side": 1,
+      "message": "This should be guaranteed by CanGetMappedRange but just in case\n```suggestion\n    DAWN_ASSERT(offset \u003e\u003d mMapOffset);\n    return mMappedRange.subspan(offset - mMapOffset, size);\n```",
+      "range": {
+        "startLine": 862,
+        "startChar": 32,
+        "endLine": 862,
+        "endChar": 51
+      },
+      "revId": "9084dd78613f6a286b9b827e85221fc8c853adbf",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26ef8012_0f40f90b",
+        "filename": "src/dawn/native/metal/BufferMTL.mm",
+        "patchSetId": 7
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-08-20T21:17:53Z",
+      "side": 1,
+      "message": "```suggestion\n    // SAFETY: For mappable buffers, MTLBuffer::contents points at MTLBuffer::length valid bytes.\n```",
+      "range": {
+        "startLine": 221,
+        "startChar": 67,
+        "endLine": 221,
+        "endChar": 77
+      },
+      "revId": "9084dd78613f6a286b9b827e85221fc8c853adbf",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20e5a854_a069a81c",
+        "filename": "src/dawn/native/webgpu/BufferWGPU.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-08-20T21:17:53Z",
+      "side": 1,
+      "message": "CHECK this?",
+      "range": {
+        "startLine": 110,
+        "startChar": 17,
+        "endLine": 110,
+        "endChar": 48
+      },
+      "revId": "9084dd78613f6a286b9b827e85221fc8c853adbf",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6333524b_9b9e2130",
+        "filename": "src/dawn/native/webgpu/BufferWGPU.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-08-20T21:17:53Z",
+      "side": 1,
+      "message": "```suggestion\n    // (assuming `size` is not `WGPU_WHOLE_MAP_SIZE`).\n```",
+      "range": {
+        "startLine": 110,
+        "startChar": 32,
+        "endLine": 110,
+        "endChar": 47
+      },
       "revId": "9084dd78613f6a286b9b827e85221fc8c853adbf",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
