@@ -51,6 +51,24 @@
       "parentUuid": "7d6e3060_059e49f4",
       "revId": "6319f2cb0c789133c0b0a728bba7d6179637cf25",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90f0c1ef_42ecf3cc",
+        "filename": "src/dawn/native/d3d12/PhysicalDeviceD3D12.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 863,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-20T14:22:17Z",
+      "side": 1,
+      "message": "Yeah I think so.",
+      "parentUuid": "12eee3fa_ed95e444",
+      "revId": "6319f2cb0c789133c0b0a728bba7d6179637cf25",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
