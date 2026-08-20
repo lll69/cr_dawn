@@ -49,7 +49,7 @@ struct FenceInfo {
 };
 
 void WriteD3D12UploadBuffer(ID3D12Resource* resource, uint32_t data) {
-    void* mappedBufferBegin;
+    void* mappedBufferBegin = nullptr;
     D3D12_RANGE range;
     range.Begin = 0;
     range.End = kBufferSize;

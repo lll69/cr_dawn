@@ -190,7 +190,7 @@ class ContentLessObjectCache {
     // modify the cache. Since Erase never Promotes any WeakRefs, it does not need to be wrapped by
     // a WithLockAndCleanup, and a simple lock is enough.
     void Erase(RefCountedT* obj) {
-        size_t count;
+        size_t count = 0;
         {
             std::lock_guard<std::mutex> lock(mMutex);
             count = mCache.erase(detail::ForErase<RefCountedT>(obj));

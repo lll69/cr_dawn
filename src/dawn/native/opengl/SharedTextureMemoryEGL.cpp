@@ -101,7 +101,7 @@ void SharedTextureMemoryEGL::DestroyImpl(DestroyReason reason) {
 }
 
 ResultOrError<GLuint> SharedTextureMemoryEGL::GenerateGLTexture(const OpenGLFunctions& gl) {
-    GLuint tex;
+    GLuint tex = 0;
     DAWN_GL_TRY(gl, GenTextures(1, &tex));
     DAWN_GL_TRY(gl, BindTexture(GL_TEXTURE_2D, tex));
     DAWN_GL_TRY(gl, EGLImageTargetTexture2DOES(GL_TEXTURE_2D, mEGLImage));

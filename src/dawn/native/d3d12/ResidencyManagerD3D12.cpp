@@ -197,7 +197,7 @@ MaybeError ResidencyManager::EnsureCanAllocate(uint64_t allocationSize,
         return {};
     }
 
-    [[maybe_unused]] uint64_t bytesEvicted;
+    [[maybe_unused]] uint64_t bytesEvicted = 0;
     DAWN_TRY_ASSIGN(bytesEvicted,
                     EnsureCanMakeResident(allocationSize, GetMemorySegmentInfo(memorySegment)));
     return {};
@@ -223,7 +223,7 @@ ResultOrError<uint64_t> ResidencyManager::EnsureCanMakeResident(uint64_t sizeToM
     uint64_t sizeNeededToBeUnderBudget = memoryUsageAfterMakeResident - memorySegment->budget;
     uint64_t sizeEvicted = 0;
     while (sizeEvicted < sizeNeededToBeUnderBudget) {
-        Pageable* pageable;
+        Pageable* pageable = nullptr;
         DAWN_TRY_ASSIGN(pageable, RemoveSingleEntryFromLRU(memorySegment));
 
         // If no heap was returned, then nothing more can be evicted.
@@ -309,7 +309,7 @@ MaybeError ResidencyManager::MakeAllocationsResident(MemorySegmentInfo* segment,
                                                      uint64_t sizeToMakeResident,
                                                      uint64_t numberOfObjectsToMakeResident,
                                                      ID3D12Pageable** allocations) {
-    [[maybe_unused]] uint64_t bytesEvicted;
+    [[maybe_unused]] uint64_t bytesEvicted = 0;
     DAWN_TRY_ASSIGN(bytesEvicted, EnsureCanMakeResident(sizeToMakeResident, segment));
 
     // Note that MakeResident is a synchronous function and can add a significant

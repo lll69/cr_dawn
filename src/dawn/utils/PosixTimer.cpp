@@ -60,7 +60,7 @@ class PosixTimer : public Timer {
     }
 
     double GetElapsedTime() const override {
-        uint64_t endTimeNs;
+        uint64_t endTimeNs = 0;
         if (mRunning) {
             endTimeNs = GetCurrentTimeNs();
         } else {

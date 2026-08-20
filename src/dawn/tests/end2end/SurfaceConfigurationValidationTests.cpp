@@ -82,8 +82,8 @@ class SurfaceConfigurationValidationTests : public DawnTest {
         window.reset(glfwCreateWindow(500, 400, "SurfaceConfigurationValidationTests window",
                                       nullptr, nullptr));
 
-        int width;
-        int height;
+        int width = 0;
+        int height = 0;
         glfwGetFramebufferSize(window.get(), &width, &height);
 
         baseConfig.device = device;

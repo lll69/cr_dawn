@@ -105,7 +105,7 @@ Result ValidateUsingDXC(const std::string& dxc_path,
         }                              \
     } while (false)
 
-    HRESULT hr;
+    HRESULT hr = 0;
 
     // Load the dll and get the DxcCreateInstance function
     PFN_DXC_CREATE_INSTANCE dxc_create_instance = nullptr;
@@ -208,7 +208,7 @@ Result ValidateUsingDXC(const std::string& dxc_path,
                                nullptr, IID_PPV_ARGS(&compile_result));
     CHECK_HR(hr, "Compile call failed");
 
-    HRESULT compile_status;
+    HRESULT compile_status = 0;
     hr = compile_result->GetStatus(&compile_status);
     CHECK_HR(hr, "GetStatus call failed");
 

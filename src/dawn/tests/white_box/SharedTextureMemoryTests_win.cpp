@@ -250,7 +250,7 @@ class Backend : public SharedTextureMemoryTestBackend {
         if (d3d11Device->CheckFeatureSupport(D3D11_FEATURE_D3D11_OPTIONS5, &featureOptions5,
                                              sizeof(featureOptions5)) == S_OK) {
             if (featureOptions5.SharedResourceTier >= D3D11_SHARED_RESOURCE_TIER_2) {
-                UINT formatSupport;
+                UINT formatSupport = 0;
                 if (d3d11Device->CheckFormatSupport(DXGI_FORMAT_NV12, &formatSupport) == S_OK &&
                     (formatSupport & D3D11_FORMAT_SUPPORT_TEXTURE2D) != 0) {
                     supportsNV12Sharing = true;

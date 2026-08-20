@@ -104,7 +104,7 @@ ResultOrError<PhysicalDeviceSurfaceCapabilities> PhysicalDevice::GetSurfaceCapab
     InstanceBase* instance,
     const Surface* surface) const {
     // Create a inner surface to query the surface capabilities.
-    WGPUSurface innerSurface;
+    WGPUSurface innerSurface = nullptr;
     DAWN_TRY_ASSIGN(innerSurface, CreateWGPUSurface(mBackend->GetFunctions(),
                                                     mBackend->GetInnerInstance(), surface));
     DAWN_ASSERT(innerSurface);

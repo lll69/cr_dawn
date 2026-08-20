@@ -404,7 +404,7 @@ MaybeError ValidateLinearTextureData(const TexelCopyBufferLayout& layout,
     // We compute required bytes in copy after validating texel block alignments
     // because the divisibility conditions are necessary for the algorithm to be valid,
     // also the bytesPerRow bound is necessary to avoid overflows.
-    uint64_t requiredBytesInCopy;
+    uint64_t requiredBytesInCopy = 0;
     DAWN_TRY_ASSIGN(
         requiredBytesInCopy,
         ComputeRequiredBytesInCopy(blockInfo, copyExtent, layout.bytesPerRow, layout.rowsPerImage));

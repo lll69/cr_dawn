@@ -320,13 +320,13 @@ void PhysicalDevice::InitializeSupportedFeaturesImpl() {
 
 namespace {
 ResultOrError<GLint> Get(const OpenGLFunctions& gl, GLenum pname) {
-    GLint value;
+    GLint value = 0;
     DAWN_GL_TRY(gl, GetIntegerv(pname, &value));
     return value;
 }
 
 ResultOrError<GLint> GetIndexed(const OpenGLFunctions& gl, GLenum pname, GLuint index) {
-    GLint value;
+    GLint value = 0;
     DAWN_GL_TRY(gl, GetIntegeri_v(pname, index, &value));
     return value;
 }

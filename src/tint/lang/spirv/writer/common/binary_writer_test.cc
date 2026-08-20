@@ -27,6 +27,8 @@
 
 #include "src/tint/lang/spirv/writer/common/binary_writer.h"
 
+#include <limits>
+
 #include "gtest/gtest.h"
 #include "src/utils/compiler.h"
 
@@ -70,7 +72,7 @@ TEST_F(SpirvWriterBinaryWriterTest, Float) {
 
     auto res = bw.Result();
     ASSERT_EQ(res.size(), 2u);
-    float f;
+    float f = std::numeric_limits<float>::quiet_NaN();
     DAWN_UNSAFE_TODO(memcpy(&f, &res[1], 4));
     EXPECT_EQ(f, 2.4f);
 }

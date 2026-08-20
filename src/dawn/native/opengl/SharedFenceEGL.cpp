@@ -58,7 +58,7 @@ ResultOrError<Ref<SharedFence>> SharedFenceEGL::Create(
         [&](const OpenGLFunctions& gl) -> ResultOrError<Ref<SharedFence>> {
             DisplayEGL* display = ToBackend(device->GetPhysicalDevice())->GetDisplay();
             Ref<WrappedEGLSync> sync;
-            EGLint fdForSharedFence;
+            EGLint fdForSharedFence = 0;
 
             DAWN_TRY_ASSIGN(
                 sync, WrappedEGLSync::Create(display, gl, EGL_SYNC_NATIVE_FENCE_ANDROID, attribs));

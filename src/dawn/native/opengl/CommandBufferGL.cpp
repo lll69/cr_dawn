@@ -541,7 +541,7 @@ class BindGroupTracker : public BindGroupTrackerBase<false> {
         }
 
         // Update data by retrieving information from texture view object.
-        uint32_t data;
+        uint32_t data = 0;
         switch (iter->second.query) {
             case TextureQuery::NumLevels:
                 data = view->GetLevelCount();
@@ -983,9 +983,9 @@ MaybeError CommandBuffer::Execute(const OpenGLFunctions& gl) {
                 DAWN_GL_TRY(
                     gl, PixelStorei(GL_PACK_ROW_LENGTH, dchecked_cast<uint32_t>(dst.blocksPerRow)));
 
-                GLenum glAttachment;
-                GLenum glFormat;
-                GLenum glType;
+                GLenum glAttachment = 0;
+                GLenum glFormat = 0;
+                GLenum glType = 0;
                 switch (src.aspect) {
                     case Aspect::Color:
                         glAttachment = GL_COLOR_ATTACHMENT0;
@@ -1166,7 +1166,7 @@ MaybeError CommandBuffer::Execute(const OpenGLFunctions& gl) {
                     }
 
                     uint32_t query = querySet->Get(cmd->firstQuery + i);
-                    GLuint value;
+                    GLuint value = 0;
                     DAWN_GL_TRY(gl, GetQueryObjectuiv(query, GL_QUERY_RESULT, &value));
                     values[i] = value;
                 }
@@ -1444,7 +1444,7 @@ MaybeError CommandBuffer::ExecuteRenderPass(BeginRenderPassCmd* renderPass,
 
     RenderPipeline* lastPipeline = nullptr;
     uint64_t indexBufferBaseOffset = 0;
-    GLenum indexBufferFormat;
+    GLenum indexBufferFormat = 0;
     size_t indexFormatSize = 0;
 
     VertexStateBufferBindingTracker vertexStateBufferBindingTracker;

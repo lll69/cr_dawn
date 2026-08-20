@@ -1475,8 +1475,8 @@ Ref<RenderPassEncoder> CommandEncoder::BeginRenderPass(const RenderPassDescripto
                 auto& descColorAttachment = descriptor->colorAttachments[i];
                 auto& cmdColorAttachment = cmd->colorAttachments[i];
 
-                TextureViewBase* colorTarget;
-                TextureViewBase* resolveTarget;
+                TextureViewBase* colorTarget = nullptr;
+                TextureViewBase* resolveTarget = nullptr;
 
                 colorTarget = descColorAttachment.view;
                 resolveTarget = descColorAttachment.resolveTarget;
@@ -2056,7 +2056,7 @@ void CommandEncoder::APICopyTextureToTexture(const TexelCopyTextureInfo* sourceO
                 const uint32_t bytesPerRow =
                     Align(4 * copySize->width, kTextureBytesPerRowAlignment);
                 const uint32_t rowsPerImage = copySize->height;
-                uint64_t requiredBytes;
+                uint64_t requiredBytes = 0;
                 DAWN_TRY_ASSIGN(
                     requiredBytes,
                     ComputeRequiredBytesInCopy(blockInfo, *copySize, bytesPerRow, rowsPerImage));

@@ -28,6 +28,8 @@
 #ifndef SRC_TINT_UTILS_TEXT_STRING_STREAM_H_
 #define SRC_TINT_UTILS_TEXT_STRING_STREAM_H_
 
+#include <math.h>
+
 #include <algorithm>
 #include <functional>
 #include <iomanip>
@@ -135,7 +137,7 @@ class StringStream {
         // If this string can be parsed without loss of information, use it.
         // (Use double here to dodge a bug in older libc++ versions which would incorrectly read
         // back FLT_MAX as INF.)
-        double roundtripped;
+        double roundtripped = std::numeric_limits<double>::quiet_NaN();
         fixed >> roundtripped;
 
         // Strip trailing zeros from the number.

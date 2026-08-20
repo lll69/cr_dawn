@@ -194,7 +194,7 @@ MaybeError ResourceTableBase::InitializeBase() {
     DAWN_TRY(mMetadataBuffer->Unmap());
 
     // Add the default resources at the end of the table.
-    ResourceTableDefaultResources* defaultResources;
+    ResourceTableDefaultResources* defaultResources = nullptr;
     DAWN_TRY_ASSIGN(defaultResources, device->GetOrCreateResourceTableDefaultsResource());
 
     for (auto [i, defaultResource] : Enumerate(defaultResources->GetResources())) {

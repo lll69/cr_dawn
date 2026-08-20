@@ -3334,8 +3334,8 @@ bool Validator::SwitchStatement(const ast::SwitchStatement* s) {
 }
 
 bool Validator::Assignment(const ast::Statement* a, const core::type::Type* rhs_ty) const {
-    const ast::Expression* lhs;
-    const ast::Expression* rhs;
+    const ast::Expression* lhs = nullptr;
+    const ast::Expression* rhs = nullptr;
     if (auto* assign = a->As<ast::AssignmentStatement>()) {
         lhs = assign->lhs;
         rhs = assign->rhs;

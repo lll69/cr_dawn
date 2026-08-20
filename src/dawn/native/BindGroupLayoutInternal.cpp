@@ -262,7 +262,7 @@ MaybeError ValidateBindGroupLayoutEntry(DeviceBase* device,
                             texelBufferLayout->access != wgpu::TexelBufferAccess::ReadOnly,
                         "Vertex visibility requires read-only texel buffer access.");
 
-        const Format* format;
+        const Format* format = nullptr;
         DAWN_TRY_ASSIGN(format, device->GetInternalFormat(texelBufferLayout->format));
         DAWN_INVALID_IF(!IsFormatSupportedForTexelBuffer(format->format),
                         "Texel buffer layout format (%s) is not allowed for texel buffers.",
