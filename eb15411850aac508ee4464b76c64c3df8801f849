@@ -16,6 +16,24 @@
       "message": "@amaiorano@google.com, thanks for the review and I have addressed all your comments. Please take another look.",
       "revId": "eb15411850aac508ee4464b76c64c3df8801f849",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80a1148c_9a70a566",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2026-08-20T13:54:00Z",
+      "side": 1,
+      "message": "LGTM! Thanks.",
+      "parentUuid": "fe96995e_554f8601",
+      "revId": "eb15411850aac508ee4464b76c64c3df8801f849",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
