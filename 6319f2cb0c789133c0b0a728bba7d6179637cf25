@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "675d3bfc_2d740402",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-20T11:53:07Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "6319f2cb0c789133c0b0a728bba7d6179637cf25",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d6e3060_059e49f4",
+        "filename": "src/dawn/native/d3d12/PhysicalDeviceD3D12.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 863,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-20T11:53:07Z",
+      "side": 1,
+      "message": "WDYT of enabling on the version that AMD reported the bug fixed on and update the known good if that turns out to not be the exact one where it was fixed?",
+      "revId": "6319f2cb0c789133c0b0a728bba7d6179637cf25",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
