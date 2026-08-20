@@ -604,6 +604,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b17c7e9b_65094b35",
+        "filename": "src/dawn/tests/white_box/DRMUtilsTests.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-20T16:37:09Z",
+      "side": 1,
+      "message": "We\u0027d like to do it one day, but because we mostly use GN, we haven\u0027t looked at it yet. Contributions welcome for sure!",
+      "parentUuid": "9f09fd60_2b658292",
+      "revId": "47c3618173ccdc9885572c98f15f94e825cddb5b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f70ddc8d_d1eb701a",
