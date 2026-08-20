@@ -106,6 +106,7 @@ tint_target_add_dependencies(tint_lang_msl_writer_test test
   tint_lang_core_intrinsic
   tint_lang_core_ir
   tint_lang_core_type
+  tint_lang_msl_type
   tint_lang_msl_validate
   tint_lang_msl_writer
   tint_lang_msl_writer_common

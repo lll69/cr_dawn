@@ -51,6 +51,8 @@ if (tint_build_msl_writer) {
       "gradient.h",
       "level.cc",
       "level.h",
+      "resource_id.cc",
+      "resource_id.h",
     ]
     deps = [
       "${dawn_root}/src/utils",
@@ -77,6 +79,7 @@ if (tint_build_unittests) {
         "bias_test.cc",
         "gradient_test.cc",
         "level_test.cc",
+        "resource_id_test.cc",
       ]
       deps = [
         "${dawn_root}/src/utils",

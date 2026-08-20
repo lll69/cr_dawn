@@ -47,6 +47,8 @@ tint_add_target(tint_lang_msl_type lib
   lang/msl/type/gradient.h
   lang/msl/type/level.cc
   lang/msl/type/level.h
+  lang/msl/type/resource_id.cc
+  lang/msl/type/resource_id.h
 )
 
 tint_target_add_dependencies(tint_lang_msl_type lib
@@ -80,6 +82,7 @@ tint_add_target(tint_lang_msl_type_test test
   lang/msl/type/bias_test.cc
   lang/msl/type/gradient_test.cc
   lang/msl/type/level_test.cc
+  lang/msl/type/resource_id_test.cc
 )
 
 tint_target_add_dependencies(tint_lang_msl_type_test test

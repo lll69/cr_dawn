@@ -35,6 +35,7 @@
 #include "src/tint/lang/core/type/sampled_texture.h"
 #include "src/tint/lang/core/type/storage_texture.h"
 #include "src/tint/lang/core/type/struct.h"
+#include "src/tint/lang/msl/type/resource_id.h"
 #include "src/tint/lang/msl/writer/helper_test.h"
 #include "src/tint/utils/text/string.h"
 
@@ -1573,6 +1574,38 @@ TEST_F(MslWriterTest, EmitType_SubgroupMatrixResult) {
 [[max_total_threads_per_threadgroup(1)]]
 kernel void entry() {
   simdgroup_float8x8 a = make_filled_simdgroup_matrix<float, 8, 8>(0.0f);
+}
+)");
+}
+
+TEST_F(MslWriterTest, EmitType_ResourceID) {
+    mod.properties.Add(core::ir::Property::kAllowNonCoreTypes);
+
+    core::ir::Var* var = nullptr;
+    b.Append(mod.root_block, [&] {
+        var = b.Var(ty.ptr(core::AddressSpace::kStorage, ty.Get<msl::type::ResourceId>(),
+                           core::Access::kRead));
+        var->SetBindingPoint(0, 0);
+    });
+
+    auto* func = b.ComputeFunction("entry");
+    b.Append(func->Block(), [&] {
+        b.Let("id", b.Load(var));
+
+        b.Return(func);
+    });
+
+    auto result = Generate({}, validate::MslVersion::kMsl_3_2);
+    ASSERT_EQ(result, Success) << result.Failure() << output_.msl;
+    EXPECT_EQ(output_.msl, MetalHeader() + R"(
+struct tint_module_vars_struct {
+  const device MTLResourceID* tint_symbol;
+};
+
+[[max_total_threads_per_threadgroup(1)]]
+kernel void entry(const device MTLResourceID* v [[buffer(0)]]) {
+  tint_module_vars_struct const tint_module_vars = tint_module_vars_struct{.tint_symbol=v};
+  MTLResourceID const id = (*tint_module_vars.tint_symbol);
 }
 )");
 }

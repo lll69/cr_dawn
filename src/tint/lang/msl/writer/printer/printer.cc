@@ -101,6 +101,7 @@
 #include "src/tint/lang/msl/type/bias.h"
 #include "src/tint/lang/msl/type/gradient.h"
 #include "src/tint/lang/msl/type/level.h"
+#include "src/tint/lang/msl/type/resource_id.h"
 #include "src/tint/lang/msl/writer/common/options.h"
 #include "src/tint/lang/msl/writer/common/printer_support.h"
 #include "src/tint/utils/macros/scoped_assignment.h"
@@ -453,6 +454,9 @@ class Printer : public tint::TextGenerator {
                             },
                             [&](const core::type::Sampler*) {
                                 out << " [[sampler(" << binding_point->binding << ")]]";
+                            },
+                            [&](const msl::type::ResourceId*) {
+                                out << " [[buffer(" << binding_point->binding << ")]]";
                             },
                             TINT_ICE_ON_NO_MATCH);
                     }
@@ -1487,6 +1491,7 @@ class Printer : public tint::TextGenerator {
                 EmitType(out, sm->Type());
                 out << sm->Columns() << "x" << sm->Rows();
             },
+            [&](const type::ResourceId*) { out << "MTLResourceID"; },
 
             TINT_ICE_ON_NO_MATCH);
     }

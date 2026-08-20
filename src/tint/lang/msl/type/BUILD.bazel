@@ -46,11 +46,13 @@ cc_library(
     "bias.cc",
     "gradient.cc",
     "level.cc",
+    "resource_id.cc",
   ],
   hdrs = [
     "bias.h",
     "gradient.h",
     "level.h",
+    "resource_id.h",
   ],
   deps = [
     "//src/tint/api/common",
@@ -78,6 +80,7 @@ cc_library(
     "bias_test.cc",
     "gradient_test.cc",
     "level_test.cc",
+    "resource_id_test.cc",
   ],
   deps = [
     "//src/tint/lang/core/type",
