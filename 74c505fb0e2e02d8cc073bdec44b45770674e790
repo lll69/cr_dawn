@@ -33,6 +33,23 @@
       "message": "The workaround could work, but let\u0027s see if there is something we can do to address the underlying problem first.\nI wrote some ideas in crbug.com/474149934#comment3.",
       "revId": "74c505fb0e2e02d8cc073bdec44b45770674e790",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c173d844_1910a14b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000277
+      },
+      "writtenOn": "2026-08-20T16:33:41Z",
+      "side": 1,
+      "message": "The tests in question seem to be running fine on the new OS version 32.0.16.1074, so looks like this can be abandoned.\nhttps://ci.chromium.org/ui/p/dawn/builders/ci/dawn-win-x64-nvidia-gtx1660-exp-rel/1790/overview\nhttps://chromium-swarm.appspot.com/task?id\u003d7a33c78365b50310\n[ RUN      ] SurfaceConfigurationValidationTests.ZeroWidth/D3D11_NVIDIA_GeForce_GTX_1660\n[       OK ] SurfaceConfigurationValidationTests.ZeroWidth/D3D11_NVIDIA_GeForce_GTX_1660 (31 ms)",
+      "revId": "74c505fb0e2e02d8cc073bdec44b45770674e790",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
