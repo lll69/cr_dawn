@@ -39,7 +39,6 @@ def fail(message: str) -> None:
 
 
 DAWN_ROOT = Path(__file__).parent.parent.resolve()
-
 if Path.cwd().resolve() != DAWN_ROOT:
     fail("Must be run from the Dawn root directory.")
 
@@ -108,7 +107,7 @@ def main():
 
         print("Auto-discovered the following findings files:")
         for path in findings_files:
-            print(f"  {path}")
+            print(f"  {path.relative_to(DAWN_ROOT)}")
 
         try:
             response = input("\nProceed with these findings files? [Y/n]: "
