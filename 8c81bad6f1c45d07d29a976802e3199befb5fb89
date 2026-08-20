@@ -35,6 +35,23 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a749237f_9e1279cb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-20T11:51:01Z",
+      "side": 1,
+      "message": "dawn/ LGTM!",
+      "revId": "8c81bad6f1c45d07d29a976802e3199befb5fb89",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "abe96253_9348af4c",
@@ -48,6 +65,41 @@
       "writtenOn": "2026-08-20T01:32:28Z",
       "side": 1,
       "message": "Q: Is this sufficient to actually set the value that we write to the buffer to zero, or do we need to do something else?",
+      "revId": "8c81bad6f1c45d07d29a976802e3199befb5fb89",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87c28b96_50af30ce",
+        "filename": "src/dawn/native/ImmediatesLayout.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-20T11:51:01Z",
+      "side": 1,
+      "message": "That\u0027s sufficient, assuming another bug doesn\u0027t mistakenly overwrite it.",
+      "parentUuid": "abe96253_9348af4c",
+      "revId": "8c81bad6f1c45d07d29a976802e3199befb5fb89",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0048cfcd_1fb43d8d",
+        "filename": "src/dawn/native/metal/ComputePipelineMTL.mm",
+        "patchSetId": 5
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-20T11:51:01Z",
+      "side": 1,
+      "message": "Wasn\u0027t the issue fixed in macOS 26.6 so we can gate the addition to the mask to OSes that don\u0027t have the fix?",
       "revId": "8c81bad6f1c45d07d29a976802e3199befb5fb89",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
