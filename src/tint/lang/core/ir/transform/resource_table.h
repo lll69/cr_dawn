@@ -53,6 +53,12 @@ class ResourceTableHelper {
         core::ir::Builder& b,
         const BindingPoint& bp,
         const std::vector<ResourceType>& types) const = 0;
+
+    // Helper method to load the `ty` object out of the buffer `from` at `idx.
+    virtual Instruction* LoadResource(core::ir::Builder& b,
+                                      core::ir::Instruction* from,
+                                      core::ir::Value* idx,
+                                      const core::type::Type* ty) const;
 };
 
 /// This transform updates the provided IR to support resource_table restrictions/requirements.
