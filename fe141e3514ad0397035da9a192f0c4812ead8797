@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6668962e_cd4229dc",
+        "filename": "tools/android/webgpu/src/main/cpp/GPUImportedAHB.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 4269882
+      },
+      "writtenOn": "2026-08-20T18:48:02Z",
+      "side": 1,
+      "message": "We can keep the code entirely in C++ by explicitly assigning the sType on the C++ wrapper.\nThis way we can avoid the \u003creinterpret_cast\u003e\n```\nwgpu::SharedFenceSyncFDDescriptor syncFdDesc \u003d {};\nsyncFdDesc.sType \u003d wgpu::SType::SharedFenceSyncFDDescriptor;\nsyncFdDesc.handle \u003d fd;\nwgpu::SharedFenceDescriptor fenceDesc \u003d {};\nfenceDesc.nextInChain \u003d \u0026syncFdDesc;\n```\n\nThis same pattern applies to SharedTextureMemoryVkImageLayoutBeginState, SharedTextureMemoryVkImageLayoutEndState, and SharedFenceSyncFDExportInfo below.",
+      "fixSuggestions": [
+        {
+          "fixId": "0cdb6661_6620dd1b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "tools/android/webgpu/src/main/cpp/GPUImportedAHB.cpp",
+              "range": {
+                "startLine": 404,
+                "startChar": 0,
+                "endLine": 406,
+                "endChar": 0
+              },
+              "replacement": "                    wgpu::SharedFenceSyncFDDescriptor syncFdDesc \u003d {};\n                    syncFdDesc.sType \u003d wgpu::SType::SharedFenceSyncFDDescriptor;\n"
+            },
+            {
+              "path": "tools/android/webgpu/src/main/cpp/GPUImportedAHB.cpp",
+              "range": {
+                "startLine": 409,
+                "startChar": 0,
+                "endLine": 411,
+                "endChar": 0
+              },
+              "replacement": "                    fenceDesc.nextInChain \u003d \u0026syncFdDesc;\n"
+            },
+            {
+              "path": "tools/android/webgpu/src/main/cpp/GPUImportedAHB.cpp",
+              "range": {
+                "startLine": 431,
+                "startChar": 0,
+                "endLine": 432,
+                "endChar": 0
+              },
+              "replacement": "    wgpu::SharedTextureMemoryVkImageLayoutBeginState beginLayout \u003d {};\n"
+            },
+            {
+              "path": "tools/android/webgpu/src/main/cpp/GPUImportedAHB.cpp",
+              "range": {
+                "startLine": 435,
+                "startChar": 0,
+                "endLine": 436,
+                "endChar": 0
+              },
+              "replacement": "        beginLayout.sType \u003d wgpu::SType::SharedTextureMemoryVkImageLayoutBeginState;\n"
+            },
+            {
+              "path": "tools/android/webgpu/src/main/cpp/GPUImportedAHB.cpp",
+              "range": {
+                "startLine": 438,
+                "startChar": 0,
+                "endLine": 439,
+                "endChar": 0
+              },
+              "replacement": "        beginDesc.nextInChain \u003d \u0026beginLayout;\n"
+            },
+            {
+              "path": "tools/android/webgpu/src/main/cpp/GPUImportedAHB.cpp",
+              "range": {
+                "startLine": 451,
+                "startChar": 0,
+                "endLine": 452,
+                "endChar": 0
+              },
+              "replacement": "    wgpu::SharedTextureMemoryVkImageLayoutEndState endLayout \u003d {};\n"
+            },
+            {
+              "path": "tools/android/webgpu/src/main/cpp/GPUImportedAHB.cpp",
+              "range": {
+                "startLine": 455,
+                "startChar": 0,
+                "endLine": 456,
+                "endChar": 0
+              },
+              "replacement": "        endLayout.sType \u003d wgpu::SType::SharedTextureMemoryVkImageLayoutEndState;\n"
+            },
+            {
+              "path": "tools/android/webgpu/src/main/cpp/GPUImportedAHB.cpp",
+              "range": {
+                "startLine": 458,
+                "startChar": 0,
+                "endLine": 459,
+                "endChar": 0
+              },
+              "replacement": "        endState.nextInChain \u003d \u0026endLayout;\n"
+            },
+            {
+              "path": "tools/android/webgpu/src/main/cpp/GPUImportedAHB.cpp",
+              "range": {
+                "startLine": 475,
+                "startChar": 0,
+                "endLine": 478,
+                "endChar": 0
+              },
+              "replacement": "            wgpu::SharedFenceSyncFDExportInfo syncFdExportInfo \u003d {};\n            syncFdExportInfo.sType \u003d wgpu::SType::SharedFenceSyncFDExportInfo;\n            exportInfo.nextInChain \u003d \u0026syncFdExportInfo;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "fe141e3514ad0397035da9a192f0c4812ead8797",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
