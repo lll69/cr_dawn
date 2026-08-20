@@ -265,6 +265,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0cc281d7_ed49ca0d",
+        "filename": "src/tint/lang/msl/writer/raise/argument_buffers.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-08-20T04:06:36Z",
+      "side": 1,
+      "message": "(Could be compressed further by nesting macros like for-loops but I didn\u0027t want to push the complexity any more.)",
+      "parentUuid": "fea8d689_d906c754",
+      "revId": "a45e7d3b7d8924df9966361105114506c89d5c43",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "34d31cb3_c4159da8",
