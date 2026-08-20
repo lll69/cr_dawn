@@ -16,6 +16,24 @@
       "message": "I\u0027ve fixed the bug in ANGLE, you should be able to remove this after ANGLE rolls",
       "revId": "2057895210153f2a00c62089959606f9afeb12ff",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76f81f43_ec4c1e30",
+        "filename": "src/dawn/tests/end2end/ComputeSharedMemoryTests.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1000277
+      },
+      "writtenOn": "2026-08-20T16:07:24Z",
+      "side": 1,
+      "message": "dawn-review.googlesource.com/c/dawn/+/329155",
+      "parentUuid": "d6793dfe_f09b6369",
+      "revId": "2057895210153f2a00c62089959606f9afeb12ff",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
