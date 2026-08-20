@@ -784,7 +784,7 @@ ResultOrError<ExecutionSerial> DelayFlushQueue::WaitForQueueSerialImpl(Execution
         return waitSerial;
     }
 
-    if (uint64_t(timeout) == std::numeric_limits<uint64_t>::max() &&
+    if (timeout == Nanoseconds(std::numeric_limits<uint64_t>::max()) &&
         waitSerial == GetLastSubmittedCommandSerial()) {
         // If user submits then waits immediately, we can do a small optimization here,
         // Flush + enqueue SetEvent then wait on the event. This can avoid spinning wait below,
@@ -817,7 +817,7 @@ ResultOrError<ExecutionSerial> DelayFlushQueue::WaitForQueueSerialImpl(Execution
                 auto curTime = std::chrono::steady_clock::now();
                 auto elapsedNs =
                     std::chrono::duration_cast<std::chrono::nanoseconds>(curTime - startTime);
-                if (static_cast<uint64_t>(elapsedNs.count()) >= uint64_t(timeout)) {
+                if (Nanoseconds(static_cast<uint64_t>(elapsedNs.count())) >= timeout) {
                     return kWaitSerialTimeout;
                 }
                 std::this_thread::yield();

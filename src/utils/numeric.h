@@ -38,6 +38,16 @@
 
 namespace dawn {
 
+template <HasUnderlyingType T>
+constexpr inline auto to_underlying(const T& value) {
+    return static_cast<UnderlyingType<T>>(value);
+}
+
+template <HasUnderlyingType Dst, HasUnderlyingType Src>
+constexpr inline Dst strict_cast(const Src& value) {
+    return Dst{to_underlying(value)};
+}
+
 // Checked conversion between differently sized integer-likes (i.e. all the types that can be used
 // by ityp: integers, TypedIntegers, and enum classes). This is only defined for unsigned types
 // because that is all that is needed at the time of writing, however eventually we will want to use
