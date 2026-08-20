@@ -16,6 +16,24 @@
       "message": "This is safe because it\u0027s safe to bind stuff on the API side and not use it in the shader side (where the opposite is _not_ true), yea?",
       "revId": "273fe9392d870481284c756e4466f1ad590cf13d",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d15fa1af_d68a497c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2026-08-20T13:45:41Z",
+      "side": 1,
+      "message": "Because these variables had zero usages, they were already not part of the shader interface (i.e. there\u0027s nothing in the entry point that assigns to them). So there\u0027s no actual change to the interface here. You can see that in the diffs to the E2E files, where it only removes some members from internal structs, without changing anything in the entry point interface.",
+      "parentUuid": "a96e970b_7e07c625",
+      "revId": "273fe9392d870481284c756e4466f1ad590cf13d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
