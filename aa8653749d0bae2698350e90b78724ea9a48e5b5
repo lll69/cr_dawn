@@ -135,6 +135,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "774bcf92_81b84e75",
+        "filename": "src/dawn/native/ResourceTable.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-20T13:22:58Z",
+      "side": 1,
+      "message": "Decided to keep the current approach as adding more state made the code more complex in my opinion.",
+      "parentUuid": "a4e1a209_f4ec6aad",
+      "range": {
+        "startLine": 150,
+        "startChar": 8,
+        "endLine": 152,
+        "endChar": 43
+      },
+      "revId": "aa8653749d0bae2698350e90b78724ea9a48e5b5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d40cebf9_25e19a70",
