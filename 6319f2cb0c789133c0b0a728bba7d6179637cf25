@@ -69,6 +69,24 @@
       "parentUuid": "12eee3fa_ed95e444",
       "revId": "6319f2cb0c789133c0b0a728bba7d6179637cf25",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd5df9f1_122b71e6",
+        "filename": "src/dawn/native/d3d12/PhysicalDeviceD3D12.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 863,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2026-08-20T14:28:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "90f0c1ef_42ecf3cc",
+      "revId": "6319f2cb0c789133c0b0a728bba7d6179637cf25",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
