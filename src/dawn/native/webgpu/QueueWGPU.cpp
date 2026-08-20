@@ -76,7 +76,7 @@ MaybeError Queue::SubmitImpl(Span<CommandBufferBase* const> commands) {
         commandBufferIds.reserve(commands.size());
 
         for (CommandBufferBase* commandBuffer : commands) {
-            schema::ObjectId id;
+            schema::ObjectId id = 0;
             DAWN_TRY_ASSIGN(id, mCaptureContext->AddResourceAndGetId(ToBackend(commandBuffer)));
             commandBufferIds.emplace_back(id);
         }

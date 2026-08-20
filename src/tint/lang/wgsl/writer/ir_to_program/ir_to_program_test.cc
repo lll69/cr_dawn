@@ -3460,7 +3460,7 @@ fn f(v : S) {
 // Override Construct
 ////////////////////////////////////////////////////////////////////////////////
 TEST_F(IRToProgramTest, Override_NoId) {
-    core::ir::Override* o;
+    core::ir::Override* o = nullptr;
     b.Append(b.ir.root_block, [&] { o = b.Override("o", false); });
 
     auto* fn = b.Function("f", ty.bool_());
@@ -3476,7 +3476,7 @@ fn f() -> bool {
 }
 
 TEST_F(IRToProgramTest, Override_Id) {
-    core::ir::Override* o;
+    core::ir::Override* o = nullptr;
     b.Append(b.ir.root_block, [&] { o = b.Override("o", true); });
     o->SetOverrideId(OverrideId{10});
 
@@ -3493,7 +3493,7 @@ fn f() -> bool {
 }
 
 TEST_F(IRToProgramTest, Override_NoInit) {
-    core::ir::Override* o;
+    core::ir::Override* o = nullptr;
     b.Append(b.ir.root_block, [&] { o = b.Override("o", ty.i32()); });
     o->SetOverrideId(OverrideId{10});
 
@@ -3510,7 +3510,7 @@ fn f() -> i32 {
 }
 
 TEST_F(IRToProgramTest, Override_UnaryInitializer) {
-    core::ir::Override* o;
+    core::ir::Override* o = nullptr;
     b.Append(b.ir.root_block, [&] {
         auto* lhs = b.Override("cond", true);
         lhs->SetOverrideId(OverrideId{10});
@@ -3533,7 +3533,7 @@ fn f() -> bool {
 }
 
 TEST_F(IRToProgramTest, Override_BinaryInitializer) {
-    core::ir::Override* o;
+    core::ir::Override* o = nullptr;
     b.Append(b.ir.root_block, [&] {
         auto* lhs = b.Override("lhs", 42_u);
         lhs->SetOverrideId(OverrideId{10});
@@ -3561,7 +3561,7 @@ fn f() -> u32 {
 }
 
 TEST_F(IRToProgramTest, Override_BitcastInitializer) {
-    core::ir::Override* o;
+    core::ir::Override* o = nullptr;
     b.Append(b.ir.root_block, [&] {
         auto* from = b.Override("from", 42_u);
         from->SetOverrideId(OverrideId{10});

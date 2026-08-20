@@ -332,7 +332,7 @@ MaybeError ValidateDepthStencilState(const DeviceBase* device,
     DAWN_TRY_CONTEXT(ValidateStencilOperation(descriptor->stencilBack.passOp),
                      "validating stencil back pass operation");
 
-    const Format* format;
+    const Format* format = nullptr;
     DAWN_TRY_ASSIGN(format, device->GetInternalFormat(descriptor->format));
     DAWN_INVALID_IF(!format->HasDepthOrStencil() || !format->IsRenderable(),
                     "Depth stencil format (%s) is not depth-stencil renderable.",
@@ -647,7 +647,7 @@ ResultOrError<ShaderModuleEntryPoint> ValidateFragmentState(DeviceBase* device,
                         "Depth stencil state is not present when fragment stage (%s, %s) is "
                         "writing to frag_depth.",
                         descriptor->module, entryPoint);
-        const Format* depthStencilFormat;
+        const Format* depthStencilFormat = nullptr;
         DAWN_TRY_ASSIGN(depthStencilFormat, device->GetInternalFormat(depthStencil->format));
         DAWN_INVALID_IF(!depthStencilFormat->HasDepth(),
                         "Depth stencil state format (%s) has no depth aspect when fragment stage "
@@ -676,7 +676,7 @@ ResultOrError<ShaderModuleEntryPoint> ValidateFragmentState(DeviceBase* device,
         }
         targetMask.set(i);
 
-        const Format* format;
+        const Format* format = nullptr;
         DAWN_TRY_ASSIGN(format, device->GetInternalFormat(target.format));
 
         DAWN_TRY_CONTEXT(
@@ -730,7 +730,7 @@ ResultOrError<ShaderModuleEntryPoint> ValidateFragmentState(DeviceBase* device,
         DAWN_INVALID_IF(firstTarget.format == wgpu::TextureFormat::Undefined,
                         "alphaToCoverageEnabled is true when color target[0] is not present.");
 
-        const Format* format;
+        const Format* format = nullptr;
         DAWN_TRY_ASSIGN(format, device->GetInternalFormat(firstTarget.format));
         DAWN_INVALID_IF(
             !format->HasAlphaChannel(),

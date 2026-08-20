@@ -338,7 +338,7 @@ class ServiceImplementationDmaBuf : public ServiceImplementation {
             ToBackend(mDevice->GetPhysicalDevice())->GetVkPhysicalDevice();
         VkDevice device = mDevice->GetVkDevice();
 
-        uint32_t planeCount;
+        uint32_t planeCount = 0;
         DAWN_TRY_ASSIGN(planeCount,
                         GetModifierPlaneCount(mDevice->fn, vkPhysicalDevice, baseCreateInfo.format,
                                               dmaBufDescriptor->drmModifier));

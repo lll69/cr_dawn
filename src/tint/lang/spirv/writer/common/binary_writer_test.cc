@@ -27,6 +27,8 @@
 
 #include "src/tint/lang/spirv/writer/common/binary_writer.h"
 
+#include <limits>
+
 #include "gtest/gtest.h"
 #include "src/tint/utils/memory/bitcast.h"
 #include "src/utils/compiler.h"

@@ -3016,7 +3016,7 @@ TEST_F(IR_ValidatorTest, Function_WorkgroupSize_NonRootBlockOverride) {
     mod.properties.Add(Property::kAllowOverrides);
 
     auto* f = ComputeEntryPoint();
-    Override* o;
+    Override* o = nullptr;
     b.Append(f->Block(), [&] {
         o = b.Override(ty.u32());
         b.Return(f);
@@ -3236,7 +3236,7 @@ TEST_F(IR_ValidatorTest, Function_SubgroupSize_NonRootBlockOverride) {
     auto* f = ComputeEntryPoint();
     f->SetWorkgroupSize({b.Constant(1_u), b.Constant(2_u), b.Constant(3_u)});
 
-    Override* o;
+    Override* o = nullptr;
     b.Append(f->Block(), [&] {
         o = b.Override(ty.u32());
         b.Return(f);

@@ -328,7 +328,7 @@ ResultOrError<RenderPipelineBase*> GetOrCreateCopyTextureForBrowserPipeline(
     wgpu::TextureFormat dstFormat) {
     InternalPipelineStore* store = device->GetInternalPipelineStore();
     if (GetCachedCopyTexturePipeline(store, dstFormat) == nullptr) {
-        ShaderModuleBase* shaderModule;
+        ShaderModuleBase* shaderModule = nullptr;
         DAWN_TRY_ASSIGN(shaderModule, GetOrCreateCopyForBrowserShaderModule(device, store));
         Ref<RenderPipelineBase> pipeline;
         DAWN_TRY_ASSIGN(
@@ -344,7 +344,7 @@ ResultOrError<RenderPipelineBase*> GetOrCreateCopyExternalTextureForBrowserPipel
     wgpu::TextureFormat dstFormat) {
     InternalPipelineStore* store = device->GetInternalPipelineStore();
     if (GetCachedCopyExternalTexturePipeline(store, dstFormat) == nullptr) {
-        ShaderModuleBase* shaderModule;
+        ShaderModuleBase* shaderModule = nullptr;
         DAWN_TRY_ASSIGN(shaderModule, GetOrCreateCopyForBrowserShaderModule(device, store));
         Ref<RenderPipelineBase> pipeline;
         DAWN_TRY_ASSIGN(pipeline, CreateCopyForBrowserPipeline(device, dstFormat, shaderModule,
@@ -715,7 +715,7 @@ MaybeError DoCopyExternalTextureForBrowser(DeviceBase* device,
     info.origin = source->origin;
     info.size = {source->naturalSize.width, source->naturalSize.height, 1};
 
-    RenderPipelineBase* pipeline;
+    RenderPipelineBase* pipeline = nullptr;
     DAWN_TRY_ASSIGN(pipeline, GetOrCreateCopyExternalTextureForBrowserPipeline(
                                   device, destination->texture->GetFormat().format));
     return DoCopyForBrowser<ExternalTextureBase>(device, &info, source->externalTexture,
@@ -740,7 +740,7 @@ MaybeError DoCopyTextureForBrowser(DeviceBase* device,
     DAWN_TRY_ASSIGN(srcTextureView,
                     device->CreateTextureView(source->texture, &srcTextureViewDesc));
 
-    RenderPipelineBase* pipeline;
+    RenderPipelineBase* pipeline = nullptr;
     DAWN_TRY_ASSIGN(pipeline, GetOrCreateCopyTextureForBrowserPipeline(
                                   device, destination->texture->GetFormat().format));
 

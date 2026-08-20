@@ -304,7 +304,7 @@ void BindGroupTracker::OMSetUnorderedAccessViews(uint32_t idx,
 template <SingleShaderStage Stage>
 void BindGroupTracker::UnbindUnorderedAccessViews() {
     const uint32_t start = mMinUAVSlots[Stage];
-    uint32_t end;
+    uint32_t end = 0;
 
     if constexpr (Stage == kFragment) {
         end = mPSMaxUAVSlot;
@@ -334,7 +334,7 @@ ResultOrError<std::tuple<ID3D11Buffer*, UINT, UINT>> BindGroupTracker::GetConsta
     const ityp::span<BindingIndex, uint32_t>& dynamicOffsets) {
     BufferBinding binding = ExtractBufferBindingInfo(group, bindingIndex, layout, dynamicOffsets);
 
-    ID3D11Buffer* d3d11Buffer;
+    ID3D11Buffer* d3d11Buffer = nullptr;
     DAWN_TRY_ASSIGN(d3d11Buffer,
                     ToGPUUsableBuffer(binding.buffer)->GetD3D11ConstantBuffer(mCommandContext));
     // https://learn.microsoft.com/en-us/windows/win32/api/d3d11_1/nf-d3d11_1-id3d11devicecontext1-vssetconstantbuffers1
@@ -374,9 +374,9 @@ MaybeError BindGroupTracker::ApplyBindGroup(BindGroupIndex index) {
         const BindingInfo& bindingInfo = group->GetLayout()->GetBindingInfo(bindingIndex);
         const auto bindingVisibility = bindingInfo.visibility & kVisibleStage;
 
-        uint32_t bindingSlotVS;
-        uint32_t bindingSlotPS;
-        uint32_t bindingSlotCS;
+        uint32_t bindingSlotVS = 0;
+        uint32_t bindingSlotPS = 0;
+        uint32_t bindingSlotCS = 0;
         if (bindingVisibility & kVisibleVertex) {
             bindingSlotVS = indices[bindingIndex][kVertex];
         }

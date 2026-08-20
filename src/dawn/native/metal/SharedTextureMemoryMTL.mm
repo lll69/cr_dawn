@@ -140,7 +140,7 @@ ResultOrError<Ref<SharedTextureMemory>> SharedTextureMemory::Create(
         properties.usage |= wgpu::TextureUsage::StorageBinding;
     }
 
-    const Format* format;
+    const Format* format = nullptr;
     DAWN_TRY_ASSIGN(format, device->GetInternalFormat(properties.format));
 
     // Multiplanar format doesn't have equivalent MTLPixelFormat so just set it to invalid.
@@ -250,7 +250,7 @@ MaybeError SharedTextureMemory::CreateMtlTextures() {
     SharedTextureMemoryProperties properties;
     DAWN_TRY(GetProperties(&properties));
 
-    const Format* format;
+    const Format* format = nullptr;
     DAWN_TRY_ASSIGN(format, device->GetInternalFormat(properties.format));
 
     // NOTE: Per SharedTextureMemory semantics and validation, textures that it

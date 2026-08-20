@@ -67,7 +67,7 @@ Buffer::Buffer(DeviceBase* dev, const UnpackedPtr<BufferDescriptor>& desc)
     : BufferBase(dev, desc) {}
 
 MaybeError Buffer::Initialize(bool mappedAtCreation) {
-    MTLResourceOptions storageMode;
+    MTLResourceOptions storageMode = 0;
     if (GetInternalUsage() & kMappableBufferUsages) {
         storageMode = MTLResourceStorageModeShared;
     } else {

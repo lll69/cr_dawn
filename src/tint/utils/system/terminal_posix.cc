@@ -120,7 +120,7 @@ std::optional<bool> TerminalIsDarkImpl(FILE* out) {
                 return std::nullopt;
             }
 
-            char c;
+            char c = 0;
             // SAFETY: The target buffer is &c (which has size 1 byte) and the fread count is 1.
             if (DAWN_UNSAFE_BUFFERS(fread(&c, 1, 1, in_file)) == 1) {
                 return c;

@@ -1386,14 +1386,14 @@ MaybeError CommandBuffer::FillCommands(CommandRecordingContext* commandContext) 
                 uint32_t destinationLayer = 0;
                 uint32_t destinationOriginZ = 0;
 
-                uint32_t* sourceZPtr;
+                uint32_t* sourceZPtr = nullptr;
                 if (srcTexture->GetDimension() == wgpu::TextureDimension::e2D) {
                     sourceZPtr = &sourceLayer;
                 } else {
                     sourceZPtr = &sourceOriginZ;
                 }
 
-                uint32_t* destinationZPtr;
+                uint32_t* destinationZPtr = nullptr;
                 if (dstTexture->GetDimension() == wgpu::TextureDimension::e2D) {
                     destinationZPtr = &destinationLayer;
                 } else {
@@ -1582,7 +1582,7 @@ MaybeError CommandBuffer::EncodeComputePass(CommandRecordingContext* commandCont
     BindGroupTracker bindGroups(&storageBufferLengths,
                                 GetDevice()->IsToggleEnabled(Toggle::MetalUseArgumentBuffers));
 
-    id<MTLComputeCommandEncoder> encoder;
+    id<MTLComputeCommandEncoder> encoder = nullptr;
     // When counter sampling is supported at stage boundary, begin a configurable compute pass
     // encoder which is supported since macOS 11.0+ and iOS 14.0+ and set timestamp writes to
     // compute pass descriptor, otherwise begin a default compute pass encoder, and simulate

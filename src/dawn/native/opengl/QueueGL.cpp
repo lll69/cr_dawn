@@ -212,7 +212,7 @@ ResultOrError<ExecutionSerial> Queue::WaitForQueueSerialImpl(ExecutionSerial wai
             }
 
             // Wait for the fence sync.
-            GLenum result;
+            GLenum result = 0;
             DAWN_TRY_ASSIGN(result, sync->ClientWait(gl, EGL_SYNC_FLUSH_COMMANDS_BIT, timeout));
 
             switch (result) {
@@ -292,7 +292,7 @@ ResultOrError<Ref<SharedFence>> Queue::GetOrCreateSharedFence(ExecutionSerial la
 
             SystemHandle handle;
             if (type == wgpu::SharedFenceType::SyncFD) {
-                EGLint fd;
+                EGLint fd = 0;
                 DAWN_TRY_ASSIGN(fd, sync->DupFD(gl));
 
                 handle = SystemHandle::Acquire(fd);
@@ -326,7 +326,7 @@ ResultOrError<ExecutionSerial> Queue::CheckAndUpdateCompletedSerials() {
 
                 // Fence are added in order, so we can stop searching as soon
                 // as we see one that's not ready.
-                GLenum result;
+                GLenum result = 0;
                 DAWN_TRY_ASSIGN(result,
                                 sync->ClientWait(gl, EGL_SYNC_FLUSH_COMMANDS_BIT, Nanoseconds(0u)));
                 if (result == EGL_TIMEOUT_EXPIRED) {

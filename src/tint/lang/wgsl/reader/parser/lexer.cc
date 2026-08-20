@@ -289,8 +289,8 @@ std::optional<Token> Lexer::skip_blankspace_and_comments() {
                 continue;
             }
 
-            bool is_blankspace;
-            uint32_t blankspace_size;
+            bool is_blankspace = false;
+            uint32_t blankspace_size = 0;
             if (!read_blankspace(line(), pos(), &is_blankspace, &blankspace_size)) {
                 return Token{Token::Type::kError, begin_source(), "invalid UTF-8"};
             }

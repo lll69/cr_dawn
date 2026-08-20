@@ -98,7 +98,7 @@ const char* str(wgpu::ErrorType ty) {
 // Likely related: https://github.com/nodejs/node/issues/12921
 void chunkedWrite(wgpu::StringView msg) {
     while (msg.length != 0) {
-        int n;
+        int n = 0;
         if (msg.length > 4096) {
             n = DAWN_UNSAFE_TODO(printf("%.4096s", msg.data));
         } else {
