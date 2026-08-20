@@ -27,6 +27,8 @@
 
 #include "src/tint/lang/wgsl/reader/parser/lexer.h"
 
+#include <math.h>
+
 #include <algorithm>
 #include <cctype>
 #include <charconv>
@@ -288,8 +290,8 @@ std::optional<Token> Lexer::skip_blankspace_and_comments() {
                 continue;
             }
 
-            bool is_blankspace;
-            uint32_t blankspace_size;
+            bool is_blankspace = false;
+            uint32_t blankspace_size = 0;
             if (!read_blankspace(line(), pos(), &is_blankspace, &blankspace_size)) {
                 return Token{Token::Type::kError, begin_source(), "invalid UTF-8"};
             }
@@ -815,7 +817,7 @@ std::optional<Token> Lexer::try_hex_float() {
     result_u64 |= (static_cast<uint64_t>(signed_exponent) & kExponentMask) << kExponentLeftShift;
 
     // Reinterpret as f16 and return
-    double result_f64;
+    double result_f64 = std::numeric_limits<double>::quiet_NaN();
     DAWN_UNSAFE_TODO(std::memcpy(&result_f64, &result_u64, 8));
 
     if (has_f_suffix) {

@@ -85,8 +85,8 @@ MaybeError CommandRecordingContext::ExecuteCommandList(Device* device,
     DAWN_TRY(device->GetResidencyManager()->EnsureHeapsAreResident(mHeapsPendingUsage));
 
     if (device->IsToggleEnabled(Toggle::RecordDetailedTimingInTraceEvents)) {
-        uint64_t gpuTimestamp;
-        uint64_t cpuTimestamp;
+        uint64_t gpuTimestamp = 0;
+        uint64_t cpuTimestamp = 0;
         FILETIME fileTimeNonPrecise;
         SYSTEMTIME systemTimeNonPrecise;
 
@@ -96,8 +96,8 @@ MaybeError CommandRecordingContext::ExecuteCommandList(Device* device,
         // Query CPU and GPU timestamps at almost the same time
         commandQueue->GetClockCalibration(&gpuTimestamp, &cpuTimestamp);
 
-        uint64_t gpuFrequency;
-        uint64_t cpuFrequency;
+        uint64_t gpuFrequency = 0;
+        uint64_t cpuFrequency = 0;
         LARGE_INTEGER cpuFrequencyLargeInteger;
         commandQueue->GetTimestampFrequency(&gpuFrequency);
         QueryPerformanceFrequency(&cpuFrequencyLargeInteger);  // Supported since Windows 2000

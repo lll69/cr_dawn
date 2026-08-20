@@ -930,7 +930,7 @@ bool Device::SignalAndExportExternalTexture(
     return !ConsumedError([&]() -> MaybeError {
         DAWN_TRY(ValidateObject(texture));
 
-        ExternalSemaphoreHandle semaphoreHandle;
+        ExternalSemaphoreHandle semaphoreHandle = 0;
         VkImageLayout releasedOldLayout;
         VkImageLayout releasedNewLayout;
         DAWN_TRY(externalTexture->ExportExternalTexture(desiredLayout, &semaphoreHandle,

@@ -148,7 +148,7 @@ class Stream<std::bitset<N>> {
   public:
     static void Write(Sink* s, const std::bitset<N>& t) { StreamIn(s, t.to_ullong()); }
     static MaybeError Read(Source* s, std::bitset<N>* v) {
-        detail::BitsetUllong value;
+        detail::BitsetUllong value = 0;
         DAWN_TRY(StreamOut(s, &value));
         *v = std::bitset<N>(value);
         return {};
@@ -178,7 +178,7 @@ class Stream<std::bitset<N>> {
         // Iterate in chunks of detail::BitsetUllong.
         for (size_t offset = 0; offset < N;
              offset += detail::kBitsPerUllong, (*v) <<= detail::kBitsPerUllong) {
-            detail::BitsetUllong ullong;
+            detail::BitsetUllong ullong = 0;
             DAWN_TRY(StreamOut(s, &ullong));
             *v |= std::bitset<N>(ullong);
         }
@@ -263,7 +263,7 @@ class Stream<std::unique_ptr<T>> {
     }
 
     static MaybeError Read(Source* source, std::unique_ptr<T>* t) {
-        bool notNullptr;
+        bool notNullptr = false;
         DAWN_TRY(StreamOut(source, &notNullptr));
         if (notNullptr) {
             // Avoid using copy or move constructor of T.
@@ -299,7 +299,7 @@ class Stream<std::optional<T>> {
         }
     }
     static MaybeError Read(Source* source, std::optional<T>* t) {
-        bool hasValue;
+        bool hasValue = false;
         DAWN_TRY(StreamOut(source, &hasValue));
         if (hasValue) {
             T out;
@@ -473,7 +473,7 @@ class Stream<StringType> {
         }
     }
     static MaybeError Read(Source* source, StringType* s) {
-        size_t length;
+        size_t length = 0;
         DAWN_TRY(StreamOut(source, &length));
         *s = StringType();
         if (length != 0) {
@@ -601,7 +601,7 @@ class Stream<std::variant<Types...>> {
     static void Write(stream::Sink* sink, const VariantType& t) { WriteImpl<0, Types...>(sink, t); }
 
     static MaybeError Read(stream::Source* source, VariantType* t) {
-        size_t typeId;
+        size_t typeId = 0;
         DAWN_TRY(StreamOut(source, &typeId));
         if (typeId >= sizeof...(Types)) {
             return DAWN_VALIDATION_ERROR("Invalid variant type id");

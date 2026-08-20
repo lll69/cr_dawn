@@ -105,8 +105,8 @@ MaybeError SwapChainEGL::PresentImpl() {
     // Do the reverse-Y blit from the fake surface texture to the default framebuffer.
     {
         auto surfaceCurrent = device->GetContext()->SetCurrentSurfaceScope(mEGLSurface);
-        EGLint surfaceWidth;
-        EGLint surfaceHeight;
+        EGLint surfaceWidth = 0;
+        EGLint surfaceHeight = 0;
         DAWN_TRY(CheckEGL(egl, egl.QuerySurface(display, mEGLSurface, EGL_WIDTH, &surfaceWidth),
                           "getting surface width"));
         DAWN_TRY(CheckEGL(egl, egl.QuerySurface(display, mEGLSurface, EGL_HEIGHT, &surfaceHeight),

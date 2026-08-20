@@ -25,6 +25,8 @@
 // OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 // OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
+#include <math.h>
+
 #include <array>
 #include <cstring>
 #include <iomanip>
@@ -463,8 +465,8 @@ TEST(StreamTests, SerializeDeserializeParamPack) {
     StreamIn(&sink, a, b, c);
 
     BlobSource source(Blob::Create(std::move(sink)));
-    int aOut;
-    float bOut;
+    int aOut = 0;
+    float bOut = NAN;
     std::pair<std::string, double> cOut;
     auto err = StreamOut(&source, &aOut, &bOut, &cOut);
     if (err.IsError()) {

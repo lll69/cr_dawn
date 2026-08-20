@@ -135,7 +135,7 @@ bool PhysicalDevice::AreTimestampQueriesSupported() const {
 
     // GetTimestampFrequency returns an error HRESULT when there are bugs in Windows container
     // and vGPU implementations.
-    uint64_t timeStampFrequency;
+    uint64_t timeStampFrequency = 0;
     hr = d3d12CommandQueue->GetTimestampFrequency(&timeStampFrequency);
     if (FAILED(hr)) {
         return false;
@@ -182,7 +182,7 @@ void PhysicalDevice::InitializeSupportedFeaturesImpl() {
         EnableFeature(Feature::ChromiumExperimentalTimestampQueryInsidePasses);
     }
 
-    HRESULT hr;
+    HRESULT hr = 0;
 
 #if defined(DAWN_USE_BUILT_DXC)
     // ShaderF16 features require DXC version being 1.4 or higher, shader model supporting 6.2 or
@@ -337,10 +337,10 @@ MaybeError PhysicalDevice::InitializeSupportedLimitsImpl(CombinedLimits* limits)
     // https://docs.microsoft.com/en-us/windows-hardware/test/hlk/testref/efad06e8-51d1-40ce-ad5c-573a134b4bb6
     // "full" means the full heap can be used. This is tested
     // to work for 1 million descriptors, and 1.1M for tier 3.
-    uint32_t maxCBVsPerStage;
-    uint32_t maxSRVsPerStage;
-    uint32_t maxUAVsAllStages;
-    uint32_t maxSamplersPerStage;
+    uint32_t maxCBVsPerStage = 0;
+    uint32_t maxSRVsPerStage = 0;
+    uint32_t maxUAVsAllStages = 0;
+    uint32_t maxSamplersPerStage = 0;
     switch (featureData.ResourceBindingTier) {
         case D3D12_RESOURCE_BINDING_TIER_1:
             maxCBVsPerStage = 14;

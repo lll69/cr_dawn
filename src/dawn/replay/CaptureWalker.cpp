@@ -307,7 +307,7 @@ VisitResult ProcessEncoderCommands(ReadHead* readHead, EncoderVisitor* visitor) 
             case schema::CommandBufferCommand::BeginComputePass: {
                 schema::CommandBufferCommandBeginComputePassCmdData data;
                 DAWN_TRY(Deserialize(*readHead, &data));
-                ComputePassVisitor* subVisitor;
+                ComputePassVisitor* subVisitor = nullptr;
                 DAWN_TRY_ASSIGN(subVisitor, visitor->BeginComputePass(data));
                 VISIT_TRY(ProcessComputePassCommands(readHead, subVisitor));
                 break;
@@ -315,7 +315,7 @@ VisitResult ProcessEncoderCommands(ReadHead* readHead, EncoderVisitor* visitor) 
             case schema::CommandBufferCommand::BeginRenderPass: {
                 schema::CommandBufferCommandBeginRenderPassCmdData data;
                 DAWN_TRY(Deserialize(*readHead, &data));
-                RenderPassVisitor* subVisitor;
+                RenderPassVisitor* subVisitor = nullptr;
                 DAWN_TRY_ASSIGN(subVisitor, visitor->BeginRenderPass(data));
                 VISIT_TRY(ProcessRenderPassCommands(readHead, subVisitor));
                 break;

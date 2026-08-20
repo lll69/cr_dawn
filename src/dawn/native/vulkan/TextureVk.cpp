@@ -1911,7 +1911,7 @@ MaybeError ExternalVkImageTexture::Initialize(const ExternalImageDescriptorVk* d
     VkFormat format = VulkanImageFormat(device, GetFormat().format);
     VkImageUsageFlags usage = VulkanImageUsage(device, GetInternalUsage(), GetFormat());
 
-    [[maybe_unused]] bool supportsDisjoint;
+    [[maybe_unused]] bool supportsDisjoint = false;
     DAWN_INVALID_IF(
         !externalMemoryService->SupportsCreateImage(descriptor, format, usage, &supportsDisjoint),
         "Creating an image from external memory is not supported.");

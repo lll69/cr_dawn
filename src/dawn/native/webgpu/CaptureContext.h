@@ -96,7 +96,7 @@ class CaptureContext {
     template <typename T>
     ResultOrError<schema::ObjectId> AddResourceAndGetId(T* object) {
         assert(object != nullptr);
-        schema::ObjectId id;
+        schema::ObjectId id = 0;
         Ref<ApiObjectBase> ref(object);
         auto it = mObjectIds.find(ref);
         bool newResource = it == mObjectIds.end();
@@ -115,7 +115,7 @@ class CaptureContext {
 
     template <typename T>
     MaybeError AddResource(T* object) {
-        [[maybe_unused]] schema::ObjectId id;
+        [[maybe_unused]] schema::ObjectId id = 0;
         DAWN_TRY_ASSIGN(id, AddResourceAndGetId(object));
         return {};
     }

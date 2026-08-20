@@ -275,7 +275,7 @@ MaybeError ResourceTable::UpdateMetadataBuffer(CommandRecordingContext* recordin
 MaybeError ResourceTable::UpdateResourceBindings(const std::vector<ResourceDiff>& diffs) {
     Device* device = ToBackend(GetDevice());
 
-    ResourceTableDefaultResources* defaultResources;
+    ResourceTableDefaultResources* defaultResources = nullptr;
     DAWN_TRY_ASSIGN(defaultResources, device->GetOrCreateResourceTableDefaultsResource());
 
     TextureView* placeholderTextureView =

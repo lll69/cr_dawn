@@ -54,7 +54,7 @@ ResultOrError<Ref<Buffer>> Buffer::CreateInternalBuffer(Device* device,
     }
 
     if (descriptor->mappedAtCreation) {
-        [[maybe_unused]] bool usingStagingBuffer;
+        [[maybe_unused]] bool usingStagingBuffer = false;
         DAWN_TRY_ASSIGN(usingStagingBuffer, buffer->MapAtCreationInternal());
     }
 

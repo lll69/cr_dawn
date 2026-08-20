@@ -95,7 +95,7 @@ MaybeError ValidateBufferBinding(const DeviceBase* device,
                     entry.offset, bufferSize, bindingSize, entry.buffer);
 
     wgpu::BufferUsage requiredUsage;
-    uint64_t requiredBindingAlignment;
+    uint64_t requiredBindingAlignment = 0;
     switch (layout.type) {
         case wgpu::BufferBindingType::Uniform:
             requiredUsage = wgpu::BufferUsage::Uniform;
@@ -141,8 +141,8 @@ MaybeError ValidateBufferBinding(const DeviceBase* device,
                     "Binding size (%u) of %s is smaller than the minimum binding size (%u).",
                     bindingSize, entry.buffer, layout.minBindingSize);
 
-    uint64_t maxUniformBufferBindingSize;
-    uint64_t maxStorageBufferBindingSize;
+    uint64_t maxUniformBufferBindingSize = 0;
+    uint64_t maxStorageBufferBindingSize = 0;
     switch (layout.type) {
         case wgpu::BufferBindingType::Uniform:
             maxUniformBufferBindingSize = device->GetLimits().v1.maxUniformBufferBindingSize;

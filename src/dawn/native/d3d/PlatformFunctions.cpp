@@ -41,8 +41,8 @@ namespace dawn::native::d3d {
 namespace {
 // Referenced from base/win/registry.cc in Chromium
 uint64_t ReadFromSZRegistryKey(HKEY registerKey, const char* registerKeyName) {
-    DWORD valueType;
-    DWORD returnSize;
+    DWORD valueType = 0;
+    DWORD returnSize = 0;
     if (RegQueryValueExA(registerKey, registerKeyName, nullptr, &valueType, nullptr, &returnSize) !=
         ERROR_SUCCESS) {
         return 0;
@@ -133,7 +133,7 @@ void PlatformFunctions::InitWindowsVersion() {
     constexpr wchar_t kRegKeyWindowsNTCurrentVersion[] =
         L"SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion";
 
-    HKEY hKey;
+    HKEY hKey = nullptr;
     if (RegOpenKeyExW(HKEY_LOCAL_MACHINE, kRegKeyWindowsNTCurrentVersion, 0, KEY_QUERY_VALUE,
                       &hKey) != ERROR_SUCCESS) {
         return;

@@ -685,7 +685,7 @@ fn main(
                 return result;
             }
 
-            int32_t valueFromInvocation0;
+            int32_t valueFromInvocation0 = 0;
             switch (GetParam().mSubgroupBroadcastValueOfInvocation0) {
                 case SubgroupBroadcastValueOfInvocation0::Constant: {
                     valueFromInvocation0 = SubgroupBroadcastConstantValueForInvocation0;
