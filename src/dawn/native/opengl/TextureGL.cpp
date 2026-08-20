@@ -433,7 +433,7 @@ MaybeError Texture::ClearTexture(const OpenGLFunctions& gl,
             DAWN_GL_TRY(gl, BindFramebuffer(GL_DRAW_FRAMEBUFFER, framebuffer));
             DAWN_GL_TRY(gl, Disable(GL_SCISSOR_TEST));
 
-            GLenum attachment;
+            GLenum attachment = 0;
             if (range.aspects == (Aspect::Depth | Aspect::Stencil)) {
                 attachment = GL_DEPTH_STENCIL_ATTACHMENT;
             } else if (range.aspects == Aspect::Depth) {
@@ -783,8 +783,8 @@ MaybeError TextureView::BindToFramebuffer(const OpenGLFunctions& gl,
     bool useOwnView = GetFormat().format != GetTexture()->GetFormat().format &&
                       !GetTexture()->GetFormat().HasDepthOrStencil();
 
-    GLenum textarget;
-    GLuint textureHandle, mipLevel, arrayLayer;
+    GLenum textarget = 0;
+    GLuint textureHandle = 0, mipLevel = 0, arrayLayer = 0;
     if (useOwnView) {
         // Use our own texture handle and target which points to a subset of the texture's
         // subresources.

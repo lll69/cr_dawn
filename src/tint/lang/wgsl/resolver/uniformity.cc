@@ -1173,7 +1173,7 @@ class UniformityGraph {
             },
 
             [&](const ast::ReturnStatement* r) {
-                Node* cf_ret;
+                Node* cf_ret = nullptr;
                 if (r->value) {
                     auto* v = ProcessExpression(cf, r->value);
                     current_function_->value_return->AddEdge(v);
@@ -1252,7 +1252,7 @@ class UniformityGraph {
             },
 
             [&](const ast::VariableDeclStatement* decl) {
-                Node* node;
+                Node* node = nullptr;
                 auto* sem_var = sem_.Get(decl->variable);
                 if (decl->variable->initializer) {
                     auto* v = ProcessExpression(cf, decl->variable->initializer);

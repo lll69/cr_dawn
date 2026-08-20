@@ -80,8 +80,8 @@ class SurfaceTests : public DawnTest {
         glfwWindowHint(GLFW_CLIENT_API, GLFW_NO_API);
         mWindow.reset(glfwCreateWindow(400, 500, "SurfaceTests window", nullptr, nullptr));
 
-        int width;
-        int height;
+        int width = 0;
+        int height = 0;
         glfwGetFramebufferSize(mWindow.get(), &width, &height);
 
         baseConfig.device = device;
@@ -455,8 +455,8 @@ TEST_P(SurfaceTests, ResizingWindowAndSurface) {
         glfwSetWindowSize(mWindow.get(), 400 - 10 * i, 400 + 10 * i);
         glfwPollEvents();
 
-        int width;
-        int height;
+        int width = 0;
+        int height = 0;
         glfwGetFramebufferSize(mWindow.get(), &width, &height);
 
         wgpu::SurfaceConfiguration config = GetPreferredConfiguration(surface);

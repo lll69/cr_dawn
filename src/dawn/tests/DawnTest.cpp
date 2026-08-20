@@ -655,7 +655,7 @@ std::unique_ptr<native::Instance> DawnTestEnvironment::CreateInstance(
 
 #ifdef DAWN_ENABLE_BACKEND_OPENGLES
     if (GetEnvironmentVar("ANGLE_DEFAULT_PLATFORM").first.empty()) {
-        const char* anglePlatform;
+        const char* anglePlatform = nullptr;
         if (!mANGLEBackend.empty()) {
             anglePlatform = mANGLEBackend.c_str();
         } else {
@@ -1530,7 +1530,7 @@ WGPUDevice DawnTestBase::CreateDeviceImpl(std::string isolationKey,
     ParamTogglesHelper deviceTogglesHelper(mParam, native::ToggleStage::Device);
     cacheDesc.nextInChain = &deviceTogglesHelper.togglesDesc;
 
-    WGPUDevice createdDevice;
+    WGPUDevice createdDevice = nullptr;
     uint32_t deviceCreationDeprecatedWarningExpectation =
         GetDeviceCreationDeprecationWarningExpectation(deviceDescriptor);
     // Check and update the deprecation warning count for creating device.
@@ -1910,7 +1910,7 @@ std::ostringstream& DawnTestBase::ExpectSampledFloatDataImpl(wgpu::Texture textu
 
     wgpu::TextureView textureView = texture.CreateView(&viewDesc);
 
-    const char* wgslTextureType;
+    const char* wgslTextureType = nullptr;
     if (sampleCount > 1) {
         wgslTextureType =
             useArray ? "texture_multisampled_2d_array<f32>" : "texture_multisampled_2d<f32>";
@@ -2306,7 +2306,7 @@ void DawnTestBase::ResolveExpectations() {
             continue;
         }
 
-        uint32_t size;
+        uint32_t size = 0;
         std::vector<char> packedData;
         if (expectation.rowBytes != expectation.bytesPerRow) {
             DAWN_ASSERT(expectation.bytesPerRow > expectation.rowBytes);

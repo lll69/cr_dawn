@@ -166,7 +166,7 @@ void SetDebugName(Device* device,
                   detail::VkHandle<Tag, HandleType> objectHandle,
                   const char* prefix,
                   std::string_view label = {}) {
-    uint64_t handle;
+    uint64_t handle = 0;
     if constexpr (std::is_same_v<HandleType, uint64_t>) {
         handle = objectHandle.GetHandle();
     } else {

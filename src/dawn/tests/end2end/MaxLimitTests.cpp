@@ -142,7 +142,7 @@ TEST_P(MaxLimitTests, MaxBufferBindingSize) {
     DAWN_SUPPRESS_TEST_IF(IsCaptureReplayCheckingEnabled() && IsMetal());
 
     for (wgpu::BufferUsage usage : {wgpu::BufferUsage::Storage, wgpu::BufferUsage::Uniform}) {
-        uint64_t maxBufferBindingSize;
+        uint64_t maxBufferBindingSize = 0;
         std::string shader;
         switch (usage) {
             case wgpu::BufferUsage::Storage:

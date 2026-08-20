@@ -55,7 +55,7 @@ namespace {
 MaybeError ValidateTextureViewFormatCompatibility(const DeviceBase* device,
                                                   const Format& format,
                                                   wgpu::TextureFormat viewFormatEnum) {
-    const Format* viewFormat;
+    const Format* viewFormat = nullptr;
     DAWN_TRY_ASSIGN(viewFormat, device->GetInternalFormat(viewFormatEnum));
 
     DAWN_INVALID_IF(!format.ViewCompatibleWith(*viewFormat),
@@ -315,7 +315,7 @@ MaybeError ValidateTextureSize(const DeviceBase* device,
 
         Extent3D maxExtentAdapter;
         StringView limitName;
-        uint32_t limitValue;
+        uint32_t limitValue = 0;
         switch (descriptor->dimension) {
             case wgpu::TextureDimension::Undefined:
                 DAWN_UNREACHABLE();
@@ -778,7 +778,7 @@ MaybeError ValidateTextureDescriptor(
         usage |= internalUsageDesc->internalUsage;
     }
 
-    const Format* format;
+    const Format* format = nullptr;
     DAWN_TRY_ASSIGN(format, device->GetInternalFormat(descriptor->format));
 
     if (format->IsMultiPlanar()) {
@@ -910,7 +910,7 @@ MaybeError ValidateTextureViewDescriptor(const DeviceBase* device,
         (descriptor->format == wgpu::TextureFormat::R16Unorm ||
          descriptor->format == wgpu::TextureFormat::RG16Unorm);
 
-    const Format* viewFormat;
+    const Format* viewFormat = nullptr;
     if (skipFormatCheckForUnorm16) {
         viewFormat = &device->GetValidInternalFormat(descriptor->format);
     } else {

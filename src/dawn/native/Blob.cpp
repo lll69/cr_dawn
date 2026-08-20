@@ -129,7 +129,7 @@ void stream::Stream<Blob>::Write(stream::Sink* s, const Blob& b) {
 
 template <>
 MaybeError stream::Stream<Blob>::Read(stream::Source* s, Blob* b) {
-    size_t size;
+    size_t size = 0;
     DAWN_TRY(StreamOut(s, &size));
     if (size > 0) {
         std::span<const std::byte> src;

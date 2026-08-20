@@ -197,7 +197,7 @@ MaybeError EncodeConvertTimestampsToNanoseconds(CommandEncoder* encoder,
     DeviceBase* device = encoder->GetDevice();
     DAWN_ASSERT(device->IsLockedByCurrentThreadIfNeeded());
 
-    ComputePipelineBase* pipeline;
+    ComputePipelineBase* pipeline = nullptr;
     DAWN_TRY_ASSIGN(pipeline, GetOrCreateTimestampComputePipeline(device));
 
     // Prepare bind group layout.

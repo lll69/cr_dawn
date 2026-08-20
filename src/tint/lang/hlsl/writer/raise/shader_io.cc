@@ -384,7 +384,7 @@ struct StateImpl : core::ir::transform::ShaderIOBackendState {
                 auto* arr = type->As<core::type::Array>();
                 uint32_t arr_count = *arr->ConstantCount();
                 TINT_IR_ASSERT(ir, arr_count >= 1 && arr_count <= 8);
-                uint32_t count0, count1;
+                uint32_t count0 = 0, count1 = 0;
                 if (arr_count >= 4) {
                     count0 = 4;
                     count1 = arr_count - 4;
@@ -689,7 +689,7 @@ struct StateImpl : core::ir::transform::ShaderIOBackendState {
         auto* src_array_ty = src_array->Type()->As<core::type::Array>();
         TINT_IR_ASSERT(ir, src_array_ty);
 
-        core::ir::Value* dst_value;
+        core::ir::Value* dst_value = nullptr;
         if (auto* dst_vec_ty = outputs[output_index].type->As<core::type::Vector>()) {
             // Create a vector and copy array elements to it
             Vector<core::ir::Value*, 4> init;

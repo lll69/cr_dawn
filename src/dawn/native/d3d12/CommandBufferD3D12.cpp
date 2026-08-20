@@ -1036,7 +1036,7 @@ MaybeError CommandBuffer::RecordCommands(CommandRecordingContext* commandContext
 
                 DAWN_TRY(EnsureResolveTargetInitialized(commandContext, beginRenderPassCmd));
 
-                bool passHasUAV;
+                bool passHasUAV = false;
                 DAWN_TRY(TransitionAndClearForSyncScope(
                     commandContext, GetResourceUsages().renderPasses[nextRenderPassNumber],
                     &passHasUAV));
@@ -1066,7 +1066,7 @@ MaybeError CommandBuffer::RecordCommands(CommandRecordingContext* commandContext
                 Buffer* dstBuffer = ToBackend(copy->destination.Get());
 
                 DAWN_TRY(srcBuffer->EnsureDataInitialized(commandContext));
-                [[maybe_unused]] bool cleared;
+                [[maybe_unused]] bool cleared = false;
                 DAWN_TRY_ASSIGN(cleared, dstBuffer->EnsureDataInitializedAsDestination(
                                              commandContext, copy->destinationOffset, copy->size));
 
@@ -1300,7 +1300,7 @@ MaybeError CommandBuffer::RecordCommands(CommandRecordingContext* commandContext
                 }
                 Buffer* dstBuffer = ToBackend(cmd->buffer.Get());
 
-                bool clearedToZero;
+                bool clearedToZero = false;
                 DAWN_TRY_ASSIGN(clearedToZero, dstBuffer->EnsureDataInitializedAsDestination(
                                                    commandContext, cmd->offset, cmd->size));
 
@@ -1317,7 +1317,7 @@ MaybeError CommandBuffer::RecordCommands(CommandRecordingContext* commandContext
                 QuerySet* querySet = ToBackend(cmd->querySet.Get());
                 Buffer* destination = ToBackend(cmd->destination.Get());
 
-                [[maybe_unused]] bool cleared;
+                [[maybe_unused]] bool cleared = false;
                 DAWN_TRY_ASSIGN(cleared, destination->EnsureDataInitializedAsDestination(
                                              commandContext, cmd->destinationOffset,
                                              ToQueryStorageSize(cmd->queryCount)));

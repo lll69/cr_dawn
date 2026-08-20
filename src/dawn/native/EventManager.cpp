@@ -224,7 +224,7 @@ bool EventManager::ProcessPollEvents() {
     QueueWaitSerialsMaps queueWaitSerialMaps;
     SortedEventMap readyEvents;
     bool hasProgressingEvents = false;
-    FutureID lastProcessEventID;
+    FutureID lastProcessEventID = 0;
 
     mEventState.Use([&](auto state) {
         // Iterate all events and record poll events and spontaneous events since they are both

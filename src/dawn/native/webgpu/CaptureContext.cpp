@@ -167,7 +167,7 @@ MaybeError CaptureContext::CaptureSurfaceGetCurrentTexture(Surface* surface, Tex
     if (surfaceId == 0) {
         return {};
     }
-    schema::ObjectId textureId;
+    schema::ObjectId textureId = 0;
     DAWN_TRY_ASSIGN(textureId, AddResourceAndGetId(texture));
     if (textureId == 0) {
         return {};
@@ -253,7 +253,7 @@ void CaptureContext::WriteCommandBytes(const void* data, size_t size) {
 MaybeError CaptureContext::CaptureQueueWriteBuffer(Buffer* buffer,
                                                    uint64_t bufferOffset,
                                                    Span<const std::byte> data) {
-    schema::ObjectId id;
+    schema::ObjectId id = 0;
     DAWN_TRY_ASSIGN(id, AddResourceAndGetId(buffer));
     schema::RootCommandWriteBufferCmd cmd{{
         .data = {{

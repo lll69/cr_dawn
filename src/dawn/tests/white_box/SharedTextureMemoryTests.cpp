@@ -769,7 +769,7 @@ void SharedTextureMemoryTests::CheckFourColors(wgpu::Device& deviceObj,
     wgpu::Origin3D br = {3 * colorTarget.GetWidth() / 4, 3 * colorTarget.GetHeight() / 4};
 
     std::array<utils::RGBA8, 4> expectedColors;
-    uint8_t expectedAlpha;
+    uint8_t expectedAlpha = 0;
     switch (format) {
         case wgpu::TextureFormat::RGB10A2Unorm:
             expectedColors = {
@@ -1903,7 +1903,7 @@ TEST_P(SharedTextureMemoryTests, UninitializedTextureIsCleared) {
                 device.GetQueue().Submit(1, &commandBuffer);
                 memory.EndAccess(texture, &endState);
 
-                uint8_t alphaVal;
+                uint8_t alphaVal = 0;
                 switch (properties.format) {
                     case wgpu::TextureFormat::RGBA8Unorm:
                     case wgpu::TextureFormat::BGRA8Unorm:

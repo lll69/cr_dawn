@@ -724,7 +724,7 @@ MaybeError Buffer::MapMemoryAndPerformOperation(uint64_t requestedOffset,
             realOffset = 0;
         }
 
-        void* mappedPointer;
+        void* mappedPointer = nullptr;
         DAWN_TRY(CheckVkSuccess(device->fn.MapMemory(device->GetVkDevice(), deviceMemory, offset,
                                                      mapSize, 0, &mappedPointer),
                                 "vkMapMemory"));

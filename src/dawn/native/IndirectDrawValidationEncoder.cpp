@@ -690,7 +690,7 @@ MaybeError EncodeIndirectDrawValidationCommands(DeviceBase* device,
         }
     }
     if (!passes.empty()) {
-        ComputePipelineBase* pipeline;
+        ComputePipelineBase* pipeline = nullptr;
         DAWN_TRY_ASSIGN(pipeline, GetOrCreateIndirectDrawValidationPipeline(device));
 
         Ref<BindGroupLayoutBase> layout;
@@ -747,7 +747,7 @@ MaybeError EncodeIndirectDrawValidationCommands(DeviceBase* device,
     if (!multiDraws.empty() && !skipMultiDrawValidation) {
         ScratchBuffer& drawConstantsBuffer = store->scratchStorage;
 
-        ComputePipelineBase* pipeline;
+        ComputePipelineBase* pipeline = nullptr;
         DAWN_TRY_ASSIGN(pipeline, GetOrCreateMultiDrawValidationPipeline(device));
 
         Ref<BindGroupLayoutBase> layout;

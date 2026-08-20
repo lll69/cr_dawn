@@ -118,7 +118,7 @@ MaybeError Sampler::Initialize(const SamplerDescriptor* descriptor) {
     Device* device = ToBackend(GetDevice());
 
     return device->EnqueueGL([self = Ref<Sampler>(this)](const OpenGLFunctions& gl) -> MaybeError {
-        GLuint handle;
+        GLuint handle = 0;
         DAWN_GL_TRY(gl, GenSamplers(1, &handle));
 
         self->mHandle = handle;

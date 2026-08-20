@@ -514,7 +514,7 @@ template <typename T>
 class Converter<ClampedInteger<T>> {
   public:
     static Result FromJS(Napi::Env env, Napi::Value value, ClampedInteger<T>& out) {
-        double doubleValue;
+        double doubleValue = std::numeric_limits<double>::quiet_NaN();
         Result res = Converter<double>::FromJS(env, value, doubleValue);
         if (!res) {
             return res;
@@ -551,7 +551,7 @@ template <typename T>
 class Converter<EnforceRangeInteger<T>> {
   public:
     static Result FromJS(Napi::Env env, Napi::Value value, EnforceRangeInteger<T>& out) {
-        double doubleValue;
+        double doubleValue = std::numeric_limits<double>::quiet_NaN();
         Result res = Converter<double>::FromJS(env, value, doubleValue);
         if (!res) {
             return res;

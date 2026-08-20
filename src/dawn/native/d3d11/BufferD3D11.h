@@ -244,7 +244,7 @@ class GPUUsableBuffer final : public Buffer {
                         uint64_t offset,
                         uint64_t size,
                         Fn&& fn) {
-        ID3D11ShaderResourceView* srv;
+        ID3D11ShaderResourceView* srv = nullptr;
         DAWN_TRY_ASSIGN(srv, UseAsSRV(commandContext, offset, size));
         fn(srv);
         return {};
@@ -255,7 +255,7 @@ class GPUUsableBuffer final : public Buffer {
                         uint64_t offset,
                         uint64_t size,
                         Fn&& fn) {
-        ID3D11UnorderedAccessView* uav;
+        ID3D11UnorderedAccessView* uav = nullptr;
         DAWN_TRY_ASSIGN(uav, UseAsUAV(commandContext, offset, size));
         fn(uav);
         return {};

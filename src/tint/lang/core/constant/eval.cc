@@ -1350,7 +1350,7 @@ Eval::Result Eval::bitcast(const core::type::Type* ty,
     // Reinterprets the buffer bits as destination element and push the result into the vector.
     // Return false if an error occurred, otherwise return true.
     auto push_dst_element = [&](size_t offset) -> bool {
-        uint32_t v;
+        uint32_t v = 0;
         if (dst_el_ty->Size() == 4) {
             v = (std::to_integer<uint32_t>(buffer[offset])) |
                 (std::to_integer<uint32_t>(buffer[offset + 1]) << 8) |

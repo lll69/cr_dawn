@@ -454,7 +454,7 @@ MTLTextureUsage Texture::GetMTLTextureUsage() const {
 }
 
 id<MTLTexture> Texture::GetMTLTexture(Aspect aspect) const {
-    id<MTLTexture> tex;
+    id<MTLTexture> tex = nullptr;
     switch (aspect) {
         case Aspect::Plane0:
             DAWN_ASSERT(mMtlPlaneTextures.size() > 1);
