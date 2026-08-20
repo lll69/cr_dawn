@@ -333,7 +333,7 @@ TEST_P(StencilClearValueOverflowTest, StencilClearValueOverFlowUint8) {
     CheckMipLevel(0u);
 }
 
-// Test when stencilClearValue overflows uint16_t (>65535), only the last 8 bits will be applied as
+// Test when stencilClearValue overflows uint16_t{>65535}, only the last 8 bits will be applied as
 // the stencil clear value in encoder.BeginRenderPass() (currently Dawn only supports 8-bit stencil
 // format).
 TEST_P(StencilClearValueOverflowTest, StencilClearValueOverFlowUint16) {
