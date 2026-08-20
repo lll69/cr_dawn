@@ -41,6 +41,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e24209a_422f3b16",
+        "filename": "src/dawn/native/ResourceTable.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-20T13:22:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a0258afc_955f759c",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 0
+      },
+      "revId": "aa8653749d0bae2698350e90b78724ea9a48e5b5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "421e5872_62a1f172",
@@ -54,6 +78,30 @@
       "writtenOn": "2026-08-18T18:28:16Z",
       "side": 1,
       "message": "Can we use `absl::FunctionRef` instead of a template? It allows us to keep this impl in the cpp file, and makes debugging easier.",
+      "range": {
+        "startLine": 142,
+        "startChar": 4,
+        "endLine": 143,
+        "endChar": 68
+      },
+      "revId": "aa8653749d0bae2698350e90b78724ea9a48e5b5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5d5973c_20d674ea",
+        "filename": "src/dawn/native/ResourceTable.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-20T13:22:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "421e5872_62a1f172",
       "range": {
         "startLine": 142,
         "startChar": 4,
@@ -110,6 +158,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e984afd_92188e3b",
+        "filename": "src/dawn/native/ResourceTable.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-20T13:22:20Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "d40cebf9_25e19a70",
+      "range": {
+        "startLine": 158,
+        "startChar": 0,
+        "endLine": 160,
+        "endChar": 83
+      },
+      "revId": "aa8653749d0bae2698350e90b78724ea9a48e5b5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dc3b9f0e_76e6b098",
@@ -133,6 +205,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "39b1a187_3398c952",
+        "filename": "src/dawn/native/ResourceTable.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-20T13:22:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc3b9f0e_76e6b098",
+      "range": {
+        "startLine": 182,
+        "startChar": 4,
+        "endLine": 182,
+        "endChar": 32
+      },
+      "revId": "aa8653749d0bae2698350e90b78724ea9a48e5b5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0f03c33f_207a805c",
@@ -146,6 +242,30 @@
       "writtenOn": "2026-08-18T18:28:16Z",
       "side": 1,
       "message": "I think we should make this a `absl::flat_hash_set\u003cTextureBase*\u003e` as well, since we ultimately end up inserting this vector into `mDirtyStateTextures`. We could simply move it into mDirtyStateTextures at [1].",
+      "range": {
+        "startLine": 184,
+        "startChar": 8,
+        "endLine": 184,
+        "endChar": 33
+      },
+      "revId": "aa8653749d0bae2698350e90b78724ea9a48e5b5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e055d87_d67b84d7",
+        "filename": "src/dawn/native/ResourceTable.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-20T13:22:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0f03c33f_207a805c",
       "range": {
         "startLine": 184,
         "startChar": 8,
