@@ -154,6 +154,21 @@ def main():
 
         env = dict(os.environ)
 
+        # On macOS, ensure DEVELOPER_DIR is set so toolchain utilities like
+        # install_name_tool can locate the hermetic or system Xcode toolchain.
+        xcode_dir = env.get('DEVELOPER_DIR')
+        if not xcode_dir:
+            hermetic_xcode = project_root / 'build' / 'mac_files' / 'xcode_binaries' / 'Contents' / 'Developer'
+            if hermetic_xcode.exists():
+                xcode_dir = str(hermetic_xcode)
+                env['DEVELOPER_DIR'] = xcode_dir
+
+        if xcode_dir:
+            build_cmd.extend([
+                f'--action_env=DEVELOPER_DIR={xcode_dir}',
+                f'--repo_env=DEVELOPER_DIR={xcode_dir}',
+            ])
+
         # Prepend the hermetic LLVM toolchain bin directory to PATH and set CC/CXX.
         llvm_bin_dir = project_root / 'third_party' / 'llvm-build' / 'Release+Asserts' / 'bin'
         if llvm_bin_dir.exists():
