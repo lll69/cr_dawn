@@ -3,6 +3,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "359964fb_c596fa88",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2026-08-20T13:59:45Z",
+      "side": 1,
+      "message": "Just FYI I don\u0027t think macOS 13.0 guarantees Metal 3 because there are also hardware requirements.\n\nI have an Intel/AMD MBP running macOS 15.x and one GPU reports Metal 3 while the other reports Metal 2.",
+      "revId": "429fd48d479f6bbed6bac46ae3a4e604c57c5a50",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "9ae829fb_8031dde6",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
