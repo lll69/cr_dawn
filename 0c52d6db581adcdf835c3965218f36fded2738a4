@@ -34,6 +34,24 @@
       "parentUuid": "806e0d63_3d8aacbf",
       "revId": "0c52d6db581adcdf835c3965218f36fded2738a4",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7a50f64_0e25b0a6",
+        "filename": ".gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 5085699
+      },
+      "writtenOn": "2026-08-20T02:34:44Z",
+      "side": 1,
+      "message": "https://dawn-review.git.corp.google.com/c/dawn/+/333195 needs to land first, I thought it did land already but not yet.",
+      "parentUuid": "b44249a4_5aa2231c",
+      "revId": "0c52d6db581adcdf835c3965218f36fded2738a4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
