@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c9234b6_40c0c17e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-08-20T02:26:19Z",
+      "side": 1,
+      "message": "oops, thought this would only conflict with my last CL, but it conflicts with one of the ones that already landed. Sorry!",
+      "revId": "30a8fd5fa1a88b05c76da3da906c367989819f2f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
