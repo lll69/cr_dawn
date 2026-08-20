@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "210ffc62_22ba334d",
+        "filename": "src/tint/lang/hlsl/writer/var_let_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 681,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2026-08-20T23:15:13Z",
+      "side": 1,
+      "message": "Ah these are HLSL so they shouldn\u0027t be replaced",
+      "revId": "24f87138d3a7a2192bbb08fc1e46b2ca73f6e55d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
