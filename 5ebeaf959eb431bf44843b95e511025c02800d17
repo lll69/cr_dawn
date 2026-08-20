@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d42f37fb_8ad097a3",
+        "filename": "src/tint/cmd/common/helper.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2026-08-20T20:37:37Z",
+      "side": 1,
+      "message": "Pretty sure this is just the analysis not liking how the formatter breaks the line. I don\u0027t feel like getting in the way of them fighting...",
+      "revId": "5ebeaf959eb431bf44843b95e511025c02800d17",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
