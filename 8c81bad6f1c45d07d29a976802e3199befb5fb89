@@ -138,6 +138,24 @@
       "parentUuid": "0048cfcd_1fb43d8d",
       "revId": "8c81bad6f1c45d07d29a976802e3199befb5fb89",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99deef3a_d1d19fa3",
+        "filename": "src/dawn/native/metal/ComputePipelineMTL.mm",
+        "patchSetId": 5
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-20T14:29:32Z",
+      "side": 1,
+      "message": "Thanks for the info. If we think we\u0027ll use it in the future for other workarounds, let\u0027s keep the immediate active all the time. It\u0027s very cheap.",
+      "parentUuid": "033205fb_46bb775e",
+      "revId": "8c81bad6f1c45d07d29a976802e3199befb5fb89",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
