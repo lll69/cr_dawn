@@ -35,6 +35,7 @@
 #include "src/tint/lang/core/ir/validator.h"
 #include "src/tint/lang/core/type/matrix.h"
 #include "src/tint/lang/spirv/type/explicit_layout_array.h"
+#include "src/utils/numeric.h"
 
 namespace tint::spirv::reader::lower {
 namespace {
@@ -310,7 +311,7 @@ struct State {
             if (cur_ty->Is<core::type::Matrix>()) {
                 TINT_ASSERT(matrix_index == -1);
                 mat_ty = cur_ty->As<core::type::Matrix>();
-                matrix_index = int32_t(i);
+                matrix_index = dawn::checked_cast<int32_t>(i);
             }
         }
 
