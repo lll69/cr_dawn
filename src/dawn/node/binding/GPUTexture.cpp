@@ -104,7 +104,7 @@ interop::GPUSize32Out GPUTexture::getSampleCount(Napi::Env) {
 }
 
 interop::GPUTextureDimension GPUTexture::getDimension(Napi::Env env) {
-    interop::GPUTextureDimension result;
+    interop::GPUTextureDimension result{};
 
     Converter conv(env);
     if (!conv(result, texture_.GetDimension())) {
@@ -117,7 +117,7 @@ interop::GPUTextureDimension GPUTexture::getDimension(Napi::Env env) {
 }
 
 interop::GPUTextureFormat GPUTexture::getFormat(Napi::Env env) {
-    interop::GPUTextureFormat result;
+    interop::GPUTextureFormat result{};
 
     Converter conv(env);
     if (!conv(result, texture_.GetFormat())) {
@@ -150,7 +150,7 @@ GPUTexture::getTextureBindingViewDimension(Napi::Env env) {
         return interop::UndefinedType{};
     }
 
-    interop::GPUTextureViewDimension result;
+    interop::GPUTextureViewDimension result{};
     Converter conv(env);
     if (!conv(result, texture_.GetTextureBindingViewDimension())) {
         Napi::Error::New(env, "Couldn't convert usage to a JavaScript value.")

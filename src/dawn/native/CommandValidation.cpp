@@ -564,7 +564,7 @@ ResultOrError<Aspect> SingleAspectUsedByTexelCopyTextureInfo(const TexelCopyText
 }
 
 MaybeError ValidateLinearToDepthStencilCopyRestrictions(const TexelCopyTextureInfo& dst) {
-    Aspect aspectUsed;
+    Aspect aspectUsed{};
     DAWN_TRY_ASSIGN(aspectUsed, SingleAspectUsedByTexelCopyTextureInfo(dst));
 
     const Format& format = dst.texture->GetFormat();

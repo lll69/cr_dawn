@@ -129,7 +129,7 @@ void SyncScopeUsageTracker::AddBindGroup(BindGroupBase* group) {
         const BufferBindingInfo& bufferInfo =
             std::get<BufferBindingInfo>(bindingInfo.bindingLayout);
 
-        wgpu::BufferUsage usage;
+        wgpu::BufferUsage usage{};
         switch (bufferInfo.type) {
             case wgpu::BufferBindingType::Uniform:
                 usage = wgpu::BufferUsage::Uniform;
@@ -158,7 +158,7 @@ void SyncScopeUsageTracker::AddBindGroup(BindGroupBase* group) {
         const TextureBindingInfo& textureInfo =
             std::get<TextureBindingInfo>(bindingInfo.bindingLayout);
 
-        wgpu::TextureUsage usage;
+        wgpu::TextureUsage usage{};
         switch (textureInfo.sampleType) {
             case kInternalResolveAttachmentSampleType:
                 usage = kResolveAttachmentLoadingUsage;
@@ -177,7 +177,7 @@ void SyncScopeUsageTracker::AddBindGroup(BindGroupBase* group) {
         const StorageTextureBindingInfo& textureInfo =
             std::get<StorageTextureBindingInfo>(bindingInfo.bindingLayout);
 
-        wgpu::TextureUsage usage;
+        wgpu::TextureUsage usage{};
         switch (textureInfo.access) {
             case wgpu::StorageTextureAccess::WriteOnly:
                 usage = kWriteOnlyStorageTexture;
@@ -202,7 +202,7 @@ void SyncScopeUsageTracker::AddBindGroup(BindGroupBase* group) {
         const TexelBufferBindingInfo& texelInfo =
             std::get<TexelBufferBindingInfo>(bindingInfo.bindingLayout);
 
-        wgpu::BufferUsage usage = wgpu::BufferUsage::None;
+        wgpu::BufferUsage usage{};
         switch (texelInfo.access) {
             case wgpu::TexelBufferAccess::ReadOnly:
                 usage = kReadOnlyTexelBuffer;

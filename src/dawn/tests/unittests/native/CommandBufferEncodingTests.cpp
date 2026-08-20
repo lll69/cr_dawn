@@ -46,7 +46,7 @@ class CommandBufferEncodingTests : public DawnNativeTest {
                         std::vector<std::pair<dawn::native::Command,
                                               std::function<void(dawn::native::CommandIterator*)>>>
                             expectedCommands) {
-        dawn::native::Command commandId;
+        dawn::native::Command commandId{};
         for (uint32_t commandIndex = 0; commands->NextCommandId(&commandId); ++commandIndex) {
             ASSERT_LT(commandIndex, expectedCommands.size()) << "Unexpected command";
             ASSERT_EQ(commandId, expectedCommands[commandIndex].first)

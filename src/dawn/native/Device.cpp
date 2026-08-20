@@ -820,7 +820,7 @@ Future DeviceBase::APIPopErrorScope(const WGPUPopErrorScopeCallbackInfo& callbac
             WGPUPopErrorScopeStatus status = completionType == EventCompletionType::Ready
                                                  ? WGPUPopErrorScopeStatus_Success
                                                  : WGPUPopErrorScopeStatus_CallbackCancelled;
-            WGPUErrorType type;
+            WGPUErrorType type = WGPUErrorType_NoError;
             WGPUStringView message = kEmptyOutputStringView;
             if (mScope) {
                 // Resolve errors from async tasks
@@ -840,7 +840,7 @@ Future DeviceBase::APIPopErrorScope(const WGPUPopErrorScopeCallbackInfo& callbac
                 message = mScope->GetErrorMessage();
             } else {
                 status = WGPUPopErrorScopeStatus_Error;
-                type = WGPUErrorType_NoError;
+                type = {};
                 message = ToOutputStringView("No error scopes to pop");
             }
 
@@ -1953,7 +1953,7 @@ void DeviceBase::APIInjectError(wgpu::ErrorType type, StringView message) {
 }
 
 void DeviceBase::APIValidateTextureDescriptor(const TextureDescriptor* descriptorOrig) {
-    AllowMultiPlanarTextureFormat allowMultiPlanar;
+    AllowMultiPlanarTextureFormat allowMultiPlanar{};
     if (HasFeature(Feature::MultiPlanarFormatExtendedUsages)) {
         allowMultiPlanar = AllowMultiPlanarTextureFormat::Yes;
     } else {
@@ -2355,7 +2355,7 @@ ResultOrError<Ref<TextureBase>> DeviceBase::CreateTexture(const TextureDescripto
 
     UnpackedPtr<TextureDescriptor> descriptor;
     if (IsValidationEnabled()) {
-        AllowMultiPlanarTextureFormat allowMultiPlanar;
+        AllowMultiPlanarTextureFormat allowMultiPlanar{};
         if (HasFeature(Feature::MultiPlanarFormatExtendedUsages)) {
             allowMultiPlanar = AllowMultiPlanarTextureFormat::SingleLayerOnly;
         } else {

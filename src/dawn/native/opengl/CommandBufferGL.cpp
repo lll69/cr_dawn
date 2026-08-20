@@ -836,7 +836,7 @@ MaybeError CommandBuffer::Execute(const OpenGLFunctions& gl) {
     PassIndex nextComputePassNumber{0u};
     PassIndex nextRenderPassNumber{0u};
 
-    Command type;
+    Command type{};
     while (mCommands.NextCommandId(&type)) {
         switch (type) {
             case Command::BeginComputePass: {
@@ -1224,7 +1224,7 @@ MaybeError CommandBuffer::ExecuteComputePass(const OpenGLFunctions& gl) {
     ComputePipeline* lastPipeline = nullptr;
     BindGroupTracker bindGroupTracker = {};
 
-    Command type;
+    Command type{};
     ImmediateTracker<ComputeImmediatesTracker> immediates = {};
     while (mCommands.NextCommandId(&type)) {
         switch (type) {
@@ -1609,7 +1609,7 @@ MaybeError CommandBuffer::ExecuteRenderPass(BeginRenderPassCmd* renderPass,
         return {};
     };
 
-    Command type;
+    Command type{};
     while (mCommands.NextCommandId(&type)) {
         switch (type) {
             case Command::EndRenderPass: {

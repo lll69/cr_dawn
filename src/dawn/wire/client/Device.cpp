@@ -200,7 +200,7 @@ class Device::DeviceLostEvent : public TrackedEvent {
 
   private:
     void CompleteImpl(FutureID futureID, EventCompletionType completionType) override {
-        WGPUDeviceLostReason reason;
+        WGPUDeviceLostReason reason = WGPUDeviceLostReason_Unknown;
         std::string message;
 
         mState.Use([&](auto state) {

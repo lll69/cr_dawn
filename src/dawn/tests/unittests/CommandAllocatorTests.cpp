@@ -120,7 +120,7 @@ TEST(CommandAllocator, Basic) {
 
     {
         CommandIterator iterator(std::move(allocator));
-        CommandType type;
+        CommandType type{};
 
         bool hasNext = iterator.NextCommandId(&type);
         ASSERT_TRUE(hasNext);
@@ -166,7 +166,7 @@ TEST(CommandAllocator, BasicWithData) {
 
     {
         CommandIterator iterator(std::move(allocator));
-        CommandType type;
+        CommandType type{};
 
         bool hasNext = iterator.NextCommandId(&type);
         ASSERT_TRUE(hasNext);
@@ -204,7 +204,7 @@ TEST(CommandAllocator, MultipleIterations) {
 
     {
         CommandIterator iterator(std::move(allocator));
-        CommandType type;
+        CommandType type{};
 
         // First iteration
         bool hasNext = iterator.NextCommandId(&type);
@@ -248,7 +248,7 @@ TEST(CommandAllocator, LargeCommands) {
     }
 
     CommandIterator iterator(std::move(allocator));
-    CommandType type;
+    CommandType type{};
     count = 0;
     int numCommands = 0;
     while (iterator.NextCommandId(&type)) {
@@ -280,7 +280,7 @@ TEST(CommandAllocator, ManySmallCommands) {
     }
 
     CommandIterator iterator(std::move(allocator));
-    CommandType type;
+    CommandType type{};
     count = 0;
     int numCommands = 0;
     while (iterator.NextCommandId(&type)) {
@@ -327,7 +327,7 @@ TEST(CommandAllocator, IteratorReset) {
 
     {
         CommandIterator iterator(std::move(allocator));
-        CommandType type;
+        CommandType type{};
 
         bool hasNext = iterator.NextCommandId(&type);
         ASSERT_TRUE(hasNext);
@@ -368,7 +368,7 @@ TEST(CommandAllocator, EmptyIterator) {
         CommandAllocatorAndPool allocator;
         CommandIterator iterator(std::move(allocator));
 
-        CommandType type;
+        CommandType type{};
         bool hasNext = iterator.NextCommandId(&type);
         ASSERT_FALSE(hasNext);
 
@@ -379,7 +379,7 @@ TEST(CommandAllocator, EmptyIterator) {
         CommandIterator iterator1(std::move(allocator));
         CommandIterator iterator2(std::move(iterator1));
 
-        CommandType type;
+        CommandType type{};
         bool hasNext = iterator2.NextCommandId(&type);
         ASSERT_FALSE(hasNext);
 
@@ -389,7 +389,7 @@ TEST(CommandAllocator, EmptyIterator) {
         CommandIterator iterator1;
         CommandIterator iterator2(std::move(iterator1));
 
-        CommandType type;
+        CommandType type{};
         bool hasNext = iterator2.NextCommandId(&type);
         ASSERT_FALSE(hasNext);
 
@@ -517,7 +517,7 @@ TEST(CommandAllocator, AcquireCommandBlocks) {
     iterator.AcquireCommandBlocks(std::move(allocators));
     for (size_t j = 0; j < kNumAllocators; ++j) {
         for (size_t i = 0; i < kNumCommandsPerAllocator; ++i) {
-            CommandType type;
+            CommandType type{};
             bool hasNext = iterator.NextCommandId(&type);
             ASSERT_TRUE(hasNext);
             ASSERT_EQ(type, CommandType::Pipeline);
@@ -535,7 +535,7 @@ TEST(CommandAllocator, AcquireCommandBlocks) {
             ASSERT_EQ(draw->count, counts[j][i]);
         }
     }
-    CommandType type;
+    CommandType type{};
     ASSERT_FALSE(iterator.NextCommandId(&type));
     iterator.MakeEmptyAsDataWasDestroyed();
 }

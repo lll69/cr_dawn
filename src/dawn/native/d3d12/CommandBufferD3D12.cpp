@@ -329,7 +329,7 @@ MaybeError TransitionAndClearForSyncScope(CommandRecordingContext* commandContex
 
     ID3D12GraphicsCommandList* commandList = commandContext->GetCommandList();
 
-    wgpu::BufferUsage bufferUsages = wgpu::BufferUsage::None;
+    wgpu::BufferUsage bufferUsages{};
 
     for (size_t i = 0; i < usages.buffers.size(); ++i) {
         Buffer* buffer = ToBackend(usages.buffers[i]);
@@ -345,7 +345,7 @@ MaybeError TransitionAndClearForSyncScope(CommandRecordingContext* commandContex
         bufferUsages |= usages.bufferSyncInfos[i].usage;
     }
 
-    wgpu::TextureUsage textureUsages = wgpu::TextureUsage::None;
+    wgpu::TextureUsage textureUsages{};
 
     for (size_t i = 0; i < usages.textures.size(); ++i) {
         Texture* texture = ToBackend(usages.textures[i]);
@@ -1016,7 +1016,7 @@ MaybeError CommandBuffer::RecordCommands(CommandRecordingContext* commandContext
     PassIndex nextComputePassNumber{0u};
     PassIndex nextRenderPassNumber{0u};
 
-    Command type;
+    Command type{};
     while (mCommands.NextCommandId(&type)) {
         switch (type) {
             case Command::BeginComputePass: {
@@ -1448,7 +1448,7 @@ MaybeError CommandBuffer::RecordComputePass(CommandRecordingContext* commandCont
                                 computePass->timestampWrites.beginningOfPassWriteIndex);
     }
 
-    Command type;
+    Command type{};
     ComputePipeline* lastPipeline = nullptr;
     ImmediateTracker<ComputeImmediatesTracker> immediates = {};
     while (mCommands.NextCommandId(&type)) {
@@ -2046,7 +2046,7 @@ MaybeError CommandBuffer::RecordRenderPass(CommandRecordingContext* commandConte
         return {};
     };
 
-    Command type;
+    Command type{};
     while (mCommands.NextCommandId(&type)) {
         switch (type) {
             case Command::EndRenderPass: {

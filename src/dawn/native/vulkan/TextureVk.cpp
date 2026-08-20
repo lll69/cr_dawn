@@ -1801,7 +1801,7 @@ MaybeError ImportedTextureBase::EndAccess(ExternalSemaphoreHandle* handle,
     // UNDEFINED layout is disallowed so we handle the case where currentLayout is UNDEFINED by
     // promoting to GENERAL.
     VkImageLayout currentLayout = GetCurrentLayout(GetDisjointVulkanAspects());
-    VkImageLayout targetLayout;
+    VkImageLayout targetLayout{};
     if (currentLayout != VK_IMAGE_LAYOUT_UNDEFINED) {
         targetLayout = currentLayout;
     } else {

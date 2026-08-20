@@ -600,7 +600,7 @@ TEST_P(ClampedOOBDynamicBufferOffsetTests, CheckOOBAccess) {
     // Out-of-bounds access will start halfway into the array and index off the end.
     static constexpr uint32_t kOOBOffset = kArrayLength / 2;
 
-    wgpu::BufferBindingType sourceBindingType;
+    wgpu::BufferBindingType sourceBindingType{};
     switch (GetParam().mReadBufferUsage) {
         case wgpu::BufferUsage::Uniform:
             sourceBindingType = wgpu::BufferBindingType::Uniform;

@@ -99,7 +99,7 @@ ResultOrError<FenceAndSignalValue> SharedTextureMemory::EndAccessImpl(
     UnpackedPtr<EndAccessState>& state) {
     DAWN_TRY(state.ValidateSubset<>());
 
-    wgpu::SharedFenceType fenceType;
+    wgpu::SharedFenceType fenceType = wgpu::SharedFenceType::VkSemaphoreOpaqueFD;
     DAWN_TRY_ASSIGN(fenceType, ChooseFenceTypeFromFeatures(ToBackend(GetDevice())));
 
     Ref<SharedFence> fence;

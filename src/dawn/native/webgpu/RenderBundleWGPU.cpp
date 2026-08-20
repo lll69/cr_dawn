@@ -212,7 +212,7 @@ RenderBundle::RenderBundle(RenderBundleEncoderBase* encoder,
                                                       &bundleEncoderDescriptor);
 
     CommandIterator* iter = GetCommands();
-    Command bundleCommandType;
+    Command bundleCommandType{};
     while (iter->NextCommandId(&bundleCommandType)) {
         EncodeRenderBundleCommand(device->wgpu.get(), innerRenderBundleEncoder, *iter,
                                   bundleCommandType);
@@ -237,7 +237,7 @@ void RenderBundle::SetLabelImpl() {
 MaybeError RenderBundle::AddReferenced(CaptureContext& captureContext) {
     CommandBufferResourceUsages usedResources;
     CommandIterator& commands = *GetCommands();
-    Command type;
+    Command type{};
     while (commands.NextCommandId(&type)) {
         DAWN_TRY(GatherReferencedResourcesFromRenderCommand(captureContext, commands, usedResources,
                                                             type));
@@ -269,7 +269,7 @@ MaybeError RenderBundle::CaptureCreationParameters(CaptureContext& captureContex
     Serialize(captureContext, bundle);
 
     CommandIterator& commands = *GetCommands();
-    Command type;
+    Command type{};
     while (commands.NextCommandId(&type)) {
         DAWN_TRY(CaptureRenderCommand(captureContext, commands, type));
     }

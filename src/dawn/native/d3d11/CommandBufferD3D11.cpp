@@ -329,7 +329,7 @@ MaybeError CommandBuffer::Execute(const ScopedSwapStateCommandRecordingContext* 
     PassIndex nextComputePassNumber{0u};
     PassIndex nextRenderPassNumber{0u};
 
-    Command type;
+    Command type{};
     while (mCommands.NextCommandId(&type)) {
         switch (type) {
             case Command::BeginComputePass: {
@@ -572,7 +572,7 @@ MaybeError CommandBuffer::ExecuteComputePass(
 
     ImmediateTracker<ComputeImmediatesTracker> immediates = {};
 
-    Command type;
+    Command type{};
     while (mCommands.NextCommandId(&type)) {
         switch (type) {
             case Command::EndComputePass: {
@@ -940,7 +940,7 @@ MaybeError CommandBuffer::ExecuteRenderPass(
         return {};
     };
 
-    Command type;
+    Command type{};
     while (mCommands.NextCommandId(&type)) {
         switch (type) {
             case Command::EndRenderPass: {

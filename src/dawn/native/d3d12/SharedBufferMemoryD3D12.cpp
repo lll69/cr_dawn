@@ -103,7 +103,7 @@ ResultOrError<SharedBufferMemoryProperties> GetSharedBufferMemoryProperties(
     D3D12_HEAP_FLAGS heapFlags,
     uint64_t size,
     wgpu::BufferUsage blockedUsages = wgpu::BufferUsage::None) {
-    HeapAccessType heapType;
+    HeapAccessType heapType{};
     DAWN_TRY_ASSIGN(heapType, MapToHeapAccessType(heapProperties, heapFlags, device));
 
     wgpu::BufferUsage usages = wgpu::BufferUsage::None;
@@ -188,7 +188,7 @@ ResultOrError<Ref<SharedBufferMemory>> SharedBufferMemory::Create(
                     "Resource dimension (%d) was not Buffer", desc.Dimension);
 
     D3D12_HEAP_PROPERTIES heapProperties;
-    D3D12_HEAP_FLAGS heapFlags;
+    D3D12_HEAP_FLAGS heapFlags{};
     d3d12Resource->GetHeapProperties(&heapProperties, &heapFlags);
 
     // wgpu::BufferUsage::Uniform is disabled because the external D3D12 resource may not meet the

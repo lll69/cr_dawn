@@ -1115,7 +1115,7 @@ MaybeError CommandBuffer::FillCommands(CommandRecordingContext* commandContext) 
         return {};
     };
 
-    Command type;
+    Command type{};
     while (mCommands.NextCommandId(&type)) {
         switch (type) {
             case Command::BeginComputePass: {
@@ -1608,7 +1608,7 @@ MaybeError CommandBuffer::EncodeComputePass(CommandRecordingContext* commandCont
     }
     SetDebugName(GetDevice(), encoder, "Dawn_ComputePassEncoder", computePassCmd->label);
 
-    Command type;
+    Command type{};
     ImmediateTracker<ComputeImmediatesTracker, id<MTLComputeCommandEncoder>> immediates = {};
     while (mCommands.NextCommandId(&type)) {
         switch (type) {
@@ -1761,7 +1761,7 @@ MaybeError CommandBuffer::EncodeRenderPass(
     RenderPipeline* lastPipeline = nullptr;
     id<MTLBuffer> indexBuffer = nullptr;
     size_t indexBufferBaseOffset = 0;
-    MTLIndexType indexBufferType;
+    MTLIndexType indexBufferType{};
     uint64_t indexFormatSize = 0;
     uint32_t multiDrawIndex = 0;
 
@@ -2035,7 +2035,7 @@ MaybeError CommandBuffer::EncodeRenderPass(
         }
     };
 
-    Command type;
+    Command type{};
     while (mCommands.NextCommandId(&type)) {
         switch (type) {
             case Command::EndRenderPass: {

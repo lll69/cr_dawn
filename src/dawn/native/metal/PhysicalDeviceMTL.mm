@@ -880,13 +880,13 @@ MaybeError PhysicalDevice::InitializeSupportedLimitsImpl(CombinedLimits* limits)
             };
     // clang-format on
 
-    MTLGPUFamily mtlGPUFamily;
-    DAWN_TRY_ASSIGN(mtlGPUFamily, GetMTLGPUFamily(*mDevice));
+            MTLGPUFamily mtlGPUFamily{};
+            DAWN_TRY_ASSIGN(mtlGPUFamily, GetMTLGPUFamily(*mDevice));
 
-    MTLDeviceLimits mtlLimits;
-    for (const auto& limitsForFamily : kMTLLimits) {
-        mtlLimits.*limitsForFamily.limit = limitsForFamily.values[mtlGPUFamily];
-    }
+            MTLDeviceLimits mtlLimits;
+            for (const auto& limitsForFamily : kMTLLimits) {
+                mtlLimits.*limitsForFamily.limit = limitsForFamily.values[mtlGPUFamily];
+            }
 
     GetDefaultLimitsForSupportedFeatureLevel(limits);
 

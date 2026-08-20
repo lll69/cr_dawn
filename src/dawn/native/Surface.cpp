@@ -109,7 +109,7 @@ ResultOrError<UnpackedPtr<SurfaceDescriptor>> ValidateSurfaceDescriptor(
         return DAWN_VALIDATION_ERROR("SurfaceColorManagement unsupported.");
     }
 
-    wgpu::SType type;
+    wgpu::SType type{};
     DAWN_TRY_ASSIGN(
         type, (descriptor.ValidateBranches<
                   Branch<SurfaceSourceAndroidNativeWindow>, Branch<SurfaceSourceMetalLayer>,

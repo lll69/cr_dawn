@@ -44,7 +44,7 @@ void GPUQuerySet::destroy(Napi::Env) {
 }
 
 interop::GPUQueryType GPUQuerySet::getType(Napi::Env env) {
-    interop::GPUQueryType result;
+    interop::GPUQueryType result{};
 
     Converter conv(env);
     if (!conv(result, query_set_.GetType())) {

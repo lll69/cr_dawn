@@ -358,8 +358,8 @@ using InspectorGetEntryPointComponentAndCompositionTest =
     InspectorTestWithParam<InspectorGetEntryPointComponentAndCompositionTestParams>;
 
 TEST_P(InspectorGetEntryPointComponentAndCompositionTest, Test) {
-    ComponentType component;
-    CompositionType composition;
+    ComponentType component{};
+    CompositionType composition{};
     std::tie(component, composition) = GetParam();
 
     std::string src = "";
@@ -3368,19 +3368,19 @@ using InspectorGetResourceBindingsTest_WithStorageTextureParams =
 TEST_P(InspectorGetResourceBindingsTest_WithStorageTextureParams, Simple) {
     DimensionParams dim_params;
     TexelFormatParams format_params;
-    core::Access access;
+    core::Access access{};
     std::tie(dim_params, format_params, access) = GetParam();
 
-    core::type::TextureDimension dim;
-    ResourceBinding::TextureDimension expected_dim;
+    core::type::TextureDimension dim{};
+    ResourceBinding::TextureDimension expected_dim{};
     std::tie(dim, expected_dim) = dim_params;
 
-    core::TexelFormat format;
-    ResourceBinding::TexelFormat expected_format;
-    ResourceBinding::SampledKind expected_kind;
+    core::TexelFormat format{};
+    ResourceBinding::TexelFormat expected_format{};
+    ResourceBinding::SampledKind expected_kind{};
     std::tie(format, expected_format, expected_kind) = format_params;
 
-    ResourceBinding::ResourceType expectedResourceType;
+    ResourceBinding::ResourceType expectedResourceType{};
     switch (access) {
         case core::Access::kWrite:
             expectedResourceType = ResourceBinding::ResourceType::kWriteOnlyStorageTexture;

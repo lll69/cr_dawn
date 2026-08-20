@@ -781,7 +781,7 @@ TEST_F(TextureViewValidationTest, TextureViewFormatCompatibility) {
     }
 
     // Prep for testing a single view format in viewFormats.
-    wgpu::TextureFormat viewFormat;
+    wgpu::TextureFormat viewFormat{};
     textureDesc.viewFormats = &viewFormat;
     textureDesc.viewFormatCount = 1;
 

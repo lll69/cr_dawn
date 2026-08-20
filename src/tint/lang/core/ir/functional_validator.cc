@@ -1616,7 +1616,7 @@ void Functional::CheckConvert(const Convert* convert) {
     auto* result_type = convert->Result()->Type();
     auto* value_type = convert->Operand(Convert::kValueOperandOffset)->Type();
 
-    intrinsic::CtorConv conv_ty;
+    intrinsic::CtorConv conv_ty{};
     Vector<TemplateParameter, 1> template_type;
     tint::Switch(
         result_type,                                                             //

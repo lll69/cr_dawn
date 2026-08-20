@@ -275,7 +275,7 @@ class EventCompletionTests : public DawnTestWithParams<EventCompletionTestParams
                 // Loop at least once so we can test it with 0 futures.
                 do {
                     ASSERT_FALSE(testTimeExceeded());
-                    wgpu::WaitStatus status;
+                    wgpu::WaitStatus status{};
 
                     uint64_t oldCompletionCount = mCallbacksCompletedCount;
                     FlushWire();

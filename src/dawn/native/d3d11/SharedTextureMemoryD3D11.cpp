@@ -62,7 +62,7 @@ ResultOrError<SharedTextureMemoryProperties> PropertiesFromD3D11Texture(
                     "Resource Height (%u) exceeds maxTextureDimension2D (%u).", desc.Height,
                     limits.v1.maxTextureDimension2D);
 
-    wgpu::TextureFormat wgpuFormat;
+    wgpu::TextureFormat wgpuFormat{};
     DAWN_TRY_ASSIGN(wgpuFormat, d3d::FromUncompressedColorDXGITextureFormat(desc.Format));
     if (isSharedWithHandle) {
         const Format* format = nullptr;
@@ -121,7 +121,7 @@ ResultOrError<Ref<SharedTextureMemory>> SharedTextureMemory::Create(
                               descriptor->handle, IID_PPV_ARGS(&d3d11Resource)),
                           "D3D11 open shared handle"));
 
-    D3D11_RESOURCE_DIMENSION type;
+    D3D11_RESOURCE_DIMENSION type{};
     d3d11Resource->GetType(&type);
     DAWN_INVALID_IF(type != D3D11_RESOURCE_DIMENSION_TEXTURE2D,
                     "Resource type (%d) was not Texture2D", type);

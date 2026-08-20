@@ -1049,7 +1049,7 @@ MaybeError SharedTextureMemory::BeginAccessImpl(
                     "BeginAccess with Texture format (%s) must be initialized",
                     texture->GetFormat().format);
 
-    wgpu::SType type;
+    wgpu::SType type{};
     DAWN_TRY_ASSIGN(
         type, (descriptor.ValidateBranches<Branch<SharedTextureMemoryVkImageLayoutBeginState>>()));
     DAWN_ASSERT(type == wgpu::SType::SharedTextureMemoryVkImageLayoutBeginState);
@@ -1077,7 +1077,7 @@ ResultOrError<FenceAndSignalValue> SharedTextureMemory::EndAccessImpl(
     TextureBase* texture,
     ExecutionSerial lastUsageSerial,
     UnpackedPtr<EndAccessState>& state) {
-    wgpu::SType type;
+    wgpu::SType type{};
     DAWN_TRY_ASSIGN(type,
                     (state.ValidateBranches<Branch<SharedTextureMemoryVkImageLayoutEndState>>()));
     DAWN_ASSERT(type == wgpu::SType::SharedTextureMemoryVkImageLayoutEndState);

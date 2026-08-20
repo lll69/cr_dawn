@@ -1153,7 +1153,7 @@ MaybeError CommandBuffer::RecordCommands(CommandRecordingContext* recordingConte
     PassIndex nextComputePassNumber{0u};
     PassIndex nextRenderPassNumber{0u};
 
-    Command type;
+    Command type{};
     while (mCommands.NextCommandId(&type)) {
         switch (type) {
             case Command::CopyBufferToBuffer: {
@@ -1573,7 +1573,7 @@ MaybeError CommandBuffer::RecordComputePass(CommandRecordingContext* recordingCo
     size_t currentDispatch = 0;
     ComputePassState state(device->fn, recordingContext);
 
-    Command type;
+    Command type{};
     while (mCommands.NextCommandId(&type)) {
         switch (type) {
             case Command::EndComputePass: {
@@ -2017,7 +2017,7 @@ MaybeError CommandBuffer::RecordRenderPass(CommandRecordingContext* recordingCon
         return {};
     };
 
-    Command type;
+    Command type{};
     while (mCommands.NextCommandId(&type)) {
         switch (type) {
             case Command::EndRenderPass: {

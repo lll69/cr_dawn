@@ -430,7 +430,7 @@ MaybeError ValidateSourceTextureFormatForTextureToTextureCopyInCompatibilityMode
 
 MaybeError ValidateTextureDepthStencilToBufferCopyRestrictions(const DeviceBase* device,
                                                                const TexelCopyTextureInfo& src) {
-    Aspect aspectUsed;
+    Aspect aspectUsed{};
     DAWN_TRY_ASSIGN(aspectUsed, SingleAspectUsedByTexelCopyTextureInfo(src));
     if (aspectUsed == Aspect::Depth) {
         switch (src.texture->GetFormat().format) {
@@ -718,10 +718,10 @@ MaybeError ValidateRenderPassColorAttachment(DeviceBase* device,
         "The color attachment %s format (%s) is not color renderable.", attachment,
         attachment->GetFormat().format);
 
-    wgpu::LoadOp actualLoadOp;
+    wgpu::LoadOp actualLoadOp{};
     DAWN_TRY_ASSIGN(actualLoadOp, ValidateAndGetActualLoadOp(device, attachment->GetInternalUsage(),
                                                              colorAttachment.loadOp, "loadOp"));
-    wgpu::StoreOp actualStoreOp;
+    wgpu::StoreOp actualStoreOp{};
     DAWN_TRY_ASSIGN(actualStoreOp,
                     ValidateAndGetActualStoreOp(device, attachment->GetInternalUsage(),
                                                 colorAttachment.storeOp, "storeOp"));

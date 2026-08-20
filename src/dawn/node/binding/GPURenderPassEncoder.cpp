@@ -197,7 +197,7 @@ void GPURenderPassEncoder::setIndexBuffer(Napi::Env env,
     Converter conv(env);
 
     wgpu::Buffer b{};
-    wgpu::IndexFormat f;
+    wgpu::IndexFormat f{};
     uint64_t s = wgpu::kWholeSize;
     if (!conv(b, buffer) ||       //
         !conv(f, indexFormat) ||  //

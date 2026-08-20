@@ -425,7 +425,7 @@ MaybeError BlitBufferToTexture(DeviceBase* device,
     const auto ssboAlignment = device->GetLimits().v1.minStorageBufferOffsetAlignment;
     DAWN_ASSERT(IsPowerOfTwo(ssboAlignment));
 
-    wgpu::TextureViewDimension viewDimension;
+    wgpu::TextureViewDimension viewDimension{};
     uint32_t baseDepth = 0;
     uint32_t baseArray = 0;
     uint32_t depthStep = 0;

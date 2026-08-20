@@ -385,7 +385,7 @@ MaybeError BlitR8ToStencil(DeviceBase* device,
     auto scope = commandEncoder->MakeInternalUsageScope();
 
     // In compat mode view dimension needs to match texture binding view dimension.
-    wgpu::TextureViewDimension textureViewDimension;
+    wgpu::TextureViewDimension textureViewDimension{};
     if (!device->HasFlexibleTextureViews()) {
         textureViewDimension = dataTexture->GetCompatibilityTextureBindingViewDimension();
     } else {

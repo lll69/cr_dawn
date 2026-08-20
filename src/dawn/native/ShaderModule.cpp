@@ -740,7 +740,7 @@ MaybeError ValidateCompatibilityOfSingleBindingWithLayout(const DeviceBase* devi
         [&](const SamplerBindingInfo& shaderBindingInfo) -> MaybeError {
             wgpu::SamplerBindingType shaderSamplerType = shaderBindingInfo.type;
 
-            wgpu::SamplerBindingType bglSamplerType;
+            wgpu::SamplerBindingType bglSamplerType{};
             if (auto* staticBindingLayout =
                     std::get_if<StaticSamplerBindingInfo>(&layoutInfo.bindingLayout)) {
                 bglSamplerType = staticBindingLayout->sampler->GetBindingType();
@@ -1131,7 +1131,7 @@ ResultOrError<std::unique_ptr<EntryPointMetadata>> ReflectEntryPointUsingTint(
             metadata->pixelLocalMembers.reserve(entryPoint.pixel_local_members.size());
 
             for (auto type : entryPoint.pixel_local_members) {
-                PixelLocalMemberType metadataType;
+                PixelLocalMemberType metadataType{};
                 DAWN_TRY_ASSIGN(metadataType, FromTintPixelLocalMemberType(type));
                 metadata->pixelLocalMembers.push_back(metadataType);
             }
@@ -1650,7 +1650,7 @@ MaybeError ValidateCompatibilityWithPipelineLayout(DeviceBase* device,
 
             // TODO(dawn:1704): Allow format conversions by injecting them in the shader
             // automatically.
-            PixelLocalMemberType expectedType;
+            PixelLocalMemberType expectedType{};
             switch (layoutFormat) {
                 case wgpu::TextureFormat::R32Sint:
                     expectedType = PixelLocalMemberType::I32;
