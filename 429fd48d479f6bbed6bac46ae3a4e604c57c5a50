@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "86b8bdb2_0de846b7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-20T14:22:56Z",
+      "side": 1,
+      "message": "How do you check the Metal version? I may be forgetting something, but IIRC the version of the Metal API is tied to the OS version.",
+      "parentUuid": "359964fb_c596fa88",
+      "revId": "429fd48d479f6bbed6bac46ae3a4e604c57c5a50",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "9ae829fb_8031dde6",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
