@@ -114,6 +114,24 @@
       ],
       "revId": "fe141e3514ad0397035da9a192f0c4812ead8797",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2603d588_d4a0dfdb",
+        "filename": "tools/android/webgpu/src/main/cpp/GPUImportedAHB.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 4269888
+      },
+      "writtenOn": "2026-08-20T21:22:39Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "6668962e_cd4229dc",
+      "revId": "fe141e3514ad0397035da9a192f0c4812ead8797",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
