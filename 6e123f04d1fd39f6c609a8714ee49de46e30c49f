@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ba59a77_e91cfb69",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-20T15:43:29Z",
+      "side": 1,
+      "message": "LGTM\n\nKai PTAL as well, we\u0027re tentatively shipping this without a feature flag or I2S because of how minor it is.",
+      "revId": "6e123f04d1fd39f6c609a8714ee49de46e30c49f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
