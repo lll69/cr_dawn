@@ -68,6 +68,10 @@ enum ResourceHeapKind {
     // Allows custom resource heaps to contain the buffers that support write-back CPU property.
     Custom_WriteBack_OnlyBuffers,
 
+    // Allows custom resource heaps to contain the buffers that support write-combine CPU property.
+    // Used for write-only mappable buffers on non-cache-coherent UMA.
+    Custom_WriteCombine_OnlyBuffers,
+
     EnumCount,
     InvalidEnum = EnumCount,
 };

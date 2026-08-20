@@ -59,6 +59,7 @@ class PhysicalDevice : public d3d::PhysicalDevice {
     ComPtr<ID3D12Device> GetDevice() const;
 
     bool SupportsBufferMapExtendedUsages() const;
+    bool SupportsBufferMapWriteExtendedUsages() const;
 
     std::vector<SubgroupMatrixConfig> EnumerateSubgroupMatrixConfigs(
         const TogglesState& toggles) const;

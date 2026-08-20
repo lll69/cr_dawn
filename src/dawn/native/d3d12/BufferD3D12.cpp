@@ -109,7 +109,9 @@ size_t D3D12BufferSizeAlignment(wgpu::BufferUsage usage) {
     return 1;
 }
 
-ResourceHeapKind GetResourceHeapKind(wgpu::BufferUsage bufferUsage, uint32_t resourceHeapTier) {
+ResourceHeapKind GetResourceHeapKind(wgpu::BufferUsage bufferUsage,
+                                     uint32_t resourceHeapTier,
+                                     bool isCacheCoherentUMA) {
     if (bufferUsage == (wgpu::BufferUsage::MapWrite | wgpu::BufferUsage::CopySrc)) {
         if (resourceHeapTier >= 2) {
             return ResourceHeapKind::Upload_AllBuffersAndTextures;
@@ -126,7 +128,15 @@ ResourceHeapKind GetResourceHeapKind(wgpu::BufferUsage bufferUsage, uint32_t res
     }
 
     if (bufferUsage & (wgpu::BufferUsage::MapRead | wgpu::BufferUsage::MapWrite)) {
-        return ResourceHeapKind::Custom_WriteBack_OnlyBuffers;
+        // Extended-usage mappable buffers use a custom heap. MapRead extended usages are only
+        // available on cache-coherent UMA (`BufferMapExtendedUsages`) where write-back memory is
+        // coherent for both reads and writes. Write-only extended usages
+        // (`BufferMapWriteExtendedUsages`) on non-cache-coherent UMA use write-combine memory
+        // instead, which is coherent for CPU writes consumed by the GPU.
+        if (isCacheCoherentUMA) {
+            return ResourceHeapKind::Custom_WriteBack_OnlyBuffers;
+        }
+        return ResourceHeapKind::Custom_WriteCombine_OnlyBuffers;
     }
 
     if (resourceHeapTier >= 2) {
@@ -203,7 +213,8 @@ MaybeError Buffer::Initialize(bool mappedAtCreation) {
     resourceDescriptor.Flags = D3D12ResourceFlags(GetInternalUsage() | wgpu::BufferUsage::CopyDst);
 
     ResourceHeapKind resourceHeapKind =
-        GetResourceHeapKind(GetInternalUsage(), ToBackend(GetDevice())->GetResourceHeapTier());
+        GetResourceHeapKind(GetInternalUsage(), ToBackend(GetDevice())->GetResourceHeapTier(),
+                            ToBackend(GetDevice())->GetDeviceInfo().isCacheCoherentUMA);
     mLastState = D3D12_RESOURCE_STATE_COMMON;
 
     switch (resourceHeapKind) {
@@ -226,6 +237,7 @@ MaybeError Buffer::Initialize(bool mappedAtCreation) {
         case ResourceHeapKind::Default_AllBuffersAndTextures:
         case ResourceHeapKind::Default_OnlyBuffers:
         case ResourceHeapKind::Custom_WriteBack_OnlyBuffers:
+        case ResourceHeapKind::Custom_WriteCombine_OnlyBuffers:
             break;
         default:
             DAWN_UNREACHABLE();

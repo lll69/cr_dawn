@@ -148,6 +148,13 @@ bool PhysicalDevice::SupportsBufferMapExtendedUsages() const {
     return GetDeviceInfo().isUMA && GetDeviceInfo().isCacheCoherentUMA;
 }
 
+bool PhysicalDevice::SupportsBufferMapWriteExtendedUsages() const {
+    // Write-only mapping combined with GPU usages only requires UMA. On cache-coherent UMA the
+    // custom heap is write-back, on non-cache-coherent UMA it is write-combine, both of which are
+    // coherent for CPU writes consumed by the GPU.
+    return GetDeviceInfo().isUMA;
+}
+
 void PhysicalDevice::InitializeSupportedFeaturesImpl() {
     EnableFeature(Feature::TextureCompressionBC);
     EnableFeature(Feature::TextureCompressionBCSliced3D);
@@ -247,6 +254,9 @@ void PhysicalDevice::InitializeSupportedFeaturesImpl() {
 
     if (SupportsBufferMapExtendedUsages()) {
         EnableFeature(Feature::BufferMapExtendedUsages);
+    }
+    if (SupportsBufferMapWriteExtendedUsages()) {
+        EnableFeature(Feature::BufferMapWriteExtendedUsages);
     }
 
     // Temporarily only enable SharedBufferMemoryFromWindowsHandle on UMA.
