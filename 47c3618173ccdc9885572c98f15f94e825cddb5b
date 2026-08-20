@@ -69,6 +69,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "688230b1_b16c4417",
+        "filename": "src/dawn/tests/DRMUtils.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 3418012
+      },
+      "writtenOn": "2026-08-20T15:39:45Z",
+      "side": 1,
+      "message": "I added more notes.",
+      "parentUuid": "1e8b5b5e_864d276a",
+      "revId": "47c3618173ccdc9885572c98f15f94e825cddb5b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0a6d8515_49178509",
@@ -82,6 +100,30 @@
       "writtenOn": "2026-08-20T12:35:17Z",
       "side": 1,
       "message": "Why do we need to check that it is a character device?",
+      "range": {
+        "startLine": 103,
+        "startChar": 47,
+        "endLine": 103,
+        "endChar": 72
+      },
+      "revId": "47c3618173ccdc9885572c98f15f94e825cddb5b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4330f114_047ab243",
+        "filename": "src/dawn/tests/DRMUtils.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 3418012
+      },
+      "writtenOn": "2026-08-20T15:39:45Z",
+      "side": 1,
+      "message": "DRM render nodes are character devices, and `st_rdev` contains their device ID. The check ensures that we only interpret and compare `st_rdev` for an actual render-node device file. Added a comment to clarify this.",
+      "parentUuid": "0a6d8515_49178509",
       "range": {
         "startLine": 103,
         "startChar": 47,
@@ -109,6 +151,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2532925d_5b32eb28",
+        "filename": "src/dawn/tests/DRMUtils.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 3418012
+      },
+      "writtenOn": "2026-08-20T15:39:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d008e49a_7998a277",
+      "revId": "47c3618173ccdc9885572c98f15f94e825cddb5b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "76d8b012_d6bcb4d4",
@@ -122,6 +182,24 @@
       "writtenOn": "2026-08-20T12:35:17Z",
       "side": 1,
       "message": "Could we replace `OnSetUp + IsInitialized` with a single `Initialize` that returns a boolean?",
+      "revId": "47c3618173ccdc9885572c98f15f94e825cddb5b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53cea4f3_d8c91706",
+        "filename": "src/dawn/tests/end2end/VideoViewsTests.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 523,
+      "author": {
+        "id": 3418012
+      },
+      "writtenOn": "2026-08-20T15:39:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "76d8b012_d6bcb4d4",
       "revId": "47c3618173ccdc9885572c98f15f94e825cddb5b",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -143,6 +221,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed03d7b9_a485ddfb",
+        "filename": "src/dawn/tests/end2end/VideoViewsTests.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1288,
+      "author": {
+        "id": 3418012
+      },
+      "writtenOn": "2026-08-20T15:39:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f91dad69_d4b88583",
+      "revId": "47c3618173ccdc9885572c98f15f94e825cddb5b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "00f573ce_77a731d8",
@@ -156,6 +252,30 @@
       "writtenOn": "2026-08-20T12:35:17Z",
       "side": 1,
       "message": "nit: we don\u0027t need to pass the adapter as IIRC it can be retrieved with `device.GetAdapter()`.",
+      "range": {
+        "startLine": 50,
+        "startChar": 25,
+        "endLine": 50,
+        "endChar": 55
+      },
+      "revId": "47c3618173ccdc9885572c98f15f94e825cddb5b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7dec95b9_a8a1a733",
+        "filename": "src/dawn/tests/end2end/VideoViewsTests.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 3418012
+      },
+      "writtenOn": "2026-08-20T15:39:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "00f573ce_77a731d8",
       "range": {
         "startLine": 50,
         "startChar": 25,
@@ -189,6 +309,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4aa7501d_73febd1d",
+        "filename": "src/dawn/tests/end2end/VideoViewsTests_gbm.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 3418012
+      },
+      "writtenOn": "2026-08-20T15:39:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dca734b9_258d252c",
+      "range": {
+        "startLine": 67,
+        "startChar": 48,
+        "endLine": 67,
+        "endChar": 85
+      },
+      "revId": "47c3618173ccdc9885572c98f15f94e825cddb5b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "124cc355_43a7102b",
@@ -202,6 +346,30 @@
       "writtenOn": "2026-08-20T12:35:17Z",
       "side": 1,
       "message": "Why is this needed?",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 76,
+        "endChar": 9
+      },
+      "revId": "47c3618173ccdc9885572c98f15f94e825cddb5b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d9083a5_cc33529f",
+        "filename": "src/dawn/tests/end2end/VideoViewsTests_gbm.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 3418012
+      },
+      "writtenOn": "2026-08-20T15:39:45Z",
+      "side": 1,
+      "message": "The code mentioned here has been removed.",
+      "parentUuid": "124cc355_43a7102b",
       "range": {
         "startLine": 74,
         "startChar": 0,
@@ -229,6 +397,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "67590d43_2e3f0c1e",
+        "filename": "src/dawn/tests/end2end/VideoViewsTests_gbm.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 3418012
+      },
+      "writtenOn": "2026-08-20T15:39:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "24ba4b26_96838ca5",
+      "revId": "47c3618173ccdc9885572c98f15f94e825cddb5b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e07dd11f_d90301b4",
@@ -242,6 +428,24 @@
       "writtenOn": "2026-08-20T12:35:17Z",
       "side": 1,
       "message": "Can this ever happen if the mapping succeeds given that the width of the BO mapping is VideoViewsTestsBase::kYUVAImageDataWidthInTexels ?",
+      "revId": "47c3618173ccdc9885572c98f15f94e825cddb5b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa4c91f1_e7fbd2c0",
+        "filename": "src/dawn/tests/end2end/VideoViewsTests_gbm.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 3418012
+      },
+      "writtenOn": "2026-08-20T15:39:45Z",
+      "side": 1,
+      "message": "In the new iteration, we may no longer need to worry about this.",
+      "parentUuid": "e07dd11f_d90301b4",
       "revId": "47c3618173ccdc9885572c98f15f94e825cddb5b",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -263,6 +467,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "83f91935_8bd8cbe4",
+        "filename": "src/dawn/tests/end2end/VideoViewsTests_gbm.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 3418012
+      },
+      "writtenOn": "2026-08-20T15:39:45Z",
+      "side": 1,
+      "message": "The code mentioned here has been removed.",
+      "parentUuid": "4683428e_a17f0c04",
+      "revId": "47c3618173ccdc9885572c98f15f94e825cddb5b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "941c041f_00541f61",
@@ -276,6 +498,24 @@
       "writtenOn": "2026-08-20T12:35:17Z",
       "side": 1,
       "message": "white_box is for reaching into libraries, especially `dawn::native` directly instead of their public APIs. WDYT of putting in `src/dawn/tsets/unittests`?",
+      "revId": "47c3618173ccdc9885572c98f15f94e825cddb5b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f94c6cf7_84b4de31",
+        "filename": "src/dawn/tests/white_box/DRMUtilsTests.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3418012
+      },
+      "writtenOn": "2026-08-20T15:39:45Z",
+      "side": 1,
+      "message": "I have updated the location of this test, but it hasn\u0027t been integrated into cmake yet.",
+      "parentUuid": "941c041f_00541f61",
       "revId": "47c3618173ccdc9885572c98f15f94e825cddb5b",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -297,6 +537,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "23ed1594_ff655859",
+        "filename": "src/dawn/tests/white_box/SharedTextureMemoryTests_dmabuf.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 3418012
+      },
+      "writtenOn": "2026-08-20T15:39:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f70ddc8d_d1eb701a",
+      "revId": "47c3618173ccdc9885572c98f15f94e825cddb5b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a369be98_901dd560",
@@ -314,6 +572,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e0b25b0_0f71096f",
+        "filename": "src/dawn/tests/white_box/SharedTextureMemoryTests_dmabuf.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 3418012
+      },
+      "writtenOn": "2026-08-20T15:39:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a369be98_901dd560",
+      "revId": "47c3618173ccdc9885572c98f15f94e825cddb5b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9eb8b383_b59fddf6",
@@ -327,6 +603,24 @@
       "writtenOn": "2026-08-20T12:35:17Z",
       "side": 1,
       "message": "nit: slight preference for querying via `device.GetAdatpter.GetInfo()` since it uses the public API and minimizes the coupling of the test with the internals of dawn::native.",
+      "revId": "47c3618173ccdc9885572c98f15f94e825cddb5b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a0a52c7_b298955b",
+        "filename": "src/dawn/tests/white_box/SharedTextureMemoryTests_dmabuf.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 3418012
+      },
+      "writtenOn": "2026-08-20T15:39:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9eb8b383_b59fddf6",
       "revId": "47c3618173ccdc9885572c98f15f94e825cddb5b",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -354,6 +648,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "52a07611_83c0fd43",
+        "filename": "src/dawn/tests/white_box/SharedTextureMemoryTests_dmabuf.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 3418012
+      },
+      "writtenOn": "2026-08-20T15:39:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e75d4424_232d9a6a",
+      "range": {
+        "startLine": 217,
+        "startChar": 0,
+        "endLine": 223,
+        "endChar": 9
+      },
+      "revId": "47c3618173ccdc9885572c98f15f94e825cddb5b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c6882ed6_782148d9",
@@ -367,6 +685,24 @@
       "writtenOn": "2026-08-20T12:35:17Z",
       "side": 1,
       "message": "Ditto using `OwnedGBMDevice`",
+      "revId": "47c3618173ccdc9885572c98f15f94e825cddb5b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b734ac9_7b6197ab",
+        "filename": "src/dawn/tests/white_box/SharedTextureMemoryTests_dmabuf.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 3418012
+      },
+      "writtenOn": "2026-08-20T15:39:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c6882ed6_782148d9",
       "revId": "47c3618173ccdc9885572c98f15f94e825cddb5b",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -388,6 +724,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee469d79_78802dc7",
+        "filename": "src/dawn/tests/white_box/VulkanImageWrappingTests_DmaBuf.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 3418012
+      },
+      "writtenOn": "2026-08-20T15:39:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "27a4fcd9_b6ec5386",
+      "revId": "47c3618173ccdc9885572c98f15f94e825cddb5b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d2bfaf67_ea0d5bbf",
@@ -405,6 +759,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca731127_254acd2e",
+        "filename": "src/dawn/tests/white_box/VulkanImageWrappingTests_DmaBuf.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 3418012
+      },
+      "writtenOn": "2026-08-20T15:39:45Z",
+      "side": 1,
+      "message": "In the new iteration, we may no longer need to worry about this.",
+      "parentUuid": "d2bfaf67_ea0d5bbf",
+      "revId": "47c3618173ccdc9885572c98f15f94e825cddb5b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9e2b2ec9_295e2870",
@@ -418,6 +790,30 @@
       "writtenOn": "2026-08-20T12:35:17Z",
       "side": 1,
       "message": "We should put the BO in an `OwnedGbmBO` directly so RAII takes care of this.",
+      "range": {
+        "startLine": 138,
+        "startChar": 12,
+        "endLine": 138,
+        "endChar": 26
+      },
+      "revId": "47c3618173ccdc9885572c98f15f94e825cddb5b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5c14afc_c93bb665",
+        "filename": "src/dawn/tests/white_box/VulkanImageWrappingTests_DmaBuf.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 3418012
+      },
+      "writtenOn": "2026-08-20T15:39:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9e2b2ec9_295e2870",
       "range": {
         "startLine": 138,
         "startChar": 12,
@@ -458,6 +854,30 @@
       "writtenOn": "2026-08-20T12:35:17Z",
       "side": 1,
       "message": "nit: this can use `OwnedGbmDevice` after it\u0027s introduced.",
+      "range": {
+        "startLine": 207,
+        "startChar": 3,
+        "endLine": 207,
+        "endChar": 49
+      },
+      "revId": "47c3618173ccdc9885572c98f15f94e825cddb5b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c6c87c3_7fe00055",
+        "filename": "src/dawn/tests/white_box/VulkanImageWrappingTests_DmaBuf.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 3418012
+      },
+      "writtenOn": "2026-08-20T15:39:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "344d77eb_deb66504",
       "range": {
         "startLine": 207,
         "startChar": 3,

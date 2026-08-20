@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b640f23_0eac4a45",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3418012
+      },
+      "writtenOn": "2026-08-20T15:39:45Z",
+      "side": 1,
+      "message": "Thank you for the review; I have updated the patch according to your instructions. Please take another look.",
+      "revId": "e4e75b288cd5253d00c400628ce3924e06e5b9cd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
