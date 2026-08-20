@@ -56,6 +56,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "3f962c80_0db015a4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 14
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2026-08-20T02:20:14Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "3aa7f792_e56417f0",
+      "revId": "a45e7d3b7d8924df9966361105114506c89d5c43",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "55fe824d_947390b5",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 14
@@ -207,6 +225,24 @@
       "side": 1,
       "message": "old draft comment I left in Gerrit:\n\nWith the formatter on it\u0027s really hard to read because every line is almost the same. Having it in table format was necessary for me to check it was correct. I can reformat it now that it\u0027s been checked if you think that\u0027s what we should do, but I prefer to keep the code in readable form.",
       "parentUuid": "2eb5ead1_5aa699ba",
+      "revId": "a45e7d3b7d8924df9966361105114506c89d5c43",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5fc735f1_934b584f",
+        "filename": "src/tint/lang/msl/writer/raise/argument_buffers.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2026-08-20T02:20:14Z",
+      "side": 1,
+      "message": "I\u0027d prefer to turn it on, nothing else in Tint formats like this, and it\u0027s pretty unreadable to me due to wrapping (i never have my windows that big)",
+      "parentUuid": "99cb556c_e9a8260f",
       "revId": "a45e7d3b7d8924df9966361105114506c89d5c43",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
