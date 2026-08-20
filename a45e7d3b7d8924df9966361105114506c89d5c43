@@ -36,6 +36,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "3aa7f792_e56417f0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 14
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-08-20T02:15:09Z",
+      "side": 1,
+      "message": "old draft comment I left in Gerrit:\n\nBasically just wanted to make sure I\u0027m intended to duplicate a lot of logic (loops, matching up vars, etc). I\u0027m sure it won\u0027t be that bad, I\u0027ll look at it later.",
+      "parentUuid": "d8fce75c_e91d9ab9",
+      "revId": "a45e7d3b7d8924df9966361105114506c89d5c43",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "55fe824d_947390b5",
@@ -70,6 +88,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a0639d9_70c3ed89",
+        "filename": "src/dawn/native/TintUtils.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-08-20T02:15:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d24a12aa_f7bbdb58",
+      "revId": "a45e7d3b7d8924df9966361105114506c89d5c43",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cbe774b9_44064bd8",
@@ -83,6 +119,24 @@
       "writtenOn": "2026-05-18T07:43:15Z",
       "side": 1,
       "message": "I think we might need two different resource types for RO vs RW storage buffers for bindless.",
+      "revId": "a45e7d3b7d8924df9966361105114506c89d5c43",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef7db690_68be0e43",
+        "filename": "src/dawn/native/TintUtils.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-08-20T02:15:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cbe774b9_44064bd8",
       "revId": "a45e7d3b7d8924df9966361105114506c89d5c43",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -104,6 +158,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8daeca9_5dec5b3f",
+        "filename": "src/dawn/native/metal/BindGroupLayoutMTL.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-08-20T02:15:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d31bcee7_849f11fd",
+      "revId": "a45e7d3b7d8924df9966361105114506c89d5c43",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2eb5ead1_5aa699ba",
@@ -117,6 +189,24 @@
       "writtenOn": "2026-05-14T19:04:48Z",
       "side": 1,
       "message": "Can we turn the formatter on?",
+      "revId": "a45e7d3b7d8924df9966361105114506c89d5c43",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99cb556c_e9a8260f",
+        "filename": "src/tint/lang/msl/writer/raise/argument_buffers.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-08-20T02:15:09Z",
+      "side": 1,
+      "message": "old draft comment I left in Gerrit:\n\nWith the formatter on it\u0027s really hard to read because every line is almost the same. Having it in table format was necessary for me to check it was correct. I can reformat it now that it\u0027s been checked if you think that\u0027s what we should do, but I prefer to keep the code in readable form.",
+      "parentUuid": "2eb5ead1_5aa699ba",
       "revId": "a45e7d3b7d8924df9966361105114506c89d5c43",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
