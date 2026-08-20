@@ -247,6 +247,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fea8d689_d906c754",
+        "filename": "src/tint/lang/msl/writer/raise/argument_buffers.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-08-20T03:59:53Z",
+      "side": 1,
+      "message": "Figured out a way to do this with a macro which gets rid of the redundancy that made the rows so error-prone.",
+      "parentUuid": "5fc735f1_934b584f",
+      "revId": "a45e7d3b7d8924df9966361105114506c89d5c43",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "34d31cb3_c4159da8",
