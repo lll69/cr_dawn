@@ -94,7 +94,7 @@ TEST(LRUCache, ZeroSizedCache) {
     TestCache cache(0);
 
     CacheKey key(1u);
-    uint32_t cacheId;
+    uint32_t cacheId = 0;
     {
         // The constructed values should be evicted immediately.
         EXPECT_CALL(cache, EvictedFromCache(testing::_));
@@ -115,7 +115,7 @@ TEST(LRUCache, ZeroSizedCache) {
 TEST(LRUCache, Basic) {
     TestCache cache;
 
-    uint32_t cacheId;
+    uint32_t cacheId = 0;
     {
         CacheKey key(1u);
         CacheValue value = cache.GetOrCreateNoError(key);

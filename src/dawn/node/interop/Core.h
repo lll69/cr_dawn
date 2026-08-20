@@ -31,6 +31,8 @@
 #ifndef SRC_DAWN_NODE_INTEROP_CORE_H_
 #define SRC_DAWN_NODE_INTEROP_CORE_H_
 
+#include <math.h>
+
 #include <algorithm>
 #include <cassert>
 #include <concepts>
@@ -514,7 +516,7 @@ template <typename T>
 class Converter<ClampedInteger<T>> {
   public:
     static Result FromJS(Napi::Env env, Napi::Value value, ClampedInteger<T>& out) {
-        double doubleValue;
+        double doubleValue = NAN;
         Result res = Converter<double>::FromJS(env, value, doubleValue);
         if (!res) {
             return res;
@@ -551,7 +553,7 @@ template <typename T>
 class Converter<EnforceRangeInteger<T>> {
   public:
     static Result FromJS(Napi::Env env, Napi::Value value, EnforceRangeInteger<T>& out) {
-        double doubleValue;
+        double doubleValue = NAN;
         Result res = Converter<double>::FromJS(env, value, doubleValue);
         if (!res) {
             return res;

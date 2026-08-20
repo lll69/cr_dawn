@@ -134,7 +134,7 @@ class WireMemoryTransferServiceTestBase : public WireTest,
 
     std::tuple<WGPUBuffer, wgpu::Buffer, MockClientMemoryHandle*, MockServerMemoryHandle*>
     CreateValidBuffer() {
-        WGPUBuffer apiBuffer;
+        WGPUBuffer apiBuffer = nullptr;
         wgpu::Buffer buffer;
 
         // The client should create and serialize the appropriate handles on buffer creation.
@@ -423,10 +423,10 @@ INSTANTIATE_TEST_SUITE_P(
 
 // Test handle(s) destroy behavior.
 TEST_P(WireMemoryTransferServiceBufferHandleTests, Destroy) {
-    WGPUBuffer apiBuffer;
+    WGPUBuffer apiBuffer = nullptr;
     wgpu::Buffer buffer;
-    MockClientMemoryHandle* clientHandle;
-    MockServerMemoryHandle* serverHandle;
+    MockClientMemoryHandle* clientHandle = nullptr;
+    MockServerMemoryHandle* serverHandle = nullptr;
     std::tie(apiBuffer, buffer, clientHandle, serverHandle) = CreateValidBuffer();
 
     // The client handles are destroyed on buffer.Destroy().
@@ -465,7 +465,7 @@ TEST_P(WireMemoryTransferServiceBufferHandleTests, CreationFailure) {
 
 // Test handle(s) deserialization (only the handles across the wire, not the data) failure.
 TEST_P(WireMemoryTransferServiceBufferHandleTests, DeserializationFailure) {
-    WGPUBuffer apiBuffer;
+    WGPUBuffer apiBuffer = nullptr;
     wgpu::Buffer buffer;
 
     // The client should create and serialize the appropriate handles on buffer creation.
@@ -498,10 +498,10 @@ INSTANTIATE_TEST_SUITE_P(
 
 // Test successful mapping.
 TEST_P(WireMemoryTransferServiceBufferMapAsyncTests, Success) {
-    WGPUBuffer apiBuffer;
+    WGPUBuffer apiBuffer = nullptr;
     wgpu::Buffer buffer;
-    MockClientMemoryHandle* clientHandle;
-    MockServerMemoryHandle* serverHandle;
+    MockClientMemoryHandle* clientHandle = nullptr;
+    MockServerMemoryHandle* serverHandle = nullptr;
     std::tie(apiBuffer, buffer, clientHandle, serverHandle) = CreateValidBuffer();
 
     // If we were mappedAtCreation, successfully handle that initial unmapping now.
@@ -532,10 +532,10 @@ TEST_P(WireMemoryTransferServiceBufferMapAsyncTests, Success) {
 TEST_P(WireMemoryTransferServiceBufferMapAsyncTests, Error) {
     wgpu::MapMode mode = GetParam().mMapMode;
 
-    WGPUBuffer apiBuffer;
+    WGPUBuffer apiBuffer = nullptr;
     wgpu::Buffer buffer;
-    MockClientMemoryHandle* clientHandle;
-    MockServerMemoryHandle* serverHandle;
+    MockClientMemoryHandle* clientHandle = nullptr;
+    MockServerMemoryHandle* serverHandle = nullptr;
     std::tie(apiBuffer, buffer, clientHandle, serverHandle) = CreateValidBuffer();
 
     // If we were mappedAtCreation, successfully handle that initial unmapping now.
@@ -578,10 +578,10 @@ TEST_P(WireMemoryTransferServiceBufferMapAsyncTests, Error) {
 TEST_P(WireMemoryTransferServiceBufferMapAsyncTests, DeserializeDataUpdateFailure) {
     wgpu::MapMode mode = GetParam().mMapMode;
 
-    WGPUBuffer apiBuffer;
+    WGPUBuffer apiBuffer = nullptr;
     wgpu::Buffer buffer;
-    MockClientMemoryHandle* clientHandle;
-    MockServerMemoryHandle* serverHandle;
+    MockClientMemoryHandle* clientHandle = nullptr;
+    MockServerMemoryHandle* serverHandle = nullptr;
     std::tie(apiBuffer, buffer, clientHandle, serverHandle) = CreateValidBuffer();
 
     // If we were mappedAtCreation, successfully handle that initial unmapping now.
@@ -652,10 +652,10 @@ TEST_P(WireMemoryTransferServiceBufferMapAsyncTests, DeserializeDataUpdateFailur
 
 // Test mapping and then destroying the buffer before unmapping on the client side.
 TEST_P(WireMemoryTransferServiceBufferMapAsyncTests, DestroyBeforeUnmap) {
-    WGPUBuffer apiBuffer;
+    WGPUBuffer apiBuffer = nullptr;
     wgpu::Buffer buffer;
-    MockClientMemoryHandle* clientHandle;
-    MockServerMemoryHandle* serverHandle;
+    MockClientMemoryHandle* clientHandle = nullptr;
+    MockServerMemoryHandle* serverHandle = nullptr;
     std::tie(apiBuffer, buffer, clientHandle, serverHandle) = CreateValidBuffer();
 
     // If we were mappedAtCreation, successfully handle that initial unmapping now.
@@ -704,10 +704,10 @@ INSTANTIATE_TEST_SUITE_P(
 
 // Test DeserializeDataUpdate (actual data) failure w.r.t for the initial Unmap.
 TEST_P(WireMemoryTransferServiceBufferMappedAtCreationTests, DeserializeDataUpdateFailure) {
-    WGPUBuffer apiBuffer;
+    WGPUBuffer apiBuffer = nullptr;
     wgpu::Buffer buffer;
-    MockClientMemoryHandle* clientHandle;
-    MockServerMemoryHandle* serverHandle;
+    MockClientMemoryHandle* clientHandle = nullptr;
+    MockServerMemoryHandle* serverHandle = nullptr;
     std::tie(apiBuffer, buffer, clientHandle, serverHandle) = CreateValidBuffer();
 
     // The client should serialize its buffer when Unmap is called. Additionally, if we are in just
@@ -739,10 +739,10 @@ TEST_P(WireMemoryTransferServiceBufferMappedAtCreationTests, DeserializeDataUpda
 
 // Test mapping and then destroying the buffer before unmapping on the client side.
 TEST_P(WireMemoryTransferServiceBufferMappedAtCreationTests, DestroyBeforeUnmap) {
-    WGPUBuffer apiBuffer;
+    WGPUBuffer apiBuffer = nullptr;
     wgpu::Buffer buffer;
-    MockClientMemoryHandle* clientHandle;
-    MockServerMemoryHandle* serverHandle;
+    MockClientMemoryHandle* clientHandle = nullptr;
+    MockServerMemoryHandle* serverHandle = nullptr;
     std::tie(apiBuffer, buffer, clientHandle, serverHandle) = CreateValidBuffer();
 
     // THIS IS THE TEST: destroy the buffer before unmapping and check it destroyed the mapping

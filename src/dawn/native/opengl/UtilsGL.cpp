@@ -120,7 +120,7 @@ MaybeError CopyImageSubData(const OpenGLFunctions& gl,
     for (uint32_t layer = 0; layer < size.depthOrArrayLayers; ++layer) {
         // Set attachments for all aspects.
         for (Aspect aspect : IterateEnumMask(srcAspects)) {
-            GLenum glAttachment;
+            GLenum glAttachment = 0;
             switch (aspect) {
                 case Aspect::Color:
                     glAttachment = GL_COLOR_ATTACHMENT0;

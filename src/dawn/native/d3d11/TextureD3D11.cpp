@@ -27,6 +27,8 @@
 
 #include "src/dawn/native/d3d11/TextureD3D11.h"
 
+#include <math.h>
+
 #include <algorithm>
 #include <string>
 #include <utility>
@@ -558,7 +560,7 @@ MaybeError Texture::ClearNonRenderable(const ScopedCommandRecordingContext* comm
         uint32_t bytesPerRow = blockInfo.byteSize * writeSize.width;
 
         uint32_t rowsPerImage = writeSize.height;
-        uint64_t byteLength;
+        uint64_t byteLength = 0;
         // TODO(crbug.com/424536624): Call non-validating overload of ComputeRequiredBytesInCopy
         DAWN_TRY_ASSIGN(byteLength, ComputeRequiredBytesInCopy(blockInfo, writeSize, bytesPerRow,
                                                                rowsPerImage));
@@ -615,7 +617,7 @@ MaybeError Texture::ClearCompressed(const ScopedCommandRecordingContext* command
     if (clearValue == ClearValue::NonZero) {
         // Ensure value 1 per byte rather than per component. This is required in this test case:
         // https://source.chromium.org/chromium/chromium/src/+/refs/heads/main:third_party/dawn/src/dawn/tests/end2end/NonzeroTextureCreationTests.cpp;drc=7a6604d0564b56cce77b72ae759b3773a756423c;l=244
-        float valueOnePerByte;
+        float valueOnePerByte = NAN;
         switch (desc.format) {
             case wgpu::TextureFormat::RGBA16Uint:
                 valueOnePerByte = 0x0101;
@@ -1127,7 +1129,7 @@ MaybeError Texture::UpdateStencilCopyForView(const ScopedCommandRecordingContext
     Extent3D size = GetMipLevelSubresourceVirtualSize(range.baseMipLevel, range.aspects);
     uint32_t bytesPerRow = blockInfo.byteSize * size.width;
     uint32_t rowsPerImage = size.height;
-    uint64_t byteLength;
+    uint64_t byteLength = 0;
     // TODO(crbug.com/424536624): Call non-validating overload of ComputeRequiredBytesInCopy
     DAWN_TRY_ASSIGN(byteLength,
                     ComputeRequiredBytesInCopy(blockInfo, size, bytesPerRow, rowsPerImage));

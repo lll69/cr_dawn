@@ -4484,7 +4484,7 @@ class Parser {
             uint32_t literal = inst.GetSingleWordOperand(i);
 
             // Determine which vector this index falls within.
-            uint32_t next_index;
+            uint32_t next_index = 0;
             core::ir::Value* next_vector = nullptr;
             if (literal == 0xFFFFFFFF) {
                 // Undefined component, so just use the first component of the first vector.

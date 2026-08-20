@@ -1772,7 +1772,7 @@ TEST_P(Expr_Binary_Test_Invalid_VectorMatrixMultiply, All) {
     ast::Type lhs_type;
     ast::Type rhs_type;
     const core::type::Type* result_type = nullptr;
-    bool is_valid_expr;
+    bool is_valid_expr = false;
 
     if (vec_by_mat) {
         lhs_type = ty.vec<f32>(vec_size);

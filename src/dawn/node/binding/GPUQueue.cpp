@@ -52,7 +52,7 @@ void GPUQueue::submit(Napi::Env env,
         bufs[i] = *commandBuffers[i].As<GPUCommandBuffer>();
     }
     Converter conv(env);
-    uint32_t bufs_size;
+    uint32_t bufs_size = 0;
     if (!conv(bufs_size, bufs.size())) {
         return;
     }

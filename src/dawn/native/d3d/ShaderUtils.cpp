@@ -164,7 +164,7 @@ ResultOrError<ComPtr<IDxcBlob>> CompileShaderDXC(const d3d::D3DBytecodeCompilati
                               nullptr, IID_PPV_ARGS(&result)),
                           "DXC compile"));
 
-    HRESULT hr;
+    HRESULT hr = 0;
     DAWN_TRY(CheckHRESULT(result->GetStatus(&hr), "DXC get status"));
 
     if (FAILED(hr)) {

@@ -215,8 +215,8 @@ MaybeError PhysicalDevice::InitializeSupportedLimitsImpl(CombinedLimits* limits)
     // Both SV_VertexID and SV_InstanceID will consume vertex input slots.
     limits->v1.maxVertexAttributes = D3D11_IA_VERTEX_INPUT_RESOURCE_SLOT_COUNT - 2;
 
-    uint32_t maxUAVsAllStages;
-    uint32_t maxUAVsPerStage;
+    uint32_t maxUAVsAllStages = 0;
+    uint32_t maxUAVsPerStage = 0;
 
     if (mFeatureLevel >= D3D_FEATURE_LEVEL_11_1) {
         // In D3D 11.1, max UAV slots are shared between fragment & vertex stage so divide it by 2

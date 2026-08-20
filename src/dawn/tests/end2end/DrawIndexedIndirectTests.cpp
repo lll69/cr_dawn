@@ -175,7 +175,7 @@ TEST_P(DrawIndexedIndirectTest, BaseVertex) {
     Test({3, 1, 3, 4, 0}, 0, 0, filled, notFilled);
 
     const int negFour = -4;
-    uint32_t unsignedNegFour;
+    uint32_t unsignedNegFour = 0;
     DAWN_UNSAFE_TODO(std::memcpy(&unsignedNegFour, &negFour, sizeof(int)));
 
     // Test negative baseVertex

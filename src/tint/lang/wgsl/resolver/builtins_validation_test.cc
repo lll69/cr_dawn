@@ -1571,13 +1571,13 @@ TEST_P(ClampPartialConst, Scalar) {
     const ast::Expression* low = params.makeLow(this);
     const ast::Expression* high = params.makeHigh(this);
 
-    const ast::Variable* lowDecl;
+    const ast::Variable* lowDecl = nullptr;
     if (firstConst) {
         lowDecl = Const("low", low);
     } else {
         lowDecl = Var("low", low);
     }
-    const ast::Variable* highDecl;
+    const ast::Variable* highDecl = nullptr;
     if (secondConst) {
         highDecl = Const("high", high);
     } else {
@@ -1605,13 +1605,13 @@ TEST_P(ClampPartialConst, Vector) {
     const ast::Expression* low = params.makeLow(this);
     const ast::Expression* high = params.makeHigh(this);
 
-    const ast::Variable* lowDecl;
+    const ast::Variable* lowDecl = nullptr;
     if (firstConst) {
         lowDecl = Const("low", low);
     } else {
         lowDecl = Var("low", low);
     }
-    const ast::Variable* highDecl;
+    const ast::Variable* highDecl = nullptr;
     if (secondConst) {
         highDecl = Const("high", high);
     } else {
@@ -1732,13 +1732,13 @@ TEST_P(SmoothstepPartialConst, Scalar) {
     const ast::Expression* low = params.makeLow(this);
     const ast::Expression* high = params.makeHigh(this);
 
-    const ast::Variable* lowDecl;
+    const ast::Variable* lowDecl = nullptr;
     if (firstConst) {
         lowDecl = Const("low", low);
     } else {
         lowDecl = Var("low", low);
     }
-    const ast::Variable* highDecl;
+    const ast::Variable* highDecl = nullptr;
     if (secondConst) {
         highDecl = Const("high", high);
     } else {
@@ -1766,13 +1766,13 @@ TEST_P(SmoothstepPartialConst, Vector) {
     const ast::Expression* low = params.makeLow(this);
     const ast::Expression* high = params.makeHigh(this);
 
-    const ast::Variable* lowDecl;
+    const ast::Variable* lowDecl = nullptr;
     if (firstConst) {
         lowDecl = Const("low", low);
     } else {
         lowDecl = Var("low", low);
     }
-    const ast::Variable* highDecl;
+    const ast::Variable* highDecl = nullptr;
     if (secondConst) {
         highDecl = Const("high", high);
     } else {
@@ -1884,13 +1884,13 @@ TEST_P(InsertBitsPartialConst, Scalar) {
     auto eTy = params.eType(*this);
     const ast::Expression* offset = params.makeOffset(this);
     const ast::Expression* count = params.makeCount(this);
-    const ast::Variable* offsetDecl;
+    const ast::Variable* offsetDecl = nullptr;
     if (firstConst) {
         offsetDecl = Const("offset", offset);
     } else {
         offsetDecl = Var("offset", offset);
     }
-    const ast::Variable* countDecl;
+    const ast::Variable* countDecl = nullptr;
     if (secondConst) {
         countDecl = Const("count", count);
     } else {
@@ -1916,13 +1916,13 @@ TEST_P(InsertBitsPartialConst, Vector) {
     auto eTy = params.eType(*this);
     const ast::Expression* offset = params.makeOffset(this);
     const ast::Expression* count = params.makeCount(this);
-    const ast::Variable* offsetDecl;
+    const ast::Variable* offsetDecl = nullptr;
     if (firstConst) {
         offsetDecl = Const("offset", offset);
     } else {
         offsetDecl = Var("offset", offset);
     }
-    const ast::Variable* countDecl;
+    const ast::Variable* countDecl = nullptr;
     if (secondConst) {
         countDecl = Const("count", count);
     } else {
@@ -1998,13 +1998,13 @@ TEST_P(ExtractBitsPartialConst, Scalar) {
     auto eTy = params.eType(*this);
     const ast::Expression* offset = params.makeOffset(this);
     const ast::Expression* count = params.makeCount(this);
-    const ast::Variable* offsetDecl;
+    const ast::Variable* offsetDecl = nullptr;
     if (firstConst) {
         offsetDecl = Const("offset", offset);
     } else {
         offsetDecl = Var("offset", offset);
     }
-    const ast::Variable* countDecl;
+    const ast::Variable* countDecl = nullptr;
     if (secondConst) {
         countDecl = Const("count", count);
     } else {
@@ -2030,13 +2030,13 @@ TEST_P(ExtractBitsPartialConst, Vector) {
     auto eTy = params.eType(*this);
     const ast::Expression* offset = params.makeOffset(this);
     const ast::Expression* count = params.makeCount(this);
-    const ast::Variable* offsetDecl;
+    const ast::Variable* offsetDecl = nullptr;
     if (firstConst) {
         offsetDecl = Const("offset", offset);
     } else {
         offsetDecl = Var("offset", offset);
     }
-    const ast::Variable* countDecl;
+    const ast::Variable* countDecl = nullptr;
     if (secondConst) {
         countDecl = Const("count", count);
     } else {

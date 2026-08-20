@@ -271,7 +271,7 @@ ResultOrError<Ref<SharedTextureMemory>> SharedTextureMemory::Create(
         VulkanImageCreateFlags(device, properties.usage, *internalFormat, /*sampleCount=*/1);
 
     // Number of memory planes in the image which will be queried from the DRM modifier.
-    uint32_t memoryPlaneCount;
+    uint32_t memoryPlaneCount = 0;
 
     // Info describing the image import. We will use this to check the import is valid, and then
     // perform the actual VkImage creation.
@@ -860,7 +860,7 @@ ResultOrError<Ref<SharedTextureMemory>> SharedTextureMemory::Create(
         properties.usage |= wgpu::TextureUsage::TransientAttachment;
     }
 
-    const Format* internalFormat;
+    const Format* internalFormat = nullptr;
     DAWN_TRY_ASSIGN(internalFormat, device->GetInternalFormat(properties.format));
 
     const auto& compatibleViewFormats = device->GetCompatibleViewFormats(*internalFormat);
@@ -1101,7 +1101,7 @@ ResultOrError<FenceAndSignalValue> SharedTextureMemory::EndAccessImpl(
 
     SystemHandle handle;
     {
-        ExternalSemaphoreHandle semaphoreHandle;
+        ExternalSemaphoreHandle semaphoreHandle = 0;
         VkImageLayout releasedOldLayout;
         VkImageLayout releasedNewLayout;
         DAWN_TRY(static_cast<SharedTexture*>(texture)->EndAccess(
