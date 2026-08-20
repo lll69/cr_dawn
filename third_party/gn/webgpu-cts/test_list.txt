@@ -10376,6 +10376,10 @@ webgpu:api,operation,vertex_state,correctness:vertex_format_to_shader_format_con
 webgpu:api,operation,vertex_state,correctness:vertex_format_to_shader_format_conversion:format="unorm8x4-bgra";shaderComponentCount=2
 webgpu:api,operation,vertex_state,correctness:vertex_format_to_shader_format_conversion:format="unorm8x4-bgra";shaderComponentCount=3
 webgpu:api,operation,vertex_state,correctness:vertex_format_to_shader_format_conversion:format="unorm8x4-bgra";shaderComponentCount=4
+webgpu:api,operation,vertex_state,correctness:vertex_format_to_shader_format_conversion:format="snorm10-10-10-2";shaderComponentCount=1
+webgpu:api,operation,vertex_state,correctness:vertex_format_to_shader_format_conversion:format="snorm10-10-10-2";shaderComponentCount=2
+webgpu:api,operation,vertex_state,correctness:vertex_format_to_shader_format_conversion:format="snorm10-10-10-2";shaderComponentCount=3
+webgpu:api,operation,vertex_state,correctness:vertex_format_to_shader_format_conversion:format="snorm10-10-10-2";shaderComponentCount=4
 webgpu:api,operation,vertex_state,correctness:setVertexBuffer_offset_and_attribute_offset:format="uint8"
 webgpu:api,operation,vertex_state,correctness:setVertexBuffer_offset_and_attribute_offset:format="uint8x2"
 webgpu:api,operation,vertex_state,correctness:setVertexBuffer_offset_and_attribute_offset:format="uint8x4"
@@ -10417,6 +10421,7 @@ webgpu:api,operation,vertex_state,correctness:setVertexBuffer_offset_and_attribu
 webgpu:api,operation,vertex_state,correctness:setVertexBuffer_offset_and_attribute_offset:format="sint32x4"
 webgpu:api,operation,vertex_state,correctness:setVertexBuffer_offset_and_attribute_offset:format="unorm10-10-10-2"
 webgpu:api,operation,vertex_state,correctness:setVertexBuffer_offset_and_attribute_offset:format="unorm8x4-bgra"
+webgpu:api,operation,vertex_state,correctness:setVertexBuffer_offset_and_attribute_offset:format="snorm10-10-10-2"
 webgpu:api,operation,vertex_state,correctness:non_zero_array_stride_and_attribute_offset:format="uint8"
 webgpu:api,operation,vertex_state,correctness:non_zero_array_stride_and_attribute_offset:format="uint8x2"
 webgpu:api,operation,vertex_state,correctness:non_zero_array_stride_and_attribute_offset:format="uint8x4"
@@ -10458,6 +10463,7 @@ webgpu:api,operation,vertex_state,correctness:non_zero_array_stride_and_attribut
 webgpu:api,operation,vertex_state,correctness:non_zero_array_stride_and_attribute_offset:format="sint32x4"
 webgpu:api,operation,vertex_state,correctness:non_zero_array_stride_and_attribute_offset:format="unorm10-10-10-2"
 webgpu:api,operation,vertex_state,correctness:non_zero_array_stride_and_attribute_offset:format="unorm8x4-bgra"
+webgpu:api,operation,vertex_state,correctness:non_zero_array_stride_and_attribute_offset:format="snorm10-10-10-2"
 webgpu:api,operation,vertex_state,correctness:buffers_with_varying_step_mode:
 webgpu:api,operation,vertex_state,correctness:vertex_buffer_used_multiple_times_overlapped:format="uint8"
 webgpu:api,operation,vertex_state,correctness:vertex_buffer_used_multiple_times_overlapped:format="uint8x2"
@@ -10500,6 +10506,7 @@ webgpu:api,operation,vertex_state,correctness:vertex_buffer_used_multiple_times_
 webgpu:api,operation,vertex_state,correctness:vertex_buffer_used_multiple_times_overlapped:format="sint32x4"
 webgpu:api,operation,vertex_state,correctness:vertex_buffer_used_multiple_times_overlapped:format="unorm10-10-10-2"
 webgpu:api,operation,vertex_state,correctness:vertex_buffer_used_multiple_times_overlapped:format="unorm8x4-bgra"
+webgpu:api,operation,vertex_state,correctness:vertex_buffer_used_multiple_times_overlapped:format="snorm10-10-10-2"
 webgpu:api,operation,vertex_state,correctness:vertex_buffer_used_multiple_times_interleaved:format="uint8"
 webgpu:api,operation,vertex_state,correctness:vertex_buffer_used_multiple_times_interleaved:format="uint8x2"
 webgpu:api,operation,vertex_state,correctness:vertex_buffer_used_multiple_times_interleaved:format="uint8x4"
@@ -10541,6 +10548,7 @@ webgpu:api,operation,vertex_state,correctness:vertex_buffer_used_multiple_times_
 webgpu:api,operation,vertex_state,correctness:vertex_buffer_used_multiple_times_interleaved:format="sint32x4"
 webgpu:api,operation,vertex_state,correctness:vertex_buffer_used_multiple_times_interleaved:format="unorm10-10-10-2"
 webgpu:api,operation,vertex_state,correctness:vertex_buffer_used_multiple_times_interleaved:format="unorm8x4-bgra"
+webgpu:api,operation,vertex_state,correctness:vertex_buffer_used_multiple_times_interleaved:format="snorm10-10-10-2"
 webgpu:api,operation,vertex_state,correctness:max_buffers_and_attribs:format="uint8"
 webgpu:api,operation,vertex_state,correctness:max_buffers_and_attribs:format="uint8x2"
 webgpu:api,operation,vertex_state,correctness:max_buffers_and_attribs:format="uint8x4"
@@ -10582,6 +10590,7 @@ webgpu:api,operation,vertex_state,correctness:max_buffers_and_attribs:format="si
 webgpu:api,operation,vertex_state,correctness:max_buffers_and_attribs:format="sint32x4"
 webgpu:api,operation,vertex_state,correctness:max_buffers_and_attribs:format="unorm10-10-10-2"
 webgpu:api,operation,vertex_state,correctness:max_buffers_and_attribs:format="unorm8x4-bgra"
+webgpu:api,operation,vertex_state,correctness:max_buffers_and_attribs:format="snorm10-10-10-2"
 webgpu:api,operation,vertex_state,correctness:array_stride_zero:format="uint8"
 webgpu:api,operation,vertex_state,correctness:array_stride_zero:format="uint8x2"
 webgpu:api,operation,vertex_state,correctness:array_stride_zero:format="uint8x4"
@@ -10623,6 +10632,7 @@ webgpu:api,operation,vertex_state,correctness:array_stride_zero:format="sint32x3
 webgpu:api,operation,vertex_state,correctness:array_stride_zero:format="sint32x4"
 webgpu:api,operation,vertex_state,correctness:array_stride_zero:format="unorm10-10-10-2"
 webgpu:api,operation,vertex_state,correctness:array_stride_zero:format="unorm8x4-bgra"
+webgpu:api,operation,vertex_state,correctness:array_stride_zero:format="snorm10-10-10-2"
 webgpu:api,operation,vertex_state,correctness:discontiguous_location_and_attribs:
 webgpu:api,operation,vertex_state,correctness:overlapping_attributes:format="uint8"
 webgpu:api,operation,vertex_state,correctness:overlapping_attributes:format="uint8x2"
@@ -10665,6 +10675,7 @@ webgpu:api,operation,vertex_state,correctness:overlapping_attributes:format="sin
 webgpu:api,operation,vertex_state,correctness:overlapping_attributes:format="sint32x4"
 webgpu:api,operation,vertex_state,correctness:overlapping_attributes:format="unorm10-10-10-2"
 webgpu:api,operation,vertex_state,correctness:overlapping_attributes:format="unorm8x4-bgra"
+webgpu:api,operation,vertex_state,correctness:overlapping_attributes:format="snorm10-10-10-2"
 webgpu:api,operation,vertex_state,index_format:index_format,uint16:
 webgpu:api,operation,vertex_state,index_format:index_format,uint32:
 webgpu:api,operation,vertex_state,index_format:index_format,change_pipeline_after_setIndexBuffer:setPipelineBeforeSetIndexBuffer=false
@@ -46820,6 +46831,7 @@ webgpu:api,validation,render_pipeline,vertex_state:vertex_shader_type_matches_at
 webgpu:api,validation,render_pipeline,vertex_state:vertex_shader_type_matches_attribute_format:format="sint32x4"
 webgpu:api,validation,render_pipeline,vertex_state:vertex_shader_type_matches_attribute_format:format="unorm10-10-10-2"
 webgpu:api,validation,render_pipeline,vertex_state:vertex_shader_type_matches_attribute_format:format="unorm8x4-bgra"
+webgpu:api,validation,render_pipeline,vertex_state:vertex_shader_type_matches_attribute_format:format="snorm10-10-10-2"
 webgpu:api,validation,render_pipeline,vertex_state:vertex_attribute_offset_alignment:format="uint8";arrayStrideVariant={"mult":0,"add":256};offsetVariant={"mult":0,"add":0}
 webgpu:api,validation,render_pipeline,vertex_state:vertex_attribute_offset_alignment:format="uint8";arrayStrideVariant={"mult":0,"add":256};offsetVariant={"mult":0,"add":1}
 webgpu:api,validation,render_pipeline,vertex_state:vertex_attribute_offset_alignment:format="uint8";arrayStrideVariant={"mult":0,"add":256};offsetVariant={"mult":0,"add":2}
@@ -47408,6 +47420,18 @@ webgpu:api,validation,render_pipeline,vertex_state:vertex_attribute_offset_align
 webgpu:api,validation,render_pipeline,vertex_state:vertex_attribute_offset_alignment:format="unorm8x4-bgra";arrayStrideVariant={"mult":1,"add":0};offsetVariant={"mult":1,"add":-4}
 webgpu:api,validation,render_pipeline,vertex_state:vertex_attribute_offset_alignment:format="unorm8x4-bgra";arrayStrideVariant={"mult":1,"add":0};offsetVariant={"mult":1,"add":-6}
 webgpu:api,validation,render_pipeline,vertex_state:vertex_attribute_offset_alignment:format="unorm8x4-bgra";arrayStrideVariant={"mult":1,"add":0};offsetVariant={"mult":1,"add":-8}
+webgpu:api,validation,render_pipeline,vertex_state:vertex_attribute_offset_alignment:format="snorm10-10-10-2";arrayStrideVariant={"mult":0,"add":256};offsetVariant={"mult":0,"add":0}
+webgpu:api,validation,render_pipeline,vertex_state:vertex_attribute_offset_alignment:format="snorm10-10-10-2";arrayStrideVariant={"mult":0,"add":256};offsetVariant={"mult":0,"add":2}
+webgpu:api,validation,render_pipeline,vertex_state:vertex_attribute_offset_alignment:format="snorm10-10-10-2";arrayStrideVariant={"mult":0,"add":256};offsetVariant={"mult":0,"add":4}
+webgpu:api,validation,render_pipeline,vertex_state:vertex_attribute_offset_alignment:format="snorm10-10-10-2";arrayStrideVariant={"mult":0,"add":256};offsetVariant={"mult":1,"add":-4}
+webgpu:api,validation,render_pipeline,vertex_state:vertex_attribute_offset_alignment:format="snorm10-10-10-2";arrayStrideVariant={"mult":0,"add":256};offsetVariant={"mult":1,"add":-6}
+webgpu:api,validation,render_pipeline,vertex_state:vertex_attribute_offset_alignment:format="snorm10-10-10-2";arrayStrideVariant={"mult":0,"add":256};offsetVariant={"mult":1,"add":-8}
+webgpu:api,validation,render_pipeline,vertex_state:vertex_attribute_offset_alignment:format="snorm10-10-10-2";arrayStrideVariant={"mult":1,"add":0};offsetVariant={"mult":0,"add":0}
+webgpu:api,validation,render_pipeline,vertex_state:vertex_attribute_offset_alignment:format="snorm10-10-10-2";arrayStrideVariant={"mult":1,"add":0};offsetVariant={"mult":0,"add":2}
+webgpu:api,validation,render_pipeline,vertex_state:vertex_attribute_offset_alignment:format="snorm10-10-10-2";arrayStrideVariant={"mult":1,"add":0};offsetVariant={"mult":0,"add":4}
+webgpu:api,validation,render_pipeline,vertex_state:vertex_attribute_offset_alignment:format="snorm10-10-10-2";arrayStrideVariant={"mult":1,"add":0};offsetVariant={"mult":1,"add":-4}
+webgpu:api,validation,render_pipeline,vertex_state:vertex_attribute_offset_alignment:format="snorm10-10-10-2";arrayStrideVariant={"mult":1,"add":0};offsetVariant={"mult":1,"add":-6}
+webgpu:api,validation,render_pipeline,vertex_state:vertex_attribute_offset_alignment:format="snorm10-10-10-2";arrayStrideVariant={"mult":1,"add":0};offsetVariant={"mult":1,"add":-8}
 webgpu:api,validation,render_pipeline,vertex_state:vertex_attribute_contained_in_stride:format="uint8"
 webgpu:api,validation,render_pipeline,vertex_state:vertex_attribute_contained_in_stride:format="uint8x2"
 webgpu:api,validation,render_pipeline,vertex_state:vertex_attribute_contained_in_stride:format="uint8x4"
@@ -47449,6 +47473,7 @@ webgpu:api,validation,render_pipeline,vertex_state:vertex_attribute_contained_in
 webgpu:api,validation,render_pipeline,vertex_state:vertex_attribute_contained_in_stride:format="sint32x4"
 webgpu:api,validation,render_pipeline,vertex_state:vertex_attribute_contained_in_stride:format="unorm10-10-10-2"
 webgpu:api,validation,render_pipeline,vertex_state:vertex_attribute_contained_in_stride:format="unorm8x4-bgra"
+webgpu:api,validation,render_pipeline,vertex_state:vertex_attribute_contained_in_stride:format="snorm10-10-10-2"
 webgpu:api,validation,render_pipeline,vertex_state:many_attributes_overlapping:
 webgpu:api,validation,resource_usages,buffer,in_pass_encoder:subresources,buffer_usage_in_one_compute_pass_with_no_dispatch:usage0="uniform";usage1="uniform"
 webgpu:api,validation,resource_usages,buffer,in_pass_encoder:subresources,buffer_usage_in_one_compute_pass_with_no_dispatch:usage0="uniform";usage1="storage"
