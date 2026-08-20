@@ -40,6 +40,7 @@
 #include "src/dawn/native/Error.h"
 #include "src/dawn/native/Instance.h"
 #include "src/dawn/native/Limits.h"
+#include "src/dawn/native/Toggles.h"
 #include "src/dawn/native/vulkan/BackendVk.h"
 #include "src/dawn/native/vulkan/DeviceVk.h"
 #include "src/dawn/native/vulkan/ImmediatesLayoutVk.h"
@@ -1420,6 +1421,13 @@ FeatureValidationResult PhysicalDevice::ValidateFeatureSupportedWithTogglesImpl(
             if (gpu_info::IsAMD(GetVendorId())) {
                 return FeatureValidationResult(
                     absl::StrFormat("Feature %s is not yet supported on AMD GPUs", feature));
+            }
+            break;
+
+        case wgpu::FeatureName::FramebufferFetch:
+            if (toggles.IsEnabled(Toggle::VulkanUseDynamicRendering)) {
+                return FeatureValidationResult(absl::StrFormat(
+                    "Feature %s is not compatible with dynamic rendering", feature));
             }
             break;
 
