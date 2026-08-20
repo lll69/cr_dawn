@@ -55,6 +55,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "3150d83d_a3dcefd0",
+        "filename": "src/dawn/native/TintUtils.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-20T13:24:41Z",
+      "side": 1,
+      "message": "Thanks for the confirmation!",
+      "parentUuid": "0d2b5a97_d4cba78b",
+      "revId": "97f0e22e679795dcb9969dd3f3473fef99fc5a5e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "6cd6ebb7_0d5569a5",
         "filename": "src/dawn/native/metal/ShaderModuleMTL.mm",
         "patchSetId": 18
