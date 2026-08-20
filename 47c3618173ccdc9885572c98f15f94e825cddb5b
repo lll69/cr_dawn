@@ -136,6 +136,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "64f47ca4_ebaba2b7",
+        "filename": "src/dawn/tests/DRMUtils.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-20T15:48:56Z",
+      "side": 1,
+      "message": "Are there other files there that are not character devices? (just trying to understand why this check is necessary, I\u0027m not very knowledgeable about Linux APIs)",
+      "parentUuid": "4330f114_047ab243",
+      "range": {
+        "startLine": 103,
+        "startChar": 47,
+        "endLine": 103,
+        "endChar": 72
+      },
+      "revId": "47c3618173ccdc9885572c98f15f94e825cddb5b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d008e49a_7998a277",
         "filename": "src/dawn/tests/DRMUtils.h",
         "patchSetId": 2
@@ -516,6 +540,24 @@
       "side": 1,
       "message": "I have updated the location of this test, but it hasn\u0027t been integrated into cmake yet.",
       "parentUuid": "941c041f_00541f61",
+      "revId": "47c3618173ccdc9885572c98f15f94e825cddb5b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e77c326_2459c4ba",
+        "filename": "src/dawn/tests/white_box/DRMUtilsTests.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-20T15:48:56Z",
+      "side": 1,
+      "message": "That\u0027s ok and expected, thanks for the update.",
+      "parentUuid": "f94c6cf7_84b4de31",
       "revId": "47c3618173ccdc9885572c98f15f94e825cddb5b",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
