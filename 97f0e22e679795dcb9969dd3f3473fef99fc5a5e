@@ -35,6 +35,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d2b5a97_d4cba78b",
+        "filename": "src/dawn/native/TintUtils.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2026-08-20T13:23:50Z",
+      "side": 1,
+      "message": "We use it in the resource table transform in the case where bindful/bindless are mixed. We walk up to the var, but then we use the binding -\u003e resource type to get information on what the bindful type maps too as a resource type.\n\nSo, still needed.",
+      "parentUuid": "5ad06c32_9db1fc68",
+      "revId": "97f0e22e679795dcb9969dd3f3473fef99fc5a5e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "6cd6ebb7_0d5569a5",
