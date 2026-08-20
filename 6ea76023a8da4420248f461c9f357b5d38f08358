@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0c807e9_3d6b217a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2026-08-20T22:58:38Z",
+      "side": 1,
+      "message": "Review note: This seems large but only falls into these category:\n- integral: \u003d 0\n- pointer: \u003d nullptr\n- float/double\n  - autofix fix to \u003d NAN but that triggers -Wdouble-promotion for double\n  - ends in using `std::numeric_limits\u003cfloat/double\u003e::has_quiet_NaN()` for both\n \nenum types are not fixed by autofix so in next CL. Manual fixes only those\ntriggered warning in this CL:\n- ExternalSemaphoreHandle \u003d kNullExternalSemaphoreHandle\n- VkImageLayout \u003d VK_IMAGE_LAYOUT_UNDEFINED\n\nMost these values get set immediately after with switch / DAWN_TRY_ASSIGN /etc. Only I find may be bugprone is `src/dawn/native/opengl/CommandBufferGL.cpp` `GLenum indexBufferFormat`. It\u0027s set by `Command::SetIndexedBuffer` and used in `Command::DrawIndexed*`. There\u0027s already a `DAWN_ASSERT(indirectBuffer !\u003d nullptr);` so i don\u0027t think another `DAWN_ASSERT(indexBufferFormat !\u003d 0)` adds more to hardening.",
+      "revId": "6ea76023a8da4420248f461c9f357b5d38f08358",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
