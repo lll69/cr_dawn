@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "28a76d2a_fc235495",
+        "filename": "src/dawn/native/metal/DeviceMTL.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-08-20T02:15:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2fbb9eb8_76ddcf24",
+      "revId": "04e1fc944559b145f16f8726d073ababe7600588",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "0926bb31_a56a5736",
         "filename": "src/dawn/native/metal/DeviceMTL.h",
         "patchSetId": 4
