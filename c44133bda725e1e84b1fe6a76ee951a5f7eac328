@@ -18,6 +18,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "be985b6e_d0902f6a",
+        "filename": "src/tint/lang/msl/writer/common/options.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-08-20T02:16:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "133ec983_abef3cc0",
+      "revId": "c44133bda725e1e84b1fe6a76ee951a5f7eac328",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5f0c6eb4_fab7e089",
@@ -31,6 +49,24 @@
       "writtenOn": "2026-04-27T15:16:00Z",
       "side": 1,
       "message": "Not yet, but eventually yes, but not dynamic buffers.",
+      "revId": "c44133bda725e1e84b1fe6a76ee951a5f7eac328",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e436a1b_6e5f2ca2",
+        "filename": "src/tint/lang/msl/writer/raise/argument_buffers.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-08-20T02:16:05Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "5f0c6eb4_fab7e089",
       "revId": "c44133bda725e1e84b1fe6a76ee951a5f7eac328",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
