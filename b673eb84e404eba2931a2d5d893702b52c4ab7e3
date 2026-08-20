@@ -16,6 +16,40 @@
       "message": "PTAL, thanks!",
       "revId": "b673eb84e404eba2931a2d5d893702b52c4ab7e3",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "954e2f15_ce787dd2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-20T12:42:19Z",
+      "side": 1,
+      "message": "LGTM (that buffer creation is too complicated for its own good though)",
+      "revId": "b673eb84e404eba2931a2d5d893702b52c4ab7e3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fda4476a_9ced0d70",
+        "filename": "src/dawn/native/Buffer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-20T12:42:19Z",
+      "side": 1,
+      "message": "Does this need to be public still?",
+      "revId": "b673eb84e404eba2931a2d5d893702b52c4ab7e3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
