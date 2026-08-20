@@ -16,6 +16,439 @@
       "message": "ptal",
       "revId": "47c3618173ccdc9885572c98f15f94e825cddb5b",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08a6c801_e615f350",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-20T12:35:17Z",
+      "side": 1,
+      "message": "Thanks for the fix! Added a bunch of suggestions to use RAII, some questions about DRM and questions on whether we need to be robustly handling errors in the tests.",
+      "revId": "47c3618173ccdc9885572c98f15f94e825cddb5b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e8b5b5e_864d276a",
+        "filename": "src/dawn/tests/DRMUtils.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-20T12:35:17Z",
+      "side": 1,
+      "message": "nit: maybe note that major() and minor() are macros that extract the PCI Id from st_rdev? Few people reading the code will be familiar with `struct stat` so it will help them figure out what\u0027s happening without looking at too many man pages.",
+      "revId": "47c3618173ccdc9885572c98f15f94e825cddb5b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a6d8515_49178509",
+        "filename": "src/dawn/tests/DRMUtils.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-20T12:35:17Z",
+      "side": 1,
+      "message": "Why do we need to check that it is a character device?",
+      "range": {
+        "startLine": 103,
+        "startChar": 47,
+        "endLine": 103,
+        "endChar": 72
+      },
+      "revId": "47c3618173ccdc9885572c98f15f94e825cddb5b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d008e49a_7998a277",
+        "filename": "src/dawn/tests/DRMUtils.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-20T12:35:17Z",
+      "side": 1,
+      "message": "nit: can we move to `src/dawn/common/DRMUtils.h/.cpp` since it\u0027s not specific to tests?",
+      "revId": "47c3618173ccdc9885572c98f15f94e825cddb5b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76d8b012_d6bcb4d4",
+        "filename": "src/dawn/tests/end2end/VideoViewsTests.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 523,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-20T12:35:17Z",
+      "side": 1,
+      "message": "Could we replace `OnSetUp + IsInitialized` with a single `Initialize` that returns a boolean?",
+      "revId": "47c3618173ccdc9885572c98f15f94e825cddb5b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f91dad69_d4b88583",
+        "filename": "src/dawn/tests/end2end/VideoViewsTests.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1288,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-20T12:35:17Z",
+      "side": 1,
+      "message": "nit: here and in other places and other files, are the asserts useful? If any of these is nullptr, we\u0027ll get a clear crash.",
+      "revId": "47c3618173ccdc9885572c98f15f94e825cddb5b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00f573ce_77a731d8",
+        "filename": "src/dawn/tests/end2end/VideoViewsTests.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-20T12:35:17Z",
+      "side": 1,
+      "message": "nit: we don\u0027t need to pass the adapter as IIRC it can be retrieved with `device.GetAdapter()`.",
+      "range": {
+        "startLine": 50,
+        "startChar": 25,
+        "endLine": 50,
+        "endChar": 55
+      },
+      "revId": "47c3618173ccdc9885572c98f15f94e825cddb5b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dca734b9_258d252c",
+        "filename": "src/dawn/tests/end2end/VideoViewsTests_gbm.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-20T12:35:17Z",
+      "side": 1,
+      "message": "nit: separate to a type alias `OwnedGbmBo` below `GbmBoDeleter`. We could also move it to `DRMUtils.h` along similar helpers for `gbm_device`",
+      "range": {
+        "startLine": 67,
+        "startChar": 48,
+        "endLine": 67,
+        "endChar": 85
+      },
+      "revId": "47c3618173ccdc9885572c98f15f94e825cddb5b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "124cc355_43a7102b",
+        "filename": "src/dawn/tests/end2end/VideoViewsTests_gbm.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-20T12:35:17Z",
+      "side": 1,
+      "message": "Why is this needed?",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 76,
+        "endChar": 9
+      },
+      "revId": "47c3618173ccdc9885572c98f15f94e825cddb5b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24ba4b26_96838ca5",
+        "filename": "src/dawn/tests/end2end/VideoViewsTests_gbm.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-20T12:35:17Z",
+      "side": 1,
+      "message": "nit: this is an RAII so it will close in the destructor, I think we might not need this code anymore. Ditto for the device once it uses `OwnedGbmDevice`.",
+      "revId": "47c3618173ccdc9885572c98f15f94e825cddb5b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e07dd11f_d90301b4",
+        "filename": "src/dawn/tests/end2end/VideoViewsTests_gbm.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-20T12:35:17Z",
+      "side": 1,
+      "message": "Can this ever happen if the mapping succeeds given that the width of the BO mapping is VideoViewsTestsBase::kYUVAImageDataWidthInTexels ?",
+      "revId": "47c3618173ccdc9885572c98f15f94e825cddb5b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4683428e_a17f0c04",
+        "filename": "src/dawn/tests/end2end/VideoViewsTests_gbm.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-20T12:35:17Z",
+      "side": 1,
+      "message": "Does this ever happen?",
+      "revId": "47c3618173ccdc9885572c98f15f94e825cddb5b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "941c041f_00541f61",
+        "filename": "src/dawn/tests/white_box/DRMUtilsTests.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-20T12:35:17Z",
+      "side": 1,
+      "message": "white_box is for reaching into libraries, especially `dawn::native` directly instead of their public APIs. WDYT of putting in `src/dawn/tsets/unittests`?",
+      "revId": "47c3618173ccdc9885572c98f15f94e825cddb5b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f70ddc8d_d1eb701a",
+        "filename": "src/dawn/tests/white_box/SharedTextureMemoryTests_dmabuf.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-20T12:35:17Z",
+      "side": 1,
+      "message": "Ah that\u0027s a bit annoying. Why do we need to gracefully handle the failures? Shouldn\u0027t the tests fail anyway if any of these calls fail?",
+      "revId": "47c3618173ccdc9885572c98f15f94e825cddb5b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a369be98_901dd560",
+        "filename": "src/dawn/tests/white_box/SharedTextureMemoryTests_dmabuf.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-20T12:35:17Z",
+      "side": 1,
+      "message": "ditto RAII",
+      "revId": "47c3618173ccdc9885572c98f15f94e825cddb5b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9eb8b383_b59fddf6",
+        "filename": "src/dawn/tests/white_box/SharedTextureMemoryTests_dmabuf.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-20T12:35:17Z",
+      "side": 1,
+      "message": "nit: slight preference for querying via `device.GetAdatpter.GetInfo()` since it uses the public API and minimizes the coupling of the test with the internals of dawn::native.",
+      "revId": "47c3618173ccdc9885572c98f15f94e825cddb5b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e75d4424_232d9a6a",
+        "filename": "src/dawn/tests/white_box/SharedTextureMemoryTests_dmabuf.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-20T12:35:17Z",
+      "side": 1,
+      "message": "ditto, RAII should take care of this.",
+      "range": {
+        "startLine": 217,
+        "startChar": 0,
+        "endLine": 223,
+        "endChar": 9
+      },
+      "revId": "47c3618173ccdc9885572c98f15f94e825cddb5b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6882ed6_782148d9",
+        "filename": "src/dawn/tests/white_box/SharedTextureMemoryTests_dmabuf.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-20T12:35:17Z",
+      "side": 1,
+      "message": "Ditto using `OwnedGBMDevice`",
+      "revId": "47c3618173ccdc9885572c98f15f94e825cddb5b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27a4fcd9_b6ec5386",
+        "filename": "src/dawn/tests/white_box/VulkanImageWrappingTests_DmaBuf.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-20T12:35:17Z",
+      "side": 1,
+      "message": "nit: slight preference for querying via `device.GetAdatpter.GetInfo()` since it uses the public API and minimizes the coupling of the test with the internals of dawn::native.",
+      "revId": "47c3618173ccdc9885572c98f15f94e825cddb5b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2bfaf67_ea0d5bbf",
+        "filename": "src/dawn/tests/white_box/VulkanImageWrappingTests_DmaBuf.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-20T12:35:17Z",
+      "side": 1,
+      "message": "Do we need to check it given it\u0027s already a test failure at [2]?",
+      "revId": "47c3618173ccdc9885572c98f15f94e825cddb5b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e2b2ec9_295e2870",
+        "filename": "src/dawn/tests/white_box/VulkanImageWrappingTests_DmaBuf.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-20T12:35:17Z",
+      "side": 1,
+      "message": "We should put the BO in an `OwnedGbmBO` directly so RAII takes care of this.",
+      "range": {
+        "startLine": 138,
+        "startChar": 12,
+        "endLine": 138,
+        "endChar": 26
+      },
+      "revId": "47c3618173ccdc9885572c98f15f94e825cddb5b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ac4389f_c1a47a25",
+        "filename": "src/dawn/tests/white_box/VulkanImageWrappingTests_DmaBuf.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-20T12:35:17Z",
+      "side": 1,
+      "message": "[2]",
+      "revId": "47c3618173ccdc9885572c98f15f94e825cddb5b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "344d77eb_deb66504",
+        "filename": "src/dawn/tests/white_box/VulkanImageWrappingTests_DmaBuf.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2026-08-20T12:35:17Z",
+      "side": 1,
+      "message": "nit: this can use `OwnedGbmDevice` after it\u0027s introduced.",
+      "range": {
+        "startLine": 207,
+        "startChar": 3,
+        "endLine": 207,
+        "endChar": 49
+      },
+      "revId": "47c3618173ccdc9885572c98f15f94e825cddb5b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
