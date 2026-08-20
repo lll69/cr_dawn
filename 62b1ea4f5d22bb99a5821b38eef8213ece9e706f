@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aaf73ace_be546795",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2026-08-20T20:48:48Z",
+      "side": 1,
+      "message": "PTAL, the warnings again appear to be the analysis not identifying the // SAFETY: comment correctly after formating",
+      "revId": "62b1ea4f5d22bb99a5821b38eef8213ece9e706f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
