@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "93f252ca_86f2a08d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-08-21T06:33:14Z",
+      "side": 1,
+      "message": "See top comment on part 1 CL",
+      "revId": "8e6b1b83059a34a28bcfc427beb690f447ad45fe",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "35d3dba3_a8a6df07",
@@ -14,6 +31,24 @@
       "writtenOn": "2026-08-21T04:05:29Z",
       "side": 1,
       "message": "wgpu::SType doesn\u0027t have zero \"Undefined\" value so it\u0027s a bit weird. Assign a possible branch value now.\nAlternatives:\n- NOLINT\n- add a undefined to \"s type\" in `dawn.json` (But maybe it\u0027s intentional to not to have one such value)",
+      "revId": "8e6b1b83059a34a28bcfc427beb690f447ad45fe",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7726254e_ec250ff8",
+        "filename": "src/dawn/native/d3d11/DeviceD3D11.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-08-21T06:33:14Z",
+      "side": 1,
+      "message": "`{}` should be fine though? Or does that trigger that other warning about initializing to a value that\u0027s unnamed? I thought we disabled that.",
+      "parentUuid": "35d3dba3_a8a6df07",
       "revId": "8e6b1b83059a34a28bcfc427beb690f447ad45fe",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
