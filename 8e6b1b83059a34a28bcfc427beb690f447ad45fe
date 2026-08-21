@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35d3dba3_a8a6df07",
+        "filename": "src/dawn/native/d3d11/DeviceD3D11.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2026-08-21T04:05:29Z",
+      "side": 1,
+      "message": "wgpu::SType doesn\u0027t have zero \"Undefined\" value so it\u0027s a bit weird. Assign a possible branch value now.\nAlternatives:\n- NOLINT\n- add a undefined to \"s type\" in `dawn.json` (But maybe it\u0027s intentional to not to have one such value)",
+      "revId": "8e6b1b83059a34a28bcfc427beb690f447ad45fe",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
