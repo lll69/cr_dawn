@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39e97268_3e7c2fb8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-08-21T06:32:56Z",
+      "side": 1,
+      "message": "```suggestion\n- float / double \u003d std::numeric_limits\u003cT\u003e::quiet_NaN()\n```",
+      "revId": "5b97ef9c21e2cb50f03a066bc6cf61534f3b8de9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e5926dc_c6e71724",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-08-21T06:32:56Z",
+      "side": 1,
+      "message": "So, these changes all look fine, but it made me realize that it\u0027s going to be kind of a pain to maintain this since clang-tidy doesn\u0027t run when building locally. Of course, this isn\u0027t the only check that has that problem, but still.\n\nBut in particular because this check is quite limited - JUST covering numeric/enum stack variables, and not structs (which I didn\u0027t realize) - it got me thinking: maybe there is a Clang flag that does this automatically and more thoroughly. And turns out there is: `-ftrivial-auto-var-init`.\n\nNot only that, it\u0027s actually enabled by default in Chromium, as it ought to be. (In my local builds I see `-ftrivial-auto-var-init\u003dpattern` though I\u0027m not sure if it uses `-ftrivial-auto-var-init\u003dzero` in production builds.)\n\nAlso apparently C++26 does almost the same thing as `-ftrivial-auto-var-init\u003dzero` out of the box: https://gcc.gnu.org/onlinedocs/gcc/Optimize-Options.html#index-ftrivial-auto-var-init\n\nSoooooo maybe we should rely on `-ftrivial-auto-var-init` and disable this check? I\u0027m not 100% sure but I don\u0027t see a way that this check provides hardening benefit if we already have that.",
+      "revId": "5b97ef9c21e2cb50f03a066bc6cf61534f3b8de9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d597ad3e_b4be784c",
+        "filename": "src/dawn/native/CommandEncoder.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 1482,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-08-21T06:32:56Z",
+      "side": 1,
+      "message": "nit: IDK why these were separate lines before but:\n```suggestion\n                TextureViewBase* colorTarget \u003d descColorAttachment.view;\n                TextureViewBase* resolveTarget \u003d descColorAttachment.resolveTarget;\n```",
+      "range": {
+        "startLine": 1478,
+        "startChar": 0,
+        "endLine": 1482,
+        "endChar": 66
+      },
+      "revId": "5b97ef9c21e2cb50f03a066bc6cf61534f3b8de9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
