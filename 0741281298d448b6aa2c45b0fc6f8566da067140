@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11a7743b_614c6436",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3418012
+      },
+      "writtenOn": "2026-08-21T02:09:03Z",
+      "side": 1,
+      "message": "@Corentin\n\nHi, could you please +1 this CL? Thanks! Loko has already approved it, but since I am not a Dawn committer, two votes are required.",
+      "revId": "0741281298d448b6aa2c45b0fc6f8566da067140",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
