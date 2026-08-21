@@ -50,6 +50,41 @@
       "message": "Does this need to be public still?",
       "revId": "b673eb84e404eba2931a2d5d893702b52c4ab7e3",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b1862ff_63b8d5d5",
+        "filename": "src/dawn/native/Buffer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2026-08-21T01:40:26Z",
+      "side": 1,
+      "message": "Yes. `buffer-\u003eTryMapAtCreation(fakeOOMAtNativeMap)` is called in `SharedBufferMemoryBase::APICreateBuffer` in [1].",
+      "parentUuid": "fda4476a_9ced0d70",
+      "revId": "b673eb84e404eba2931a2d5d893702b52c4ab7e3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "230e7076_e24e4aad",
+        "filename": "src/dawn/native/SharedBufferMemory.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2026-08-21T01:40:26Z",
+      "side": 1,
+      "message": "[1]",
+      "revId": "b673eb84e404eba2931a2d5d893702b52c4ab7e3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
