@@ -16,6 +16,24 @@
       "message": "Ah these are HLSL so they shouldn\u0027t be replaced",
       "revId": "24f87138d3a7a2192bbb08fc1e46b2ca73f6e55d",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1490b458_23a8aea9",
+        "filename": "src/tint/lang/hlsl/writer/var_let_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 681,
+      "author": {
+        "id": 1000014
+      },
+      "writtenOn": "2026-08-21T00:30:26Z",
+      "side": 1,
+      "message": "Oops, I thought I caught all the cases where I did that accidentally",
+      "parentUuid": "210ffc62_22ba334d",
+      "revId": "24f87138d3a7a2192bbb08fc1e46b2ca73f6e55d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
