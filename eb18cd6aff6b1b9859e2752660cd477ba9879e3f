@@ -33,6 +33,24 @@
       "message": "Oh no, that\u0027s an instance extension that we\u0027re erroring on?? That points most likely at an Android Vulkan loader error.\n\nI\u0027d really like to avoid taking a mutable `VulkanGlobalInfo` here to keep only fnptr stuff in this file and make the workaround less hidde. Can we instead separate the loading of that extension to a:\n\n```\n// Some comment in the header explaining why we need the hack\nbool TryLoadEXTDebugUtils(const VulkanGlobalInfo\u0026 globalInfo);\n```\n\nThen in [1] something like\n\n```\n// Explain the hack\nif (!TryLoadEXTDebugUtils(...)) {\n    usedGlobalKnobs.extensions.reset(InstanceExt::DebugUtils);\n}\n```\n\nAlso the toggle cannot be used for instance-level stuff so we should remove it.",
       "revId": "eb18cd6aff6b1b9859e2752660cd477ba9879e3f",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35a5429a_8fbaed17",
+        "filename": "src/dawn/native/vulkan/VulkanFunctions.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 4269256
+      },
+      "writtenOn": "2026-08-21T07:01:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f1857686_2b37a5bf",
+      "revId": "eb18cd6aff6b1b9859e2752660cd477ba9879e3f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
