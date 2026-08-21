@@ -800,7 +800,7 @@ deps = {
   },
 
   'third_party/litert-lm/src': {
-    'url': '{chromium_git}/external/github.com/google-ai-edge/LiteRT-LM.git@df9bb057d50741d5a044de2c2ea4f97d72206949',
+    'url': '{chromium_git}/external/github.com/google-ai-edge/LiteRT-LM.git@cd3ef227bb373f9eeb6b5c74bd1564ce2854be4e',
     'condition': 'checkout_litert_lm',
   },
 
@@ -809,7 +809,7 @@ deps = {
       {
         # TODO(crbug.com/527944617): Replace experimental CIPD dependency.
         'package': 'experimental/chouinard_at_google.com/litert_lm_benchmark_data',
-        'version': 'latest',
+        'version': 'eMZXigPEiNRe0lHN9R1MzyyFDGgoI5LL96_UG2QzE9sC',
       }
     ],
     'dep_type': 'cipd',
